@@ -11367,7 +11367,7 @@ namespace OpenApiDirTests
 			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\versioneye.com\v1\");
 		}
 
-		[Fact]
+		[Fact(Skip = "bug in Microsoft.OpenApi.Readers v1.6.31")]
 		public void Test_viator_com_1_0_0()
 		{
 			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\viator.com\1.0.0\");

@@ -1543,7 +1543,7 @@ namespace SwagOpenApiDirTests
 
 
 
-		[Fact]
+		[Fact(Skip = "bug in Microsoft.OpenApi.Readers v1.6.31")]
 		public void Test_azure_com_web_TopLevelDomains_2019_08_01()
 		{
 			helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\azure.com\web-TopLevelDomains\2019-08-01");

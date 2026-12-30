@@ -848,7 +848,7 @@ namespace SwagOpenApiDirTests
 			helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\wmata.com\bus-realtime\1.0", Swagger2CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));
 		}
 
-		[Fact]
+		[Fact(Skip = "bug in Microsoft.OpenApi.Readers v1.6.31")]
 		public void Test_wmata_com_bus_route_1_0()
 		{
 			helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\wmata.com\bus-route\1.0", Swagger2CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));

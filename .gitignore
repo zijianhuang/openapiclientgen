@@ -56,3 +56,4 @@ node_modules
 /aurelia/package-lock.json
 /jq/package-lock.json
 /ng2/package-lock.json
+*.tmp
