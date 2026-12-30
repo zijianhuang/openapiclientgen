@@ -1,7 +1,7 @@
 ﻿using Fonlow.OpenApiClientGen.ClientTypes;
 using Fonlow.Poco2Client;
 using Fonlow.TypeScriptCodeDom;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;

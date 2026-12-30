@@ -1,4 +1,4 @@
-﻿using Microsoft.OpenApi.Models;
+﻿using Microsoft.OpenApi;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;

@@ -1,4 +1,4 @@
-﻿using Microsoft.OpenApi.Models;
+﻿using Microsoft.OpenApi;
 using System.CodeDom;
 
 namespace Fonlow.OpenApiClientGen.ClientTypes

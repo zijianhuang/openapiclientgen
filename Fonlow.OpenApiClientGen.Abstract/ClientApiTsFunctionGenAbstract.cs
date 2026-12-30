@@ -1,6 +1,7 @@
 ﻿using Fonlow.OpenApiClientGen.ClientTypes;
 using Fonlow.TypeScriptCodeDom;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
+using Microsoft.OpenApi.MicrosoftExtensions;
 using System;
 using System.CodeDom;
 using System.Diagnostics;
