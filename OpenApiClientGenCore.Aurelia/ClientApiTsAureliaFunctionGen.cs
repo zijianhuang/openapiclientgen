@@ -94,7 +94,7 @@ namespace Fonlow.CodeDom.Web.Ts
 
 		protected override void RenderImplementation()
 		{
-			string httpMethodName = HttpMethod.ToString().ToLower(CultureInfo.CurrentCulture); //Method is always uppercase.
+			string httpMethodName = HttpMethod.Method.ToLower(CultureInfo.CurrentCulture); //Method is always uppercase.
 																	 //deal with parameters
 			var parameters = CreateCodeParameterDeclarationExpressions();
 

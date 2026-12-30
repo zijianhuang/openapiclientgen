@@ -23,7 +23,7 @@
 
   <ItemGroup>
     <PackageReference Include="Fonlow.Poco2TsCore" Version="4.8.3" />
-    <PackageReference Include="Microsoft.OpenApi.Readers" Version="1.6.31" />
+    <PackageReference Include="Microsoft.OpenApi.YamlReader" Version="3.11.1" />
     <PackageReference Include="Tavis.UriTemplates" Version="2.0.0" />
   </ItemGroup>
 
