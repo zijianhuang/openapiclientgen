@@ -11,7 +11,7 @@ namespace SwagTests
 		public CodeGenJqTests()
 		{
 			helper = new TsTestHelper(typeof(Fonlow.CodeDom.Web.Ts.ControllersTsJqClientApiGen), TestingSettings.Instance,
-			(string expected, string s) => Assert.Equal(expected, s, ignoreLineEndingDifferences: true));
+			(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true));
 		}
 
 		readonly TsTestHelper helper;

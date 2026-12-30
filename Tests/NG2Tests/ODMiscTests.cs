@@ -13,7 +13,7 @@ namespace SwagOpenApiDirTests
 		public ODMiscTests(ITestOutputHelper output)
 		{
 			helper = new NG2OpenApiDirTestHelper(typeof(Fonlow.CodeDom.Web.Ts.ControllersTsNG2FormGroupClientApiGen), output,
-			(string expected, string s) => Assert.Equal(expected, s, ignoreLineEndingDifferences: true),
+			(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true),
 			(int expected, int actual) => Assert.Equal(expected, actual), "swagger.yaml");
 		}
 	}

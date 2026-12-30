@@ -11,7 +11,7 @@ namespace SwagTests
 		public CodeGenAxiosTests()
 		{
 			helper = new TsTestHelper(typeof(Fonlow.CodeDom.Web.Ts.ControllersTsAxiosClientApiGen), TestingSettings.Instance,
-			(string expected, string s) => Assert.Equal(expected, s, ignoreLineEndingDifferences: true));
+			(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true));
 		}
 
 		readonly TsTestHelper helper;

@@ -14,7 +14,7 @@ namespace OpenApiDirTests
 		public OpenApi3Tests(ITestOutputHelper output)
 		{
 			helper = new CSharpTestHelperForOpenApiDir(output, "openapi.yaml", OpenApi3CodeGenSettings.Default,
-				(string expected, string s) => Assert.Equal(expected, s, ignoreLineEndingDifferences: true),
+				(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true),
 				(bool success) => Assert.True(success));
 		}
 

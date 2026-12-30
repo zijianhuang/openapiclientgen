@@ -1,0 +1,46 @@
+<Solution>
+  <Folder Name="/Plugins/">
+    <Project Path="OpenApiClientGenCore.Aurelia/OpenApiClientGenCore.Aurelia.csproj" />
+    <Project Path="OpenApiClientGenCore.Axios/OpenApiClientGenCore.Axios.csproj" />
+    <Project Path="OpenApiClientGenCore.Fetch/OpenApiClientGenCore.Fetch.csproj" />
+    <Project Path="OpenApiClientGenCore.JQ/OpenApiClientGenCore.JQ.csproj" />
+    <Project Path="OpenApiClientGenCore.NG2/OpenApiClientGenCore.NG2.csproj" />
+    <Project Path="OpenApiClientGenCore.NG2FormGroup/OpenApiClientGenCore.NG2FormGroup.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="BuildRelease.ps1" />
+    <File Path="CHANGELOG.md" />
+    <File Path="CodeGen.ps1" />
+    <File Path="CodeGenNgFormGroup.ps1" />
+    <File Path="DemoCodeGen.json" />
+    <File Path="README.md" />
+    <File Path="StartPetsApi.ps1" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/ClientCodesValidation/ClientCodesValidation.csproj" />
+    <Project Path="Tests/CsOpenApi3Tests/CsOpenApi3Tests.csproj" />
+    <Project Path="Tests/CsSwagger2Tests/CsSwagger2Tests.csproj" />
+    <Project Path="Tests/CsTestHelpers/CsTestHelpers.csproj" />
+    <Project Path="Tests/DemoClientApi/DemoClientApi.csproj" />
+    <Project Path="Tests/DemoClientApiTextJson/DemoClientApiTextJson.csproj" />
+    <Project Path="Tests/GenerateCases/GenerateCases.csproj" />
+    <Project Path="Tests/NG2OpenApi3Tests/NG2OpenApi3Tests.csproj" />
+    <Project Path="Tests/NG2Tests/NG2Tests.csproj" />
+    <Project Path="Tests/NgBuild/NgBuild.csproj" />
+    <Project Path="Tests/OpenApi3Shared/OpenApi3Shared.shproj" />
+    <Project Path="Tests/SwagApiTests/SwagApiTests.csproj" />
+    <Project Path="Tests/SwagApiTestsTextJson/SwagApiTestsTextJson.csproj" />
+    <Project Path="Tests/SwaggerDirShared/SwaggerDirShared.shproj" />
+    <Project Path="Tests/SwagTests/SwagTests.csproj" />
+    <Project Path="Tests/SwagTsTests/SwagTsTests.csproj" />
+    <Project Path="Tests/TestHelpers/TestHelpers.csproj" />
+    <Project Path="Tests/TsTestHelpers/TsTestHelpers.csproj" />
+    <Project Path="Tests/ValidateClientApi/ValidateClientApi.csproj" />
+  </Folder>
+  <Project Path="Fonlow.OpenApiClientGen.Abstract/Fonlow.OpenApiClientGen.Abstract.csproj" />
+  <Project Path="Fonlow.OpenApiClientGen.ClientTypes/Fonlow.OpenApiClientGen.ClientTypes.csproj" />
+  <Project Path="Fonlow.OpenApiClientGen.CS/Fonlow.OpenApiClientGen.CS.csproj" />
+  <Project Path="Fonlow.OpenApiClientGen/Fonlow.OpenApiClientGen.csproj" />
+  <Project Path="PetWebApi/PetWebApi.csproj" />
+</Solution>

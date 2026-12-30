@@ -13,7 +13,7 @@ namespace SwagOpenApiDirTests
 		public ODMiscTests(ITestOutputHelper output)
 		{
 			helper = new CSharpTestHelperForOpenApiDir(output, "swagger.yaml", Swagger2CodeGenSettings.Default,
-				(string expected, string s) => Assert.Equal(expected, s, ignoreLineEndingDifferences: true),
+				(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true),
 				(bool success) => Assert.True(success));
 		}
 

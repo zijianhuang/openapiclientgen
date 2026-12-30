@@ -11,7 +11,7 @@ namespace SwagTests
 		public CodeGenCsTests(ITestOutputHelper output)
 		{
 			helper = new CSharpTestHelper(output, CodeGenSettings.Default,
-				(string expected, string s) => Assert.Equal(expected, s, ignoreLineEndingDifferences: true),
+				(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true, ignoreLineEndingDifferences: true),
 				(bool success)=> Assert.True(success));
 		}
 

@@ -67,7 +67,7 @@ namespace Fonlow.OpenApiClientGen.TestHelpers
 			else
 			{
 				string expected = ReadFromResults(expectedFile);
-				assertEqual(expected, s);//, ignoreLineEndingDifferences: true);
+				assertEqual(expected, s);
 			}
 
 			if (TestingSettings.Instance.Build)
