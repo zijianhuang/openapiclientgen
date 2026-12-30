@@ -32,7 +32,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 				if (op.RequestBody.Reference != null)
 				{
-					if (op.RequestBody.Content.TryGetValue("application/json", out content) && (content.Schema.Type != null && content.Schema.Type != "object"))
+					if (op.RequestBody.Content.TryGetValue("application/json", out content) && (content.Schema.Type.HasValue && content.Schema.Type !=  JsonSchemaType.Object))
 					{
 						try
 						{

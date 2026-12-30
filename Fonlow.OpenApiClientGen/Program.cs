@@ -1,5 +1,4 @@
 ﻿using Microsoft.OpenApi;
-using Microsoft.OpenApi.Readers;
 using Microsoft.Extensions.Logging;
 using System;
 using System.IO;
@@ -69,12 +68,7 @@ namespace Fonlow.OpenApiClientGen
 			string settingsString = File.ReadAllText(settingsFile);
 			ClientTypes.ISettings settings = System.Text.Json.JsonSerializer.Deserialize<ClientTypes.Settings>(settingsString);
 
-			OpenApiDocument doc;
-			using (FileStream stream = new(defFile, FileMode.Open, FileAccess.Read))
-			{
-				doc = new OpenApiStreamReader().Read(stream, out OpenApiDiagnostic diagnostic);
-			}
-
+			OpenApiDocument doc = OpenApiLoader.LoadAsync(defFile).Result;
 			Console.WriteLine("Processing...");
 			Trace.TraceInformation(doc.Info.FormatOpenApiInfo());
 			var currentDir = Directory.GetCurrentDirectory();
