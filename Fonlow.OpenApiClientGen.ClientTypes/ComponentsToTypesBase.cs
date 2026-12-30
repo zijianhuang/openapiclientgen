@@ -461,7 +461,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <param name="propertyName"></param>
 		/// <returns></returns>
 		/// <remarks>This shares similar navigation of schema like those in AddProperty().</remarks>
-		public CodeTypeReference PropertySchemaToCodeTypeReference(OpenApiSchema propertySchema, string containerName, string propertyName)
+		public CodeTypeReference PropertySchemaToCodeTypeReference(IOpenApiSchema propertySchema, string containerName, string propertyName)
 		{
 			if (propertySchema == null)
 			{

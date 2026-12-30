@@ -7,6 +7,7 @@ using System.CodeDom;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection;
 
 namespace Fonlow.CodeDom.Web.Ts
@@ -120,10 +121,10 @@ namespace Fonlow.CodeDom.Web.Ts
 
 			CodeTypeDeclaration[] newClassesCreated = containerClassNames.Select(d => CreateControllerClientClass(clientNamespace, d)).ToArray();
 
-			foreach (KeyValuePair<string, OpenApiPathItem> p in paths)
+			foreach (KeyValuePair<string, IOpenApiPathItem> p in paths)
 			{
 				string relativePath = p.Key;
-				foreach (KeyValuePair<OperationType, OpenApiOperation> op in p.Value.Operations)
+				foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
 				{
 					ClientApiTsFunctionGenAbstract apiFunctionGen = apiFunctionGenFactory();
 					CodeMemberMethod apiFunction = apiFunctionGen.CreateApiFunction(settings, relativePath, op.Key, op.Value, componentsToTsTypes);
@@ -188,9 +189,9 @@ namespace Fonlow.CodeDom.Web.Ts
 
 			List<string> names = new();
 
-			foreach (KeyValuePair<string, OpenApiPathItem> p in paths)
+			foreach (KeyValuePair<string, IOpenApiPathItem> p in paths)
 			{
-				foreach (KeyValuePair<OperationType, OpenApiOperation> op in p.Value.Operations)
+				foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
 				{
 					string name = nameComposer.GetContainerName(op.Value, p.Key);
 					names.Add(name);

@@ -27,7 +27,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		{
 			if (op.RequestBody != null && op.RequestBody.Content != null)
 			{
-				OpenApiMediaType content;
+				IOpenApiMediaType content;
 				string description = op.RequestBody.Description;
 
 				if (op.RequestBody.Reference != null)

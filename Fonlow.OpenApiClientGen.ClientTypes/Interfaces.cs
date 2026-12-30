@@ -8,6 +8,6 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 	/// </summary>
 	public interface IComponentToCodeDom
 	{
-		CodeTypeReference PropertySchemaToCodeTypeReference(OpenApiSchema propertySchema, string containerName, string propertyName);
+		CodeTypeReference PropertySchemaToCodeTypeReference(IOpenApiSchema propertySchema, string containerName, string propertyName);
 	}
 }

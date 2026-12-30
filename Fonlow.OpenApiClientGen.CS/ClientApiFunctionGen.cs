@@ -112,15 +112,15 @@ namespace Fonlow.OpenApiClientGen.CS
 
 			CreateDocComments();
 
-			switch (httpMethod)
+			switch (httpMethod.Method)
 			{
-				case OperationType.Get:
-				case OperationType.Delete:
+				case "GET":
+				case "DELETE":
 					RenderGetOrDeleteImplementation(httpMethod);
 					break;
-				case OperationType.Post:
-				case OperationType.Put:
-				case OperationType.Patch:
+				case "POST":
+				case "PUT":
+				case "PATCH":
 					RenderPostOrPutImplementation(httpMethod);
 					break;
 				default:

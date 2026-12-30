@@ -22,7 +22,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <returns>item2 indicates whether return is a string.</returns>
 		public Tuple<CodeTypeReference, bool> GetOperationReturnTypeReference(OpenApiOperation op)
 		{
-			if (op.Responses.TryGetValue("200", out OpenApiResponse goodResponse))
+			if (op.Responses.TryGetValue("200", out IOpenApiResponse goodResponse))
 			{
 				CodeTypeReference codeTypeReference;
 
