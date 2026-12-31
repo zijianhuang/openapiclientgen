@@ -20,7 +20,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		public static IList<string> GetCommentsFromAnnotations(IOpenApiSchema fieldSchema, string key, IOpenApiSchema modelSchema, bool excludePattern = false)
 		{
 			List<string> ss = new();
-			if (modelSchema.Required.Count > 0)
+			if (modelSchema.Required?.Count > 0)
 			{
 				bool isRequired = modelSchema.Required.Contains(key);
 				if (isRequired)

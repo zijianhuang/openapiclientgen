@@ -25,14 +25,16 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <returns>bool is whether to support generating codes for this.</returns>
 		public Tuple<CodeTypeReference, string, bool> GetBodyContent(OpenApiOperation op, string httpMethod, string path, bool dotsToNamespaces)
 		{
-			if (op.RequestBody != null && op.RequestBody.Content != null)
+			if (op.RequestBody?.Content != null)
 			{
 				IOpenApiMediaType content;
 				string description = op.RequestBody.Description;
 
-				if (op.RequestBody.Reference != null)
+				if (op.RequestBody is OpenApiRequestBodyReference { Reference.Id: { } requestBodyId })
 				{
-					if (op.RequestBody.Content.TryGetValue("application/json", out content) && (content.Schema.Type.HasValue && content.Schema.Type !=  JsonSchemaType.Object))
+					if (op.RequestBody.Content.TryGetValue("application/json", out content)
+						&& content.Schema?.Type is { } schemaType
+						&& (schemaType & ~JsonSchemaType.Null) != JsonSchemaType.Object)
 					{
 						try
 						{
@@ -44,8 +46,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						}
 					}
 
-					var ns = dotsToNamespaces ? NameFunc.GetNamespaceOfClassName(op.RequestBody.Reference.Id) : string.Empty;
-					string typeName = renamer.RefineTypeName(op.RequestBody.Reference.Id, ns, dotsToNamespaces);
+					var ns = dotsToNamespaces ? NameFunc.GetNamespaceOfClassName(requestBodyId) : string.Empty;
+					string typeName = renamer.RefineTypeName(requestBodyId, ns, dotsToNamespaces);
 					CodeTypeReference codeTypeReference = new(NameFunc.CombineNamespaceWithClassName(ns, typeName));
 					return Tuple.Create(codeTypeReference, description, true);
 				}

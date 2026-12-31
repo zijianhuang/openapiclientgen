@@ -90,7 +90,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				throw new ArgumentException("OpenApiOperation does not contain tags for composing action name.");
 			}
 
-			string byWhat = String.Join("And", op.Parameters.Where(p => p.In == ParameterLocation.Path || p.In == ParameterLocation.Query).Select(p => NameFunc.ToTitleCase(renamer.RefineParameterName(p.Name))));
+			string byWhat = op.Parameters == null ? null : String.Join("And", op.Parameters.Where(p => p.In == ParameterLocation.Path || p.In == ParameterLocation.Query).Select(p => NameFunc.ToTitleCase(renamer.RefineParameterName(p.Name))));
 			return ToTitleCase(op.Tags.First().Name) + httpMethod + (String.IsNullOrEmpty(byWhat) ? String.Empty : "By" + byWhat);
 		}
 

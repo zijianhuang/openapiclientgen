@@ -98,7 +98,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			var type = schema.Type;
 			IList<IOpenApiSchema> allOfBaseTypeSchemaList = schema.AllOf; //maybe empty
 			IList<JsonNode> enumTypeList = schema.Enum; //maybe empty
-			bool isForClass = enumTypeList.Count == 0;
+			bool isForClass = enumTypeList ==null || enumTypeList.Count == 0;
 			CodeTypeDeclaration typeDeclaration = null;
 
 			CodeTypeDeclaration existingType = ComponentsHelper.FindTypeDeclarationInNamespaces(codeCompileUnit.Namespaces, currentTypeName, ns);
@@ -109,26 +109,25 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (isForClass)
 			{
-				if (schema.Properties.Count > 0 || (schema.Properties.Count == 0 && allOfBaseTypeSchemaList.Count > 1))
+				if (schema.Properties?.Count > 0 || allOfBaseTypeSchemaList.Count > 1)
 				{
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
 					if (!type.HasValue && allOfBaseTypeSchemaList.Count > 0)
 					{
-						var allOfRef = allOfBaseTypeSchemaList[0];
-						if (allOfRef.Reference == null)
+						if (allOfBaseTypeSchemaList[0] is not OpenApiSchemaReference { Reference.Id: { } baseSchemaId })
 						{
 							Trace.TraceWarning($"Not yet support Type {refId} having allOf[0] without Reference. Skipped.");
 							RemoveRegisteredSchemaRefId(refId);
 							return;
 						}
 
-						string baseTypeName = Renamer.RefineTypeName(allOfRef.Reference.Id, ns); //pointing to parent class
+						string baseTypeName = Renamer.RefineTypeName(baseSchemaId, ns); //pointing to parent class
 						typeDeclaration.BaseTypes.Add(baseTypeName);
 
 						if (allOfBaseTypeSchemaList.Count > 1)
 						{
-							var allOfProperteisSchema = allOfBaseTypeSchemaList[1]; //the 2nd one points to properties of the derived type, while the 1st one points to the base type.
-							AddProperties(typeDeclaration, allOfProperteisSchema, currentTypeName, ns);
+							var allOfPropertiesSchema = allOfBaseTypeSchemaList[1]; //the 2nd one points to properties of the derived type, while the 1st one points to the base type.
+							AddProperties(typeDeclaration, allOfPropertiesSchema, currentTypeName, ns);
 						}
 					}
 
@@ -148,23 +147,25 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if (type == JsonSchemaType.Array) // wrapper of array. Microsoft OpenApi library could not intepret this as type alias, so I have to register the alias myself.
 				{
-					OpenApiReference itemsRef = schema.Items.Reference;
-					if (itemsRef == null) //Array type with casual schema
+					IOpenApiSchema items = schema.Items;
+					if (items is not OpenApiSchemaReference { Reference.Id: { } itemsRefId }) //Array type with casual schema
 					{
-						if (schema.Items.Properties.Count > 0) //casual member type definition in an array type
+						JsonSchemaType itemsType = (items?.Type ?? default) & ~JsonSchemaType.Null;
+
+						if (items?.Properties?.Count > 0) //casual member type definition in an array type
 						{
 							string newTypeName = currentTypeName + "Element";
 							if (FindCodeTypeDeclarationInNamespaces(newTypeName, ns) == null)
 							{
-								AddTypeToCodeDom(newTypeName, schema.Items);//so add casual type recursively
+								AddTypeToCodeDom(newTypeName, items);//so add casual type recursively
 								var typeNameX = TypeRefHelper.ArrayAsIEnumerableDerivedToType(newTypeName, settings.ArrayAs);
 								TypeAliasDic.Add(refId, typeNameX);
 								Trace.TraceInformation($"TypeAliasDic.Add({refId}, {typeNameX}) -- generated: {newTypeName}");
 							}
 						}
-						else if (schema.Items.Type.HasValue) // add type alias as something like "using Code_frequency_stat = int[];"
+						else if (itemsType != default) // add type alias as something like "using Code_frequency_stat = int[];"
 						{
-							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schema.Items.Type.Value.ToString(), schema.Items.Format);
+							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(itemsType.ToString().ToLowerInvariant(), items.Format);
 							var typeNameX = TypeRefHelper.ArrayAsIEnumerableDerivedToType(clrType.Name, settings.ArrayAs);
 							TypeAliasDic.Add(refId, typeNameX);
 						}
@@ -177,21 +178,21 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						return;
 					}
 
-					string typeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(itemsRef.Id) : string.Empty;
-					string itemsRefTypeName = Renamer.RefineTypeName(itemsRef.Id, typeNs, settings.DotsToNamespaces);
+					string typeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(itemsRefId) : string.Empty;
+					string itemsRefTypeName = Renamer.RefineTypeName(itemsRefId, typeNs, settings.DotsToNamespaces);
 					CodeTypeDeclaration existing = FindCodeTypeDeclarationInNamespaces(itemsRefTypeName, typeNs);
-					if (existing == null) //so process itemsRef.Id first before considering type alias
+					if (existing == null) //so process itemsRefId first before considering type alias
 					{
-						AddTypeToCodeDom(itemsRef.Id, FindSchema(itemsRef.Id));
-						RemoveRegisteredSchemaRefId(itemsRef.Id);
+						AddTypeToCodeDom(itemsRefId, FindSchema(itemsRefId));
+						RemoveRegisteredSchemaRefId(itemsRefId);
 					}
 
 					//Array type with ref to the other type
-					if (TypeAliasDic.TryGet(itemsRef.Id, out string arrayTypeAlias))
+					if (TypeAliasDic.TryGet(itemsRefId, out string arrayTypeAlias))
 					{
 						var typeNameX = TypeRefHelper.ArrayAsIEnumerableDerivedToType(arrayTypeAlias, settings.ArrayAs);
 						TypeAliasDic.Add(refId, typeNameX);
-						Trace.TraceInformation($"TypeAliasDic.Add({refId}, {typeNameX}) with existing ({itemsRef.Id}, {arrayTypeAlias})");
+						Trace.TraceInformation($"TypeAliasDic.Add({refId}, {typeNameX}) with existing ({itemsRefId}, {arrayTypeAlias})");
 					}
 					else
 					{
@@ -275,6 +276,10 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		public override void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<JsonNode> enumTypeList)
 		{
+			if (enumTypeList==null){
+				return;
+			}
+
 			int k = 0;
 			foreach (JsonNode enumMember in enumTypeList)
 			{
@@ -370,7 +375,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			var primitivePropertyType = propertySchema.Type;
 			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType?.ToString());
-			bool isRequired = schema.Required.Contains(refId); //compare with the original key
+			bool isRequired = schema.Required != null && schema.Required.Contains(refId); //compare with the original key
 			string defaultValue = GetDefaultValue(propertySchema);
 			if (!string.IsNullOrEmpty(defaultValue) && settings.SpecialTokens != null) // for open ai and alike, with something like <|endoftext|>
 			{
@@ -384,15 +389,15 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (primitivePropertyType==null)
 			{
-				if (propertySchema.Reference != null)
+				if (propertySchema is OpenApiSchemaReference { Reference.Id: { } propertySchemaId })
 				{
-					string propertyTypeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(propertySchema.Reference.Id) : string.Empty;
-					string propertyTypeName = Renamer.RefineTypeName(propertySchema.Reference.Id, propertyTypeNs, settings.DotsToNamespaces);
+					string propertyTypeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(propertySchemaId) : string.Empty;
+					string propertyTypeName = Renamer.RefineTypeName(propertySchemaId, propertyTypeNs, settings.DotsToNamespaces);
 					string propertyTypeWithNs = NameFunc.CombineNamespaceWithClassName(propertyTypeNs, propertyTypeName);
 					CodeTypeReference ctr = ComponentsHelper.TranslateTypeNameToClientTypeReference(propertyTypeWithNs);
 					clientProperty = CreateProperty(ctr, propertyName, defaultValue); //C#
 				}
-				else if (propertySchema.OneOf.Count > 0 && propertySchema.OneOf[0].Enum.Count > 0) // for string enum
+				else if (propertySchema.OneOf.Count > 0 && propertySchema.OneOf[0].Enum?.Count > 0) // for string enum
 				{
 					string[] enumMemberNames;
 					try
@@ -432,7 +437,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else
 				{
-					if (propertySchema.Enum.Count > 0) //for casual enum along with defaultValue
+					if (propertySchema.Enum?.Count > 0) //for casual enum along with defaultValue
 					{
 						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.IsNullable());
 					}
@@ -470,7 +475,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					}
 					else
 					{
-						if (TypeAliasDic.TryGet(propertySchema.Reference?.Id, out string aliasTypeName))
+						if (propertySchema is OpenApiSchemaReference { Reference.Id: { } aliasSchemaId }
+							&& TypeAliasDic.TryGet(aliasSchemaId, out string aliasTypeName))
 						{
 							arrayCodeTypeReference = new CodeTypeReference(aliasTypeName);
 							n = propertyName;
@@ -490,15 +496,17 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 					clientProperty = CreateProperty(arrayCodeTypeReference, n, defaultValue);
 				}
-				else if (propertySchema.Enum.Count == 0 && propertySchema.Reference != null && !isPrimitiveType) // for complex type
+				else if ((propertySchema.Enum == null || propertySchema.Enum.Count == 0)
+					&& propertySchema is OpenApiSchemaReference
+					&& !isPrimitiveType) // for complex type
 				{
 					CodeTypeReference complexCodeTypeReference = CreateComplexCodeTypeReference(propertySchema);
 					clientProperty = CreateProperty(complexCodeTypeReference, propertyName, defaultValue);
 				}
-				else if (propertySchema.Reference == null && propertySchema.Properties != null && propertySchema.Properties.Count > 0) // for casual type
+				else if (propertySchema is not OpenApiSchemaReference && propertySchema.Properties?.Count > 0) // for casual type
 				{
 					var casualTypeName = settings.PrefixWithTypeName ? currentTypeName + Renamer.RefinePropertyName(propertyName) : Renamer.RefinePropertyName(propertyName);
-					CodeTypeDeclaration found = FindCodeTypeDeclarationInNamespaces(casualTypeName, null); //It could happenen when generating sync and async functions in C#
+					CodeTypeDeclaration found = FindCodeTypeDeclarationInNamespaces(casualTypeName, null); //It could happen when generating sync and async functions in C#
 					if (found == null)
 					{
 						CodeTypeDeclaration casualTypeDeclaration = AddTypeToClassNamespace(casualTypeName, null);//stay with the namespace of the host class
@@ -512,10 +520,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				{
 					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string));
 					CodeTypeReference dicValueTypeRef;
-					if (propertySchema.AdditionalProperties.Properties.Count == 0 //not casual type
-						&& propertySchema.AdditionalProperties.Reference == null // not complex type
-						&& propertySchema.AdditionalProperties.Items == null // not casual array type
-						&& (propertySchema.AdditionalProperties.Type == null || propertySchema.AdditionalProperties.Type ==  JsonSchemaType.Object))
+					IOpenApiSchema valueSchema = propertySchema.AdditionalProperties;
+					if (valueSchema.Properties is not { Count: > 0 } //not casual type
+						&& valueSchema is not OpenApiSchemaReference // not complex type
+						&& valueSchema.Items == null // not casual array type
+						&& (valueSchema.Type & ~JsonSchemaType.Null) is null or JsonSchemaType.Object)
 					{
 						dicValueTypeRef = new CodeTypeReference(typeof(object));
 					}
@@ -527,7 +536,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference dicCtr = new(typeof(Dictionary<,>).FullName, dicKeyTypeRef, dicValueTypeRef); 
 					clientProperty = CreateProperty(dicCtr, propertyName, null);
 				}
-				else if (propertySchema.Enum.Count > 0 && primitivePropertyType == JsonSchemaType.String) // for string enum
+				else if (propertySchema.Enum?.Count > 0 && primitivePropertyType == JsonSchemaType.String) // for string enum
 				{
 					string[] enumMemberNames;
 					try
@@ -564,7 +573,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.IsNullable());
 					}
 				}
-				else if (propertySchema.Enum.Count == 0) // for primitive type
+				else if (propertySchema == null || propertySchema.Enum?.Count == 0) // for primitive type
 				{
 					Type simpleType;
 					bool isDateOnly = false;
@@ -605,7 +614,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference r = new(aliasTypeName);
 					clientProperty = CreateProperty(r, propertyName, defaultValue);
 				}
-				else if (propertySchema.Reference != null)
+				else if (propertySchema is OpenApiSchemaReference)
 				{
 					CodeTypeReference complexCodeTypeReference = CreateComplexCodeTypeReference(propertySchema);
 					clientProperty = CreateProperty(complexCodeTypeReference, propertyName, String.IsNullOrEmpty(defaultValue) ? null : complexCodeTypeReference.BaseType + "." + defaultValue);
@@ -780,10 +789,14 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		static void AddLinesAsSummaryDocComments(CodeCommentStatementCollection comments, IList<string> ss)
 		{
-			if (ss != null && ss.Count > 0 && comments != null)
+			if (ss is { Count: > 0 } && comments != null)
 			{
 				comments.Add(new CodeCommentStatement("<summary>", true));
-				ss.ForEach(s => comments.Add(new CodeCommentStatement(s, true)));
+				foreach (string s in ss)
+				{
+					comments.Add(new CodeCommentStatement(s, true));
+				}
+
 				comments.Add(new CodeCommentStatement("</summary>", true));
 			}
 		}
@@ -929,6 +942,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		protected override string[] GetStringsFromEnumList(IList<JsonNode> enumList)
 		{
+			if (enumList == null || enumList.Count == 0)
+			{
+				return Array.Empty<string>();
+			};
+
 			return enumList.Select(d =>
 			{
 				if (d is null || d.IsJsonNullSentinel())
@@ -956,9 +974,9 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					ss.Insert(0, typeComment);
 				}
 
-				if (memberSchema.Type == JsonSchemaType.Array && memberSchema.Items?.OneOf?.Count > 0)
+				if (memberSchema.Type?.HasFlag(JsonSchemaType.Array) == true && memberSchema.Items?.OneOf?.Count > 0)
 				{
-					var typeList = memberSchema.Items.OneOf.Select(d => d.Reference?.Id);
+					var typeList = memberSchema.Items.OneOf.Select(d => (d as OpenApiSchemaReference)?.Reference.Id);
 					var typeListText = string.Join(", ", typeList);
 					ss.Add("Array member types: " + typeListText);
 				}

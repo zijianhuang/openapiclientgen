@@ -264,9 +264,9 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					return Tuple.Create(new CodeTypeReference(typeRef), string.Empty);
 				}
 			}
-			else if (arrayItemsSchema.Reference != null) //array of custom type
+			else if (arrayItemsSchema is OpenApiSchemaReference) //array of custom type
 			{
-				string arrayTypeSchemaRefId = arrayItemsSchema.Reference.Id;
+				string arrayTypeSchemaRefId = arrayItemsSchema.GetRefId();
 				var arrayTypeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(arrayTypeSchemaRefId) : string.Empty;
 				var arrayTypeName = Renamer.RefineTypeName(arrayTypeSchemaRefId, arrayTypeNs, settings.DotsToNamespaces);
 				var arrayTypeWithNs = NameFunc.CombineNamespaceWithClassName(arrayTypeNs, arrayTypeName);
@@ -362,12 +362,12 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		public CodeTypeReference CreateComplexCodeTypeReference(IOpenApiSchema propertySchema)
 		{
-			string propertyTypeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(propertySchema.Reference.Id) : string.Empty;
-			string complexType = Renamer.RefineTypeName(propertySchema.Reference.Id, propertyTypeNs, settings.DotsToNamespaces);
+			string propertyTypeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(propertySchema.GetRefId()) : string.Empty;
+			string complexType = Renamer.RefineTypeName(propertySchema.GetRefId(), propertyTypeNs, settings.DotsToNamespaces);
 			var existingType = FindCodeTypeDeclarationInNamespaces(complexType, propertyTypeNs);
-			if (existingType == null && !RegisteredSchemaRefIdExists(propertySchema.Reference.Id)) // Referencing to a type not yet added to namespace
+			if (existingType == null && !RegisteredSchemaRefIdExists(propertySchema.GetRefId())) // Referencing to a type not yet added to namespace
 			{
-				AddTypeForRefIdIfNotExist(propertySchema.Reference.Id);
+				AddTypeForRefIdIfNotExist(propertySchema.GetRefId());
 			}
 
 			var typeWithNs = NameFunc.CombineNamespaceWithClassName(propertyTypeNs, complexType);
@@ -474,16 +474,16 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(schemaType?.ToString());
 			if (!schemaType.HasValue)
 			{
-				if (propertySchema.Reference != null)
+				if (propertySchema is OpenApiSchemaReference)
 				{
-					string propertyTypeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(propertySchema.Reference.Id) : string.Empty;
-					string propertyTypeName = Renamer.RefineTypeName(propertySchema.Reference.Id, propertyTypeNs, settings.DotsToNamespaces);
+					string propertyTypeNs = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(propertySchema.GetRefId()) : string.Empty;
+					string propertyTypeName = Renamer.RefineTypeName(propertySchema.GetRefId(), propertyTypeNs, settings.DotsToNamespaces);
 					string propertyTypeWithNs = NameFunc.CombineNamespaceWithClassName(propertyTypeNs, propertyTypeName);
 					return ComponentsHelper.TranslateTypeNameToClientTypeReference(propertyTypeWithNs);
 				}
 				else
 				{
-					if (propertySchema.Enum.Count > 0) //for casual enum
+					if (propertySchema.Enum?.Count > 0) //for casual enum
 					{
 						var r = GenerateCasualEnum(propertySchema, containerName, propertyName, settings.ClientNamespace);
 						return r.Item1;
@@ -502,12 +502,12 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					var r = CreateArrayCodeTypeReference(propertySchema, containerName, propertyName, null, null);
 					return r.Item1;
 				}
-				else if (propertySchema.Enum.Count == 0 && propertySchema.Reference != null && !isPrimitiveType) // for complex type
+				else if ((propertySchema.Enum == null || propertySchema.Enum.Count == 0) && propertySchema is OpenApiSchemaReference && !isPrimitiveType) // for complex type
 				{
 					CodeTypeReference complexCodeTypeReference = CreateComplexCodeTypeReference(propertySchema);
 					return complexCodeTypeReference;
 				}
-				else if (propertySchema.Reference == null && propertySchema.Properties != null && propertySchema.Properties.Count > 0) // for casual type
+				else if (propertySchema is not OpenApiSchemaReference && propertySchema.Properties != null && propertySchema.Properties.Count > 0) // for casual type
 				{
 					string casualTypeName = containerName + Renamer.RefinePropertyName(propertyName);
 					var found = FindCodeTypeDeclarationInNamespaces(casualTypeName, null); //It could happenen when generating sync and async functions in C#
@@ -525,7 +525,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference dicValueTypeRef = PropertySchemaToCodeTypeReference(propertySchema.AdditionalProperties, containerName, propertyName);
 					return new CodeTypeReference(typeof(Dictionary<,>).FullName, dicKeyTypeRef, dicValueTypeRef); //for client codes, Dictionary is better than IDictionary, no worry of different implementation of IDictionary
 				}
-				else if (propertySchema.Enum.Count == 0) // for primitive type
+				else if (propertySchema.Enum == null || propertySchema.Enum.Count == 0) // for primitive type
 				{
 					Type t = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString(), propertySchema.Format);
 					return new CodeTypeReference(t);
@@ -554,10 +554,10 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					}
 					else
 					{
-						if (propertySchema.Reference != null)
+						if (propertySchema is OpenApiSchemaReference)
 						{
-							AddTypeForRefIdIfNotExist(propertySchema.Reference.Id);
-							CodeTypeReference codeTypeReference = ComponentsHelper.TranslateTypeNameToClientTypeReference(Renamer.RefineTypeName(propertySchema.Reference.Id, ""));
+							AddTypeForRefIdIfNotExist(propertySchema.GetRefId());
+							CodeTypeReference codeTypeReference = ComponentsHelper.TranslateTypeNameToClientTypeReference(Renamer.RefineTypeName(propertySchema.GetRefId(), ""));
 							return codeTypeReference;
 						}
 						else
@@ -571,17 +571,17 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				{
 					return new CodeTypeReference(aliasTypeName);
 				}
-				else if (propertySchema.Reference != null)
+				else if (propertySchema is OpenApiSchemaReference)
 				{
 					CodeTypeReference complexCodeTypeReference = CreateComplexCodeTypeReference(propertySchema);
 					return complexCodeTypeReference;
 				}
 				else // for casual enum
 				{
-					if (propertySchema.Reference != null)
+					if (propertySchema is OpenApiSchemaReference)
 					{
-						AddTypeForRefIdIfNotExist(propertySchema.Reference.Id);
-						CodeTypeReference codeTypeReference = ComponentsHelper.TranslateTypeNameToClientTypeReference(Renamer.RefineTypeName(propertySchema.Reference.Id, ""));
+						AddTypeForRefIdIfNotExist(propertySchema.GetRefId());
+						CodeTypeReference codeTypeReference = ComponentsHelper.TranslateTypeNameToClientTypeReference(Renamer.RefineTypeName(propertySchema.GetRefId(), ""));
 						return codeTypeReference;
 					}
 					else
@@ -710,13 +710,13 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// </summary>
 		/// <param name="requestBodies"></param>
 		/// <returns></returns>
-		static KeyValuePair<string, OpenApiSchema>[] ExtractRequestBodiesOfApplicationJson(IDictionary<string, IOpenApiRequestBody> requestBodies)
+		static KeyValuePair<string, IOpenApiSchema>[] ExtractRequestBodiesOfApplicationJson(IDictionary<string, IOpenApiRequestBody> requestBodies)
 		{
 			var stronglyTypedBodies = requestBodies.Where(d =>
 			{
 				if (d.Value.Content.TryGetValue("application/json", out IOpenApiMediaType mediaTypeObject))
 				{
-					if (mediaTypeObject.Schema.Reference == null && (mediaTypeObject.Schema.Properties == null || mediaTypeObject.Schema.Properties.Count == 0))
+					if (mediaTypeObject.Schema is not OpenApiSchemaReference && (mediaTypeObject.Schema.Properties == null || mediaTypeObject.Schema.Properties.Count == 0))
 					{
 						return false;
 					}
@@ -729,9 +729,9 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 			});
 
-			IEnumerable<KeyValuePair<string, OpenApiSchema>> r = stronglyTypedBodies.Select(d =>
+			IEnumerable<KeyValuePair<string, IOpenApiSchema>> r = stronglyTypedBodies.Select(d =>
 			{
-				return new KeyValuePair<string, OpenApiSchema>(d.Key, d.Value.Content["application/json"].Schema);
+				return new KeyValuePair<string, IOpenApiSchema>(d.Key, d.Value.Content["application/json"].Schema);
 			});
 
 			return r.ToArray();

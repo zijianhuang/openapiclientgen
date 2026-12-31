@@ -5,11 +5,13 @@ using System.Text;
 
 namespace Fonlow.OpenApiClientGen.ClientTypes
 {
-	public static class SchemaNullable
+	public static class OpenApiSchemaExtensions
 	{
 		public static bool IsNullable(this IOpenApiSchema schema)
 		{
 			return (schema.Type.Value & JsonSchemaType.Null) == JsonSchemaType.Null;
 		}
+
+		public static string GetRefId(this IOpenApiSchema schema) => (schema as OpenApiSchemaReference)?.Reference.Id;
 	}
 }
