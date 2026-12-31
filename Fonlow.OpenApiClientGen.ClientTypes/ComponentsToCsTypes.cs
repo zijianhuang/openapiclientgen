@@ -114,7 +114,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
 					if (!type.HasValue && allOfBaseTypeSchemaList.Count > 0)
 					{
-						OpenApiSchema allOfRef = allOfBaseTypeSchemaList[0];
+						var allOfRef = allOfBaseTypeSchemaList[0];
 						if (allOfRef.Reference == null)
 						{
 							Trace.TraceWarning($"Not yet support Type {refId} having allOf[0] without Reference. Skipped.");
@@ -382,7 +382,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			CodeMemberField clientProperty;
 
-			if (String.IsNullOrEmpty(primitivePropertyType))
+			if (primitivePropertyType==null)
 			{
 				if (propertySchema.Reference != null)
 				{
@@ -918,7 +918,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 		}
 
-		protected override void AddValidationAttributes(OpenApiSchema fieldSchema, CodeMemberField memberField)
+		protected override void AddValidationAttributes(IOpenApiSchema fieldSchema, CodeMemberField memberField)
 		{
 			base.AddValidationAttributes(fieldSchema, memberField);
 
@@ -957,7 +957,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}).ToArray();
 		}
 
-		protected override void CreateMemberDocComment(string refId, OpenApiSchema memberSchema, CodeMemberField propertyField, OpenApiSchema modelSchema)
+		protected override void CreateMemberDocComment(string refId, IOpenApiSchema memberSchema, CodeMemberField propertyField, IOpenApiSchema modelSchema)
 		{
 			string typeComment = memberSchema.Description;
 			if (settings.DataAnnotationsToComments)

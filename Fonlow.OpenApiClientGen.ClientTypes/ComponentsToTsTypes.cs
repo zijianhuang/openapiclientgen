@@ -509,7 +509,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			return result;
 		}
 
-		protected override void CreateMemberDocComment(string refId, OpenApiSchema memberSchema, CodeMemberField propertyField, OpenApiSchema modelSchema)
+		protected override void CreateMemberDocComment(string refId, IOpenApiSchema memberSchema, CodeMemberField propertyField, IOpenApiSchema modelSchema)
 		{
 			string memberComment = memberSchema.Description;
 			if (!String.IsNullOrEmpty(memberComment))
@@ -524,7 +524,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (settings.DataAnnotationsToComments)
 			{
-				List<string> ss = ComponentsHelper.GetCommentsFromAnnotations(memberSchema, refId, modelSchema, true);
+				var ss = ComponentsHelper.GetCommentsFromAnnotations(memberSchema, refId, modelSchema, true);
 				if (!String.IsNullOrEmpty(memberComment))
 				{
 					ss.Insert(0, memberComment);

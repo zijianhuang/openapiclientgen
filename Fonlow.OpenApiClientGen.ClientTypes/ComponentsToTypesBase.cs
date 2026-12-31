@@ -386,7 +386,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		protected abstract void CreateTypeDocComment(string refId, IOpenApiSchema typeSchema, CodeTypeMember typeDeclaration);
 
-		protected abstract void CreateMemberDocComment(string refId, OpenApiSchema memberSchema, CodeMemberField propertyField, OpenApiSchema modelSchema);
+		protected abstract void CreateMemberDocComment(string refId, IOpenApiSchema memberSchema, CodeMemberField propertyField, IOpenApiSchema modelSchema);
 
 		/// <summary>
 		/// Find in ClientNamespace if ns is not defined, or in ClassNamespaces and ClientNamespace.
@@ -593,7 +593,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 		}
 
-		protected virtual void AddValidationAttributes(OpenApiSchema fieldSchema, CodeMemberField memberField)
+		protected virtual void AddValidationAttributes(IOpenApiSchema fieldSchema, CodeMemberField memberField)
 		{
 			if (fieldSchema.MinLength.HasValue && fieldSchema.MaxLength.HasValue)
 			{

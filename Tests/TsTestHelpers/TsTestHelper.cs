@@ -30,8 +30,7 @@ namespace Fonlow.OpenApiClientGen.TestHelpers
 
 		static OpenApiDocument ReadOpenApiDef(string filePath)
 		{
-			using FileStream stream = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
-			return new OpenApiStreamReader().Read(stream, out OpenApiDiagnostic diagnostic);
+			return OpenApiLoader.LoadAsync(filePath).Result;
 		}
 
 		/// <summary>
@@ -98,7 +97,8 @@ namespace Fonlow.OpenApiClientGen.TestHelpers
 					Directory.CreateDirectory(theFolder);
 				}
 				return Path.Combine(theFolder, fileName);
-			};
+			}
+			;
 
 			return null;
 		}
