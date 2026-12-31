@@ -181,6 +181,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		public void AddProperties(CodeTypeDeclaration typeDeclaration, IOpenApiSchema schema, string currentTypeName, string ns)
 		{
 			IEnumerable<KeyValuePair<string, IOpenApiSchema>> propertyList = settings.SortTypesMembersAndMethods ? schema.Properties.OrderBy(d => d.Key) : schema.Properties;
+			if (propertyList == null)
+			{
+				return;
+			}
+
 			foreach (KeyValuePair<string, IOpenApiSchema> p in propertyList)
 			{
 				AddProperty(p.Key, p.Value, typeDeclaration, schema, currentTypeName, ns);

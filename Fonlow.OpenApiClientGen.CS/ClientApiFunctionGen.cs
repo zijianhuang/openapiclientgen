@@ -277,7 +277,7 @@ namespace Fonlow.OpenApiClientGen.CS
 				new CodeSnippetExpression(uriText)));
 
 			clientMethod.Statements.Add(new CodeSnippetStatement(
-				ThreeTabs + $"using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.{nameof(httpMethod)}, requestUri);" //Get, Post
+				ThreeTabs + $"using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.{httpMethod.Method.ToPascalCase()}, requestUri);" //Get, Post
 			));
 
 			if (settings.HandleHttpRequestHeaders)
@@ -386,7 +386,7 @@ namespace Fonlow.OpenApiClientGen.CS
 			AddRequestUriWithQueryAssignmentStatement();
 
 			clientMethod.Statements.Add(new CodeSnippetStatement(
-				ThreeTabs + $"using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.{nameof(httpMethod)}, requestUri);"
+				ThreeTabs + $"using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.{httpMethod.Method.ToPascalCase()}, requestUri);"
 				));
 
 			if (requestBodyCodeTypeReference != null)

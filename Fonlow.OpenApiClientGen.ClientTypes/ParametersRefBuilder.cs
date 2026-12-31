@@ -20,7 +20,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		{
 			this.com2CodeDom = com2CodeDom;
 			this.actionName = actionName;
-			this.renamer = renamer;	
+			this.renamer = renamer;
 		}
 
 		readonly IComponentToCodeDom com2CodeDom;
@@ -29,29 +29,32 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		public ParameterDescription[] OpenApiParametersToParameterDescriptions(IList<IOpenApiParameter> ps)
 		{
-			return ps.Select(p =>
+			return ps.Select(p => GetParameterDescription(p))
+				.Where(k => k.ParameterDescriptor.ParameterBinder != ParameterBinder.None).ToArray();
+		}
+
+		ParameterDescription GetParameterDescription(IOpenApiParameter p)
+		{
+			var refinedName = renamer.RefineParameterName(p.Name);
+			var pt = p.Schema.Type?.ToString().ToLowerOrdinal();
+			var r = new ParameterDescription()
 			{
-				var refinedName = renamer.RefineParameterName(p.Name);
-				var r = new ParameterDescription()
+				Name = refinedName, //azure.com\apimanagement-apimapis has $ in query parameter
+				QName = p.Name,
+				Documentation = p.Description,
+				ParameterDescriptor = new ParameterDescriptor()
 				{
-					Name = refinedName, //azure.com\apimanagement-apimapis has $ in query parameter
-					QName = p.Name,
-					Documentation=p.Description,
-					ParameterDescriptor = new ParameterDescriptor()
-					{
-						IsRequired = p.Required,
-						ParameterName = p.Name, // what appear in the HTTP query name, for example: "?api-version=" + api_version
-						ParameterType = p.Schema == null ? typeof(string) : TypeRefHelper.PrimitiveSwaggerTypeToClrType(p.Schema.Type?.ToString().ToLowerOrdinal(), p.Schema.Format),
-						Schema=p.Schema, //p.Schema.Description is always null
-						ParameterBinder = ParameterLocationToParameterBinder(p.In),
-					},
+					IsRequired = p.Required,
+					ParameterName = p.Name, // what appear in the HTTP query name, for example: "?api-version=" + api_version
+					ParameterType = p.Schema == null ? typeof(string) : TypeRefHelper.PrimitiveSwaggerTypeToClrType(pt, p.Schema.Format),
+					Schema = p.Schema, //p.Schema.Description is always null
+					ParameterBinder = ParameterLocationToParameterBinder(p.In),
+				},
 
-					ParameterTypeReference = OpenApiParameterToCodeTypeReference(p) //if parameter is not simple type
-				};
+				ParameterTypeReference = OpenApiParameterToCodeTypeReference(p) //if parameter is not simple type
+			};
 
-				return r;
-			}
-			).Where(k => k.ParameterDescriptor.ParameterBinder != ParameterBinder.None).ToArray();
+			return r;
 		}
 
 		public CodeTypeReference OpenApiParameterToCodeTypeReference(IOpenApiParameter apiParameter)

@@ -23,7 +23,7 @@ public static class OpenApiLoader //Claude generated
 			await OpenApiDocument.LoadAsync(pathOrUrl, settings, ct);
 #pragma warning restore CA2007 // Consider calling ConfigureAwait on the awaited task
 
-		if (document is null || diagnostic?.Errors.Count > 0)
+		if (document is null)// || diagnostic?.Errors.Count > 0) ignore error for the time being. May show to the users later.
 		{
 			var errors = string.Join(Environment.NewLine,
 				diagnostic?.Errors.Select(e => $"{e.Pointer}: {e.Message}") ?? []);
