@@ -115,7 +115,10 @@ namespace Fonlow.CodeDom.Web.Ts
 				return;
 			}
 
-			AddBasicReferences();
+			if (paths.Count > 0)
+			{
+				AddBasicReferences();
+			}
 
 			string[] containerClassNames = GetContainerClassNames(paths);
 
