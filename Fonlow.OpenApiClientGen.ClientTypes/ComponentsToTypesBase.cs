@@ -215,15 +215,15 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		protected Tuple<CodeTypeReference, bool> CreateCodeTypeReferenceSchemaOf(IOpenApiSchema propertySchema, string currentTypeName, string propertyKey)
 		{
 			IOpenApiSchema refToType = null;
-			if (propertySchema.AllOf.Count > 0)
+			if (propertySchema.AllOf?.Count > 0)
 			{
 				refToType = propertySchema.AllOf[0];
 			}
-			else if (propertySchema.OneOf.Count > 0)
+			else if (propertySchema.OneOf?.Count > 0)
 			{
 				refToType = propertySchema.OneOf[0];
 			}
-			else if (propertySchema.AnyOf.Count > 0)
+			else if (propertySchema.AnyOf?.Count > 0)
 			{
 				refToType = propertySchema.AnyOf[0];
 			}
@@ -341,7 +341,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						return Tuple.Create(new CodeTypeReference(typeRef), string.Empty);
 					}
 				}
-				else if (arrayItemsSchema.OneOf.Count > 0) // array containing multiple types
+				else if (arrayItemsSchema.OneOf?.Count > 0) // array containing multiple types
 				{
 					return Tuple.Create(ComponentsHelper.CreateArrayOfCustomTypeReference(CreateTypeTextForArrayContainingMultipleTypes(arrayItemsSchema.OneOf), 1, settings), String.Empty);
 				}

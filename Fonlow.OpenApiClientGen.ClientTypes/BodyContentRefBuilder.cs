@@ -58,7 +58,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						return Tuple.Create(com2CodeDom.PropertySchemaToCodeTypeReference(content.Schema, actionName, httpMethod + "Body"), description, true);
 					}
 				}
-				else if (op.RequestBody.Content.Count > 0) // with content but not supported
+				else if (op.RequestBody.Content?.Count > 0) // with content but not supported
 				{
 					return Tuple.Create<CodeTypeReference, string, bool>(null, null, false);
 				}

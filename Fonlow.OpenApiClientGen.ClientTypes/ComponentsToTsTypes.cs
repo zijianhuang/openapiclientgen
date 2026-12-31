@@ -358,7 +358,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				{
 					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string));
 					CodeTypeReference dicValueTypeRef;
-					if (propertySchema.AdditionalProperties.Properties.Count == 0 //not casual type
+					if (propertySchema.AdditionalProperties.Properties?.Count == 0 //not casual type
 						&& propertySchema.AdditionalProperties is not OpenApiSchemaReference // not complex type
 						&& propertySchema.AdditionalProperties.Items == null // not casual array type
 						&& (propertySchema.AdditionalProperties.Type == null || propertySchema.AdditionalProperties.Type == JsonSchemaType.Object))
@@ -380,7 +380,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					clientProperty = CreatePropertyOfType(propertyName, simpleType, isRequired);
 					SetClientPropertyTypeInfo(clientProperty, false, false, simpleType);
 				}
-				else if (propertySchema.Enum.Count > 0 && primitivePropertyType == "string") // for string enum
+				else if (propertySchema.Enum?.Count > 0 && primitivePropertyType == "string") // for string enum
 				{
 					string[] enumMemberNames;
 					try

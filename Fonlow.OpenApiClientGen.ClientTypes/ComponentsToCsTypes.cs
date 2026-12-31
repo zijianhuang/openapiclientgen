@@ -112,7 +112,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				if (schema.Properties?.Count > 0 || allOfBaseTypeSchemaList?.Count > 1)
 				{
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
-					if (!type.HasValue && allOfBaseTypeSchemaList.Count > 0)
+					if (!type.HasValue && allOfBaseTypeSchemaList?.Count > 0)
 					{
 						if (allOfBaseTypeSchemaList[0] is not OpenApiSchemaReference { Reference.Id: { } baseSchemaId })
 						{
@@ -481,7 +481,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 							arrayCodeTypeReference = new CodeTypeReference(aliasTypeName);
 							n = propertyName;
 						}
-						else if (propertySchema.Items?.OneOf.Count > 0)
+						else if (propertySchema.Items?.OneOf?.Count > 0)
 						{
 							arrayCodeTypeReference = new CodeTypeReference("System.Object[]");
 							n = propertyName;
