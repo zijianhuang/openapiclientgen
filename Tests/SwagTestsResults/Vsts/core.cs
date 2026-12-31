@@ -1414,6 +1414,52 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Removes the avatar for the project.
+		/// Avatar_Remove_Project_Avatar {organization}/_apis/projects/{projectId}/avatar
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="projectId">The ID or name of the project.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task Avatar_Remove_Project_AvatarAsync(string organization, string projectId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/avatar&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Removes the avatar for the project.
+		/// Avatar_Remove_Project_Avatar {organization}/_apis/projects/{projectId}/avatar
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="projectId">The ID or name of the project.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public void Avatar_Remove_Project_Avatar(string organization, string projectId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/avatar&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Sets the avatar for the project.
 		/// Avatar_Set_Project_Avatar {organization}/_apis/projects/{projectId}/avatar
 		/// </summary>
@@ -1460,52 +1506,6 @@ namespace MyNS
 			requestSerializer.Serialize(requestWriter, requestBody);
 			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
 			httpRequestMessage.Content = content;
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Removes the avatar for the project.
-		/// Avatar_Remove_Project_Avatar {organization}/_apis/projects/{projectId}/avatar
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="projectId">The ID or name of the project.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task Avatar_Remove_Project_AvatarAsync(string organization, string projectId, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/avatar&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Removes the avatar for the project.
-		/// Avatar_Remove_Project_Avatar {organization}/_apis/projects/{projectId}/avatar
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="projectId">The ID or name of the project.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public void Avatar_Remove_Project_Avatar(string organization, string projectId, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/avatar&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
 			{
@@ -1566,66 +1566,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<ProjectProperty[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get a list of teams.
-		/// Teams_Get_Teams {organization}/_apis/projects/{projectId}/teams
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="mine">If true return all the teams requesting user is member, otherwise return all the teams user has read access.</param>
-		/// <param name="top">Maximum number of teams to return.</param>
-		/// <param name="skip">Number of teams to skip.</param>
-		/// <param name="expandIdentity">A value indicating whether or not to expand Identity information in the result WebApiTeam object.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<WebApiTeam[]> Teams_Get_TeamsAsync(string organization, string projectId, bool mine, int top, int skip, bool expandIdentity, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams&$mine="+mine+"&$top="+top+"&$skip="+skip+"&$expandIdentity="+expandIdentity+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<WebApiTeam[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get a list of teams.
-		/// Teams_Get_Teams {organization}/_apis/projects/{projectId}/teams
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="mine">If true return all the teams requesting user is member, otherwise return all the teams user has read access.</param>
-		/// <param name="top">Maximum number of teams to return.</param>
-		/// <param name="skip">Number of teams to skip.</param>
-		/// <param name="expandIdentity">A value indicating whether or not to expand Identity information in the result WebApiTeam object.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public WebApiTeam[] Teams_Get_Teams(string organization, string projectId, bool mine, int top, int skip, bool expandIdentity, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams&$mine="+mine+"&$top="+top+"&$skip="+skip+"&$expandIdentity="+expandIdentity+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<WebApiTeam[]>(jsonReader);
 			}
 			finally
 			{
@@ -1712,6 +1652,114 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Get a list of teams.
+		/// Teams_Get_Teams {organization}/_apis/projects/{projectId}/teams
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="mine">If true return all the teams requesting user is member, otherwise return all the teams user has read access.</param>
+		/// <param name="top">Maximum number of teams to return.</param>
+		/// <param name="skip">Number of teams to skip.</param>
+		/// <param name="expandIdentity">A value indicating whether or not to expand Identity information in the result WebApiTeam object.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<WebApiTeam[]> Teams_Get_TeamsAsync(string organization, string projectId, bool mine, int top, int skip, bool expandIdentity, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams&$mine="+mine+"&$top="+top+"&$skip="+skip+"&$expandIdentity="+expandIdentity+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<WebApiTeam[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get a list of teams.
+		/// Teams_Get_Teams {organization}/_apis/projects/{projectId}/teams
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="mine">If true return all the teams requesting user is member, otherwise return all the teams user has read access.</param>
+		/// <param name="top">Maximum number of teams to return.</param>
+		/// <param name="skip">Number of teams to skip.</param>
+		/// <param name="expandIdentity">A value indicating whether or not to expand Identity information in the result WebApiTeam object.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public WebApiTeam[] Teams_Get_Teams(string organization, string projectId, bool mine, int top, int skip, bool expandIdentity, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams&$mine="+mine+"&$top="+top+"&$skip="+skip+"&$expandIdentity="+expandIdentity+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<WebApiTeam[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a team.
+		/// Teams_Delete {organization}/_apis/projects/{projectId}/teams/{teamId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="projectId">The name or ID (GUID) of the team project containing the team to delete.</param>
+		/// <param name="teamId">The name or ID of the team to delete.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task Teams_DeleteAsync(string organization, string projectId, string teamId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams/"+ (teamId==null? "" : System.Uri.EscapeDataString(teamId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a team.
+		/// Teams_Delete {organization}/_apis/projects/{projectId}/teams/{teamId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="projectId">The name or ID (GUID) of the team project containing the team to delete.</param>
+		/// <param name="teamId">The name or ID of the team to delete.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public void Teams_Delete(string organization, string projectId, string teamId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams/"+ (teamId==null? "" : System.Uri.EscapeDataString(teamId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a specific team.
 		/// Teams_Get {organization}/_apis/projects/{projectId}/teams/{teamId}
 		/// </summary>
@@ -1762,54 +1810,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<WebApiTeam>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a team.
-		/// Teams_Delete {organization}/_apis/projects/{projectId}/teams/{teamId}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="projectId">The name or ID (GUID) of the team project containing the team to delete.</param>
-		/// <param name="teamId">The name or ID of the team to delete.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task Teams_DeleteAsync(string organization, string projectId, string teamId, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams/"+ (teamId==null? "" : System.Uri.EscapeDataString(teamId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a team.
-		/// Teams_Delete {organization}/_apis/projects/{projectId}/teams/{teamId}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="projectId">The name or ID (GUID) of the team project containing the team to delete.</param>
-		/// <param name="teamId">The name or ID of the team to delete.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.3' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public void Teams_Delete(string organization, string projectId, string teamId, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/teams/"+ (teamId==null? "" : System.Uri.EscapeDataString(teamId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

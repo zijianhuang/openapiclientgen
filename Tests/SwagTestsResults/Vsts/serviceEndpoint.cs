@@ -1625,70 +1625,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Update the service endpoints.
-		/// Endpoints_Update_Service_Endpoints {organization}/_apis/serviceendpoint/endpoints
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.4' to use this version of the api.</param>
-		/// <param name="requestBody">Names of the service endpoints to update.</param>
-		/// <returns>successful operation</returns>
-		public async Task<ServiceEndpoint[]> Endpoints_Update_Service_EndpointsAsync(string organization, string api_version, ServiceEndpoint[] requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<ServiceEndpoint[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update the service endpoints.
-		/// Endpoints_Update_Service_Endpoints {organization}/_apis/serviceendpoint/endpoints
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.4' to use this version of the api.</param>
-		/// <param name="requestBody">Names of the service endpoints to update.</param>
-		/// <returns>successful operation</returns>
-		public ServiceEndpoint[] Endpoints_Update_Service_Endpoints(string organization, string api_version, ServiceEndpoint[] requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<ServiceEndpoint[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Endpoints_Create {organization}/_apis/serviceendpoint/endpoints
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
@@ -1749,14 +1685,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Endpoints_Update_Service_Endpoint {organization}/_apis/serviceendpoint/endpoints/{endpointId}
+		/// Update the service endpoints.
+		/// Endpoints_Update_Service_Endpoints {organization}/_apis/serviceendpoint/endpoints
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.4' to use this version of the api.</param>
+		/// <param name="requestBody">Names of the service endpoints to update.</param>
 		/// <returns>successful operation</returns>
-		public async Task<ServiceEndpoint> Endpoints_Update_Service_EndpointAsync(string organization, string endpointId, string operation, string api_version, ServiceEndpoint requestBody)
+		public async Task<ServiceEndpoint[]> Endpoints_Update_Service_EndpointsAsync(string organization, string api_version, ServiceEndpoint[] requestBody)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints/"+ (endpointId==null? "" : System.Uri.EscapeDataString(endpointId))+"&operation=" + (operation==null? "" : System.Uri.EscapeDataString(operation))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			using var requestWriter = new System.IO.StringWriter();
 			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
@@ -1770,7 +1708,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<ServiceEndpoint>(jsonReader);
+				return serializer.Deserialize<ServiceEndpoint[]>(jsonReader);
 			}
 			finally
 			{
@@ -1779,14 +1717,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Endpoints_Update_Service_Endpoint {organization}/_apis/serviceendpoint/endpoints/{endpointId}
+		/// Update the service endpoints.
+		/// Endpoints_Update_Service_Endpoints {organization}/_apis/serviceendpoint/endpoints
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.4' to use this version of the api.</param>
+		/// <param name="requestBody">Names of the service endpoints to update.</param>
 		/// <returns>successful operation</returns>
-		public ServiceEndpoint Endpoints_Update_Service_Endpoint(string organization, string endpointId, string operation, string api_version, ServiceEndpoint requestBody)
+		public ServiceEndpoint[] Endpoints_Update_Service_Endpoints(string organization, string api_version, ServiceEndpoint[] requestBody)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints/"+ (endpointId==null? "" : System.Uri.EscapeDataString(endpointId))+"&operation=" + (operation==null? "" : System.Uri.EscapeDataString(operation))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			using var requestWriter = new System.IO.StringWriter();
 			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
@@ -1800,7 +1740,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<ServiceEndpoint>(jsonReader);
+				return serializer.Deserialize<ServiceEndpoint[]>(jsonReader);
 			}
 			finally
 			{
@@ -1895,6 +1835,66 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Endpoints_Update_Service_Endpoint {organization}/_apis/serviceendpoint/endpoints/{endpointId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.4' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<ServiceEndpoint> Endpoints_Update_Service_EndpointAsync(string organization, string endpointId, string operation, string api_version, ServiceEndpoint requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints/"+ (endpointId==null? "" : System.Uri.EscapeDataString(endpointId))+"&operation=" + (operation==null? "" : System.Uri.EscapeDataString(operation))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ServiceEndpoint>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Endpoints_Update_Service_Endpoint {organization}/_apis/serviceendpoint/endpoints/{endpointId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.4' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public ServiceEndpoint Endpoints_Update_Service_Endpoint(string organization, string endpointId, string operation, string api_version, ServiceEndpoint requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/serviceendpoint/endpoints/"+ (endpointId==null? "" : System.Uri.EscapeDataString(endpointId))+"&operation=" + (operation==null? "" : System.Uri.EscapeDataString(operation))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ServiceEndpoint>(jsonReader);
 			}
 			finally
 			{

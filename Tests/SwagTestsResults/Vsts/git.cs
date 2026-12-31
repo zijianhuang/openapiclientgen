@@ -5319,64 +5319,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Gets the refs favorites for a repo and an identity.
-		/// Refs_Favorites_List {organization}/{project}/_apis/git/favorites/refs
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">The id of the repository.</param>
-		/// <param name="identityId">The id of the identity whose favorites are to be retrieved. If null, the requesting identity is used.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitRefFavorite[]> Refs_Favorites_ListAsync(string organization, string project, string repositoryId, string identityId, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs&repositoryId=" + (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&identityId=" + (identityId==null? "" : System.Uri.EscapeDataString(identityId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRefFavorite[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Gets the refs favorites for a repo and an identity.
-		/// Refs_Favorites_List {organization}/{project}/_apis/git/favorites/refs
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">The id of the repository.</param>
-		/// <param name="identityId">The id of the identity whose favorites are to be retrieved. If null, the requesting identity is used.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitRefFavorite[] Refs_Favorites_List(string organization, string project, string repositoryId, string identityId, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs&repositoryId=" + (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&identityId=" + (identityId==null? "" : System.Uri.EscapeDataString(identityId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRefFavorite[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Creates a ref favorite
 		/// Refs_Favorites_Create {organization}/{project}/_apis/git/favorites/refs
 		/// </summary>
@@ -5443,17 +5385,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Gets the refs favorite for a favorite Id.
-		/// Refs_Favorites_Get {organization}/{project}/_apis/git/favorites/refs/{favoriteId}
+		/// Gets the refs favorites for a repo and an identity.
+		/// Refs_Favorites_List {organization}/{project}/_apis/git/favorites/refs
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="favoriteId">The Id of the requested ref favorite.</param>
+		/// <param name="repositoryId">The id of the repository.</param>
+		/// <param name="identityId">The id of the identity whose favorites are to be retrieved. If null, the requesting identity is used.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public async Task<GitRefFavorite> Refs_Favorites_GetAsync(string organization, string project, int favoriteId, string api_version)
+		public async Task<GitRefFavorite[]> Refs_Favorites_ListAsync(string organization, string project, string repositoryId, string identityId, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs/"+favoriteId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs&repositoryId=" + (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&identityId=" + (identityId==null? "" : System.Uri.EscapeDataString(identityId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -5462,7 +5405,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRefFavorite>(jsonReader);
+				return serializer.Deserialize<GitRefFavorite[]>(jsonReader);
 			}
 			finally
 			{
@@ -5471,17 +5414,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Gets the refs favorite for a favorite Id.
-		/// Refs_Favorites_Get {organization}/{project}/_apis/git/favorites/refs/{favoriteId}
+		/// Gets the refs favorites for a repo and an identity.
+		/// Refs_Favorites_List {organization}/{project}/_apis/git/favorites/refs
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="favoriteId">The Id of the requested ref favorite.</param>
+		/// <param name="repositoryId">The id of the repository.</param>
+		/// <param name="identityId">The id of the identity whose favorites are to be retrieved. If null, the requesting identity is used.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public GitRefFavorite Refs_Favorites_Get(string organization, string project, int favoriteId, string api_version)
+		public GitRefFavorite[] Refs_Favorites_List(string organization, string project, string repositoryId, string identityId, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs/"+favoriteId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs&repositoryId=" + (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&identityId=" + (identityId==null? "" : System.Uri.EscapeDataString(identityId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
@@ -5490,7 +5434,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRefFavorite>(jsonReader);
+				return serializer.Deserialize<GitRefFavorite[]>(jsonReader);
 			}
 			finally
 			{
@@ -5539,6 +5483,62 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Gets the refs favorite for a favorite Id.
+		/// Refs_Favorites_Get {organization}/{project}/_apis/git/favorites/refs/{favoriteId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="favoriteId">The Id of the requested ref favorite.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitRefFavorite> Refs_Favorites_GetAsync(string organization, string project, int favoriteId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs/"+favoriteId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitRefFavorite>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Gets the refs favorite for a favorite Id.
+		/// Refs_Favorites_Get {organization}/{project}/_apis/git/favorites/refs/{favoriteId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="favoriteId">The Id of the requested ref favorite.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitRefFavorite Refs_Favorites_Get(string organization, string project, int favoriteId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/favorites/refs/"+favoriteId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitRefFavorite>(jsonReader);
 			}
 			finally
 			{
@@ -5925,6 +5925,64 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Create a git repository in a team project.
+		/// Repositories_Create {organization}/{project}/_apis/git/repositories
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="sourceRef">[optional] Specify the source refs to use while creating a fork repo</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">Specify the repo name, team project and/or parent repository. Team project information can be omitted from gitRepositoryToCreate if the request is project-scoped (i.e., includes project Id).</param>
+		public async Task Repositories_CreateAsync(string organization, string project, string sourceRef, string api_version, GitRepositoryCreateOptions requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories&sourceRef=" + (sourceRef==null? "" : System.Uri.EscapeDataString(sourceRef))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a git repository in a team project.
+		/// Repositories_Create {organization}/{project}/_apis/git/repositories
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="sourceRef">[optional] Specify the source refs to use while creating a fork repo</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">Specify the repo name, team project and/or parent repository. Team project information can be omitted from gitRepositoryToCreate if the request is project-scoped (i.e., includes project Id).</param>
+		public void Repositories_Create(string organization, string project, string sourceRef, string api_version, GitRepositoryCreateOptions requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories&sourceRef=" + (sourceRef==null? "" : System.Uri.EscapeDataString(sourceRef))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve git repositories.
 		/// Repositories_List {organization}/{project}/_apis/git/repositories
 		/// </summary>
@@ -5985,23 +6043,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a git repository in a team project.
-		/// Repositories_Create {organization}/{project}/_apis/git/repositories
+		/// Delete a git repository
+		/// Repositories_Delete {organization}/{project}/_apis/git/repositories/{repositoryId}
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The ID of the repository.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="sourceRef">[optional] Specify the source refs to use while creating a fork repo</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">Specify the repo name, team project and/or parent repository. Team project information can be omitted from gitRepositoryToCreate if the request is project-scoped (i.e., includes project Id).</param>
-		public async Task Repositories_CreateAsync(string organization, string project, string sourceRef, string api_version, GitRepositoryCreateOptions requestBody)
+		/// <returns>successful operation</returns>
+		public async Task Repositories_DeleteAsync(string organization, string repositoryId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories&sourceRef=" + (sourceRef==null? "" : System.Uri.EscapeDataString(sourceRef))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -6014,23 +6067,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a git repository in a team project.
-		/// Repositories_Create {organization}/{project}/_apis/git/repositories
+		/// Delete a git repository
+		/// Repositories_Delete {organization}/{project}/_apis/git/repositories/{repositoryId}
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The ID of the repository.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="sourceRef">[optional] Specify the source refs to use while creating a fork repo</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">Specify the repo name, team project and/or parent repository. Team project information can be omitted from gitRepositoryToCreate if the request is project-scoped (i.e., includes project Id).</param>
-		public void Repositories_Create(string organization, string project, string sourceRef, string api_version, GitRepositoryCreateOptions requestBody)
+		/// <returns>successful operation</returns>
+		public void Repositories_Delete(string organization, string repositoryId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories&sourceRef=" + (sourceRef==null? "" : System.Uri.EscapeDataString(sourceRef))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
 			{
@@ -6091,54 +6139,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<GitRepository>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a git repository
-		/// Repositories_Delete {organization}/{project}/_apis/git/repositories/{repositoryId}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task Repositories_DeleteAsync(string organization, string repositoryId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a git repository
-		/// Repositories_Delete {organization}/{project}/_apis/git/repositories/{repositoryId}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public void Repositories_Delete(string organization, string repositoryId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6493,64 +6493,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve information about a cherry pick for a specific branch.
-		/// Cherry_Picks_Get_Cherry_Pick_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/cherryPicks
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">ID of the repository.</param>
-		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the cherry pick operation.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitCherryPick> Cherry_Picks_Get_Cherry_Pick_For_Ref_NameAsync(string organization, string project, string repositoryId, string refName, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/cherryPicks&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitCherryPick>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve information about a cherry pick for a specific branch.
-		/// Cherry_Picks_Get_Cherry_Pick_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/cherryPicks
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">ID of the repository.</param>
-		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the cherry pick operation.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitCherryPick Cherry_Picks_Get_Cherry_Pick_For_Ref_Name(string organization, string project, string repositoryId, string refName, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/cherryPicks&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitCherryPick>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Cherry pick a specific commit or commits that are associated to a pull request into a new branch.
 		/// Cherry_Picks_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/cherryPicks
 		/// </summary>
@@ -6601,6 +6543,64 @@ namespace MyNS
 			requestSerializer.Serialize(requestWriter, requestBody);
 			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
 			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitCherryPick>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve information about a cherry pick for a specific branch.
+		/// Cherry_Picks_Get_Cherry_Pick_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/cherryPicks
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="repositoryId">ID of the repository.</param>
+		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the cherry pick operation.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitCherryPick> Cherry_Picks_Get_Cherry_Pick_For_Ref_NameAsync(string organization, string project, string repositoryId, string refName, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/cherryPicks&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitCherryPick>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve information about a cherry pick for a specific branch.
+		/// Cherry_Picks_Get_Cherry_Pick_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/cherryPicks
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="repositoryId">ID of the repository.</param>
+		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the cherry pick operation.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitCherryPick Cherry_Picks_Get_Cherry_Pick_For_Ref_Name(string organization, string project, string repositoryId, string refName, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/cherryPicks&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
 			{
@@ -6861,70 +6861,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get statuses associated with the Git commit.
-		/// Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/commits/{commitId}/statuses
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="commitId">ID of the Git commit.</param>
-		/// <param name="repositoryId">ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="top">Optional. The number of statuses to retrieve. Default is 1000.</param>
-		/// <param name="skip">Optional. The number of statuses to ignore. Default is 0. For example, to retrieve results 101-150, set top to 50 and skip to 100.</param>
-		/// <param name="latestOnly">The flag indicates whether to get only latest statuses grouped by `Context.Name` and `Context.Genre`.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitStatus[]> Statuses_ListAsync(string organization, string commitId, string repositoryId, string project, int top, int skip, bool latestOnly, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/commits/"+ (commitId==null? "" : System.Uri.EscapeDataString(commitId))+"/statuses&top="+top+"&skip="+skip+"&latestOnly="+latestOnly+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitStatus[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get statuses associated with the Git commit.
-		/// Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/commits/{commitId}/statuses
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="commitId">ID of the Git commit.</param>
-		/// <param name="repositoryId">ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="top">Optional. The number of statuses to retrieve. Default is 1000.</param>
-		/// <param name="skip">Optional. The number of statuses to ignore. Default is 0. For example, to retrieve results 101-150, set top to 50 and skip to 100.</param>
-		/// <param name="latestOnly">The flag indicates whether to get only latest statuses grouped by `Context.Name` and `Context.Genre`.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitStatus[] Statuses_List(string organization, string commitId, string repositoryId, string project, int top, int skip, bool latestOnly, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/commits/"+ (commitId==null? "" : System.Uri.EscapeDataString(commitId))+"/statuses&top="+top+"&skip="+skip+"&latestOnly="+latestOnly+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitStatus[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create Git commit status.
 		/// Statuses_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/commits/{commitId}/statuses
 		/// </summary>
@@ -6987,6 +6923,70 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<GitStatus>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get statuses associated with the Git commit.
+		/// Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/commits/{commitId}/statuses
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="commitId">ID of the Git commit.</param>
+		/// <param name="repositoryId">ID of the repository.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="top">Optional. The number of statuses to retrieve. Default is 1000.</param>
+		/// <param name="skip">Optional. The number of statuses to ignore. Default is 0. For example, to retrieve results 101-150, set top to 50 and skip to 100.</param>
+		/// <param name="latestOnly">The flag indicates whether to get only latest statuses grouped by `Context.Name` and `Context.Genre`.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitStatus[]> Statuses_ListAsync(string organization, string commitId, string repositoryId, string project, int top, int skip, bool latestOnly, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/commits/"+ (commitId==null? "" : System.Uri.EscapeDataString(commitId))+"/statuses&top="+top+"&skip="+skip+"&latestOnly="+latestOnly+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitStatus[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get statuses associated with the Git commit.
+		/// Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/commits/{commitId}/statuses
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="commitId">ID of the Git commit.</param>
+		/// <param name="repositoryId">ID of the repository.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="top">Optional. The number of statuses to retrieve. Default is 1000.</param>
+		/// <param name="skip">Optional. The number of statuses to ignore. Default is 0. For example, to retrieve results 101-150, set top to 50 and skip to 100.</param>
+		/// <param name="latestOnly">The flag indicates whether to get only latest statuses grouped by `Context.Name` and `Context.Genre`.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitStatus[] Statuses_List(string organization, string commitId, string repositoryId, string project, int top, int skip, bool latestOnly, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/commits/"+ (commitId==null? "" : System.Uri.EscapeDataString(commitId))+"/statuses&top="+top+"&skip="+skip+"&latestOnly="+latestOnly+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitStatus[]>(jsonReader);
 			}
 			finally
 			{
@@ -7143,64 +7143,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve import requests for a repository.
-		/// Import_Requests_Query {organization}/{project}/_apis/git/repositories/{repositoryId}/importRequests
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">The name or ID of the repository.</param>
-		/// <param name="includeAbandoned">True to include abandoned import requests in the results.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitImportRequest[]> Import_Requests_QueryAsync(string organization, string project, string repositoryId, bool includeAbandoned, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/importRequests&includeAbandoned="+includeAbandoned+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitImportRequest[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve import requests for a repository.
-		/// Import_Requests_Query {organization}/{project}/_apis/git/repositories/{repositoryId}/importRequests
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">The name or ID of the repository.</param>
-		/// <param name="includeAbandoned">True to include abandoned import requests in the results.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitImportRequest[] Import_Requests_Query(string organization, string project, string repositoryId, bool includeAbandoned, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/importRequests&includeAbandoned="+includeAbandoned+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitImportRequest[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create an import request.
 		/// Import_Requests_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/importRequests
 		/// </summary>
@@ -7261,6 +7203,64 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<GitImportRequest>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve import requests for a repository.
+		/// Import_Requests_Query {organization}/{project}/_apis/git/repositories/{repositoryId}/importRequests
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="repositoryId">The name or ID of the repository.</param>
+		/// <param name="includeAbandoned">True to include abandoned import requests in the results.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitImportRequest[]> Import_Requests_QueryAsync(string organization, string project, string repositoryId, bool includeAbandoned, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/importRequests&includeAbandoned="+includeAbandoned+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitImportRequest[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve import requests for a repository.
+		/// Import_Requests_Query {organization}/{project}/_apis/git/repositories/{repositoryId}/importRequests
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="repositoryId">The name or ID of the repository.</param>
+		/// <param name="includeAbandoned">True to include abandoned import requests in the results.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitImportRequest[] Import_Requests_Query(string organization, string project, string repositoryId, bool includeAbandoned, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/importRequests&includeAbandoned="+includeAbandoned+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitImportRequest[]>(jsonReader);
 			}
 			finally
 			{
@@ -7613,6 +7613,76 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Create a pull request.
+		/// Pull_Requests_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pullrequests
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="supportsIterations">If true, subsequent pushes to the pull request will be individually reviewable. Set this to false for large pull requests for performance reasons if this functionality is not needed.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">The pull request to create.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitPullRequest> Pull_Requests_CreateAsync(string organization, string repositoryId, string project, bool supportsIterations, string api_version, GitPullRequest requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullrequests&supportsIterations="+supportsIterations+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitPullRequest>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a pull request.
+		/// Pull_Requests_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pullrequests
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="supportsIterations">If true, subsequent pushes to the pull request will be individually reviewable. Set this to false for large pull requests for performance reasons if this functionality is not needed.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">The pull request to create.</param>
+		/// <returns>successful operation</returns>
+		public GitPullRequest Pull_Requests_Create(string organization, string repositoryId, string project, bool supportsIterations, string api_version, GitPullRequest requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullrequests&supportsIterations="+supportsIterations+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitPullRequest>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve all pull requests matching a specified criteria.
 		/// Pull_Requests_Get_Pull_Requests {organization}/{project}/_apis/git/repositories/{repositoryId}/pullrequests
 		/// </summary>
@@ -7683,76 +7753,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<GitPullRequest[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create a pull request.
-		/// Pull_Requests_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pullrequests
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="supportsIterations">If true, subsequent pushes to the pull request will be individually reviewable. Set this to false for large pull requests for performance reasons if this functionality is not needed.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">The pull request to create.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitPullRequest> Pull_Requests_CreateAsync(string organization, string repositoryId, string project, bool supportsIterations, string api_version, GitPullRequest requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullrequests&supportsIterations="+supportsIterations+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequest>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create a pull request.
-		/// Pull_Requests_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pullrequests
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="supportsIterations">If true, subsequent pushes to the pull request will be individually reviewable. Set this to false for large pull requests for performance reasons if this functionality is not needed.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">The pull request to create.</param>
-		/// <returns>successful operation</returns>
-		public GitPullRequest Pull_Requests_Create(string organization, string repositoryId, string project, bool supportsIterations, string api_version, GitPullRequest requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullrequests&supportsIterations="+supportsIterations+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequest>(jsonReader);
 			}
 			finally
 			{
@@ -7979,58 +7979,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the file content of a pull request attachment.
-		/// Pull_Request_Attachments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/attachments/{fileName}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="fileName">The name of the attachment.</param>
-		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task Pull_Request_Attachments_GetAsync(string organization, string fileName, string repositoryId, int pullRequestId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/attachments/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get the file content of a pull request attachment.
-		/// Pull_Request_Attachments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/attachments/{fileName}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="fileName">The name of the attachment.</param>
-		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public void Pull_Request_Attachments_Get(string organization, string fileName, string repositoryId, int pullRequestId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/attachments/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Delete a pull request attachment.
 		/// Pull_Request_Attachments_Delete {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/attachments/{fileName}
 		/// </summary>
@@ -8071,6 +8019,58 @@ namespace MyNS
 		{
 			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/attachments/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get the file content of a pull request attachment.
+		/// Pull_Request_Attachments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/attachments/{fileName}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="fileName">The name of the attachment.</param>
+		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task Pull_Request_Attachments_GetAsync(string organization, string fileName, string repositoryId, int pullRequestId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/attachments/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get the file content of a pull request attachment.
+		/// Pull_Request_Attachments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/attachments/{fileName}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="fileName">The name of the attachment.</param>
+		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public void Pull_Request_Attachments_Get(string organization, string fileName, string repositoryId, int pullRequestId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/attachments/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
 			{
@@ -8395,66 +8395,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get all the statuses associated with a pull request iteration.
-		/// Pull_Request_Iteration_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="iterationId">ID of the pull request iteration.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitPullRequestStatus[]> Pull_Request_Iteration_Statuses_ListAsync(string organization, string repositoryId, int pullRequestId, int iterationId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get all the statuses associated with a pull request iteration.
-		/// Pull_Request_Iteration_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="iterationId">ID of the pull request iteration.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitPullRequestStatus[] Pull_Request_Iteration_Statuses_List(string organization, string repositoryId, int pullRequestId, int iterationId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create a pull request status on the iteration. This operation will have the same result as Create status on pull request with specified iteration ID in the request body.
 		/// 
 		/// The only required field for the status is `Context.Name` that uniquely identifies the status.
@@ -8535,20 +8475,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the specific pull request iteration status by ID. The status ID is unique within the pull request across all iterations.
-		/// Pull_Request_Iteration_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses/{statusId}
+		/// Get all the statuses associated with a pull request iteration.
+		/// Pull_Request_Iteration_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
 		/// <param name="iterationId">ID of the pull request iteration.</param>
-		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public async Task<GitPullRequestStatus> Pull_Request_Iteration_Statuses_GetAsync(string organization, string repositoryId, int pullRequestId, int iterationId, int statusId, string project, string api_version)
+		public async Task<GitPullRequestStatus[]> Pull_Request_Iteration_Statuses_ListAsync(string organization, string repositoryId, int pullRequestId, int iterationId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -8557,7 +8496,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
 			}
 			finally
 			{
@@ -8566,20 +8505,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the specific pull request iteration status by ID. The status ID is unique within the pull request across all iterations.
-		/// Pull_Request_Iteration_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses/{statusId}
+		/// Get all the statuses associated with a pull request iteration.
+		/// Pull_Request_Iteration_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
 		/// <param name="iterationId">ID of the pull request iteration.</param>
-		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public GitPullRequestStatus Pull_Request_Iteration_Statuses_Get(string organization, string repositoryId, int pullRequestId, int iterationId, int statusId, string project, string api_version)
+		public GitPullRequestStatus[] Pull_Request_Iteration_Statuses_List(string organization, string repositoryId, int pullRequestId, int iterationId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
@@ -8588,7 +8526,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
 			}
 			finally
 			{
@@ -8655,19 +8593,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get all the labels assigned to a pull request.
-		/// Pull_Request_Labels_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels
+		/// Get the specific pull request iteration status by ID. The status ID is unique within the pull request across all iterations.
+		/// Pull_Request_Iteration_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses/{statusId}
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="iterationId">ID of the pull request iteration.</param>
+		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="projectId">Project ID or project name.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public async Task<WebApiTagDefinition[]> Pull_Request_Labels_ListAsync(string organization, string repositoryId, int pullRequestId, string project, string projectId, string api_version)
+		public async Task<GitPullRequestStatus> Pull_Request_Iteration_Statuses_GetAsync(string organization, string repositoryId, int pullRequestId, int iterationId, int statusId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -8676,7 +8615,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<WebApiTagDefinition[]>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
 			}
 			finally
 			{
@@ -8685,19 +8624,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get all the labels assigned to a pull request.
-		/// Pull_Request_Labels_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels
+		/// Get the specific pull request iteration status by ID. The status ID is unique within the pull request across all iterations.
+		/// Pull_Request_Iteration_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/iterations/{iterationId}/statuses/{statusId}
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="iterationId">ID of the pull request iteration.</param>
+		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="projectId">Project ID or project name.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public WebApiTagDefinition[] Pull_Request_Labels_List(string organization, string repositoryId, int pullRequestId, string project, string projectId, string api_version)
+		public GitPullRequestStatus Pull_Request_Iteration_Statuses_Get(string organization, string repositoryId, int pullRequestId, int iterationId, int statusId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/iterations/"+iterationId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
@@ -8706,7 +8646,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<WebApiTagDefinition[]>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
 			}
 			finally
 			{
@@ -8787,20 +8727,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieves a single label that has been assigned to a pull request.
-		/// Pull_Request_Labels_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels/{labelIdOrName}
+		/// Get all the labels assigned to a pull request.
+		/// Pull_Request_Labels_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="labelIdOrName">The name or ID of the label requested.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="projectId">Project ID or project name.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public async Task<WebApiTagDefinition> Pull_Request_Labels_GetAsync(string organization, string repositoryId, int pullRequestId, string labelIdOrName, string project, string projectId, string api_version)
+		public async Task<WebApiTagDefinition[]> Pull_Request_Labels_ListAsync(string organization, string repositoryId, int pullRequestId, string project, string projectId, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels/"+ (labelIdOrName==null? "" : System.Uri.EscapeDataString(labelIdOrName))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -8809,7 +8748,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<WebApiTagDefinition>(jsonReader);
+				return serializer.Deserialize<WebApiTagDefinition[]>(jsonReader);
 			}
 			finally
 			{
@@ -8818,20 +8757,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieves a single label that has been assigned to a pull request.
-		/// Pull_Request_Labels_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels/{labelIdOrName}
+		/// Get all the labels assigned to a pull request.
+		/// Pull_Request_Labels_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="labelIdOrName">The name or ID of the label requested.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="projectId">Project ID or project name.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public WebApiTagDefinition Pull_Request_Labels_Get(string organization, string repositoryId, int pullRequestId, string labelIdOrName, string project, string projectId, string api_version)
+		public WebApiTagDefinition[] Pull_Request_Labels_List(string organization, string repositoryId, int pullRequestId, string project, string projectId, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels/"+ (labelIdOrName==null? "" : System.Uri.EscapeDataString(labelIdOrName))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
@@ -8840,7 +8778,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<WebApiTagDefinition>(jsonReader);
+				return serializer.Deserialize<WebApiTagDefinition[]>(jsonReader);
 			}
 			finally
 			{
@@ -8895,6 +8833,68 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieves a single label that has been assigned to a pull request.
+		/// Pull_Request_Labels_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels/{labelIdOrName}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="labelIdOrName">The name or ID of the label requested.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="projectId">Project ID or project name.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<WebApiTagDefinition> Pull_Request_Labels_GetAsync(string organization, string repositoryId, int pullRequestId, string labelIdOrName, string project, string projectId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels/"+ (labelIdOrName==null? "" : System.Uri.EscapeDataString(labelIdOrName))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<WebApiTagDefinition>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieves a single label that has been assigned to a pull request.
+		/// Pull_Request_Labels_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/labels/{labelIdOrName}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="labelIdOrName">The name or ID of the label requested.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="projectId">Project ID or project name.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public WebApiTagDefinition Pull_Request_Labels_Get(string organization, string repositoryId, int pullRequestId, string labelIdOrName, string project, string projectId, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/labels/"+ (labelIdOrName==null? "" : System.Uri.EscapeDataString(labelIdOrName))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<WebApiTagDefinition>(jsonReader);
 			}
 			finally
 			{
@@ -8961,19 +8961,25 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve the reviewers for a pull request
-		/// Pull_Request_Reviewers_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
+		/// Add reviewers to a pull request.
+		/// Pull_Request_Reviewers_Create_Pull_Request_Reviewers {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">Reviewers to add to the pull request.</param>
 		/// <returns>successful operation</returns>
-		public async Task<IdentityRefWithVote[]> Pull_Request_Reviewers_ListAsync(string organization, string repositoryId, int pullRequestId, string project, string api_version)
+		public async Task<IdentityRefWithVote[]> Pull_Request_Reviewers_Create_Pull_Request_ReviewersAsync(string organization, string repositoryId, int pullRequestId, string project, string api_version, IdentityRef[] requestBody)
 		{
 			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -8990,19 +8996,25 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve the reviewers for a pull request
-		/// Pull_Request_Reviewers_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
+		/// Add reviewers to a pull request.
+		/// Pull_Request_Reviewers_Create_Pull_Request_Reviewers {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">Reviewers to add to the pull request.</param>
 		/// <returns>successful operation</returns>
-		public IdentityRefWithVote[] Pull_Request_Reviewers_List(string organization, string repositoryId, int pullRequestId, string project, string api_version)
+		public IdentityRefWithVote[] Pull_Request_Reviewers_Create_Pull_Request_Reviewers(string organization, string repositoryId, int pullRequestId, string project, string api_version, IdentityRef[] requestBody)
 		{
 			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
 			{
@@ -9089,25 +9101,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Add reviewers to a pull request.
-		/// Pull_Request_Reviewers_Create_Pull_Request_Reviewers {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
+		/// Retrieve the reviewers for a pull request
+		/// Pull_Request_Reviewers_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">Reviewers to add to the pull request.</param>
 		/// <returns>successful operation</returns>
-		public async Task<IdentityRefWithVote[]> Pull_Request_Reviewers_Create_Pull_Request_ReviewersAsync(string organization, string repositoryId, int pullRequestId, string project, string api_version, IdentityRef[] requestBody)
+		public async Task<IdentityRefWithVote[]> Pull_Request_Reviewers_ListAsync(string organization, string repositoryId, int pullRequestId, string project, string api_version)
 		{
 			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -9124,25 +9130,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Add reviewers to a pull request.
-		/// Pull_Request_Reviewers_Create_Pull_Request_Reviewers {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
+		/// Retrieve the reviewers for a pull request
+		/// Pull_Request_Reviewers_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">Reviewers to add to the pull request.</param>
 		/// <returns>successful operation</returns>
-		public IdentityRefWithVote[] Pull_Request_Reviewers_Create_Pull_Request_Reviewers(string organization, string repositoryId, int pullRequestId, string project, string api_version, IdentityRef[] requestBody)
+		public IdentityRefWithVote[] Pull_Request_Reviewers_List(string organization, string repositoryId, int pullRequestId, string project, string api_version)
 		{
 			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
 			{
@@ -9213,66 +9213,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve information about a particular reviewer on a pull request
-		/// Pull_Request_Reviewers_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers/{reviewerId}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="reviewerId">ID of the reviewer.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<IdentityRefWithVote> Pull_Request_Reviewers_GetAsync(string organization, string repositoryId, int pullRequestId, string reviewerId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers/"+ (reviewerId==null? "" : System.Uri.EscapeDataString(reviewerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<IdentityRefWithVote>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve information about a particular reviewer on a pull request
-		/// Pull_Request_Reviewers_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers/{reviewerId}
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="reviewerId">ID of the reviewer.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public IdentityRefWithVote Pull_Request_Reviewers_Get(string organization, string repositoryId, int pullRequestId, string reviewerId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers/"+ (reviewerId==null? "" : System.Uri.EscapeDataString(reviewerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<IdentityRefWithVote>(jsonReader);
 			}
 			finally
 			{
@@ -9397,6 +9337,66 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve information about a particular reviewer on a pull request
+		/// Pull_Request_Reviewers_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers/{reviewerId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="reviewerId">ID of the reviewer.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<IdentityRefWithVote> Pull_Request_Reviewers_GetAsync(string organization, string repositoryId, int pullRequestId, string reviewerId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers/"+ (reviewerId==null? "" : System.Uri.EscapeDataString(reviewerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<IdentityRefWithVote>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve information about a particular reviewer on a pull request
+		/// Pull_Request_Reviewers_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/reviewers/{reviewerId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="reviewerId">ID of the reviewer.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public IdentityRefWithVote Pull_Request_Reviewers_Get(string organization, string repositoryId, int pullRequestId, string reviewerId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/reviewers/"+ (reviewerId==null? "" : System.Uri.EscapeDataString(reviewerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<IdentityRefWithVote>(jsonReader);
 			}
 			finally
 			{
@@ -9537,64 +9537,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get all the statuses associated with a pull request.
-		/// Pull_Request_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitPullRequestStatus[]> Pull_Request_Statuses_ListAsync(string organization, string repositoryId, int pullRequestId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get all the statuses associated with a pull request.
-		/// Pull_Request_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitPullRequestStatus[] Pull_Request_Statuses_List(string organization, string repositoryId, int pullRequestId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create a pull request status.
 		/// 
 		/// The only required field for the status is `Context.Name` that uniquely identifies the status.
@@ -9671,19 +9613,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the specific pull request status by ID. The status ID is unique within the pull request across all iterations.
-		/// Pull_Request_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses/{statusId}
+		/// Get all the statuses associated with a pull request.
+		/// Pull_Request_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public async Task<GitPullRequestStatus> Pull_Request_Statuses_GetAsync(string organization, string repositoryId, int pullRequestId, int statusId, string project, string api_version)
+		public async Task<GitPullRequestStatus[]> Pull_Request_Statuses_ListAsync(string organization, string repositoryId, int pullRequestId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -9692,7 +9633,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
 			}
 			finally
 			{
@@ -9701,19 +9642,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the specific pull request status by ID. The status ID is unique within the pull request across all iterations.
-		/// Pull_Request_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses/{statusId}
+		/// Get all the statuses associated with a pull request.
+		/// Pull_Request_Statuses_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public GitPullRequestStatus Pull_Request_Statuses_Get(string organization, string repositoryId, int pullRequestId, int statusId, string project, string api_version)
+		public GitPullRequestStatus[] Pull_Request_Statuses_List(string organization, string repositoryId, int pullRequestId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
@@ -9722,7 +9662,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus[]>(jsonReader);
 			}
 			finally
 			{
@@ -9787,20 +9727,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve all threads in a pull request.
-		/// Pull_Request_Threads_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads
+		/// Get the specific pull request status by ID. The status ID is unique within the pull request across all iterations.
+		/// Pull_Request_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses/{statusId}
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="iteration">If specified, thread positions will be tracked using this iteration as the right side of the diff.</param>
-		/// <param name="baseIteration">If specified, thread positions will be tracked using this iteration as the left side of the diff.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public async Task<GitPullRequestCommentThread[]> Pull_Request_Threads_ListAsync(string organization, string repositoryId, int pullRequestId, string project, int iteration, int baseIteration, string api_version)
+		public async Task<GitPullRequestStatus> Pull_Request_Statuses_GetAsync(string organization, string repositoryId, int pullRequestId, int statusId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads&$iteration="+iteration+"&$baseIteration="+baseIteration+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -9809,7 +9748,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestCommentThread[]>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
 			}
 			finally
 			{
@@ -9818,20 +9757,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve all threads in a pull request.
-		/// Pull_Request_Threads_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads
+		/// Get the specific pull request status by ID. The status ID is unique within the pull request across all iterations.
+		/// Pull_Request_Statuses_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/statuses/{statusId}
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="repositoryId">The repository ID of the pull request’s target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="statusId">ID of the pull request status.</param>
 		/// <param name="project">Project ID or project name</param>
-		/// <param name="iteration">If specified, thread positions will be tracked using this iteration as the right side of the diff.</param>
-		/// <param name="baseIteration">If specified, thread positions will be tracked using this iteration as the left side of the diff.</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public GitPullRequestCommentThread[] Pull_Request_Threads_List(string organization, string repositoryId, int pullRequestId, string project, int iteration, int baseIteration, string api_version)
+		public GitPullRequestStatus Pull_Request_Statuses_Get(string organization, string repositoryId, int pullRequestId, int statusId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads&$iteration="+iteration+"&$baseIteration="+baseIteration+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/statuses/"+statusId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
@@ -9840,7 +9778,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPullRequestCommentThread[]>(jsonReader);
+				return serializer.Deserialize<GitPullRequestStatus>(jsonReader);
 			}
 			finally
 			{
@@ -9911,6 +9849,68 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<GitPullRequestCommentThread>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve all threads in a pull request.
+		/// Pull_Request_Threads_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="iteration">If specified, thread positions will be tracked using this iteration as the right side of the diff.</param>
+		/// <param name="baseIteration">If specified, thread positions will be tracked using this iteration as the left side of the diff.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitPullRequestCommentThread[]> Pull_Request_Threads_ListAsync(string organization, string repositoryId, int pullRequestId, string project, int iteration, int baseIteration, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads&$iteration="+iteration+"&$baseIteration="+baseIteration+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitPullRequestCommentThread[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve all threads in a pull request.
+		/// Pull_Request_Threads_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="iteration">If specified, thread positions will be tracked using this iteration as the right side of the diff.</param>
+		/// <param name="baseIteration">If specified, thread positions will be tracked using this iteration as the left side of the diff.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitPullRequestCommentThread[] Pull_Request_Threads_List(string organization, string repositoryId, int pullRequestId, string project, int iteration, int baseIteration, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads&$iteration="+iteration+"&$baseIteration="+baseIteration+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitPullRequestCommentThread[]>(jsonReader);
 			}
 			finally
 			{
@@ -10055,66 +10055,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve all comments associated with a specific thread in a pull request.
-		/// Pull_Request_Thread_Comments_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="threadId">ID of the thread.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<Comment[]> Pull_Request_Thread_Comments_ListAsync(string organization, string repositoryId, int pullRequestId, int threadId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<Comment[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve all comments associated with a specific thread in a pull request.
-		/// Pull_Request_Thread_Comments_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="threadId">ID of the thread.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public Comment[] Pull_Request_Thread_Comments_List(string organization, string repositoryId, int pullRequestId, int threadId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<Comment[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create a comment on a specific thread in a pull request (up to 500 comments can be created per thread).
 		/// Pull_Request_Thread_Comments_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments
 		/// </summary>
@@ -10187,20 +10127,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve a comment associated with a specific thread in a pull request.
-		/// Pull_Request_Thread_Comments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}
+		/// Retrieve all comments associated with a specific thread in a pull request.
+		/// Pull_Request_Thread_Comments_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="threadId">ID of the thread that the desired comment is in.</param>
-		/// <param name="commentId">ID of the comment.</param>
+		/// <param name="threadId">ID of the thread.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public async Task<Comment> Pull_Request_Thread_Comments_GetAsync(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
+		public async Task<Comment[]> Pull_Request_Thread_Comments_ListAsync(string organization, string repositoryId, int pullRequestId, int threadId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -10209,7 +10148,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<Comment>(jsonReader);
+				return serializer.Deserialize<Comment[]>(jsonReader);
 			}
 			finally
 			{
@@ -10218,20 +10157,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve a comment associated with a specific thread in a pull request.
-		/// Pull_Request_Thread_Comments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}
+		/// Retrieve all comments associated with a specific thread in a pull request.
+		/// Pull_Request_Thread_Comments_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments
 		/// </summary>
 		/// <param name="organization">The name of the Azure DevOps organization.</param>
 		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
 		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="threadId">ID of the thread that the desired comment is in.</param>
-		/// <param name="commentId">ID of the comment.</param>
+		/// <param name="threadId">ID of the thread.</param>
 		/// <param name="project">Project ID or project name</param>
 		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
 		/// <returns>successful operation</returns>
-		public Comment Pull_Request_Thread_Comments_Get(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
+		public Comment[] Pull_Request_Thread_Comments_List(string organization, string repositoryId, int pullRequestId, int threadId, string project, string api_version)
 		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
@@ -10240,7 +10178,7 @@ namespace MyNS
 				var streamContent = responseMessage.Content.ReadAsStream();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<Comment>(jsonReader);
+				return serializer.Deserialize<Comment[]>(jsonReader);
 			}
 			finally
 			{
@@ -10295,6 +10233,68 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve a comment associated with a specific thread in a pull request.
+		/// Pull_Request_Thread_Comments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="threadId">ID of the thread that the desired comment is in.</param>
+		/// <param name="commentId">ID of the comment.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<Comment> Pull_Request_Thread_Comments_GetAsync(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Comment>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve a comment associated with a specific thread in a pull request.
+		/// Pull_Request_Thread_Comments_Get {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="threadId">ID of the thread that the desired comment is in.</param>
+		/// <param name="commentId">ID of the comment.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public Comment Pull_Request_Thread_Comments_Get(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Comment>(jsonReader);
 			}
 			finally
 			{
@@ -10369,68 +10369,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<Comment>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get likes for a comment.
-		/// Pull_Request_Comment_Likes_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}/likes
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="threadId">The ID of the thread that contains the comment.</param>
-		/// <param name="commentId">The ID of the comment.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<IdentityRef[]> Pull_Request_Comment_Likes_ListAsync(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"/likes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<IdentityRef[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Get likes for a comment.
-		/// Pull_Request_Comment_Likes_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}/likes
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
-		/// <param name="pullRequestId">ID of the pull request.</param>
-		/// <param name="threadId">The ID of the thread that contains the comment.</param>
-		/// <param name="commentId">The ID of the comment.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public IdentityRef[] Pull_Request_Comment_Likes_List(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"/likes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<IdentityRef[]>(jsonReader);
 			}
 			finally
 			{
@@ -10547,6 +10485,68 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Get likes for a comment.
+		/// Pull_Request_Comment_Likes_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}/likes
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="threadId">The ID of the thread that contains the comment.</param>
+		/// <param name="commentId">The ID of the comment.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<IdentityRef[]> Pull_Request_Comment_Likes_ListAsync(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"/likes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<IdentityRef[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get likes for a comment.
+		/// Pull_Request_Comment_Likes_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/threads/{threadId}/comments/{commentId}/likes
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The repository ID of the pull request's target branch.</param>
+		/// <param name="pullRequestId">ID of the pull request.</param>
+		/// <param name="threadId">The ID of the thread that contains the comment.</param>
+		/// <param name="commentId">The ID of the comment.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public IdentityRef[] Pull_Request_Comment_Likes_List(string organization, string repositoryId, int pullRequestId, int threadId, int commentId, string project, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pullRequests/"+pullRequestId+"/threads/"+threadId+"/comments/"+commentId+"/likes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<IdentityRef[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve a list of work items associated with a pull request.
 		/// Pull_Request_Work_Items_List {organization}/{project}/_apis/git/repositories/{repositoryId}/pullRequests/{pullRequestId}/workitems
 		/// </summary>
@@ -10597,6 +10597,72 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<ResourceRef[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Push changes to the repository.
+		/// Pushes_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pushes
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The name or ID of the repository.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.2' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitPush> Pushes_CreateAsync(string organization, string repositoryId, string project, string api_version, GitPush requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pushes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitPush>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Push changes to the repository.
+		/// Pushes_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pushes
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The name or ID of the repository.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.2' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitPush Pushes_Create(string organization, string repositoryId, string project, string api_version, GitPush requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pushes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitPush>(jsonReader);
 			}
 			finally
 			{
@@ -10669,72 +10735,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<GitPush[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Push changes to the repository.
-		/// Pushes_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pushes
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The name or ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.2' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitPush> Pushes_CreateAsync(string organization, string repositoryId, string project, string api_version, GitPush requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pushes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPush>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Push changes to the repository.
-		/// Pushes_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/pushes
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The name or ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.2' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitPush Pushes_Create(string organization, string repositoryId, string project, string api_version, GitPush requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/pushes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitPush>(jsonReader);
 			}
 			finally
 			{
@@ -10879,6 +10879,78 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Lock or Unlock a branch.
+		/// Refs_Update_Ref {organization}/{project}/_apis/git/repositories/{repositoryId}/refs
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The name or ID of the repository.</param>
+		/// <param name="filter">The name of the branch to lock/unlock</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="projectId">ID or name of the team project. Optional if specifying an ID for repository.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">The ref update action (lock/unlock) to perform</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitRef> Refs_Update_RefAsync(string organization, string repositoryId, string filter, string project, string projectId, string api_version, GitRefUpdate requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/refs&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitRef>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Lock or Unlock a branch.
+		/// Refs_Update_Ref {organization}/{project}/_apis/git/repositories/{repositoryId}/refs
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryId">The name or ID of the repository.</param>
+		/// <param name="filter">The name of the branch to lock/unlock</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="projectId">ID or name of the team project. Optional if specifying an ID for repository.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">The ref update action (lock/unlock) to perform</param>
+		/// <returns>successful operation</returns>
+		public GitRef Refs_Update_Ref(string organization, string repositoryId, string filter, string project, string projectId, string api_version, GitRefUpdate requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/refs&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitRef>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Creating, updating, or deleting refs(branches).
 		/// 
 		/// Updating a ref means making it point at a different commit than it used to. You must specify both the old and new commit to avoid race conditions.
@@ -10953,136 +11025,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Lock or Unlock a branch.
-		/// Refs_Update_Ref {organization}/{project}/_apis/git/repositories/{repositoryId}/refs
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The name or ID of the repository.</param>
-		/// <param name="filter">The name of the branch to lock/unlock</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="projectId">ID or name of the team project. Optional if specifying an ID for repository.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">The ref update action (lock/unlock) to perform</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitRef> Refs_Update_RefAsync(string organization, string repositoryId, string filter, string project, string projectId, string api_version, GitRefUpdate requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/refs&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRef>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Lock or Unlock a branch.
-		/// Refs_Update_Ref {organization}/{project}/_apis/git/repositories/{repositoryId}/refs
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryId">The name or ID of the repository.</param>
-		/// <param name="filter">The name of the branch to lock/unlock</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="projectId">ID or name of the team project. Optional if specifying an ID for repository.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">The ref update action (lock/unlock) to perform</param>
-		/// <returns>successful operation</returns>
-		public GitRef Refs_Update_Ref(string organization, string repositoryId, string filter, string project, string projectId, string api_version, GitRefUpdate requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/refs&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&projectId=" + (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRef>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve information about a revert operation for a specific branch.
-		/// Reverts_Get_Revert_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/reverts
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">ID of the repository.</param>
-		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the revert operation.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitRevert> Reverts_Get_Revert_For_Ref_NameAsync(string organization, string project, string repositoryId, string refName, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/reverts&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRevert>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve information about a revert operation for a specific branch.
-		/// Reverts_Get_Revert_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/reverts
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="repositoryId">ID of the repository.</param>
-		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the revert operation.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitRevert Reverts_Get_Revert_For_Ref_Name(string organization, string project, string repositoryId, string refName, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/reverts&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitRevert>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Starts the operation to create a new branch which reverts changes introduced by either a specific commit or commits that are associated to a pull request.
 		/// Reverts_Create {organization}/{project}/_apis/git/repositories/{repositoryId}/reverts
 		/// </summary>
@@ -11133,6 +11075,64 @@ namespace MyNS
 			requestSerializer.Serialize(requestWriter, requestBody);
 			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
 			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitRevert>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve information about a revert operation for a specific branch.
+		/// Reverts_Get_Revert_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/reverts
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="repositoryId">ID of the repository.</param>
+		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the revert operation.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitRevert> Reverts_Get_Revert_For_Ref_NameAsync(string organization, string project, string repositoryId, string refName, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/reverts&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitRevert>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve information about a revert operation for a specific branch.
+		/// Reverts_Get_Revert_For_Ref_Name {organization}/{project}/_apis/git/repositories/{repositoryId}/reverts
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="repositoryId">ID of the repository.</param>
+		/// <param name="refName">The GitAsyncRefOperationParameters generatedRefName used for the revert operation.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitRevert Reverts_Get_Revert_For_Ref_Name(string organization, string project, string repositoryId, string refName, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryId==null? "" : System.Uri.EscapeDataString(repositoryId))+"/reverts&refName=" + (refName==null? "" : System.Uri.EscapeDataString(refName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
 			try
 			{
@@ -11519,66 +11519,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve all requested fork sync operations on this repository.
-		/// Forks_Get_Fork_Sync_Requests {organization}/{project}/_apis/git/repositories/{repositoryNameOrId}/forkSyncRequests
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryNameOrId">The name or ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="includeAbandoned">True to include abandoned requests.</param>
-		/// <param name="includeLinks">True to include links.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<GitForkSyncRequest[]> Forks_Get_Fork_Sync_RequestsAsync(string organization, string repositoryNameOrId, string project, bool includeAbandoned, bool includeLinks, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryNameOrId==null? "" : System.Uri.EscapeDataString(repositoryNameOrId))+"/forkSyncRequests&includeAbandoned="+includeAbandoned+"&includeLinks="+includeLinks+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitForkSyncRequest[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Retrieve all requested fork sync operations on this repository.
-		/// Forks_Get_Fork_Sync_Requests {organization}/{project}/_apis/git/repositories/{repositoryNameOrId}/forkSyncRequests
-		/// </summary>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="repositoryNameOrId">The name or ID of the repository.</param>
-		/// <param name="project">Project ID or project name</param>
-		/// <param name="includeAbandoned">True to include abandoned requests.</param>
-		/// <param name="includeLinks">True to include links.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public GitForkSyncRequest[] Forks_Get_Fork_Sync_Requests(string organization, string repositoryNameOrId, string project, bool includeAbandoned, bool includeLinks, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryNameOrId==null? "" : System.Uri.EscapeDataString(repositoryNameOrId))+"/forkSyncRequests&includeAbandoned="+includeAbandoned+"&includeLinks="+includeLinks+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<GitForkSyncRequest[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Request that another repository's refs be fetched into this one. It syncs two existing forks. To create a fork, please see the <a href="https://docs.microsoft.com/en-us/rest/api/vsts/git/repositories/create?view=azure-devops-rest-5.1"> repositories endpoint</a>
 		/// Forks_Create_fork_sync_request {organization}/{project}/_apis/git/repositories/{repositoryNameOrId}/forkSyncRequests
 		/// </summary>
@@ -11641,6 +11581,66 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<GitForkSyncRequest>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve all requested fork sync operations on this repository.
+		/// Forks_Get_Fork_Sync_Requests {organization}/{project}/_apis/git/repositories/{repositoryNameOrId}/forkSyncRequests
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryNameOrId">The name or ID of the repository.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="includeAbandoned">True to include abandoned requests.</param>
+		/// <param name="includeLinks">True to include links.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<GitForkSyncRequest[]> Forks_Get_Fork_Sync_RequestsAsync(string organization, string repositoryNameOrId, string project, bool includeAbandoned, bool includeLinks, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryNameOrId==null? "" : System.Uri.EscapeDataString(repositoryNameOrId))+"/forkSyncRequests&includeAbandoned="+includeAbandoned+"&includeLinks="+includeLinks+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitForkSyncRequest[]>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve all requested fork sync operations on this repository.
+		/// Forks_Get_Fork_Sync_Requests {organization}/{project}/_apis/git/repositories/{repositoryNameOrId}/forkSyncRequests
+		/// </summary>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="repositoryNameOrId">The name or ID of the repository.</param>
+		/// <param name="project">Project ID or project name</param>
+		/// <param name="includeAbandoned">True to include abandoned requests.</param>
+		/// <param name="includeLinks">True to include links.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public GitForkSyncRequest[] Forks_Get_Fork_Sync_Requests(string organization, string repositoryNameOrId, string project, bool includeAbandoned, bool includeLinks, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/_apis/git/repositories/"+ (repositoryNameOrId==null? "" : System.Uri.EscapeDataString(repositoryNameOrId))+"/forkSyncRequests&includeAbandoned="+includeAbandoned+"&includeLinks="+includeLinks+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GitForkSyncRequest[]>(jsonReader);
 			}
 			finally
 			{

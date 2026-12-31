@@ -316,6 +316,64 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Remove the specified ACEs from the ACL belonging to the specified token.
+		/// Access_Control_Entries_Remove_Access_Control_Entries {organization}/_apis/accesscontrolentries/{securityNamespaceId}
+		/// </summary>
+		/// <param name="securityNamespaceId">Security namespace identifier.</param>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="token">The token whose ACL should be modified.</param>
+		/// <param name="descriptors">String containing a list of identity descriptors separated by ',' whose entries should be removed.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public async Task<bool> Access_Control_Entries_Remove_Access_Control_EntriesAsync(string securityNamespaceId, string organization, string token, string descriptors, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrolentries/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&token=" + (token==null? "" : System.Uri.EscapeDataString(token))+"&descriptors=" + (descriptors==null? "" : System.Uri.EscapeDataString(descriptors))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<bool>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Remove the specified ACEs from the ACL belonging to the specified token.
+		/// Access_Control_Entries_Remove_Access_Control_Entries {organization}/_apis/accesscontrolentries/{securityNamespaceId}
+		/// </summary>
+		/// <param name="securityNamespaceId">Security namespace identifier.</param>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="token">The token whose ACL should be modified.</param>
+		/// <param name="descriptors">String containing a list of identity descriptors separated by ',' whose entries should be removed.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <returns>successful operation</returns>
+		public bool Access_Control_Entries_Remove_Access_Control_Entries(string securityNamespaceId, string organization, string token, string descriptors, string api_version)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrolentries/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&token=" + (token==null? "" : System.Uri.EscapeDataString(token))+"&descriptors=" + (descriptors==null? "" : System.Uri.EscapeDataString(descriptors))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = responseMessage.Content.ReadAsStream();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<bool>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Add or update ACEs in the ACL for the provided token. The request body contains the target token, a list of [ACEs](https://docs.microsoft.com/en-us/rest/api/azure/devops/security/access%20control%20entries/set%20access%20control%20entries?#accesscontrolentry) and a optional merge parameter. In the case of a collision (by identity descriptor) with an existing ACE in the ACL, the "merge" parameter determines the behavior. If set, the existing ACE has its allow and deny merged with the incoming ACE's allow and deny. If unset, the existing ACE is displaced.
 		/// Access_Control_Entries_Set_Access_Control_Entries {organization}/_apis/accesscontrolentries/{securityNamespaceId}
 		/// </summary>
@@ -372,64 +430,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<AccessControlEntry[]>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove the specified ACEs from the ACL belonging to the specified token.
-		/// Access_Control_Entries_Remove_Access_Control_Entries {organization}/_apis/accesscontrolentries/{securityNamespaceId}
-		/// </summary>
-		/// <param name="securityNamespaceId">Security namespace identifier.</param>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="token">The token whose ACL should be modified.</param>
-		/// <param name="descriptors">String containing a list of identity descriptors separated by ',' whose entries should be removed.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public async Task<bool> Access_Control_Entries_Remove_Access_Control_EntriesAsync(string securityNamespaceId, string organization, string token, string descriptors, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrolentries/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&token=" + (token==null? "" : System.Uri.EscapeDataString(token))+"&descriptors=" + (descriptors==null? "" : System.Uri.EscapeDataString(descriptors))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<bool>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove the specified ACEs from the ACL belonging to the specified token.
-		/// Access_Control_Entries_Remove_Access_Control_Entries {organization}/_apis/accesscontrolentries/{securityNamespaceId}
-		/// </summary>
-		/// <param name="securityNamespaceId">Security namespace identifier.</param>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="token">The token whose ACL should be modified.</param>
-		/// <param name="descriptors">String containing a list of identity descriptors separated by ',' whose entries should be removed.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <returns>successful operation</returns>
-		public bool Access_Control_Entries_Remove_Access_Control_Entries(string securityNamespaceId, string organization, string token, string descriptors, string api_version)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrolentries/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&token=" + (token==null? "" : System.Uri.EscapeDataString(token))+"&descriptors=" + (descriptors==null? "" : System.Uri.EscapeDataString(descriptors))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = responseMessage.Content.ReadAsStream();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<bool>(jsonReader);
 			}
 			finally
 			{
@@ -500,64 +500,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update one or more access control lists. All data that currently exists for the ACLs supplied will be overwritten.
-		/// Access_Control_Lists_Set_Access_Control_Lists {organization}/_apis/accesscontrollists/{securityNamespaceId}
-		/// </summary>
-		/// <param name="securityNamespaceId">Security namespace identifier.</param>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">A list of ACLs to create or update.</param>
-		/// <returns>successful operation</returns>
-		public async Task Access_Control_Lists_Set_Access_Control_ListsAsync(string securityNamespaceId, string organization, string api_version, VssJsonCollectionWrapper requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrollists/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create or update one or more access control lists. All data that currently exists for the ACLs supplied will be overwritten.
-		/// Access_Control_Lists_Set_Access_Control_Lists {organization}/_apis/accesscontrollists/{securityNamespaceId}
-		/// </summary>
-		/// <param name="securityNamespaceId">Security namespace identifier.</param>
-		/// <param name="organization">The name of the Azure DevOps organization.</param>
-		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
-		/// <param name="requestBody">A list of ACLs to create or update.</param>
-		/// <returns>successful operation</returns>
-		public void Access_Control_Lists_Set_Access_Control_Lists(string securityNamespaceId, string organization, string api_version, VssJsonCollectionWrapper requestBody)
-		{
-			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrollists/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			using var requestWriter = new System.IO.StringWriter();
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Remove access control lists under the specfied security namespace.
 		/// Access_Control_Lists_Remove_Access_Control_Lists {organization}/_apis/accesscontrollists/{securityNamespaceId}
 		/// </summary>
@@ -608,6 +550,64 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<bool>(jsonReader);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or update one or more access control lists. All data that currently exists for the ACLs supplied will be overwritten.
+		/// Access_Control_Lists_Set_Access_Control_Lists {organization}/_apis/accesscontrollists/{securityNamespaceId}
+		/// </summary>
+		/// <param name="securityNamespaceId">Security namespace identifier.</param>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">A list of ACLs to create or update.</param>
+		/// <returns>successful operation</returns>
+		public async Task Access_Control_Lists_Set_Access_Control_ListsAsync(string securityNamespaceId, string organization, string api_version, VssJsonCollectionWrapper requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrollists/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or update one or more access control lists. All data that currently exists for the ACLs supplied will be overwritten.
+		/// Access_Control_Lists_Set_Access_Control_Lists {organization}/_apis/accesscontrollists/{securityNamespaceId}
+		/// </summary>
+		/// <param name="securityNamespaceId">Security namespace identifier.</param>
+		/// <param name="organization">The name of the Azure DevOps organization.</param>
+		/// <param name="api_version">Version of the API to use.  This should be set to '6.0-preview.1' to use this version of the api.</param>
+		/// <param name="requestBody">A list of ACLs to create or update.</param>
+		/// <returns>successful operation</returns>
+		public void Access_Control_Lists_Set_Access_Control_Lists(string securityNamespaceId, string organization, string api_version, VssJsonCollectionWrapper requestBody)
+		{
+			var requestUri = ""+ (organization==null? "" : System.Uri.EscapeDataString(organization))+"/_apis/accesscontrollists/"+ (securityNamespaceId==null? "" : System.Uri.EscapeDataString(securityNamespaceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var requestWriter = new System.IO.StringWriter();
+			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+			requestSerializer.Serialize(requestWriter, requestBody);
+			var content = new System.Net.Http.StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+			httpRequestMessage.Content = content;
+			var responseMessage = httpClient.SendAsync(httpRequestMessage).Result;
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
