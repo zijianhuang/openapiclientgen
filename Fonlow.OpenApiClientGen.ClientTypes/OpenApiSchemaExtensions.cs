@@ -18,5 +18,21 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		}
 
 		public static string GetRefId(this IOpenApiSchema schema) => (schema as OpenApiSchemaReference)?.Reference.Id;
+
+		public static string GetJsonSchemaTypeString(this JsonSchemaType jt)
+		{
+			var text = jt.ToString();
+			return text.Replace("Null, ", String.Empty);
+		}
+
+		public static string GetJsonSchemaTypeString(this Nullable<JsonSchemaType> jt)
+		{
+			if (!jt.HasValue)
+			{
+				return String.Empty;
+			}
+
+			return GetJsonSchemaTypeString(jt.Value);
+		}
 	}
 }

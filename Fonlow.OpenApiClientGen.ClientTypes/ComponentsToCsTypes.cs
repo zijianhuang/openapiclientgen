@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Fonlow.OpenApiClientGen.ClientTypes;
 
 namespace Fonlow.OpenApiClientGen.ClientTypes
 {
@@ -98,7 +99,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			var type = schema.Type;
 			IList<IOpenApiSchema> allOfBaseTypeSchemaList = schema.AllOf; //maybe empty
 			IList<JsonNode> enumTypeList = schema.Enum; //maybe empty
-			bool isForClass = enumTypeList ==null || enumTypeList.Count == 0;
+			bool isForClass = enumTypeList == null || enumTypeList.Count == 0;
 			CodeTypeDeclaration typeDeclaration = null;
 
 			CodeTypeDeclaration existingType = ComponentsHelper.FindTypeDeclarationInNamespaces(codeCompileUnit.Namespaces, currentTypeName, ns);
@@ -201,7 +202,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						Trace.TraceInformation($"TypeAliasDic.Add({refId}, {typeNameX})");
 					}
 				}
-				else if (type.HasValue && type !=  JsonSchemaType.Object)
+				else if (type.HasValue && type != JsonSchemaType.Object)
 				{
 					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.ToString().ToLowerOrdinal(), null);
 					TypeAliasDic.Add(refId, clrType.FullName);
@@ -276,7 +277,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		public override void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<JsonNode> enumTypeList)
 		{
-			if (enumTypeList==null){
+			if (enumTypeList == null)
+			{
 				return;
 			}
 
@@ -374,7 +376,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			bool propertyNameAdjusted = propertyName != refId;
 
 			var primitivePropertyType = propertySchema.Type;
-			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType?.ToString().ToLowerOrdinal());
+			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType.GetJsonSchemaTypeString().ToLowerOrdinal());
 			bool isRequired = schema.Required != null && schema.Required.Contains(refId); //compare with the original key
 			string defaultValue = GetDefaultValue(propertySchema);
 			if (!string.IsNullOrEmpty(defaultValue) && settings.SpecialTokens != null) // for open ai and alike, with something like <|endoftext|>
@@ -387,7 +389,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			CodeMemberField clientProperty;
 
-			if (primitivePropertyType==null)
+			if (primitivePropertyType == null)
 			{
 				if (propertySchema is OpenApiSchemaReference { Reference.Id: { } propertySchemaId })
 				{
@@ -445,7 +447,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					{
 						Tuple<CodeTypeReference, bool> r = CreateCodeTypeReferenceSchemaOf(propertySchema, currentTypeName, refId);
 						bool isClass = r.Item2;
-						if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.IsNullable()) && !isClass) 
+						if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.IsNullable()) && !isClass)
 						{
 							clientProperty = CreateNullableProperty(r.Item1, propertyName);
 						}
@@ -462,7 +464,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 			else
 			{
-				if (primitivePropertyType ==  JsonSchemaType.Array) // for array property
+				if ((primitivePropertyType & JsonSchemaType.Array) == JsonSchemaType.Array) // for array property
 				{
 					CodeTypeReference arrayCodeTypeReference;
 					var foundCodeTypeDeclaration = FindCodeTypeDeclarationInNamespaces(currentTypeName, ns);
@@ -516,7 +518,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference ctr = TypeRefHelper.TranslateToClientTypeReference(casualTypeName);
 					clientProperty = CreateProperty(ctr, propertyName, defaultValue);
 				}
-				else if (primitivePropertyType == JsonSchemaType.Object && propertySchema.AdditionalProperties != null) // for dictionary
+				else if ((primitivePropertyType & JsonSchemaType.Object) == JsonSchemaType.Object && propertySchema.AdditionalProperties != null) // for dictionary
 				{
 					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string));
 					CodeTypeReference dicValueTypeRef;
@@ -533,7 +535,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						dicValueTypeRef = PropertySchemaToCodeTypeReference(propertySchema.AdditionalProperties, typeDeclaration.Name, propertyName);
 					}
 
-					CodeTypeReference dicCtr = new(typeof(Dictionary<,>).FullName, dicKeyTypeRef, dicValueTypeRef); 
+					CodeTypeReference dicCtr = new(typeof(Dictionary<,>).FullName, dicKeyTypeRef, dicValueTypeRef);
 					clientProperty = CreateProperty(dicCtr, propertyName, null);
 				}
 				else if (propertySchema.Enum?.Count > 0 && primitivePropertyType == JsonSchemaType.String) // for string enum
@@ -588,7 +590,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					}
 					else
 					{
-						simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType.ToString().ToLowerOrdinal(), propertySchema.Format);
+						simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType.GetJsonSchemaTypeString().ToLowerOrdinal(), propertySchema.Format);
 					}
 
 					if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.IsNullable()) && !simpleType.IsClass) //C#
@@ -609,7 +611,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						clientProperty.CustomAttributes.Add(new CodeAttributeDeclaration("System.ComponentModel.DataAnnotations.DataTypeAttribute", new CodeAttributeArgument(new CodeSnippetExpression("System.ComponentModel.DataAnnotations.DataType.Date"))));
 					}
 				}
-				else if (primitivePropertyType != JsonSchemaType.String && TypeAliasDic.TryGet(primitivePropertyType?.ToString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
+				else if (primitivePropertyType != JsonSchemaType.String && TypeAliasDic.TryGet(primitivePropertyType.GetJsonSchemaTypeString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
 				{
 					CodeTypeReference r = new(aliasTypeName);
 					clientProperty = CreateProperty(r, propertyName, defaultValue);
@@ -945,7 +947,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			if (enumList == null || enumList.Count == 0)
 			{
 				return Array.Empty<string>();
-			};
+			}
+			;
 
 			return enumList.Select(d =>
 			{
