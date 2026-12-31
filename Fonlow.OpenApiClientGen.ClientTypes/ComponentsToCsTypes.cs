@@ -109,7 +109,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (isForClass)
 			{
-				if (schema.Properties?.Count > 0 || allOfBaseTypeSchemaList.Count > 1)
+				if (schema.Properties?.Count > 0 || allOfBaseTypeSchemaList?.Count > 1)
 				{
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
 					if (!type.HasValue && allOfBaseTypeSchemaList.Count > 0)
@@ -165,7 +165,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						}
 						else if (itemsType != default) // add type alias as something like "using Code_frequency_stat = int[];"
 						{
-							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(itemsType.ToString().ToLowerInvariant(), items.Format);
+							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(itemsType.ToString().ToLowerOrdinal(), items.Format);
 							var typeNameX = TypeRefHelper.ArrayAsIEnumerableDerivedToType(clrType.Name, settings.ArrayAs);
 							TypeAliasDic.Add(refId, typeNameX);
 						}
@@ -203,7 +203,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if (type.HasValue && type !=  JsonSchemaType.Object)
 				{
-					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.ToString(), null);
+					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.ToString().ToLowerOrdinal(), null);
 					TypeAliasDic.Add(refId, clrType.FullName);
 					Trace.TraceInformation($"TypeAliasDic.Add({refId}, {clrType.FullName}) -- clrType: {clrType.FullName}");
 				}
@@ -374,7 +374,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			bool propertyNameAdjusted = propertyName != refId;
 
 			var primitivePropertyType = propertySchema.Type;
-			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType?.ToString());
+			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType?.ToString().ToLowerOrdinal());
 			bool isRequired = schema.Required != null && schema.Required.Contains(refId); //compare with the original key
 			string defaultValue = GetDefaultValue(propertySchema);
 			if (!string.IsNullOrEmpty(defaultValue) && settings.SpecialTokens != null) // for open ai and alike, with something like <|endoftext|>
@@ -397,7 +397,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference ctr = ComponentsHelper.TranslateTypeNameToClientTypeReference(propertyTypeWithNs);
 					clientProperty = CreateProperty(ctr, propertyName, defaultValue); //C#
 				}
-				else if (propertySchema.OneOf.Count > 0 && propertySchema.OneOf[0].Enum?.Count > 0) // for string enum
+				else if (propertySchema.OneOf?.Count > 0 && propertySchema.OneOf[0].Enum?.Count > 0) // for string enum
 				{
 					string[] enumMemberNames;
 					try
@@ -588,7 +588,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					}
 					else
 					{
-						simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType?.ToString(), propertySchema.Format);
+						simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType.ToString().ToLowerOrdinal(), propertySchema.Format);
 					}
 
 					if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.IsNullable()) && !simpleType.IsClass) //C#
@@ -609,7 +609,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						clientProperty.CustomAttributes.Add(new CodeAttributeDeclaration("System.ComponentModel.DataAnnotations.DataTypeAttribute", new CodeAttributeArgument(new CodeSnippetExpression("System.ComponentModel.DataAnnotations.DataType.Date"))));
 					}
 				}
-				else if (primitivePropertyType != JsonSchemaType.String && TypeAliasDic.TryGet(primitivePropertyType?.ToString(), out string aliasTypeName)) //check TypeAliasDic
+				else if (primitivePropertyType != JsonSchemaType.String && TypeAliasDic.TryGet(primitivePropertyType?.ToString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
 				{
 					CodeTypeReference r = new(aliasTypeName);
 					clientProperty = CreateProperty(r, propertyName, defaultValue);

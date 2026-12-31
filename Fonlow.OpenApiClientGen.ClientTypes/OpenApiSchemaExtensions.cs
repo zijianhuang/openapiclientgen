@@ -9,6 +9,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 	{
 		public static bool IsNullable(this IOpenApiSchema schema)
 		{
+			if (schema.Type == null)
+			{
+				return false;
+			}
+
 			return (schema.Type.Value & JsonSchemaType.Null) == JsonSchemaType.Null;
 		}
 

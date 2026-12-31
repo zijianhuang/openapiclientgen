@@ -5,6 +5,7 @@ using System.CodeDom;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
@@ -345,7 +346,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					return Tuple.Create(ComponentsHelper.CreateArrayOfCustomTypeReference(CreateTypeTextForArrayContainingMultipleTypes(arrayItemsSchema.OneOf), 1, settings), String.Empty);
 				}
 
-				Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(arrayType.ToString(), null);
+				Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(arrayType.ToString().ToLowerOrdinal(), null);
 				if (settings.ArrayAs == ArrayAsIEnumerableDerived.Array)
 				{
 					return Tuple.Create(TypeRefHelper.CreateArrayTypeReference(clrType, 1), String.Empty);
@@ -471,7 +472,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 
 			var schemaType = propertySchema.Type;
-			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(schemaType?.ToString());
+			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(schemaType?.ToString().ToLowerOrdinal());
 			if (!schemaType.HasValue)
 			{
 				if (propertySchema is OpenApiSchemaReference)
@@ -527,7 +528,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if (propertySchema.Enum == null || propertySchema.Enum.Count == 0) // for primitive type
 				{
-					Type t = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString(), propertySchema.Format);
+					Type t = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString().ToLowerOrdinal(), propertySchema.Format);
 					return new CodeTypeReference(t);
 				}
 				else if (propertySchema.Enum.Count > 0 && schemaType ==  JsonSchemaType.String) // for enum
@@ -567,7 +568,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						}
 					}
 				}
-				else if (schemaType !=  JsonSchemaType.String && TypeAliasDic.TryGet(schemaType.ToString(), out string aliasTypeName)) //check TypeAliasDic
+				else if (schemaType !=  JsonSchemaType.String && TypeAliasDic.TryGet(schemaType.ToString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
 				{
 					return new CodeTypeReference(aliasTypeName);
 				}
@@ -620,7 +621,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (!string.IsNullOrEmpty(fieldSchema.Maximum) || !string.IsNullOrEmpty(fieldSchema.Minimum))
 			{
-				Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(fieldSchema.Type?.ToString(), fieldSchema.Format);
+				Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(fieldSchema.Type?.ToString().ToLowerOrdinal(), fieldSchema.Format);
 				List<CodeAttributeArgument> attributeParams = new();
 				if (fieldSchema.Type == JsonSchemaType.String)
 				{

@@ -153,7 +153,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						}
 						else if (itemsType != default)
 						{
-							string itemsTypeName = itemsType.ToString().ToLowerInvariant();
+							string itemsTypeName = itemsType.ToString().ToLowerOrdinal();
 							if (TypeAliasDic.TryGet(itemsTypeName, out string itemsTypeAlias))
 							{
 								TypeAliasDic.Add(refId, $"{itemsTypeAlias}[]");
@@ -198,7 +198,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if (type != JsonSchemaType.Object && type.HasValue)
 				{
-					var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.Value.ToString(), null);
+					var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.Value.ToString().ToLowerOrdinal(), null);
 					TypeAliasDic.Add(refId, clrType.FullName);
 					Trace.TraceInformation($"TypeAliasDic.Add({refId}, {clrType.FullName}) -- clrType: {clrType.FullName}");
 				}
@@ -252,7 +252,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			//bool propertyNameAdjusted = propertyName != refId;
 
-			string primitivePropertyType = propertySchema.Type?.ToString();
+			string primitivePropertyType = propertySchema.Type?.ToString().ToLowerOrdinal();
 			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType);
 			bool isRequired = schema.Required!= null && schema.Required.Contains(refId); //compare with the original key
 			CodeMemberField clientProperty;
@@ -380,7 +380,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					clientProperty = CreatePropertyOfType(propertyName, simpleType, isRequired);
 					SetClientPropertyTypeInfo(clientProperty, false, false, simpleType);
 				}
-				else if (propertySchema.Enum?.Count > 0 && primitivePropertyType == "string") // for string enum
+				else if (propertySchema.Enum.Count > 0 && primitivePropertyType == "string") // for string enum
 				{
 					string[] enumMemberNames;
 					try

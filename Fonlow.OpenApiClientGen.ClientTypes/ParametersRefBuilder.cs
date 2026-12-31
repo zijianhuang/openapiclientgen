@@ -41,7 +41,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					{
 						IsRequired = p.Required,
 						ParameterName = p.Name, // what appear in the HTTP query name, for example: "?api-version=" + api_version
-						ParameterType = p.Schema == null ? typeof(string) : TypeRefHelper.PrimitiveSwaggerTypeToClrType(p.Schema.Type?.ToString(), p.Schema.Format),
+						ParameterType = p.Schema == null ? typeof(string) : TypeRefHelper.PrimitiveSwaggerTypeToClrType(p.Schema.Type?.ToString().ToLowerOrdinal(), p.Schema.Format),
 						Schema=p.Schema, //p.Schema.Description is always null
 						ParameterBinder = ParameterLocationToParameterBinder(p.In),
 					},
