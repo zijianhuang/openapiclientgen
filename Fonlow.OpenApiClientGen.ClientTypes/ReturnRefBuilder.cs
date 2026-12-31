@@ -26,7 +26,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			{
 				CodeTypeReference codeTypeReference;
 
-				if (goodResponse.Content.TryGetValue("application/json", out OpenApiMediaType content)) // application/json has better to be first.
+				if (goodResponse.Content.TryGetValue("application/json", out IOpenApiMediaType content)) // application/json has better to be first.
 				{
 					if (content == null || content.Schema == null)
 					{
@@ -36,7 +36,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					try
 					{
 						codeTypeReference = com2CodeDom.PropertySchemaToCodeTypeReference(content.Schema, actionName, "Return");
-						Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(content.Schema.Type, content.Schema.Format);
+						Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(content.Schema.Type?.ToString(), content.Schema.Format);
 						codeTypeReference.UserData[Fonlow.TypeScriptCodeDom.UserDataKeys.FieldTypeInfo] = new Fonlow.TypeScriptCodeDom.FieldTypeInfo
 						{
 							ClrType = simpleType, // client codes won't care about the other properties
@@ -55,11 +55,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				{
 					if (content.Schema != null)
 					{
-						string schemaType = content.Schema.Type;
+						var schemaType = content.Schema.Type;
 						if (schemaType != null)
 						{
 							string schemaFormat = content.Schema.Format;
-							Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType, schemaFormat);
+							Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString(), schemaFormat);
 							return Tuple.Create(new CodeTypeReference(type), type == typeOfString);
 						}
 					}

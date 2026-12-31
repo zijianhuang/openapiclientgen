@@ -447,7 +447,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			return $"'{s.Replace("'", "\\'")}'";
 		}
 
-		protected override string[] GetStringsFromEnumList(IList<IOpenApiAny> enumList)
+		protected override string[] GetStringsFromEnumList(IList<JsonNode> enumList)
 		{
 			return enumList.Select(d =>
 			{

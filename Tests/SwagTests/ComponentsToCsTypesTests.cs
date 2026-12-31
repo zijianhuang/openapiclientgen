@@ -1,6 +1,6 @@
+using Fonlow.OpenApiClientGen;
 using Fonlow.OpenApiClientGen.ClientTypes;
 using Microsoft.OpenApi;
-using Microsoft.OpenApi.Readers;
 using System.IO;
 using Xunit;
 
@@ -11,8 +11,7 @@ namespace SwagTests
 	{
 		static OpenApiDocument ReadJson(string filePath)
 		{
-			using FileStream stream = new(filePath, FileMode.Open, FileAccess.Read);
-			return new OpenApiStreamReader().Read(stream, out OpenApiDiagnostic diagnostic);
+			return OpenApiLoader.LoadAsync(filePath).Result;
 		}
 
 		static string TranslateDefToCsTypesCode(string filePath)
