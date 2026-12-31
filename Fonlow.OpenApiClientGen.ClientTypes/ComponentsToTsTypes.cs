@@ -451,18 +451,17 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		{
 			return enumList.Select(d =>
 			{
-				if (d is OpenApiPrimitive<string> dString)
-				{
-					return RefineTsEnumMemberName(dString.Value);
-				}
-				else if (d is OpenApiNull dNull)
+				if (d is null || d.IsJsonNullSentinel())
 				{
 					return "null";
 				}
-				else
+
+				if (d is JsonValue value && value.TryGetValue(out string text))
 				{
-					throw new CodeGenOperationException("Mixed up enum.");
+					return RefineTsEnumMemberName(text);
 				}
+
+				throw new CodeGenOperationException("Mixed up enum.");
 			}).ToArray();
 		}
 
@@ -731,7 +730,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 		}
 
-		protected override void AddValidationAttributes(OpenApiSchema fieldSchema, CodeMemberField memberField)
+		protected override void AddValidationAttributes(IOpenApiSchema fieldSchema, CodeMemberField memberField)
 		{
 			base.AddValidationAttributes(fieldSchema, memberField);
 

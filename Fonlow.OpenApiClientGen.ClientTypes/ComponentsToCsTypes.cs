@@ -392,15 +392,6 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference ctr = ComponentsHelper.TranslateTypeNameToClientTypeReference(propertyTypeWithNs);
 					clientProperty = CreateProperty(ctr, propertyName, defaultValue); //C#
 				}
-				//else if (propertySchema.OneOf != null && propertySchema.OneOf.Count > 0 && propertySchema.OneOf[0].Reference!=null) working however, the else block could handle well already.
-				//{
-				//	var reference = propertySchema.OneOf[0].Reference;
-				//	string propertyTypeNs = NameFunc.GetNamespaceOfClassName(reference.Id);
-				//	string propertyTypeName = Renamer.RefineTypeName(reference.Id, propertyTypeNs);
-				//	string propertyTypeWithNs = NameFunc.CombineNamespaceWithClassName(propertyTypeNs, propertyTypeName);
-				//	CodeTypeReference ctr = ComponentsHelper.TranslateTypeNameToClientTypeReference(propertyTypeWithNs);
-				//	clientProperty = CreateProperty(ctr, propertyName, defaultValue); //C#
-				//}
 				else if (propertySchema.OneOf.Count > 0 && propertySchema.OneOf[0].Enum.Count > 0) // for string enum
 				{
 					string[] enumMemberNames;
@@ -411,11 +402,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						// It's also needed here to provide enums in correct case for the FindEnumDeclaration function
 						if (settings.UsePascalCase)
 						{
-							for (var i = 0; i < propertySchema.OneOf[0].Enum.Count; i++)
+							for (var i = 0; i < propertySchema.OneOf[0].Enum?.Count; i++)
 							{
-								if (propertySchema.OneOf[0].Enum[i] is OpenApiString str)
+								if (propertySchema.OneOf[0].Enum[i] is JsonValue value && value.TryGetValue(out string text))
 								{
-									propertySchema.OneOf[0].Enum[i] = new OpenApiString(str.Value.ToPascalCase());
+									propertySchema.OneOf[0].Enum[i] = JsonValue.Create(text.ToPascalCase());
 								}
 							}
 							enumMemberNames = enumMemberNames.Select(e => e.ToPascalCase()).ToArray();
@@ -436,25 +427,24 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					}
 					else
 					{
-						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.Nullable);
+						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.IsNullable());
 					}
 				}
 				else
 				{
 					if (propertySchema.Enum.Count > 0) //for casual enum along with defaultValue
 					{
-						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.Nullable);
+						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.IsNullable());
 					}
 					else
 					{
 						Tuple<CodeTypeReference, bool> r = CreateCodeTypeReferenceSchemaOf(propertySchema, currentTypeName, refId);
 						bool isClass = r.Item2;
-						if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.Nullable) && !isClass) //C#. 
-																															  //if (!settings.DisableSystemNullableByDefault && !isClass && !isRequired || propertySchema.Nullable) //C#
+						if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.IsNullable()) && !isClass) 
 						{
 							clientProperty = CreateNullableProperty(r.Item1, propertyName);
 						}
-						else if (isClass && propertySchema.Nullable && settings.UseNullableReferenceType) //vimeo yaml declares a reference type as nullable.
+						else if (isClass && propertySchema.IsNullable() && settings.UseNullableReferenceType) //vimeo yaml declares a reference type as nullable.
 						{
 							clientProperty = CreateNullableProperty(r.Item1, propertyName);
 						}
@@ -534,7 +524,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						dicValueTypeRef = PropertySchemaToCodeTypeReference(propertySchema.AdditionalProperties, typeDeclaration.Name, propertyName);
 					}
 
-					CodeTypeReference dicCtr = new(typeof(Dictionary<,>).FullName, dicKeyTypeRef, dicValueTypeRef); //for client codes, Dictionary is better than IDictionary, no worry of different implementation of IDictionary
+					CodeTypeReference dicCtr = new(typeof(Dictionary<,>).FullName, dicKeyTypeRef, dicValueTypeRef); 
 					clientProperty = CreateProperty(dicCtr, propertyName, null);
 				}
 				else if (propertySchema.Enum.Count > 0 && primitivePropertyType == JsonSchemaType.String) // for string enum
@@ -544,14 +534,13 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					{
 						enumMemberNames = GetStringsFromEnumList(propertySchema.Enum);
 
-						// It's also needed here to provide enums in correct case for the FindEnumDeclaration function
 						if (settings.UsePascalCase)
 						{
-							for (var i = 0; i < propertySchema.Enum.Count; i++)
+							for (var i = 0; i < propertySchema.Enum?.Count; i++)
 							{
-								if (propertySchema.Enum[i] is OpenApiString str)
+								if (propertySchema.Enum[i] is JsonValue value && value.TryGetValue(out string text))
 								{
-									propertySchema.Enum[i] = new OpenApiString(str.Value.ToPascalCase());
+									propertySchema.Enum[i] = JsonValue.Create(text.ToPascalCase());
 								}
 							}
 							enumMemberNames = enumMemberNames.Select(e => e.ToPascalCase()).ToArray();
@@ -572,7 +561,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					}
 					else
 					{
-						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.Nullable);
+						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.IsNullable());
 					}
 				}
 				else if (propertySchema.Enum.Count == 0) // for primitive type
@@ -593,13 +582,13 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType?.ToString(), propertySchema.Format);
 					}
 
-					if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.Nullable) && !simpleType.IsClass) //C#
+					if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.IsNullable()) && !simpleType.IsClass) //C#
 					{
-						clientProperty = CreateNullableProperty(propertyName, simpleType, settings, propertySchema.Nullable);
+						clientProperty = CreateNullableProperty(propertyName, simpleType, settings, propertySchema.IsNullable());
 					}
-					else if (propertySchema.Nullable && simpleType.IsClass && settings.UseNullableReferenceType)
+					else if (propertySchema.IsNullable() && simpleType.IsClass && settings.UseNullableReferenceType)
 					{
-						clientProperty = CreateNullableProperty(propertyName, simpleType, settings, propertySchema.Nullable);
+						clientProperty = CreateNullableProperty(propertyName, simpleType, settings, propertySchema.IsNullable());
 					}
 					else
 					{
@@ -623,7 +612,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else // for casual enum
 				{
-					clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.Nullable);
+					clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.IsNullable());
 				}
 			}
 
@@ -669,7 +658,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			typeDeclaration.Members.Add(clientProperty);
 		}
 
-		CodeMemberField GenerateCasualEnumForProperty(OpenApiSchema propertySchema, string typeDeclarationName, string propertyName, string ns, string defaultValue, bool isNullable)
+		CodeMemberField GenerateCasualEnumForProperty(IOpenApiSchema propertySchema, string typeDeclarationName, string propertyName, string ns, string defaultValue, bool isNullable)
 		{
 			Tuple<CodeTypeReference, CodeTypeDeclaration> r = GenerateCasualEnum(propertySchema, typeDeclarationName, propertyName, ns);
 			if (r.Item2 != null)
@@ -789,7 +778,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 		}
 
-		static void AddLinesAsSummaryDocComments(CodeCommentStatementCollection comments, List<string> ss)
+		static void AddLinesAsSummaryDocComments(CodeCommentStatementCollection comments, IList<string> ss)
 		{
 			if (ss != null && ss.Count > 0 && comments != null)
 			{
@@ -942,18 +931,17 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		{
 			return enumList.Select(d =>
 			{
-				if (d is OpenApiPrimitive<string> dString)
-				{
-					return dString.Value;
-				}
-				else if (d is OpenApiNull dNull)
+				if (d is null || d.IsJsonNullSentinel())
 				{
 					return "null";
 				}
-				else
+
+				if (d is JsonValue value && value.TryGetValue(out string text))
 				{
-					throw new CodeGenOperationException("Mixed up enum.");
+					return text;
 				}
+
+				throw new CodeGenOperationException("Mixed up enum.");
 			}).ToArray();
 		}
 
@@ -962,7 +950,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			string typeComment = memberSchema.Description;
 			if (settings.DataAnnotationsToComments)
 			{
-				List<string> ss = ComponentsHelper.GetCommentsFromAnnotations(memberSchema, refId, modelSchema);
+				var ss = ComponentsHelper.GetCommentsFromAnnotations(memberSchema, refId, modelSchema);
 				if (!String.IsNullOrEmpty(typeComment))
 				{
 					ss.Insert(0, typeComment);

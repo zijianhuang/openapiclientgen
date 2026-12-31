@@ -224,7 +224,7 @@ namespace Fonlow.CodeDom.Web.Ts
 			CodeTypeReference tsParameterType = item.ParameterTypeReference;
 			if (settings.DataAnnotationsToComments)
 			{
-				List<string> ss = ComponentsHelper.GetParamCommentsFromAnnotations(memberSchema, true);
+				var ss = ComponentsHelper.GetParamCommentsFromAnnotations(memberSchema, true);
 				if (!String.IsNullOrEmpty(memberComment))
 				{
 					ss.Insert(0, memberComment);
@@ -259,7 +259,7 @@ namespace Fonlow.CodeDom.Web.Ts
 		/// </summary>
 		/// <param name="lines"></param>
 		/// <returns></returns>
-		static string LinesToIndentedLines(List<string> lines)
+		static string LinesToIndentedLines(IList<string> lines)
 		{
 			if (lines == null || lines.Count == 0)
 			{

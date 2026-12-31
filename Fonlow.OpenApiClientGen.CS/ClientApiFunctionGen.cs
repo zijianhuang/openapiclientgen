@@ -175,7 +175,7 @@ namespace Fonlow.OpenApiClientGen.CS
 				CodeTypeReference tsParameterType = item.ParameterTypeReference;
 				if (settings.DataAnnotationsToComments)
 				{
-					List<string> ss = ComponentsHelper.GetParamCommentsFromAnnotations(memberSchema, true);
+					var ss = ComponentsHelper.GetParamCommentsFromAnnotations(memberSchema, true);
 					if (!String.IsNullOrEmpty(item.Documentation))
 					{
 						ss.Insert(0, item.Documentation);
@@ -228,7 +228,7 @@ namespace Fonlow.OpenApiClientGen.CS
 			comments.Add(new CodeCommentStatement("<param name=\"" + paramName + "\">" + description + "</param>", true));
 		}
 
-		static void AddLinesAsParamDocComment(CodeCommentStatementCollection comments, string paramName, List<string> lines)
+		static void AddLinesAsParamDocComment(CodeCommentStatementCollection comments, string paramName, IList<string> lines)
 		{
 			if (lines.Count == 0)
 			{
