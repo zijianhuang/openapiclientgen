@@ -100,7 +100,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			}
 
-			var classNamespaceNames = NameFunc.FindNamespacesInClassNames(ComponentsSchemas.Keys);
+			var classNamespaceNames = NameFunc.FindNamespacesInClassNames(ComponentsSchemas?.Keys);
 
 			if (settings.DotsToNamespaces && classNamespaceNames.Length > 0)
 			{
@@ -127,6 +127,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 			else
 			{
+				if (ComponentsSchemas == null)
+				{
+					return;
+				}
+
 				IEnumerable<KeyValuePair<string, IOpenApiSchema>> schemaList = settings.SortTypesMembersAndMethods ? ComponentsSchemas.OrderBy(t => t.Key) : ComponentsSchemas;
 				foreach (KeyValuePair<string, IOpenApiSchema> item in schemaList)
 				{
@@ -536,12 +541,12 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					Type t = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString().ToLowerOrdinal(), propertySchema.Format);
 					return new CodeTypeReference(t);
 				}
-				else if (propertySchema.Enum.Count > 0 && schemaType ==  JsonSchemaType.String) // for enum
+				else if (propertySchema.Enum.Count > 0 && schemaType == JsonSchemaType.String) // for enum
 				{
 					string[] enumMemberNames;
 					try
 					{
-						enumMemberNames = (!propertySchema.Type.HasValue || propertySchema.Type ==  JsonSchemaType.String)
+						enumMemberNames = (!propertySchema.Type.HasValue || propertySchema.Type == JsonSchemaType.String)
 							? GetStringsFromEnumList(propertySchema.Enum)
 							: propertySchema.Enum.Select(m => "_" + m.AsValue().ToString()).ToArray();
 
@@ -573,7 +578,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						}
 					}
 				}
-				else if (schemaType !=  JsonSchemaType.String && TypeAliasDic.TryGet(schemaType.ToString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
+				else if (schemaType != JsonSchemaType.String && TypeAliasDic.TryGet(schemaType.ToString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
 				{
 					return new CodeTypeReference(aliasTypeName);
 				}

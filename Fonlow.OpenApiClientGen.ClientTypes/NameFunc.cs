@@ -29,6 +29,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		public static string[] FindNamespacesInClassNames(IEnumerable<string> names)
 		{
+			if (names == null)
+			{
+				return Array.Empty<string>();
+			}
+
 			var nss = names.Select(n => GetNamespaceOfClassName(n));
 			var r = nss.Distinct().Where(k => k != null).ToArray();
 			return r;
