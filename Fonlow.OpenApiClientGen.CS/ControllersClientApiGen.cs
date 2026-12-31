@@ -159,7 +159,7 @@ namespace Fonlow.OpenApiClientGen.CS
 				clientNamespace.Imports.Add(new CodeNamespaceImport("Fonlow.Net.Http"));
 			}
 
-			string[] containerClassNames = GetContainerClassNames(paths);
+			string[] containerClassNames = paths.Count==0 ? Array.Empty<string>() : GetContainerClassNames(paths);
 
 			CodeTypeDeclaration[] newClassesCreated = containerClassNames.Select(d => CreateControllerClientClass(clientNamespace, d)).ToArray();
 

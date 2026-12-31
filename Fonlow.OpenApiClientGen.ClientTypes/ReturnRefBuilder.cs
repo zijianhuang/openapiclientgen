@@ -26,7 +26,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			{
 				CodeTypeReference codeTypeReference;
 
-				if (goodResponse.Content.TryGetValue("application/json", out IOpenApiMediaType content)) // application/json has better to be first.
+				if (goodResponse.Content !=null && goodResponse.Content.TryGetValue("application/json", out IOpenApiMediaType content)) // application/json has better to be first.
 				{
 					if (content == null || content.Schema == null)
 					{
@@ -51,7 +51,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					return Tuple.Create(codeTypeReference, false);
 				}
 
-				if (goodResponse.Content.TryGetValue("text/plain", out content))
+				if ( goodResponse.Content !=null &&  goodResponse.Content.TryGetValue("text/plain", out content))
 				{
 					if (content.Schema != null)
 					{

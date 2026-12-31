@@ -11,8 +11,11 @@ namespace SwagTests
 		public CodeGenCsTests(ITestOutputHelper output)
 		{
 			helper = new CSharpTestHelper(output, CodeGenSettings.Default,
-				(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true, ignoreLineEndingDifferences: true),
-				(bool success)=> Assert.True(success));
+				(string expected, string s) =>
+				{
+					Assert.Equal(expected, s, ignoreAllWhiteSpace: true, ignoreLineEndingDifferences: true);
+				},
+				(bool success) => Assert.True(success));
 		}
 
 		readonly CSharpTestHelper helper;
@@ -31,7 +34,18 @@ namespace SwagTests
 		[Fact]
 		public void TestSimplePet()
 		{
-			GenerateAndAssertAndBuild("SwagMock/SimplePet.json", "Results/SimplePet.cs");
+			GenerateAndAssertAndBuild("SwagMock/SimplePet.json", "Results/SimplePet.cs", new Settings()
+			{
+				ClientNamespace = "MyNS",
+				ContainerClassName = "MyClient",
+				ContainerNameStrategy = ContainerNameStrategy.None,
+				ActionNameStrategy = ActionNameStrategy.Default,
+				GenerateBothAsyncAndSync = true,
+				IncludeEnsureSuccessStatusCodeExBlock = false,
+				UseEnsureSuccessStatusCodeEx = false,
+				DataAnnotationsEnabled = true,
+				DataAnnotationsToComments = true,
+			});
 		}
 
 		[Fact]
@@ -213,7 +227,18 @@ namespace SwagTests
 		[Fact]
 		public void TestPetTypes()
 		{
-			GenerateAndAssertAndBuild("SwagMock/petTypes.json", "Results/PetTypes.cs");
+			GenerateAndAssertAndBuild("SwagMock/petTypes.json", "Results/PetTypes.cs", new Settings()
+			{
+				ClientNamespace = "MyNS",
+				ContainerClassName = "MyClient",
+				ContainerNameStrategy = ContainerNameStrategy.None,
+				ActionNameStrategy = ActionNameStrategy.Default,
+				GenerateBothAsyncAndSync = true,
+				IncludeEnsureSuccessStatusCodeExBlock = false,
+				UseEnsureSuccessStatusCodeEx = false,
+				DataAnnotationsEnabled = true,
+				DataAnnotationsToComments = true,
+			});
 		}
 
 		[Fact]
@@ -484,7 +509,7 @@ namespace SwagTests
 				DataAnnotationsToComments = true,
 				CancellationTokenEnabled = true,
 				HandleHttpRequestHeaders = true,
-				SpecialTokens= new System.Collections.Generic.Dictionary<string, string>{ ["<|endoftext|>"] = "\"\\r\\n\"" }
+				SpecialTokens = new System.Collections.Generic.Dictionary<string, string> { ["<|endoftext|>"] = "\"\\r\\n\"" }
 			});
 		}
 

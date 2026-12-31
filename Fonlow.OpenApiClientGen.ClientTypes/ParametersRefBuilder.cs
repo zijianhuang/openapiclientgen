@@ -29,32 +29,44 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		public ParameterDescription[] OpenApiParametersToParameterDescriptions(IList<IOpenApiParameter> ps)
 		{
+			if (ps==null){
+				return Array.Empty<ParameterDescription>();
+			}
+
 			return ps.Select(p => GetParameterDescription(p))
 				.Where(k => k.ParameterDescriptor.ParameterBinder != ParameterBinder.None).ToArray();
 		}
 
 		ParameterDescription GetParameterDescription(IOpenApiParameter p)
 		{
-			var refinedName = renamer.RefineParameterName(p.Name);
-			var pt = p.Schema.Type?.ToString().ToLowerOrdinal();
-			var r = new ParameterDescription()
+			try
 			{
-				Name = refinedName, //azure.com\apimanagement-apimapis has $ in query parameter
-				QName = p.Name,
-				Documentation = p.Description,
-				ParameterDescriptor = new ParameterDescriptor()
+				var refinedName = renamer.RefineParameterName(p.Name);
+				var pt = p.Schema.Type?.ToString().ToLowerOrdinal();
+				var r = new ParameterDescription()
 				{
-					IsRequired = p.Required,
-					ParameterName = p.Name, // what appear in the HTTP query name, for example: "?api-version=" + api_version
-					ParameterType = p.Schema == null ? typeof(string) : TypeRefHelper.PrimitiveSwaggerTypeToClrType(pt, p.Schema.Format),
-					Schema = p.Schema, //p.Schema.Description is always null
-					ParameterBinder = ParameterLocationToParameterBinder(p.In),
-				},
+					Name = refinedName, //azure.com\apimanagement-apimapis has $ in query parameter
+					QName = p.Name,
+					Documentation = p.Description,
+					ParameterDescriptor = new ParameterDescriptor()
+					{
+						IsRequired = p.Required,
+						ParameterName = p.Name, // what appear in the HTTP query name, for example: "?api-version=" + api_version
+						ParameterType = p.Schema == null ? typeof(string) : TypeRefHelper.PrimitiveSwaggerTypeToClrType(pt, p.Schema.Format),
+						Schema = p.Schema, //p.Schema.Description is always null
+						ParameterBinder = ParameterLocationToParameterBinder(p.In),
+					},
 
-				ParameterTypeReference = OpenApiParameterToCodeTypeReference(p) //if parameter is not simple type
-			};
+					ParameterTypeReference = OpenApiParameterToCodeTypeReference(p) //if parameter is not simple type
+				};
 
-			return r;
+				return r;
+			}
+			catch (Exception ex)
+			{
+				Console.Error.WriteLine(ex.Message);
+				throw;
+			}
 		}
 
 		public CodeTypeReference OpenApiParameterToCodeTypeReference(IOpenApiParameter apiParameter)
