@@ -47,7 +47,7 @@ namespace SwagTests
 		public void TestComposeActionNameWithId()
 		{
 			var pathItem = doc.Paths["/api/Values/{id}"];
-			string actionName = composer.ComposeActionName(pathItem.Operations[HttpMethod.Get], nameof(HttpMethod.Get));
+			string actionName = composer.ComposeActionName(pathItem.Operations[HttpMethod.Get], HttpMethod.Get.Method.ToPascalCase());
 			Assert.Equal("ValuesGetById", actionName);
 		}
 
@@ -55,7 +55,7 @@ namespace SwagTests
 		public void TestComposeActionName()
 		{
 			var pathItem = doc.Paths["/api/Values"];
-			string actionName = composer.ComposeActionName(pathItem.Operations[HttpMethod.Get], nameof(HttpMethod.Get));
+			string actionName = composer.ComposeActionName(pathItem.Operations[HttpMethod.Get], HttpMethod.Get.Method.ToPascalCase());
 			Assert.Equal("ValuesGet", actionName);
 		}
 
@@ -63,7 +63,7 @@ namespace SwagTests
 		public void TestComposeActionNameWithParameters()
 		{
 			var pathItem = doc.Paths["/api/Entities/link"];
-			string actionName = composer.ComposeActionName(pathItem.Operations[HttpMethod.Put], nameof(HttpMethod.Put));
+			string actionName = composer.ComposeActionName(pathItem.Operations[HttpMethod.Put], HttpMethod.Put.Method.ToPascalCase());
 			Assert.Equal("EntitiesPutByIdAndRelationship", actionName);
 		}
 

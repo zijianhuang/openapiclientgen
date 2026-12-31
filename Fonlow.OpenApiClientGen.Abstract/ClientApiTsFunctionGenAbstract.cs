@@ -60,7 +60,7 @@ namespace Fonlow.CodeDom.Web.Ts
 			this.apiOperation = apiOperation;
 			this.HttpMethod = httpMethod;
 			this.HttpMethodName = HttpMethod.Method.ToLower(CultureInfo.CurrentCulture); //Method is always uppercase. 
-			this.ActionName = nameComposer.GetActionName(apiOperation, httpMethod.ToString(), relativePath);
+			this.ActionName = nameComposer.GetActionName(apiOperation, httpMethod.Method.ToPascalCase(), relativePath);
 			this.bodyContentRefBuilder = new BodyContentRefBuilder(com2TsTypes, ActionName, renamer);
 			this.parametersRefBuilder = new ParametersRefBuilder(com2TsTypes, ActionName, renamer);
 			this.ParameterDescriptions = parametersRefBuilder.OpenApiParametersToParameterDescriptions(apiOperation.Parameters);
@@ -148,7 +148,7 @@ namespace Fonlow.CodeDom.Web.Ts
 				}
 			}
 
-			builder.AppendLine(HttpMethod.Method + " " + RelativePath);
+			builder.AppendLine(HttpMethod.Method.ToPascalCase() + " " + RelativePath);
 			foreach (ParameterDescription item in this.ParameterDescriptions)
 			{
 				ParameterDescriptionToDocComment(builder, item);

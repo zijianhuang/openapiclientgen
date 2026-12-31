@@ -57,7 +57,7 @@ namespace Fonlow.OpenApiClientGen.CS
 			this.apiOperation = apiOperation;
 			statementOfEnsureSuccessStatusCode = useEnsureSuccessStatusCodeEx ? "EnsureSuccessStatusCodeEx" : "EnsureSuccessStatusCode";
 
-			this.actionName = nameComposer.GetActionName(apiOperation, httpMethod.ToString(), relativePath);
+			this.actionName = nameComposer.GetActionName(apiOperation, httpMethod.Method.ToPascalCase(), relativePath);
 			//this.coms2CsTypes = coms2CsTypes;
 			this.forAsync = forAsync;
 
