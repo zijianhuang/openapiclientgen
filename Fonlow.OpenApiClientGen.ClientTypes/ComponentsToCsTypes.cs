@@ -573,7 +573,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						clientProperty = GenerateCasualEnumForProperty(propertySchema, typeDeclaration.Name, propertyName, ns ?? settings.ClientNamespace, defaultValue, !isRequired || propertySchema.IsNullable());
 					}
 				}
-				else if (propertySchema == null || propertySchema.Enum?.Count == 0) // for primitive type
+				else if (propertySchema.Enum == null || propertySchema.Enum.Count == 0) // for primitive type
 				{
 					Type simpleType;
 					bool isDateOnly = false;
