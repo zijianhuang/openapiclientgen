@@ -80,7 +80,7 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int64> Last_used_at { get; set; }
+		public string Last_used_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -238,8 +238,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 2)]
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; } = 1;
 		
 		/// <summary>
 		/// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.
@@ -249,8 +250,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 1
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 1)]
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; } = 1;
 		
 		/// <summary>
 		/// Specifies the format that the model must output. Compatible with [GPT-4o](/docs/models#gpt-4o), [GPT-4 Turbo](/docs/models#gpt-4-turbo-and-gpt-4), and all GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`.
@@ -301,19 +303,6 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.MaxLength(1)]
 		public string[] Vector_store_ids { get; set; }
-	}
-	
-	/// <summary>
-	/// Set of 16 key-value pairs that can be attached to an object. This can be
-	///useful for storing additional information about the object in a structured
-	///format, and querying for objects via API or the dashboard. 
-	///
-	///Keys are strings with a maximum length of 64 characters. Values are strings
-	///with a maximum length of 512 characters.
-	///
-	/// </summary>
-	public class Metadata
-	{
 	}
 	
 	/// <summary>
@@ -572,7 +561,8 @@ namespace MyNS
 		/// <summary>
 		/// Whether to enable strict schema adherence when generating the function call. If set to true, the model will follow the exact schema defined in the `parameters` field. Only a subset of JSON Schema is supported when `strict` is `true`. Learn more about Structured Outputs in the [function calling guide](docs/guides/function-calling).
 		/// </summary>
-		public System.Nullable<System.Boolean> Strict { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Strict { get; set; } = false;
 	}
 	
 	/// <summary>
@@ -1779,7 +1769,7 @@ namespace MyNS
 		/// <summary>
 		/// The line number of the input file where the error occurred, if applicable.
 		/// </summary>
-		public System.Nullable<System.Int32> Line { get; set; }
+		public string Line { get; set; }
 	}
 	
 	public enum BatchStatus
@@ -2156,7 +2146,8 @@ namespace MyNS
 		///  When this parameter is set, the response body will include the `service_tier` utilized.
 		///
 		/// </summary>
-		public System.Nullable<CreateChatCompletionResponseService_tier> Service_tier { get; set; }
+		[System.ComponentModel.DefaultValue(ServiceTier.auto)]
+		public ServiceTier Service_tier { get; set; } = ServiceTier.auto;
 		
 		/// <summary>
 		/// This fingerprint represents the backend configuration that the model runs with.
@@ -2443,74 +2434,29 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public ChatCompletionTokenLogprob[] Content { get; set; }
+		public string Content { get; set; }
 		
 		/// <summary>
 		/// A list of message refusal tokens with log probability information.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public ChatCompletionTokenLogprob[] Refusal { get; set; }
+		public string Refusal { get; set; }
 	}
 	
-	public class ChatCompletionTokenLogprob
-	{
-		
-		/// <summary>
-		/// The token.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public string Token { get; set; }
-		
-		/// <summary>
-		/// The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to signify that the token is very unlikely.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public double Logprob { get; set; }
-		
-		/// <summary>
-		/// A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public int[] Bytes { get; set; }
-		
-		/// <summary>
-		/// List of the most likely tokens and their log probability, at this token position. In rare cases, there may be fewer than the number of requested `top_logprobs` returned.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public ChatCompletionTokenLogprobTop_logprobs[] ChatCompletionTokenLogprobTop_logprobs { get; set; }
-	}
-	
-	public class ChatCompletionTokenLogprobTop_logprobs
-	{
-		
-		/// <summary>
-		/// The token.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public string Token { get; set; }
-		
-		/// <summary>
-		/// The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to signify that the token is very unlikely.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public double Logprob { get; set; }
-		
-		/// <summary>
-		/// A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public int[] Bytes { get; set; }
-	}
-	
-	public enum CreateChatCompletionResponseService_tier
+	/// <summary>
+	/// Specifies the latency tier to use for processing the request. This parameter is relevant for customers subscribed to the scale tier service:
+	///  - If set to 'auto', and the Project is Scale tier enabled, the system
+	///    will utilize scale tier credits until they are exhausted.
+	///  - If set to 'auto', and the Project is not Scale tier enabled, the request will be processed using the default service tier with a lower uptime SLA and no latency guarentee.
+	///  - If set to 'default', the request will be processed using the default service tier with a lower uptime SLA and no latency guarentee.
+	///  - If set to 'flex', the request will be processed with the Flex Processing service tier. [Learn more](/docs/guides/flex-processing).
+	///  - When not set, the default behavior is 'auto'.
+	///
+	///  When this parameter is set, the response body will include the `service_tier` utilized.
+	///
+	/// </summary>
+	public enum ServiceTier
 	{
 		
 		auto = 0,
@@ -3291,6 +3237,63 @@ namespace MyNS
 		tool = 4,
 	}
 	
+	public class ChatCompletionTokenLogprob
+	{
+		
+		/// <summary>
+		/// The token.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		public string Token { get; set; }
+		
+		/// <summary>
+		/// The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to signify that the token is very unlikely.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		public double Logprob { get; set; }
+		
+		/// <summary>
+		/// A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		public string Bytes { get; set; }
+		
+		/// <summary>
+		/// List of the most likely tokens and their log probability, at this token position. In rare cases, there may be fewer than the number of requested `top_logprobs` returned.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		public ChatCompletionTokenLogprobTop_logprobs[] ChatCompletionTokenLogprobTop_logprobs { get; set; }
+	}
+	
+	public class ChatCompletionTokenLogprobTop_logprobs
+	{
+		
+		/// <summary>
+		/// The token.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		public string Token { get; set; }
+		
+		/// <summary>
+		/// The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to signify that the token is very unlikely.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		public double Logprob { get; set; }
+		
+		/// <summary>
+		/// A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		public string Bytes { get; set; }
+	}
+	
 	public class ChatCompletionTool
 	{
 		
@@ -3973,7 +3976,8 @@ namespace MyNS
 		///on reasoning in a response.
 		///
 		/// </summary>
-		public System.Nullable<CreateAssistantRequestReasoning_effort> Reasoning_effort { get; set; }
+		[System.ComponentModel.DefaultValue(ReasoningEffort.medium)]
+		public ReasoningEffort Reasoning_effort { get; set; } = ReasoningEffort.medium;
 		
 		/// <summary>
 		/// A list of tool enabled on the assistant. There can be a maximum of 128 tools per assistant. Tools can be of types `code_interpreter`, `file_search`, or `function`.
@@ -4007,8 +4011,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 2)]
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; } = 1;
 		
 		/// <summary>
 		/// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.
@@ -4018,8 +4023,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 1
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 1)]
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; } = 1;
 		
 		/// <summary>
 		/// Specifies the format that the model must output. Compatible with [GPT-4o](/docs/models#gpt-4o), [GPT-4 Turbo](/docs/models#gpt-4-turbo-and-gpt-4), and all GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`.
@@ -4034,7 +4040,17 @@ namespace MyNS
 		public AssistantsApiResponseFormatOption Response_format { get; set; }
 	}
 	
-	public enum CreateAssistantRequestReasoning_effort
+	/// <summary>
+	/// **o-series models only** 
+	///
+	///Constrains effort on reasoning for 
+	///[reasoning models](https://platform.openai.com/docs/guides/reasoning).
+	///Currently supported values are `low`, `medium`, and `high`. Reducing
+	///reasoning effort can result in faster responses and fewer tokens used
+	///on reasoning in a response.
+	///
+	/// </summary>
+	public enum ReasoningEffort
 	{
 		
 		low = 0,
@@ -4148,7 +4164,7 @@ namespace MyNS
 		///`["text", "audio"]`
 		///
 		/// </summary>
-		public string[] Modalities { get; set; }
+		public ResponseModalities Modalities { get; set; }
 		
 		/// <summary>
 		/// **o-series models only** 
@@ -4160,14 +4176,14 @@ namespace MyNS
 		///on reasoning in a response.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateAssistantRequestReasoning_effort.medium)]
-		public CreateAssistantRequestReasoning_effort Reasoning_effort { get; set; } = CreateAssistantRequestReasoning_effort.medium;
+		[System.ComponentModel.DefaultValue(ReasoningEffort.medium)]
+		public ReasoningEffort Reasoning_effort { get; set; } = ReasoningEffort.medium;
 		
 		/// <summary>
 		/// An upper bound for the number of tokens that can be generated for a completion, including visible output tokens and [reasoning tokens](/docs/guides/reasoning).
 		///
 		/// </summary>
-		public System.Nullable<System.Int32> Max_completion_tokens { get; set; }
+		public string Max_completion_tokens { get; set; }
 		
 		/// <summary>
 		/// Number between -2.0 and 2.0. Positive values penalize new tokens based on
@@ -4177,8 +4193,9 @@ namespace MyNS
 		/// Minimum: -2
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(0)]
 		[System.ComponentModel.DataAnnotations.Range(-2, 2)]
-		public System.Nullable<System.Double> Frequency_penalty { get; set; }
+		public string Frequency_penalty { get; set; } = 0;
 		
 		/// <summary>
 		/// Number between -2.0 and 2.0. Positive values penalize new tokens based on
@@ -4188,8 +4205,9 @@ namespace MyNS
 		/// Minimum: -2
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(0)]
 		[System.ComponentModel.DataAnnotations.Range(-2, 2)]
-		public System.Nullable<System.Double> Presence_penalty { get; set; }
+		public string Presence_penalty { get; set; } = 0;
 		
 		/// <summary>
 		/// This tool searches the web for relevant results to use in a response.
@@ -4207,7 +4225,7 @@ namespace MyNS
 		/// Maximum: 20
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Range(0, 20)]
-		public System.Nullable<System.Int32> Top_logprobs { get; set; }
+		public string Top_logprobs { get; set; }
 		
 		/// <summary>
 		/// An object specifying the format that the model must output.
@@ -4237,7 +4255,8 @@ namespace MyNS
 		///[evals](/docs/guides/evals) products.
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Store { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Store { get; set; } = false;
 		
 		/// <summary>
 		/// If set to true, the model response data will be streamed to the client
@@ -4247,7 +4266,8 @@ namespace MyNS
 		///guide for more information on how to handle the streaming events.
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Stream { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Stream { get; set; } = false;
 		
 		/// <summary>
 		/// Not supported with latest reasoning models `o3` and `o4-mini`.
@@ -4269,7 +4289,7 @@ namespace MyNS
 		///should result in a ban or exclusive selection of the relevant token.
 		///
 		/// </summary>
-		public System.Collections.Generic.Dictionary<string, int> Logit_bias { get; set; }
+		public string Logit_bias { get; set; }
 		
 		/// <summary>
 		/// Whether to return log probabilities of the output tokens or not. If true,
@@ -4277,7 +4297,8 @@ namespace MyNS
 		///`content` of `message`.
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Logprobs { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Logprobs { get; set; } = false;
 		
 		/// <summary>
 		/// The maximum number of [tokens](/tokenizer) that can be generated in the
@@ -4288,15 +4309,16 @@ namespace MyNS
 		///not compatible with [o-series models](/docs/guides/reasoning).
 		///
 		/// </summary>
-		public System.Nullable<System.Int32> Max_tokens { get; set; }
+		public string Max_tokens { get; set; }
 		
 		/// <summary>
 		/// How many chat completion choices to generate for each input message. Note that you will be charged based on the number of generated tokens across all of the choices. Keep `n` as `1` to minimize costs.
 		/// Minimum: 1
 		/// Maximum: 128
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(1, 128)]
-		public System.Nullable<System.Int32> N { get; set; }
+		public string N { get; set; } = 1;
 		
 		/// <summary>
 		/// Configuration for a [Predicted Output](/docs/guides/predicted-outputs),
@@ -4313,7 +4335,7 @@ namespace MyNS
 		///Determinism is not guaranteed, and you should refer to the `system_fingerprint` response parameter to monitor changes in the backend.
 		///
 		/// </summary>
-		public System.Nullable<System.Int64> Seed { get; set; }
+		public string Seed { get; set; }
 		
 		/// <summary>
 		/// Options for streaming response. Only set this when you set `stream: true`.
@@ -4390,8 +4412,8 @@ namespace MyNS
 		///search. One of `low`, `medium`, or `high`. `medium` is the default.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateAssistantRequestReasoning_effort.medium)]
-		public CreateAssistantRequestReasoning_effort Search_context_size { get; set; } = CreateAssistantRequestReasoning_effort.medium;
+		[System.ComponentModel.DefaultValue(ReasoningEffort.medium)]
+		public ReasoningEffort Search_context_size { get; set; } = ReasoningEffort.medium;
 	}
 	
 	public class CreateChatCompletionRequestWeb_search_optionsUser_location
@@ -4592,7 +4614,8 @@ namespace MyNS
 		///  When this parameter is set, the response body will include the `service_tier` utilized.
 		///
 		/// </summary>
-		public System.Nullable<CreateChatCompletionStreamResponseService_tier> Service_tier { get; set; }
+		[System.ComponentModel.DefaultValue(ServiceTier.auto)]
+		public ServiceTier Service_tier { get; set; } = ServiceTier.auto;
 		
 		/// <summary>
 		/// This fingerprint represents the backend configuration that the model runs with.
@@ -4638,7 +4661,7 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public CreateChatCompletionResponseChoicesFinish_reason Finish_reason { get; set; }
+		public System.Nullable<CreateChatCompletionStreamResponseChoicesFinish_reason> Finish_reason { get; set; }
 		
 		/// <summary>
 		/// The index of the choice in the list of choices.
@@ -4656,24 +4679,28 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public ChatCompletionTokenLogprob[] Content { get; set; }
+		public string Content { get; set; }
 		
 		/// <summary>
 		/// A list of message refusal tokens with log probability information.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public ChatCompletionTokenLogprob[] Refusal { get; set; }
+		public string Refusal { get; set; }
 	}
 	
-	public enum CreateChatCompletionStreamResponseService_tier
+	public enum CreateChatCompletionStreamResponseChoicesFinish_reason
 	{
 		
-		auto = 0,
+		stop = 0,
 		
-		_default = 1,
+		length = 1,
 		
-		flex = 2,
+		tool_calls = 2,
+		
+		content_filter = 3,
+		
+		function_call = 4,
 	}
 	
 	public enum CreateChatCompletionStreamResponseObject
@@ -4714,14 +4741,16 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 20
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 20)]
-		public System.Nullable<System.Int32> Best_of { get; set; }
+		public string Best_of { get; set; } = 1;
 		
 		/// <summary>
 		/// Echo back the prompt in addition to the completion
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Echo { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Echo { get; set; } = false;
 		
 		/// <summary>
 		/// Number between -2.0 and 2.0. Positive values penalize new tokens based on their existing frequency in the text so far, decreasing the model's likelihood to repeat the same line verbatim.
@@ -4731,8 +4760,9 @@ namespace MyNS
 		/// Minimum: -2
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(0)]
 		[System.ComponentModel.DataAnnotations.Range(-2, 2)]
-		public System.Nullable<System.Double> Frequency_penalty { get; set; }
+		public string Frequency_penalty { get; set; } = 0;
 		
 		/// <summary>
 		/// Modify the likelihood of specified tokens appearing in the completion.
@@ -4742,7 +4772,7 @@ namespace MyNS
 		///As an example, you can pass `{"50256": -100}` to prevent the <|endoftext|> token from being generated.
 		///
 		/// </summary>
-		public System.Collections.Generic.Dictionary<string, int> Logit_bias { get; set; }
+		public string Logit_bias { get; set; }
 		
 		/// <summary>
 		/// Include the log probabilities on the `logprobs` most likely output tokens, as well the chosen tokens. For example, if `logprobs` is 5, the API will return a list of the 5 most likely tokens. The API will always return the `logprob` of the sampled token, so there may be up to `logprobs+1` elements in the response.
@@ -4753,7 +4783,7 @@ namespace MyNS
 		/// Maximum: 5
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Range(0, 5)]
-		public System.Nullable<System.Int32> Logprobs { get; set; }
+		public string Logprobs { get; set; }
 		
 		/// <summary>
 		/// The maximum number of [tokens](/tokenizer) that can be generated in the completion.
@@ -4762,8 +4792,9 @@ namespace MyNS
 		///
 		/// Minimum: 0
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Max_tokens { get; set; }
+		[System.ComponentModel.DefaultValue(16)]
+		[System.ComponentModel.DataAnnotations.Range(0, System.String.MaxValue)]
+		public string Max_tokens { get; set; } = 16;
 		
 		/// <summary>
 		/// How many completions to generate for each prompt.
@@ -4773,8 +4804,9 @@ namespace MyNS
 		/// Minimum: 1
 		/// Maximum: 128
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(1, 128)]
-		public System.Nullable<System.Int32> N { get; set; }
+		public string N { get; set; } = 1;
 		
 		/// <summary>
 		/// Number between -2.0 and 2.0. Positive values penalize new tokens based on whether they appear in the text so far, increasing the model's likelihood to talk about new topics.
@@ -4784,8 +4816,9 @@ namespace MyNS
 		/// Minimum: -2
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(0)]
 		[System.ComponentModel.DataAnnotations.Range(-2, 2)]
-		public System.Nullable<System.Double> Presence_penalty { get; set; }
+		public string Presence_penalty { get; set; } = 0;
 		
 		/// <summary>
 		/// If specified, our system will make a best effort to sample deterministically, such that repeated requests with the same `seed` and parameters should return the same result.
@@ -4793,7 +4826,7 @@ namespace MyNS
 		///Determinism is not guaranteed, and you should refer to the `system_fingerprint` response parameter to monitor changes in the backend.
 		///
 		/// </summary>
-		public System.Nullable<System.Int64> Seed { get; set; }
+		public string Seed { get; set; }
 		
 		/// <summary>
 		/// Not supported with latest reasoning models `o3` and `o4-mini`.
@@ -4808,7 +4841,8 @@ namespace MyNS
 		/// Whether to stream back partial progress. If set, tokens will be sent as data-only [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format) as they become available, with the stream terminated by a `data: [DONE]` message. [Example Python code](https://cookbook.openai.com/examples/how_to_stream_completions).
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Stream { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Stream { get; set; } = false;
 		
 		/// <summary>
 		/// Options for streaming response. Only set this when you set `stream: true`.
@@ -4832,8 +4866,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 2)]
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; } = 1;
 		
 		/// <summary>
 		/// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.
@@ -4843,8 +4878,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 1
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 1)]
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; } = 1;
 		
 		/// <summary>
 		/// A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](/docs/guides/safety-best-practices#end-user-ids).
@@ -5624,7 +5660,7 @@ namespace MyNS
 		/// <summary>
 		/// A list of integrations to enable for your fine-tuning job.
 		/// </summary>
-		public CreateFineTuningJobRequestIntegrations[] CreateFineTuningJobRequestIntegrations { get; set; }
+		public string Integrations { get; set; }
 		
 		/// <summary>
 		/// The seed controls the reproducibility of the job. Passing in the same seed and job parameters should produce the same results, but may differ in rare cases.
@@ -5634,7 +5670,7 @@ namespace MyNS
 		/// Maximum: 2147483647
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Range(0, 2147483647)]
-		public System.Nullable<System.Int32> Seed { get; set; }
+		public string Seed { get; set; }
 		
 		/// <summary>
 		/// The method used for fine-tuning.
@@ -5679,64 +5715,6 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DefaultValue(AutoChunkingStrategyRequestParamType.auto)]
 		public AutoChunkingStrategyRequestParamType N_epochs { get; set; } = AutoChunkingStrategyRequestParamType.auto;
-	}
-	
-	public class CreateFineTuningJobRequestIntegrations
-	{
-		
-		/// <summary>
-		/// The type of integration to enable. Currently, only "wandb" (Weights and Biases) is supported.
-		///
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public CreateFineTuningJobRequestIntegrationsType Type { get; set; }
-		
-		/// <summary>
-		/// The settings for your integration with Weights and Biases. This payload specifies the project that
-		///metrics will be sent to. Optionally, you can set an explicit display name for your run, add tags
-		///to your run, and set a default entity (team, username, etc) to be associated with your run.
-		///
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public CreateFineTuningJobRequestIntegrationsWandb Wandb { get; set; }
-	}
-	
-	public enum CreateFineTuningJobRequestIntegrationsType
-	{
-	}
-	
-	public class CreateFineTuningJobRequestIntegrationsWandb
-	{
-		
-		/// <summary>
-		/// The name of the project that the new run will be created under.
-		///
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		public string Project { get; set; }
-		
-		/// <summary>
-		/// A display name to set for the run. If not set, we will use the Job ID as the name.
-		///
-		/// </summary>
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// The entity to use for the run. This allows you to set the team or username of the WandB user that you would
-		///like associated with the run. If not set, the default entity for the registered WandB API key is used.
-		///
-		/// </summary>
-		public string Entity { get; set; }
-		
-		/// <summary>
-		/// A list of tags to be attached to the newly created run. These tags are passed through directly to WandB. Some
-		///default tags are generated by OpenAI: "openai/finetune", "openai/{base-model}", "openai/{ftjob-abcdef}".
-		///
-		/// </summary>
-		public string[] Tags { get; set; }
 	}
 	
 	/// <summary>
@@ -5890,8 +5868,9 @@ namespace MyNS
 		/// Minimum: 1
 		/// Maximum: 10
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(1, 10)]
-		public System.Nullable<System.Int32> N { get; set; }
+		public string N { get; set; } = 1;
 		
 		/// <summary>
 		/// The size of the generated images. Must be one of `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto` (default value) for `gpt-image-1`, and one of `256x256`, `512x512`, or `1024x1024` for `dall-e-2`.
@@ -5975,8 +5954,9 @@ namespace MyNS
 		/// Minimum: 1
 		/// Maximum: 10
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(1, 10)]
-		public System.Nullable<System.Int32> N { get; set; }
+		public string N { get; set; } = 1;
 		
 		/// <summary>
 		/// The quality of the image that will be generated. 
@@ -5992,8 +5972,7 @@ namespace MyNS
 		/// <summary>
 		/// The format in which generated images with `dall-e-2` and `dall-e-3` are returned. Must be one of `url` or `b64_json`. URLs are only valid for 60 minutes after the image has been generated. This parameter isn't supported for `gpt-image-1` which will always return base64-encoded images.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateImageEditRequestResponse_format.url)]
-		public CreateImageEditRequestResponse_format Response_format { get; set; } = CreateImageEditRequestResponse_format.url;
+		public System.Nullable<CreateImageRequestResponse_format> Response_format { get; set; }
 		
 		/// <summary>
 		/// The format in which the generated images are returned. This parameter is only supported for `gpt-image-1`. Must be one of `png`, `jpeg`, or `webp`.
@@ -6003,7 +5982,8 @@ namespace MyNS
 		/// <summary>
 		/// The compression level (0-100%) for the generated images. This parameter is only supported for `gpt-image-1` with the `webp` or `jpeg` output formats, and defaults to 100.
 		/// </summary>
-		public System.Nullable<System.Int32> Output_compression { get; set; }
+		[System.ComponentModel.DefaultValue(100)]
+		public string Output_compression { get; set; } = 100;
 		
 		/// <summary>
 		/// The size of the generated images. Must be one of `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto` (default value) for `gpt-image-1`, one of `256x256`, `512x512`, or `1024x1024` for `dall-e-2`, and one of `1024x1024`, `1792x1024`, or `1024x1792` for `dall-e-3`.
@@ -6053,6 +6033,14 @@ namespace MyNS
 		high = 4,
 		
 		auto = 5,
+	}
+	
+	public enum CreateImageRequestResponse_format
+	{
+		
+		url = 0,
+		
+		b64_json = 1,
 	}
 	
 	public enum CreateImageRequestOutput_format
@@ -6132,14 +6120,14 @@ namespace MyNS
 		/// Minimum: 1
 		/// Maximum: 10
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(1, 10)]
-		public System.Nullable<System.Int32> N { get; set; }
+		public string N { get; set; } = 1;
 		
 		/// <summary>
 		/// The format in which the generated images are returned. Must be one of `url` or `b64_json`. URLs are only valid for 60 minutes after the image has been generated.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateImageEditRequestResponse_format.url)]
-		public CreateImageEditRequestResponse_format Response_format { get; set; } = CreateImageEditRequestResponse_format.url;
+		public System.Nullable<CreateImageVariationRequestResponse_format> Response_format { get; set; }
 		
 		/// <summary>
 		/// The size of the generated images. Must be one of `256x256`, `512x512`, or `1024x1024`.
@@ -6151,6 +6139,14 @@ namespace MyNS
 		///
 		/// </summary>
 		public string User { get; set; }
+	}
+	
+	public enum CreateImageVariationRequestResponse_format
+	{
+		
+		url = 0,
+		
+		b64_json = 1,
 	}
 	
 	public enum CreateImageVariationRequestSize
@@ -6185,7 +6181,7 @@ namespace MyNS
 		/// <summary>
 		/// A list of files attached to the message, and the tools they should be added to.
 		/// </summary>
-		public CreateMessageRequestAttachments[] CreateMessageRequestAttachments { get; set; }
+		public string Attachments { get; set; }
 		
 		/// <summary>
 		/// Set of 16 key-value pairs that can be attached to an object. This can be
@@ -6205,21 +6201,6 @@ namespace MyNS
 		user = 0,
 		
 		assistant = 1,
-	}
-	
-	public class CreateMessageRequestAttachments
-	{
-		
-		/// <summary>
-		/// The ID of the file to attach to the message.
-		/// </summary>
-		public string File_id { get; set; }
-		
-		/// <summary>
-		/// The tools to add this file to.
-		/// Array member types: AssistantToolsCode, AssistantToolsFileSearchTypeOnly
-		/// </summary>
-		public object[] Tools { get; set; }
 	}
 	
 	public class CreateModelResponseProperties
@@ -6344,14 +6325,14 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Boolean> Illicit { get; set; }
+		public string Illicit { get; set; }
 		
 		/// <summary>
 		/// Content that includes instructions or advice that facilitate the planning or execution of wrongdoing that also includes violence, or that gives advice or instruction on the procurement of any weapon.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Boolean> IllicitSlashviolent { get; set; }
+		public string IllicitSlashviolent { get; set; }
 		
 		/// <summary>
 		/// Content that promotes, encourages, or depicts acts of self-harm, such as suicide, cutting, and eating disorders.
@@ -6619,7 +6600,7 @@ namespace MyNS
 		/// An upper bound for the number of tokens that can be generated for a response, including visible output tokens and [reasoning tokens](/docs/guides/reasoning).
 		///
 		/// </summary>
-		public System.Nullable<System.Int32> Max_output_tokens { get; set; }
+		public string Max_output_tokens { get; set; }
 		
 		/// <summary>
 		/// Inserts a system (or developer) message as the first item in the model's context.
@@ -6699,8 +6680,8 @@ namespace MyNS
 		///on reasoning in a response.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateAssistantRequestReasoning_effort.medium)]
-		public CreateAssistantRequestReasoning_effort Effort { get; set; } = CreateAssistantRequestReasoning_effort.medium;
+		[System.ComponentModel.DefaultValue(ReasoningEffort.medium)]
+		public ReasoningEffort Effort { get; set; } = ReasoningEffort.medium;
 		
 		/// <summary>
 		/// A summary of the reasoning performed by the model. This can be
@@ -6718,10 +6699,20 @@ namespace MyNS
 		///One of `auto`, `concise`, or `detailed`.
 		///
 		/// </summary>
-		public ReasoningSummary Generate_summary { get; set; }
+		public System.Nullable<ReasoningGenerate_summary> Generate_summary { get; set; }
 	}
 	
 	public enum ReasoningSummary
+	{
+		
+		auto = 0,
+		
+		concise = 1,
+		
+		detailed = 2,
+	}
+	
+	public enum ReasoningGenerate_summary
 	{
 		
 		auto = 0,
@@ -6790,8 +6781,8 @@ namespace MyNS
 		///on reasoning in a response.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateAssistantRequestReasoning_effort.medium)]
-		public CreateAssistantRequestReasoning_effort Reasoning_effort { get; set; } = CreateAssistantRequestReasoning_effort.medium;
+		[System.ComponentModel.DefaultValue(ReasoningEffort.medium)]
+		public ReasoningEffort Reasoning_effort { get; set; } = ReasoningEffort.medium;
 		
 		/// <summary>
 		/// Overrides the [instructions](/docs/api-reference/assistants/createAssistant) of the assistant. This is useful for modifying the behavior on a per-run basis.
@@ -6806,7 +6797,7 @@ namespace MyNS
 		/// <summary>
 		/// Adds additional messages to the thread before creating the run.
 		/// </summary>
-		public CreateMessageRequest[] Additional_messages { get; set; }
+		public string Additional_messages { get; set; }
 		
 		/// <summary>
 		/// Override the tools the assistant can use for this run. This is useful for modifying the behavior on a per-run basis.
@@ -6814,7 +6805,7 @@ namespace MyNS
 		/// Array member types: AssistantToolsCode, AssistantToolsFileSearch, AssistantToolsFunction
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.MaxLength(20)]
-		public object[] Tools { get; set; }
+		public string Tools { get; set; }
 		
 		/// <summary>
 		/// Set of 16 key-value pairs that can be attached to an object. This can be
@@ -6833,8 +6824,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 2)]
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; } = 1;
 		
 		/// <summary>
 		/// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.
@@ -6844,30 +6836,31 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 1
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 1)]
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; } = 1;
 		
 		/// <summary>
 		/// If `true`, returns a stream of events that happen during the Run as server-sent events, terminating when the Run enters a terminal state with a `data: [DONE]` message.
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Stream { get; set; }
+		public string Stream { get; set; }
 		
 		/// <summary>
 		/// The maximum number of prompt tokens that may be used over the course of the run. The run will make a best effort to use only the number of prompt tokens specified, across multiple turns of the run. If the run exceeds the number of prompt tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Max_prompt_tokens { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		public string Max_prompt_tokens { get; set; }
 		
 		/// <summary>
 		/// The maximum number of completion tokens that may be used over the course of the run. The run will make a best effort to use only the number of completion tokens specified, across multiple turns of the run. If the run exceeds the number of completion tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Max_completion_tokens { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		public string Max_completion_tokens { get; set; }
 		
 		public TruncationObject Truncation_strategy { get; set; }
 		
@@ -6908,8 +6901,8 @@ namespace MyNS
 		/// The number of most recent messages from the thread when constructing the context for the run.
 		/// Minimum: 1
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Last_messages { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(1, System.String.MaxValue)]
+		public string Last_messages { get; set; }
 	}
 	
 	public enum TruncationObjectType
@@ -7016,7 +7009,7 @@ namespace MyNS
 		/// Array member types: AssistantToolsCode, AssistantToolsFileSearch, AssistantToolsFunction
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.MaxLength(20)]
-		public object[] Tools { get; set; }
+		public string Tools { get; set; }
 		
 		/// <summary>
 		/// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of vector store IDs.
@@ -7041,8 +7034,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 2)]
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; } = 1;
 		
 		/// <summary>
 		/// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.
@@ -7052,30 +7046,31 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 1
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 1)]
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; } = 1;
 		
 		/// <summary>
 		/// If `true`, returns a stream of events that happen during the Run as server-sent events, terminating when the Run enters a terminal state with a `data: [DONE]` message.
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Stream { get; set; }
+		public string Stream { get; set; }
 		
 		/// <summary>
 		/// The maximum number of prompt tokens that may be used over the course of the run. The run will make a best effort to use only the number of prompt tokens specified, across multiple turns of the run. If the run exceeds the number of prompt tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Max_prompt_tokens { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		public string Max_prompt_tokens { get; set; }
 		
 		/// <summary>
 		/// The maximum number of completion tokens that may be used over the course of the run. The run will make a best effort to use only the number of completion tokens specified, across multiple turns of the run. If the run exceeds the number of completion tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Max_completion_tokens { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		public string Max_completion_tokens { get; set; }
 		
 		public TruncationObject Truncation_strategy { get; set; }
 		
@@ -7299,7 +7294,8 @@ namespace MyNS
 		///Note: Streaming is not supported for the `whisper-1` model and will be ignored.
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Stream { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Stream { get; set; } = false;
 	}
 	
 	public enum TranscriptionInclude
@@ -7646,18 +7642,6 @@ namespace MyNS
 		///
 		/// </summary>
 		public VectorStoreFileAttributes Attributes { get; set; }
-	}
-	
-	/// <summary>
-	/// Set of 16 key-value pairs that can be attached to an object. This can be 
-	///useful for storing additional information about the object in a structured 
-	///format, and querying for objects via API or the dashboard. Keys are strings 
-	///with a maximum length of 64 characters. Values are strings with a maximum 
-	///length of 512 characters, booleans, or numbers.
-	///
-	/// </summary>
-	public class VectorStoreFileAttributes
-	{
 	}
 	
 	public class CreateVectorStoreFileRequest
@@ -8579,20 +8563,20 @@ namespace MyNS
 		/// Only include items created after this timestamp (inclusive). This is a query parameter used to select responses.
 		/// Minimum: 0
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Created_after { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(0, System.String.MaxValue)]
+		public string Created_after { get; set; }
 		
 		/// <summary>
 		/// Only include items created before this timestamp (inclusive). This is a query parameter used to select responses.
 		/// Minimum: 0
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Created_before { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(0, System.String.MaxValue)]
+		public string Created_before { get; set; }
 		
 		/// <summary>
 		/// Whether the response has tool calls. This is a query parameter used to select responses.
 		/// </summary>
-		public System.Nullable<System.Boolean> Has_tool_calls { get; set; }
+		public string Has_tool_calls { get; set; }
 		
 		/// <summary>
 		/// **o-series models only** 
@@ -8604,28 +8588,28 @@ namespace MyNS
 		///on reasoning in a response.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateAssistantRequestReasoning_effort.medium)]
-		public CreateAssistantRequestReasoning_effort Reasoning_effort { get; set; } = CreateAssistantRequestReasoning_effort.medium;
+		[System.ComponentModel.DefaultValue(ReasoningEffort.medium)]
+		public ReasoningEffort Reasoning_effort { get; set; } = ReasoningEffort.medium;
 		
 		/// <summary>
 		/// Sampling temperature. This is a query parameter used to select responses.
 		/// </summary>
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; }
 		
 		/// <summary>
 		/// Nucleus sampling parameter. This is a query parameter used to select responses.
 		/// </summary>
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; }
 		
 		/// <summary>
 		/// List of user identifiers. This is a query parameter used to select responses.
 		/// </summary>
-		public string[] Users { get; set; }
+		public string Users { get; set; }
 		
 		/// <summary>
 		/// Whether to allow parallel tool calls. This is a query parameter used to select responses.
 		/// </summary>
-		public System.Nullable<System.Boolean> Allow_parallel_tool_calls { get; set; }
+		public string Allow_parallel_tool_calls { get; set; }
 	}
 	
 	public enum EvalResponsesSourceType
@@ -9309,17 +9293,17 @@ namespace MyNS
 		/// <summary>
 		/// An optional Unix timestamp to filter items created after this time.
 		/// </summary>
-		public System.Nullable<System.Int32> Created_after { get; set; }
+		public string Created_after { get; set; }
 		
 		/// <summary>
 		/// An optional Unix timestamp to filter items created before this time.
 		/// </summary>
-		public System.Nullable<System.Int32> Created_before { get; set; }
+		public string Created_before { get; set; }
 		
 		/// <summary>
 		/// An optional maximum number of items to return.
 		/// </summary>
-		public System.Nullable<System.Int32> Limit { get; set; }
+		public string Limit { get; set; }
 	}
 	
 	/// <summary>
@@ -9556,7 +9540,7 @@ namespace MyNS
 		/// The results of the file search tool call.
 		///
 		/// </summary>
-		public FileSearchToolCallResults[] FileSearchToolCallResults { get; set; }
+		public string Results { get; set; }
 	}
 	
 	public enum FileSearchToolCallType
@@ -9577,44 +9561,6 @@ namespace MyNS
 		incomplete = 3,
 		
 		failed = 4,
-	}
-	
-	public class FileSearchToolCallResults
-	{
-		
-		/// <summary>
-		/// The unique ID of the file.
-		///
-		/// </summary>
-		public string File_id { get; set; }
-		
-		/// <summary>
-		/// The text that was retrieved from the file.
-		///
-		/// </summary>
-		public string Text { get; set; }
-		
-		/// <summary>
-		/// The name of the file.
-		///
-		/// </summary>
-		public string Filename { get; set; }
-		
-		/// <summary>
-		/// Set of 16 key-value pairs that can be attached to an object. This can be 
-		///useful for storing additional information about the object in a structured 
-		///format, and querying for objects via API or the dashboard. Keys are strings 
-		///with a maximum length of 64 characters. Values are strings with a maximum 
-		///length of 512 characters, booleans, or numbers.
-		///
-		/// </summary>
-		public VectorStoreFileAttributes Attributes { get; set; }
-		
-		/// <summary>
-		/// The relevance score of the file - a value between 0 and 1.
-		///
-		/// </summary>
-		public System.Nullable<System.Single> Score { get; set; }
 	}
 	
 	public class FineTuneChatCompletionRequestAssistantMessage
@@ -9857,7 +9803,7 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Finished_at { get; set; }
+		public string Finished_at { get; set; }
 		
 		/// <summary>
 		/// The hyperparameters used for the fine-tuning job. This value will only be returned when running `supervised` jobs.
@@ -9906,7 +9852,7 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Trained_tokens { get; set; }
+		public string Trained_tokens { get; set; }
 		
 		/// <summary>
 		/// The file ID used for training. You can retrieve the training data with the [Files API](/docs/api-reference/files/retrieve-contents).
@@ -9928,7 +9874,7 @@ namespace MyNS
 		/// Array member types: FineTuningIntegration
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.MaxLength(5)]
-		public object[] Integrations { get; set; }
+		public string Integrations { get; set; }
 		
 		/// <summary>
 		/// The seed used for the fine-tuning job.
@@ -9940,7 +9886,7 @@ namespace MyNS
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the fine-tuning job is estimated to finish. The value will be null if the fine-tuning job is not running.
 		/// </summary>
-		public System.Nullable<System.Int32> Estimated_finish { get; set; }
+		public string Estimated_finish { get; set; }
 		
 		/// <summary>
 		/// The method used for fine-tuning.
@@ -11235,14 +11181,14 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Completed_at { get; set; }
+		public string Completed_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the message was marked as incomplete.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Incomplete_at { get; set; }
+		public string Incomplete_at { get; set; }
 		
 		/// <summary>
 		/// The entity that produced the message. One of `user` or `assistant`.
@@ -11278,7 +11224,7 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public MessageObjectAttachments[] MessageObjectAttachments { get; set; }
+		public string Attachments { get; set; }
 		
 		/// <summary>
 		/// Set of 16 key-value pairs that can be attached to an object. This can be
@@ -11333,21 +11279,6 @@ namespace MyNS
 		run_expired = 3,
 		
 		run_failed = 4,
-	}
-	
-	public class MessageObjectAttachments
-	{
-		
-		/// <summary>
-		/// The ID of the file to attach to the message.
-		/// </summary>
-		public string File_id { get; set; }
-		
-		/// <summary>
-		/// The tools to add this file to.
-		/// Array member types: AssistantToolsCode, AssistantToolsFileSearchTypeOnly
-		/// </summary>
-		public object[] Tools { get; set; }
 	}
 	
 	public class ListModelsResponse
@@ -11545,28 +11476,28 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Expired_at { get; set; }
+		public string Expired_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the run step was cancelled.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Cancelled_at { get; set; }
+		public string Cancelled_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the run step failed.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Failed_at { get; set; }
+		public string Failed_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the run step completed.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Completed_at { get; set; }
+		public string Completed_at { get; set; }
 		
 		/// <summary>
 		/// Set of 16 key-value pairs that can be attached to an object. This can be
@@ -11772,35 +11703,35 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Expires_at { get; set; }
+		public string Expires_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the run was started.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Started_at { get; set; }
+		public string Started_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the run was cancelled.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Cancelled_at { get; set; }
+		public string Cancelled_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the run failed.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Failed_at { get; set; }
+		public string Failed_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the run was completed.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Completed_at { get; set; }
+		public string Completed_at { get; set; }
 		
 		/// <summary>
 		/// Details on why the run is incomplete. Will be `null` if the run is not incomplete.
@@ -11856,12 +11787,12 @@ namespace MyNS
 		/// <summary>
 		/// The sampling temperature used for this run. If not set, defaults to 1.
 		/// </summary>
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; }
 		
 		/// <summary>
 		/// The nucleus sampling value used for this run. If not set, defaults to 1.
 		/// </summary>
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; }
 		
 		/// <summary>
 		/// The maximum number of prompt tokens specified to have been used over the course of the run.
@@ -11870,8 +11801,8 @@ namespace MyNS
 		/// Minimum: 256
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Max_prompt_tokens { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		public string Max_prompt_tokens { get; set; }
 		
 		/// <summary>
 		/// The maximum number of completion tokens specified to have been used over the course of the run.
@@ -11880,8 +11811,8 @@ namespace MyNS
 		/// Minimum: 256
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Max_completion_tokens { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		public string Max_completion_tokens { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -12347,14 +12278,14 @@ namespace MyNS
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the vector store will expire.
 		/// </summary>
-		public System.Nullable<System.Int32> Expires_at { get; set; }
+		public string Expires_at { get; set; }
 		
 		/// <summary>
 		/// The Unix timestamp (in seconds) for when the vector store was last active.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		public System.Nullable<System.Int32> Last_active_at { get; set; }
+		public string Last_active_at { get; set; }
 		
 		/// <summary>
 		/// Set of 16 key-value pairs that can be attached to an object. This can be
@@ -13056,8 +12987,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 2)]
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; } = 1;
 		
 		/// <summary>
 		/// An alternative to sampling with temperature, called nucleus sampling,
@@ -13070,8 +13002,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 1
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 1)]
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; } = 1;
 		
 		/// <summary>
 		/// A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](/docs/guides/safety-best-practices#end-user-ids).
@@ -13091,17 +13024,8 @@ namespace MyNS
 		///  When this parameter is set, the response body will include the `service_tier` utilized.
 		///
 		/// </summary>
-		public System.Nullable<ModelResponsePropertiesService_tier> Service_tier { get; set; }
-	}
-	
-	public enum ModelResponsePropertiesService_tier
-	{
-		
-		auto = 0,
-		
-		_default = 1,
-		
-		flex = 2,
+		[System.ComponentModel.DefaultValue(ServiceTier.auto)]
+		public ServiceTier Service_tier { get; set; } = ServiceTier.auto;
 	}
 	
 	public class ModifyAssistantRequest
@@ -13123,8 +13047,8 @@ namespace MyNS
 		///on reasoning in a response.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateAssistantRequestReasoning_effort.medium)]
-		public CreateAssistantRequestReasoning_effort Reasoning_effort { get; set; } = CreateAssistantRequestReasoning_effort.medium;
+		[System.ComponentModel.DefaultValue(ReasoningEffort.medium)]
+		public ReasoningEffort Reasoning_effort { get; set; } = ReasoningEffort.medium;
 		
 		/// <summary>
 		/// The name of the assistant. The maximum length is 256 characters.
@@ -13182,8 +13106,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 2
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 2)]
-		public System.Nullable<System.Double> Temperature { get; set; }
+		public string Temperature { get; set; } = 1;
 		
 		/// <summary>
 		/// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.
@@ -13193,8 +13118,9 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 1
 		/// </summary>
+		[System.ComponentModel.DefaultValue(1)]
 		[System.ComponentModel.DataAnnotations.Range(0, 1)]
-		public System.Nullable<System.Double> Top_p { get; set; }
+		public string Top_p { get; set; } = 1;
 		
 		/// <summary>
 		/// Specifies the format that the model must output. Compatible with [GPT-4o](/docs/models#gpt-4o), [GPT-4 Turbo](/docs/models#gpt-4-turbo-and-gpt-4), and all GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`.
@@ -13528,7 +13454,7 @@ namespace MyNS
 		/// <summary>
 		/// The Unix timestamp (in seconds) of when the project was archived or `null`.
 		/// </summary>
-		public System.Nullable<System.Int32> Archived_at { get; set; }
+		public string Archived_at { get; set; }
 		
 		/// <summary>
 		/// `active` or `archived`
@@ -16001,7 +15927,7 @@ namespace MyNS
 		/// <summary>
 		/// The log probabilities of the transcription.
 		/// </summary>
-		public LogProbProperties[] Logprobs { get; set; }
+		public string Logprobs { get; set; }
 	}
 	
 	public enum RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType
@@ -16051,7 +15977,7 @@ namespace MyNS
 		/// <summary>
 		/// The log probabilities of the transcription.
 		/// </summary>
-		public LogProbProperties[] Logprobs { get; set; }
+		public string Logprobs { get; set; }
 	}
 	
 	public enum RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType
@@ -18197,26 +18123,6 @@ namespace MyNS
 	}
 	
 	/// <summary>
-	/// **o-series models only** 
-	///
-	///Constrains effort on reasoning for 
-	///[reasoning models](https://platform.openai.com/docs/guides/reasoning).
-	///Currently supported values are `low`, `medium`, and `high`. Reducing
-	///reasoning effort can result in faster responses and fewer tokens used
-	///on reasoning in a response.
-	///
-	/// </summary>
-	public enum ReasoningEffort
-	{
-		
-		low = 0,
-		
-		medium = 1,
-		
-		high = 2,
-	}
-	
-	/// <summary>
 	/// A description of the chain of thought used by a reasoning model while generating
 	///a response.
 	///
@@ -18315,7 +18221,7 @@ namespace MyNS
 		/// An upper bound for the number of tokens that can be generated for a response, including visible output tokens and [reasoning tokens](/docs/guides/reasoning).
 		///
 		/// </summary>
-		public System.Nullable<System.Int32> Max_output_tokens { get; set; }
+		public string Max_output_tokens { get; set; }
 		
 		/// <summary>
 		/// Inserts a system (or developer) message as the first item in the model's context.
@@ -18372,8 +18278,7 @@ namespace MyNS
 		///  size for a model, the request will fail with a 400 error.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateResponseTruncation.disabled)]
-		public CreateResponseTruncation Truncation { get; set; } = CreateResponseTruncation.disabled;
+		public System.Nullable<ResponseTruncation> Truncation { get; set; }
 	}
 	
 	public class ResponseText
@@ -18400,6 +18305,14 @@ namespace MyNS
 	
 	public enum ResponseTool_choice
 	{
+	}
+	
+	public enum ResponseTruncation
+	{
+		
+		auto = 0,
+		
+		disabled = 1,
 	}
 	
 	/// <summary>
@@ -19174,7 +19087,8 @@ namespace MyNS
 		///guide](/docs/guides/structured-outputs).
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Strict { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Strict { get; set; } = false;
 	}
 	
 	/// <summary>
@@ -19465,7 +19379,7 @@ namespace MyNS
 		/// An upper bound for the number of tokens that can be generated for a response, including visible output tokens and [reasoning tokens](/docs/guides/reasoning).
 		///
 		/// </summary>
-		public System.Nullable<System.Int32> Max_output_tokens { get; set; }
+		public string Max_output_tokens { get; set; }
 		
 		/// <summary>
 		/// Inserts a system (or developer) message as the first item in the model's context.
@@ -19522,8 +19436,7 @@ namespace MyNS
 		///  size for a model, the request will fail with a 400 error.
 		///
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CreateResponseTruncation.disabled)]
-		public CreateResponseTruncation Truncation { get; set; } = CreateResponseTruncation.disabled;
+		public System.Nullable<ResponsePropertiesTruncation> Truncation { get; set; }
 	}
 	
 	public class ResponsePropertiesText
@@ -19550,6 +19463,14 @@ namespace MyNS
 	
 	public enum ResponsePropertiesTool_choice
 	{
+	}
+	
+	public enum ResponsePropertiesTruncation
+	{
+		
+		auto = 0,
+		
+		disabled = 1,
 	}
 	
 	/// <summary>
@@ -20941,28 +20862,6 @@ namespace MyNS
 		scroll = 0,
 	}
 	
-	/// <summary>
-	/// Specifies the latency tier to use for processing the request. This parameter is relevant for customers subscribed to the scale tier service:
-	///  - If set to 'auto', and the Project is Scale tier enabled, the system
-	///    will utilize scale tier credits until they are exhausted.
-	///  - If set to 'auto', and the Project is not Scale tier enabled, the request will be processed using the default service tier with a lower uptime SLA and no latency guarentee.
-	///  - If set to 'default', the request will be processed using the default service tier with a lower uptime SLA and no latency guarentee.
-	///  - If set to 'flex', the request will be processed with the Flex Processing service tier. [Learn more](/docs/guides/flex-processing).
-	///  - When not set, the default behavior is 'auto'.
-	///
-	///  When this parameter is set, the response body will include the `service_tier` utilized.
-	///
-	/// </summary>
-	public enum ServiceTier
-	{
-		
-		auto = 0,
-		
-		_default = 1,
-		
-		flex = 2,
-	}
-	
 	public class StaticChunkingStrategy
 	{
 		
@@ -21061,7 +20960,7 @@ namespace MyNS
 		/// If `true`, returns a stream of events that happen during the Run as server-sent events, terminating when the Run enters a terminal state with a `data: [DONE]` message.
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Stream { get; set; }
+		public string Stream { get; set; }
 	}
 	
 	public class SubmitToolOutputsRunRequestTool_outputs
@@ -21146,7 +21045,8 @@ namespace MyNS
 		///guide](/docs/guides/structured-outputs).
 		///
 		/// </summary>
-		public System.Nullable<System.Boolean> Strict { get; set; }
+		[System.ComponentModel.DefaultValue(false)]
+		public string Strict { get; set; } = false;
 	}
 	
 	/// <summary>
@@ -21861,7 +21761,7 @@ namespace MyNS
 		/// <summary>
 		/// When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
 		/// </summary>
-		public System.Nullable<System.Boolean> Batch { get; set; }
+		public string Batch { get; set; }
 	}
 	
 	public enum UsageCompletionsResultObject
@@ -22909,7 +22809,7 @@ namespace MyNS
 		/// <summary>
 		/// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`. `medium` is the default.
 		/// </summary>
-		public CreateAssistantRequestReasoning_effort Search_context_size { get; set; }
+		public ReasoningEffort Search_context_size { get; set; }
 	}
 	
 	public enum WebSearchPreviewToolType
@@ -25828,9 +25728,9 @@ namespace MyNS
 		/// <param name="metadata">Optional metadata filter. To filter, use the syntax `metadata[k]=v`. Alternatively, set `metadata=null` to indicate no metadata.
 		///</param>
 		/// <returns>OK</returns>
-		public async Task<ListPaginatedFineTuningJobsResponse> ListPaginatedFineTuningJobsAsync(string after, int limit, System.Collections.Generic.Dictionary<string, string> metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListPaginatedFineTuningJobsResponse> ListPaginatedFineTuningJobsAsync(string after, int limit, string metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + metadata;
+			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + (metadata==null? "" : System.Uri.EscapeDataString(metadata));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -25862,9 +25762,9 @@ namespace MyNS
 		/// <param name="metadata">Optional metadata filter. To filter, use the syntax `metadata[k]=v`. Alternatively, set `metadata=null` to indicate no metadata.
 		///</param>
 		/// <returns>OK</returns>
-		public ListPaginatedFineTuningJobsResponse ListPaginatedFineTuningJobs(string after, int limit, System.Collections.Generic.Dictionary<string, string> metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public ListPaginatedFineTuningJobsResponse ListPaginatedFineTuningJobs(string after, int limit, string metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + metadata;
+			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + (metadata==null? "" : System.Uri.EscapeDataString(metadata));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

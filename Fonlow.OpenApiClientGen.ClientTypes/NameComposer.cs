@@ -58,7 +58,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 					break;
 				default: throw new InvalidDataException("Impossible");
-			};
+			}
+			;
 
 			return renamer.RefinePropertyName(actionName);
 		}
@@ -102,7 +103,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <returns></returns>
 		string ComposeActionNameForPathAsContainer(OpenApiOperation op, string httpMethod)
 		{
-			string byWhat = String.Join("And", op.Parameters.Where(p => p.In == ParameterLocation.Path || p.In == ParameterLocation.Query).Select(p => NameFunc.ToTitleCase(renamer.RefineParameterName(p.Name))));
+			string byWhat = op.Parameters == null ? null : String.Join("And", op.Parameters.Where(p => p.In == ParameterLocation.Path || p.In == ParameterLocation.Query).Select(p => NameFunc.ToTitleCase(renamer.RefineParameterName(p.Name))));
 			return httpMethod + (String.IsNullOrEmpty(byWhat) ? String.Empty : "By" + byWhat);
 		}
 
@@ -115,7 +116,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <returns></returns>
 		string ComposeActionNameWithPath(OpenApiOperation op, string httpMethod, string path)
 		{
-			string byWhat = String.Join("And", op.Parameters.Where(p => p.In == ParameterLocation.Query).Select(p => NameFunc.ToTitleCase(renamer.RefineParameterName(p.Name))));
+			string byWhat = op.Parameters == null ? null : String.Join("And", op.Parameters.Where(p => p.In == ParameterLocation.Query).Select(p => NameFunc.ToTitleCase(renamer.RefineParameterName(p.Name))));
 			return PathToActionOrContainerName(path) + httpMethod + (String.IsNullOrEmpty(byWhat) ? String.Empty : "By" + byWhat);
 		}
 
@@ -158,8 +159,9 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		public string PathToActionOrContainerName(string path)
 		{
 			Uri uri = new("http://dummy.net" + path.Replace('-', '_'));
-			IEnumerable<string> pathSegments = uri.Segments.Select(s=> { 
-				if (s.Contains("%7B")&& s.Contains("%7D"))
+			IEnumerable<string> pathSegments = uri.Segments.Select(s =>
+			{
+				if (s.Contains("%7B") && s.Contains("%7D"))
 				{
 					return s.Replace("%7B", "_").Replace("%7D", "").Replace('.', '_');
 				}

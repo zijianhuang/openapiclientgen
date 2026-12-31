@@ -75,7 +75,7 @@ namespace Fonlow.OpenApiClientGen.CS
 			this.parameterDescriptions = parametersRefBuilder.OpenApiParametersToParameterDescriptions(apiOperation.Parameters);
 			if (httpMethod == HttpMethod.Post || httpMethod == HttpMethod.Put || httpMethod == HttpMethod.Patch)
 			{
-				Tuple<CodeTypeReference, string, bool> kc = bodyContentRefBuilder.GetBodyContent(apiOperation, httpMethod.ToString(), relativePath, settings.DotsToNamespaces);
+				Tuple<CodeTypeReference, string, bool> kc = bodyContentRefBuilder.GetBodyContent(apiOperation, httpMethod.Method.ToPascalCase(), relativePath, settings.DotsToNamespaces);
 				if (kc != null)
 				{
 					this.requestBodyCodeTypeReference = kc.Item1;
