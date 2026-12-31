@@ -91,7 +91,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			var type = schema.Type;
 			IList<IOpenApiSchema> allOfBaseTypeSchemaList = schema.AllOf; //maybe empty
 			var enumTypeList = schema.Enum; //maybe empty
-			bool isForClass = enumTypeList.Count == 0;
+			bool isForClass = enumTypeList == null || enumTypeList.Count == 0;
 			CodeTypeDeclaration typeDeclaration = null;
 
 			CodeTypeDeclaration existingType = ComponentsHelper.FindTypeDeclarationInNamespaces(codeCompileUnit.Namespaces, currentTypeName, ns);
@@ -102,7 +102,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (isForClass)
 			{
-				if (schema.Properties.Count > 0 || (schema.Properties.Count == 0 && allOfBaseTypeSchemaList.Count > 1))
+				if (schema.Properties?.Count > 0 || (schema.Properties?.Count == 0 && allOfBaseTypeSchemaList?.Count > 1))
 				{
 					if (FindCodeTypeDeclarationInNamespaces(currentTypeName, ns) != null)
 					{
@@ -254,7 +254,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			string primitivePropertyType = propertySchema.Type?.ToString();
 			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType);
-			bool isRequired = schema.Required.Contains(refId); //compare with the original key
+			bool isRequired = schema.Required!= null && schema.Required.Contains(refId); //compare with the original key
 			CodeMemberField clientProperty;
 
 			if (String.IsNullOrEmpty(primitivePropertyType))
