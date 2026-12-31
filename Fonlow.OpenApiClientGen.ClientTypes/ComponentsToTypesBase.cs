@@ -8,6 +8,7 @@ using System.Data;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text.Json.Nodes;
 
 namespace Fonlow.OpenApiClientGen.ClientTypes
 {
@@ -173,20 +174,20 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// The Id will be translated to proper C# type name and namespace if the YAML does support namespace in components.
 		/// </summary>
 		/// <param name="item">Reference Id and its schema</param>
-		public abstract void AddTypeToCodeDom(string refId, OpenApiSchema schema);
+		public abstract void AddTypeToCodeDom(string refId, IOpenApiSchema schema);
 
-		public abstract void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<IOpenApiAny> enumTypeList);
+		public abstract void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<JsonNode> enumTypeList);
 
-		public void AddProperties(CodeTypeDeclaration typeDeclaration, OpenApiSchema schema, string currentTypeName, string ns)
+		public void AddProperties(CodeTypeDeclaration typeDeclaration, IOpenApiSchema schema, string currentTypeName, string ns)
 		{
-			IEnumerable<KeyValuePair<string, OpenApiSchema>> propertyList = settings.SortTypesMembersAndMethods ? schema.Properties.OrderBy(d => d.Key) : schema.Properties;
-			foreach (KeyValuePair<string, OpenApiSchema> p in propertyList)
+			IEnumerable<KeyValuePair<string, IOpenApiSchema>> propertyList = settings.SortTypesMembersAndMethods ? schema.Properties.OrderBy(d => d.Key) : schema.Properties;
+			foreach (KeyValuePair<string, IOpenApiSchema> p in propertyList)
 			{
 				AddProperty(p.Key, p.Value, typeDeclaration, schema, currentTypeName, ns);
 			}
 		}
 
-		protected abstract void AddProperty(string refId, OpenApiSchema propertySchema, CodeTypeDeclaration typeDeclaration, OpenApiSchema schema, string currentTypeName, string ns);
+		protected abstract void AddProperty(string refId, IOpenApiSchema propertySchema, CodeTypeDeclaration typeDeclaration, IOpenApiSchema schema, string currentTypeName, string ns);
 
 		public Tuple<CodeTypeReference, CodeTypeDeclaration> GenerateCasualEnum(OpenApiSchema propertySchema, string typeDeclarationName, string propertyName, string ns)
 		{
@@ -384,7 +385,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			return s.Replace("\"", "\\\"");
 		}
 
-		protected abstract void CreateTypeDocComment(string refId, OpenApiSchema typeSchema, CodeTypeMember typeDeclaration);
+		protected abstract void CreateTypeDocComment(string refId, IOpenApiSchema typeSchema, CodeTypeMember typeDeclaration);
 
 		protected abstract void CreateMemberDocComment(string refId, OpenApiSchema memberSchema, CodeMemberField propertyField, OpenApiSchema modelSchema);
 

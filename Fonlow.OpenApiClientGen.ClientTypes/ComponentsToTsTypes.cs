@@ -7,9 +7,12 @@ using System.CodeDom;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace Fonlow.OpenApiClientGen.ClientTypes
 {
@@ -78,7 +81,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			return new CodeObjectHelper(asModule);
 		}
 
-		public override void AddTypeToCodeDom(string refId, OpenApiSchema schema)
+		public override void AddTypeToCodeDom(string refId, IOpenApiSchema schema)
 		{
 			var ns = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(refId) : settings.ClientNamespace;
 			var currentTypeName = Renamer.RefineTypeName(refId, ns, settings.DotsToNamespaces);
@@ -228,7 +231,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			RemoveRegisteredSchemaRefId(refId);
 		}
 
-		protected override void AddProperty(string refId, OpenApiSchema propertySchema, CodeTypeDeclaration typeDeclaration, OpenApiSchema schema, string currentTypeName, string ns)
+		protected override void AddProperty(string refId, IOpenApiSchema propertySchema, CodeTypeDeclaration typeDeclaration, IOpenApiSchema schema, string currentTypeName, string ns)
 		{
 			var isKeyNameValidTsPropertyName = NameFunc.IsKeyNameValidTsPropertyName(refId);
 			string propertyName = isKeyNameValidTsPropertyName ? refId : $"'{refId}'";
@@ -637,7 +640,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			return null;
 		}
 
-		protected override void CreateTypeDocComment(string refId, OpenApiSchema typeSchema, CodeTypeMember typeDeclaration)
+		protected override void CreateTypeDocComment(string refId, IOpenApiSchema typeSchema, CodeTypeMember typeDeclaration)
 		{
 			string typeComment = typeSchema.Description;
 			if (String.IsNullOrEmpty(typeComment))
@@ -655,112 +658,52 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			typeDeclaration.Comments.Add(new CodeCommentStatement(typeComment, true));
 		}
 
-		public override void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<IOpenApiAny> enumTypeList)
+		public override void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<JsonNode> enumTypeList)
 		{
 			int k = 0;
-			foreach (IOpenApiAny enumMember in enumTypeList)
+			foreach (JsonNode enumMember in enumTypeList)
 			{
-				if (enumMember is OpenApiString stringMember)
-				{
-					var memberName = RefineTsEnumMemberName(stringMember.Value);
-					int intValue = k;
-					CodeMemberField clientField = new()
-					{
-						Name = memberName,
-						InitExpression = settings.EnumToString ? new CodePrimitiveExpression("'" + stringMember.Value.Replace("'", "\\'") + "'") : new CodePrimitiveExpression(intValue),
-					};
+				string memberName;
+				object initValue = k;
 
-					typeDeclaration.Members.Add(clientField);
-					k++;
+				if (enumMember is null || enumMember.IsJsonNullSentinel())
+				{
+					memberName = "_null";
 				}
-				else if (enumMember is OpenApiInteger intMember)
+				else if (enumMember.GetValueKind() == JsonValueKind.String)
 				{
-					string memberName = Renamer.RefineEnumMemberName(intMember.Value.ToString());
-					int intValue = k;
-					CodeMemberField clientField = new()
+					string text = enumMember.GetValue<string>();
+					memberName = RefineTsEnumMemberName(text);
+					if (settings.EnumToString)
 					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(intValue),
-					};
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
+						initValue = "'" + text.Replace("'", "\\'") + "'";
+					}
 				}
-				else if (enumMember is OpenApiLong longMember)
+				else if (enumMember.GetValueKind() == JsonValueKind.Number)
 				{
-					string memberName = Renamer.RefineEnumMemberName(longMember.Value.ToString());
-					int intValue = k;
-					CodeMemberField clientField = new()
+					string raw = enumMember.ToJsonString();
+					if (long.TryParse(raw, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out long longValue))
 					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(intValue),
-					};
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiPassword passwordMember) // aws alexaforbusiness has PhoneNumberType defined as password format
-				{
-					string memberName = Renamer.RefineEnumMemberName(passwordMember.Value);
-					int intValue = k;
-					CodeMemberField clientField = new()
+						memberName = Renamer.RefineEnumMemberName(longValue.ToString());
+					}
+					else
 					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(intValue),
-					};
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiDouble doubleMember) //listennotes.com\2.0 has funky definition of casual enum of type double
-				{
-					string memberName = Renamer.RefineEnumMemberName(doubleMember.Value.ToString());
-					double doubleValue = doubleMember.Value;
-					CodeMemberField clientField = doubleMember.Value.ToString() == "NaN" ?
-						new()
-						{
-							Name = memberName,
-							InitExpression = new CodePrimitiveExpression(k),
-						}
-						:
-						new()
-						{
-							Name = memberName,
-							InitExpression = double.IsInteger(doubleValue) ? new CodePrimitiveExpression(Convert.ToInt32(doubleValue)) : new CodePrimitiveExpression(doubleValue),
-						};
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiFloat floatMember)
-				{
-					string memberName = "_" + Renamer.RefineEnumMemberName(floatMember.Value.ToString());
-					double floatValue = floatMember.Value;
-					CodeMemberField clientField = new()
-					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(floatValue),
-					};
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiNull nullMember) //listennotes.com\2.0 has funky definition of casual enum of type double
-				{
-					string memberName = "_null";
-					CodeMemberField clientField = new()
-					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(k),
-					};
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
+						double doubleValue = double.Parse(raw, CultureInfo.InvariantCulture);
+						memberName = Renamer.RefineEnumMemberName(doubleValue.ToString());
+						initValue = double.IsInteger(doubleValue) ? Convert.ToInt32(doubleValue) : doubleValue;
+					}
 				}
 				else
 				{
-					throw new ArgumentException($"Not yet supported enumMember of {enumMember.GetType()} with {typeDeclaration.Name}");
+					throw new ArgumentException($"Not yet supported enumMember of {enumMember.GetValueKind()} with {typeDeclaration.Name}");
 				}
+
+				typeDeclaration.Members.Add(new CodeMemberField
+				{
+					Name = memberName,
+					InitExpression = new CodePrimitiveExpression(initValue),
+				});
+				k++;
 			}
 		}
 

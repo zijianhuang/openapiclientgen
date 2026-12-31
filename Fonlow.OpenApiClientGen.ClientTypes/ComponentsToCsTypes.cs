@@ -1,13 +1,15 @@
 ﻿using Fonlow.Poco2Client;
-using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi;
 using System;
 using System.CodeDom;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace Fonlow.OpenApiClientGen.ClientTypes
 {
@@ -78,7 +80,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// The namespace is extracted from refId if refId contains dots.
 		/// </summary>
 		/// <param name="item">Reference Id and its schema</param>
-		public override void AddTypeToCodeDom(string refId, OpenApiSchema schema)
+		public override void AddTypeToCodeDom(string refId, IOpenApiSchema schema)
 		{
 			if (refId == "BoundingBox")
 			{
@@ -93,9 +95,9 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			RegisterSchemaRefIdToBeAdded(refId);
 
-			string type = schema.Type;
-			IList<OpenApiSchema> allOfBaseTypeSchemaList = schema.AllOf; //maybe empty
-			IList<IOpenApiAny> enumTypeList = schema.Enum; //maybe empty
+			var type = schema.Type;
+			IList<IOpenApiSchema> allOfBaseTypeSchemaList = schema.AllOf; //maybe empty
+			IList<JsonNode> enumTypeList = schema.Enum; //maybe empty
 			bool isForClass = enumTypeList.Count == 0;
 			CodeTypeDeclaration typeDeclaration = null;
 
@@ -110,7 +112,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				if (schema.Properties.Count > 0 || (schema.Properties.Count == 0 && allOfBaseTypeSchemaList.Count > 1))
 				{
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
-					if (String.IsNullOrEmpty(type) && allOfBaseTypeSchemaList.Count > 0)
+					if (!type.HasValue && allOfBaseTypeSchemaList.Count > 0)
 					{
 						OpenApiSchema allOfRef = allOfBaseTypeSchemaList[0];
 						if (allOfRef.Reference == null)
@@ -125,7 +127,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 						if (allOfBaseTypeSchemaList.Count > 1)
 						{
-							OpenApiSchema allOfProperteisSchema = allOfBaseTypeSchemaList[1]; //the 2nd one points to properties of the derived type, while the 1st one points to the base type.
+							var allOfProperteisSchema = allOfBaseTypeSchemaList[1]; //the 2nd one points to properties of the derived type, while the 1st one points to the base type.
 							AddProperties(typeDeclaration, allOfProperteisSchema, currentTypeName, ns);
 						}
 					}
@@ -144,7 +146,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						typeDeclaration.CustomAttributes.Add(new CodeAttributeDeclaration("System.SerializableAttribute"));
 					}
 				}
-				else if (type == "array") // wrapper of array. Microsoft OpenApi library could not intepret this as type alias, so I have to register the alias myself.
+				else if (type == JsonSchemaType.Array) // wrapper of array. Microsoft OpenApi library could not intepret this as type alias, so I have to register the alias myself.
 				{
 					OpenApiReference itemsRef = schema.Items.Reference;
 					if (itemsRef == null) //Array type with casual schema
@@ -160,9 +162,9 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 								Trace.TraceInformation($"TypeAliasDic.Add({refId}, {typeNameX}) -- generated: {newTypeName}");
 							}
 						}
-						else if (!String.IsNullOrEmpty(schema.Items.Type)) // add type alias as something like "using Code_frequency_stat = int[];"
+						else if (schema.Items.Type.HasValue) // add type alias as something like "using Code_frequency_stat = int[];"
 						{
-							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schema.Items.Type, schema.Items.Format);
+							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schema.Items.Type.Value.ToString(), schema.Items.Format);
 							var typeNameX = TypeRefHelper.ArrayAsIEnumerableDerivedToType(clrType.Name, settings.ArrayAs);
 							TypeAliasDic.Add(refId, typeNameX);
 						}
@@ -198,13 +200,13 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						Trace.TraceInformation($"TypeAliasDic.Add({refId}, {typeNameX})");
 					}
 				}
-				else if (type != "object" && !String.IsNullOrEmpty(type))
+				else if (type.HasValue && type !=  JsonSchemaType.Object)
 				{
-					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type, null);
+					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.ToString(), null);
 					TypeAliasDic.Add(refId, clrType.FullName);
 					Trace.TraceInformation($"TypeAliasDic.Add({refId}, {clrType.FullName}) -- clrType: {clrType.FullName}");
 				}
-				else if (type == "object" || String.IsNullOrEmpty(type))//object alias without properties
+				else if (type == JsonSchemaType.Object || !type.HasValue)//object alias without properties
 				{
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
 					CreateTypeDocComment(refId, schema, typeDeclaration);
@@ -271,168 +273,76 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			RemoveRegisteredSchemaRefId(refId);
 		}
 
-		public override void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<IOpenApiAny> enumTypeList)
+		public override void AddEnumMembers(CodeTypeDeclaration typeDeclaration, IList<JsonNode> enumTypeList)
 		{
 			int k = 0;
-			foreach (IOpenApiAny enumMember in enumTypeList)
+			foreach (JsonNode enumMember in enumTypeList)
 			{
-				if (enumMember is OpenApiString stringMember)
+				string memberName;
+				object initValue = k;
+				CodeAttributeArgument valueArgument = null;
+
+				if (enumMember is null || enumMember.IsJsonNullSentinel())
 				{
-					var stringMemberValue = stringMember.Value;
+					memberName = "_null";
+				}
+				else if (enumMember.GetValueKind() == JsonValueKind.String)
+				{
+					string text = enumMember.GetValue<string>();
 					if (settings.UsePascalCase)
 					{
-						stringMemberValue = stringMemberValue.ToPascalCase();
+						text = text.ToPascalCase();
 					}
 
-					string memberName = Renamer.RefineEnumMemberName(stringMemberValue, settings);
-					bool hasFunkyMemberName = memberName != stringMemberValue;
-					int intValue = k;
-					CodeMemberField clientField = new()
+					memberName = Renamer.RefineEnumMemberName(text, settings);
+					if (memberName != text || settings.EnumToString)
 					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(intValue),
-					};
-
-					if (settings.DecorateDataModelWithDataContract)
-					{
-						if (hasFunkyMemberName || settings.EnumToString)
-						{
-							clientField.CustomAttributes.Add(new CodeAttributeDeclaration($"System.Runtime.Serialization.EnumMemberAttribute", new CodeAttributeArgument("Value", new CodeSnippetExpression($"\"{stringMemberValue}\""))));
-						}
-						else
-						{
-							clientField.CustomAttributes.Add(new CodeAttributeDeclaration("System.Runtime.Serialization.EnumMemberAttribute"));
-						}
+						valueArgument = new CodeAttributeArgument("Value", new CodeSnippetExpression($"\"{text}\""));
 					}
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
 				}
-				else if (enumMember is OpenApiInteger intMember)
+				else if (enumMember.GetValueKind() == JsonValueKind.Number)
 				{
-					string memberName = Renamer.RefineEnumMemberName(intMember.Value.ToString());//take care of negative value
-					int intValue = intMember.Value;
-					CodeMemberField clientField = new()
+					string raw = enumMember.ToJsonString();
+					if (long.TryParse(raw, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out long longValue))
 					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(intValue),
-					};
-
-					if (settings.DecorateDataModelWithDataContract)
-					{
-						clientField.CustomAttributes.Add(new CodeAttributeDeclaration("System.Runtime.Serialization.EnumMemberAttribute"));
+						memberName = Renamer.RefineEnumMemberName(longValue.ToString());
+						initValue = longValue is >= int.MinValue and <= int.MaxValue ? (object)(int)longValue : longValue;
 					}
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiLong longMember)
-				{
-					string memberName = Renamer.RefineEnumMemberName(longMember.Value.ToString());
-					long longValue = longMember.Value;
-					CodeMemberField clientField = new()
+					else
 					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(longValue),
-					};
-
-					if (settings.DecorateDataModelWithDataContract)
-					{
-						clientField.CustomAttributes.Add(new CodeAttributeDeclaration("System.Runtime.Serialization.EnumMemberAttribute"));
+						double doubleValue = double.Parse(raw, CultureInfo.InvariantCulture);
+						memberName = Renamer.RefineEnumMemberName(doubleValue.ToString());
+						initValue = double.IsInteger(doubleValue) ? (object)Convert.ToInt32(doubleValue) : doubleValue;
 					}
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiPassword passwordMember) // aws alexaforbusiness has PhoneNumberType defined as password format
-				{
-					string memberName = Renamer.RefineEnumMemberName(passwordMember.Value);
-					int intValue = k;
-					CodeMemberField clientField = new()
-					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(intValue),
-					};
-
-					if (settings.DecorateDataModelWithDataContract)
-					{
-						clientField.CustomAttributes.Add(new CodeAttributeDeclaration("System.Runtime.Serialization.EnumMemberAttribute"));
-					}
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiDouble doubleMember) //listennotes.com\2.0 has funky definition of casual enum of type double
-				{
-					//MS openapi parser may intepret 0 or 1 as double rather than integer and this cause the value become 0D or 1D. And some openApi definitions actually float or double as enum member.
-					//MS operapi parser intepret NaN as double and then double.NaN
-					string memberName = Renamer.RefineEnumMemberName(doubleMember.Value.ToString());
-					double doubleValue = doubleMember.Value;
-					CodeMemberField clientField = doubleMember.Value.ToString() == "NaN" ?
-						new()
-						{
-							Name = memberName,
-							InitExpression = new CodePrimitiveExpression(k),
-						}
-						:
-						new()
-						{
-							Name = memberName,
-							InitExpression = double.IsInteger(doubleValue) ? new CodePrimitiveExpression(Convert.ToInt32(doubleValue)) : new CodePrimitiveExpression(doubleValue),
-						};
-
-					if (settings.DecorateDataModelWithDataContract)
-					{
-						clientField.CustomAttributes.Add(new CodeAttributeDeclaration("System.Runtime.Serialization.EnumMemberAttribute"));
-					}
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiFloat floatMember)
-				{
-					string memberName = "_" + floatMember.Value.ToString();
-					double floatValue = floatMember.Value;
-					CodeMemberField clientField = new()
-					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(floatValue),
-					};
-
-					if (settings.DecorateDataModelWithDataContract)
-					{
-						clientField.CustomAttributes.Add(new CodeAttributeDeclaration("System.Runtime.Serialization.EnumMemberAttribute"));
-					}
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
-				}
-				else if (enumMember is OpenApiNull nullMember) //listennotes.com\2.0 has funky definition of casual enum of type double
-				{
-					string memberName = "_null";
-					CodeMemberField clientField = new()
-					{
-						Name = memberName,
-						InitExpression = new CodePrimitiveExpression(k),
-					};
-
-					if (settings.DecorateDataModelWithDataContract)
-					{
-						clientField.CustomAttributes.Add(new CodeAttributeDeclaration("System.Runtime.Serialization.EnumMemberAttribute"));
-					}
-
-					typeDeclaration.Members.Add(clientField);
-					k++;
 				}
 				else
 				{
-					var enumMemberType = enumMember.GetType();
-					throw new ArgumentException($"Not yet supported enumMember of {enumMemberType} with {typeDeclaration.Name}");
+					throw new ArgumentException($"Not yet supported enumMember of {enumMember.GetValueKind()} with {typeDeclaration.Name}");
 				}
+
+				CodeMemberField clientField = new()
+				{
+					Name = memberName,
+					InitExpression = new CodePrimitiveExpression(initValue),
+				};
+
+				if (settings.DecorateDataModelWithDataContract)
+				{
+					CodeAttributeDeclaration attribute = new("System.Runtime.Serialization.EnumMemberAttribute");
+					if (valueArgument != null)
+					{
+						attribute.Arguments.Add(valueArgument);
+					}
+
+					clientField.CustomAttributes.Add(attribute);
+				}
+
+				typeDeclaration.Members.Add(clientField);
+				k++;
 			}
 		}
 
-		protected override void AddProperty(string refId, OpenApiSchema propertySchema, CodeTypeDeclaration typeDeclaration, OpenApiSchema schema, string currentTypeName, string ns)
+		protected override void AddProperty(string refId, IOpenApiSchema propertySchema, CodeTypeDeclaration typeDeclaration, IOpenApiSchema schema, string currentTypeName, string ns)
 		{
 			string propertyName = Renamer.RefinePropertyName(refId);
 			if (string.IsNullOrEmpty(propertyName))
@@ -897,7 +807,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 		}
 
-		protected override void CreateTypeDocComment(string refId, OpenApiSchema typeSchema, CodeTypeMember typeDeclaration)
+		protected override void CreateTypeDocComment(string refId, IOpenApiSchema typeSchema, CodeTypeMember typeDeclaration)
 		{
 			string typeComment = typeSchema.Description;
 			if (String.IsNullOrEmpty(typeComment))
