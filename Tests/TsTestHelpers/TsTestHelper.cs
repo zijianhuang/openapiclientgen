@@ -1,6 +1,5 @@
 ﻿using Fonlow.OpenApiClientGen.ClientTypes;
 using Microsoft.OpenApi;
-using Microsoft.OpenApi.Readers;
 using System;
 using System.Diagnostics;
 using System.IO;

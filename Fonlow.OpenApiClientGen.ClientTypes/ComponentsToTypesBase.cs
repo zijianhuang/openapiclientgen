@@ -1,5 +1,4 @@
 ﻿using Fonlow.Poco2Client;
-using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi;
 using System;
 using System.CodeDom;
@@ -128,7 +127,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			else
 			{
 				IEnumerable<KeyValuePair<string, IOpenApiSchema>> schemaList = settings.SortTypesMembersAndMethods ? ComponentsSchemas.OrderBy(t => t.Key) : ComponentsSchemas;
-				foreach (KeyValuePair<string, OpenApiSchema> item in schemaList)
+				foreach (KeyValuePair<string, IOpenApiSchema> item in schemaList)
 				{
 					var existingType = FindCodeTypeDeclarationInNamespaces(Renamer.RefineTypeName(item.Key, null), null);
 					if (existingType == null)

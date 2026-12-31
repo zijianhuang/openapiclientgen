@@ -368,8 +368,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			bool propertyNameAdjusted = propertyName != refId;
 
-			string primitivePropertyType = propertySchema.Type;
-			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType);
+			var primitivePropertyType = propertySchema.Type;
+			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType?.ToString());
 			bool isRequired = schema.Required.Contains(refId); //compare with the original key
 			string defaultValue = GetDefaultValue(propertySchema);
 			if (!string.IsNullOrEmpty(defaultValue) && settings.SpecialTokens != null) // for open ai and alike, with something like <|endoftext|>
@@ -467,7 +467,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 			else
 			{
-				if (primitivePropertyType == "array") // for array property
+				if (primitivePropertyType ==  JsonSchemaType.Array) // for array property
 				{
 					CodeTypeReference arrayCodeTypeReference;
 					var foundCodeTypeDeclaration = FindCodeTypeDeclarationInNamespaces(currentTypeName, ns);
@@ -518,14 +518,14 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference ctr = TypeRefHelper.TranslateToClientTypeReference(casualTypeName);
 					clientProperty = CreateProperty(ctr, propertyName, defaultValue);
 				}
-				else if (primitivePropertyType == "object" && propertySchema.AdditionalProperties != null) // for dictionary
+				else if (primitivePropertyType == JsonSchemaType.Object && propertySchema.AdditionalProperties != null) // for dictionary
 				{
 					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string));
 					CodeTypeReference dicValueTypeRef;
 					if (propertySchema.AdditionalProperties.Properties.Count == 0 //not casual type
 						&& propertySchema.AdditionalProperties.Reference == null // not complex type
 						&& propertySchema.AdditionalProperties.Items == null // not casual array type
-						&& (propertySchema.AdditionalProperties.Type == null || propertySchema.AdditionalProperties.Type == "object"))
+						&& (propertySchema.AdditionalProperties.Type == null || propertySchema.AdditionalProperties.Type ==  JsonSchemaType.Object))
 					{
 						dicValueTypeRef = new CodeTypeReference(typeof(object));
 					}
@@ -537,7 +537,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference dicCtr = new(typeof(Dictionary<,>).FullName, dicKeyTypeRef, dicValueTypeRef); //for client codes, Dictionary is better than IDictionary, no worry of different implementation of IDictionary
 					clientProperty = CreateProperty(dicCtr, propertyName, null);
 				}
-				else if (propertySchema.Enum.Count > 0 && primitivePropertyType == "string") // for string enum
+				else if (propertySchema.Enum.Count > 0 && primitivePropertyType == JsonSchemaType.String) // for string enum
 				{
 					string[] enumMemberNames;
 					try
@@ -579,18 +579,18 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				{
 					Type simpleType;
 					bool isDateOnly = false;
-					if (primitivePropertyType == "string" && propertySchema.Format == "date" && !settings.DateToDateOnly)
+					if (primitivePropertyType == JsonSchemaType.String && propertySchema.Format == "date" && !settings.DateToDateOnly)
 					{
 						simpleType = typeof(DateTimeOffset);
 						isDateOnly = true;
 					}
-					else if (primitivePropertyType == "string" && propertySchema.Format == "uuid" && settings.UseGuid)
+					else if (primitivePropertyType == JsonSchemaType.String && propertySchema.Format == "uuid" && settings.UseGuid)
 					{
 						simpleType = typeof(Guid);
 					}
 					else
 					{
-						simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType, propertySchema.Format);
+						simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType?.ToString(), propertySchema.Format);
 					}
 
 					if ((!settings.DisableSystemNullableByDefault && !isRequired || propertySchema.Nullable) && !simpleType.IsClass) //C#
@@ -611,7 +611,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						clientProperty.CustomAttributes.Add(new CodeAttributeDeclaration("System.ComponentModel.DataAnnotations.DataTypeAttribute", new CodeAttributeArgument(new CodeSnippetExpression("System.ComponentModel.DataAnnotations.DataType.Date"))));
 					}
 				}
-				else if (primitivePropertyType != "string" && TypeAliasDic.TryGet(primitivePropertyType, out string aliasTypeName)) //check TypeAliasDic
+				else if (primitivePropertyType != JsonSchemaType.String && TypeAliasDic.TryGet(primitivePropertyType?.ToString(), out string aliasTypeName)) //check TypeAliasDic
 				{
 					CodeTypeReference r = new(aliasTypeName);
 					clientProperty = CreateProperty(r, propertyName, defaultValue);
@@ -705,85 +705,77 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				defaultValue == null ? null : (r.Item2 == null ? "" : r.Item2.Name + "." + Renamer.RefineEnumValue(defaultValue)));
 		}
 
-		string GetDefaultValue(OpenApiSchema s)
+		string GetDefaultValue(IOpenApiSchema s)
 		{
-			if (s.Default == null)
+			JsonNode node = s.Default;
+			if (node is null || node.IsJsonNullSentinel())
 			{
 				return null;
 			}
 
-			if (s.Default is OpenApiString stringValue)
+			bool isEnum = s.Enum?.Count > 0;
+			JsonValueKind kind = node.GetValueKind();
+
+			if (kind == JsonValueKind.String)
 			{
-				if (s.Enum == null || s.Enum.Count == 0) //Sometimes people make make a number default with value string. And this mistake seems common. Better to tolerate.
+				string text = node.GetValue<string>();
+				if (isEnum)
 				{
-					if (s.Type == "string")
-					{
-						// Handle a blank default date/date-time otherwise the code generated is invalid DateOnly or DateTimeOffset name { get; set; } = "";
-						if (s.Format is "date" or "date-time")
-						{
-							if (string.IsNullOrEmpty(stringValue.Value))
-							{
-								return null;
-							}
-						}
-
-						return "\"" + EscapeString(stringValue.Value) + "\"";
-					}
-
-					if (s.AllOf.Count > 0)
-					{
-						var typeRef = s.AllOf[0].Reference.Id;
-						var refinedTypeName = Renamer.RefineTypeName(typeRef, "");
-						return $"{refinedTypeName}.{Renamer.RefineEnumValue(stringValue.Value)}";
-					}
-
-					if (s.AnyOf.Count > 0)
-					{
-						if (s.AnyOf[0].Type == "string")
-						{
-							if (!stringValue.Value.StartsWith('"'))
-							{
-								return "\"" + stringValue.Value + "\"";
-							}
-						}
-					}
-
-					//if (s.OneOf != null && s.OneOf.Count > 0) //https://swagger.io/docs/specification/v3_0/data-models/oneof-anyof-allof-not/
-					//{
-					//	var typeRef = s.OneOf[0].Reference.Id;
-					//	var refinedTypeName = Renamer.RefineTypeName(typeRef, "");
-					//	return $"{refinedTypeName}.{Renamer.RefineEnumValue(stringValue.Value)}";
-					//}
-
-					return stringValue.Value;
+					return Renamer.RefineEnumValue(text);
 				}
-				else //enum
+
+				//Sometimes people make a number default with value string. And this mistake seems common. Better to tolerate.
+				if ((s.Type & ~JsonSchemaType.Null) == JsonSchemaType.String)
 				{
-					return Renamer.RefineEnumValue(stringValue.Value);
+					// Handle a blank default date/date-time otherwise the code generated is invalid
+					if (s.Format is "date" or "date-time" && string.IsNullOrEmpty(text))
+					{
+						return null;
+					}
+
+					return "\"" + EscapeString(text) + "\"";
 				}
+
+				if (s.AllOf is { Count: > 0 } && s.AllOf[0] is OpenApiSchemaReference { Reference.Id: { } typeRef })
+				{
+					var refinedTypeName = Renamer.RefineTypeName(typeRef, "");
+					return $"{refinedTypeName}.{Renamer.RefineEnumValue(text)}";
+				}
+
+				if (s.AnyOf is { Count: > 0 }
+					&& (s.AnyOf[0].Type & ~JsonSchemaType.Null) == JsonSchemaType.String
+					&& !text.StartsWith('"'))
+				{
+					return "\"" + EscapeString(text) + "\"";
+				}
+
+				return text;
 			}
 
-			if (s.Default is OpenApiInteger integerValue)
+			if (kind is JsonValueKind.True or JsonValueKind.False)
 			{
-				return (s.Enum == null || s.Enum.Count == 0) ? integerValue.Value.ToString() : Renamer.RefineEnumValue(integerValue.Value.ToString());
+				return kind == JsonValueKind.True ? "true" : "false";
 			}
 
-			if (s.Default is OpenApiBoolean boolValue)
+			if (kind == JsonValueKind.Number)
 			{
-				return boolValue.Value ? "true" : "false";
+				string raw = node.ToJsonString();
+				if (long.TryParse(raw, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out long longValue))
+				{
+					string integerText = longValue.ToString(CultureInfo.InvariantCulture);
+					if (isEnum)
+					{
+						return Renamer.RefineEnumValue(integerText);
+					}
+
+					return s.Format == "float" ? integerText + "F" : integerText;
+				}
+
+				string number = double.Parse(raw, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
+				return s.Format == "float" ? number + "F" : number;
 			}
 
-			if (s.Default is OpenApiFloat floatValue)
-			{
-				return floatValue.Value.ToString() + "F";
-			}
-
-			if (s.Default is OpenApiDouble doubleValue)
-			{
-				return doubleValue.Value.ToString();
-			}
-
-			Trace.TraceWarning($"Default as {s.Default.GetType().FullName} is not yet supported.");
+			Trace.TraceWarning($"Default of JSON kind {kind} is not yet supported.");
 			return null;
 		}
 
@@ -976,7 +968,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					ss.Insert(0, typeComment);
 				}
 
-				if (memberSchema.Type == "array" && memberSchema.Items?.OneOf?.Count > 0)
+				if (memberSchema.Type == JsonSchemaType.Array && memberSchema.Items?.OneOf?.Count > 0)
 				{
 					var typeList = memberSchema.Items.OneOf.Select(d => d.Reference?.Id);
 					var typeListText = string.Join(", ", typeList);
@@ -991,7 +983,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 		}
 
-		protected override string CreateTypeTextForArrayContainingMultipleTypes(IList<OpenApiSchema> list)
+		protected override string CreateTypeTextForArrayContainingMultipleTypes(IList<IOpenApiSchema> list)
 		{
 			return "System.Object";
 		}
