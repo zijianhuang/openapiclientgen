@@ -4083,11 +4083,9 @@ namespace MyNS
 		/// <summary>
 		/// The aspect ratio of the asset correlation matrix, defined as the number of assets divided by the number of asset returns per asset used to compute the asset correlation matrix
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="assetsCorrelationMatrixAspectRatio")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double AssetsCorrelationMatrixAspectRatio { get; set; }
 		
 		/// <summary>
@@ -4344,12 +4342,11 @@ namespace MyNS
 		/// Required
 		/// Minimum items: 1
 		/// Maximum items: 4
-		/// Array member types: , 
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="assetHierarchicalClassification")]
 		[System.ComponentModel.DataAnnotations.Length(1, 4)]
-		public object[] AssetHierarchicalClassification { get; set; }
+		public string[] AssetHierarchicalClassification { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -4509,11 +4506,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The exponential decay factor
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="decayFactor")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> DecayFactor { get; set; }
 	}
 	
@@ -4695,11 +4689,9 @@ namespace MyNS
 		/// <summary>
 		/// The dividend amount distributed by the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="amount")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double Amount { get; set; }
 		
 		/// <summary>
@@ -4717,11 +4709,9 @@ namespace MyNS
 		/// <summary>
 		/// The unadjusted close price of the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="close")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double Close { get; set; }
 		
 		/// <summary>
@@ -4747,11 +4737,9 @@ namespace MyNS
 		/// <summary>
 		/// The split factor of the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="factor")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double Factor { get; set; }
 	}
 	
@@ -4793,28 +4781,22 @@ namespace MyNS
 		
 		/// <summary>
 		/// The dividend(s) adjusted close price of the asset at the date t, only present if dividend(s) information are provided
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dividendAdjustedClose")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public System.Nullable<System.Double> DividendAdjustedClose { get; set; }
 		
 		/// <summary>
 		/// The dividend(s) and split(s) adjusted close price of the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="fullyAdjustedClose")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double FullyAdjustedClose { get; set; }
 		
 		/// <summary>
 		/// The split(s) adjusted close price of the asset at the date t, only present if split(s) information are provided
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="splitAdjustedClose")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public System.Nullable<System.Double> SplitAdjustedClose { get; set; }
 	}
 	
@@ -4863,11 +4845,9 @@ namespace MyNS
 		/// <summary>
 		/// The dividend amount distributed by the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="amount")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double Amount { get; set; }
 		
 		/// <summary>
@@ -4885,11 +4865,9 @@ namespace MyNS
 		/// <summary>
 		/// The unadjusted close price of the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="close")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double Close { get; set; }
 		
 		/// <summary>
@@ -4915,11 +4893,9 @@ namespace MyNS
 		/// <summary>
 		/// The split factor of the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="factor")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double Factor { get; set; }
 	}
 	
@@ -4961,28 +4937,22 @@ namespace MyNS
 		
 		/// <summary>
 		/// The dividend(s) adjusted close price of the asset at the date t, only present if dividend(s) information are provided
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dividendAdjustedClose")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public System.Nullable<System.Double> DividendAdjustedClose { get; set; }
 		
 		/// <summary>
 		/// The dividend(s) and split(s) adjusted close price of the asset at the date t
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="fullyAdjustedClose")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double FullyAdjustedClose { get; set; }
 		
 		/// <summary>
 		/// The split(s) adjusted close price of the asset at the date t, only present if split(s) information are provided
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="splitAdjustedClose")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public System.Nullable<System.Double> SplitAdjustedClose { get; set; }
 	}
 	
@@ -5284,11 +5254,9 @@ namespace MyNS
 		/// <summary>
 		/// The volatility parameter of the Cornish-Fisher distribution, corresponding approximately to the volatility of the asset returns
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="assetVolatilityParameter")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double AssetVolatilityParameter { get; set; }
 		
 		/// <summary>
@@ -5378,11 +5346,9 @@ namespace MyNS
 		/// <summary>
 		/// The volatility of the asset returns, corresponding to the volatility of the Cornish-Fisher distribution
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="assetVolatility")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double AssetVolatility { get; set; }
 		
 		/// <summary>
@@ -5456,11 +5422,9 @@ namespace MyNS
 		/// <summary>
 		/// The volatility of the asset returns, corresponding to the standard deviation of the Gaussian distribution
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="assetVolatility")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double AssetVolatility { get; set; }
 		
 		/// <summary>
@@ -6837,11 +6801,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level of the confidence interval to build, in percentage
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7001,11 +6962,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level of the minimum track record length, in percentage
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7250,11 +7208,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7311,11 +7266,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7372,11 +7324,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7433,11 +7382,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7494,11 +7440,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7555,11 +7498,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7616,11 +7556,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7677,11 +7614,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The confidence level
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="confidenceLevel")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public System.Nullable<System.Double> ConfidenceLevel { get; set; }
 		
 		/// <summary>
@@ -7841,11 +7775,9 @@ namespace MyNS
 		/// <summary>
 		/// The monetary value of the portfolio
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="portfolioValue")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double PortfolioValue { get; set; }
 	}
 	

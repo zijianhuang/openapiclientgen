@@ -293,11 +293,7 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="font")]
 		public Font Font { get; set; } = Font.helvetica;
 		
-		/// <summary>
-		/// Minimum: 0
-		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="font_size")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Font_size { get; set; }
 		
 		/// <summary>
@@ -746,11 +742,9 @@ namespace MyNS
 		
 		/// <summary>
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public int Pages { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="size_bytes")]
@@ -841,11 +835,7 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="font")]
 		public Font Font { get; set; } = Font.helvetica;
 		
-		/// <summary>
-		/// Minimum: 0
-		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="font_size")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Font_size { get; set; }
 		
 		[System.ComponentModel.DefaultValue(HorizontalAlign.L)]

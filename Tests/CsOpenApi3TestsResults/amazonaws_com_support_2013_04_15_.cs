@@ -62,27 +62,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerError
+	public class InternalServerError : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttachmentSetIdNotFound
+	public class AttachmentSetIdNotFound : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttachmentSetExpired
+	public class AttachmentSetExpired : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttachmentSetSizeLimitExceeded
+	public class AttachmentSetSizeLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttachmentLimitExceeded
+	public class AttachmentLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -119,7 +119,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CaseIdNotFound
+	public class CaseIdNotFound : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -175,7 +175,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CaseCreationLimitExceeded
+	public class CaseCreationLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -203,12 +203,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DescribeAttachmentLimitExceeded
+	public class DescribeAttachmentLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttachmentIdNotFound
+	public class AttachmentIdNotFound : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -481,7 +481,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ThrottlingException
+	public class ThrottlingException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

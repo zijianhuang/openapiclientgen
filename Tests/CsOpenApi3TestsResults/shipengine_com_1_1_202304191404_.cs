@@ -115,7 +115,7 @@ namespace MyNS
 	/// An add funds to carrier request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Add_funds_to_carrier_request_body
+	public class Add_funds_to_carrier_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -165,7 +165,7 @@ namespace MyNS
 	/// An add funds to insurance request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Add_funds_to_insurance_request_body
+	public class Add_funds_to_insurance_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -173,7 +173,7 @@ namespace MyNS
 	/// Add funds to insurance response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Add_funds_to_insurance_response_body
+	public class Add_funds_to_insurance_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -181,7 +181,7 @@ namespace MyNS
 	/// An add to batch request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Add_to_batch_request_body
+	public class Add_to_batch_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -192,7 +192,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Address
+	public class Address : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -218,7 +218,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Address_to_validate
+	public class Address_to_validate : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -793,11 +793,9 @@ namespace MyNS
 		/// <summary>
 		/// The weight, in the specified unit
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Double.MaxValue)]
 		public double Value { get; set; }
 	}
 	
@@ -1326,7 +1324,7 @@ namespace MyNS
 	/// A rate shipment request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Calculate_rates_request_body
+	public class Calculate_rates_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1579,7 +1577,7 @@ namespace MyNS
 	/// A rate shipments request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Compare_bulk_rates_request_body
+	public class Compare_bulk_rates_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1885,7 +1883,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Connect_carrier_request_body
+	public class Connect_carrier_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2658,7 +2656,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Connect_insurer_response_body
+	public class Connect_insurer_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3295,7 +3293,7 @@ namespace MyNS
 	/// A ShipEngine account settings images request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_account_settings_image_request_body
+	public class Create_account_settings_image_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3345,7 +3343,7 @@ namespace MyNS
 	/// A create batch response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_batch_response_body
+	public class Create_batch_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3353,7 +3351,7 @@ namespace MyNS
 	/// A purchase label without shipment request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_label_from_rate_request_body
+	public class Create_label_from_rate_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3361,7 +3359,7 @@ namespace MyNS
 	/// A create label from rate response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_label_from_rate_response_body
+	public class Create_label_from_rate_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3452,7 +3450,7 @@ namespace MyNS
 	/// A create label from shipment response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_label_from_shipment_response_body
+	public class Create_label_from_shipment_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3480,7 +3478,7 @@ namespace MyNS
 	/// A create label response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_label_response_body
+	public class Create_label_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3547,7 +3545,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_manifest_request_body
+	public class Create_manifest_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3563,7 +3561,7 @@ namespace MyNS
 	/// A create package type request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_package_type_request_body
+	public class Create_package_type_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3571,7 +3569,7 @@ namespace MyNS
 	/// A create package type response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_package_type_response_body
+	public class Create_package_type_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3644,7 +3642,7 @@ namespace MyNS
 	/// A create return label response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_return_label_response_body
+	public class Create_return_label_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3712,7 +3710,7 @@ namespace MyNS
 	/// Response body for creating tags
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_tag_response_body
+	public class Create_tag_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3720,7 +3718,7 @@ namespace MyNS
 	/// A create warehouse request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_warehouse_request_body
+	public class Create_warehouse_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3728,7 +3726,7 @@ namespace MyNS
 	/// A create warehouse response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_warehouse_response_body
+	public class Create_warehouse_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3788,7 +3786,7 @@ namespace MyNS
 	/// A webhook response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Create_webhook_response_body
+	public class Create_webhook_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4039,7 +4037,7 @@ namespace MyNS
 	/// A DHL Express response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Dhl_express_settings_response_body
+	public class Dhl_express_settings_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4107,7 +4105,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Disconnect_insurer_response_body
+	public class Disconnect_insurer_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4375,7 +4373,7 @@ namespace MyNS
 	/// A rate estimate request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Estimate_rates_request_body
+	public class Estimate_rates_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4563,7 +4561,7 @@ namespace MyNS
 	/// A Fedex account settings request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Fedex_account_settings_request_body
+	public class Fedex_account_settings_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4571,7 +4569,7 @@ namespace MyNS
 	/// A Fedex settings response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Fedex_settings_response_body
+	public class Fedex_settings_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4579,12 +4577,12 @@ namespace MyNS
 	/// A get account images by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_account_settings_images_response_body
+	public class Get_account_settings_images_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_account_settings_response_body
+	public class Get_account_settings_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4592,7 +4590,7 @@ namespace MyNS
 	/// A get batch by external id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_batch_by_external_id_response_body
+	public class Get_batch_by_external_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4600,7 +4598,7 @@ namespace MyNS
 	/// A get batch by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_batch_by_id_response_body
+	public class Get_batch_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4608,7 +4606,7 @@ namespace MyNS
 	/// A get carrier by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_carrier_by_id_response_body
+	public class Get_carrier_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4627,7 +4625,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_carrier_settings_response_body
+	public class Get_carrier_settings_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4658,7 +4656,7 @@ namespace MyNS
 	/// A get insurance balance response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_insurance_balance_response_body
+	public class Get_insurance_balance_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4666,7 +4664,7 @@ namespace MyNS
 	/// A get label by external shipment id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_label_by_external_shipment_id_response_body
+	public class Get_label_by_external_shipment_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4674,7 +4672,7 @@ namespace MyNS
 	/// A get label by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_label_by_id_response_body
+	public class Get_label_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4682,7 +4680,7 @@ namespace MyNS
 	/// A get manifest by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_manifest_by_id_response_body
+	public class Get_manifest_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4690,7 +4688,7 @@ namespace MyNS
 	/// A get package type by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_package_type_by_id_response_body
+	public class Get_package_type_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4744,7 +4742,7 @@ namespace MyNS
 	/// A rate response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_rate_by_id_response_body
+	public class Get_rate_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4915,7 +4913,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_service_points_request
+	public class Get_service_points_request : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5017,7 +5015,7 @@ namespace MyNS
 	/// A get shipment by external id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_shipment_by_external_id_response_body
+	public class Get_shipment_by_external_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5025,7 +5023,7 @@ namespace MyNS
 	/// A get shipment by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_shipment_by_id_response_body
+	public class Get_shipment_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5033,7 +5031,7 @@ namespace MyNS
 	/// A get tracking log from label response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_tracking_log_from_label_response_body
+	public class Get_tracking_log_from_label_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5041,7 +5039,7 @@ namespace MyNS
 	/// A get tracking log response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_tracking_log_response_body
+	public class Get_tracking_log_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5049,7 +5047,7 @@ namespace MyNS
 	/// A get warehouse by id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_warehouse_by_id_response_body
+	public class Get_warehouse_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5057,7 +5055,7 @@ namespace MyNS
 	/// A get webhook id response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Get_webhook_by_id_response_body
+	public class Get_webhook_by_id_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5441,7 +5439,7 @@ namespace MyNS
 	/// A link to a related resource
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Link
+	public class Link : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5584,7 +5582,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Shipment
+	public class Shipment : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5658,12 +5656,12 @@ namespace MyNS
 	/// An account settings list response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class List_account_settings_body
+	public class List_account_settings_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class List_account_settings_images_response_body
+	public class List_account_settings_images_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6385,7 +6383,7 @@ namespace MyNS
 	/// A list shipment rates response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class List_shipment_rates_response_body
+	public class List_shipment_rates_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7439,7 +7437,7 @@ namespace MyNS
 	/// A pickup response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Pickup_response_body
+	public class Pickup_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8236,7 +8234,7 @@ namespace MyNS
 	/// A modify batch request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Remove_from_batch_request_body
+	public class Remove_from_batch_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8244,7 +8242,7 @@ namespace MyNS
 	/// A schedule pickup request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Schedule_pickup_request_body
+	public class Schedule_pickup_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8839,7 +8837,7 @@ namespace MyNS
 	/// A ShipEngine account settings images request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_account_settings_image_request_body
+	public class Update_account_settings_image_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8860,7 +8858,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_carrier_settings_request_body
+	public class Update_carrier_settings_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8868,7 +8866,7 @@ namespace MyNS
 	/// An update dhl express settings request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_dhl_express_settings_request_body
+	public class Update_dhl_express_settings_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8876,7 +8874,7 @@ namespace MyNS
 	/// An update Fedex settings request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_fedex_settings_request_body
+	public class Update_fedex_settings_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8898,7 +8896,7 @@ namespace MyNS
 	/// An update package type request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_package_type_request_body
+	public class Update_package_type_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8923,7 +8921,7 @@ namespace MyNS
 	/// An update shipment response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_shipment_response_body
+	public class Update_shipment_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8931,7 +8929,7 @@ namespace MyNS
 	/// An update UPS settings request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_ups_settings_request_body
+	public class Update_ups_settings_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8939,7 +8937,7 @@ namespace MyNS
 	/// An update warehouse request body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Update_warehouse_request_body
+	public class Update_warehouse_request_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -9072,7 +9070,7 @@ namespace MyNS
 	/// A UPS settings response body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Ups_settings_response_body
+	public class Ups_settings_response_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

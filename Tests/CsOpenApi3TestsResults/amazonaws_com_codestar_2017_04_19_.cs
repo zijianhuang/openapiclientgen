@@ -59,37 +59,37 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProjectNotFoundException
+	public class ProjectNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TeamMemberAlreadyAssociatedException
+	public class TeamMemberAlreadyAssociatedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidServiceRoleException
+	public class InvalidServiceRoleException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProjectConfigurationException
+	public class ProjectConfigurationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConcurrentModificationException
+	public class ConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -322,22 +322,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TemplateParameterMap
+	public class TemplateParameterMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Tags
+	public class Tags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProjectAlreadyExistsException
+	public class ProjectAlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProjectCreationFailedException
+	public class ProjectCreationFailedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -398,7 +398,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserProfileAlreadyExistsException
+	public class UserProfileAlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -565,7 +565,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserProfileNotFoundException
+	public class UserProfileNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -634,7 +634,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidNextTokenException
+	public class InvalidNextTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -929,7 +929,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TeamMemberNotFoundException
+	public class TeamMemberNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

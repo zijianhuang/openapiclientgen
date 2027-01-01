@@ -802,12 +802,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PlayerCreationPayload
+	public class PlayerCreationPayload : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PlayerUpdatePayload
+	public class PlayerUpdatePayload : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

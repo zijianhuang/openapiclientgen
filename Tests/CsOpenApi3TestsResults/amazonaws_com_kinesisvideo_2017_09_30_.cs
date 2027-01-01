@@ -49,32 +49,32 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidArgumentException
+	public class InvalidArgumentException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ClientLimitExceededException
+	public class ClientLimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountChannelLimitExceededException
+	public class AccountChannelLimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceInUseException
+	public class ResourceInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedException
+	public class AccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagsPerResourceExceededLimitException
+	public class TagsPerResourceExceededLimitException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -87,17 +87,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountStreamLimitExceededException
+	public class AccountStreamLimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DeviceStreamLimitExceededException
+	public class DeviceStreamLimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidDeviceException
+	public class InvalidDeviceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -107,12 +107,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StreamEdgeConfigurationNotFoundException
+	public class StreamEdgeConfigurationNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -122,7 +122,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VersionMismatchException
+	public class VersionMismatchException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -132,7 +132,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotAuthorizedException
+	public class NotAuthorizedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -533,7 +533,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FormatConfig
+	public class FormatConfig : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -892,7 +892,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceTags
+	public class ResourceTags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -908,7 +908,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidResourceFormatException
+	public class InvalidResourceFormatException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -939,7 +939,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoDataRetentionException
+	public class NoDataRetentionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -78,17 +78,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidNonceException
+	public class InvalidNonceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class JobNotFoundException
+	public class JobNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -133,7 +133,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidClientTokenException
+	public class InvalidClientTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -439,22 +439,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyTagsException
+	public class TooManyTagsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidTagsException
+	public class InvalidTagsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConcurrentModificationException
+	public class ConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -574,7 +574,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ArtifactStoreMap
+	public class ArtifactStoreMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -677,7 +677,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActionConfigurationMap
+	public class ActionConfigurationMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -730,27 +730,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PipelineNameInUseException
+	public class PipelineNameInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidStageDeclarationException
+	public class InvalidStageDeclarationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidActionDeclarationException
+	public class InvalidActionDeclarationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidBlockerDeclarationException
+	public class InvalidBlockerDeclarationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidStructureException
+	public class InvalidStructureException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -829,7 +829,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WebhookNotFoundException
+	public class WebhookNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -881,12 +881,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PipelineNotFoundException
+	public class PipelineNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StageNotFoundException
+	public class StageNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1187,7 +1187,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActionTypeNotFoundException
+	public class ActionTypeNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1460,7 +1460,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PipelineVersionNotFoundException
+	public class PipelineVersionNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1576,7 +1576,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PipelineExecutionNotFoundException
+	public class PipelineExecutionNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1913,7 +1913,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidJobException
+	public class InvalidJobException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1999,7 +1999,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResolvedActionConfigurationMap
+	public class ResolvedActionConfigurationMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2066,7 +2066,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OutputVariablesMap
+	public class OutputVariablesMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2103,7 +2103,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidNextTokenException
+	public class InvalidNextTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2356,12 +2356,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidArnException
+	public class InvalidArnException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2573,7 +2573,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class QueryParamMap
+	public class QueryParamMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2671,7 +2671,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActionNotFoundException
+	public class ActionNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2763,12 +2763,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidApprovalTokenException
+	public class InvalidApprovalTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ApprovalAlreadyCompletedException
+	public class ApprovalAlreadyCompletedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2843,7 +2843,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidJobStateException
+	public class InvalidJobStateException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2920,7 +2920,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OutputVariablesSizeExceededException
+	public class OutputVariablesSizeExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3008,12 +3008,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidWebhookFilterPatternException
+	public class InvalidWebhookFilterPatternException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidWebhookAuthenticationParametersException
+	public class InvalidWebhookAuthenticationParametersException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3086,17 +3086,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StageNotRetryableException
+	public class StageNotRetryableException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotLatestPipelineExecutionException
+	public class NotLatestPipelineExecutionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3163,12 +3163,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PipelineExecutionNotStoppableException
+	public class PipelineExecutionNotStoppableException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicatedStopRequestException
+	public class DuplicatedStopRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3233,7 +3233,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RequestFailedException
+	public class RequestFailedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

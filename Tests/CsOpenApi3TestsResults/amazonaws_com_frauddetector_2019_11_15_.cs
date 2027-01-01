@@ -107,22 +107,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerException
+	public class InternalServerException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ThrottlingException
+	public class ThrottlingException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedException
+	public class AccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -253,7 +253,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -700,7 +700,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LabelMapper
+	public class LabelMapper : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -941,7 +941,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2118,7 +2118,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EventAttributeMap
+	public class EventAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2192,7 +2192,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ModelPredictionMap
+	public class ModelPredictionMap : System.Collections.Generic.Dictionary<string, System.Double>
 	{
 	}
 	
@@ -2247,7 +2247,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExternalModelPredictionMap
+	public class ExternalModelPredictionMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2305,17 +2305,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EventVariableMap
+	public class EventVariableMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExternalModelEndpointDataBlobMap
+	public class ExternalModelEndpointDataBlobMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceUnavailableException
+	public class ResourceUnavailableException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2521,7 +2521,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfStrings
+	public class MapOfStrings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2797,12 +2797,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class JsonKeyToVariableMap
+	public class JsonKeyToVariableMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CsvIndexToVariableMap
+	public class CsvIndexToVariableMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -193,57 +193,57 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedException
+	public class AccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AWSOrganizationsNotInUseException
+	public class AWSOrganizationsNotInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HandshakeConstraintViolationException
+	public class HandshakeConstraintViolationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HandshakeNotFoundException
+	public class HandshakeNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidHandshakeTransitionException
+	public class InvalidHandshakeTransitionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HandshakeAlreadyInStateException
+	public class HandshakeAlreadyInStateException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidInputException
+	public class InvalidInputException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConcurrentModificationException
+	public class ConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceException
+	public class ServiceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyRequestsException
+	public class TooManyRequestsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedForDependencyException
+	public class AccessDeniedForDependencyException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -267,37 +267,37 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConstraintViolationException
+	public class ConstraintViolationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicatePolicyAttachmentException
+	public class DuplicatePolicyAttachmentException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyNotFoundException
+	public class PolicyNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyTypeNotEnabledException
+	public class PolicyTypeNotEnabledException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TargetNotFoundException
+	public class TargetNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnsupportedAPIEndpointException
+	public class UnsupportedAPIEndpointException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyChangesInProgressException
+	public class PolicyChangesInProgressException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -334,17 +334,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountAlreadyClosedException
+	public class AccountAlreadyClosedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountNotFoundException
+	public class AccountNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -514,7 +514,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FinalizingOrganizationException
+	public class FinalizingOrganizationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -659,7 +659,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AlreadyInOrganizationException
+	public class AlreadyInOrganizationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -711,12 +711,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicateOrganizationalUnitException
+	public class DuplicateOrganizationalUnitException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ParentNotFoundException
+	public class ParentNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -805,17 +805,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicatePolicyException
+	public class DuplicatePolicyException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MalformedPolicyDocumentException
+	public class MalformedPolicyDocumentException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyTypeNotAvailableForOrganizationException
+	public class PolicyTypeNotAvailableForOrganizationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -840,7 +840,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OrganizationNotEmptyException
+	public class OrganizationNotEmptyException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -857,12 +857,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OrganizationalUnitNotEmptyException
+	public class OrganizationalUnitNotEmptyException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OrganizationalUnitNotFoundException
+	public class OrganizationalUnitNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -879,12 +879,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyInUseException
+	public class PolicyInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourcePolicyNotFoundException
+	public class ResourcePolicyNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -908,7 +908,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountNotRegisteredException
+	public class AccountNotRegisteredException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1007,7 +1007,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateAccountStatusNotFoundException
+	public class CreateAccountStatusNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1069,7 +1069,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EffectivePolicyNotFoundException
+	public class EffectivePolicyNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1197,7 +1197,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyNotAttachedException
+	public class PolicyNotAttachedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1261,7 +1261,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RootNotFoundException
+	public class RootNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1318,7 +1318,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyTypeAlreadyEnabledException
+	public class PolicyTypeAlreadyEnabledException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1349,17 +1349,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountOwnerNotVerifiedException
+	public class AccountOwnerNotVerifiedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicateHandshakeException
+	public class DuplicateHandshakeException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MasterCannotLeaveOrganizationException
+	public class MasterCannotLeaveOrganizationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1784,7 +1784,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ChildNotFoundException
+	public class ChildNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1991,17 +1991,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SourceParentNotFoundException
+	public class SourceParentNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DestinationParentNotFoundException
+	public class DestinationParentNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicateAccountException
+	public class DuplicateAccountException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2048,7 +2048,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountAlreadyRegisteredException
+	public class AccountAlreadyRegisteredException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

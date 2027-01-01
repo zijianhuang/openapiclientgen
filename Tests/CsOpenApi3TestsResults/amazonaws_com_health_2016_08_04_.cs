@@ -65,7 +65,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidPaginationToken
+	public class InvalidPaginationToken : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -127,7 +127,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagSet
+	public class TagSet : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -197,7 +197,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnsupportedLocale
+	public class UnsupportedLocale : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -517,7 +517,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EventMetadata
+	public class EventMetadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -840,7 +840,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConcurrentModificationException
+	public class ConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

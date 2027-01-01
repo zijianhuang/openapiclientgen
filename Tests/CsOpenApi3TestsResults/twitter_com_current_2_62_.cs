@@ -19,7 +19,7 @@ namespace MyNS
 	
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AddOrDeleteRulesRequest
+	public class AddOrDeleteRulesRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -317,7 +317,7 @@ namespace MyNS
 	/// Your client has gone away.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ClientDisconnectedProblem
+	public class ClientDisconnectedProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -460,7 +460,7 @@ namespace MyNS
 	/// You cannot create a new job if one is already in progress.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictProblem
+	public class ConflictProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -736,7 +736,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateMessageRequest
+	public class CreateMessageRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2282,7 +2282,7 @@ namespace MyNS
 	/// A generic problem with no additional information beyond that provided by the HTTP status code.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GenericProblem
+	public class GenericProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4414,7 +4414,7 @@ namespace MyNS
 	/// The rule you have submitted is invalid.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidRuleProblem
+	public class InvalidRuleProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4752,7 +4752,7 @@ namespace MyNS
 	/// A problem that indicates the user's rule set is not compliant.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NonCompliantRulesProblem
+	public class NonCompliantRulesProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4760,7 +4760,7 @@ namespace MyNS
 	/// A problem that indicates your client application does not have the required OAuth1 permissions for the requested endpoint.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Oauth1PermissionsProblem
+	public class Oauth1PermissionsProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4975,7 +4975,7 @@ namespace MyNS
 	/// You have exceeded the maximum number of rules.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RulesCapProblem
+	public class RulesCapProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4995,7 +4995,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RulesRequestSummary
+	public class RulesRequestSummary : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5021,7 +5021,7 @@ namespace MyNS
 	/// Tweet compliance data.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TweetComplianceData
+	public class TweetComplianceData : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5081,7 +5081,7 @@ namespace MyNS
 	/// Tweet compliance stream events.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TweetComplianceStreamResponse
+	public class TweetComplianceStreamResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5434,7 +5434,7 @@ namespace MyNS
 	/// Tweet label data.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TweetLabelData
+	public class TweetLabelData : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5442,7 +5442,7 @@ namespace MyNS
 	/// Tweet label stream events.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TweetLabelStreamResponse
+	public class TweetLabelStreamResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5689,7 +5689,7 @@ namespace MyNS
 	/// A problem that indicates that the authentication used is not supported.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnsupportedAuthenticationProblem
+	public class UnsupportedAuthenticationProblem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5803,7 +5803,7 @@ namespace MyNS
 	/// User compliance data.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserComplianceData
+	public class UserComplianceData : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5845,7 +5845,7 @@ namespace MyNS
 	/// User compliance stream events.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserComplianceStreamResponse
+	public class UserComplianceStreamResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

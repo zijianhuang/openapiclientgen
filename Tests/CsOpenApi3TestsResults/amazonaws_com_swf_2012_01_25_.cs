@@ -171,12 +171,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnknownResourceFault
+	public class UnknownResourceFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OperationNotPermittedFault
+	public class OperationNotPermittedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -321,7 +321,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TypeDeprecatedFault
+	public class TypeDeprecatedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -338,7 +338,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DomainDeprecatedFault
+	public class DomainDeprecatedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3427,7 +3427,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededFault
+	public class LimitExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3709,7 +3709,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TypeAlreadyExistsFault
+	public class TypeAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3739,12 +3739,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DomainAlreadyExistsFault
+	public class DomainAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyTagsFault
+	public class TooManyTagsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4400,12 +4400,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WorkflowExecutionAlreadyStartedFault
+	public class WorkflowExecutionAlreadyStartedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DefaultUndefinedFault
+	public class DefaultUndefinedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

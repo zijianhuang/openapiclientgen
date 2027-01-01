@@ -67,17 +67,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActivityLimitExceeded
+	public class ActivityLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidName
+	public class InvalidName : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyTags
+	public class TooManyTags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -226,52 +226,52 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidArn
+	public class InvalidArn : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidDefinition
+	public class InvalidDefinition : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidLoggingConfiguration
+	public class InvalidLoggingConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidTracingConfiguration
+	public class InvalidTracingConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StateMachineAlreadyExists
+	public class StateMachineAlreadyExists : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StateMachineDeleting
+	public class StateMachineDeleting : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StateMachineLimitExceeded
+	public class StateMachineLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StateMachineTypeNotSupported
+	public class StateMachineTypeNotSupported : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -339,12 +339,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFound
+	public class ResourceNotFound : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceQuotaExceededException
+	public class ServiceQuotaExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -455,7 +455,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActivityDoesNotExist
+	public class ActivityDoesNotExist : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -578,7 +578,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExecutionDoesNotExist
+	public class ExecutionDoesNotExist : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -902,7 +902,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StateMachineDoesNotExist
+	public class StateMachineDoesNotExist : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1038,7 +1038,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActivityWorkerLimitExceeded
+	public class ActivityWorkerLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2065,7 +2065,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidToken
+	public class InvalidToken : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2542,12 +2542,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TaskDoesNotExist
+	public class TaskDoesNotExist : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TaskTimedOut
+	public class TaskTimedOut : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2593,7 +2593,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidOutput
+	public class InvalidOutput : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2638,17 +2638,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExecutionLimitExceeded
+	public class ExecutionLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExecutionAlreadyExists
+	public class ExecutionAlreadyExists : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidExecutionInput
+	public class InvalidExecutionInput : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2923,7 +2923,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MissingRequiredParameter
+	public class MissingRequiredParameter : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

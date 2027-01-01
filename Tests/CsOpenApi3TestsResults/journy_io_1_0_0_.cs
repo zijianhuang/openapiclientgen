@@ -701,7 +701,7 @@ namespace MyNS
 		/// Event metadata, possible values are strings, booleans, numbers and datetimes (ISO 8601)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public System.Collections.Generic.Dictionary<string, object> Metadata { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Metadata { get; set; }
 		
 		/// <summary>
 		/// Required

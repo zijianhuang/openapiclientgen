@@ -283,7 +283,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">Company Hex ID</param>
 		/// <returns>List of monitor webhooks</returns>
-		public async Task<string[]> CompanyNotificationIdAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CompanyNotificationIdReturn[]> CompanyNotificationIdAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/company/notification/list/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -297,7 +297,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<CompanyNotificationIdReturn[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -452,7 +452,7 @@ namespace MyNS
 		/// <param name="check_stock_listing">Try to retrieve additional stock information for this company. (Only available on refresh)</param>
 		/// <param name="dataset">company master data by id</param>
 		/// <param name="lang">Optional data translation (only available in limited jurisdictions)</param>
-		public async Task CompanyIdDatasetAsync(string id, bool check_stock_listing, CompanyIdDatasetDataset dataset, CompanyIdDatasetLang lang, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Company> CompanyIdDatasetAsync(string id, bool check_stock_listing, CompanyIdDatasetDataset dataset, CompanyIdDatasetLang lang, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/company/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/"+dataset+"&check_stock_listing="+check_stock_listing+"&lang=" + lang;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -465,6 +465,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Company>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -568,7 +570,7 @@ namespace MyNS
 		/// PepMonitorList api/v1/pepsanction/monitor/list
 		/// </summary>
 		/// <returns>View Pep Sanction Report monitors</returns>
-		public async Task<string[]> PepMonitorListAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PepMonitorListReturn[]> PepMonitorListAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/pepsanction/monitor/list";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -582,7 +584,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<PepMonitorListReturn[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1083,6 +1085,28 @@ namespace MyNS
 		public string Type { get; set; }
 	}
 	
+	public class CompanyNotificationIdReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="callbackCount")]
+		public System.Nullable<System.Int32> CallbackCount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="callbackUrl")]
+		public string CallbackUrl { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public Time Created { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="monitorStatus")]
+		public string MonitorStatus { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="notificationId")]
+		public string NotificationId { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="subjectId")]
+		public string SubjectId { get; set; }
+	}
+	
 	public class CompanySearchNameReturn
 	{
 		
@@ -1175,6 +1199,31 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		FR = 3,
+	}
+	
+	public class PepMonitorListReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="active")]
+		public System.Nullable<System.Boolean> Active { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="caseId")]
+		public string CaseId { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public Time Created { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="identifier")]
+		public string Identifier { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="structured")]
+		public string Structured { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updated")]
+		public string Updated { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="webhook")]
+		public string Webhook { get; set; }
 	}
 	
 	public enum PepOrderType

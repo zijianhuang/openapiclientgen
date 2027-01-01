@@ -291,7 +291,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class AddonConfigProviderView
+	public class AddonConfigProviderView : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -799,7 +799,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Map
+	public class Map : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1299,7 +1299,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class EnvVar
+	public class EnvVar : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1329,7 +1329,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Function1RequestContextFutureRouteResult
+	public class Function1RequestContextFutureRouteResult : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1452,13 +1452,13 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class NetworkGroup
+	public class NetworkGroup : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class OVDHttpRequestContext
+	public class OVDHttpRequestContext : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1618,13 +1618,13 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Peer
+	public class Peer : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class ProvisionRequest
+	public class ProvisionRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2582,13 +2582,13 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class WannabeEnvVar
+	public class WannabeEnvVar : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class WannabeExternalPeer
+	public class WannabeExternalPeer : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2638,7 +2638,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class WannabeNetworkGroup
+	public class WannabeNetworkGroup : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2809,7 +2809,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class WireGuardConfiguration
+	public class WireGuardConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6482,7 +6482,7 @@ namespace MyNS
 		/// Organisations_idMembersGet organisations/{id}/members
 		/// </summary>
 		/// <returns>getOrganisationMembers</returns>
-		public async Task<Schema1[]> Organisations_idMembersGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Member[]> Organisations_idMembersGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organisations/{id}/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6498,7 +6498,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<Schema1[]>(jsonReader);
+				return serializer.Deserialize<Member[]>(jsonReader);
 			}
 			finally
 			{

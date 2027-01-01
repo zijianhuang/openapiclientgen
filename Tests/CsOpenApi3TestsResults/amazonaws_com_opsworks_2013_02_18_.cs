@@ -38,12 +38,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -187,7 +187,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StackAttributes
+	public class StackAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -406,7 +406,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AppAttributes
+	public class AppAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -540,7 +540,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DeploymentCommandArgs
+	public class DeploymentCommandArgs : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -833,7 +833,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LayerAttributes
+	public class LayerAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2620,7 +2620,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Parameters
+	public class Parameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2901,7 +2901,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DailyAutoScalingSchedule
+	public class DailyAutoScalingSchedule : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3155,7 +3155,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Tags
+	public class Tags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

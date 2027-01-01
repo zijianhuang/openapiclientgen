@@ -474,7 +474,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="accurate_programme_time")]
-		public DateRange Accurate_programme_time { get; set; }
+		public Accurate_programme_time Accurate_programme_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="actual_start")]
 		public System.Nullable<System.DateTimeOffset> Actual_start { get; set; }
@@ -493,7 +493,7 @@ namespace MyNS
 		public AvailabilityAvailability_type Availability_type { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="media_availability_time")]
-		public DateRange Media_availability_time { get; set; }
+		public Media_availability_time Media_availability_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="media_set")]
 		public string[] Media_set { get; set; }
@@ -510,17 +510,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public string Status { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DateRange
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="end")]
-		public System.Nullable<System.DateTimeOffset> End { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="start")]
-		public System.Nullable<System.DateTimeOffset> Start { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -675,6 +664,17 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		webcast = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Media_availability_time
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="end")]
+		public System.Nullable<System.DateTimeOffset> End { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="start")]
+		public System.Nullable<System.DateTimeOffset> Start { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1385,10 +1385,10 @@ namespace MyNS
 		public System.Nullable<System.Int32> Expected_child_count { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="franchises")]
-		public Reference Franchises { get; set; }
+		public Franchises Franchises { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_groupings")]
-		public GenreGroupingsType Genre_groupings { get; set; }
+		public Genre_groupings Genre_groupings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="identifiers")]
 		public Identifiers Identifiers { get; set; }
@@ -1403,7 +1403,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Is_embeddable { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="items_for")]
-		public Reference Items_for { get; set; }
+		public Items_for Items_for { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="master_brand_link")]
 		public Master_brand_link Master_brand_link { get; set; }
@@ -1670,7 +1670,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GenreGroupingsType
+	public class Genre_groupings
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_group")]
@@ -2098,7 +2098,7 @@ namespace MyNS
 		public Ancestors_titles Ancestors_titles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="broadcast_of")]
-		public PidReference[] Broadcast_of { get; set; }
+		public Broadcast_of[] Broadcast_of { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="identifiers")]
 		public Identifiers Identifiers { get; set; }
@@ -2146,7 +2146,7 @@ namespace MyNS
 		public string Pid { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="published_time")]
-		public BroadcastTime Published_time { get; set; }
+		public Published_time Published_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="service")]
 		public ServiceReference Service { get; set; }
@@ -2156,6 +2156,33 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="updated_time")]
 		public System.Nullable<System.DateTimeOffset> Updated_time { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Broadcast_of
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="href")]
+		public string Href { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="position")]
+		public System.Nullable<System.Int32> Position { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="result_type")]
+		public string Result_type { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -2210,33 +2237,6 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="duration")]
 		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^(-)?P(?:([0-9,.]*)Y)?(?:([0-9,.]*)M)?(?:([0-9,.]*)W)?(?:([0-9,.]*)D)?(?:T(?:([0-9,.]*)H)?(?:([0-9,.]*)M)?(?:([0-9,.]*)S)?)?$")]
 		public string Duration { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Broadcast_of
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="href")]
-		public string Href { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="position")]
-		public System.Nullable<System.Int32> Position { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="result_type")]
-		public string Result_type { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -2295,7 +2295,7 @@ namespace MyNS
 		public Images_mixin Images_mixin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="item_of")]
-		public Reference Item_of { get; set; }
+		public Item_of Item_of { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -2533,7 +2533,7 @@ namespace MyNS
 		public Ancestor_titles Ancestor_titles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ancestors")]
-		public Reference Ancestors { get; set; }
+		public Ancestors Ancestors { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ancestors_titles")]
 		public Ancestors_titles Ancestors_titles { get; set; }
@@ -2545,7 +2545,7 @@ namespace MyNS
 		public string Caption { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clip_of")]
-		public PidReference Clip_of { get; set; }
+		public Clip_of Clip_of { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="contributions_mixin")]
 		public Contributions_mixin Contributions_mixin { get; set; }
@@ -2558,10 +2558,10 @@ namespace MyNS
 		public ClipEmbargoed Embargoed { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_groupings")]
-		public GenreGroupingsType Genre_groupings { get; set; }
+		public Genre_groupings Genre_groupings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_groups")]
-		public GenreGroupsType Genre_groups { get; set; }
+		public Genre_groups Genre_groups { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="identifiers")]
 		public Identifiers Identifiers { get; set; }
@@ -2576,7 +2576,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Is_embeddable { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="items_for")]
-		public Reference Items_for { get; set; }
+		public Items_for Items_for { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="master_brand_link")]
 		public Master_brand_link Master_brand_link { get; set; }
@@ -2635,6 +2635,33 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="versions_mixin")]
 		public Versions_mixin Versions_mixin { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Clip_of
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="href")]
+		public string Href { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="position")]
+		public System.Nullable<System.Int32> Position { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="result_type")]
+		public string Result_type { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -2943,33 +2970,6 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Clip_of
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="href")]
-		public string Href { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="position")]
-		public System.Nullable<System.Int32> Position { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="result_type")]
-		public string Result_type { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class Collection
 	{
 		
@@ -3244,6 +3244,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class DateRange
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="end")]
+		public System.Nullable<System.DateTimeOffset> End { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="start")]
+		public System.Nullable<System.DateTimeOffset> Start { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class Date_range
 	{
 		
@@ -3405,7 +3416,7 @@ namespace MyNS
 		public Ancestor_titles Ancestor_titles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ancestors")]
-		public Reference Ancestors { get; set; }
+		public Ancestors Ancestors { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ancestors_titles")]
 		public Ancestors_titles Ancestors_titles { get; set; }
@@ -3424,13 +3435,13 @@ namespace MyNS
 		public EpisodeEmbargoed Embargoed { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="episode_of")]
-		public PidReference Episode_of { get; set; }
+		public Episode_of Episode_of { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_groupings")]
-		public GenreGroupingsType Genre_groupings { get; set; }
+		public Genre_groupings Genre_groupings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_groups")]
-		public GenreGroupsType Genre_groups { get; set; }
+		public Genre_groups Genre_groups { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="has_guidance")]
 		public System.Nullable<System.Boolean> Has_guidance { get; set; }
@@ -3451,7 +3462,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Is_stacked { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="items_for")]
-		public Reference Items_for { get; set; }
+		public Items_for Items_for { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="master_brand_link")]
 		public Master_brand_link Master_brand_link { get; set; }
@@ -4264,7 +4275,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GenreGroupsType : DeprecatedReferenceElement
+	public class GenreGroupingsType
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_group")]
@@ -4272,7 +4283,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Genre_groupings
+	public class GenreGroupsType : DeprecatedReferenceElement
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_group")]
@@ -4396,7 +4407,7 @@ namespace MyNS
 		public Images_mixin Images_mixin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="item_of")]
-		public Reference Item_of { get; set; }
+		public Item_of Item_of { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -4623,7 +4634,7 @@ namespace MyNS
 		public Images_mixin Images_mixin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="item_of")]
-		public Reference Item_of { get; set; }
+		public Item_of Item_of { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -4852,17 +4863,6 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Media_availability_time
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="end")]
-		public System.Nullable<System.DateTimeOffset> End { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="start")]
-		public System.Nullable<System.DateTimeOffset> Start { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum Media_type
 	{
 		
@@ -4901,7 +4901,7 @@ namespace MyNS
 		public Images_mixin Images_mixin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="item_of")]
-		public Reference Item_of { get; set; }
+		public Item_of Item_of { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -5079,13 +5079,13 @@ namespace MyNS
 		public Broadcast Broadcast { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="chapter")]
-		public Item Chapter { get; set; }
+		public Chapter Chapter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clip")]
 		public Clip Clip { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="collection")]
-		public Group_body Collection { get; set; }
+		public Collection Collection { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="contributor")]
 		public Contributor Contributor { get; set; }
@@ -5094,13 +5094,13 @@ namespace MyNS
 		public Episode Episode { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="franchise")]
-		public Group_body Franchise { get; set; }
+		public Franchise Franchise { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="gallery")]
-		public Group_body Gallery { get; set; }
+		public Gallery Gallery { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="highlight")]
-		public Item Highlight { get; set; }
+		public Highlight Highlight { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="image")]
 		public Image Image { get; set; }
@@ -5112,10 +5112,10 @@ namespace MyNS
 		public System.Nullable<System.Int32> More_than { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="music")]
-		public Item Music { get; set; }
+		public Music Music { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="other")]
-		public Item Other { get; set; }
+		public Other Other { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -5135,7 +5135,7 @@ namespace MyNS
 		public Promotion Promotion { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="season")]
-		public Group_body Season { get; set; }
+		public Season Season { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="series")]
 		public Series Series { get; set; }
@@ -5144,7 +5144,7 @@ namespace MyNS
 		public Service Service { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="speech")]
-		public Item Speech { get; set; }
+		public Speech Speech { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="total")]
 		public System.Nullable<System.Int32> Total { get; set; }
@@ -5154,6 +5154,140 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="window")]
 		public Window Window { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Other
+	{
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 32
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="catalogue_number")]
+		[System.ComponentModel.DataAnnotations.Length(1, 32)]
+		public string Catalogue_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="contributions_mixin")]
+		public Contributions_mixin Contributions_mixin { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="duration")]
+		public System.Nullable<System.Single> Duration { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="identifiers")]
+		public Identifiers Identifiers { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ids")]
+		public Ids Ids { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="images_mixin")]
+		public Images_mixin Images_mixin { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="item_of")]
+		public Item_of Item_of { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 8
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="music_code")]
+		[System.ComponentModel.DataAnnotations.Length(1, 8)]
+		public string Music_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="offsets")]
+		public Offsets Offsets { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="partner")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Partner { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="play_events")]
+		public Play_events Play_events { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 255
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="publisher")]
+		[System.ComponentModel.DataAnnotations.Length(1, 255)]
+		public string Publisher { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 255
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="record_label")]
+		[System.ComponentModel.DataAnnotations.Length(1, 255)]
+		public string Record_label { get; set; }
+		
+		/// <summary>
+		/// Min length: 4
+		/// Max length: 10
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="recording_date")]
+		[System.ComponentModel.DataAnnotations.Length(4, 10)]
+		public string Recording_date { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 255
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="release_title")]
+		[System.ComponentModel.DataAnnotations.Length(1, 255)]
+		public string Release_title { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="snippet_url")]
+		public string Snippet_url { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 64
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="source_media")]
+		[System.ComponentModel.DataAnnotations.Length(1, 64)]
+		public string Source_media { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="synopses")]
+		public Synopses Synopses { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 8
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="track_number")]
+		[System.ComponentModel.DataAnnotations.Length(1, 8)]
+		public string Track_number { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 8
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="track_side")]
+		[System.ComponentModel.DataAnnotations.Length(1, 8)]
+		public string Track_side { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updated_time")]
+		public System.Nullable<System.DateTimeOffset> Updated_time { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -5197,7 +5331,7 @@ namespace MyNS
 		public string Promoted_for { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="promotion_of")]
-		public PidReference Promotion_of { get; set; }
+		public Promotion_of Promotion_of { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="related_links")]
 		public Related_links Related_links { get; set; }
@@ -5229,6 +5363,114 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Promotion_of
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="href")]
+		public string Href { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="position")]
+		public System.Nullable<System.Int32> Position { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="result_type")]
+		public string Result_type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Season
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="alternate_images_mixin")]
+		public Alternate_images_mixin Alternate_images_mixin { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="embargoed")]
+		public SeasonEmbargoed Embargoed { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="for_programmes")]
+		public For_programmes For_programmes { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="identifiers")]
+		public Identifiers Identifiers { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ids")]
+		public Ids Ids { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="images_mixin")]
+		public Images_mixin Images_mixin { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="master_brand_link")]
+		public Master_brand_link Master_brand_link { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="partner")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Partner { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="related_links")]
+		public Related_links Related_links { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="scheduled")]
+		public Scheduled Scheduled { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="synopses")]
+		public Synopses Synopses { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="updated_time")]
+		public System.DateTimeOffset Updated_time { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url_key")]
+		public string Url_key { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum SeasonEmbargoed
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="true")]
+		_true = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="false")]
+		_false = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class Series
 	{
 		
@@ -5239,7 +5481,7 @@ namespace MyNS
 		public Ancestor_titles Ancestor_titles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ancestors")]
-		public Reference Ancestors { get; set; }
+		public Ancestors Ancestors { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ancestors_titles")]
 		public Ancestors_titles Ancestors_titles { get; set; }
@@ -5261,7 +5503,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Expected_child_count { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="genre_groupings")]
-		public GenreGroupingsType Genre_groupings { get; set; }
+		public Genre_groupings Genre_groupings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="identifiers")]
 		public Identifiers Identifiers { get; set; }
@@ -5276,7 +5518,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Is_embeddable { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="items_for")]
-		public Reference Items_for { get; set; }
+		public Items_for Items_for { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="master_brand_link")]
 		public Master_brand_link Master_brand_link { get; set; }
@@ -5315,7 +5557,7 @@ namespace MyNS
 		public Release_date_group Release_date_group { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="series_of")]
-		public PidReference Series_of { get; set; }
+		public Series_of Series_of { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="synopses")]
 		public Synopses Synopses { get; set; }
@@ -5346,11 +5588,38 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Series_of
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="href")]
+		public string Href { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="position")]
+		public System.Nullable<System.Int32> Position { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="result_type")]
+		public string Result_type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class Service
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="date_range")]
-		public DateRange Date_range { get; set; }
+		public Date_range Date_range { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="description")]
 		public string Description { get; set; }
@@ -5399,6 +5668,140 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="sid")]
 		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"[a-z0-9A-Z_\.\-]+")]
 		public string Sid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updated_time")]
+		public System.Nullable<System.DateTimeOffset> Updated_time { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Speech
+	{
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 32
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="catalogue_number")]
+		[System.ComponentModel.DataAnnotations.Length(1, 32)]
+		public string Catalogue_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="contributions_mixin")]
+		public Contributions_mixin Contributions_mixin { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="duration")]
+		public System.Nullable<System.Single> Duration { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="identifiers")]
+		public Identifiers Identifiers { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ids")]
+		public Ids Ids { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="images_mixin")]
+		public Images_mixin Images_mixin { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="item_of")]
+		public Item_of Item_of { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 8
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="music_code")]
+		[System.ComponentModel.DataAnnotations.Length(1, 8)]
+		public string Music_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="offsets")]
+		public Offsets Offsets { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="partner")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Partner { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="play_events")]
+		public Play_events Play_events { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 255
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="publisher")]
+		[System.ComponentModel.DataAnnotations.Length(1, 255)]
+		public string Publisher { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 255
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="record_label")]
+		[System.ComponentModel.DataAnnotations.Length(1, 255)]
+		public string Record_label { get; set; }
+		
+		/// <summary>
+		/// Min length: 4
+		/// Max length: 10
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="recording_date")]
+		[System.ComponentModel.DataAnnotations.Length(4, 10)]
+		public string Recording_date { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 255
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="release_title")]
+		[System.ComponentModel.DataAnnotations.Length(1, 255)]
+		public string Release_title { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="snippet_url")]
+		public string Snippet_url { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 64
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="source_media")]
+		[System.ComponentModel.DataAnnotations.Length(1, 64)]
+		public string Source_media { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="synopses")]
+		public Synopses Synopses { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 8
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="track_number")]
+		[System.ComponentModel.DataAnnotations.Length(1, 8)]
+		public string Track_number { get; set; }
+		
+		/// <summary>
+		/// Min length: 1
+		/// Max length: 8
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="track_side")]
+		[System.ComponentModel.DataAnnotations.Length(1, 8)]
+		public string Track_side { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
@@ -5468,7 +5871,7 @@ namespace MyNS
 		public Version_groupVersionVersion Version { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="version_of")]
-		public PidReference Version_of { get; set; }
+		public Version_of Version_of { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="version_types_with_id")]
 		public Version_types_with_id Version_types_with_id { get; set; }
@@ -5578,13 +5981,40 @@ namespace MyNS
 		public System.DateTimeOffset Updated_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="version_of")]
-		public PidReference Version_of { get; set; }
+		public Version_of Version_of { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="version_types_with_id")]
 		public Version_types_with_id Version_types_with_id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="warnings")]
 		public Warnings Warnings { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Version_of
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="href")]
+		public string Href { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pid")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
+		public string Pid { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="position")]
+		public System.Nullable<System.Int32> Position { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="result_type")]
+		public string Result_type { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -5687,7 +6117,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="accurate_programme_time")]
-		public DateRange Accurate_programme_time { get; set; }
+		public Accurate_programme_time Accurate_programme_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ancestor_titles")]
 		public Ancestor_titles Ancestor_titles { get; set; }
@@ -5708,7 +6138,7 @@ namespace MyNS
 		public Images_mixin Images_mixin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="media_availability_time")]
-		public DateRange Media_availability_time { get; set; }
+		public Media_availability_time Media_availability_time { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -5741,7 +6171,7 @@ namespace MyNS
 		public System.Nullable<System.DateTimeOffset> Updated_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="window_of")]
-		public PidReference[] Window_of { get; set; }
+		public Window_of[] Window_of { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -5773,141 +6203,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Other
-	{
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 32
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="catalogue_number")]
-		[System.ComponentModel.DataAnnotations.Length(1, 32)]
-		public string Catalogue_number { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="contributions_mixin")]
-		public Contributions_mixin Contributions_mixin { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="duration")]
-		public System.Nullable<System.Single> Duration { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="identifiers")]
-		public Identifiers Identifiers { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="ids")]
-		public Ids Ids { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="images_mixin")]
-		public Images_mixin Images_mixin { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="item_of")]
-		public Reference Item_of { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 8
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="music_code")]
-		[System.ComponentModel.DataAnnotations.Length(1, 8)]
-		public string Music_code { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="offsets")]
-		public Offsets Offsets { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="partner")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Partner { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="play_events")]
-		public Play_events Play_events { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 255
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="publisher")]
-		[System.ComponentModel.DataAnnotations.Length(1, 255)]
-		public string Publisher { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 255
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="record_label")]
-		[System.ComponentModel.DataAnnotations.Length(1, 255)]
-		public string Record_label { get; set; }
-		
-		/// <summary>
-		/// Min length: 4
-		/// Max length: 10
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="recording_date")]
-		[System.ComponentModel.DataAnnotations.Length(4, 10)]
-		public string Recording_date { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 255
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="release_title")]
-		[System.ComponentModel.DataAnnotations.Length(1, 255)]
-		public string Release_title { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="snippet_url")]
-		public string Snippet_url { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 64
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="source_media")]
-		[System.ComponentModel.DataAnnotations.Length(1, 64)]
-		public string Source_media { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="synopses")]
-		public Synopses Synopses { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="title")]
-		public string Title { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 8
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="track_number")]
-		[System.ComponentModel.DataAnnotations.Length(1, 8)]
-		public string Track_number { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 8
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="track_side")]
-		[System.ComponentModel.DataAnnotations.Length(1, 8)]
-		public string Track_side { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="updated_time")]
-		public System.Nullable<System.DateTimeOffset> Updated_time { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Promotion_of
+	public class Window_of
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="href")]
@@ -5990,302 +6286,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		deprecated = 3,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Season
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="alternate_images_mixin")]
-		public Alternate_images_mixin Alternate_images_mixin { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="embargoed")]
-		public SeasonEmbargoed Embargoed { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="for_programmes")]
-		public For_programmes For_programmes { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="identifiers")]
-		public Identifiers Identifiers { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="ids")]
-		public Ids Ids { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="images_mixin")]
-		public Images_mixin Images_mixin { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="master_brand_link")]
-		public Master_brand_link Master_brand_link { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="partner")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Partner { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="related_links")]
-		public Related_links Related_links { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="scheduled")]
-		public Scheduled Scheduled { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="synopses")]
-		public Synopses Synopses { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="title")]
-		public string Title { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="updated_time")]
-		public System.DateTimeOffset Updated_time { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="url_key")]
-		public string Url_key { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum SeasonEmbargoed
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="true")]
-		_true = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false")]
-		_false = 1,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Series_of
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="href")]
-		public string Href { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="position")]
-		public System.Nullable<System.Int32> Position { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="result_type")]
-		public string Result_type { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Speech
-	{
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 32
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="catalogue_number")]
-		[System.ComponentModel.DataAnnotations.Length(1, 32)]
-		public string Catalogue_number { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="contributions_mixin")]
-		public Contributions_mixin Contributions_mixin { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="duration")]
-		public System.Nullable<System.Single> Duration { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="identifiers")]
-		public Identifiers Identifiers { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="ids")]
-		public Ids Ids { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="images_mixin")]
-		public Images_mixin Images_mixin { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="item_of")]
-		public Reference Item_of { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 8
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="music_code")]
-		[System.ComponentModel.DataAnnotations.Length(1, 8)]
-		public string Music_code { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="offsets")]
-		public Offsets Offsets { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="partner")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Partner { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="play_events")]
-		public Play_events Play_events { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 255
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="publisher")]
-		[System.ComponentModel.DataAnnotations.Length(1, 255)]
-		public string Publisher { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 255
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="record_label")]
-		[System.ComponentModel.DataAnnotations.Length(1, 255)]
-		public string Record_label { get; set; }
-		
-		/// <summary>
-		/// Min length: 4
-		/// Max length: 10
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="recording_date")]
-		[System.ComponentModel.DataAnnotations.Length(4, 10)]
-		public string Recording_date { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 255
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="release_title")]
-		[System.ComponentModel.DataAnnotations.Length(1, 255)]
-		public string Release_title { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="snippet_url")]
-		public string Snippet_url { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 64
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="source_media")]
-		[System.ComponentModel.DataAnnotations.Length(1, 64)]
-		public string Source_media { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="synopses")]
-		public Synopses Synopses { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="title")]
-		public string Title { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 8
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="track_number")]
-		[System.ComponentModel.DataAnnotations.Length(1, 8)]
-		public string Track_number { get; set; }
-		
-		/// <summary>
-		/// Min length: 1
-		/// Max length: 8
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="track_side")]
-		[System.ComponentModel.DataAnnotations.Length(1, 8)]
-		public string Track_side { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="updated_time")]
-		public System.Nullable<System.DateTimeOffset> Updated_time { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Version_of
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="href")]
-		public string Href { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="position")]
-		public System.Nullable<System.Int32> Position { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="result_type")]
-		public string Result_type { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Window_of
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="href")]
-		public string Href { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// Pattern: ([a-z0-9\.\-]+|.*PID.*)
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="pid")]
-		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"([a-z0-9\.\-]+|.*PID.*)")]
-		public string Pid { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="position")]
-		public System.Nullable<System.Int32> Position { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="result_type")]
-		public string Result_type { get; set; }
 	}
 	
 	/// <summary>

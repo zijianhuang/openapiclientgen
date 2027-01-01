@@ -38,22 +38,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConstraintViolationException
+	public class ConstraintViolationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServiceException
+	public class InternalServiceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterException
+	public class InvalidParameterException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ThrottledException
+	public class ThrottledException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -259,7 +259,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PaginationTokenExpiredException
+	public class PaginationTokenExpiredException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -326,7 +326,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConcurrentModificationException
+	public class ConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -339,7 +339,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FailedResourcesMap
+	public class FailedResourcesMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -363,7 +363,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagMap
+	public class TagMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

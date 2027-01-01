@@ -184,12 +184,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerError
+	public class InternalServerError : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -280,7 +280,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttributeMap
+	public class AttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -317,17 +317,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExpiredIteratorException
+	public class ExpiredIteratorException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrimmedDataAccessException
+	public class TrimmedDataAccessException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -478,7 +478,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapAttributeValue
+	public class MapAttributeValue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

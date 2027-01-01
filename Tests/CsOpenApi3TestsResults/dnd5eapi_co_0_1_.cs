@@ -731,7 +731,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Equipment
+	public class Equipment : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -913,7 +913,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Option
+	public class Option : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -923,7 +923,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class OptionSet
+	public class OptionSet : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

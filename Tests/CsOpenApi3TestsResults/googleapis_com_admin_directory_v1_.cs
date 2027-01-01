@@ -3872,7 +3872,7 @@ namespace MyNS
 	/// JSON template for a set of custom properties (i.e. all fields in a particular schema)
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserCustomProperties
+	public class UserCustomProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

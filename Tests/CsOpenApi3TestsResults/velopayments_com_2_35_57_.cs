@@ -190,7 +190,7 @@ namespace MyNS
 		/// The type of the MFA device
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mfa_type")]
-		public System.Nullable<MFADetailsMfa_type> Mfa_type { get; set; }
+		public MFAType Mfa_type { get; set; }
 		
 		/// <summary>
 		/// true if the user has used the MFA device for login
@@ -199,10 +199,13 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Verified { get; set; }
 	}
 	
+	/// <summary>
+	/// The type of the MFA device
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
-	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
 	[System.SerializableAttribute()]
-	public enum MFADetailsMfa_type
+	public enum MFAType
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="SMS")]
@@ -4752,7 +4755,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="mfaType")]
-		public MFADetailsMfa_type MfaType { get; set; }
+		public MFAType MfaType { get; set; }
 		
 		/// <summary>
 		/// The main contact number for the user
@@ -5215,25 +5218,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="rel")]
 		public string Rel { get; set; }
-	}
-	
-	/// <summary>
-	/// The type of the MFA device
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="")]
-	[Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-	[System.SerializableAttribute()]
-	public enum MFAType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="SMS")]
-		SMS = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="YUBIKEY")]
-		YUBIKEY = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="TOTP")]
-		TOTP = 2,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -5810,7 +5794,7 @@ namespace MyNS
 		/// The type of the MFA device
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mfaType")]
-		public MFADetailsMfa_type MfaType { get; set; }
+		public MFAType MfaType { get; set; }
 		
 		/// <summary>
 		/// The main contact number for the user
@@ -8368,7 +8352,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Ping
+	public class Ping : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8578,7 +8562,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="mfaType")]
-		public MFADetailsMfa_type MfaType { get; set; }
+		public MFAType MfaType { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -9085,7 +9069,7 @@ namespace MyNS
 		/// The type of the MFA device
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mfaType")]
-		public MFADetailsMfa_type MfaType { get; set; }
+		public MFAType MfaType { get; set; }
 		
 		/// <summary>
 		/// The main contact number for the user

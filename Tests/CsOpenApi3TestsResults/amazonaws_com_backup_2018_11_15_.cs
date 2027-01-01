@@ -24,27 +24,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterValueException
+	public class InvalidParameterValueException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidResourceStateException
+	public class InvalidResourceStateException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MissingParameterValueException
+	public class MissingParameterValueException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceUnavailableException
+	public class ServiceUnavailableException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -83,7 +83,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BackupOptions
+	public class BackupOptions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -145,7 +145,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Tags
+	public class Tags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -171,12 +171,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AlreadyExistsException
+	public class AlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -343,7 +343,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StringMap
+	public class StringMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -464,12 +464,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidRequestException
+	public class InvalidRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -606,12 +606,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BackupJobChildJobsInState
+	public class BackupJobChildJobsInState : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DependencyFailureException
+	public class DependencyFailureException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -753,7 +753,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CopyJobChildJobsInState
+	public class CopyJobChildJobsInState : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
@@ -798,7 +798,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GlobalSettings
+	public class GlobalSettings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -950,12 +950,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceTypeOptInPreference
+	public class ResourceTypeOptInPreference : System.Collections.Generic.Dictionary<string, System.Boolean>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceTypeManagementPreference
+	public class ResourceTypeManagementPreference : System.Collections.Generic.Dictionary<string, System.Boolean>
 	{
 	}
 	
@@ -1489,7 +1489,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Metadata
+	public class Metadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

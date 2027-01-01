@@ -90,27 +90,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidInputException
+	public class InvalidInputException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidTagException
+	public class InvalidTagException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagLimitExceededException
+	public class TagLimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerException
+	public class InternalServerException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -162,7 +162,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IdempotentParameterMismatchException
+	public class IdempotentParameterMismatchException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -654,7 +654,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrainingParameters
+	public class TrainingParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1375,7 +1375,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PerformanceMetricsProperties
+	public class PerformanceMetricsProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1989,7 +1989,7 @@ namespace MyNS
 	/// Provides the raw classification score corresponding to each label.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ScoreValuePerLabelMap
+	public class ScoreValuePerLabelMap : System.Collections.Generic.Dictionary<string, System.Double>
 	{
 	}
 	
@@ -1997,7 +1997,7 @@ namespace MyNS
 	/// Provides any additional details regarding the prediction.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DetailsMap
+	public class DetailsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2036,17 +2036,17 @@ namespace MyNS
 	/// A map of variable name-value pairs that represent an observation.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Record
+	public class Record : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PredictorNotMountedException
+	public class PredictorNotMountedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -439,7 +439,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AddMediaIntentHandlingInvocationResponse
+	public class AddMediaIntentHandlingInvocationResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -878,7 +878,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DateComponents
+	public class DateComponents : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1789,7 +1789,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PlayMediaIntentHandlingInvocationResponse
+	public class PlayMediaIntentHandlingInvocationResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2743,7 +2743,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpdateMediaAffinityIntentHandlingInvocationResponse
+	public class UpdateMediaAffinityIntentHandlingInvocationResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

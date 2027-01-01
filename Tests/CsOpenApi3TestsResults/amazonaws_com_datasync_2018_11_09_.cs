@@ -146,12 +146,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidRequestException
+	public class InvalidRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalException
+	public class InternalException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2406,7 +2406,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RecommendationsConfigMap
+	public class RecommendationsConfigMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2556,7 +2556,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceFilters
+	public class ResourceFilters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -446,7 +446,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orderId">UUID of the `order` to get</param>
 		/// <returns>OK</returns>
-		public async Task<Order> Orders_orderIdGetAsync(string orderId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetOrder> Orders_orderIdGetAsync(string orderId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orders/"+ (orderId==null? "" : System.Uri.EscapeDataString(orderId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -462,7 +462,7 @@ namespace MyNS
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<Order>(jsonReader);
+				return serializer.Deserialize<GetOrder>(jsonReader);
 			}
 			finally
 			{

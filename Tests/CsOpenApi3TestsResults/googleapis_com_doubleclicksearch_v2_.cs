@@ -722,7 +722,7 @@ namespace MyNS
 	/// A row in a DoubleClick Search report.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReportRow
+	public class ReportRow : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

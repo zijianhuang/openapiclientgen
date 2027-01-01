@@ -55,7 +55,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Episode
+	public class Episode : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -88,7 +88,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class MarkType
+	public class MarkType : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -125,7 +125,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Network
+	public class Network : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -150,7 +150,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Person
+	public class Person : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -175,7 +175,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Show
+	public class Show : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -255,7 +255,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Webchannel
+	public class Webchannel : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

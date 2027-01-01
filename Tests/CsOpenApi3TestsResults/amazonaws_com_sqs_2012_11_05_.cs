@@ -19,7 +19,7 @@ namespace MyNS
 	
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OverLimit
+	public class OverLimit : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -32,22 +32,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnsupportedOperation
+	public class UnsupportedOperation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageNotInflight
+	public class MessageNotInflight : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReceiptHandleIsInvalid
+	public class ReceiptHandleIsInvalid : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -99,22 +99,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyEntriesInBatchRequest
+	public class TooManyEntriesInBatchRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EmptyBatchRequest
+	public class EmptyBatchRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchEntryIdsNotDistinct
+	public class BatchEntryIdsNotDistinct : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidBatchEntryId
+	public class InvalidBatchEntryId : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -130,17 +130,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class QueueDeletedRecently
+	public class QueueDeletedRecently : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class QueueNameExists
+	public class QueueNameExists : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidIdFormat
+	public class InvalidIdFormat : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -200,7 +200,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class QueueAttributeMap
+	public class QueueAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -276,7 +276,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidAttributeName
+	public class InvalidAttributeName : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -292,7 +292,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class QueueDoesNotExist
+	public class QueueDoesNotExist : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -331,7 +331,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagMap
+	public class TagMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -350,7 +350,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PurgeQueueInProgress
+	public class PurgeQueueInProgress : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -443,7 +443,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidMessageContents
+	public class InvalidMessageContents : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -507,17 +507,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageBodyAttributeMap
+	public class MessageBodyAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageBodySystemAttributeMap
+	public class MessageBodySystemAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchRequestTooLong
+	public class BatchRequestTooLong : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -904,7 +904,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageSystemAttributeMap
+	public class MessageSystemAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

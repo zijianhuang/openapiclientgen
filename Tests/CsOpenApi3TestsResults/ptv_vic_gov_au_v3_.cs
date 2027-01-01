@@ -1311,7 +1311,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class V3FareEstimateResponse
+	public class V3FareEstimateResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -19,7 +19,7 @@ namespace MyNS
 	
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFound
+	public class ResourceNotFound : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -219,27 +219,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServiceFault
+	public class InternalServiceFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterValueException
+	public class InvalidParameterValueException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MissingRequiredParameterException
+	public class MissingRequiredParameterException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterCombinationException
+	public class InvalidParameterCombinationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -249,7 +249,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DashboardNotFoundError
+	public class DashboardNotFoundError : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -349,7 +349,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidNextToken
+	public class InvalidNextToken : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -819,7 +819,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1062,7 +1062,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DatapointValueMap
+	public class DatapointValueMap : System.Collections.Generic.Dictionary<string, System.Double>
 	{
 	}
 	
@@ -1373,7 +1373,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededFault
+	public class LimitExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1400,7 +1400,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DashboardInvalidInputError
+	public class DashboardInvalidInputError : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1526,12 +1526,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConcurrentModificationException
+	public class ConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidFormatFault
+	public class InvalidFormatFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

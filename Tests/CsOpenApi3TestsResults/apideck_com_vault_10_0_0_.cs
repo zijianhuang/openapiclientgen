@@ -270,7 +270,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FormFieldOption
+	public class FormFieldOption : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2134,7 +2134,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceSchema
+	public class ResourceSchema : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

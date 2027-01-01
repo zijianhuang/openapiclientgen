@@ -3734,7 +3734,7 @@ namespace MyNS
 	/// Represents the inputs required to delete a Custom Type
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DeleteConfigInput
+	public class DeleteConfigInput : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

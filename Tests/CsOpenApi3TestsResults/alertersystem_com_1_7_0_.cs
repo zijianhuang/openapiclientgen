@@ -10454,11 +10454,9 @@ namespace MyNS
 		/// <summary>
 		/// The port for the SMTP Email service.
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="emailPort")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> EmailPort { get; set; }
 		
 		/// <summary>
@@ -10560,11 +10558,9 @@ namespace MyNS
 		/// <summary>
 		/// The port for the SMTP Email service.
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="emailPort")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> EmailPort { get; set; }
 		
 		/// <summary>
@@ -10646,11 +10642,9 @@ namespace MyNS
 		/// <summary>
 		/// The port for the SMTP Email service.
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="emailPort")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> EmailPort { get; set; }
 		
 		/// <summary>
@@ -10740,11 +10734,9 @@ namespace MyNS
 		/// <summary>
 		/// The port for the SMTP Email service.
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="emailPort")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> EmailPort { get; set; }
 		
 		/// <summary>
@@ -10841,11 +10833,9 @@ namespace MyNS
 		/// <summary>
 		/// The port for the SMTP Email service.
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="emailPort")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> EmailPort { get; set; }
 		
 		/// <summary>
@@ -10947,11 +10937,9 @@ namespace MyNS
 		/// <summary>
 		/// The port for the SMTP Email service.
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="emailPort")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> EmailPort { get; set; }
 		
 		/// <summary>
@@ -11041,11 +11029,9 @@ namespace MyNS
 		/// <summary>
 		/// The port for the SMTP Email service.
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="emailPort")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> EmailPort { get; set; }
 		
 		/// <summary>
@@ -16047,10 +16033,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The mailbox ID for the HelpScout service.
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="helpScoutMailboxId")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> HelpScoutMailboxId { get; set; }
 		
 		/// <summary>
@@ -16121,10 +16105,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The mailbox ID for the HelpScout service.
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="helpScoutMailboxId")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> HelpScoutMailboxId { get; set; }
 		
 		/// <summary>
@@ -16175,10 +16157,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The mailbox ID for the HelpScout service.
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="helpScoutMailboxId")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> HelpScoutMailboxId { get; set; }
 		
 		/// <summary>
@@ -16237,10 +16217,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The mailbox ID for the HelpScout service.
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="helpScoutMailboxId")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> HelpScoutMailboxId { get; set; }
 		
 		/// <summary>
@@ -16306,10 +16284,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The mailbox ID for the HelpScout service.
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="helpScoutMailboxId")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> HelpScoutMailboxId { get; set; }
 		
 		/// <summary>
@@ -16380,10 +16356,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The mailbox ID for the HelpScout service.
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="helpScoutMailboxId")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> HelpScoutMailboxId { get; set; }
 		
 		/// <summary>
@@ -16442,10 +16416,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// The mailbox ID for the HelpScout service.
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="helpScoutMailboxId")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> HelpScoutMailboxId { get; set; }
 		
 		/// <summary>

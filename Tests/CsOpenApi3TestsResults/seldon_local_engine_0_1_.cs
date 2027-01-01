@@ -22,7 +22,7 @@ namespace MyNS
 	/// Can be anything: string, number, array, object, etc.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AnyValue
+	public class AnyValue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -132,7 +132,7 @@ namespace MyNS
 	///  Key-value attribute pairs. 
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Attributes
+	public class Attributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

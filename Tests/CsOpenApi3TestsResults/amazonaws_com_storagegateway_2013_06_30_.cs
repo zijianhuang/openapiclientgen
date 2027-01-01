@@ -106,12 +106,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidGatewayRequestException
+	public class InvalidGatewayRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerError
+	public class InternalServerError : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -888,7 +888,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceUnavailableError
+	public class ServiceUnavailableError : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -6378,7 +6378,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public Check_runStatus Status { get; set; }
+		public System.Nullable<Check_suiteStatus> Status { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6514,6 +6514,20 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Check_suiteStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		queued = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		in_progress = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		completed = 2,
 	}
 	
 	/// <summary>
@@ -6697,7 +6711,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public System.Nullable<Code_scanning_alertDismissed_reason> Dismissed_reason { get; set; }
+		public Code_scanning_alert_dismissed_reason Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// The time that the alert was no longer detected and was considered fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -6773,8 +6787,11 @@ namespace MyNS
 		public string Url { get; set; }
 	}
 	
+	/// <summary>
+	/// **Required when the state is dismissed.** The reason for dismissing or closing the alert.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanning_alertDismissed_reason
+	public enum Code_scanning_alert_dismissed_reason
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -7048,26 +7065,6 @@ namespace MyNS
 		public string Version { get; set; }
 	}
 	
-	/// <summary>
-	/// **Required when the state is dismissed.** The reason for dismissing or closing the alert.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanning_alert_dismissed_reason
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false positive")]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="won't fix")]
-		won_t_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="used in tests")]
-		used_in_tests = 3,
-	}
-	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class Code_scanning_alert_items
 	{
@@ -7110,7 +7107,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public System.Nullable<Code_scanning_alert_itemsDismissed_reason> Dismissed_reason { get; set; }
+		public Code_scanning_alert_dismissed_reason Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// The time that the alert was no longer detected and was considered fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -7187,23 +7184,6 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanning_alert_itemsDismissed_reason
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false positive")]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="won't fix")]
-		won_t_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="used in tests")]
-		used_in_tests = 3,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class Code_scanning_alert_rule_summary
 	{
 		
@@ -7229,13 +7209,30 @@ namespace MyNS
 		/// The severity of the alert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="severity")]
-		public Code_scanning_alert_ruleSeverity Severity { get; set; }
+		public System.Nullable<Code_scanning_alert_rule_summarySeverity> Severity { get; set; }
 		
 		/// <summary>
 		/// A set of tags applicable for the rule.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
 		public string[] Tags { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Code_scanning_alert_rule_summarySeverity
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		none = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		note = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		warning = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		error = 3,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -7590,7 +7587,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public System.Nullable<Code_scanning_organization_alert_itemsDismissed_reason> Dismissed_reason { get; set; }
+		public Code_scanning_alert_dismissed_reason Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// The time that the alert was no longer detected and was considered fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -7672,23 +7669,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
 		public string Url { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanning_organization_alert_itemsDismissed_reason
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false positive")]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="won't fix")]
-		won_t_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="used in tests")]
-		used_in_tests = 3,
 	}
 	
 	/// <summary>
@@ -8853,7 +8833,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="prebuild_availability")]
-		public Nullable_codespace_machinePrebuild_availability Prebuild_availability { get; set; }
+		public System.Nullable<Codespace_machinePrebuild_availability> Prebuild_availability { get; set; }
 		
 		/// <summary>
 		/// How much storage is available to the codespace.
@@ -8862,6 +8842,20 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="storage_in_bytes")]
 		public int Storage_in_bytes { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Codespace_machinePrebuild_availability
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		none = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ready = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		in_progress = 2,
 	}
 	
 	/// <summary>
@@ -13740,7 +13734,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public Dependabot_alertDismissed_reason Dismissed_reason { get; set; }
+		public System.Nullable<Dependabot_alert_with_repositoryDismissed_reason> Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// The time that the alert was no longer detected and was considered fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -13834,7 +13828,38 @@ namespace MyNS
 		/// The execution scope of the vulnerable dependency.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scope")]
-		public Dependabot_alertDependencyScope Scope { get; set; }
+		public System.Nullable<Dependabot_alert_with_repositoryDependencyScope> Scope { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Dependabot_alert_with_repositoryDependencyScope
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		development = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		runtime = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Dependabot_alert_with_repositoryDismissed_reason
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		fix_started = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		inaccurate = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		no_bandwidth = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		not_used = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		tolerable_risk = 4,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -13946,7 +13971,7 @@ namespace MyNS
 	/// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Metadata
+	public class Metadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -18862,7 +18887,7 @@ namespace MyNS
 		/// The reason for the current state
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="state_reason")]
-		public IssueState_reason State_reason { get; set; }
+		public System.Nullable<Nullable_issueState_reason> State_reason { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="timeline_url")]
 		public string Timeline_url { get; set; }
@@ -18932,6 +18957,20 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
 		public string Url { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Nullable_issueState_reason
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		completed = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		reopened = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		not_planned = 2,
 	}
 	
 	/// <summary>
@@ -19043,7 +19082,7 @@ namespace MyNS
 	/// Issue Event for Issue
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Issue_event_for_issue
+	public class Issue_event_for_issue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -19375,7 +19414,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="conclusion")]
-		public Check_runConclusion Conclusion { get; set; }
+		public System.Nullable<JobConclusion> Conclusion { get; set; }
 		
 		/// <summary>
 		/// The name of the current branch.
@@ -19520,6 +19559,32 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="workflow_name")]
 		public string Workflow_name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum JobConclusion
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		success = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		failure = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		neutral = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		cancelled = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		skipped = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		timed_out = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		action_required = 6,
 	}
 	
 	public class JobSteps
@@ -19906,7 +19971,7 @@ namespace MyNS
 	/// Language
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Language
+	public class Language : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
@@ -22799,7 +22864,7 @@ namespace MyNS
 		/// **Required when the `state` is `resolved`.** The reason for resolving the alert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resolution")]
-		public System.Nullable<Organization_secret_scanning_alertResolution> Resolution { get; set; }
+		public Secret_scanning_alert_resolution Resolution { get; set; }
 		
 		/// <summary>
 		/// The comment that was optionally added when this alert was closed
@@ -22857,8 +22922,11 @@ namespace MyNS
 		public string Url { get; set; }
 	}
 	
+	/// <summary>
+	/// **Required when the `state` is `resolved`.** The reason for resolving the alert.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Organization_secret_scanning_alertResolution
+	public enum Secret_scanning_alert_resolution
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -27713,9 +27781,8 @@ namespace MyNS
 		/// <summary>
 		/// The side of the first line of the range for a multi-line comment.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Pull_request_review_commentSide.RIGHT)]
 		[System.Runtime.Serialization.DataMember(Name="start_side")]
-		public Pull_request_review_commentSide Start_side { get; set; } = Pull_request_review_commentSide.RIGHT;
+		public System.Nullable<Pull_request_review_commentStart_side> Start_side { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -27801,6 +27868,17 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum Pull_request_review_commentSide
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LEFT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RIGHT = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Pull_request_review_commentStart_side
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -30197,9 +30275,8 @@ namespace MyNS
 		/// <summary>
 		/// The side of the first line of the range for a multi-line comment.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Pull_request_review_commentSide.RIGHT)]
 		[System.Runtime.Serialization.DataMember(Name="start_side")]
-		public Pull_request_review_commentSide Start_side { get; set; } = Pull_request_review_commentSide.RIGHT;
+		public System.Nullable<Review_commentStart_side> Start_side { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -30250,6 +30327,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="self")]
 		public Link Self { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Review_commentStart_side
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LEFT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RIGHT = 1,
 	}
 	
 	/// <summary>
@@ -31022,7 +31110,7 @@ namespace MyNS
 		/// **Required when the `state` is `resolved`.** The reason for resolving the alert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resolution")]
-		public System.Nullable<Secret_scanning_alertResolution> Resolution { get; set; }
+		public Secret_scanning_alert_resolution Resolution { get; set; }
 		
 		/// <summary>
 		/// An optional comment to resolve an alert.
@@ -31078,49 +31166,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="url")]
 		public string Url { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Secret_scanning_alertResolution
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		wont_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		revoked = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		used_in_tests = 4,
-	}
-	
-	/// <summary>
-	/// **Required when the `state` is `resolved`.** The reason for resolving the alert.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Secret_scanning_alert_resolution
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		wont_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		revoked = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		used_in_tests = 4,
 	}
 	
 	/// <summary>
@@ -34020,7 +34065,7 @@ namespace MyNS
 	/// Timeline Event
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Timeline_issue_events
+	public class Timeline_issue_events : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -41020,7 +41065,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Webhook_config_insecure_ssl
+	public class Webhook_config_insecure_ssl : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -49154,7 +49199,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -50516,7 +50561,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -67444,7 +67489,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -72594,7 +72639,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -85476,7 +85521,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
-		public System.Nullable<System.Int32> Id { get; set; }
+		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
@@ -91764,7 +91809,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -92699,7 +92744,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -94988,7 +95033,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -95923,7 +95968,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -98208,7 +98253,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -99143,7 +99188,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -101409,7 +101454,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -102328,7 +102373,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -104595,7 +104640,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -105521,7 +105566,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -107794,7 +107839,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -108729,7 +108774,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -111018,7 +111063,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -111953,7 +111998,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -114311,7 +114356,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -115246,7 +115291,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -117528,7 +117573,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -118463,7 +118508,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -120797,7 +120842,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -121732,7 +121777,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -124007,7 +124052,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -124942,7 +124987,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -127215,7 +127260,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -128150,7 +128195,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -130416,7 +130461,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -131335,7 +131380,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -133609,7 +133654,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -134535,7 +134580,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -136801,7 +136846,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -137720,7 +137765,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -140372,7 +140417,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -141304,7 +141349,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -143881,7 +143926,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -144816,7 +144861,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -147420,7 +147465,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -148355,7 +148400,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -150512,7 +150557,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -151447,7 +151492,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -153816,7 +153861,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -154692,7 +154737,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -155735,12 +155780,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Webhook_pull_request_review_request_removed
+	public class Webhook_pull_request_review_request_removed : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Webhook_pull_request_review_requested
+	public class Webhook_pull_request_review_requested : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -157036,7 +157081,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -157971,7 +158016,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -160314,7 +160359,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -161205,7 +161250,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -163767,7 +163812,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -164658,7 +164703,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -167299,7 +167344,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -168227,7 +168272,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -170578,7 +170623,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -171513,7 +171558,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -173847,7 +173892,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -174775,7 +174820,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -177050,7 +177095,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -177985,7 +178030,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -179821,7 +179866,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -192436,7 +192481,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -193399,7 +193444,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -194360,7 +194405,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -195427,7 +195472,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -196398,7 +196443,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pushed_at")]
-		public System.Nullable<System.Int32> Pushed_at { get; set; }
+		public int Pushed_at { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -207750,9 +207795,9 @@ namespace MyNS
 		/// <param name="sort">The property by which to sort the results.</param>
 		/// <param name="severity">If specified, only code scanning alerts with this severity will be returned.</param>
 		/// <returns>Response</returns>
-		public async Task<Code_scanning_organization_alert_items[]> Code_scanningSlashlist_alerts_for_orgAsync(string org, string tool_name, string tool_guid, string before, string after, int page, int per_page, DependabotSlashlist_alerts_for_enterpriseDirection direction, Code_scanning_alert_state state, DependabotSlashlist_alerts_for_enterpriseSort sort, Code_scanning_alert_severity severity, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Code_scanning_organization_alert_items[]> Code_scanningSlashlist_alerts_for_orgAsync(string org, string tool_name, Code_scanning_analysis_tool_guid tool_guid, string before, string after, int page, int per_page, DependabotSlashlist_alerts_for_enterpriseDirection direction, Code_scanning_alert_state state, DependabotSlashlist_alerts_for_enterpriseSort sort, Code_scanning_alert_severity severity, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "orgs/"+ (org==null? "" : System.Uri.EscapeDataString(org))+"/code-scanning/alerts&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + (tool_guid==null? "" : System.Uri.EscapeDataString(tool_guid))+"&before=" + (before==null? "" : System.Uri.EscapeDataString(before))+"&after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&page="+page+"&per_page="+per_page+"&direction=" + direction+"&state=" + state+"&sort=" + sort+"&severity=" + severity;
+			var requestUri = "orgs/"+ (org==null? "" : System.Uri.EscapeDataString(org))+"/code-scanning/alerts&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + tool_guid+"&before=" + (before==null? "" : System.Uri.EscapeDataString(before))+"&after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&page="+page+"&per_page="+per_page+"&direction=" + direction+"&state=" + state+"&sort=" + sort+"&severity=" + severity;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -214707,9 +214752,9 @@ namespace MyNS
 		/// <param name="repo">The name of the repository. The name is not case sensitive.</param>
 		/// <param name="workflow_id">The ID of the workflow. You can also pass the workflow file name as a string.</param>
 		/// <returns>Response</returns>
-		public async Task<Workflow> ActionsSlashget_workflowAsync(string owner, string repo, int workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Workflow> ActionsSlashget_workflowAsync(string owner, string repo, string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id;
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -214739,9 +214784,9 @@ namespace MyNS
 		/// <param name="owner">The account owner of the repository. The name is not case sensitive.</param>
 		/// <param name="repo">The name of the repository. The name is not case sensitive.</param>
 		/// <param name="workflow_id">The ID of the workflow. You can also pass the workflow file name as a string.</param>
-		public async Task ActionsSlashdisable_workflowAsync(string owner, string repo, int workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ActionsSlashdisable_workflowAsync(string owner, string repo, string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id+"/disable";
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/disable";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -214766,9 +214811,9 @@ namespace MyNS
 		/// <param name="owner">The account owner of the repository. The name is not case sensitive.</param>
 		/// <param name="repo">The name of the repository. The name is not case sensitive.</param>
 		/// <param name="workflow_id">The ID of the workflow. You can also pass the workflow file name as a string.</param>
-		public async Task ActionsSlashcreate_workflow_dispatchAsync(string owner, string repo, int workflow_id, ActionsSlashcreate_workflow_dispatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ActionsSlashcreate_workflow_dispatchAsync(string owner, string repo, string workflow_id, ActionsSlashcreate_workflow_dispatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id+"/dispatches";
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/dispatches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
@@ -214798,9 +214843,9 @@ namespace MyNS
 		/// <param name="owner">The account owner of the repository. The name is not case sensitive.</param>
 		/// <param name="repo">The name of the repository. The name is not case sensitive.</param>
 		/// <param name="workflow_id">The ID of the workflow. You can also pass the workflow file name as a string.</param>
-		public async Task ActionsSlashenable_workflowAsync(string owner, string repo, int workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ActionsSlashenable_workflowAsync(string owner, string repo, string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id+"/enable";
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/enable";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -214834,9 +214879,9 @@ namespace MyNS
 		/// <param name="check_suite_id">Returns workflow runs with the `check_suite_id` that you specify.</param>
 		/// <param name="head_sha">Only returns workflow runs that are associated with the specified `head_sha`.</param>
 		/// <returns>Response</returns>
-		public async Task<ActionsSlashlist_workflow_runsReturn> ActionsSlashlist_workflow_runsAsync(string owner, string repo, int workflow_id, string actor, string branch, string _event, ActionsSlashlist_required_workflow_runsStatus status, int per_page, int page, System.DateTimeOffset created, bool exclude_pull_requests, int check_suite_id, string head_sha, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ActionsSlashlist_workflow_runsReturn> ActionsSlashlist_workflow_runsAsync(string owner, string repo, string workflow_id, string actor, string branch, string _event, ActionsSlashlist_required_workflow_runsStatus status, int per_page, int page, System.DateTimeOffset created, bool exclude_pull_requests, int check_suite_id, string head_sha, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id+"/runs&actor=" + (actor==null? "" : System.Uri.EscapeDataString(actor))+"&branch=" + (branch==null? "" : System.Uri.EscapeDataString(branch))+"&event=" + (_event==null? "" : System.Uri.EscapeDataString(_event))+"&status=" + status+"&per_page="+per_page+"&page="+page+"&created=" + created.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&exclude_pull_requests="+exclude_pull_requests+"&check_suite_id="+check_suite_id+"&head_sha=" + (head_sha==null? "" : System.Uri.EscapeDataString(head_sha));
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/runs&actor=" + (actor==null? "" : System.Uri.EscapeDataString(actor))+"&branch=" + (branch==null? "" : System.Uri.EscapeDataString(branch))+"&event=" + (_event==null? "" : System.Uri.EscapeDataString(_event))+"&status=" + status+"&per_page="+per_page+"&page="+page+"&created=" + created.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&exclude_pull_requests="+exclude_pull_requests+"&check_suite_id="+check_suite_id+"&head_sha=" + (head_sha==null? "" : System.Uri.EscapeDataString(head_sha));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -214867,9 +214912,9 @@ namespace MyNS
 		/// <param name="repo">The name of the repository. The name is not case sensitive.</param>
 		/// <param name="workflow_id">The ID of the workflow. You can also pass the workflow file name as a string.</param>
 		/// <returns>Response</returns>
-		public async Task<Workflow_usage> ActionsSlashget_workflow_usageAsync(string owner, string repo, int workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Workflow_usage> ActionsSlashget_workflow_usageAsync(string owner, string repo, string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id+"/timing";
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/timing";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -216662,9 +216707,9 @@ namespace MyNS
 		/// <param name="state">If specified, only code scanning alerts with this state will be returned.</param>
 		/// <param name="severity">If specified, only code scanning alerts with this severity will be returned.</param>
 		/// <returns>Response</returns>
-		public async Task<Code_scanning_alert_items[]> Code_scanningSlashlist_alerts_for_repoAsync(string owner, string repo, string tool_name, string tool_guid, int page, int per_page, string _ref, DependabotSlashlist_alerts_for_enterpriseDirection direction, DependabotSlashlist_alerts_for_enterpriseSort sort, Code_scanning_alert_state state, Code_scanning_alert_severity severity, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Code_scanning_alert_items[]> Code_scanningSlashlist_alerts_for_repoAsync(string owner, string repo, string tool_name, Code_scanning_analysis_tool_guid tool_guid, int page, int per_page, string _ref, DependabotSlashlist_alerts_for_enterpriseDirection direction, DependabotSlashlist_alerts_for_enterpriseSort sort, Code_scanning_alert_state state, Code_scanning_alert_severity severity, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/alerts&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + (tool_guid==null? "" : System.Uri.EscapeDataString(tool_guid))+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&direction=" + direction+"&sort=" + sort+"&state=" + state+"&severity=" + severity;
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/alerts&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + tool_guid+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&direction=" + direction+"&sort=" + sort+"&state=" + state+"&severity=" + severity;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -216817,9 +216862,9 @@ namespace MyNS
 		/// <param name="direction">The direction to sort the results by.</param>
 		/// <param name="sort">The property by which to sort the results.</param>
 		/// <returns>Response</returns>
-		public async Task<Code_scanning_analysis[]> Code_scanningSlashlist_recent_analysesAsync(string owner, string repo, string tool_name, string tool_guid, int page, int per_page, string _ref, string sarif_id, DependabotSlashlist_alerts_for_enterpriseDirection direction, Webhook_branch_protection_rule_createdAction sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Code_scanning_analysis[]> Code_scanningSlashlist_recent_analysesAsync(string owner, string repo, string tool_name, Code_scanning_analysis_tool_guid tool_guid, int page, int per_page, string _ref, string sarif_id, DependabotSlashlist_alerts_for_enterpriseDirection direction, Webhook_branch_protection_rule_createdAction sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/analyses&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + (tool_guid==null? "" : System.Uri.EscapeDataString(tool_guid))+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&sarif_id=" + (sarif_id==null? "" : System.Uri.EscapeDataString(sarif_id))+"&direction=" + direction+"&sort=" + sort;
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/analyses&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + tool_guid+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&sarif_id=" + (sarif_id==null? "" : System.Uri.EscapeDataString(sarif_id))+"&direction=" + direction+"&sort=" + sort;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -235985,7 +236030,7 @@ namespace MyNS
 		/// **Required when the state is dismissed.** The reason for dismissing or closing the alert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public System.Nullable<Code_scanningSlashupdate_alertPatchBodyDismissed_reason> Dismissed_reason { get; set; }
+		public Code_scanning_alert_dismissed_reason Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// Sets the state of the code scanning alert. You must provide `dismissed_reason` when you set the state to `dismissed`.
@@ -235994,23 +236039,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="state")]
 		public Code_scanning_alert_set_state State { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanningSlashupdate_alertPatchBodyDismissed_reason
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false positive")]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="won't fix")]
-		won_t_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="used in tests")]
-		used_in_tests = 3,
 	}
 	
 	public class Code_scanningSlashupload_sarifPostBody
@@ -239195,7 +239223,7 @@ namespace MyNS
 		/// **Required when the `state` is `resolved`.** The reason for resolving the alert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resolution")]
-		public System.Nullable<Secret_scanningSlashupdate_alertPatchBodyResolution> Resolution { get; set; }
+		public Secret_scanning_alert_resolution Resolution { get; set; }
 		
 		/// <summary>
 		/// An optional comment when closing an alert. Cannot be updated or deleted. Must be `null` when changing `state` to `open`.
@@ -239210,26 +239238,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="state")]
 		public Organization_secret_scanning_alertState State { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Secret_scanningSlashupdate_alertPatchBodyResolution
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		wont_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		revoked = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		used_in_tests = 4,
 	}
 	
 	public class ReposSlashcreate_commit_statusPostBody

@@ -24,12 +24,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BadRequestException
+	public class BadRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerErrorException
+	public class InternalServerErrorException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -260,7 +260,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Criterion
+	public class Criterion : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1013,12 +1013,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CountByResourceType
+	public class CountByResourceType : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CountByCoverageStatus
+	public class CountByCoverageStatus : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
@@ -1265,7 +1265,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagMap
+	public class TagMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2455,7 +2455,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AffectedResources
+	public class AffectedResources : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3019,7 +3019,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CountBySeverity
+	public class CountBySeverity : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
@@ -3153,7 +3153,7 @@ namespace MyNS
 	/// Represents a map of resource properties that match specified conditions and values when triggering malware scans.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ScanCriterion
+	public class ScanCriterion : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3984,7 +3984,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedException
+	public class AccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4012,7 +4012,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

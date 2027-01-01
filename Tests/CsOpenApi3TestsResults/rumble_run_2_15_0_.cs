@@ -696,7 +696,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CredentialFields
+	public class CredentialFields : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1750,7 +1750,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StatusMessage
+	public class StatusMessage : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4056,7 +4056,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">search query to filter</param>
 		/// <returns>status message</returns>
-		public async Task ClearBulkAssetTagsAsync(Search requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<StatusMessage> ClearBulkAssetTagsAsync(Search requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "org/assets/bulk/clearTags";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4071,6 +4071,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StatusMessage>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4084,7 +4086,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">search query to filter and tags to apply</param>
 		/// <returns>status message</returns>
-		public async Task UpdateBulkAssetTagsAsync(AssetTagsWithSearch requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<StatusMessage> UpdateBulkAssetTagsAsync(AssetTagsWithSearch requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "org/assets/bulk/tags";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -4099,6 +4101,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StatusMessage>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

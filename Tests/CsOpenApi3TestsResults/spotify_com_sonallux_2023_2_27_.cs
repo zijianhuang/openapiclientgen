@@ -3445,17 +3445,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SimplifiedAudiobookObject
+	public class SimplifiedAudiobookObject : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SimplifiedChapterObject
+	public class SimplifiedChapterObject : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SimplifiedEpisodeObject
+	public class SimplifiedEpisodeObject : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3556,7 +3556,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SimplifiedShowObject
+	public class SimplifiedShowObject : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

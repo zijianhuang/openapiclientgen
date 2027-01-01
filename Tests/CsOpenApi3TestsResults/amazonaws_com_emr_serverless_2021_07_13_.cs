@@ -38,17 +38,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerException
+	public class InternalServerException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -140,7 +140,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -278,7 +278,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InitialCapacityConfigMap
+	public class InitialCapacityConfigMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -308,7 +308,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagMap
+	public class TagMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -381,7 +381,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WorkerTypeSpecificationMap
+	public class WorkerTypeSpecificationMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -657,7 +657,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LogTypeMap
+	public class LogTypeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -945,7 +945,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceQuotaExceededException
+	public class ServiceQuotaExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1008,7 +1008,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WorkerTypeSpecificationInputMap
+	public class WorkerTypeSpecificationInputMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1104,7 +1104,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SensitivePropertiesMap
+	public class SensitivePropertiesMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -422,7 +422,7 @@ namespace MyNS
 	/// When custom mappings are configured on the resource, the result is included here.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomMappings
+	public class CustomMappings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -1212,7 +1212,7 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="coordinates")]
 		[System.ComponentModel.DataAnnotations.Length(2, 2)]
-		public double[] Coordinates { get; set; }
+		public string[] Coordinates { get; set; }
 		
 		/// <summary>
 		/// Describes the type of geometric data provided.
@@ -1242,7 +1242,7 @@ namespace MyNS
 		/// This field is deprecated and replaced with "operating_status".
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="active_status")]
-		public FacilityAttributesActive_status Active_status { get; set; }
+		public System.Nullable<PropertiesActive_status> Active_status { get; set; }
 		
 		/// <summary>
 		/// Collection of addresses associated with a facility.
@@ -1342,6 +1342,17 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="website")]
 		public string Website { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum PropertiesActive_status
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		A = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		T = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

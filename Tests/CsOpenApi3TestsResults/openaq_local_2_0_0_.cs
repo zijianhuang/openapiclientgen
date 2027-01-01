@@ -863,11 +863,9 @@ namespace MyNS
 		/// Cities_getv1_v1_cities_get v1/cities
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -918,7 +916,6 @@ namespace MyNS
 		/// Countries_getv1_v1_countries_get v1/countries
 		/// </summary>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -967,7 +964,6 @@ namespace MyNS
 		/// Max length: 2
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -1006,20 +1002,16 @@ namespace MyNS
 		/// Latest_v1_get_v1_latest_get v1/latest
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -1096,20 +1088,16 @@ namespace MyNS
 		/// Latest_v1_get_v1_latest__location_id__get v1/latest/{location_id}
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -1186,20 +1174,16 @@ namespace MyNS
 		/// Locationsv1_get_v1_locations_get v1/locations
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -1276,20 +1260,16 @@ namespace MyNS
 		/// Locationsv1_get_v1_locations__location_id__get v1/locations/{location_id}
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -1366,19 +1346,15 @@ namespace MyNS
 		/// Measurements_get_v1_v1_measurements_get v1/measurements
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -1450,11 +1426,9 @@ namespace MyNS
 		/// Parameters_getv1_v1_parameters_get v1/parameters
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -1489,11 +1463,9 @@ namespace MyNS
 		/// Sources_v1_get_v1_sources_get v1/sources
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -1539,11 +1511,9 @@ namespace MyNS
 		///        (ex. ?country=US or ?country=US&country=MX)
 		///        </param>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -1596,11 +1566,9 @@ namespace MyNS
 		/// Cities_get_v2_cities_get v2/cities
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -1651,7 +1619,6 @@ namespace MyNS
 		/// Countries_get_v2_countries_get v2/countries
 		/// </summary>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -1700,7 +1667,6 @@ namespace MyNS
 		/// Max length: 2
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -1739,20 +1705,16 @@ namespace MyNS
 		/// Latest_get_v2_latest_get v2/latest
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -1829,20 +1791,16 @@ namespace MyNS
 		/// Latest_get_v2_latest__location_id__get v2/latest/{location_id}
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -1919,20 +1877,16 @@ namespace MyNS
 		/// Locations_get_v2_locations_get v2/locations
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -2037,9 +1991,9 @@ namespace MyNS
 		/// </summary>
 		/// <param name="location">limit data to location id</param>
 		/// <returns>Successful Response</returns>
-		public async Task Get_mobilegentile_v2_locations_tiles_mobile_generalized__z___x___y__pbf_getAsync(int z, int x, int y, int parameter, int[] location, System.DateTimeOffset lastUpdatedFrom, System.DateTimeOffset lastUpdatedTo, bool isMobile, int project, bool isAnalysis, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_mobilegentile_v2_locations_tiles_mobile_generalized__z___x___y__pbf_getAsync(int z, int x, int y, string parameter, int[] location, System.DateTimeOffset lastUpdatedFrom, System.DateTimeOffset lastUpdatedTo, bool isMobile, int project, bool isAnalysis, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "v2/locations/tiles/mobile-generalized/"+z+"/"+x+"/"+y+".pbf?parameter=" + parameter+"&"+string.Join("&", location.Select(z => $"location={z}"))+"&lastUpdatedFrom=" + lastUpdatedFrom+"&lastUpdatedTo=" + lastUpdatedTo+"&isMobile="+isMobile+"&project="+project+"&isAnalysis="+isAnalysis;
+			var requestUri = "v2/locations/tiles/mobile-generalized/"+z+"/"+x+"/"+y+".pbf?parameter=" + (parameter==null? "" : System.Uri.EscapeDataString(parameter))+"&"+string.Join("&", location.Select(z => $"location={z}"))+"&lastUpdatedFrom=" + lastUpdatedFrom+"&lastUpdatedTo=" + lastUpdatedTo+"&isMobile="+isMobile+"&project="+project+"&isAnalysis="+isAnalysis;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2090,9 +2044,9 @@ namespace MyNS
 		/// </summary>
 		/// <param name="location">limit data to location id</param>
 		/// <returns>Successful Response</returns>
-		public async Task Get_mobiletile_v2_locations_tiles_mobile__z___x___y__pbf_getAsync(int z, int x, int y, System.DateTimeOffset dateFrom, System.DateTimeOffset dateTo, int parameter, int[] location, System.DateTimeOffset lastUpdatedFrom, System.DateTimeOffset lastUpdatedTo, bool isMobile, int project, bool isAnalysis, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_mobiletile_v2_locations_tiles_mobile__z___x___y__pbf_getAsync(int z, int x, int y, System.DateTimeOffset dateFrom, System.DateTimeOffset dateTo, string parameter, int[] location, System.DateTimeOffset lastUpdatedFrom, System.DateTimeOffset lastUpdatedTo, bool isMobile, int project, bool isAnalysis, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "v2/locations/tiles/mobile/"+z+"/"+x+"/"+y+".pbf?dateFrom=" + dateFrom+"&dateTo=" + dateTo+"&parameter=" + parameter+"&"+string.Join("&", location.Select(z => $"location={z}"))+"&lastUpdatedFrom=" + lastUpdatedFrom+"&lastUpdatedTo=" + lastUpdatedTo+"&isMobile="+isMobile+"&project="+project+"&isAnalysis="+isAnalysis;
+			var requestUri = "v2/locations/tiles/mobile/"+z+"/"+x+"/"+y+".pbf?dateFrom=" + dateFrom+"&dateTo=" + dateTo+"&parameter=" + (parameter==null? "" : System.Uri.EscapeDataString(parameter))+"&"+string.Join("&", location.Select(z => $"location={z}"))+"&lastUpdatedFrom=" + lastUpdatedFrom+"&lastUpdatedTo=" + lastUpdatedTo+"&isMobile="+isMobile+"&project="+project+"&isAnalysis="+isAnalysis;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2168,9 +2122,9 @@ namespace MyNS
 		/// </summary>
 		/// <param name="location">limit data to location id</param>
 		/// <returns>Successful Response</returns>
-		public async Task Get_tile_v2_locations_tiles__z___x___y__pbf_getAsync(int z, int x, int y, int parameter, int[] location, System.DateTimeOffset lastUpdatedFrom, System.DateTimeOffset lastUpdatedTo, bool isMobile, int project, bool isAnalysis, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_tile_v2_locations_tiles__z___x___y__pbf_getAsync(int z, int x, int y, string parameter, int[] location, System.DateTimeOffset lastUpdatedFrom, System.DateTimeOffset lastUpdatedTo, bool isMobile, int project, bool isAnalysis, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "v2/locations/tiles/"+z+"/"+x+"/"+y+".pbf?parameter=" + parameter+"&"+string.Join("&", location.Select(z => $"location={z}"))+"&lastUpdatedFrom=" + lastUpdatedFrom+"&lastUpdatedTo=" + lastUpdatedTo+"&isMobile="+isMobile+"&project="+project+"&isAnalysis="+isAnalysis;
+			var requestUri = "v2/locations/tiles/"+z+"/"+x+"/"+y+".pbf?parameter=" + (parameter==null? "" : System.Uri.EscapeDataString(parameter))+"&"+string.Join("&", location.Select(z => $"location={z}"))+"&lastUpdatedFrom=" + lastUpdatedFrom+"&lastUpdatedTo=" + lastUpdatedTo+"&isMobile="+isMobile+"&project="+project+"&isAnalysis="+isAnalysis;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2193,20 +2147,16 @@ namespace MyNS
 		/// Locations_get_v2_locations__location_id__get v2/locations/{location_id}
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
 		/// <param name="sort">Sort Direction</param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -2310,19 +2260,15 @@ namespace MyNS
 		/// Measurements_get_v2_measurements_get v2/measurements
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
 		/// Maximum: 10000
 		// </param>
-		/// <param name="radius">Minimum: 0
-		/// Maximum: 100000
-		// </param>
+		/// <param name="radius">Maximum: 100000</param>
 		/// <param name="country_id">
 		///        Limit results by a certain country using two letter country code.
 		///        (ex. /US)
@@ -2421,11 +2367,9 @@ namespace MyNS
 		/// Parameters_get_v2_parameters_get v2/parameters
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -2471,11 +2415,9 @@ namespace MyNS
 		///        (ex. ?country=US or ?country=US&country=MX)
 		///        </param>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -2539,11 +2481,9 @@ namespace MyNS
 		///        (ex. ?country=US or ?country=US&country=MX)
 		///        </param>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0
@@ -2596,11 +2536,9 @@ namespace MyNS
 		/// Sources_get_v2_sources_get v2/sources
 		/// </summary>
 		/// <param name="limit">Change the number of results returned.
-		/// Minimum: 0
 		/// Maximum: 100000
 		// </param>
 		/// <param name="page">Paginate through results.
-		/// Minimum: 0
 		/// Maximum: 6000
 		// </param>
 		/// <param name="offset">Minimum: 0

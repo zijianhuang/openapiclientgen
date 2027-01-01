@@ -36,17 +36,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotFoundException
+	public class NotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConcurrentModificationException
+	public class ConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -99,7 +99,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DeviceNotRegisteredException
+	public class DeviceNotRegisteredException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -156,7 +156,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SkillNotLinkedException
+	public class SkillNotLinkedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -229,7 +229,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AlreadyExistsException
+	public class AlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -748,12 +748,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidCertificateAuthorityException
+	public class InvalidCertificateAuthorityException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidServiceLinkedRoleStateException
+	public class InvalidServiceLinkedRoleStateException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1103,7 +1103,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceInUseException
+	public class ResourceInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1242,7 +1242,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceAssociatedException
+	public class ResourceAssociatedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2011,7 +2011,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidSecretsManagerResourceException
+	public class InvalidSecretsManagerResourceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2777,7 +2777,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Reviews
+	public class Reviews : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2989,12 +2989,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AuthorizationResult
+	public class AuthorizationResult : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnauthorizedException
+	public class UnauthorizedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3049,7 +3049,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidDeviceException
+	public class InvalidDeviceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3810,7 +3810,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidUserStatusException
+	public class InvalidUserStatusException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3926,7 +3926,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NameInUseException
+	public class NameInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

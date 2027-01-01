@@ -1563,7 +1563,7 @@ namespace MyNS
 	/// JSON Object containing prediction information for the event. Contains year-specific information and is subject to change.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Event_Predictions
+	public class Event_Predictions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -508,7 +508,7 @@ namespace MyNS
 		/// <summary>
 		/// ProductsApi_Find v1/ProductsApi/Find
 		/// </summary>
-		public async Task<ProductView> ProductsApi_FindAsync(int page, FindCredentials requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductView> ProductsApi_FindAsync(string page, FindCredentials requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/ProductsApi/Find?page="+page;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -535,7 +535,7 @@ namespace MyNS
 		/// <summary>
 		/// ProductsApi_List v1/ProductsApi/List
 		/// </summary>
-		public async Task<ProductView[]> ProductsApi_ListAsync(int page, ApiKey requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductView[]> ProductsApi_ListAsync(string page, ApiKey requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/ProductsApi/List?page="+page;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -832,7 +832,7 @@ namespace MyNS
 		/// <summary>
 		/// SubscriptionsApi_List v1/SubscriptionsApi/List
 		/// </summary>
-		public async Task<SubscriptionView[]> SubscriptionsApi_ListAsync(int page, FindCredentials requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SubscriptionView[]> SubscriptionsApi_ListAsync(string page, FindCredentials requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/SubscriptionsApi/List?page="+page;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -884,7 +884,7 @@ namespace MyNS
 		/// <summary>
 		/// SubscriptionsApi_DeleteSubscription v1/SubscriptionsApi/{serial}
 		/// </summary>
-		public async Task SubscriptionsApi_DeleteSubscriptionAsync(string serial, bool keep, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task SubscriptionsApi_DeleteSubscriptionAsync(string serial, string keep, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/SubscriptionsApi/"+ (serial==null? "" : System.Uri.EscapeDataString(serial))+"&keep="+keep;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -907,7 +907,7 @@ namespace MyNS
 		/// <summary>
 		/// SubscriptionsApi_DeleteSubscription2 v1/SubscriptionsApi/{serial}
 		/// </summary>
-		public async Task SubscriptionsApi_DeleteSubscription2Async(string serial, bool keep, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task SubscriptionsApi_DeleteSubscription2Async(string serial, string keep, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/SubscriptionsApi/"+ (serial==null? "" : System.Uri.EscapeDataString(serial))+"&keep="+keep;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

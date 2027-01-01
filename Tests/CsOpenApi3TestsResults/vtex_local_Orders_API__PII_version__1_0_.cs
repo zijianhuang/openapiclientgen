@@ -2352,7 +2352,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="selectedAddresses")]
-		public Address[] SelectedAddresses { get; set; }
+		public SelectedAddress[] SelectedAddresses { get; set; }
 		
 		/// <summary>
 		/// Tracking hints.

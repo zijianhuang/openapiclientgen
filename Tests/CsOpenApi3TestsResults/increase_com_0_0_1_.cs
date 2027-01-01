@@ -9201,7 +9201,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Error
+	public class Error : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -10421,7 +10421,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Inbound_ach_transfer_simulation_resultDeclined_transactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Declined Transaction. For example, for a card transaction this lists the merchant's industry and location. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -10438,6 +10438,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Declined_transactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_ach_transfer_simulation_resultDeclined_transactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Inbound_ach_transfer_simulation_resultDeclined_transactionSource
@@ -10698,7 +10709,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="electronic_commerce_indicator")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator Electronic_commerce_indicator { get; set; }
+		public System.Nullable<Inbound_ach_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator> Electronic_commerce_indicator { get; set; }
 		
 		/// <summary>
 		/// The method used to enter the cardholder's primary account number and card expiration date
@@ -10706,7 +10717,68 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="point_of_service_entry_mode")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode Point_of_service_entry_mode { get; set; }
+		public System.Nullable<Inbound_ach_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode> Point_of_service_entry_mode { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_ach_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		mail_phone_order = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		recurring = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		installment = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		unknown_mail_phone_order = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		secure_electronic_commerce = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction_at_3ds_capable_merchant = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_secure_transaction = 7,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_ach_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		manual = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe_no_cvv = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		optical_code = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		credential_on_file = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless_magnetic_stripe = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card_no_cvv = 8,
 	}
 	
 	public class Inbound_ach_transfer_simulation_resultDeclined_transactionSourceCard_route_decline
@@ -11196,7 +11268,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Inbound_ach_transfer_simulation_resultTransactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Transaction. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -11213,6 +11285,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Inbound_ach_transfer_simulation_resultTransactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_ach_transfer_simulation_resultTransactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Inbound_ach_transfer_simulation_resultTransactionSource
@@ -13833,7 +13916,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Inbound_card_authorization_simulation_resultDeclined_transactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Declined Transaction. For example, for a card transaction this lists the merchant's industry and location. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -13850,6 +13933,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Declined_transactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_card_authorization_simulation_resultDeclined_transactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Inbound_card_authorization_simulation_resultDeclined_transactionSource
@@ -14110,7 +14204,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="electronic_commerce_indicator")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator Electronic_commerce_indicator { get; set; }
+		public System.Nullable<Inbound_card_authorization_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator> Electronic_commerce_indicator { get; set; }
 		
 		/// <summary>
 		/// The method used to enter the cardholder's primary account number and card expiration date
@@ -14118,7 +14212,68 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="point_of_service_entry_mode")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode Point_of_service_entry_mode { get; set; }
+		public System.Nullable<Inbound_card_authorization_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode> Point_of_service_entry_mode { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_card_authorization_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		mail_phone_order = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		recurring = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		installment = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		unknown_mail_phone_order = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		secure_electronic_commerce = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction_at_3ds_capable_merchant = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_secure_transaction = 7,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_card_authorization_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		manual = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe_no_cvv = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		optical_code = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		credential_on_file = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless_magnetic_stripe = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card_no_cvv = 8,
 	}
 	
 	public class Inbound_card_authorization_simulation_resultDeclined_transactionSourceCard_route_decline
@@ -14616,7 +14771,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Inbound_card_authorization_simulation_resultPending_transactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Pending Transaction. For example, for a card transaction this lists the merchant's industry and location.
@@ -14641,6 +14796,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Inbound_card_authorization_simulation_resultPending_transactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_card_authorization_simulation_resultPending_transactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Inbound_card_authorization_simulation_resultPending_transactionSource
@@ -14912,7 +15078,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="electronic_commerce_indicator")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator Electronic_commerce_indicator { get; set; }
+		public System.Nullable<Inbound_card_authorization_simulation_resultPending_transactionSourceCard_authorizationNetwork_detailsVisaElectronic_commerce_indicator> Electronic_commerce_indicator { get; set; }
 		
 		/// <summary>
 		/// The method used to enter the cardholder's primary account number and card expiration date
@@ -14920,7 +15086,68 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="point_of_service_entry_mode")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode Point_of_service_entry_mode { get; set; }
+		public System.Nullable<Inbound_card_authorization_simulation_resultPending_transactionSourceCard_authorizationNetwork_detailsVisaPoint_of_service_entry_mode> Point_of_service_entry_mode { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_card_authorization_simulation_resultPending_transactionSourceCard_authorizationNetwork_detailsVisaElectronic_commerce_indicator
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		mail_phone_order = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		recurring = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		installment = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		unknown_mail_phone_order = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		secure_electronic_commerce = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction_at_3ds_capable_merchant = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_secure_transaction = 7,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_card_authorization_simulation_resultPending_transactionSourceCard_authorizationNetwork_detailsVisaPoint_of_service_entry_mode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		manual = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe_no_cvv = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		optical_code = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		credential_on_file = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless_magnetic_stripe = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card_no_cvv = 8,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -15445,7 +15672,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Declined Transaction. For example, for a card transaction this lists the merchant's industry and location. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -15462,6 +15689,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Declined_transactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionSource
@@ -15722,7 +15960,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="electronic_commerce_indicator")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator Electronic_commerce_indicator { get; set; }
+		public System.Nullable<Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator> Electronic_commerce_indicator { get; set; }
 		
 		/// <summary>
 		/// The method used to enter the cardholder's primary account number and card expiration date
@@ -15730,7 +15968,68 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="point_of_service_entry_mode")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode Point_of_service_entry_mode { get; set; }
+		public System.Nullable<Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode> Point_of_service_entry_mode { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		mail_phone_order = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		recurring = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		installment = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		unknown_mail_phone_order = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		secure_electronic_commerce = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction_at_3ds_capable_merchant = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_secure_transaction = 7,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		manual = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe_no_cvv = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		optical_code = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		credential_on_file = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless_magnetic_stripe = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card_no_cvv = 8,
 	}
 	
 	public class Inbound_real_time_payments_transfer_simulation_resultDeclined_transactionSourceCard_route_decline
@@ -16220,7 +16519,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Inbound_real_time_payments_transfer_simulation_resultTransactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Transaction. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -16237,6 +16536,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Inbound_ach_transfer_simulation_resultTransactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_real_time_payments_transfer_simulation_resultTransactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Inbound_real_time_payments_transfer_simulation_resultTransactionSource
@@ -18884,7 +19194,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Inbound_wire_transfer_simulation_resultTransactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Transaction. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -18901,6 +19211,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Inbound_ach_transfer_simulation_resultTransactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Inbound_wire_transfer_simulation_resultTransactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Inbound_wire_transfer_simulation_resultTransactionSource
@@ -21332,7 +21653,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Interest_payment_simulation_resultTransactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Transaction. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -21349,6 +21670,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Inbound_ach_transfer_simulation_resultTransactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Interest_payment_simulation_resultTransactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Interest_payment_simulation_resultTransactionSource
@@ -23712,7 +24044,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="interval")]
-		public Create_a_limit_parametersInterval Interval { get; set; }
+		public System.Nullable<LimitInterval> Interval { get; set; }
 		
 		/// <summary>
 		/// The metric for the Limit.
@@ -23761,6 +24093,29 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="value")]
 		public int Value { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum LimitInterval
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		transaction = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		day = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		week = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		month = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		year = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		all_time = 5,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -23990,7 +24345,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<Pending_transactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Pending Transaction. For example, for a card transaction this lists the merchant's industry and location.
@@ -24015,6 +24370,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Inbound_card_authorization_simulation_resultPending_transactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Pending_transactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class Pending_transactionSource
@@ -24286,7 +24652,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="electronic_commerce_indicator")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator Electronic_commerce_indicator { get; set; }
+		public System.Nullable<Pending_transactionSourceCard_authorizationNetwork_detailsVisaElectronic_commerce_indicator> Electronic_commerce_indicator { get; set; }
 		
 		/// <summary>
 		/// The method used to enter the cardholder's primary account number and card expiration date
@@ -24294,7 +24660,68 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="point_of_service_entry_mode")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode Point_of_service_entry_mode { get; set; }
+		public System.Nullable<Pending_transactionSourceCard_authorizationNetwork_detailsVisaPoint_of_service_entry_mode> Point_of_service_entry_mode { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Pending_transactionSourceCard_authorizationNetwork_detailsVisaElectronic_commerce_indicator
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		mail_phone_order = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		recurring = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		installment = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		unknown_mail_phone_order = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		secure_electronic_commerce = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction_at_3ds_capable_merchant = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_secure_transaction = 7,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Pending_transactionSourceCard_authorizationNetwork_detailsVisaPoint_of_service_entry_mode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		manual = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe_no_cvv = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		optical_code = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		credential_on_file = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless_magnetic_stripe = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card_no_cvv = 8,
 	}
 	
 	public class Pending_transactionSourceCard_route_authorization
@@ -24801,7 +25228,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="decision")]
-		public Action_a_real_time_decision_parametersCard_authorizationDecision Decision { get; set; }
+		public System.Nullable<Real_time_decisionCard_authorizationDecision> Decision { get; set; }
 		
 		/// <summary>
 		/// The merchant identifier (commonly abbreviated as MID) of the merchant the card is transacting with.
@@ -24892,6 +25319,17 @@ namespace MyNS
 		public string Settlement_currency { get; set; }
 	}
 	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Real_time_decisionCard_authorizationDecision
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		approve = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		decline = 1,
+	}
+	
 	public class Real_time_decisionCard_authorizationNetwork_details
 	{
 		
@@ -24913,7 +25351,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="electronic_commerce_indicator")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaElectronic_commerce_indicator Electronic_commerce_indicator { get; set; }
+		public System.Nullable<Real_time_decisionCard_authorizationNetwork_detailsVisaElectronic_commerce_indicator> Electronic_commerce_indicator { get; set; }
 		
 		/// <summary>
 		/// The method used to enter the cardholder's primary account number and card expiration date
@@ -24921,7 +25359,68 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="point_of_service_entry_mode")]
-		public Declined_transactionSourceCard_declineNetwork_detailsVisaPoint_of_service_entry_mode Point_of_service_entry_mode { get; set; }
+		public System.Nullable<Real_time_decisionCard_authorizationNetwork_detailsVisaPoint_of_service_entry_mode> Point_of_service_entry_mode { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Real_time_decisionCard_authorizationNetwork_detailsVisaElectronic_commerce_indicator
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		mail_phone_order = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		recurring = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		installment = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		unknown_mail_phone_order = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		secure_electronic_commerce = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction_at_3ds_capable_merchant = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_authenticated_security_transaction = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		non_secure_transaction = 7,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Real_time_decisionCard_authorizationNetwork_detailsVisaPoint_of_service_entry_mode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		manual = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe_no_cvv = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		optical_code = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		credential_on_file = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		magnetic_stripe = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		contactless_magnetic_stripe = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		integrated_circuit_card_no_cvv = 8,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -24995,7 +25494,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public Action_a_real_time_decision_parametersDigital_wallet_authenticationResult Result { get; set; }
+		public System.Nullable<Real_time_decisionDigital_wallet_authenticationResult> Result { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -25007,6 +25506,17 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		email = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Real_time_decisionDigital_wallet_authenticationResult
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		success = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		failure = 1,
 	}
 	
 	public class Real_time_decisionDigital_wallet_token
@@ -25034,7 +25544,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="decision")]
-		public Action_a_real_time_decision_parametersCard_authorizationDecision Decision { get; set; }
+		public System.Nullable<Real_time_decisionDigital_wallet_tokenDecision> Decision { get; set; }
 		
 		/// <summary>
 		/// The digital wallet app being used.
@@ -25043,6 +25553,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="digital_wallet")]
 		public Digital_wallet_tokenToken_requestor Digital_wallet { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Real_time_decisionDigital_wallet_tokenDecision
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		approve = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		decline = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -26196,7 +26717,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="route_type")]
-		public Declined_transactionRoute_type Route_type { get; set; }
+		public System.Nullable<TransactionRoute_type> Route_type { get; set; }
 		
 		/// <summary>
 		/// This is an object giving more details on the network-level event that caused the Transaction. Note that for backwards compatibility reasons, additional undocumented keys may appear in this object. These should be treated as deprecated and will be removed in the future.
@@ -26213,6 +26734,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Inbound_ach_transfer_simulation_resultTransactionType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum TransactionRoute_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		account_number = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		card = 1,
 	}
 	
 	public class TransactionSource

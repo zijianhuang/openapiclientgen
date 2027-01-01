@@ -121,7 +121,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class APIs
+	public class APIs : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

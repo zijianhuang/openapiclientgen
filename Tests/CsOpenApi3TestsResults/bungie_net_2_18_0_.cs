@@ -863,7 +863,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class ConfigClanBannerClanBannerSource
+	public class ConfigClanBannerClanBannerSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -17741,7 +17741,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class DestinyHistoricalStatsDestinyHistoricalStatsResults
+	public class DestinyHistoricalStatsDestinyHistoricalStatsResults : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

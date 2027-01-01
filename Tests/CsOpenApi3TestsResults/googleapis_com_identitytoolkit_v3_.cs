@@ -818,7 +818,7 @@ namespace MyNS
 	/// Respone of getting public keys.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IdentitytoolkitRelyingpartyGetPublicKeysResponse
+	public class IdentitytoolkitRelyingpartyGetPublicKeysResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

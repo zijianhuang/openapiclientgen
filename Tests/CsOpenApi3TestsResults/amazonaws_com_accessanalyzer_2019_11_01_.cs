@@ -19,27 +19,27 @@ namespace MyNS
 	
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerException
+	public class InternalServerException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ThrottlingException
+	public class ThrottlingException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedException
+	public class AccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -166,7 +166,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KmsKeyPoliciesMap
+	public class KmsKeyPoliciesMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -267,7 +267,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KmsConstraintsMap
+	public class KmsConstraintsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -286,7 +286,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RdsDbClusterSnapshotAttributesMap
+	public class RdsDbClusterSnapshotAttributesMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -305,7 +305,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RdsDbSnapshotAttributesMap
+	public class RdsDbSnapshotAttributesMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -422,7 +422,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class S3AccessPointConfigurationsMap
+	public class S3AccessPointConfigurationsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -449,12 +449,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceQuotaExceededException
+	public class ServiceQuotaExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -492,7 +492,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FilterCriteriaMap
+	public class FilterCriteriaMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -575,7 +575,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConfigurationsMap
+	public class ConfigurationsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -839,7 +839,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagsMap
+	public class TagsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1038,12 +1038,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PrincipalMap
+	public class PrincipalMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConditionKeyMap
+	public class ConditionKeyMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

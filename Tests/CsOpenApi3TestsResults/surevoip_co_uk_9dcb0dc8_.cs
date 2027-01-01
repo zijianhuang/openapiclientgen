@@ -72,7 +72,7 @@ namespace MyNS
 		/// AnnouncementsGet announcements
 		/// </summary>
 		/// <returns>Return Status OK and/or resource list</returns>
-		public async Task AnnouncementsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> AnnouncementsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "announcements";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -85,6 +85,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Schema>(jsonReader);
 			}
 			finally
 			{
@@ -148,7 +152,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="validate">Validate a phone number by calling it for one ring. Note; not 100% proof the number is in service.</param>
 		/// <returns>OK</returns>
-		public async Task CallsGetByValidateAsync(int validate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> CallsGetByValidateAsync(int validate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "calls?validate="+validate;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -161,6 +165,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Schema>(jsonReader);
 			}
 			finally
 			{
@@ -379,10 +387,11 @@ namespace MyNS
 		/// Represents an announcement audio file
 		/// Customers_accountAnnouncements_announcement_idGet customers/{account}/announcements/{announcement_id}
 		/// </summary>
+		/// <param name="announcement_id">Announcement ID of audio file</param>
 		/// <returns>OK</returns>
-		public async Task Customers_accountAnnouncements_announcement_idGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> Customers_accountAnnouncements_announcement_idGetAsync(string announcement_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "customers/{account}/announcements/{announcement_id}";
+			var requestUri = "customers/{account}/announcements/"+ (announcement_id==null? "" : System.Uri.EscapeDataString(announcement_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -393,6 +402,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Schema>(jsonReader);
 			}
 			finally
 			{
@@ -925,7 +938,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="list")]
-		public string[] List { get; set; }
+		public Schema[] List { get; set; }
 	}
 	
 	public class NumbersAreacodesGetReturn

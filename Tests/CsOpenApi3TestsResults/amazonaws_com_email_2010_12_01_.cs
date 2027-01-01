@@ -27,17 +27,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RuleSetDoesNotExistException
+	public class RuleSetDoesNotExistException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AlreadyExistsException
+	public class AlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -50,12 +50,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConfigurationSetAlreadyExistsException
+	public class ConfigurationSetAlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidConfigurationSetException
+	public class InvalidConfigurationSetException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -192,27 +192,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConfigurationSetDoesNotExistException
+	public class ConfigurationSetDoesNotExistException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EventDestinationAlreadyExistsException
+	public class EventDestinationAlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidCloudWatchDestinationException
+	public class InvalidCloudWatchDestinationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidFirehoseDestinationException
+	public class InvalidFirehoseDestinationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidSNSDestinationException
+	public class InvalidSNSDestinationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -225,27 +225,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrackingOptionsAlreadyExistsException
+	public class TrackingOptionsAlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidTrackingOptionsException
+	public class InvalidTrackingOptionsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomVerificationEmailTemplateAlreadyExistsException
+	public class CustomVerificationEmailTemplateAlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FromEmailAddressNotVerifiedException
+	public class FromEmailAddressNotVerifiedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomVerificationEmailInvalidContentException
+	public class CustomVerificationEmailInvalidContentException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -525,22 +525,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidSnsTopicException
+	public class InvalidSnsTopicException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidS3ConfigurationException
+	public class InvalidS3ConfigurationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidLambdaFunctionException
+	public class InvalidLambdaFunctionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RuleDoesNotExistException
+	public class RuleDoesNotExistException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -558,7 +558,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidTemplateException
+	public class InvalidTemplateException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -579,7 +579,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EventDestinationDoesNotExistException
+	public class EventDestinationDoesNotExistException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -592,7 +592,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrackingOptionsDoesNotExistException
+	public class TrackingOptionsDoesNotExistException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -637,7 +637,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CannotDeleteException
+	public class CannotDeleteException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -898,7 +898,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomVerificationEmailTemplateDoesNotExistException
+	public class CustomVerificationEmailTemplateDoesNotExistException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -918,7 +918,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DkimAttributes
+	public class DkimAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -938,7 +938,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MailFromDomainAttributes
+	public class MailFromDomainAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -958,7 +958,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotificationAttributes
+	public class NotificationAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -978,7 +978,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyMap
+	public class PolicyMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -998,7 +998,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VerificationAttributes
+	public class VerificationAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1089,7 +1089,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TemplateDoesNotExistException
+	public class TemplateDoesNotExistException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1269,7 +1269,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidDeliveryOptionsException
+	public class InvalidDeliveryOptionsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1282,7 +1282,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidPolicyException
+	public class InvalidPolicyException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1432,7 +1432,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageRejected
+	public class MessageRejected : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1574,17 +1574,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MailFromDomainNotVerifiedException
+	public class MailFromDomainNotVerifiedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConfigurationSetSendingPausedException
+	public class ConfigurationSetSendingPausedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountSendingPausedException
+	public class AccountSendingPausedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1600,7 +1600,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProductionAccessNotGrantedException
+	public class ProductionAccessNotGrantedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1743,12 +1743,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidRenderingParameterException
+	public class InvalidRenderingParameterException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MissingRenderingAttributeException
+	public class MissingRenderingAttributeException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

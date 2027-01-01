@@ -19,7 +19,7 @@ namespace MyNS
 	
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InsufficientPrivilegesException
+	public class InsufficientPrivilegesException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -58,12 +58,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ElasticBeanstalkServiceException
+	public class ElasticBeanstalkServiceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ManagedActionInvalidStateException
+	public class ManagedActionInvalidStateException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -318,7 +318,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyEnvironmentsException
+	public class TooManyEnvironmentsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -450,7 +450,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyApplicationsException
+	public class TooManyApplicationsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -603,17 +603,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyApplicationVersionsException
+	public class TooManyApplicationVersionsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class S3LocationNotInServiceRegionException
+	public class S3LocationNotInServiceRegionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CodeBuildNotInServiceRegionException
+	public class CodeBuildNotInServiceRegionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -690,12 +690,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyBucketsException
+	public class TooManyBucketsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyConfigurationTemplatesException
+	public class TooManyConfigurationTemplatesException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -803,7 +803,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyPlatformsException
+	public class TooManyPlatformsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -819,17 +819,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class S3SubscriptionRequiredException
+	public class S3SubscriptionRequiredException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OperationInProgressException
+	public class OperationInProgressException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SourceBundleDeletionException
+	public class SourceBundleDeletionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -842,7 +842,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PlatformVersionStillReferencedException
+	public class PlatformVersionStillReferencedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1173,7 +1173,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidRequestException
+	public class InvalidRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1908,12 +1908,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceTypeNotSupportedException
+	public class ResourceTypeNotSupportedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1971,7 +1971,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyTagsException
+	public class TooManyTagsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

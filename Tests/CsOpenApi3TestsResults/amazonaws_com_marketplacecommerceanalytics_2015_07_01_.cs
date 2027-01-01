@@ -159,12 +159,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomerDefinedValues
+	public class CustomerDefinedValues : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MarketplaceCommerceAnalyticsException
+	public class MarketplaceCommerceAnalyticsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

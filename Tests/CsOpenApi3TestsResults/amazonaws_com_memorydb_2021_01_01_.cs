@@ -336,12 +336,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceUpdateNotFoundFault
+	public class ServiceUpdateNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterValueException
+	public class InvalidParameterValueException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -509,37 +509,37 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SnapshotAlreadyExistsFault
+	public class SnapshotAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SnapshotNotFoundFault
+	public class SnapshotNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SnapshotQuotaExceededFault
+	public class SnapshotQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidSnapshotStateFault
+	public class InvalidSnapshotStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceLinkedRoleNotFoundFault
+	public class ServiceLinkedRoleNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterCombinationException
+	public class InvalidParameterCombinationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagQuotaPerResourceExceeded
+	public class TagQuotaPerResourceExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -613,27 +613,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserNotFoundFault
+	public class UserNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicateUserNameFault
+	public class DuplicateUserNameFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ACLAlreadyExistsFault
+	public class ACLAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DefaultUserRequired
+	public class DefaultUserRequired : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ACLQuotaExceededFault
+	public class ACLQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -729,62 +729,62 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ClusterAlreadyExistsFault
+	public class ClusterAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetGroupNotFoundFault
+	public class SubnetGroupNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ClusterQuotaForCustomerExceededFault
+	public class ClusterQuotaForCustomerExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NodeQuotaForClusterExceededFault
+	public class NodeQuotaForClusterExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NodeQuotaForCustomerExceededFault
+	public class NodeQuotaForCustomerExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ParameterGroupNotFoundFault
+	public class ParameterGroupNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InsufficientClusterCapacityFault
+	public class InsufficientClusterCapacityFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidVPCNetworkStateFault
+	public class InvalidVPCNetworkStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ShardsPerClusterQuotaExceededFault
+	public class ShardsPerClusterQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidCredentialsException
+	public class InvalidCredentialsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ACLNotFoundFault
+	public class ACLNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidACLStateFault
+	public class InvalidACLStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -842,17 +842,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ParameterGroupQuotaExceededFault
+	public class ParameterGroupQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ParameterGroupAlreadyExistsFault
+	public class ParameterGroupAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterGroupStateFault
+	public class InvalidParameterGroupStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -890,12 +890,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ClusterNotFoundFault
+	public class ClusterNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidClusterStateFault
+	public class InvalidClusterStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -981,27 +981,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetGroupAlreadyExistsFault
+	public class SubnetGroupAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetGroupQuotaExceededFault
+	public class SubnetGroupQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetQuotaExceededFault
+	public class SubnetQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidSubnet
+	public class InvalidSubnet : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetNotAllowedFault
+	public class SubnetNotAllowedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1125,12 +1125,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserAlreadyExistsFault
+	public class UserAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserQuotaExceededFault
+	public class UserQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1238,7 +1238,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetGroupInUseFault
+	public class SubnetGroupInUseFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1263,7 +1263,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidUserStateFault
+	public class InvalidUserStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1621,7 +1621,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReservedNodeNotFoundFault
+	public class ReservedNodeNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1686,7 +1686,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReservedNodesOfferingNotFoundFault
+	public class ReservedNodesOfferingNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1898,22 +1898,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class APICallRateForCustomerExceededFault
+	public class APICallRateForCustomerExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ShardNotFoundFault
+	public class ShardNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TestFailoverNotAvailableFault
+	public class TestFailoverNotAvailableFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidKMSKeyFault
+	public class InvalidKMSKeyFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1961,7 +1961,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidARNFault
+	public class InvalidARNFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1995,12 +1995,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReservedNodeAlreadyExistsFault
+	public class ReservedNodeAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReservedNodeQuotaExceededFault
+	public class ReservedNodeQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2085,7 +2085,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagNotFoundFault
+	public class TagNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2197,12 +2197,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidNodeStateFault
+	public class InvalidNodeStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoOperationFault
+	public class NoOperationFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2274,7 +2274,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetInUse
+	public class SubnetInUse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

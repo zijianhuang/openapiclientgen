@@ -62,11 +62,7 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
 		
-		/// <summary>
-		/// Minimum: 0
-		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rateLimit")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> RateLimit { get; set; }
 		
 		/// <summary>
@@ -109,11 +105,7 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
 		
-		/// <summary>
-		/// Minimum: 0
-		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rateLimit")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> RateLimit { get; set; }
 		
 		/// <summary>
@@ -698,11 +690,9 @@ namespace MyNS
 		
 		/// <summary>
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public int Version { get; set; }
 	}
 	
@@ -884,11 +874,9 @@ namespace MyNS
 		
 		/// <summary>
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public int Version { get; set; }
 	}
 	
@@ -1046,11 +1034,9 @@ namespace MyNS
 		
 		/// <summary>
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public int Version { get; set; }
 	}
 	
@@ -1868,11 +1854,9 @@ namespace MyNS
 		
 		/// <summary>
 		/// Required
-		/// Minimum: 0
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public int Version { get; set; }
 	}
 	
@@ -2590,7 +2574,7 @@ namespace MyNS
 		/// <param name="limit">Maximum: 250</param>
 		/// <param name="channel">Max length: 128</param>
 		/// <returns>Successful Response</returns>
-		public async Task<ListResponse_MessageAttemptOut_> List_attempts_by_endpoint_api_v1_app__app_id__attempt_endpoint__endpoint_id___getAsync(string app_id, string endpoint_id, string iterator, int limit, MessageStatus status, StatusCodeClass status_code_class, string[] event_types, string channel, System.DateTimeOffset before, System.DateTimeOffset after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListResponse_MessageAttemptOut_> List_attempts_by_endpoint_api_v1_app__app_id__attempt_endpoint__endpoint_id___getAsync(string app_id, string endpoint_id, string iterator, int limit, MessageStatus status, StatusCodeClass status_code_class, string[] event_types, string channel, string before, string after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/attempt/endpoint/"+ (endpoint_id==null? "" : System.Uri.EscapeDataString(endpoint_id))+"/&iterator=" + (iterator==null? "" : System.Uri.EscapeDataString(iterator))+"&limit="+limit+"&status="+status+"&status_code_class="+status_code_class+"&"+string.Join("&", event_types.Select(z => $"event_types={System.Uri.EscapeDataString(z.ToString())}"))+"&channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&before=" + before.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&after=" + after.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2629,7 +2613,7 @@ namespace MyNS
 		/// <param name="limit">Maximum: 250</param>
 		/// <param name="channel">Max length: 128</param>
 		/// <returns>Successful Response</returns>
-		public async Task<ListResponse_MessageAttemptOut_> List_attempts_by_msg_api_v1_app__app_id__attempt_msg__msg_id___getAsync(string app_id, string msg_id, string endpoint_id, string iterator, int limit, MessageStatus status, StatusCodeClass status_code_class, string[] event_types, string channel, System.DateTimeOffset before, System.DateTimeOffset after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListResponse_MessageAttemptOut_> List_attempts_by_msg_api_v1_app__app_id__attempt_msg__msg_id___getAsync(string app_id, string msg_id, string endpoint_id, string iterator, int limit, MessageStatus status, StatusCodeClass status_code_class, string[] event_types, string channel, string before, string after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/attempt/msg/"+ (msg_id==null? "" : System.Uri.EscapeDataString(msg_id))+"/&endpoint_id=" + (endpoint_id==null? "" : System.Uri.EscapeDataString(endpoint_id))+"&iterator=" + (iterator==null? "" : System.Uri.EscapeDataString(iterator))+"&limit="+limit+"&status="+status+"&status_code_class="+status_code_class+"&"+string.Join("&", event_types.Select(z => $"event_types={System.Uri.EscapeDataString(z.ToString())}"))+"&channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&before=" + before.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&after=" + after.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2932,7 +2916,7 @@ namespace MyNS
 		/// <param name="limit">Maximum: 250</param>
 		/// <param name="channel">Max length: 128</param>
 		/// <returns>Successful Response</returns>
-		public async Task<ListResponse_EndpointMessageOut_> List_attempted_messages_api_v1_app__app_id__endpoint__endpoint_id__msg__getAsync(string endpoint_id, string app_id, string iterator, int limit, string channel, MessageStatus status, System.DateTimeOffset before, System.DateTimeOffset after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListResponse_EndpointMessageOut_> List_attempted_messages_api_v1_app__app_id__endpoint__endpoint_id__msg__getAsync(string endpoint_id, string app_id, string iterator, int limit, string channel, MessageStatus status, string before, string after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/endpoint/"+ (endpoint_id==null? "" : System.Uri.EscapeDataString(endpoint_id))+"/msg/&iterator=" + (iterator==null? "" : System.Uri.EscapeDataString(iterator))+"&limit="+limit+"&channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&status="+status+"&before=" + before.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&after=" + after.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3135,7 +3119,7 @@ namespace MyNS
 		/// Max length: 256
 		// </param>
 		/// <returns>Successful Response</returns>
-		public async Task<EndpointStats> Get_endpoint_stats_api_v1_app__app_id__endpoint__endpoint_id__stats__getAsync(string endpoint_id, string app_id, System.DateTimeOffset since, System.DateTimeOffset until, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<EndpointStats> Get_endpoint_stats_api_v1_app__app_id__endpoint__endpoint_id__stats__getAsync(string endpoint_id, string app_id, string since, string until, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/endpoint/"+ (endpoint_id==null? "" : System.Uri.EscapeDataString(endpoint_id))+"/stats/&since=" + since.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&until=" + until.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3449,7 +3433,7 @@ namespace MyNS
 		/// <param name="limit">Maximum: 250</param>
 		/// <param name="channel">Max length: 128</param>
 		/// <returns>Successful Response</returns>
-		public async Task<ListResponse_MessageOut_> List_messages_api_v1_app__app_id__msg__getAsync(string app_id, string iterator, int limit, string[] event_types, string channel, System.DateTimeOffset before, System.DateTimeOffset after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListResponse_MessageOut_> List_messages_api_v1_app__app_id__msg__getAsync(string app_id, string iterator, int limit, string[] event_types, string channel, string before, string after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/msg/&iterator=" + (iterator==null? "" : System.Uri.EscapeDataString(iterator))+"&limit="+limit+"&"+string.Join("&", event_types.Select(z => $"event_types={System.Uri.EscapeDataString(z.ToString())}"))+"&channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&before=" + before.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&after=" + after.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3564,7 +3548,7 @@ namespace MyNS
 		// </param>
 		/// <param name="channel">Max length: 128</param>
 		/// <returns>Successful Response</returns>
-		public async Task<ListResponse_MessageAttemptOut_> List_attempts_api_v1_app__app_id__msg__msg_id__attempt__getAsync(string app_id, string msg_id, string iterator, int limit, string endpoint_id, string[] event_types, string channel, MessageStatus status, System.DateTimeOffset before, System.DateTimeOffset after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListResponse_MessageAttemptOut_> List_attempts_api_v1_app__app_id__msg__msg_id__attempt__getAsync(string app_id, string msg_id, string iterator, int limit, string endpoint_id, string[] event_types, string channel, MessageStatus status, string before, string after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/msg/"+ (msg_id==null? "" : System.Uri.EscapeDataString(msg_id))+"/attempt/&iterator=" + (iterator==null? "" : System.Uri.EscapeDataString(iterator))+"&limit="+limit+"&endpoint_id=" + (endpoint_id==null? "" : System.Uri.EscapeDataString(endpoint_id))+"&"+string.Join("&", event_types.Select(z => $"event_types={System.Uri.EscapeDataString(z.ToString())}"))+"&channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&status="+status+"&before=" + before.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&after=" + after.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3742,7 +3726,7 @@ namespace MyNS
 		/// <param name="limit">Maximum: 250</param>
 		/// <param name="channel">Max length: 128</param>
 		/// <returns>Successful Response</returns>
-		public async Task<ListResponse_MessageAttemptEndpointOut_> List_attempts_for_endpoint_api_v1_app__app_id__msg__msg_id__endpoint__endpoint_id__attempt__getAsync(string msg_id, string app_id, string endpoint_id, string iterator, int limit, string[] event_types, string channel, MessageStatus status, System.DateTimeOffset before, System.DateTimeOffset after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListResponse_MessageAttemptEndpointOut_> List_attempts_for_endpoint_api_v1_app__app_id__msg__msg_id__endpoint__endpoint_id__attempt__getAsync(string msg_id, string app_id, string endpoint_id, string iterator, int limit, string[] event_types, string channel, MessageStatus status, string before, string after, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/msg/"+ (msg_id==null? "" : System.Uri.EscapeDataString(msg_id))+"/endpoint/"+ (endpoint_id==null? "" : System.Uri.EscapeDataString(endpoint_id))+"/attempt/&iterator=" + (iterator==null? "" : System.Uri.EscapeDataString(iterator))+"&limit="+limit+"&"+string.Join("&", event_types.Select(z => $"event_types={System.Uri.EscapeDataString(z.ToString())}"))+"&channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&status="+status+"&before=" + before.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&after=" + after.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);

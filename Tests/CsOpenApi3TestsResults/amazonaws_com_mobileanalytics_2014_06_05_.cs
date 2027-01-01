@@ -73,12 +73,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfStringToString
+	public class MapOfStringToString : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfStringToNumber
+	public class MapOfStringToNumber : System.Collections.Generic.Dictionary<string, System.Double>
 	{
 	}
 	

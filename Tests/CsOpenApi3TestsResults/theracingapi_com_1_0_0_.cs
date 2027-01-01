@@ -835,7 +835,7 @@ namespace MyNS
 		public string Distance_unit { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="distance_value")]
-		public System.Nullable<System.Int32> Distance_value { get; set; }
+		public string Distance_value { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="grade")]
 		public string Grade { get; set; }
@@ -853,10 +853,10 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Is_cancelled { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="max_claim_price")]
-		public System.Nullable<System.Int32> Max_claim_price { get; set; }
+		public string Max_claim_price { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="min_claim_price")]
-		public System.Nullable<System.Int32> Min_claim_price { get; set; }
+		public string Min_claim_price { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="mtp")]
 		public System.Nullable<System.Int32> Mtp { get; set; }
@@ -868,7 +868,7 @@ namespace MyNS
 		public string Post_time_long { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="purse")]
-		public System.Nullable<System.Int32> Purse { get; set; }
+		public string Purse { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="race_class")]
 		public string Race_class { get; set; }
@@ -969,7 +969,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="claiming")]
-		public System.Nullable<System.Int32> Claiming { get; set; }
+		public string Claiming { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="coupled_type")]
 		public string Coupled_type { get; set; }
@@ -1080,13 +1080,13 @@ namespace MyNS
 		public string Current_weather_description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_high")]
-		public System.Nullable<System.Int32> Forecast_high { get; set; }
+		public string Forecast_high { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_low")]
-		public System.Nullable<System.Int32> Forecast_low { get; set; }
+		public string Forecast_low { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_precipitation")]
-		public System.Nullable<System.Int32> Forecast_precipitation { get; set; }
+		public string Forecast_precipitation { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_weather_description")]
 		public string Forecast_weather_description { get; set; }
@@ -4281,7 +4281,7 @@ namespace MyNS
 		public string Distance_unit { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="distance_value")]
-		public System.Nullable<System.Int32> Distance_value { get; set; }
+		public string Distance_value { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="fraction")]
 		public FractionResponse Fraction { get; set; }
@@ -4454,13 +4454,13 @@ namespace MyNS
 		public string Date { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_high")]
-		public System.Nullable<System.Int32> Forecast_high { get; set; }
+		public string Forecast_high { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_low")]
-		public System.Nullable<System.Int32> Forecast_low { get; set; }
+		public string Forecast_low { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_precipitation")]
-		public System.Nullable<System.Int32> Forecast_precipitation { get; set; }
+		public string Forecast_precipitation { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forecast_weather_description")]
 		public string Forecast_weather_description { get; set; }

@@ -1224,12 +1224,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConnectorResourceExample
+	public class ConnectorResourceExample : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConnectorResourceSchema
+	public class ConnectorResourceSchema : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

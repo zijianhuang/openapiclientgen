@@ -1222,7 +1222,7 @@ namespace MyNS
 	/// Preferences
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Preferences
+	public class Preferences : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

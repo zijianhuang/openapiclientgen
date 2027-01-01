@@ -19,12 +19,12 @@ namespace MyNS
 	
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceContentionFault
+	public class ResourceContentionFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceLinkedRoleFailure
+	public class ServiceLinkedRoleFailure : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -135,12 +135,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AlreadyExistsFault
+	public class AlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededFault
+	public class LimitExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -153,7 +153,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActiveInstanceRefreshNotFoundFault
+	public class ActiveInstanceRefreshNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -705,12 +705,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceInUseFault
+	public class ResourceInUseFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ScalingActivityInProgressFault
+	public class ScalingActivityInProgressFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1182,7 +1182,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidNextToken
+	public class InvalidNextToken : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2789,7 +2789,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IrreversibleInstanceRefreshFault
+	public class IrreversibleInstanceRefreshFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2807,7 +2807,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InstanceRefreshInProgressFault
+	public class InstanceRefreshInProgressFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

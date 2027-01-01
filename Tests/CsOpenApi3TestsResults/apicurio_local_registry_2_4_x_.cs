@@ -182,7 +182,7 @@ namespace MyNS
 	/// User-defined name-value pairs. Name and value must be strings.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Properties
+	public class Properties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

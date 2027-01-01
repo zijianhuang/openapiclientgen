@@ -1059,7 +1059,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SupplementaryConfiguration
+	public class SupplementaryConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1122,12 +1122,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ValidationException
+	public class ValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchConfigurationAggregatorException
+	public class NoSuchConfigurationAggregatorException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1177,7 +1177,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoAvailableConfigurationRecorderException
+	public class NoAvailableConfigurationRecorderException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1201,7 +1201,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParameterValueException
+	public class InvalidParameterValueException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1221,12 +1221,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchConfigRuleException
+	public class NoSuchConfigRuleException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceInUseException
+	public class ResourceInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1258,7 +1258,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchConfigurationRecorderException
+	public class NoSuchConfigurationRecorderException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1275,7 +1275,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchConformancePackException
+	public class NoSuchConformancePackException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1295,12 +1295,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchDeliveryChannelException
+	public class NoSuchDeliveryChannelException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LastDeliveryChannelDeleteFailedException
+	public class LastDeliveryChannelDeleteFailedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1340,12 +1340,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchOrganizationConfigRuleException
+	public class NoSuchOrganizationConfigRuleException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OrganizationAccessDeniedException
+	public class OrganizationAccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1362,7 +1362,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchOrganizationConformancePackException
+	public class NoSuchOrganizationConformancePackException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1406,17 +1406,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchRemediationConfigurationException
+	public class NoSuchRemediationConfigurationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RemediationInProgressException
+	public class RemediationInProgressException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InsufficientPermissionsException
+	public class InsufficientPermissionsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1476,7 +1476,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchRemediationExceptionException
+	public class NoSuchRemediationExceptionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1500,7 +1500,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoRunningConfigurationRecorderException
+	public class NoRunningConfigurationRecorderException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1517,7 +1517,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchRetentionConfigurationException
+	public class NoSuchRetentionConfigurationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1539,7 +1539,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1687,12 +1687,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidLimitException
+	public class InvalidLimitException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidNextTokenException
+	public class InvalidNextTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2721,7 +2721,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchConfigRuleInConformancePackException
+	public class NoSuchConfigRuleInConformancePackException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3622,7 +3622,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RemediationParameters
+	public class RemediationParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4348,7 +4348,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Tags
+	public class Tags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4392,12 +4392,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OversizedConfigurationItemException
+	public class OversizedConfigurationItemException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotDiscoveredException
+	public class ResourceNotDiscoveredException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5008,7 +5008,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidTimeRangeException
+	public class InvalidTimeRangeException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5605,7 +5605,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxNumberOfConfigRulesExceededException
+	public class MaxNumberOfConfigRulesExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5639,22 +5639,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidRoleException
+	public class InvalidRoleException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoAvailableOrganizationException
+	public class NoAvailableOrganizationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OrganizationAllFeaturesNotEnabledException
+	public class OrganizationAllFeaturesNotEnabledException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5674,17 +5674,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxNumberOfConfigurationRecordersExceededException
+	public class MaxNumberOfConfigurationRecordersExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidConfigurationRecorderNameException
+	public class InvalidConfigurationRecorderNameException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidRecordingGroupException
+	public class InvalidRecordingGroupException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5727,12 +5727,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConformancePackTemplateValidationException
+	public class ConformancePackTemplateValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxNumberOfConformancePacksExceededException
+	public class MaxNumberOfConformancePacksExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5752,37 +5752,37 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxNumberOfDeliveryChannelsExceededException
+	public class MaxNumberOfDeliveryChannelsExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidDeliveryChannelNameException
+	public class InvalidDeliveryChannelNameException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoSuchBucketException
+	public class NoSuchBucketException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidS3KeyPrefixException
+	public class InvalidS3KeyPrefixException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidS3KmsKeyArnException
+	public class InvalidS3KmsKeyArnException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidSNSTopicARNException
+	public class InvalidSNSTopicARNException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InsufficientDeliveryPolicyException
+	public class InsufficientDeliveryPolicyException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5858,7 +5858,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidResultTokenException
+	public class InvalidResultTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6007,7 +6007,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxNumberOfOrganizationConfigRulesExceededException
+	public class MaxNumberOfOrganizationConfigRulesExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6050,12 +6050,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxNumberOfOrganizationConformancePacksExceededException
+	public class MaxNumberOfOrganizationConformancePacksExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OrganizationConformancePackTemplateValidationException
+	public class OrganizationConformancePackTemplateValidationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6180,7 +6180,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxActiveResourcesExceededException
+	public class MaxActiveResourcesExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6205,7 +6205,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaxNumberOfRetentionConfigurationsExceededException
+	public class MaxNumberOfRetentionConfigurationsExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6233,12 +6233,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyTagsException
+	public class TooManyTagsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceConcurrentModificationException
+	public class ResourceConcurrentModificationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6310,7 +6310,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidExpressionException
+	public class InvalidExpressionException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6381,7 +6381,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NoAvailableDeliveryChannelException
+	public class NoAvailableDeliveryChannelException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6452,7 +6452,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IdempotentParameterMismatch
+	public class IdempotentParameterMismatch : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

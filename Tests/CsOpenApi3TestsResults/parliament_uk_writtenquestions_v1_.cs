@@ -473,7 +473,7 @@ namespace MyNS
 		/// Maximum: 2147483647
 		// </param>
 		/// <returns>Success</returns>
-		public async Task<DailyReportViewModelSearchResult> DailyReportsGetByDateFromAndDateToAndHouseAndSkipAndTakeAsync(System.DateTimeOffset dateFrom, System.DateTimeOffset dateTo, DailyReportViewModelHouse house, int skip, int take, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DailyReportViewModelSearchResult> DailyReportsGetByDateFromAndDateToAndHouseAndSkipAndTakeAsync(string dateFrom, string dateTo, DailyReportViewModelHouse house, string skip, string take, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/dailyreports/dailyreports?dateFrom=" + dateFrom.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&dateTo=" + dateTo.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&house=" + house+"&skip="+skip+"&take="+take;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -532,25 +532,25 @@ namespace MyNS
 		// </param>
 		/// <returns>Success</returns>
 		public async Task<QuestionsViewModelSearchResult> WrittenQuestionsGetByAskingMemberIdAndAnsweringMemberIdAndTabledWhenFromAndTabledWhenToAndAnsweredAndAnsweredWhenFromAndAnsweredWhenToAndQuestionStatusAndIncludeWithdrawnAndExpandMemberAndCorrectedWhenFromAndCorrectedWhenToAndSearchTermAndUINAndAnsweringBodiesAndMembersAndHouseAndSkipAndTakeAsync(
-					int askingMemberId, 
-					int answeringMemberId, 
-					System.DateTimeOffset tabledWhenFrom, 
-					System.DateTimeOffset tabledWhenTo, 
+					string askingMemberId, 
+					string answeringMemberId, 
+					string tabledWhenFrom, 
+					string tabledWhenTo, 
 					Answered answered, 
-					System.DateTimeOffset answeredWhenFrom, 
-					System.DateTimeOffset answeredWhenTo, 
+					string answeredWhenFrom, 
+					string answeredWhenTo, 
 					QuestionStatusEnum questionStatus, 
 					bool includeWithdrawn, 
 					bool expandMember, 
-					System.DateTimeOffset correctedWhenFrom, 
-					System.DateTimeOffset correctedWhenTo, 
+					string correctedWhenFrom, 
+					string correctedWhenTo, 
 					string searchTerm, 
 					string uIN, 
 					int[] answeringBodies, 
 					int[] members, 
 					DailyReportViewModelHouse house, 
-					int skip, 
-					int take, 
+					string skip, 
+					string take, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/writtenquestions/questions?askingMemberId="+askingMemberId+"&answeringMemberId="+answeringMemberId+"&tabledWhenFrom=" + tabledWhenFrom.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&tabledWhenTo=" + tabledWhenTo.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&answered=" + answered+"&answeredWhenFrom=" + answeredWhenFrom.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&answeredWhenTo=" + answeredWhenTo.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&questionStatus=" + questionStatus+"&includeWithdrawn="+includeWithdrawn+"&expandMember="+expandMember+"&correctedWhenFrom=" + correctedWhenFrom.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&correctedWhenTo=" + correctedWhenTo.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&searchTerm=" + (searchTerm==null? "" : System.Uri.EscapeDataString(searchTerm))+"&uIN=" + (uIN==null? "" : System.Uri.EscapeDataString(uIN))+"&"+string.Join("&", answeringBodies.Select(z => $"answeringBodies={z}"))+"&"+string.Join("&", members.Select(z => $"members={z}"))+"&house=" + house+"&skip="+skip+"&take="+take;
@@ -653,7 +653,7 @@ namespace MyNS
 		// </param>
 		/// <param name="expandMember">Expand the details of Members in the results</param>
 		/// <returns>Success</returns>
-		public async Task<StatementsViewModelSearchResult> WrittenStatementsGetByMadeWhenFromAndMadeWhenToAndSearchTermAndUINAndAnsweringBodiesAndMembersAndHouseAndSkipAndTakeAndExpandMemberAsync(System.DateTimeOffset madeWhenFrom, System.DateTimeOffset madeWhenTo, string searchTerm, string uIN, int[] answeringBodies, int[] members, DailyReportViewModelHouse house, int skip, int take, bool expandMember, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<StatementsViewModelSearchResult> WrittenStatementsGetByMadeWhenFromAndMadeWhenToAndSearchTermAndUINAndAnsweringBodiesAndMembersAndHouseAndSkipAndTakeAndExpandMemberAsync(string madeWhenFrom, string madeWhenTo, string searchTerm, string uIN, int[] answeringBodies, int[] members, DailyReportViewModelHouse house, string skip, string take, bool expandMember, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/writtenstatements/statements?madeWhenFrom=" + madeWhenFrom.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&madeWhenTo=" + madeWhenTo.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&searchTerm=" + (searchTerm==null? "" : System.Uri.EscapeDataString(searchTerm))+"&uIN=" + (uIN==null? "" : System.Uri.EscapeDataString(uIN))+"&"+string.Join("&", answeringBodies.Select(z => $"answeringBodies={z}"))+"&"+string.Join("&", members.Select(z => $"members={z}"))+"&house=" + house+"&skip="+skip+"&take="+take+"&expandMember="+expandMember;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);

@@ -483,37 +483,37 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceException
+	public class ServiceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidInputException
+	public class InvalidInputException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotFoundException
+	public class NotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OperationFailureException
+	public class OperationFailureException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedException
+	public class AccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountSetupInProgressException
+	public class AccountSetupInProgressException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnauthenticatedException
+	public class UnauthenticatedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1620,7 +1620,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ContainerMap
+	public class ContainerMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1668,7 +1668,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ContainerServicePublicDomains
+	public class ContainerServicePublicDomains : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2467,7 +2467,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DomainEntryOptions
+	public class DomainEntryOptions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2709,7 +2709,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttachedDiskMap
+	public class AttachedDiskMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4717,7 +4717,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ContainerServiceMetadataEntry
+	public class ContainerServiceMetadataEntry : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6737,7 +6737,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LoadBalancerConfigurationOptions
+	public class LoadBalancerConfigurationOptions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -9078,12 +9078,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Environment
+	public class Environment : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PortMap
+	public class PortMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

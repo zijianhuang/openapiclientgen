@@ -1467,9 +1467,10 @@ namespace MyNS
 		/// Project id for this article.
 		/// Required
 		/// </summary>
+		[System.ComponentModel.DefaultValue(0)]
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="project_id")]
-		public long Project_id { get; set; }
+		public long Project_id { get; set; } = 0;
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

@@ -138,7 +138,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LoanAccountPeriodicValue
+	public class LoanAccountPeriodicValue : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	

@@ -19,7 +19,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Inline_response_200
+	public class Inline_response_200 : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

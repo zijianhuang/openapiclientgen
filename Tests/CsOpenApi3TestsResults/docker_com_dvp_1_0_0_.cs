@@ -184,12 +184,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TimespanData
+	public class TimespanData : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TimespanModel
+	public class TimespanModel : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

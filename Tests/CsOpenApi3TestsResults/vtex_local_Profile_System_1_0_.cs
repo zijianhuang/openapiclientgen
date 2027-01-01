@@ -137,7 +137,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Prospect
+	public class Prospect : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1200,51 +1200,93 @@ namespace MyNS
 	public class UpdateClientProfilePatchBody
 	{
 		
+		/// <summary>
+		/// Client's birth date in ISO 8601 format.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="birthDate")]
-		public Profile BirthDate { get; set; }
+		public string BirthDate { get; set; }
 		
+		/// <summary>
+		/// Client's document.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="document")]
-		public Profile Document { get; set; }
+		public string Document { get; set; }
 		
+		/// <summary>
+		/// Type of document informed in `document`.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="documentType")]
-		public Profile DocumentType { get; set; }
+		public string DocumentType { get; set; }
 		
+		/// <summary>
+		/// Client's email address.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="email")]
-		public Profile Email { get; set; }
+		public string Email { get; set; }
 		
+		/// <summary>
+		/// Client's first name.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="firstName")]
-		public Profile FirstName { get; set; }
+		public string FirstName { get; set; }
 		
+		/// <summary>
+		/// Client's last name.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="lastName")]
-		public Profile LastName { get; set; }
+		public string LastName { get; set; }
 	}
 	
 	public class UpdateClientAddressPatchBody
 	{
 		
+		/// <summary>
+		/// Name of administrative area, such as the state or province.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="administrativeAreaLevel1")]
-		public Address AdministrativeAreaLevel1 { get; set; }
+		public string AdministrativeAreaLevel1 { get; set; }
 		
+		/// <summary>
+		/// Two letter country code.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="countryCode")]
-		public Address CountryCode { get; set; }
+		public string CountryCode { get; set; }
 		
+		/// <summary>
+		/// Name of the address country.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="countryName")]
-		public Address CountryName { get; set; }
+		public string CountryName { get; set; }
 		
+		/// <summary>
+		/// Name of address locality, such as the city.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="locality")]
-		public Address Locality { get; set; }
+		public string Locality { get; set; }
 		
+		/// <summary>
+		/// Name of the address locality area, such as the neighborhood or district.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="localityAreaLevel1")]
-		public Address LocalityAreaLevel1 { get; set; }
+		public string LocalityAreaLevel1 { get; set; }
 		
+		/// <summary>
+		/// Address postal code.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postalCode")]
-		public Address PostalCode { get; set; }
+		public string PostalCode { get; set; }
 		
+		/// <summary>
+		/// Name of the address country.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="route")]
-		public Address Route { get; set; }
+		public string Route { get; set; }
 		
+		/// <summary>
+		/// Name of the address country.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="streetNumber")]
-		public Address StreetNumber { get; set; }
+		public string StreetNumber { get; set; }
 	}
 }
 

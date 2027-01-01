@@ -239,7 +239,7 @@ namespace MyNS
 		/// The HTTP method Twilio should use to call the `status_callback` URL. Can be `POST` or `GET` and the default is `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status_callback_method")]
-		public Mediav1media_processorStatus_callback_method Status_callback_method { get; set; }
+		public System.Nullable<Mediav1media_recordingStatus_callback_method> Status_callback_method { get; set; }
 		
 		/// <summary>
 		/// The absolute URL of the resource.
@@ -274,6 +274,29 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		failed = 3,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Mediav1media_recordingStatus_callback_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -342,7 +365,7 @@ namespace MyNS
 		/// The HTTP method Twilio should use to call the `status_callback` URL. Can be `POST` or `GET` and the default is `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status_callback_method")]
-		public Mediav1media_processorStatus_callback_method Status_callback_method { get; set; }
+		public System.Nullable<Mediav1player_streamerStatus_callback_method> Status_callback_method { get; set; }
 		
 		/// <summary>
 		/// The absolute URL of the resource.
@@ -389,6 +412,29 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		failed = 3,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Mediav1player_streamerStatus_callback_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

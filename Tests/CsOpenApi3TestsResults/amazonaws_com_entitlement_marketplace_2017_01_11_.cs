@@ -100,7 +100,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GetEntitlementFilters
+	public class GetEntitlementFilters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -591,7 +591,7 @@ namespace MyNS
 	/// A metadata content record for a specific image, containing different content type entries
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ImageContent
+	public class ImageContent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -695,7 +695,7 @@ namespace MyNS
 	/// Simple key/value pairs where the value may be optional
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Annotations
+	public class Annotations : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1655,7 +1655,7 @@ namespace MyNS
 	/// Analysis report json to be imported
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ImageAnalysisReport
+	public class ImageAnalysisReport : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1893,7 +1893,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ImageContentDeleteResponse
+	public class ImageContentDeleteResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2429,7 +2429,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NativeSbom
+	public class NativeSbom : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3043,7 +3043,7 @@ namespace MyNS
 	/// Evaluation response object
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PolicyEvaluation
+	public class PolicyEvaluation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

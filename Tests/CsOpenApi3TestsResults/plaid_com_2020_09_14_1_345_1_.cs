@@ -631,7 +631,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="subtype")]
-		public System.Nullable<AccountBaseSubtype> Subtype { get; set; }
+		public AccountSubtype Subtype { get; set; }
 		
 		/// <summary>
 		/// `investment:` Investment account. In API versions 2018-05-22 and earlier, this type is called `brokerage` instead.
@@ -671,8 +671,11 @@ namespace MyNS
 		public System.Nullable<AccountBaseVerification_status> Verification_status { get; set; }
 	}
 	
+	/// <summary>
+	/// See the [Account type schema](https://plaid.com/docs/api/accounts/#account-type-schema) for a full listing of account types and corresponding subtypes.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum AccountBaseSubtype
+	public enum AccountSubtype
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="401a")]
@@ -1465,7 +1468,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccountIdsWithUpdatedIdentity
+	public class AccountIdsWithUpdatedIdentity : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1521,236 +1524,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		ALL = 2,
-	}
-	
-	/// <summary>
-	/// See the [Account type schema](https://plaid.com/docs/api/accounts/#account-type-schema) for a full listing of account types and corresponding subtypes.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum AccountSubtype
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="401a")]
-		_401a = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="401k")]
-		_401k = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="403B")]
-		_403B = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="457b")]
-		_457b = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="529")]
-		_529 = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		brokerage = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="cash isa")]
-		cash_isa = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="crypto exchange")]
-		crypto_exchange = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="education savings account")]
-		education_savings_account = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ebt = 9,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="fixed annuity")]
-		fixed_annuity = 10,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		gic = 11,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="health reimbursement arrangement")]
-		health_reimbursement_arrangement = 12,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		hsa = 13,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		isa = 14,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ira = 15,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lif = 16,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="life insurance")]
-		life_insurance = 17,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lira = 18,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lrif = 19,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lrsp = 20,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="non-custodial wallet")]
-		nonMinuscustodial_wallet = 21,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="non-taxable brokerage account")]
-		nonMinustaxable_brokerage_account = 22,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		other = 23,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="other insurance")]
-		other_insurance = 24,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="other annuity")]
-		other_annuity = 25,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		prif = 26,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rdsp = 27,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		resp = 28,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rlif = 29,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rrif = 30,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		pension = 31,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="profit sharing plan")]
-		profit_sharing_plan = 32,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		retirement = 33,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		roth = 34,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="roth 401k")]
-		roth_401k = 35,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rrsp = 36,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="sep ira")]
-		sep_ira = 37,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="simple ira")]
-		simple_ira = 38,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		sipp = 39,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="stock plan")]
-		stock_plan = 40,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="thrift savings plan")]
-		thrift_savings_plan = 41,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		tfsa = 42,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		trust = 43,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ugma = 44,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		utma = 45,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="variable annuity")]
-		variable_annuity = 46,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="credit card")]
-		credit_card = 47,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		paypal = 48,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		cd = 49,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		checking = 50,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		savings = 51,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="money market")]
-		money_market = 52,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		prepaid = 53,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		auto = 54,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		business = 55,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		commercial = 56,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		construction = 57,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		consumer = 58,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="home equity")]
-		home_equity = 59,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		loan = 60,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		mortgage = 61,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		overdraft = 62,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="line of credit")]
-		line_of_credit = 63,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		student = 64,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="cash management")]
-		cash_management = 65,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		keogh = 66,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="mutual fund")]
-		mutual_fund = 67,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		recurring = 68,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rewards = 69,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="safe deposit")]
-		safe_deposit = 70,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		sarsep = 71,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		payroll = 72,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 73,
 	}
 	
 	/// <summary>
@@ -2871,7 +2644,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public System.Nullable<AssetTransactionDetailAssetTransactionCategoryType> AssetTransactionCategoryType { get; set; }
+		public AssetTransactionCategoryType AssetTransactionCategoryType { get; set; }
 		
 		/// <summary>
 		/// Asset Transaction Date.
@@ -2930,8 +2703,11 @@ namespace MyNS
 		public string FinancialInstitutionTransactionIdentifier { get; set; }
 	}
 	
+	/// <summary>
+	/// Asset Transaction Category Type Enumerated derived by Vendor.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum AssetTransactionDetailAssetTransactionCategoryType
+	public enum AssetTransactionCategoryType
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -3918,11 +3694,14 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public System.Nullable<LoanIdentifierLoanIdentifierType> LoanIdentifierType { get; set; }
+		public LoanIdentifierType LoanIdentifierType { get; set; }
 	}
 	
+	/// <summary>
+	/// A value from a MISMO prescribed list that specifies the type of loan identifier.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum LoanIdentifierLoanIdentifierType
+	public enum LoanIdentifierType
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -4104,7 +3883,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public System.Nullable<TaxpayerIdentifierTaxpayerIdentifierType> TaxpayerIdentifierType { get; set; }
+		public TaxpayerIdentifierType TaxpayerIdentifierType { get; set; }
 		
 		/// <summary>
 		/// The value of the taxpayer identifier as assigned by the IRS to the individual or legal entity.
@@ -4115,8 +3894,11 @@ namespace MyNS
 		public string TaxpayerIdentifierValue { get; set; }
 	}
 	
+	/// <summary>
+	/// A value from a MISMO prescribed list that classifies identification numbers used by the Internal Revenue Service (IRS) in the administration of tax laws. A Social Security number (SSN) is issued by the SSA; all other taxpayer identification numbers are issued by the IRS.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TaxpayerIdentifierTaxpayerIdentifierType
+	public enum TaxpayerIdentifierType
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -4748,335 +4530,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="request_id")]
 		public string Request_id { get; set; }
-	}
-	
-	/// <summary>
-	/// Asset Transaction Category Type Enumerated derived by Vendor.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum AssetTransactionCategoryType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ATMFee = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Advertising = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AirTravel = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AlcoholBars = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Allowance = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Amusement = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Arts = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AutoTransport = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AutoInsurance = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AutoPayment = 9,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BabySupplies = 10,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BabysitterDaycare = 11,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BankFee = 12,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BillsUtilities = 13,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Bonus = 14,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BooksSupplies = 15,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Business Services")]
-		Business_Services = 16,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Buy = 17,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CashATM = 18,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Charity = 19,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Check = 20,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ChildSupport = 21,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Clothing = 22,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CoffeeShops = 23,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CreditCardPayment = 24,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Dentist = 25,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Doctor = 26,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Education = 27,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ElectronicsSoftware = 28,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Entertainment = 29,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Eyecare = 30,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FastFood = 31,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FederalTax = 32,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FeesCharges = 33,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FinanceCharge = 34,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Financial = 35,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FinancialAdvisor = 36,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FoodDining = 37,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Furnishings = 38,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GasFuel = 39,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GiftsDonations = 40,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Groceries = 41,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Gym = 42,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Hair = 43,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HealthFitness = 44,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HealthInsurance = 45,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Hobbies = 46,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Home = 47,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeImprovement = 48,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeInsurance = 49,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomePhone = 50,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeServices = 51,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeSupplies = 52,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Hotel = 53,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Income = 54,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		InterestIncome = 55,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Internet = 56,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Investments = 57,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Kids = 58,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KidsActivities = 59,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LateFee = 60,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Laundry = 61,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LawnGarden = 62,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Legal = 63,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LifeInsurance = 64,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LoanInsurance = 65,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LoanPayment = 66,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Loans = 67,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MobilePhone = 68,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MortgageRent = 69,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MoviesDVDs = 70,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Music = 71,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NewspapersMagazines = 72,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		OfficeSupplies = 73,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Parking = 74,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Paycheck = 75,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PersonalCare = 76,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PetFoodSupplies = 77,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PetGrooming = 78,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Pets = 79,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Pharmacy = 80,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Printing = 81,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Property Tax")]
-		Property_Tax = 82,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Public Transportation")]
-		Public_Transportation = 83,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Reimbursement = 84,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RentalCarTaxi = 85,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Restaurants = 86,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SalesTax = 87,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ServiceParts = 88,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ServiceFee = 89,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Shipping = 90,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Shopping = 91,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SpaMassage = 92,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SportingGoods = 93,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Sports = 94,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		StateTax = 95,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Student Loan")]
-		Student_Loan = 96,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Taxes = 97,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Television = 98,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Toys = 99,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Transfer = 100,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Travel = 101,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Tuition = 102,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Uncategorized = 103,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Utilities = 104,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Vacation = 105,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Veterinary = 106,
 	}
 	
 	/// <summary>
@@ -5723,7 +5176,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="direction")]
-		public System.Nullable<BankTransferDirection> Direction { get; set; }
+		public BankTransferDirection Direction { get; set; }
 		
 		/// <summary>
 		/// The failure reason if the type of this transfer is `"failed"` or `"reversed"`. Null value otherwise.
@@ -5804,6 +5257,9 @@ namespace MyNS
 		public BankTransferUser User { get; set; }
 	}
 	
+	/// <summary>
+	/// Indicates the direction of the transfer: `outbound` for API-initiated transfers, or `inbound` for payments received by the FBO account.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum BankTransferDirection
 	{
@@ -5848,7 +5304,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BankTransferMetadata
+	public class BankTransferMetadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6280,7 +5736,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="direction")]
-		public System.Nullable<BankTransferEventDirection> Direction { get; set; }
+		public BankTransferDirection Direction { get; set; }
 		
 		/// <summary>
 		/// Plaid’s unique identifier for this event. IDs are sequential unsigned 64-bit integers.
@@ -6333,20 +5789,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="timestamp")]
 		public System.DateTimeOffset Timestamp { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum BankTransferEventDirection
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		outbound = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		inbound = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -6427,7 +5869,7 @@ namespace MyNS
 		/// The type of bank transfer. This will be either `debit` or `credit`.  A `debit` indicates a transfer of money into your origination account; a `credit` indicates a transfer of money out of your origination account.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bank_transfer_type")]
-		public System.Nullable<BankTransferEventListRequestBank_transfer_type> Bank_transfer_type { get; set; }
+		public BankTransferEventListBankTransferType Bank_transfer_type { get; set; }
 		
 		/// <summary>
 		/// Your Plaid API `client_id`. The `client_id` is required and may be provided either in the `PLAID-CLIENT-ID` header or as part of a request body.
@@ -6449,7 +5891,7 @@ namespace MyNS
 		///`inbound`: for payments received by the FBO account.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="direction")]
-		public System.Nullable<BankTransferEventListRequestDirection> Direction { get; set; }
+		public BankTransferEventListDirection Direction { get; set; }
 		
 		/// <summary>
 		/// The end datetime of bank transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`)
@@ -6488,34 +5930,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="start_date")]
 		public System.Nullable<System.DateTimeOffset> Start_date { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum BankTransferEventListRequestBank_transfer_type
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		debit = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		credit = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum BankTransferEventListRequestDirection
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		inbound = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		outbound = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
 	}
 	
 	/// <summary>
@@ -6714,7 +6128,7 @@ namespace MyNS
 		/// Indicates the direction of the transfer: `outbound` for API-initiated transfers, or `inbound` for payments received by the FBO account.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="direction")]
-		public System.Nullable<BankTransferListRequestDirection> Direction { get; set; }
+		public BankTransferDirection Direction { get; set; }
 		
 		/// <summary>
 		/// The end datetime of bank transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`)
@@ -6747,20 +6161,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="start_date")]
 		public System.Nullable<System.DateTimeOffset> Start_date { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum BankTransferListRequestDirection
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		outbound = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		inbound = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
 	}
 	
 	/// <summary>
@@ -7098,7 +6498,7 @@ namespace MyNS
 	/// CategoriesGetRequest defines the request schema for `/categories/get`
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CategoriesGetRequest
+	public class CategoriesGetRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -10420,7 +9820,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public System.Nullable<CreditFreddieMacAssetTransactionDetail_VOE_2_5AssetTransactionCategoryType> AssetTransactionCategoryType { get; set; }
+		public AssetTransactionCategoryType AssetTransactionCategoryType { get; set; }
 		
 		/// <summary>
 		/// Asset Transaction Date.
@@ -10485,332 +9885,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
 		public string FinancialInstitutionTransactionIdentifier { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum CreditFreddieMacAssetTransactionDetail_VOE_2_5AssetTransactionCategoryType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ATMFee = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Advertising = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AirTravel = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AlcoholBars = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Allowance = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Amusement = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Arts = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AutoTransport = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AutoInsurance = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AutoPayment = 9,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BabySupplies = 10,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BabysitterDaycare = 11,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BankFee = 12,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BillsUtilities = 13,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Bonus = 14,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BooksSupplies = 15,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Business Services")]
-		Business_Services = 16,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Buy = 17,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CashATM = 18,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Charity = 19,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Check = 20,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ChildSupport = 21,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Clothing = 22,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CoffeeShops = 23,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CreditCardPayment = 24,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Dentist = 25,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Doctor = 26,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Education = 27,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ElectronicsSoftware = 28,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Entertainment = 29,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Eyecare = 30,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FastFood = 31,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FederalTax = 32,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FeesCharges = 33,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FinanceCharge = 34,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Financial = 35,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FinancialAdvisor = 36,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FoodDining = 37,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Furnishings = 38,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GasFuel = 39,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GiftsDonations = 40,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Groceries = 41,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Gym = 42,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Hair = 43,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HealthFitness = 44,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HealthInsurance = 45,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Hobbies = 46,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Home = 47,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeImprovement = 48,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeInsurance = 49,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomePhone = 50,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeServices = 51,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HomeSupplies = 52,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Hotel = 53,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Income = 54,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		InterestIncome = 55,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Internet = 56,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Investments = 57,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Kids = 58,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KidsActivities = 59,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LateFee = 60,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Laundry = 61,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LawnGarden = 62,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Legal = 63,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LifeInsurance = 64,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LoanInsurance = 65,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LoanPayment = 66,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Loans = 67,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MobilePhone = 68,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MortgageRent = 69,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MoviesDVDs = 70,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Music = 71,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NewspapersMagazines = 72,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		OfficeSupplies = 73,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Parking = 74,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Paycheck = 75,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PersonalCare = 76,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PetFoodSupplies = 77,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PetGrooming = 78,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Pets = 79,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Pharmacy = 80,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Printing = 81,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Property Tax")]
-		Property_Tax = 82,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Public Transportation")]
-		Public_Transportation = 83,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Reimbursement = 84,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RentalCarTaxi = 85,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Restaurants = 86,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SalesTax = 87,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ServiceParts = 88,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ServiceFee = 89,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Shipping = 90,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Shopping = 91,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SpaMassage = 92,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SportingGoods = 93,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Sports = 94,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		StateTax = 95,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="Student Loan")]
-		Student_Loan = 96,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Taxes = 97,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Television = 98,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Toys = 99,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Transfer = 100,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Travel = 101,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Tuition = 102,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Uncategorized = 103,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Utilities = 104,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Vacation = 105,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Veterinary = 106,
 	}
 	
 	/// <summary>
@@ -14162,7 +13236,7 @@ namespace MyNS
 		/// Commonly used term to describe the line item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="canonical_description")]
-		public System.Nullable<TotalCanonical_description> Canonical_description { get; set; }
+		public TotalCanonicalDescription Canonical_description { get; set; }
 		
 		/// <summary>
 		/// An object representing a monetary amount.
@@ -14183,8 +13257,11 @@ namespace MyNS
 		public Pay Ytd_pay { get; set; }
 	}
 	
+	/// <summary>
+	/// Commonly used term to describe the line item.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TotalCanonical_description
+	public enum TotalCanonicalDescription
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -14627,7 +13704,7 @@ namespace MyNS
 		/// ISO-3166-1 alpha-2 country code standard.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="country_code")]
-		public DepositSwitchAltCreateRequestCountry_code Country_code { get; set; }
+		public System.Nullable<DepositSwitchCreateRequestCountry_code> Country_code { get; set; }
 		
 		/// <summary>
 		/// Options to configure the `/deposit_switch/create` request. If provided, cannot be `null`.
@@ -14656,6 +13733,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="target_account_id")]
 		public string Target_account_id { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum DepositSwitchCreateRequestCountry_code
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		US = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CA = 1,
 	}
 	
 	/// <summary>
@@ -15800,7 +14888,7 @@ namespace MyNS
 		/// Commonly used term to describe the earning line item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="canonical_description")]
-		public System.Nullable<EarningsBreakdownCanonical_description> Canonical_description { get; set; }
+		public EarningsBreakdownCanonicalDescription Canonical_description { get; set; }
 		
 		/// <summary>
 		/// Raw amount of the earning line item.
@@ -15847,8 +14935,11 @@ namespace MyNS
 		public System.Nullable<System.Double> Ytd_amount { get; set; }
 	}
 	
+	/// <summary>
+	/// Commonly used term to describe the earning line item.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EarningsBreakdownCanonical_description
+	public enum EarningsBreakdownCanonicalDescription
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -15932,44 +15023,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ytd_pay")]
 		public Pay Ytd_pay { get; set; }
-	}
-	
-	/// <summary>
-	/// Commonly used term to describe the earning line item.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EarningsBreakdownCanonicalDescription
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BONUS = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		COMMISSION = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		OVERTIME = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="PAID TIME OFF")]
-		PAID_TIME_OFF = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="REGULAR PAY")]
-		REGULAR_PAY = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		VACATION = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="BASIC ALLOWANCE HOUSING")]
-		BASIC_ALLOWANCE_HOUSING = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="BASIC ALLOWANCE SUBSISTENCE")]
-		BASIC_ALLOWANCE_SUBSISTENCE = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		OTHER = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 9,
 	}
 	
 	/// <summary>
@@ -16294,7 +15347,7 @@ namespace MyNS
 		/// Current employment status.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public System.Nullable<EmploymentVerificationStatus> Status { get; set; }
+		public EmploymentVerificationStatus Status { get; set; }
 		
 		/// <summary>
 		/// Current title of employee.
@@ -16329,6 +15382,9 @@ namespace MyNS
 		public string Position_id { get; set; }
 	}
 	
+	/// <summary>
+	/// Current employment status.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum EmploymentVerificationStatus
 	{
@@ -17629,11 +16685,22 @@ namespace MyNS
 		///`SEPA_CREDIT_TRANSFER_INSTANT`: Instant payment within the SEPA area. May involve additional fees and may not be available at some banks.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scheme")]
-		public System.Nullable<ExternalPaymentOptionsScheme> Scheme { get; set; }
+		public PaymentScheme Scheme { get; set; }
 	}
 	
+	/// <summary>
+	/// Payment scheme. If not specified - the default in the region will be used (e.g. `SEPA_CREDIT_TRANSFER` for EU). Using unsupported values will result in a failed payment.
+	///
+	///`LOCAL_DEFAULT`: The default payment scheme for the selected market and currency will be used.
+	///
+	///`LOCAL_INSTANT`: The instant payment scheme for the selected market and currency will be used (if applicable). Fees may be applied by the institution. If the market does not support an Instant Scheme (e.g. Denmark), the default in the region will be used.
+	///
+	///`SEPA_CREDIT_TRANSFER`: The standard payment to a beneficiary within the SEPA area.
+	///
+	///`SEPA_CREDIT_TRANSFER_INSTANT`: Instant payment within the SEPA area. May involve additional fees and may not be available at some banks.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum ExternalPaymentOptionsScheme
+	public enum PaymentScheme
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -19594,7 +18661,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="ip_proxy_type")]
-		public System.Nullable<RiskCheckDeviceIp_proxy_type> Ip_proxy_type { get; set; }
+		public ProxyType Ip_proxy_type { get; set; }
 		
 		/// <summary>
 		/// Count of spam lists the IP address is associated with if known.
@@ -19613,8 +18680,21 @@ namespace MyNS
 		public string Ip_timezone_offset { get; set; }
 	}
 	
+	/// <summary>
+	/// An enum indicating whether a network proxy is present and if so what type it is.
+	///
+	///`none_detected` indicates the user is not on a detectable proxy network.
+	///
+	///`tor` indicates the user was using a Tor browser, which sends encrypted traffic on a decentralized network and is somewhat similar to a VPN (Virtual Private Network).
+	///
+	///`vpn` indicates the user is on a VPN (Virtual Private Network)
+	///
+	///`web_proxy` indicates the user is on a web proxy server, which may allow them to conceal information such as their IP address or other identifying information.
+	///
+	///`public_proxy` indicates the user is on a public web proxy server, which is similar to a web proxy but can be shared by multiple users. This may allow multiple users to appear as if they have the same IP address for instance.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum RiskCheckDeviceIp_proxy_type
+	public enum ProxyType
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -21415,9 +20495,15 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public System.Nullable<IncomeBreakdownType> Type { get; set; }
+		public IncomeBreakdownType Type { get; set; }
 	}
 	
+	/// <summary>
+	/// The type of income. Possible values include:
+	///  `"regular"`: regular income
+	///  `"overtime"`: overtime income
+	///  `"bonus"`: bonus income
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum IncomeBreakdownType
 	{
@@ -22252,7 +21338,7 @@ namespace MyNS
 		/// The frequency at which the employee is paid. Possible values: `MONTHLY`, `BI-WEEKLY`, `WEEKLY`, `SEMI-MONTHLY`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pay_frequency")]
-		public System.Nullable<PaystubDetailsPay_frequency> Pay_frequency { get; set; }
+		public PaystubPayFrequency Pay_frequency { get; set; }
 		
 		/// <summary>
 		/// Ending date of the pay period on the paystub in the 'YYYY-MM-DD' format.
@@ -22273,8 +21359,11 @@ namespace MyNS
 		public string Paystub_provider { get; set; }
 	}
 	
+	/// <summary>
+	/// The frequency at which the employee is paid. Possible values: `MONTHLY`, `BI-WEEKLY`, `WEEKLY`, `SEMI-MONTHLY`.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PaystubDetailsPay_frequency
+	public enum PaystubPayFrequency
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -22408,7 +21497,7 @@ namespace MyNS
 		public string Secret { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="transactions_access_token")]
-		public string Transactions_access_token { get; set; }
+		public AccessTokenNullable Transactions_access_token { get; set; }
 		
 		/// <summary>
 		/// An array of access tokens corresponding to Items belonging to the user whose eligibility is being checked. Note that if the Items specified here are not already initialized with `transactions`, providing them in this field will cause these Items to be initialized with (and billed for) the Transactions product.
@@ -23314,7 +22403,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PaymentInitiationMaximumPaymentAmount
+	public class PaymentInitiationMaximumPaymentAmount : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -26370,7 +25459,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LiabilitiesAccountIdsWithUpdatedLiabilities
+	public class LiabilitiesAccountIdsWithUpdatedLiabilities : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -29467,20 +28556,6 @@ namespace MyNS
 	}
 	
 	/// <summary>
-	/// A value from a MISMO prescribed list that specifies the type of loan identifier.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum LoanIdentifierType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LenderLoan = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		UniversalLoan = 1,
-	}
-	
-	/// <summary>
 	/// Specifies the multi-factor authentication settings to use with this test account
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -29928,7 +29003,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="subtype")]
-		public System.Nullable<OverrideAccountsSubtype> Subtype { get; set; }
+		public AccountSubtype Subtype { get; set; }
 		
 		/// <summary>
 		/// Specify the list of transactions on the account.
@@ -29997,233 +29072,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="phone_numbers")]
 		public PhoneNumber[] Phone_numbers { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum OverrideAccountsSubtype
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="401a")]
-		_401a = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="401k")]
-		_401k = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="403B")]
-		_403B = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="457b")]
-		_457b = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="529")]
-		_529 = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		brokerage = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="cash isa")]
-		cash_isa = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="crypto exchange")]
-		crypto_exchange = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="education savings account")]
-		education_savings_account = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ebt = 9,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="fixed annuity")]
-		fixed_annuity = 10,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		gic = 11,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="health reimbursement arrangement")]
-		health_reimbursement_arrangement = 12,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		hsa = 13,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		isa = 14,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ira = 15,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lif = 16,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="life insurance")]
-		life_insurance = 17,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lira = 18,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lrif = 19,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		lrsp = 20,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="non-custodial wallet")]
-		nonMinuscustodial_wallet = 21,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="non-taxable brokerage account")]
-		nonMinustaxable_brokerage_account = 22,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		other = 23,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="other insurance")]
-		other_insurance = 24,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="other annuity")]
-		other_annuity = 25,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		prif = 26,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rdsp = 27,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		resp = 28,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rlif = 29,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rrif = 30,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		pension = 31,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="profit sharing plan")]
-		profit_sharing_plan = 32,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		retirement = 33,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		roth = 34,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="roth 401k")]
-		roth_401k = 35,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rrsp = 36,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="sep ira")]
-		sep_ira = 37,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="simple ira")]
-		simple_ira = 38,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		sipp = 39,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="stock plan")]
-		stock_plan = 40,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="thrift savings plan")]
-		thrift_savings_plan = 41,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		tfsa = 42,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		trust = 43,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ugma = 44,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		utma = 45,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="variable annuity")]
-		variable_annuity = 46,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="credit card")]
-		credit_card = 47,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		paypal = 48,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		cd = 49,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		checking = 50,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		savings = 51,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="money market")]
-		money_market = 52,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		prepaid = 53,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		auto = 54,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		business = 55,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		commercial = 56,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		construction = 57,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		consumer = 58,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="home equity")]
-		home_equity = 59,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		loan = 60,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		mortgage = 61,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		overdraft = 62,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="line of credit")]
-		line_of_credit = 63,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		student = 64,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="cash management")]
-		cash_management = 65,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		keogh = 66,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="mutual fund")]
-		mutual_fund = 67,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		recurring = 68,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		rewards = 69,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="safe deposit")]
-		safe_deposit = 70,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		sarsep = 71,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		payroll = 72,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 73,
 	}
 	
 	/// <summary>
@@ -31234,7 +30082,7 @@ namespace MyNS
 	/// Maximum amount of a single payment initiated using the payment consent.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PaymentConsentMaxPaymentAmount
+	public class PaymentConsentMaxPaymentAmount : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -31313,7 +30161,7 @@ namespace MyNS
 	/// Maximum cumulative amount for all payments in the specified interval.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PaymentConsentPeriodicAmountAmount
+	public class PaymentConsentPeriodicAmountAmount : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -31931,7 +30779,7 @@ namespace MyNS
 		///`SEPA_CREDIT_TRANSFER_INSTANT`: Instant payment within the SEPA area. May involve additional fees and may not be available at some banks.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="adjusted_scheme")]
-		public System.Nullable<PaymentInitiationPaymentAdjusted_scheme> Adjusted_scheme { get; set; }
+		public PaymentScheme Adjusted_scheme { get; set; }
 		
 		/// <summary>
 		/// The amount and currency of a payment
@@ -32031,7 +30879,7 @@ namespace MyNS
 		///`SEPA_CREDIT_TRANSFER_INSTANT`: Instant payment within the SEPA area. May involve additional fees and may not be available at some banks.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scheme")]
-		public System.Nullable<PaymentInitiationPaymentScheme> Scheme { get; set; }
+		public PaymentScheme Scheme { get; set; }
 		
 		/// <summary>
 		/// The status of the payment.
@@ -32083,46 +30931,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wallet_id")]
 		public string Wallet_id { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PaymentInitiationPaymentAdjusted_scheme
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LOCAL_DEFAULT = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LOCAL_INSTANT = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SEPA_CREDIT_TRANSFER = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SEPA_CREDIT_TRANSFER_INSTANT = 4,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PaymentInitiationPaymentScheme
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LOCAL_DEFAULT = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LOCAL_INSTANT = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SEPA_CREDIT_TRANSFER = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SEPA_CREDIT_TRANSFER_INSTANT = 4,
 	}
 	
 	/// <summary>
@@ -33107,37 +31915,6 @@ namespace MyNS
 	}
 	
 	/// <summary>
-	/// Payment scheme. If not specified - the default in the region will be used (e.g. `SEPA_CREDIT_TRANSFER` for EU). Using unsupported values will result in a failed payment.
-	///
-	///`LOCAL_DEFAULT`: The default payment scheme for the selected market and currency will be used.
-	///
-	///`LOCAL_INSTANT`: The instant payment scheme for the selected market and currency will be used (if applicable). Fees may be applied by the institution. If the market does not support an Instant Scheme (e.g. Denmark), the default in the region will be used.
-	///
-	///`SEPA_CREDIT_TRANSFER`: The standard payment to a beneficiary within the SEPA area.
-	///
-	///`SEPA_CREDIT_TRANSFER_INSTANT`: Instant payment within the SEPA area. May involve additional fees and may not be available at some banks.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PaymentScheme
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LOCAL_DEFAULT = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LOCAL_INSTANT = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SEPA_CREDIT_TRANSFER = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SEPA_CREDIT_TRANSFER_INSTANT = 4,
-	}
-	
-	/// <summary>
 	/// Fired when the status of a payment has changed.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -33335,29 +32112,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
-	}
-	
-	/// <summary>
-	/// The frequency at which the employee is paid. Possible values: `MONTHLY`, `BI-WEEKLY`, `WEEKLY`, `SEMI-MONTHLY`.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PaystubPayFrequency
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MONTHLY = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="BI-WEEKLY")]
-		BIMinusWEEKLY = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		WEEKLY = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="SEMI-MONTHLY")]
-		SEMIMinusMONTHLY = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 4,
 	}
 	
 	/// <summary>
@@ -33988,7 +32742,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="decision_outcome")]
-		public System.Nullable<ProcessorSignalDecisionReportRequestDecision_outcome> Decision_outcome { get; set; }
+		public SignalDecisionOutcome Decision_outcome { get; set; }
 		
 		/// <summary>
 		/// `true` if the ACH transaction was initiated, `false` otherwise.
@@ -34019,7 +32773,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="payment_method")]
-		public System.Nullable<ProcessorSignalDecisionReportRequestPayment_method> Payment_method { get; set; }
+		public SignalPaymentMethod Payment_method { get; set; }
 		
 		/// <summary>
 		/// The processor token obtained from the Plaid integration partner. Processor tokens are in the format: `processor-<environment>-<identifier>`
@@ -34036,8 +32790,24 @@ namespace MyNS
 		public string Secret { get; set; }
 	}
 	
+	/// <summary>
+	/// The payment decision from the risk assessment.
+	///
+	///`APPROVE`: approve the transaction without requiring further actions from your customers. For example, use this field if you are placing a standard hold for all the approved transactions before making funds available to your customers. You should also use this field if you decide to accelerate the fund availability for your customers.
+	///
+	///`REVIEW`: the transaction requires manual review
+	///
+	///`REJECT`: reject the transaction
+	///
+	///`TAKE_OTHER_RISK_MEASURES`: for example, placing a longer hold on funds than those approved transactions or introducing customer frictions such as step-up verification/authentication
+	///
+	///`NOT_EVALUATED`: if only logging the Signal results without using them
+	///
+	///Possible values:  `APPROVE`, `REVIEW`, `REJECT`, `TAKE_OTHER_RISK_MEASURES`, `NOT_EVALUATED`
+	///
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum ProcessorSignalDecisionReportRequestDecision_outcome
+	public enum SignalDecisionOutcome
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -34056,8 +32826,26 @@ namespace MyNS
 		NOT_EVALUATED = 4,
 	}
 	
+	/// <summary>
+	/// The payment method to complete the transaction after the risk assessment. It may be different from the default payment method.
+	///
+	///`SAME_DAY_ACH`: Same Day ACH by NACHA. The debit transaction is processed and settled on the same day
+	///
+	///`NEXT_DAY_ACH`: Next Day ACH settlement for debit transactions, offered by some payment processors
+	///
+	///`STANDARD_ACH`: standard ACH by NACHA
+	///
+	///`REAL_TIME_PAYMENTS`: real-time payments such as RTP and FedNow
+	///
+	///`DEBIT_CARD`: if the default payment is over debit card networks
+	///
+	///`MULTIPLE_PAYMENT_METHODS`: if there is no default debit rail or there are multiple payment methods
+	///
+	///Possible values: `SAME_DAY_ACH`, `NEXT_DAY_ACH`, `STANDARD_ACH`, `REAL_TIME_PAYMENTS`, `DEBIT_CARD`, `MULTIPLE_PAYMENT_METHODS`
+	///
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum ProcessorSignalDecisionReportRequestPayment_method
+	public enum SignalPaymentMethod
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -35087,39 +33875,6 @@ namespace MyNS
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class ProjectedIncomeSummaryFieldNumber : IncomeSummaryFieldNumber
 	{
-	}
-	
-	/// <summary>
-	/// An enum indicating whether a network proxy is present and if so what type it is.
-	///
-	///`none_detected` indicates the user is not on a detectable proxy network.
-	///
-	///`tor` indicates the user was using a Tor browser, which sends encrypted traffic on a decentralized network and is somewhat similar to a VPN (Virtual Private Network).
-	///
-	///`vpn` indicates the user is on a VPN (Virtual Private Network)
-	///
-	///`web_proxy` indicates the user is on a web proxy server, which may allow them to conceal information such as their IP address or other identifying information.
-	///
-	///`public_proxy` indicates the user is on a public web proxy server, which is similar to a web proxy but can be shared by multiple users. This may allow multiple users to appear as if they have the same IP address for instance.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum ProxyType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		none_detected = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		tor = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		vpn = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		web_proxy = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		public_proxy = 4,
 	}
 	
 	/// <summary>
@@ -36508,7 +35263,7 @@ namespace MyNS
 	/// Defines the response schema for `/sandbox/oauth/select_accounts`
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SandboxOauthSelectAccountsResponse
+	public class SandboxOauthSelectAccountsResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -37642,42 +36397,6 @@ namespace MyNS
 	}
 	
 	/// <summary>
-	/// The payment decision from the risk assessment.
-	///
-	///`APPROVE`: approve the transaction without requiring further actions from your customers. For example, use this field if you are placing a standard hold for all the approved transactions before making funds available to your customers. You should also use this field if you decide to accelerate the fund availability for your customers.
-	///
-	///`REVIEW`: the transaction requires manual review
-	///
-	///`REJECT`: reject the transaction
-	///
-	///`TAKE_OTHER_RISK_MEASURES`: for example, placing a longer hold on funds than those approved transactions or introducing customer frictions such as step-up verification/authentication
-	///
-	///`NOT_EVALUATED`: if only logging the Signal results without using them
-	///
-	///Possible values:  `APPROVE`, `REVIEW`, `REJECT`, `TAKE_OTHER_RISK_MEASURES`, `NOT_EVALUATED`
-	///
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum SignalDecisionOutcome
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		APPROVE = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		REVIEW = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		REJECT = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TAKE_OTHER_RISK_MEASURES = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NOT_EVALUATED = 4,
-	}
-	
-	/// <summary>
 	/// SignalDecisionReportRequest defines the request schema for `/signal/decision/report`
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -37734,7 +36453,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="decision_outcome")]
-		public ProcessorSignalDecisionReportRequestDecision_outcome Decision_outcome { get; set; }
+		public SignalDecisionOutcome Decision_outcome { get; set; }
 		
 		/// <summary>
 		/// `true` if the ACH transaction was initiated, `false` otherwise.
@@ -37765,7 +36484,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="payment_method")]
-		public ProcessorSignalDecisionReportRequestPayment_method Payment_method { get; set; }
+		public SignalPaymentMethod Payment_method { get; set; }
 		
 		/// <summary>
 		/// Your Plaid API `secret`. The `secret` is required and may be provided either in the `PLAID-SECRET` header or as part of a request body.
@@ -37960,47 +36679,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="warning_type")]
 		public string Warning_type { get; set; }
-	}
-	
-	/// <summary>
-	/// The payment method to complete the transaction after the risk assessment. It may be different from the default payment method.
-	///
-	///`SAME_DAY_ACH`: Same Day ACH by NACHA. The debit transaction is processed and settled on the same day
-	///
-	///`NEXT_DAY_ACH`: Next Day ACH settlement for debit transactions, offered by some payment processors
-	///
-	///`STANDARD_ACH`: standard ACH by NACHA
-	///
-	///`REAL_TIME_PAYMENTS`: real-time payments such as RTP and FedNow
-	///
-	///`DEBIT_CARD`: if the default payment is over debit card networks
-	///
-	///`MULTIPLE_PAYMENT_METHODS`: if there is no default debit rail or there are multiple payment methods
-	///
-	///Possible values: `SAME_DAY_ACH`, `NEXT_DAY_ACH`, `STANDARD_ACH`, `REAL_TIME_PAYMENTS`, `DEBIT_CARD`, `MULTIPLE_PAYMENT_METHODS`
-	///
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum SignalPaymentMethod
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SAME_DAY_ACH = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NEXT_DAY_ACH = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		STANDARD_ACH = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		REAL_TIME_PAYMENTS = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		DEBIT_CARD = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MULTIPLE_PAYMENT_METHODS = 5,
 	}
 	
 	/// <summary>
@@ -38786,79 +37464,6 @@ namespace MyNS
 	}
 	
 	/// <summary>
-	/// A value from a MISMO prescribed list that classifies identification numbers used by the Internal Revenue Service (IRS) in the administration of tax laws. A Social Security number (SSN) is issued by the SSA; all other taxpayer identification numbers are issued by the IRS.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TaxpayerIdentifierType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		IndividualTaxpayerIdentificationNumber = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SocialSecurityNumber = 1,
-	}
-	
-	/// <summary>
-	/// Commonly used term to describe the line item.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TotalCanonicalDescription
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BONUS = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		COMMISSION = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		OVERTIME = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="PAID TIME OFF")]
-		PAID_TIME_OFF = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="REGULAR PAY")]
-		REGULAR_PAY = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		VACATION = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="EMPLOYEE MEDICARE")]
-		EMPLOYEE_MEDICARE = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FICA = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="SOCIAL SECURITY EMPLOYEE TAX")]
-		SOCIAL_SECURITY_EMPLOYEE_TAX = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MEDICAL = 9,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		VISION = 10,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		DENTAL = 11,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="NET PAY")]
-		NET_PAY = 12,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TAXES = 13,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NOT_FOUND = 14,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		OTHER = 15,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 16,
-	}
-	
-	/// <summary>
 	/// A representation of a transaction
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -38961,7 +37566,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="transaction_code")]
-		public System.Nullable<TransactionTransaction_code> Transaction_code { get; set; }
+		public TransactionCode Transaction_code { get; set; }
 	}
 	
 	/// <summary>
@@ -39024,8 +37629,37 @@ namespace MyNS
 		other = 2,
 	}
 	
+	/// <summary>
+	/// An identifier classifying the transaction type.
+	///
+	///This field is only populated for European institutions. For institutions in the US and Canada, this field is set to `null`.
+	///
+	///`adjustment:` Bank adjustment
+	///
+	///`atm:` Cash deposit or withdrawal via an automated teller machine
+	///
+	///`bank charge:` Charge or fee levied by the institution
+	///
+	///`bill payment`: Payment of a bill
+	///
+	///`cash:` Cash deposit or withdrawal
+	///
+	///`cashback:` Cash withdrawal while making a debit card purchase
+	///
+	///`cheque:` Document ordering the payment of money to another person or organization
+	///
+	///`direct debit:` Automatic withdrawal of funds initiated by a third party at a regular interval
+	///
+	///`interest:` Interest earned or incurred
+	///
+	///`purchase:` Purchase made with a debit or credit card
+	///
+	///`standing order:` Payment instructed by the account holder to a third party at a regular interval
+	///
+	///`transfer:` Transfer of money between accounts
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransactionTransaction_code
+	public enum TransactionCode
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -39244,79 +37878,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		unresolved = 3,
-	}
-	
-	/// <summary>
-	/// An identifier classifying the transaction type.
-	///
-	///This field is only populated for European institutions. For institutions in the US and Canada, this field is set to `null`.
-	///
-	///`adjustment:` Bank adjustment
-	///
-	///`atm:` Cash deposit or withdrawal via an automated teller machine
-	///
-	///`bank charge:` Charge or fee levied by the institution
-	///
-	///`bill payment`: Payment of a bill
-	///
-	///`cash:` Cash deposit or withdrawal
-	///
-	///`cashback:` Cash withdrawal while making a debit card purchase
-	///
-	///`cheque:` Document ordering the payment of money to another person or organization
-	///
-	///`direct debit:` Automatic withdrawal of funds initiated by a third party at a regular interval
-	///
-	///`interest:` Interest earned or incurred
-	///
-	///`purchase:` Purchase made with a debit or credit card
-	///
-	///`standing order:` Payment instructed by the account holder to a third party at a regular interval
-	///
-	///`transfer:` Transfer of money between accounts
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransactionCode
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		adjustment = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		atm = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="bank charge")]
-		bank_charge = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="bill payment")]
-		bill_payment = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		cash = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		cashback = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		cheque = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="direct debit")]
-		direct_debit = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		interest = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		purchase = 9,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="standing order")]
-		standing_order = 10,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		transfer = 11,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 12,
 	}
 	
 	/// <summary>
@@ -40539,7 +39100,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="guarantee_decision")]
-		public System.Nullable<TransferGuarantee_decision> Guarantee_decision { get; set; }
+		public TransferAuthorizationGuaranteeDecision Guarantee_decision { get; set; }
 		
 		/// <summary>
 		/// The rationale for Plaid's decision to not guarantee a transfer. Will be `null` unless `guarantee_decision` is `NOT_GUARANTEED`.
@@ -40660,7 +39221,7 @@ namespace MyNS
 		///`null`: The transfer will never be swept (e.g. if the transfer is cancelled or returned before being swept)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sweep_status")]
-		public System.Nullable<TransferSweep_status> Sweep_status { get; set; }
+		public TransferSweepStatus Sweep_status { get; set; }
 		
 		/// <summary>
 		/// The type of transfer. This will be either `debit` or `credit`.  A `debit` indicates a transfer of money into the origination account; a `credit` indicates a transfer of money out of the origination account.
@@ -40711,8 +39272,11 @@ namespace MyNS
 		public System.DateOnly Settlement_date { get; set; }
 	}
 	
+	/// <summary>
+	/// Indicates whether the transfer is guaranteed by Plaid (Guarantee customers only). This field will contain either `GUARANTEED` or `NOT_GUARANTEED` indicating whether Plaid will guarantee the transfer. If the transfer is not guaranteed, additional information will be provided in the `guarantee_decision_rationale` field. Refer to the `code` field in `guarantee_decision_rationale` for details.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferGuarantee_decision
+	public enum TransferAuthorizationGuaranteeDecision
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -40789,7 +39353,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TransferMetadata
+	public class TransferMetadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -40900,8 +39464,17 @@ namespace MyNS
 		returned = 5,
 	}
 	
+	/// <summary>
+	/// The status of the sweep for the transfer.
+	///
+	///`unswept`: The transfer hasn't been swept yet.
+	///`swept`: The transfer was swept to the sweep account.
+	///`swept_settled`: Credits are available to be withdrawn or debits have been deducted from the customer’s business checking account.
+	///`return_swept`: The transfer was returned, funds were pulled back or pushed back to the sweep account.
+	///`null`: The transfer will never be swept (e.g. if the transfer is cancelled or returned before being swept)
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferSweep_status
+	public enum TransferSweepStatus
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -40962,7 +39535,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="guarantee_decision")]
-		public System.Nullable<TransferAuthorizationGuarantee_decision> Guarantee_decision { get; set; }
+		public TransferAuthorizationGuaranteeDecision Guarantee_decision { get; set; }
 		
 		/// <summary>
 		/// The rationale for Plaid's decision to not guarantee a transfer. Will be `null` unless `guarantee_decision` is `NOT_GUARANTEED`.
@@ -41027,20 +39600,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="description")]
 		public string Description { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferAuthorizationGuarantee_decision
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GUARANTEED = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NOT_GUARANTEED = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
 	}
 	
 	/// <summary>
@@ -41478,23 +40037,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		MIGRATED_ACCOUNT_ITEM = 7,
-	}
-	
-	/// <summary>
-	/// Indicates whether the transfer is guaranteed by Plaid (Guarantee customers only). This field will contain either `GUARANTEED` or `NOT_GUARANTEED` indicating whether Plaid will guarantee the transfer. If the transfer is not guaranteed, additional information will be provided in the `guarantee_decision_rationale` field. Refer to the `code` field in `guarantee_decision_rationale` for details.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferAuthorizationGuaranteeDecision
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GUARANTEED = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NOT_GUARANTEED = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
 	}
 	
 	/// <summary>
@@ -42167,7 +40709,7 @@ namespace MyNS
 		/// The type of transfer. This will be either `debit` or `credit`.  A `debit` indicates a transfer of money into your origination account; a `credit` indicates a transfer of money out of your origination account.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transfer_type")]
-		public System.Nullable<TransferEventListRequestTransfer_type> Transfer_type { get; set; }
+		public TransferEventListTransferType Transfer_type { get; set; }
 	}
 	
 	/// <summary>
@@ -42223,8 +40765,11 @@ namespace MyNS
 		return_swept = 8,
 	}
 	
+	/// <summary>
+	/// The type of transfer. This will be either `debit` or `credit`.  A `debit` indicates a transfer of money into your origination account; a `credit` indicates a transfer of money out of your origination account.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferEventListRequestTransfer_type
+	public enum TransferEventListTransferType
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -42258,23 +40803,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="transfer_events")]
 		public TransferEvent[] Transfer_events { get; set; }
-	}
-	
-	/// <summary>
-	/// The type of transfer. This will be either `debit` or `credit`.  A `debit` indicates a transfer of money into your origination account; a `credit` indicates a transfer of money out of your origination account.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferEventListTransferType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		debit = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		credit = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
 	}
 	
 	/// <summary>
@@ -42912,7 +41440,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="guarantee_decision")]
-		public System.Nullable<TransferIntentGetGuarantee_decision> Guarantee_decision { get; set; }
+		public TransferAuthorizationGuaranteeDecision Guarantee_decision { get; set; }
 		
 		/// <summary>
 		/// The rationale for Plaid's decision to not guarantee a transfer. Will be `null` unless `guarantee_decision` is `NOT_GUARANTEED`.
@@ -43037,20 +41565,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="error_type")]
 		public string Error_type { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferIntentGetGuarantee_decision
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GUARANTEED = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NOT_GUARANTEED = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 2,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -44623,35 +43137,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="sweeps")]
 		public TransferSweep[] Sweeps { get; set; }
-	}
-	
-	/// <summary>
-	/// The status of the sweep for the transfer.
-	///
-	///`unswept`: The transfer hasn't been swept yet.
-	///`swept`: The transfer was swept to the sweep account.
-	///`swept_settled`: Credits are available to be withdrawn or debits have been deducted from the customer’s business checking account.
-	///`return_swept`: The transfer was returned, funds were pulled back or pushed back to the sweep account.
-	///`null`: The transfer will never be swept (e.g. if the transfer is cancelled or returned before being swept)
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum TransferSweepStatus
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		unswept = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		swept = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		swept_settled = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		return_swept = 4,
 	}
 	
 	/// <summary>

@@ -832,7 +832,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class AppointmentNoShowModel
+	public class AppointmentNoShowModel : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

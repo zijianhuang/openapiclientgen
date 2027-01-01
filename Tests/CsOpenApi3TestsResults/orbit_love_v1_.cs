@@ -276,7 +276,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Custom_or_post_activity
+	public class Custom_or_post_activity : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

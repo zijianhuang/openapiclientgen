@@ -144,22 +144,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MalformedPolicyDocumentException
+	public class MalformedPolicyDocumentException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PackedPolicyTooLargeException
+	public class PackedPolicyTooLargeException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RegionDisabledException
+	public class RegionDisabledException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExpiredTokenException
+	public class ExpiredTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -199,12 +199,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IDPRejectedClaimException
+	public class IDPRejectedClaimException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidIdentityTokenException
+	public class InvalidIdentityTokenException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -238,7 +238,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IDPCommunicationErrorException
+	public class IDPCommunicationErrorException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -254,7 +254,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidAuthorizationMessageException
+	public class InvalidAuthorizationMessageException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

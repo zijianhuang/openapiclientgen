@@ -992,7 +992,7 @@ namespace MyNS
 	/// When custom mappings are configured on the resource, the result is included here.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomMappings
+	public class CustomMappings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1481,7 +1481,7 @@ namespace MyNS
 		/// Current status of the order.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public System.Nullable<LinkedEcommerceOrderStatus> Status { get; set; }
+		public EcommerceOrderStatus Status { get; set; }
 		
 		/// <summary>
 		/// The total amount of the order.
@@ -1490,8 +1490,11 @@ namespace MyNS
 		public string Total { get; set; }
 	}
 	
+	/// <summary>
+	/// Current status of the order.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum LinkedEcommerceOrderStatus
+	public enum EcommerceOrderStatus
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -1741,7 +1744,7 @@ namespace MyNS
 		/// Current status of the order.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public LinkedEcommerceOrderStatus Status { get; set; }
+		public EcommerceOrderStatus Status { get; set; }
 		
 		/// <summary>
 		/// Sub-total amount, normally before tax.
@@ -2019,29 +2022,6 @@ namespace MyNS
 		public string Url { get; set; }
 	}
 	
-	/// <summary>
-	/// Current status of the order.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EcommerceOrderStatus
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		active = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		completed = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		cancelled = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		archived = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		unknown = 4,
-	}
-	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class EcommerceOrdersFilter
 	{
@@ -2129,7 +2109,7 @@ namespace MyNS
 		/// The current status of the product (active or archived).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public EcommerceCustomerStatus Status { get; set; }
+		public System.Nullable<EcommerceProductStatus> Status { get; set; }
 		
 		/// <summary>
 		/// An array of tags for the product, used for organization and searching.
@@ -2208,6 +2188,17 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="values")]
 		public string[] Values { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum EcommerceProductStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		active = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		archived = 1,
 	}
 	
 	public class EcommerceProductVariants

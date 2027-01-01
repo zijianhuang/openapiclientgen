@@ -285,10 +285,33 @@ namespace MyNS
 		public string Address { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="chain")]
-		public BreadcrumbsAPIModelsNodeNodeRequestChain Chain { get; set; }
+		public System.Nullable<BreadcrumbsAPIModelsSanctionSanctionedResponseChain> Chain { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="isSanctioned")]
 		public System.Nullable<System.Boolean> IsSanctioned { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum BreadcrumbsAPIModelsSanctionSanctionedResponseChain
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ETH = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BTC = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MATIC = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RON = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SOL = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TRX = 5,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

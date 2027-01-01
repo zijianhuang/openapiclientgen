@@ -1747,7 +1747,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Ibl
+	public class Ibl : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

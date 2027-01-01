@@ -12474,8 +12474,8 @@ namespace MyNS
 		/// <returns>Activities for a project</returns>
 		public async Task<ActivityModel[]> Activities_GetActivitiesAsync(
 					string pageToken, 
-					int rowCount, 
-					bool closed, 
+					string rowCount, 
+					string closed, 
 					ActivityCategory[] activityCategories, 
 					string[] customerGuids, 
 					bool includeTasksWithNoCustomer, 
@@ -12486,16 +12486,16 @@ namespace MyNS
 					string[] userGuids, 
 					bool includeAsMember, 
 					string[] userKeywordGuids, 
-					System.DateTimeOffset startDateTime, 
-					System.DateTimeOffset endDateTime, 
+					string startDateTime, 
+					string endDateTime, 
 					string[] projectTaskStatusGuids, 
 					string[] phaseGuids, 
 					bool includeSubPhases, 
 					string[] contactGuids, 
-					bool hasDuration, 
-					bool hasHours, 
-					bool isUnassigned, 
-					System.DateTimeOffset changedSince, 
+					string hasDuration, 
+					string hasHours, 
+					string isUnassigned, 
+					string changedSince, 
 					bool useStrictStartAndEndDateTime, 
 					string[] activityTypeGuids, 
 					ActivityModelRecurrenceType recurrenceType, 
@@ -12809,7 +12809,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get activity types that have been added or changed after this date time (greater or equal).</param>
 		/// <param name="category">Optional: Category or multiple categories of activity types to search for. Default all.</param>
-		public async Task<ActivityTypeModel[]> ActivityTypes_GetActivityTypesAsync(bool active, string pageToken, int rowCount, System.DateTimeOffset changedSince, ActivityCategory[] category, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ActivityTypeModel[]> ActivityTypes_GetActivityTypesAsync(string active, string pageToken, string rowCount, string changedSince, ActivityCategory[] category, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activitytypes?active="+active+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", category.Select(z => $"category={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -12952,7 +12952,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="changedSince">Optional: Get addresses that have been added or changed after this date time (greater or equal).</param>
-		public async Task<AddressModel[]> Addresses_GetAddressesAsync(int firstRow, int rowCount, bool calculateRowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AddressModel[]> Addresses_GetAddressesAsync(string firstRow, string rowCount, bool calculateRowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/addresses?firstRow="+firstRow+"&rowCount="+rowCount+"&calculateRowCount="+calculateRowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13072,7 +13072,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=BankName&sortings[0].value=Desc &sortings[1].key=BusinessUnitName&sortings[1].value=Asc".</param>
 		/// <returns>Bank accounts.</returns>
-		public async Task<BankAccountOutputModel[]> BankAccounts_GetBankAccountsAsync(string companyGuid, string businessUnitGuid, bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BankAccountOutputModel[]> BankAccounts_GetBankAccountsAsync(string companyGuid, string businessUnitGuid, string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bankaccounts?companyGuid=" + (companyGuid==null? "" : System.Uri.EscapeDataString(companyGuid))+"&businessUnitGuid=" + (businessUnitGuid==null? "" : System.Uri.EscapeDataString(businessUnitGuid))+"&active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13136,7 +13136,7 @@ namespace MyNS
 		/// <param name="code">Optional: Code of the business unit.</param>
 		/// <param name="name">Optional: Name of the business unit.</param>
 		/// <returns>All the BusinessUnits</returns>
-		public async Task<BusinessUnitModel[]> BusinessUnits_GetBusinessUnitsAsync(bool active, string companyGuid, string companyCountryGuid, int firstRow, int rowCount, string textToSearch, System.DateTimeOffset changedSince, string code, string name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BusinessUnitModel[]> BusinessUnits_GetBusinessUnitsAsync(string active, string companyGuid, string companyCountryGuid, string firstRow, string rowCount, string textToSearch, string changedSince, string code, string name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/businessunits?active="+active+"&companyGuid=" + (companyGuid==null? "" : System.Uri.EscapeDataString(companyGuid))+"&companyCountryGuid=" + (companyCountryGuid==null? "" : System.Uri.EscapeDataString(companyCountryGuid))+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&code=" + (code==null? "" : System.Uri.EscapeDataString(code))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13228,7 +13228,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc".</param>
 		/// <returns>Projects.</returns>
-		public async Task<CommunicationTypeModel[]> CommunicationTypes_GetCommunicationTypesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommunicationTypeModel[]> CommunicationTypes_GetCommunicationTypesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/communicationtypes?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13371,7 +13371,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from contact communication value.</param>
 		/// <param name="changedSince">Optional: Get contact communications that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>All the contact communications.</returns>
-		public async Task<ContactCommunicationModel[]> ContactCommunications_GetCommunicationsAsync(bool active, int firstRow, int rowCount, string textToSearch, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ContactCommunicationModel[]> ContactCommunications_GetCommunicationsAsync(string active, string firstRow, string rowCount, string textToSearch, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactcommunications?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13517,7 +13517,7 @@ namespace MyNS
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=FirstName&sortings[0].value=Desc &sortings[1].key=LastName&sortings[1].value=Asc".</param>
 		/// <param name="changedSince">Optional: Get contact persons that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>List of contacts for a customer.</returns>
-		public async Task<ContactModel[]> Contacts_GetContactsAsync(bool active, int firstRow, int rowCount, string textToSearch, KeyValuePairOfStringAndObject[] searchCriterias, KeyValuePairOfStringAndSortDirection[] sortings, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ContactModel[]> Contacts_GetContactsAsync(string active, string firstRow, string rowCount, string textToSearch, KeyValuePairOfStringAndObject[] searchCriterias, KeyValuePairOfStringAndSortDirection[] sortings, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactpersons?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&"+string.Join("&", searchCriterias.Select(z => $"searchCriterias={z}"))+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13688,7 +13688,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from contact role name.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <returns>All the contact roles.</returns>
-		public async Task<ContactRoleModel[]> ContactRoles_GetContactRolesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ContactRoleModel[]> ContactRoles_GetContactRolesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactroles?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13830,7 +13830,7 @@ namespace MyNS
 		/// <param name="contactGuid">Whose communications are requested.</param>
 		/// <param name="active">If not given, return all contact communications, if given as true return only active contact communications, if given as false returns only inactive contact communications.</param>
 		/// <returns>All the contact communications.</returns>
-		public async Task<ContactCommunicationModel[]> ContactCommunications_GetCommunications2Async(string contactGuid, bool active, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ContactCommunicationModel[]> ContactCommunications_GetCommunications2Async(string contactGuid, string active, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contacts/"+ (contactGuid==null? "" : System.Uri.EscapeDataString(contactGuid))+"/contactcommunications&active="+active;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13860,7 +13860,7 @@ namespace MyNS
 		/// <param name="active">If not given, return all Keywords, if given as true return only active Keywords, if given as false returns only inactive Keywords.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Keyword&sortings[0].value=Desc".</param>
 		/// <returns>Keywords.</returns>
-		public async Task<KeywordModel[]> Keywords_GetContactKeywordsAsync(string contactGuid, bool active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<KeywordModel[]> Keywords_GetContactKeywordsAsync(string contactGuid, string active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contacts/"+ (contactGuid==null? "" : System.Uri.EscapeDataString(contactGuid))+"/keywords&active="+active+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13937,7 +13937,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc &sortings[1].key=Identifier&sortings[1].value=Asc".</param>
 		/// <returns>All the cost accounts.</returns>
-		public async Task<CostAccountModel[]> CostAccounts_GetCostAccountsAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CostAccountModel[]> CostAccounts_GetCostAccountsAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/costaccounts?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14085,7 +14085,7 @@ namespace MyNS
 		/// <param name="identifier">Optional: Identifier of the cost center.</param>
 		/// <param name="name">Optional: Name of the cost center.</param>
 		/// <returns>All the cost centers.</returns>
-		public async Task<CostCenterModel[]> CostCenters_GetCostCentersAsync(bool active, int firstRow, int rowCount, string textToSearch, System.DateTimeOffset changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, string identifier, string name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CostCenterModel[]> CostCenters_GetCostCentersAsync(string active, string firstRow, string rowCount, string textToSearch, string changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, string identifier, string name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/costcenters?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"))+"&identifier=" + (identifier==null? "" : System.Uri.EscapeDataString(identifier))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14230,7 +14230,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc". Using additional sorting fields "CreatedDate" and / or "LastUpdatedDate" as keys sort currencies without a timestamp provided when sorting with other date fields.</param>
 		/// <returns>All the Currencies</returns>
-		public async Task<CurrencyOutputModel[]> Currencies_GetCurrenciesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CurrencyOutputModel[]> Currencies_GetCurrenciesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/currencies?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14405,7 +14405,7 @@ namespace MyNS
 		/// <param name="parentMarketSegmentGuid">Optional: Fetches all children of a parent based on parent market segment guid.</param>
 		/// <param name="includeParentLevel">Optional: Returns only child segments when false. Has no effect if parentMarketSegmentGuid parameter is defined. Default = true.</param>
 		/// <returns>List of Customer Market Segments.</returns>
-		public async Task<CustomerMarketSegmentModel[]> CustomerMarketSegments_GetAllCustomerMarketSegmentsAsync(int firstRow, int rowCount, string textToSearch, string parentMarketSegmentGuid, bool includeParentLevel, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomerMarketSegmentModel[]> CustomerMarketSegments_GetAllCustomerMarketSegmentsAsync(string firstRow, string rowCount, string textToSearch, string parentMarketSegmentGuid, bool includeParentLevel, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customermarketsegments?firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&parentMarketSegmentGuid=" + (parentMarketSegmentGuid==null? "" : System.Uri.EscapeDataString(parentMarketSegmentGuid))+"&includeParentLevel="+includeParentLevel;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14521,7 +14521,7 @@ namespace MyNS
 		/// <param name="emailAddresses">Optional: Get customers where email address matches to any provided email address</param>
 		/// <param name="customerNames">Optional: Get customers where customer name matches to any provided customer name</param>
 		/// <returns>All the customers</returns>
-		public async Task<CustomerModel[]> Customers_GetCustomersAsync(string pageToken, int rowCount, bool isActive, string[] customerOwnerGuids, bool isInternal, int[] numbers, System.DateTimeOffset changedSince, string[] emailAddresses, string[] customerNames, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomerModel[]> Customers_GetCustomersAsync(string pageToken, string rowCount, string isActive, string[] customerOwnerGuids, string isInternal, int[] numbers, string changedSince, string[] emailAddresses, string[] customerNames, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isActive="+isActive+"&"+string.Join("&", customerOwnerGuids.Select(z => $"customerOwnerGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&isInternal="+isInternal+"&"+string.Join("&", numbers.Select(z => $"numbers={z}"))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", emailAddresses.Select(z => $"emailAddresses={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", customerNames.Select(z => $"customerNames={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14581,7 +14581,7 @@ namespace MyNS
 		/// <param name="isInUse">Optional: Is the customer property used in any custom property usage.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc&sortings[1].key=Number&sortings[1].value=Asc".</param>
-		public async Task<CustomPropertyModel[]> CustomerCustomProperties_GetCustomerCustomPropertiesAsync(int firstRow, int rowCount, bool active, string textToSearch, bool isInUse, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomPropertyModel[]> CustomerCustomProperties_GetCustomerCustomPropertiesAsync(string firstRow, string rowCount, string active, string textToSearch, string isInUse, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customproperties?firstRow="+firstRow+"&rowCount="+rowCount+"&active="+active+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&isInUse="+isInUse+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14750,7 +14750,7 @@ namespace MyNS
 		/// <param name="isActive">Optional: Get only active or inactive selection items.</param>
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="changedSince">Optional: Get custom property selection items that have been added or changed after this date time (greater or equal).</param>
-		public async Task<CustomerCustomPropertySelectionItemOutputModel[]> CustomerCustomPropertySelectionItems_GetCustomerCustomPropertySelectionItemsAsync(string customPropertyGuid, int rowCount, bool isActive, string pageToken, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomerCustomPropertySelectionItemOutputModel[]> CustomerCustomPropertySelectionItems_GetCustomerCustomPropertySelectionItemsAsync(string customPropertyGuid, string rowCount, string isActive, string pageToken, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customproperties/"+ (customPropertyGuid==null? "" : System.Uri.EscapeDataString(customPropertyGuid))+"/customercustompropertyselectionitems&rowCount="+rowCount+"&isActive="+isActive+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14976,7 +14976,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <returns>Addresses for the customer</returns>
-		public async Task<AddressModel[]> Addresses_GetCustomerAddressesAsync(string customerGuid, int firstRow, int rowCount, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AddressModel[]> Addresses_GetCustomerAddressesAsync(string customerGuid, string firstRow, string rowCount, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (customerGuid==null? "" : System.Uri.EscapeDataString(customerGuid))+"/addresses&firstRow="+firstRow+"&rowCount="+rowCount+"&calculateRowCount="+calculateRowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15036,7 +15036,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="textToSearch">Optional: Text to search from contact person's name or communication method (i.e. phone number or email address).</param>
 		/// <returns>List of contacts for a customer.</returns>
-		public async Task<ContactModel[]> Contacts_GetCustomerContactsAsync(string customerGuid, bool active, int firstRow, int rowCount, string textToSearch, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ContactModel[]> Contacts_GetCustomerContactsAsync(string customerGuid, string active, string firstRow, string rowCount, string textToSearch, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (customerGuid==null? "" : System.Uri.EscapeDataString(customerGuid))+"/contactpersons&active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15095,7 +15095,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="includeMarketSegmentsFromRegistry">Optional: Return also the markets segments that are not in use for the customer.</param>
 		/// <returns>List of Customer Market Segments.</returns>
-		public async Task<CustomerMarketSegmentModel[]> CustomerMarketSegments_GetCustomerMarketSegmentsAsync(string customerGuid, int firstRow, int rowCount, bool includeMarketSegmentsFromRegistry, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomerMarketSegmentModel[]> CustomerMarketSegments_GetCustomerMarketSegmentsAsync(string customerGuid, string firstRow, string rowCount, bool includeMarketSegmentsFromRegistry, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (customerGuid==null? "" : System.Uri.EscapeDataString(customerGuid))+"/customermarketsegments&firstRow="+firstRow+"&rowCount="+rowCount+"&includeMarketSegmentsFromRegistry="+includeMarketSegmentsFromRegistry;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15126,7 +15126,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get sales notes that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>List of sales notes for a customer.</returns>
-		public async Task<CustomerSalesNoteOutputModel[]> SalesNotes_GetCustomerSalesNotesAsync(string customerGuid, string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomerSalesNoteOutputModel[]> SalesNotes_GetCustomerSalesNotesAsync(string customerGuid, string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (customerGuid==null? "" : System.Uri.EscapeDataString(customerGuid))+"/customersalesnotes&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15159,7 +15159,7 @@ namespace MyNS
 		/// <param name="target">List of target for which to get the values.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc&sortings[1].key=Number&sortings[1].value=Asc".</param>
-		public async Task<CustomerCustomValueModel[]> CustomerCustomValues_GetCustomerCustomValuesAsync(string customerGuid, int firstRow, int rowCount, bool active, string[] target, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomerCustomValueModel[]> CustomerCustomValues_GetCustomerCustomValuesAsync(string customerGuid, string firstRow, string rowCount, string active, string[] target, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (customerGuid==null? "" : System.Uri.EscapeDataString(customerGuid))+"/customvalues&firstRow="+firstRow+"&rowCount="+rowCount+"&active="+active+"&"+string.Join("&", target.Select(z => $"target={System.Uri.EscapeDataString(z.ToString())}"))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15192,8 +15192,8 @@ namespace MyNS
 		public async Task<ProjectOutputModel[]> Projects_GetCustomerProjectsAsync(
 					string customerGuid, 
 					string pageToken, 
-					int rowCount, 
-					bool isBillable, 
+					string rowCount, 
+					string isBillable, 
 					string[] currencyGuids, 
 					string[] projectGuids, 
 					string[] projectKeywordGuids, 
@@ -15201,13 +15201,13 @@ namespace MyNS
 					string[] salesPersonGuids, 
 					string[] projectOwnerGuids, 
 					string[] businessUnitGuids, 
-					double minimumBillableAmount, 
+					string minimumBillableAmount, 
 					string[] customerOwnerGuids, 
-					System.DateTimeOffset invoiceableDate, 
+					string invoiceableDate, 
 					string[] marketSegmentationGuids, 
 					string[] salesStatusTypeGuids, 
-					bool isClosed, 
-					bool hasRecurringFees, 
+					string isClosed, 
+					string hasRecurringFees, 
 					string[] companyCurrencyGuids, 
 					string[] projectMemberUserGuids, 
 					int[] numbers, 
@@ -15242,7 +15242,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get sales notes that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>List of sales notes for a customer.</returns>
-		public async Task<SalesNoteOutputModel[]> SalesNotes_GetAllCustomerSalesNotesAsync(string customerGuid, string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SalesNoteOutputModel[]> SalesNotes_GetAllCustomerSalesNotesAsync(string customerGuid, string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (customerGuid==null? "" : System.Uri.EscapeDataString(customerGuid))+"/salesnotes&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15470,7 +15470,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch.</param>
 		/// <param name="isUserActive">Optional: Is the user active. Default nothing = all.</param>
 		/// <returns>All the phase members</returns>
-		public async Task<DeletedPhaseMemberOutputModel[]> PhaseMembers_GetAllDeletedPhaseMembersAsync(System.DateTimeOffset deletedSince, string pageToken, int rowCount, bool isUserActive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DeletedPhaseMemberOutputModel[]> PhaseMembers_GetAllDeletedPhaseMembersAsync(string deletedSince, string pageToken, string rowCount, string isUserActive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/deletedphasemembers?deletedSince=" + deletedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isUserActive="+isUserActive;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15500,7 +15500,7 @@ namespace MyNS
 		/// <param name="projectGuids">Optional: ID of the project for the deleted project fees to be fetched. If not provided, returns for all projects. Default all.</param>
 		/// <param name="userGuids">Optional: ID of the user. If not provided, returns for all users. Default all.</param>
 		/// <param name="deletedSince">Optional: Get project fees that have been deleted after this date time (greater or equal).</param>
-		public async Task<DeletedProjectFeeModel[]> ProjectFees_GetDeletedProjectFeesAsync(string pageToken, int rowCount, string[] projectGuids, string[] userGuids, System.DateTimeOffset deletedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DeletedProjectFeeModel[]> ProjectFees_GetDeletedProjectFeesAsync(string pageToken, string rowCount, string[] projectGuids, string[] userGuids, string deletedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/deletedprojectfees?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&"+string.Join("&", projectGuids.Select(z => $"projectGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", userGuids.Select(z => $"userGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&deletedSince=" + deletedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15531,7 +15531,7 @@ namespace MyNS
 		/// <param name="projectGuid">Optional: ID of the project for the deleted project travel expenses to be fetched. If not provided, returns for all projects. Default all.</param>
 		/// <param name="userGuid">Optional: ID of the user. If not provided, returns for all users. Default all.</param>
 		/// <param name="deletedSince">Optional: Get project travel expenses that have been deleted after this date time (greater or equal).</param>
-		public async Task<DeletedProjectTravelExpenseModel[]> ProjectTravelExpenses_GetDeletedProjectTravelExpensesAsync(string pageToken, int rowCount, string[] projectGuid, string[] userGuid, System.DateTimeOffset deletedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DeletedProjectTravelExpenseModel[]> ProjectTravelExpenses_GetDeletedProjectTravelExpensesAsync(string pageToken, string rowCount, string[] projectGuid, string[] userGuid, string deletedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/deletedprojecttravelexpenses?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&"+string.Join("&", projectGuid.Select(z => $"projectGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", userGuid.Select(z => $"userGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&deletedSince=" + deletedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15562,7 +15562,7 @@ namespace MyNS
 		/// <param name="projectGuids">Optional: ID of the project for the deleted work hours to be fetched. If not provided, returns for all projects. Default all.</param>
 		/// <param name="userGuids">Optional: ID of the user. If not provided, returns for all users. Default all.</param>
 		/// <param name="deletedSince">Optional: Get work hours that have been deleted after this date time (greater or equal).</param>
-		public async Task<DeletedWorkHourModel[]> WorkHours_GetDeletedWorkHoursAsync(string pageToken, int rowCount, string[] projectGuids, string[] userGuids, System.DateTimeOffset deletedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DeletedWorkHourModel[]> WorkHours_GetDeletedWorkHoursAsync(string pageToken, string rowCount, string[] projectGuids, string[] userGuids, string deletedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/deletedworkhours?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&"+string.Join("&", projectGuids.Select(z => $"projectGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", userGuids.Select(z => $"userGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&deletedSince=" + deletedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15592,7 +15592,7 @@ namespace MyNS
 		/// <param name="active">If not given, return all Keywords, if given as true return only active Keywords, if given as false returns only inactive Keywords.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Keyword&sortings[0].value=Desc".</param>
 		/// <returns>Keywords.</returns>
-		public async Task<FileKeywordModel[]> Keywords_GetFileKeywordsAsync(string fileGuid, bool active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<FileKeywordModel[]> Keywords_GetFileKeywordsAsync(string fileGuid, string active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/files/"+ (fileGuid==null? "" : System.Uri.EscapeDataString(fileGuid))+"/keywords&active="+active+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15723,7 +15723,7 @@ namespace MyNS
 		/// <param name="changedSince">Optional: Get flat rates that have been added or changed after this date time (greater or equal).</param>
 		/// <param name="invoiceGuid">Optional: Get flat rates by invoice guid. Default all.</param>
 		/// <returns>All the flat rates</returns>
-		public async Task<FlatRateOutputModel[]> FlatRates_GetAllFlatRatesAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, string invoiceGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<FlatRateOutputModel[]> FlatRates_GetAllFlatRatesAsync(string pageToken, string rowCount, string changedSince, string invoiceGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flatrates?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&invoiceGuid=" + (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15979,7 +15979,7 @@ namespace MyNS
 		// </param>
 		/// <param name="countryGuid">Optional: Holidays for this country only. Default local.</param>
 		/// <returns>List of holidays. </returns>
-		public async Task<HolidayModel[]> Holidays_GetHolidaysAsync(int year, string countryGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<HolidayModel[]> Holidays_GetHolidaysAsync(string year, string countryGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/holidays?year="+year+"&countryGuid=" + (countryGuid==null? "" : System.Uri.EscapeDataString(countryGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16041,7 +16041,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from industry name.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <returns>All the industries.</returns>
-		public async Task<IndustryModel[]> Industries_GetIndustriesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<IndustryModel[]> Industries_GetIndustriesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/industries?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16238,7 +16238,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get invoice rows that have been added or changed after this date time (greater or equal).</param>
-		public async Task<InvoiceRowOutputModel[]> InvoiceRows_GetInvoiceRowsAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<InvoiceRowOutputModel[]> InvoiceRows_GetInvoiceRowsAsync(string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16355,7 +16355,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: Number of rows to fetch.</param>
 		/// <param name="productType">Optional: ProjectFee's product type. if given, it filters the projectFees by the given type. FixedFees (Own work), Materials (Products), Subcontracting</param>
 		/// <returns>ProjectFees</returns>
-		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetInvoiceRowProjectFeesAsync(string invoiceRowGuid, string pageToken, int rowCount, ProductOutputModelType productType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetInvoiceRowProjectFeesAsync(string invoiceRowGuid, string pageToken, string rowCount, ProductOutputModelType productType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows/"+ (invoiceRowGuid==null? "" : System.Uri.EscapeDataString(invoiceRowGuid))+"/projectfees&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&productType=" + productType;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16386,7 +16386,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="expenseClass">Optional: Class of the expense. Mileage, DailyAllowance or OtherTravelExpense</param>
 		/// <returns>ProjectTravelExpenseOutputModel</returns>
-		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetInvoiceRowProjectTravelExpensesAsync(string invoiceRowGuid, string pageToken, int rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetInvoiceRowProjectTravelExpensesAsync(string invoiceRowGuid, string pageToken, string rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows/"+ (invoiceRowGuid==null? "" : System.Uri.EscapeDataString(invoiceRowGuid))+"/projecttravelexpenses&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&expenseClass=" + expenseClass;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16416,7 +16416,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: Number of rows to fetch</param>
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <returns>ReimbursedProjectFee</returns>
-		public async Task<ReimbursedProjectFeeOutputModel[]> ReimbursedProjectFees_GetInvoiceRowReimbursedProjectFeesAsync(string invoiceRowGuid, int rowCount, string pageToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ReimbursedProjectFeeOutputModel[]> ReimbursedProjectFees_GetInvoiceRowReimbursedProjectFeesAsync(string invoiceRowGuid, string rowCount, string pageToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows/"+ (invoiceRowGuid==null? "" : System.Uri.EscapeDataString(invoiceRowGuid))+"/reimbursedprojectfees&rowCount="+rowCount+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16449,7 +16449,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional. If true, calculates the total count of project fees. Default false.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc&sortings[1].key=Number&sortings[1].value=Asc".</param>
 		/// <returns>ReimbursedProjectTravelExpenses.</returns>
-		public async Task<ReimbursedProjectTravelExpenseOutputModel[]> ReimbursedProjectTravelExpenses_GetInvoiceRowProjectTravelExpensesAsync(string invoiceRowGuid, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ReimbursedProjectTravelExpenseOutputModel[]> ReimbursedProjectTravelExpenses_GetInvoiceRowProjectTravelExpensesAsync(string invoiceRowGuid, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows/"+ (invoiceRowGuid==null? "" : System.Uri.EscapeDataString(invoiceRowGuid))+"/reimbursedprojecttravelexpenses&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16482,7 +16482,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=DueDate&sortings[0].value=Asc&sortings[1].key=TotalIncludingTax&sortings[1].value=Desc".</param>
 		/// <returns>ReimbursedWorkHour.</returns>
-		public async Task<ReimbursedWorkHourOutputModel[]> ReimbursedWorkHours_GetInvoiceRowReimbursedWorkHoursAsync(string invoiceRowGuid, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ReimbursedWorkHourOutputModel[]> ReimbursedWorkHours_GetInvoiceRowReimbursedWorkHoursAsync(string invoiceRowGuid, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows/"+ (invoiceRowGuid==null? "" : System.Uri.EscapeDataString(invoiceRowGuid))+"/reimbursedworkhours&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16512,7 +16512,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>WorkHours</returns>
-		public async Task<WorkHourOutputModel[]> WorkHours_GetInvoiceRowWorkHoursAsync(string invoiceRowGuid, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkHourOutputModel[]> WorkHours_GetInvoiceRowWorkHoursAsync(string invoiceRowGuid, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows/"+ (invoiceRowGuid==null? "" : System.Uri.EscapeDataString(invoiceRowGuid))+"/workhours&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16557,21 +16557,21 @@ namespace MyNS
 		/// <param name="createdByUserGuids">Optional: ID of the user who created the invoice. If not provided, returns for all users.</param>
 		/// <returns>List of Invoices </returns>
 		public async Task<InvoiceOutputModel[]> Invoices_GetInvoicesAsync(
-					int rowCount, 
+					string rowCount, 
 					string pageToken, 
-					System.DateTimeOffset paymentDateStart, 
+					string paymentDateStart, 
 					string[] invoiceStatusGuids, 
 					string[] projectGuids, 
 					string[] projectOwnerGuids, 
 					string[] projectBusinessUnitGuids, 
 					string[] customerGuids, 
-					System.DateTimeOffset startDate, 
-					System.DateTimeOffset endDate, 
-					double minimumTotalExcludingTax, 
-					double maximumTotalExcludingTax, 
+					string startDate, 
+					string endDate, 
+					string minimumTotalExcludingTax, 
+					string maximumTotalExcludingTax, 
 					string[] referenceNumbers, 
 					int[] numbers, 
-					System.DateTimeOffset changedSince, 
+					string changedSince, 
 					string[] salesPersonGuids, 
 					string[] createdByUserGuids, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -16769,7 +16769,7 @@ namespace MyNS
 		/// <param name="firstRow">Optional: first row to fetch. Default 0 = first row.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch.</param>
 		/// <returns>InvoiceFile.</returns>
-		public async Task<InvoiceFileModel[]> Files_GetInvoiceFilesAsync(string invoiceGuid, int firstRow, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<InvoiceFileModel[]> Files_GetInvoiceFilesAsync(string invoiceGuid, string firstRow, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/files&firstRow="+firstRow+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16824,7 +16824,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="rowType">Optional: Type of the row. Either Hours or ProjectFees, Default all.</param>
 		/// <returns>List of Invoice rows </returns>
-		public async Task<InvoiceRowOutputModel[]> InvoiceRows_GetInvoiceRowsForInvoiceAsync(string invoiceGuid, string pageToken, int rowCount, InvoiceRowOutputModelRowType rowType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<InvoiceRowOutputModel[]> InvoiceRows_GetInvoiceRowsForInvoiceAsync(string invoiceGuid, string pageToken, string rowCount, InvoiceRowOutputModelRowType rowType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/invoicerows&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&rowType=" + rowType;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16883,7 +16883,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: Number of rows to fetch.</param>
 		/// <param name="productType">Optional: ProjectFee's product type. if given, it filters the projectFees by the given type. FixedFees (Own work), Materials (Products), Subcontracting</param>
 		/// <returns>ProjectFees</returns>
-		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetInvoiceProjectFeesAsync(string invoiceGuid, string pageToken, int rowCount, ProductOutputModelType productType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetInvoiceProjectFeesAsync(string invoiceGuid, string pageToken, string rowCount, ProductOutputModelType productType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/projectfees&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&productType=" + productType;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16914,7 +16914,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="expenseClass">Optional: Class of the expense. Mileage, DailyAllowance or OtherTravelExpense</param>
 		/// <returns>ProjectTravelExpenseOutputModel</returns>
-		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetInvoiceProjectTravelExpensesAsync(string invoiceGuid, string pageToken, int rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetInvoiceProjectTravelExpensesAsync(string invoiceGuid, string pageToken, string rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/projecttravelexpenses&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&expenseClass=" + expenseClass;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16944,7 +16944,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: Number of rows to fetch</param>
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <returns>ReimbursedProjectFee</returns>
-		public async Task<ReimbursedProjectFeeOutputModel[]> ReimbursedProjectFees_GetInvoiceReimbursedProjectFeesAsync(string invoiceGuid, int rowCount, string pageToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ReimbursedProjectFeeOutputModel[]> ReimbursedProjectFees_GetInvoiceReimbursedProjectFeesAsync(string invoiceGuid, string rowCount, string pageToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/reimbursedprojectfees&rowCount="+rowCount+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16977,7 +16977,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional. If true, calculates the total count of project fees. Default false.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc&sortings[1].key=Number&sortings[1].value=Asc".</param>
 		/// <returns>ReimbursedProjectTravelExpenses.</returns>
-		public async Task<ReimbursedProjectTravelExpenseOutputModel[]> ReimbursedProjectTravelExpenses_GetInvoiceProjectTravelExpensesAsync(string invoiceGuid, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ReimbursedProjectTravelExpenseOutputModel[]> ReimbursedProjectTravelExpenses_GetInvoiceProjectTravelExpensesAsync(string invoiceGuid, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/reimbursedprojecttravelexpenses&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17010,7 +17010,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=DueDate&sortings[0].value=Asc&sortings[1].key=TotalIncludingTax&sortings[1].value=Desc".</param>
 		/// <returns>ReimbursedWorkHour.</returns>
-		public async Task<ReimbursedWorkHourOutputModel[]> ReimbursedWorkHours_GetInvoiceReimbursedWorkHoursAsync(string invoiceGuid, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ReimbursedWorkHourOutputModel[]> ReimbursedWorkHours_GetInvoiceReimbursedWorkHoursAsync(string invoiceGuid, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/reimbursedworkhours&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17041,7 +17041,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: Number of rows to fetch.</param>
 		/// <param name="isBillable">Optional: Filter the project fees. If true/false, only the billable/non-billable ones are returned. If null, all are returned. Default is null.</param>
 		/// <returns>ProjectFees</returns>
-		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetUninvoicedProjectFeesForInvoiceAsync(string invoiceGuid, string pageToken, int rowCount, bool isBillable, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetUninvoicedProjectFeesForInvoiceAsync(string invoiceGuid, string pageToken, string rowCount, string isBillable, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/uninvoicedprojectfees&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isBillable="+isBillable;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17073,7 +17073,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="expenseClass">Optional: Class of the expense. Mileage, DailyAllowance or OtherTravelExpense</param>
 		/// <returns>ProjectTravelExpenseOutputModel</returns>
-		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetUninvoicedProjectTravelExpensesForInvoiceAsync(string invoiceGuid, bool isBillable, string pageToken, int rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetUninvoicedProjectTravelExpensesForInvoiceAsync(string invoiceGuid, string isBillable, string pageToken, string rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/uninvoicedprojecttravelexpenses&isBillable="+isBillable+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&expenseClass=" + expenseClass;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17104,7 +17104,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>WorkHours</returns>
-		public async Task<WorkHourOutputModel[]> WorkHours_GetUninvoicedWorkHoursForInvoiceAsync(string invoiceGuid, bool isBillable, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkHourOutputModel[]> WorkHours_GetUninvoicedWorkHoursForInvoiceAsync(string invoiceGuid, string isBillable, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/uninvoicedworkhours&isBillable="+isBillable+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17134,7 +17134,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>WorkHours</returns>
-		public async Task<WorkHourOutputModel[]> WorkHours_GetInvoiceWorkHoursAsync(string invoiceGuid, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkHourOutputModel[]> WorkHours_GetInvoiceWorkHoursAsync(string invoiceGuid, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/workhours&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17197,7 +17197,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from invoice status name.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc".</param>
-		public async Task<InvoiceStatusModel[]> InvoiceStatuses_GetInvoiceStatusesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<InvoiceStatusModel[]> InvoiceStatuses_GetInvoiceStatusesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicestatuses?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17360,7 +17360,7 @@ namespace MyNS
 		/// InvoiceTemplates_GetInvoiceTemplates v1/invoicetemplates
 		/// </summary>
 		/// <returns>InvoiceTemplatesModel.</returns>
-		public async Task<InvoiceTemplateModel[]> InvoiceTemplates_GetInvoiceTemplatesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<InvoiceTemplateModel[]> InvoiceTemplates_GetInvoiceTemplatesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicetemplates?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17424,7 +17424,7 @@ namespace MyNS
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc".</param>
 		/// <param name="keyword">Optional: Keyword name.</param>
 		/// <returns>All the Keywords.</returns>
-		public async Task<KeywordModel[]> Keywords_GetKeywordsAsync(ContactKeywordModelCategory category, bool active, int firstRow, int rowCount, string textToSearch, System.DateTimeOffset changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, string keyword, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<KeywordModel[]> Keywords_GetKeywordsAsync(ContactKeywordModelCategory category, string active, string firstRow, string rowCount, string textToSearch, string changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, string keyword, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/keywords?category=" + category+"&active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"))+"&keyword=" + (keyword==null? "" : System.Uri.EscapeDataString(keyword));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17572,7 +17572,7 @@ namespace MyNS
 		/// <param name="includeDefinition">Optional: Include definition to response. Default false.</param>
 		/// <param name="changedSince">Optional: Get KPI formulas that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>KPI formulas.</returns>
-		public async Task<KpiFormulaModelBase[]> KpiFormulas_GetKpiFormulasAsync(KpiFormulaCategory category, bool isActive, int firstRow, int rowCount, string textToSearch, KeyValuePairOfStringAndSortDirection[] sortings, bool includeDefinition, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<KpiFormulaModelBase[]> KpiFormulas_GetKpiFormulasAsync(KpiFormulaCategory category, string isActive, string firstRow, string rowCount, string textToSearch, KeyValuePairOfStringAndSortDirection[] sortings, bool includeDefinition, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/kpiformulas?category=" + category+"&isActive="+isActive+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"))+"&includeDefinition="+includeDefinition+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17604,7 +17604,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from lead source name.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <returns>List of lead sources.</returns>
-		public async Task<LeadSourceModel[]> LeadSources_GetLeadSourcesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<LeadSourceModel[]> LeadSources_GetLeadSourcesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/leadsources?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18001,7 +18001,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="isInvoiceLanguage">Optional: which languages to fetch. only invoice languages or non invoice languages?, default all.</param>
 		/// <returns>All the Languages</returns>
-		public async Task<LanguageModel[]> Languages_GetLanguagesAsync(bool isInvoiceLanguage, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<LanguageModel[]> Languages_GetLanguagesAsync(string isInvoiceLanguage, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/localization/languages?isInvoiceLanguage="+isInvoiceLanguage;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18176,7 +18176,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="includeChildSegments">Optional: Include also child market segments. If false returns only parent segments. Default true.</param>
 		/// <returns>List of Market Segments.</returns>
-		public async Task<MarketSegmentModel[]> MarketSegments_GetMarketSegmentsAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, bool includeChildSegments, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<MarketSegmentModel[]> MarketSegments_GetMarketSegmentsAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, bool includeChildSegments, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/marketsegments?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&includeChildSegments="+includeChildSegments;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18432,7 +18432,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc"".</param>
 		/// <returns>Overtime definitions.</returns>
-		public async Task<OvertimeModel[]> Overtimes_GetOvertimesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<OvertimeModel[]> Overtimes_GetOvertimesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/overtimes?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18577,7 +18577,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc&sortings[1].key=isActive&sortings[1].value=Asc".</param>
 		/// <returns>List of Permission Profiles.</returns>
-		public async Task<PermissionProfileModel[]> PermissionProfiles_GetPermissionProfilesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PermissionProfileModel[]> PermissionProfiles_GetPermissionProfilesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/permissionprofiles?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18637,7 +18637,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch.</param>
 		/// <param name="isUserActive">Optional: Is the user active. Default nothing = all.</param>
 		/// <returns>All the phase members</returns>
-		public async Task<PhaseMemberOutputModel[]> PhaseMembers_GetAllPhaseMembersAsync(System.DateTimeOffset changedSince, string pageToken, int rowCount, bool isUserActive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PhaseMemberOutputModel[]> PhaseMembers_GetAllPhaseMembersAsync(string changedSince, string pageToken, string rowCount, string isUserActive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phasemembers?changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isUserActive="+isUserActive;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18757,7 +18757,7 @@ namespace MyNS
 		/// <param name="changedSince">Optional: Get phases that have been added or changed after this date time (greater or equal).</param>
 		/// <param name="code">Optional: Code of the phase.</param>
 		/// <param name="projectGuids">Optional: List of project ids.</param>
-		public async Task<PhaseOutputModel[]> Phases_GetPhasesAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, string code, string[] projectGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PhaseOutputModel[]> Phases_GetPhasesAsync(string pageToken, string rowCount, string changedSince, string code, string[] projectGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phases?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&code=" + (code==null? "" : System.Uri.EscapeDataString(code))+"&"+string.Join("&", projectGuids.Select(z => $"projectGuids={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18901,7 +18901,7 @@ namespace MyNS
 		/// <param name="isActive">Optional: Is the member active on the phase. Filters only root phase members. Default nothing = all.</param>
 		/// <param name="isUserActive">Optional: Is the user active. Default nothing = all.</param>
 		/// <returns>All the phase members</returns>
-		public async Task<PhaseMemberOutputModel[]> PhaseMembers_GetPhaseMembersAsync(string phaseGuid, string pageToken, int rowCount, bool isActive, bool isUserActive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PhaseMemberOutputModel[]> PhaseMembers_GetPhaseMembersAsync(string phaseGuid, string pageToken, string rowCount, string isActive, string isUserActive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phases/"+ (phaseGuid==null? "" : System.Uri.EscapeDataString(phaseGuid))+"/phasemembers&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isActive="+isActive+"&isUserActive="+isUserActive;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18934,9 +18934,9 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		public async Task<ResourceAllocationOutputModel> ResourceAllocations_GetResourceAllocationsByPhaseGuidAsync(
 					string phaseGuid, 
-					System.DateTimeOffset startDate, 
-					System.DateTimeOffset endDate, 
-					System.DateTimeOffset changedSince, 
+					string startDate, 
+					string endDate, 
+					string changedSince, 
 					LicenseUserType[] userLicenseTypes, 
 					string projectGuid, 
 					string userGuid, 
@@ -18951,7 +18951,7 @@ namespace MyNS
 					string salesStatusTypeGuid, 
 					string resourceAllocationGuid, 
 					SalesProgress salesProgress, 
-					int rowCount, 
+					string rowCount, 
 					string pageToken, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -18985,7 +18985,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: number of rows to fetch</param>
 		/// <param name="userGuid">Id of the user for whom the work types are retrieved. Default is current user.</param>
 		/// <returns>All the work types matching search criteria</returns>
-		public async Task<WorkTypeOutputModel[]> WorkTypes_GetPhaseWorkTypesAsync(string phaseGuid, string pageToken, int rowCount, string userGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkTypeOutputModel[]> WorkTypes_GetPhaseWorkTypesAsync(string phaseGuid, string pageToken, string rowCount, string userGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phases/"+ (phaseGuid==null? "" : System.Uri.EscapeDataString(phaseGuid))+"/worktypes&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&userGuid=" + (userGuid==null? "" : System.Uri.EscapeDataString(userGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19015,7 +19015,7 @@ namespace MyNS
 		/// <param name="firstRow">Optional: first row to fetch. Default 0 = first row.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default all.</param>
 		/// <returns>All the phase status types</returns>
-		public async Task<PhaseStatusTypeModel[]> PhaseStatusTypes_GetPhaseStatusTypesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PhaseStatusTypeModel[]> PhaseStatusTypes_GetPhaseStatusTypesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phasestatustypes?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19163,7 +19163,7 @@ namespace MyNS
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc".</param>
 		/// <param name="name">Optional: Name of the price list.</param>
 		/// <returns>All the price lists.</returns>
-		public async Task<PriceListOutputModel[]> PriceLists_GetPricelistsAsync(bool active, int firstRow, int rowCount, string textToSearch, string currencyGuid, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, string name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PriceListOutputModel[]> PriceLists_GetPricelistsAsync(string active, string firstRow, string rowCount, string textToSearch, string currencyGuid, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, string name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/pricelists?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&currencyGuid=" + (currencyGuid==null? "" : System.Uri.EscapeDataString(currencyGuid))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19309,7 +19309,7 @@ namespace MyNS
 		/// <param name="productCategoryGuids">Optional: Search product prices according to product category / categories by product category guid(s).</param>
 		/// <param name="productTypes">Optional: Search product prices according to product type / types.</param>
 		/// <returns>Projects.</returns>
-		public async Task<ProductPriceOutputModel[]> ProductPrices_GetProductPricesAsync(string pricelistVersionGuid, bool fromPricelistOnly, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, string productCode, string[] productGuids, bool isVolumePriced, string[] productCategoryGuids, ProductType[] productTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductPriceOutputModel[]> ProductPrices_GetProductPricesAsync(string pricelistVersionGuid, bool fromPricelistOnly, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, string productCode, string[] productGuids, string isVolumePriced, string[] productCategoryGuids, ProductType[] productTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/pricelistversions/"+ (pricelistVersionGuid==null? "" : System.Uri.EscapeDataString(pricelistVersionGuid))+"/productprices&fromPricelistOnly="+fromPricelistOnly+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&productCode=" + (productCode==null? "" : System.Uri.EscapeDataString(productCode))+"&"+string.Join("&", productGuids.Select(z => $"productGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&isVolumePriced="+isVolumePriced+"&"+string.Join("&", productCategoryGuids.Select(z => $"productCategoryGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", productTypes.Select(z => $"productTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19343,7 +19343,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from Product name.</param>
 		/// <param name="calculateRowCount">Optional: Calculate the number of total rows. Default false = total row count is returned as zero.</param>
 		/// <returns>TravelPriceModel.</returns>
-		public async Task<TravelPriceOutputModel[]> TravelPrices_GetTravelPricesAsync(string pricelistVersionGuid, bool fromPricelistOnly, ExpensesClass[] expenseClasses, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TravelPriceOutputModel[]> TravelPrices_GetTravelPricesAsync(string pricelistVersionGuid, bool fromPricelistOnly, ExpensesClass[] expenseClasses, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/pricelistversions/"+ (pricelistVersionGuid==null? "" : System.Uri.EscapeDataString(pricelistVersionGuid))+"/travelprices&fromPricelistOnly="+fromPricelistOnly+"&"+string.Join("&", expenseClasses.Select(z => $"expenseClasses={z}"))+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19374,7 +19374,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get prices that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>workHourPrices.</returns>
-		public async Task<WorkHourPriceOutputModel> WorkHourPrices_GetWorkHourPricesAsync(string pricelistVersionGuid, string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkHourPriceOutputModel> WorkHourPrices_GetWorkHourPricesAsync(string pricelistVersionGuid, string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/pricelistversions/"+ (pricelistVersionGuid==null? "" : System.Uri.EscapeDataString(pricelistVersionGuid))+"/workhourprices&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19408,7 +19408,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: ?sortings[0].key=Name&sortings[0].value=Desc &sortings[1].key=Code&sortings[1].value=Asc.</param>
 		/// <returns>Product categories.</returns>
-		public async Task<ProductCategoryModel[]> ProductCategories_GetProductCategoriesAsync(bool active, int firstRow, int rowCount, string textToSearch, System.DateTimeOffset changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductCategoryModel[]> ProductCategories_GetProductCategoriesAsync(string active, string firstRow, string rowCount, string textToSearch, string changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/productcategories?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19664,7 +19664,7 @@ namespace MyNS
 		/// <param name="code">Optional: Code of the product.</param>
 		/// <param name="changedSince">Optional: Get products that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>All the Products</returns>
-		public async Task<ProductOutputModel[]> Products_GetProductsAsync(int rowCount, string pageToken, ProductOutputModelType type, bool isActive, string code, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductOutputModel[]> Products_GetProductsAsync(string rowCount, string pageToken, ProductOutputModelType type, string isActive, string code, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products?rowCount="+rowCount+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&type=" + type+"&isActive="+isActive+"&code=" + (code==null? "" : System.Uri.EscapeDataString(code))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19946,7 +19946,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: Number of rows to fetch</param>
 		/// <param name="changedSince">Optional: Get project fees that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>ProjectFee</returns>
-		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetProjectFeesByTokenAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetProjectFeesByTokenAsync(string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectfees?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20532,7 +20532,7 @@ namespace MyNS
 		/// <param name="productType">projectRecurringFeeRule's product type. if given, it filters the projectRecurringFeeRules by the given type.</param>
 		/// <param name="changedSince">Optional: Get recurring fee rules that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>List of updated project recurring fee rules</returns>
-		public async Task<ProjectRecurringFeeRuleOutputModel[]> ProjectRecurringFeeRules_GetProjectRecurringFeeRulesAsync(int firstRow, int rowCount, ProductOutputModelType productType, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectRecurringFeeRuleOutputModel[]> ProjectRecurringFeeRules_GetProjectRecurringFeeRulesAsync(string firstRow, string rowCount, ProductOutputModelType productType, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectrecurringfeerules?firstRow="+firstRow+"&rowCount="+rowCount+"&productType=" + productType+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20679,10 +20679,10 @@ namespace MyNS
 		/// <returns>Projects</returns>
 		public async Task<ProjectOutputModel[]> Projects_GetProjectsAsync(
 					string pageToken, 
-					int rowCount, 
+					string rowCount, 
 					string currencyGuid, 
-					System.DateTimeOffset changedSince, 
-					bool isBillable, 
+					string changedSince, 
+					string isBillable, 
 					string[] customerGuids, 
 					string[] projectGuids, 
 					string[] projectKeywordGuids, 
@@ -20690,17 +20690,17 @@ namespace MyNS
 					string[] salesPersonGuids, 
 					string[] projectOwnerGuids, 
 					string[] businessUnitGuids, 
-					double minimumBillableAmount, 
+					string minimumBillableAmount, 
 					string[] customerOwnerGuids, 
-					System.DateTimeOffset invoiceableDate, 
+					string invoiceableDate, 
 					string[] marketSegmentationGuids, 
 					string[] salesStatusTypeGuids, 
-					bool isClosed, 
-					bool hasRecurringFees, 
+					string isClosed, 
+					string hasRecurringFees, 
 					string[] companyCurrencyGuids, 
 					string[] projectMemberUserGuids, 
 					int[] numbers, 
-					bool _internal, 
+					string _internal, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&currencyGuid=" + (currencyGuid==null? "" : System.Uri.EscapeDataString(currencyGuid))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&isBillable="+isBillable+"&"+string.Join("&", customerGuids.Select(z => $"customerGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectGuids.Select(z => $"projectGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectKeywordGuids.Select(z => $"projectKeywordGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectStatusTypeGuids.Select(z => $"projectStatusTypeGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", salesPersonGuids.Select(z => $"salesPersonGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectOwnerGuids.Select(z => $"projectOwnerGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", businessUnitGuids.Select(z => $"businessUnitGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&minimumBillableAmount="+minimumBillableAmount+"&"+string.Join("&", customerOwnerGuids.Select(z => $"customerOwnerGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&invoiceableDate=" + invoiceableDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", marketSegmentationGuids.Select(z => $"marketSegmentationGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", salesStatusTypeGuids.Select(z => $"salesStatusTypeGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&isClosed="+isClosed+"&hasRecurringFees="+hasRecurringFees+"&"+string.Join("&", companyCurrencyGuids.Select(z => $"companyCurrencyGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectMemberUserGuids.Select(z => $"projectMemberUserGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", numbers.Select(z => $"numbers={z}"))+"&internal="+_internal;
@@ -20762,7 +20762,7 @@ namespace MyNS
 		/// <param name="isInUse">Optional: Is the customer property used in any custom property usage.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc&sortings[1].key=Number&sortings[1].value=Asc".</param>
-		public async Task<CustomPropertyModel[]> ProjectCustomProperties_GetProjectCustomPropertiesAsync(int firstRow, int rowCount, bool active, string textToSearch, bool isInUse, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomPropertyModel[]> ProjectCustomProperties_GetProjectCustomPropertiesAsync(string firstRow, string rowCount, string active, string textToSearch, string isInUse, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customproperties?firstRow="+firstRow+"&rowCount="+rowCount+"&active="+active+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&isInUse="+isInUse+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20931,7 +20931,7 @@ namespace MyNS
 		/// <param name="isActive">Optional: Get only active or inactive selection items.</param>
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="changedSince">Optional: Get custom property selection items that have been added or changed after this date time (greater or equal).</param>
-		public async Task<ProjectCustomPropertySelectionItemOutputModel[]> ProjectCustomPropertySelectionItems_GetProjectCustomPropertySelectionItemsAsync(string customPropertyGuid, int rowCount, bool isActive, string pageToken, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectCustomPropertySelectionItemOutputModel[]> ProjectCustomPropertySelectionItems_GetProjectCustomPropertySelectionItemsAsync(string customPropertyGuid, string rowCount, string isActive, string pageToken, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customproperties/"+ (customPropertyGuid==null? "" : System.Uri.EscapeDataString(customPropertyGuid))+"/projectcustompropertyselectionitems&rowCount="+rowCount+"&isActive="+isActive+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21272,7 +21272,7 @@ namespace MyNS
 		/// <param name="target">List of target for which to get the values.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (sub-model fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc&sortings[1].key=Number&sortings[1].value=Asc".</param>
-		public async Task<ProjectCustomValueModel[]> ProjectCustomValues_GetProjectCustomValuesAsync(string projectGuid, int firstRow, int rowCount, bool active, string[] target, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectCustomValueModel[]> ProjectCustomValues_GetProjectCustomValuesAsync(string projectGuid, string firstRow, string rowCount, string active, string[] target, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/customvalues&firstRow="+firstRow+"&rowCount="+rowCount+"&active="+active+"&"+string.Join("&", target.Select(z => $"target={System.Uri.EscapeDataString(z.ToString())}"))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21303,7 +21303,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc&sortings[1].key=Number&sortings[1].value=Asc".</param>
 		/// <returns>File.</returns>
-		public async Task<ProjectFileModel[]> Files_GetProjectFilesAsync(string projectGuid, int firstRow, int rowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectFileModel[]> Files_GetProjectFilesAsync(string projectGuid, string firstRow, string rowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/files&firstRow="+firstRow+"&rowCount="+rowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21361,7 +21361,7 @@ namespace MyNS
 		/// <param name="active">If not given, return all Keywords, if given as true return only active Keywords, if given as false returns only inactive Keywords.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Keyword&sortings[0].value=Desc".</param>
 		/// <returns>Keywords.</returns>
-		public async Task<ProjectKeywordModel[]> Keywords_GetProjectKeywordsAsync(string projectGuid, bool active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectKeywordModel[]> Keywords_GetProjectKeywordsAsync(string projectGuid, string active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/keywords&active="+active+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21496,7 +21496,7 @@ namespace MyNS
 		/// <param name="productCategoryGuids">Optional: Search product prices according to product category / categories by product category guid(s).</param>
 		/// <param name="productTypes">Optional: Search product prices according to product type / types.</param>
 		/// <returns>Projects.</returns>
-		public async Task<ProductPriceOutputModel[]> ProductPrices_GetProductPricesForProjectAsync(string projectGuid, bool fromPricelistOnly, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, bool isAvailable, string productCode, string[] productGuids, bool isVolumePriced, string[] productCategoryGuids, ProductType[] productTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductPriceOutputModel[]> ProductPrices_GetProductPricesForProjectAsync(string projectGuid, bool fromPricelistOnly, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, string isAvailable, string productCode, string[] productGuids, string isVolumePriced, string[] productCategoryGuids, ProductType[] productTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/productprices&fromPricelistOnly="+fromPricelistOnly+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&isAvailable="+isAvailable+"&productCode=" + (productCode==null? "" : System.Uri.EscapeDataString(productCode))+"&"+string.Join("&", productGuids.Select(z => $"productGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&isVolumePriced="+isVolumePriced+"&"+string.Join("&", productCategoryGuids.Select(z => $"productCategoryGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", productTypes.Select(z => $"productTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21528,7 +21528,7 @@ namespace MyNS
 		/// <param name="type">Product type. if given, it filters the products by the given type</param>
 		/// <param name="includeProductsFromRegistry">Optional: If true returns all the products from registry with project specific prices. If false returns only products specified for the project with project specific prices. Default false.</param>
 		/// <returns>All the Products matching search criteria</returns>
-		public async Task<ProductForProjectOutputModel[]> Products_GetSearchedProductsAsync(string projectGuid, int rowCount, string pageToken, ProductOutputModelType type, bool includeProductsFromRegistry, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductForProjectOutputModel[]> Products_GetSearchedProductsAsync(string projectGuid, string rowCount, string pageToken, ProductOutputModelType type, bool includeProductsFromRegistry, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/productsforproject&rowCount="+rowCount+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&type=" + type+"&includeProductsFromRegistry="+includeProductsFromRegistry;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21591,7 +21591,7 @@ namespace MyNS
 		/// <param name="includeRecurringRules">Optional: Also fetches recurring rules along with project fees. Default is false.</param>
 		/// <param name="isBillablePeriodInFuture">Optional. Filter the project fees. If true/false, only the ones that will be billable in the future are returned. If null, all are returned. Default is false.</param>
 		/// <returns>ProjectFees</returns>
-		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetProjectFeesForProjectAsync(string projectGuid, string pageToken, int rowCount, ProductOutputModelType productType, bool isBillable, bool isBilled, System.DateTimeOffset invoiceableDate, bool includeRecurringRules, bool isBillablePeriodInFuture, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetProjectFeesForProjectAsync(string projectGuid, string pageToken, string rowCount, ProductOutputModelType productType, string isBillable, string isBilled, string invoiceableDate, bool includeRecurringRules, string isBillablePeriodInFuture, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectfees&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&productType=" + productType+"&isBillable="+isBillable+"&isBilled="+isBilled+"&invoiceableDate=" + invoiceableDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&includeRecurringRules="+includeRecurringRules+"&isBillablePeriodInFuture="+isBillablePeriodInFuture;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21654,7 +21654,7 @@ namespace MyNS
 		/// <param name="startDate">Start date of the date range for the forecasts</param>
 		/// <param name="endDate">End date of the date range for the forecasts</param>
 		/// <returns>List of project forecasts.</returns>
-		public async Task<ProjectForecastOutputModel[]> ProjectForecasts_GetForecastsAsync(string projectGuid, System.DateTimeOffset startDate, System.DateTimeOffset endDate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectForecastOutputModel[]> ProjectForecasts_GetForecastsAsync(string projectGuid, string startDate, string endDate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectforecasts&startDate=" + startDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&endDate=" + endDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21713,7 +21713,7 @@ namespace MyNS
 		/// <param name="firstRow">Optional: first row to fetch. Default 0 = first row.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>All the member cost exceptions for one project.</returns>
-		public async Task<ProjectMemberCostExceptionOutputModel[]> ProjectMemberCostExceptions_GetProjectMemberCostExceptionsForProjectAsync(string projectGuid, string userGuid, int firstRow, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectMemberCostExceptionOutputModel[]> ProjectMemberCostExceptions_GetProjectMemberCostExceptionsForProjectAsync(string projectGuid, string userGuid, string firstRow, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectmembercostexceptions&userGuid=" + (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"&firstRow="+firstRow+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21772,7 +21772,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default all.</param>
 		/// <param name="active">Fetch only active</param>
 		/// <returns>A list of products for the project.</returns>
-		public async Task<ProjectProductOutputModel[]> ProjectProducts_GetProjectProductsAsync(string projectGuid, bool includeProductsFromRegistry, string pageToken, int rowCount, bool active, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectProductOutputModel[]> ProjectProducts_GetProjectProductsAsync(string projectGuid, bool includeProductsFromRegistry, string pageToken, string rowCount, string active, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectproducts&includeProductsFromRegistry="+includeProductsFromRegistry+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&active="+active;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21805,7 +21805,7 @@ namespace MyNS
 		/// <param name="isBillablePeriodInFuture">Optional. Filter the project recurring fee rules. If true/false, only the ones that will be billable in the future are returned. If null, all are returned. Default is false.</param>
 		/// <param name="billableTimePeriod">the time period for any uninvoiced recurring rules.</param>
 		/// <returns>List of updated project recurring fee rules</returns>
-		public async Task<ProjectRecurringFeeRuleOutputModel[]> ProjectRecurringFeeRules_GetProjectRecurringFeeRulesForProjectAsync(string projectGuid, ProductOutputModelType productType, int firstRow, int rowCount, bool isBillablePeriodInFuture, BillablePeriod billableTimePeriod, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectRecurringFeeRuleOutputModel[]> ProjectRecurringFeeRules_GetProjectRecurringFeeRulesForProjectAsync(string projectGuid, ProductOutputModelType productType, string firstRow, string rowCount, string isBillablePeriodInFuture, BillablePeriod billableTimePeriod, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectrecurringfeerules&productType=" + productType+"&firstRow="+firstRow+"&rowCount="+rowCount+"&isBillablePeriodInFuture="+isBillablePeriodInFuture+"&billableTimePeriod=" + billableTimePeriod;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21836,7 +21836,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get sales notes that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>List of sales notes for a project.</returns>
-		public async Task<ProjectSalesNoteOutputModel[]> SalesNotes_GetProjectSalesNotesAsync(string projectGuid, string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectSalesNoteOutputModel[]> SalesNotes_GetProjectSalesNotesAsync(string projectGuid, string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectsalesnotes&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21871,7 +21871,7 @@ namespace MyNS
 		/// <param name="isBillablePeriodInFuture">Optional. Filter the project travel expenses. If true/false, only the ones that will be billable in the future are returned. If null, all are returned. Default is false.</param>
 		/// <param name="expenseClass">Optional: Class of the expense. Mileage, DailyAllowance or OtherTravelExpense</param>
 		/// <returns>ProjectTravelExpenseOutputModel</returns>
-		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesForProjectAsync(string projectGuid, bool isBillable, bool isBilled, System.DateTimeOffset invoiceableDate, string pageToken, int rowCount, bool isBillablePeriodInFuture, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesForProjectAsync(string projectGuid, string isBillable, string isBilled, string invoiceableDate, string pageToken, string rowCount, string isBillablePeriodInFuture, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projecttravelexpenses&isBillable="+isBillable+"&isBilled="+isBilled+"&invoiceableDate=" + invoiceableDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isBillablePeriodInFuture="+isBillablePeriodInFuture+"&expenseClass=" + expenseClass;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21902,7 +21902,7 @@ namespace MyNS
 		/// <param name="isAvailable">Optional: If true, returns only prices that are available for the project, false returns price that are not available. Default all.</param>
 		/// <param name="changedSince">Optional: Get project work hour prices that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>Projects</returns>
-		public async Task<ProjectWorkHourPriceOutputModel[]> ProjectWorkHourPrices_GetWorkHourPricesForProjectAsync(string projectGuid, bool fromPricelistOnly, bool isAvailable, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectWorkHourPriceOutputModel[]> ProjectWorkHourPrices_GetWorkHourPricesForProjectAsync(string projectGuid, bool fromPricelistOnly, string isAvailable, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectworkhourprices&fromPricelistOnly="+fromPricelistOnly+"&isAvailable="+isAvailable+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21937,7 +21937,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from work type name.</param>
 		/// <param name="changedSince">Optional: Get project work types that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>A list of work types for the project.</returns>
-		public async Task<ProjectWorkTypeModel[]> ProjectWorkTypes_GetProjectWorktypesAsync(string projectGuid, bool includeWorktypesFromRegistry, int firstRow, int rowCount, bool active, string textToSearch, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectWorkTypeModel[]> ProjectWorkTypes_GetProjectWorktypesAsync(string projectGuid, bool includeWorktypesFromRegistry, string firstRow, string rowCount, string active, string textToSearch, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectworktypes&includeWorktypesFromRegistry="+includeWorktypesFromRegistry+"&firstRow="+firstRow+"&rowCount="+rowCount+"&active="+active+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21968,7 +21968,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default all.</param>
 		/// <param name="changedSince">Optional: Get proposals that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>Proposal</returns>
-		public async Task<ProposalOutputModel[]> Proposals_GetProposalsForProjectAsync(string projectGuid, string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalOutputModel[]> Proposals_GetProposalsForProjectAsync(string projectGuid, string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/proposals&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22001,9 +22001,9 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		public async Task<ResourceAllocationOutputModel> ResourceAllocations_GetResourceAllocationsByProjectGuidAsync(
 					string projectGuid, 
-					System.DateTimeOffset startDate, 
-					System.DateTimeOffset endDate, 
-					System.DateTimeOffset changedSince, 
+					string startDate, 
+					string endDate, 
+					string changedSince, 
 					LicenseUserType[] userLicenseTypes, 
 					string phaseGuid, 
 					string userGuid, 
@@ -22018,7 +22018,7 @@ namespace MyNS
 					string salesStatusTypeGuid, 
 					string resourceAllocationGuid, 
 					SalesProgress salesProgress, 
-					int rowCount, 
+					string rowCount, 
 					string pageToken, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -22109,7 +22109,7 @@ namespace MyNS
 		/// <param name="userGuid">Optional: Id of the user to fetch travels for.</param>
 		/// <param name="expenseClass">Optional: Expense class of the travel. Mileage/DailyAllowance/OtherTravelExpense.</param>
 		/// <returns>All the Travel expense types matching search criteria.</returns>
-		public async Task<TravelExpenseTypeOutputModel[]> TravelExpenseTypes_GetSearchedTravelExpenseTypesAsync(string projectGuid, string textToSearch, int firstRow, int rowCount, string userGuid, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TravelExpenseTypeOutputModel[]> TravelExpenseTypes_GetSearchedTravelExpenseTypesAsync(string projectGuid, string textToSearch, string firstRow, string rowCount, string userGuid, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/travelexpensetypes&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&firstRow="+firstRow+"&rowCount="+rowCount+"&userGuid=" + (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"&expenseClass=" + expenseClass;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22143,7 +22143,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from Product name.</param>
 		/// <param name="calculateRowCount">Optional: Calculate the number of total rows. Default false = total row count is returned as zero.</param>
 		/// <returns>TravelPriceModel.</returns>
-		public async Task<TravelPriceOutputModel[]> TravelPrices_GetTravelPricesForProjectAsync(string projectGuid, bool fromPricelistOnly, ExpensesClass[] expenseClasses, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TravelPriceOutputModel[]> TravelPrices_GetTravelPricesForProjectAsync(string projectGuid, bool fromPricelistOnly, ExpensesClass[] expenseClasses, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/travelprices&fromPricelistOnly="+fromPricelistOnly+"&"+string.Join("&", expenseClasses.Select(z => $"expenseClasses={z}"))+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22177,7 +22177,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>WorkHours</returns>
-		public async Task<WorkHourOutputModel[]> WorkHours_GetProjectWorkHoursAsync(string projectGuid, bool isBillable, bool isBilled, System.DateTimeOffset startDate, System.DateTimeOffset endDate, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkHourOutputModel[]> WorkHours_GetProjectWorkHoursAsync(string projectGuid, string isBillable, string isBilled, string startDate, string endDate, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/workhours&isBillable="+isBillable+"&isBilled="+isBilled+"&startDate=" + startDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&endDate=" + endDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22208,7 +22208,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="textToSearch">Searched string: part of name or code.</param>
 		/// <returns>All the work types matching search criteria.</returns>
-		public async Task<WorktypeForProjectOutputModel[]> WorkTypes_GetSearchedWorktypesAsync(string projectGuid, int firstRow, int rowCount, string textToSearch, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorktypeForProjectOutputModel[]> WorkTypes_GetSearchedWorktypesAsync(string projectGuid, string firstRow, string rowCount, string textToSearch, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/worktypesforproject&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22353,7 +22353,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc&sortings[1].key=isActive&sortings[1].value=Asc"</param>
 		/// <returns>All the ProjectStatusTypes</returns>
-		public async Task<ProjectStatusTypeModel[]> ProjectStatusTypes_GetProjectStatusTypesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectStatusTypeModel[]> ProjectStatusTypes_GetProjectStatusTypesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectstatustypes?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22499,7 +22499,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc".</param>
 		/// <returns>List of Activity Types.</returns>
-		public async Task<ProjectTaskStatusModel[]> ProjectTaskStatuses_GetProjectTaskStatusesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTaskStatusModel[]> ProjectTaskStatuses_GetProjectTaskStatusesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projecttaskstatuses?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22670,7 +22670,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get project travel expenses that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>ProjectTravelExpenseOutputModel</returns>
-		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesAsync(string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projecttravelexpenses?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22812,7 +22812,7 @@ namespace MyNS
 		/// <param name="firstRow">Optional: first row to fetch. Default 0 = first row.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch.</param>
 		/// <returns>TravelExpenseFile.</returns>
-		public async Task<ProjectTravelExpenseFileModel[]> Files_GetTravelExpenseFilesAsync(string projectTravelExpenseGuid, int firstRow, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseFileModel[]> Files_GetTravelExpenseFilesAsync(string projectTravelExpenseGuid, string firstRow, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projecttravelexpenses/"+ (projectTravelExpenseGuid==null? "" : System.Uri.EscapeDataString(projectTravelExpenseGuid))+"/files&firstRow="+firstRow+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23039,7 +23039,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get proposal fee rows that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>Proposal fee rows</returns>
-		public async Task<ProposalFeeRowOutputModel[]> ProposalFees_GetProposalFeesAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalFeeRowOutputModel[]> ProposalFees_GetProposalFeesAsync(string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalfeerows?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23181,7 +23181,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get proposals that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>Proposal</returns>
-		public async Task<ProposalOutputModel[]> Proposals_GetProposalsAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalOutputModel[]> Proposals_GetProposalsAsync(string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposals?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23382,7 +23382,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default all.</param>
 		/// <returns>Proposal fee rows</returns>
-		public async Task<ProposalFeeRowOutputModel[]> ProposalFees_GetProposalFeesForProposalAsync(string proposalGuid, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalFeeRowOutputModel[]> ProposalFees_GetProposalFeesForProposalAsync(string proposalGuid, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposals/"+ (proposalGuid==null? "" : System.Uri.EscapeDataString(proposalGuid))+"/proposalfeerows&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23412,7 +23412,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: Page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default all.</param>
 		/// <returns>Proposal</returns>
-		public async Task<ProposalSubtotalOutputModel[]> ProposalSubtotals_GetProposalSubtotalsForProposalAsync(string proposalGuid, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalSubtotalOutputModel[]> ProposalSubtotals_GetProposalSubtotalsForProposalAsync(string proposalGuid, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposals/"+ (proposalGuid==null? "" : System.Uri.EscapeDataString(proposalGuid))+"/proposalsubtotals&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23442,7 +23442,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default all.</param>
 		/// <returns>Proposal work rows.</returns>
-		public async Task<ProposalWorkhourRowOutputModel[]> ProposalWorkhours_GetProposalWorkHoursForProposalAsync(string proposalGuid, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalWorkhourRowOutputModel[]> ProposalWorkhours_GetProposalWorkHoursForProposalAsync(string proposalGuid, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposals/"+ (proposalGuid==null? "" : System.Uri.EscapeDataString(proposalGuid))+"/proposalworkrows&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23473,7 +23473,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="proposalStatusName">Optional: Search by proposal status name.</param>
 		/// <returns>Proposal statuses</returns>
-		public async Task<ProposalStatusOutputModel[]> ProposalStatuses_GetProposalStatusesAsync(bool isActive, string pageToken, int rowCount, string proposalStatusName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalStatusOutputModel[]> ProposalStatuses_GetProposalStatusesAsync(string isActive, string pageToken, string rowCount, string proposalStatusName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalstatuses?isActive="+isActive+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&proposalStatusName=" + (proposalStatusName==null? "" : System.Uri.EscapeDataString(proposalStatusName));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23643,7 +23643,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: Page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get proposal subtotals that have been added or changed after this date time (greater or equal).</param>
-		public async Task<ProposalSubtotalOutputModel[]> ProposalSubtotals_GetProposalSubtotalsAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalSubtotalOutputModel[]> ProposalSubtotals_GetProposalSubtotalsAsync(string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalsubtotals?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23785,7 +23785,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get proposal work rows that have been added or changed after this date time (greater or equal).</param>
-		public async Task<ProposalWorkhourRowOutputModel[]> ProposalWorkhours_GetProposalWorkHoursAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProposalWorkhourRowOutputModel[]> ProposalWorkhours_GetProposalWorkHoursAsync(string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalworkrows?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23957,7 +23957,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="changedSince">Optional: Get resource allocations that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>ResourceAllocation</returns>
-		public async Task<ResourceAllocationOutputModel> ResourceAllocations_GetResourceAllocationsAsync(int rowCount, string pageToken, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ResourceAllocationOutputModel> ResourceAllocations_GetResourceAllocationsAsync(string rowCount, string pageToken, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/resourceallocations?rowCount="+rowCount+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24015,7 +24015,7 @@ namespace MyNS
 		/// <param name="changedSince">Optional: Get resource allocations that have been added or changed after this date time (greater or equal).</param>
 		/// <param name="requestBody">resourceAllocationCriteriaModel</param>
 		/// <returns>ResourceAllocationModel</returns>
-		public async Task<ResourceAllocationOutputModel[]> ResourceAllocations_PostResourceAllocationsAsync(int rowCount, string pageToken, System.DateTimeOffset changedSince, ResourceAllocationCriteriaModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ResourceAllocationOutputModel[]> ResourceAllocations_PostResourceAllocationsAsync(string rowCount, string pageToken, string changedSince, ResourceAllocationCriteriaModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/resourceallocations/allocations?rowCount="+rowCount+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24137,7 +24137,7 @@ namespace MyNS
 		/// <param name="phaseGuids">Optional: Phase IDs.</param>
 		/// <param name="projectGuids">Optional: Project IDs.</param>
 		/// <returns>RoleAllocationModel.</returns>
-		public async Task<RoleAllocationOutputModel[]> RoleAllocations_GetRoleAllocationsAsync(System.DateTimeOffset startDate, System.DateTimeOffset endDate, string pageToken, int rowCount, bool useSalesProbability, string[] roleGuids, string[] phaseGuids, string[] projectGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<RoleAllocationOutputModel[]> RoleAllocations_GetRoleAllocationsAsync(System.DateTimeOffset startDate, string endDate, string pageToken, string rowCount, bool useSalesProbability, string[] roleGuids, string[] phaseGuids, string[] projectGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/roleallocations?startDate=" + startDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&endDate=" + endDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&useSalesProbability="+useSalesProbability+"&"+string.Join("&", roleGuids.Select(z => $"roleGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", phaseGuids.Select(z => $"phaseGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectGuids.Select(z => $"projectGuids={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24280,7 +24280,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default all.</param>
 		/// <param name="changedSince">Optional: Get roles that have been added or changed after this date time (greater or equal).</param>
 		/// <returns>All the roles.</returns>
-		public async Task<RoleOutputModel[]> Roles_GetRolesAsync(bool isActive, string pageToken, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<RoleOutputModel[]> Roles_GetRolesAsync(string isActive, string pageToken, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/roles?isActive="+isActive+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24420,7 +24420,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
-		public async Task<PhaseOutputModel[]> Phases_GetRootPhasesAsync(string pageToken, int rowCount, string[] customerGuids, string[] projectGuids, string[] projectKeywordGuids, string[] projectStatusTypeGuids, string[] salesPersonGuids, string[] projectOwnerGuids, string[] businessUnitGuids, string[] customerOwnerGuids, string[] salesStatusTypeGuids, bool openProjects, string[] projectMemberUserGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PhaseOutputModel[]> Phases_GetRootPhasesAsync(string pageToken, string rowCount, string[] customerGuids, string[] projectGuids, string[] projectKeywordGuids, string[] projectStatusTypeGuids, string[] salesPersonGuids, string[] projectOwnerGuids, string[] businessUnitGuids, string[] customerOwnerGuids, string[] salesStatusTypeGuids, string openProjects, string[] projectMemberUserGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/rootphaseswithhierarchy?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&"+string.Join("&", customerGuids.Select(z => $"customerGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectGuids.Select(z => $"projectGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectKeywordGuids.Select(z => $"projectKeywordGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectStatusTypeGuids.Select(z => $"projectStatusTypeGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", salesPersonGuids.Select(z => $"salesPersonGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", projectOwnerGuids.Select(z => $"projectOwnerGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", businessUnitGuids.Select(z => $"businessUnitGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", customerOwnerGuids.Select(z => $"customerOwnerGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", salesStatusTypeGuids.Select(z => $"salesStatusTypeGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&openProjects="+openProjects+"&"+string.Join("&", projectMemberUserGuids.Select(z => $"projectMemberUserGuids={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24453,7 +24453,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc &sortings[1].key=Identifier&sortings[1].value=Asc".</param>
 		/// <returns>All the sales accounts.</returns>
-		public async Task<SalesAccountModel[]> SalesAccounts_GetSalesAccountsAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SalesAccountModel[]> SalesAccounts_GetSalesAccountsAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesaccounts?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24595,7 +24595,7 @@ namespace MyNS
 		/// <returns>Projects</returns>
 		public async Task<ProjectOutputModel[]> Projects_GetSalesCasesAsync(
 					string pageToken, 
-					int rowCount, 
+					string rowCount, 
 					string[] customerGuids, 
 					string[] currencyGuids, 
 					string[] projectGuids, 
@@ -24604,13 +24604,13 @@ namespace MyNS
 					string[] salesPersonGuids, 
 					string[] projectOwnerGuids, 
 					string[] businessUnitGuids, 
-					double minimumBillableAmount, 
+					string minimumBillableAmount, 
 					string[] customerOwnerGuids, 
-					System.DateTimeOffset invoiceableDate, 
+					string invoiceableDate, 
 					string[] marketSegmentationGuids, 
 					string[] salesStatusTypeGuids, 
-					bool isClosed, 
-					bool hasRecurringFees, 
+					string isClosed, 
+					string hasRecurringFees, 
 					string[] companyCurrencyGuids, 
 					string[] projectMemberUserGuids, 
 					int[] numbers, 
@@ -24648,7 +24648,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Name&sortings[0].value=Desc &sortings[1].key=Code&sortings[1].value=Asc"</param>
 		/// <returns>Sales status types</returns>
-		public async Task<SalesStatusTypeOutputModel[]> SalesStatusTypes_GetSalesStatusTypesAsync(bool active, SalesStatusType salesState, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SalesStatusTypeOutputModel[]> SalesStatusTypes_GetSalesStatusTypesAsync(string active, SalesStatusType salesState, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesstatustypes?active="+active+"&salesState=" + salesState+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24818,7 +24818,7 @@ namespace MyNS
 		/// <param name="timeEntryTypeGuid">Optional: Filters time entries for given time entry types.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="changedSince">Optional: Get time entries that have been added or changed after this date time (greater or equal).</param>
-		public async Task<TimeEntryModel[]> TimeEntries_GetTimeEntriesAsync(int firstRow, string[] phaseGuid, string[] timeEntryTypeGuid, int rowCount, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TimeEntryModel[]> TimeEntries_GetTimeEntriesAsync(string firstRow, string[] phaseGuid, string[] timeEntryTypeGuid, string rowCount, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/timeentries?firstRow="+firstRow+"&"+string.Join("&", phaseGuid.Select(z => $"phaseGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", timeEntryTypeGuid.Select(z => $"timeEntryTypeGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24962,7 +24962,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculates the total row count.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc".</param>
 		/// <returns>Projects.</returns>
-		public async Task<TimeEntryTypeModel[]> TimeEntryTypes_GetTimeEntryTypesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TimeEntryTypeModel[]> TimeEntryTypes_GetTimeEntryTypesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/timeentrytypes?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25221,7 +25221,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=IsActive&sortings[0].value=Asc&sortings[1].key=Name&sortings[1].value=Desc.</param>
 		/// <returns>All the travel expense types.</returns>
-		public async Task<TravelExpenseTypeOutputModel[]> TravelExpenseTypes_GetTravelExpenseTypesAsync(bool active, int firstRow, int rowCount, string textToSearch, string code, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TravelExpenseTypeOutputModel[]> TravelExpenseTypes_GetTravelExpenseTypesAsync(string active, string firstRow, string rowCount, string textToSearch, string code, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelexpensetypes?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&code=" + (code==null? "" : System.Uri.EscapeDataString(code))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25417,7 +25417,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch.</param>
 		/// <param name="changedSince">Optional: Get travel reimbursements that have been added or changed after this date time (greater or equal).</param>
 		/// <param name="travelReimbursementStatusGuids">Optional: List of travel reimbursement status ids.</param>
-		public async Task<TravelReimbursementOutputModel[]> TravelReimbursements_GetTravelReimbursementsAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, string[] travelReimbursementStatusGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TravelReimbursementOutputModel[]> TravelReimbursements_GetTravelReimbursementsAsync(string pageToken, string rowCount, string changedSince, string[] travelReimbursementStatusGuids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursements?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", travelReimbursementStatusGuids.Select(z => $"travelReimbursementStatusGuids={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25586,7 +25586,7 @@ namespace MyNS
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <param name="expenseClass">Optional: Class of the expense. Mileage, DailyAllowance or OtherTravelExpense</param>
 		/// <returns>ProjectTravelExpenseOutputModel</returns>
-		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesForTravelReimbursementAsync(string travelReimbursementGuid, string pageToken, int rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesForTravelReimbursementAsync(string travelReimbursementGuid, string pageToken, string rowCount, ExpensesClass expenseClass, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursements/"+ (travelReimbursementGuid==null? "" : System.Uri.EscapeDataString(travelReimbursementGuid))+"/projecttravelexpenses&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&expenseClass=" + expenseClass;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25618,7 +25618,7 @@ namespace MyNS
 		/// <param name="textToSearch">Optional: Text to search from travel reimbursement name.</param>
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc".</param>
-		public async Task<TravelReimbursementStatusModel[]> TravelReimbursementStatus_GetTravelReimbursementStatusesAsync(bool active, int firstRow, int rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TravelReimbursementStatusModel[]> TravelReimbursementStatus_GetTravelReimbursementStatusesAsync(string active, string firstRow, string rowCount, string textToSearch, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursementstatuses?active="+active+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25767,7 +25767,7 @@ namespace MyNS
 		/// <param name="email">Optional: Email address of the user.</param>
 		/// <param name="purpose">Optional: Filter users by purpose.</param>
 		/// <returns>All the users</returns>
-		public async Task<UserOutputModel[]> Users_GetUsersAsync(string pageToken, int rowCount, bool isActive, string[] businessUnitGuids, string[] keywordGuids, System.DateTimeOffset changedSince, string[] supervisorUserGuids, string code, string email, GetUsersPurpose purpose, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserOutputModel[]> Users_GetUsersAsync(string pageToken, string rowCount, string isActive, string[] businessUnitGuids, string[] keywordGuids, string changedSince, string[] supervisorUserGuids, string code, string email, GetUsersPurpose purpose, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isActive="+isActive+"&"+string.Join("&", businessUnitGuids.Select(z => $"businessUnitGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", keywordGuids.Select(z => $"keywordGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", supervisorUserGuids.Select(z => $"supervisorUserGuids={System.Uri.EscapeDataString(z.ToString())}"))+"&code=" + (code==null? "" : System.Uri.EscapeDataString(code))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&purpose=" + purpose;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25825,7 +25825,7 @@ namespace MyNS
 		/// <param name="isActive">Optional: Get only active or inactive user custom properties.</param>
 		/// <param name="isInUse">Optional: Is the customer property used in any custom property usage.</param>
 		/// <param name="changedSince">Optional: Get custom properties that have been added or changed after this date time (greater or equal).</param>
-		public async Task<UserCustomPropertyOutputModel[]> UserCustomProperties_GetUserCustomPropertiesAsync(string pageToken, int rowCount, bool isActive, bool isInUse, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserCustomPropertyOutputModel[]> UserCustomProperties_GetUserCustomPropertiesAsync(string pageToken, string rowCount, string isActive, string isInUse, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customproperties?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isActive="+isActive+"&isInUse="+isInUse+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25994,7 +25994,7 @@ namespace MyNS
 		/// <param name="isActive">Optional: Get only active or inactive selection items.</param>
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="changedSince">Optional: Get custom property selection items that have been added or changed after this date time (greater or equal).</param>
-		public async Task<UserCustomPropertySelectionItemOutputModel[]> UserCustomPropertySelectionItems_GetUserCustomPropertySelectionItemsAsync(string customPropertyGuid, int rowCount, bool isActive, string pageToken, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserCustomPropertySelectionItemOutputModel[]> UserCustomPropertySelectionItems_GetUserCustomPropertySelectionItemsAsync(string customPropertyGuid, string rowCount, string isActive, string pageToken, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customproperties/"+ (customPropertyGuid==null? "" : System.Uri.EscapeDataString(customPropertyGuid))+"/usercustompropertyselectionitems&rowCount="+rowCount+"&isActive="+isActive+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26306,7 +26306,7 @@ namespace MyNS
 		/// <param name="isActive">Optional: Get only values of active or inactive user custom properties.</param>
 		/// <param name="targets">Optional: List of target for which to get the values.</param>
 		/// <param name="changedSince">Optional: Get user custom values that have been added or changed after this date time (greater or equal).</param>
-		public async Task<UserCustomValueOutputModel[]> UserCustomValues_GetUserCustomValuesAsync(string userGuid, string pageToken, int rowCount, bool isActive, string[] targets, System.DateTimeOffset changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserCustomValueOutputModel[]> UserCustomValues_GetUserCustomValuesAsync(string userGuid, string pageToken, string rowCount, string isActive, string[] targets, string changedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/customvalues&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&isActive="+isActive+"&"+string.Join("&", targets.Select(z => $"targets={System.Uri.EscapeDataString(z.ToString())}"))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26366,7 +26366,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>List of Flextime Adjustments.</returns>
-		public async Task<FlextimeAdjustmentOutputModel[]> FlextimeAdjustments_GetFlextimeAdjustmentsAsync(string userGuid, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<FlextimeAdjustmentOutputModel[]> FlextimeAdjustments_GetFlextimeAdjustmentsAsync(string userGuid, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/flextimeadjustments&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26396,7 +26396,7 @@ namespace MyNS
 		/// <param name="active">If not given, return all Keywords, if given as true return only active Keywords, if given as false returns only inactive Keywords.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=Keyword&sortings[0].value=Desc".</param>
 		/// <returns>Keywords.</returns>
-		public async Task<UserKeywordModel[]> Keywords_GetUserKeywordsAsync(string userGuid, bool active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserKeywordModel[]> Keywords_GetUserKeywordsAsync(string userGuid, string active, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/keywords&active="+active+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26477,7 +26477,7 @@ namespace MyNS
 		/// <param name="startDate">Start date search criteria. Only get project fees that have event date from this date.</param>
 		/// <param name="endDate">End date search criteria. Only get project fees that have event date until this date.</param>
 		/// <returns>ProjectFees</returns>
-		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetUserProjectFeesAsync(string userGuid, string pageToken, int rowCount, ProductOutputModelType productType, bool isBillable, bool isBilled, System.DateTimeOffset invoiceableDate, bool hasPhase, System.DateTimeOffset startDate, System.DateTimeOffset endDate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectFeeOutputModel[]> ProjectFees_GetUserProjectFeesAsync(string userGuid, string pageToken, string rowCount, ProductOutputModelType productType, string isBillable, string isBilled, string invoiceableDate, string hasPhase, string startDate, string endDate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/projectfees&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&productType=" + productType+"&isBillable="+isBillable+"&isBilled="+isBilled+"&invoiceableDate=" + invoiceableDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&hasPhase="+hasPhase+"&startDate=" + startDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&endDate=" + endDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26508,7 +26508,7 @@ namespace MyNS
 		/// <param name="firstRow">Optional: first row to fetch. Default 0 = first row.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>All the member cost exceptions for one project.</returns>
-		public async Task<ProjectMemberCostExceptionOutputModel[]> ProjectMemberCostExceptions_GetProjectMemberCostExceptionsForUserAsync(string userGuid, bool isProjectClosed, int firstRow, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectMemberCostExceptionOutputModel[]> ProjectMemberCostExceptions_GetProjectMemberCostExceptionsForUserAsync(string userGuid, string isProjectClosed, string firstRow, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/projectmembercostexceptions&isProjectClosed="+isProjectClosed+"&firstRow="+firstRow+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26545,7 +26545,7 @@ namespace MyNS
 		/// <param name="travelReimbursementGuid">Optional: ID of the travel reimbursement</param>
 		/// <param name="costCurrencyGuid">Optional: ID of the cost currency.</param>
 		/// <returns>ProjectTravelExpenseOutputModel</returns>
-		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesForUserAsync(string userGuid, System.DateOnly startDate, System.DateOnly endDate, string pageToken, int rowCount, ExpensesClass expenseClass, bool isReimbursed, bool isTravelReimbursementRequired, string travelReimbursementGuid, string costCurrencyGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseOutputModel[]> ProjectTravelExpenses_GetProjectTravelExpensesForUserAsync(string userGuid, string startDate, string endDate, string pageToken, string rowCount, ExpensesClass expenseClass, string isReimbursed, string isTravelReimbursementRequired, string travelReimbursementGuid, string costCurrencyGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/projecttravelexpenses&startDate="+startDate+"&endDate="+endDate+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&expenseClass=" + expenseClass+"&isReimbursed="+isReimbursed+"&isTravelReimbursementRequired="+isTravelReimbursementRequired+"&travelReimbursementGuid=" + (travelReimbursementGuid==null? "" : System.Uri.EscapeDataString(travelReimbursementGuid))+"&costCurrencyGuid=" + (costCurrencyGuid==null? "" : System.Uri.EscapeDataString(costCurrencyGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26578,9 +26578,9 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		public async Task<ResourceAllocationOutputModel> ResourceAllocations_GetResourceAllocationsByUserGuidAsync(
 					string userGuid, 
-					System.DateTimeOffset startDate, 
-					System.DateTimeOffset endDate, 
-					System.DateTimeOffset changedSince, 
+					string startDate, 
+					string endDate, 
+					string changedSince, 
 					LicenseUserType[] userLicenseTypes, 
 					string phaseGuid, 
 					string projectGuid, 
@@ -26595,7 +26595,7 @@ namespace MyNS
 					string salesStatusTypeGuid, 
 					string resourceAllocationGuid, 
 					SalesProgress salesProgress, 
-					int rowCount, 
+					string rowCount, 
 					string pageToken, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -26631,7 +26631,7 @@ namespace MyNS
 		/// <param name="firstRow">Optional: first row to fetch. Default 0 = first row.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>TimeEntries.</returns>
-		public async Task<TimeEntryModel[]> TimeEntries_GetTimeEntriesForUserAsync(string userGuid, System.DateTimeOffset startDate, System.DateTimeOffset endDate, string[] phaseGuid, string[] timeEntryTypeGuid, int firstRow, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TimeEntryModel[]> TimeEntries_GetTimeEntriesForUserAsync(string userGuid, string startDate, string endDate, string[] phaseGuid, string[] timeEntryTypeGuid, string firstRow, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/timeentries&startDate=" + startDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&endDate=" + endDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", phaseGuid.Select(z => $"phaseGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", timeEntryTypeGuid.Select(z => $"timeEntryTypeGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&firstRow="+firstRow+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26663,7 +26663,7 @@ namespace MyNS
 		/// <param name="startDate">Optional: Start date to from which to check travel expenses.</param>
 		/// <param name="endDate">Optional: End date to check for availability until travel expenses.</param>
 		/// <returns>TravelExpenseFile.</returns>
-		public async Task<ProjectTravelExpenseFileModel[]> Files_GetUsersTravelExpensesFilesAsync(string userGuid, int firstRow, int rowCount, System.DateTimeOffset startDate, System.DateTimeOffset endDate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectTravelExpenseFileModel[]> Files_GetUsersTravelExpensesFilesAsync(string userGuid, string firstRow, string rowCount, string startDate, string endDate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/travelexpensesfiles&firstRow="+firstRow+"&rowCount="+rowCount+"&startDate=" + startDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&endDate=" + endDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26815,7 +26815,7 @@ namespace MyNS
 		/// <param name="pageToken">Optional: page token to fetch the next page.</param>
 		/// <param name="rowCount">Optional: How many rows to fetch, Default 20, maximum 100.</param>
 		/// <returns>WorkHours</returns>
-		public async Task<WorkHourOutputModel[]> WorkHours_GetWorkHoursForUserAsync(string userGuid, System.DateTimeOffset startDate, System.DateTimeOffset endDate, string[] phaseGuid, string[] workTypeGuid, string pageToken, int rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkHourOutputModel[]> WorkHours_GetWorkHoursForUserAsync(string userGuid, string startDate, string endDate, string[] phaseGuid, string[] workTypeGuid, string pageToken, string rowCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/workhours&startDate=" + startDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&endDate=" + endDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", phaseGuid.Select(z => $"phaseGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", workTypeGuid.Select(z => $"workTypeGuid={System.Uri.EscapeDataString(z.ToString())}"))+"&pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26844,7 +26844,7 @@ namespace MyNS
 		/// <param name="countryGuid">If not given, return all vat rates in organizations country. If given return only for that country.</param>
 		/// <param name="active">If not given, return all vat rates, if given as true return only active ones, if given as false returns only inactive ones.</param>
 		/// <returns>Vat rates</returns>
-		public async Task<VatRateOutputModel[]> VatRates_GetVatRatesAsync(string countryGuid, bool active, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<VatRateOutputModel[]> VatRates_GetVatRatesAsync(string countryGuid, string active, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/vatrates?countryGuid=" + (countryGuid==null? "" : System.Uri.EscapeDataString(countryGuid))+"&active="+active;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -27127,7 +27127,7 @@ namespace MyNS
 		/// <param name="billableStatus">Billable status type</param>
 		/// <param name="eventDateStart">Optional: Get work hours that have event date after this date time (greater or equal).</param>
 		/// <param name="eventDateEnd">Optional: Get work hours that have event date before this date time (less or equal).</param>
-		public async Task<WorkHourOutputModel[]> WorkHours_GetWorkHoursAsync(string pageToken, int rowCount, System.DateTimeOffset changedSince, BillableStatusType billableStatus, System.DateOnly eventDateStart, System.DateOnly eventDateEnd, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkHourOutputModel[]> WorkHours_GetWorkHoursAsync(string pageToken, string rowCount, string changedSince, BillableStatusType billableStatus, string eventDateStart, string eventDateEnd, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/workhours?pageToken=" + (pageToken==null? "" : System.Uri.EscapeDataString(pageToken))+"&rowCount="+rowCount+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&billableStatus=" + billableStatus+"&eventDateStart="+eventDateStart+"&eventDateEnd="+eventDateEnd;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -27274,7 +27274,7 @@ namespace MyNS
 		/// <param name="calculateRowCount">Optional: Calculate total number of rows.</param>
 		/// <param name="sortings">Optional: A list of Key-Value pairs, containing names of fields and directions by which the results should be sorted. Any sortable field name (submodel fields not supported) in the model can be used, while value can be "Desc" or "Asc". Example: "?sortings[0].key=name&sortings[0].value=Asc".</param>
 		/// <returns>All the work types matching search criteria.</returns>
-		public async Task<WorkTypeOutputModel[]> WorkTypes_GetWorkTypesAsync(bool active, bool productive, int firstRow, int rowCount, string textToSearch, string code, System.DateTimeOffset changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WorkTypeOutputModel[]> WorkTypes_GetWorkTypesAsync(string active, string productive, string firstRow, string rowCount, string textToSearch, string code, string changedSince, bool calculateRowCount, KeyValuePairOfStringAndSortDirection[] sortings, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/worktypes?active="+active+"&productive="+productive+"&firstRow="+firstRow+"&rowCount="+rowCount+"&textToSearch=" + (textToSearch==null? "" : System.Uri.EscapeDataString(textToSearch))+"&code=" + (code==null? "" : System.Uri.EscapeDataString(code))+"&changedSince=" + changedSince.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&calculateRowCount="+calculateRowCount+"&"+string.Join("&", sortings.Select(z => $"sortings={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);

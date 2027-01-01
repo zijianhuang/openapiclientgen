@@ -24,12 +24,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ClientException
+	public class ClientException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServerException
+	public class ServerException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -79,7 +79,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagsMap
+	public class TagsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -292,7 +292,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagrisTagsMap
+	public class TagrisTagsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -543,7 +543,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ParametersMap
+	public class ParametersMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -972,7 +972,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LogConfigurationOptionsMap
+	public class LogConfigurationOptionsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1227,12 +1227,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EksLimits
+	public class EksLimits : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EksRequests
+	public class EksRequests : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1355,7 +1355,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EksLabelsMap
+	public class EksLabelsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1790,7 +1790,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ArrayJobStatusSummary
+	public class ArrayJobStatusSummary : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	

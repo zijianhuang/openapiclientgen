@@ -101,7 +101,7 @@ namespace MyNS
 	/// If this parameter is present, the operation only affects vectors that satisfy the filter. See https://www.pinecone.io/docs/metadata-filtering/.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VectorFilter
+	public class VectorFilter : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -676,7 +676,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VectorMetadata
+	public class VectorMetadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -744,10 +744,11 @@ namespace MyNS
 		/// Minimum: 0
 		/// Maximum: 10000
 		/// </summary>
+		[System.ComponentModel.DefaultValue(100)]
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="topK")]
 		[System.ComponentModel.DataAnnotations.Range(0, 10000)]
-		public long TopK { get; set; }
+		public long TopK { get; set; } = 100;
 		
 		/// <summary>
 		/// Vector dense data. This should be the same length as the dimension of the index being queried.

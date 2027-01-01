@@ -2031,7 +2031,7 @@ namespace MyNS
 	/// source > target map of strings for translations
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ContinuousProjectCachedStrings
+	public class ContinuousProjectCachedStrings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3075,7 +3075,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InstantTranslationResult
+	public class InstantTranslationResult : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

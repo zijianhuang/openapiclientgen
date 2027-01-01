@@ -89,7 +89,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class AlertAuditReportFileInfo
+	public class AlertAuditReportFileInfo : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1146,7 +1146,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class DutyAuditReportFileInfo
+	public class DutyAuditReportFileInfo : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

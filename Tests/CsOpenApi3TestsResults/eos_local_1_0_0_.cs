@@ -183,7 +183,7 @@ namespace MyNS
 		/// Structure holding detailed information about the connection
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="last_handshake")]
-		public string Last_handshake { get; set; }
+		public ConnectionsReturnLast_handshake Last_handshake { get; set; }
 		
 		/// <summary>
 		/// The IP address or URL of the peer
@@ -196,6 +196,76 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="syncing")]
 		public System.Nullable<System.Boolean> Syncing { get; set; }
+	}
+	
+	public class ConnectionsReturnLast_handshake
+	{
+		
+		/// <summary>
+		/// Agent name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public string Agent { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="chain_id")]
+		public Token Chain_id { get; set; }
+		
+		/// <summary>
+		/// Generation number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="generation")]
+		public System.Nullable<System.Int32> Generation { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="head_id")]
+		public Token Head_id { get; set; }
+		
+		/// <summary>
+		/// Head number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="head_num")]
+		public System.Nullable<System.Int32> Head_num { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="key")]
+		public Key Key { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="last_irreversible_block_id")]
+		public Token Last_irreversible_block_id { get; set; }
+		
+		/// <summary>
+		/// Last irreversible block number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="last_irreversible_block_num")]
+		public System.Nullable<System.Int32> Last_irreversible_block_num { get; set; }
+		
+		/// <summary>
+		/// Incremental value above a computed base
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="network_version")]
+		public System.Nullable<System.Int32> Network_version { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="node_id")]
+		public Token Node_id { get; set; }
+		
+		/// <summary>
+		/// Operating system name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="os")]
+		public string Os { get; set; }
+		
+		/// <summary>
+		/// IP address or URL of the peer
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="p2p_address")]
+		public string P2p_address { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sig")]
+		public Sig Sig { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="time")]
+		public Time Time { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="token")]
+		public Token Token { get; set; }
 	}
 	
 	public class DisconnectPostBody
@@ -235,7 +305,7 @@ namespace MyNS
 		/// Structure holding detailed information about the connection
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="last_handshake")]
-		public string Last_handshake { get; set; }
+		public StatusReturnLast_handshake Last_handshake { get; set; }
 		
 		/// <summary>
 		/// The IP address or URL of the peer
@@ -248,6 +318,95 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="syncing")]
 		public System.Nullable<System.Boolean> Syncing { get; set; }
+	}
+	
+	public class StatusReturnLast_handshake
+	{
+		
+		/// <summary>
+		/// Agent name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public string Agent { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="chain_id")]
+		public Token Chain_id { get; set; }
+		
+		/// <summary>
+		/// Generation number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="generation")]
+		public System.Nullable<System.Int32> Generation { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="head_id")]
+		public Token Head_id { get; set; }
+		
+		/// <summary>
+		/// Head number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="head_num")]
+		public System.Nullable<System.Int32> Head_num { get; set; }
+		
+		/// <summary>
+		/// Base58 encoded EOSIO public key
+		/// Pattern: ^(EOS|PUB_([RK]1|WA)_)[1-9A-HJ-NP-Za-km-z]+$
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="key")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^(EOS|PUB_([RK]1|WA)_)[1-9A-HJ-NP-Za-km-z]+$")]
+		public string Key { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="last_irreversible_block_id")]
+		public Token Last_irreversible_block_id { get; set; }
+		
+		/// <summary>
+		/// Last irreversible block number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="last_irreversible_block_num")]
+		public System.Nullable<System.Int32> Last_irreversible_block_num { get; set; }
+		
+		/// <summary>
+		/// Incremental value above a computed base
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="network_version")]
+		public System.Nullable<System.Int32> Network_version { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="node_id")]
+		public Token Node_id { get; set; }
+		
+		/// <summary>
+		/// Operating system name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="os")]
+		public string Os { get; set; }
+		
+		/// <summary>
+		/// IP address or URL of the peer
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="p2p_address")]
+		public string P2p_address { get; set; }
+		
+		/// <summary>
+		/// Base58 encoded EOSIO cryptographic signature
+		/// Pattern: ^SIG_([RK]1|WA)_[1-9A-HJ-NP-Za-km-z]+$
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="sig")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^SIG_([RK]1|WA)_[1-9A-HJ-NP-Za-km-z]+$")]
+		public string Sig { get; set; }
+		
+		/// <summary>
+		/// Date/time string in the format YYYY-MM-DDTHH:MM:SS.sss
+		/// Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}$
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="time")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}$")]
+		public string Time { get; set; }
+		
+		/// <summary>
+		/// Pattern: ^[0-9A-Fa-f]{64}$
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="token")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^[0-9A-Fa-f]{64}$")]
+		public string Token { get; set; }
 	}
 }
 

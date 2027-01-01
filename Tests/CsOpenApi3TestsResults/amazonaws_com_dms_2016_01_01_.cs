@@ -66,7 +66,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundFault
+	public class ResourceNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -228,12 +228,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidResourceStateFault
+	public class InvalidResourceStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AccessDeniedFault
+	public class AccessDeniedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -537,12 +537,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceQuotaExceededFault
+	public class ResourceQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceAlreadyExistsFault
+	public class ResourceAlreadyExistsFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2202,12 +2202,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KMSKeyNotAccessibleFault
+	public class KMSKeyNotAccessibleFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class S3AccessDeniedFault
+	public class S3AccessDeniedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2295,37 +2295,37 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SNSInvalidTopicFault
+	public class SNSInvalidTopicFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SNSNoAuthorizationFault
+	public class SNSNoAuthorizationFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KMSAccessDeniedFault
+	public class KMSAccessDeniedFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KMSDisabledFault
+	public class KMSDisabledFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KMSInvalidStateFault
+	public class KMSInvalidStateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KMSNotFoundFault
+	public class KMSNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KMSThrottlingFault
+	public class KMSThrottlingFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2379,7 +2379,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class S3ResourceNotFoundFault
+	public class S3ResourceNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2767,12 +2767,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReplicationSubnetGroupDoesNotCoverEnoughAZs
+	public class ReplicationSubnetGroupDoesNotCoverEnoughAZs : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidSubnet
+	public class InvalidSubnet : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3026,12 +3026,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InsufficientResourceCapacityFault
+	public class InsufficientResourceCapacityFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StorageQuotaExceededFault
+	public class StorageQuotaExceededFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3468,7 +3468,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CollectorNotFoundFault
+	public class CollectorNotFoundFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3493,7 +3493,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidOperationFault
+	public class InvalidOperationFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6127,7 +6127,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidCertificateFault
+	public class InvalidCertificateFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6576,7 +6576,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpgradeDependencyFailureFault
+	public class UpgradeDependencyFailureFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6617,7 +6617,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubnetAlreadyInUse
+	public class SubnetAlreadyInUse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7298,7 +7298,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KMSFault
+	public class KMSFault : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

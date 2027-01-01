@@ -57,7 +57,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfStringToString
+	public class MapOfStringToString : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -76,32 +76,32 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BadRequestException
+	public class BadRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotFoundException
+	public class NotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UnauthorizedException
+	public class UnauthorizedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TooManyRequestsException
+	public class TooManyRequestsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -198,12 +198,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PathToMapOfMethodSnapshot
+	public class PathToMapOfMethodSnapshot : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceUnavailableException
+	public class ServiceUnavailableException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -517,7 +517,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethod
+	public class MapOfMethod : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -694,7 +694,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethodSettings
+	public class MapOfMethodSettings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -782,7 +782,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfApiStageThrottleSettings
+	public class MapOfApiStageThrottleSettings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1273,7 +1273,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfIntegrationResponse
+	public class MapOfIntegrationResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1353,12 +1353,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfStringToBoolean
+	public class MapOfStringToBoolean : System.Collections.Generic.Dictionary<string, System.Boolean>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethodResponse
+	public class MapOfMethodResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1560,7 +1560,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfKeyUsages
+	public class MapOfKeyUsages : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1664,7 +1664,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfStringToList
+	public class MapOfStringToList : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2933,7 +2933,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethodSnapshot
+	public class MapOfMethodSnapshot : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

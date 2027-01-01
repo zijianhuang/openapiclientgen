@@ -56,17 +56,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidParametersException
+	public class InvalidParametersException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -95,7 +95,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DuplicateResourceException
+	public class DuplicateResourceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -233,12 +233,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TagOptionNotMigratedException
+	public class TagOptionNotMigratedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InvalidStateException
+	public class InvalidStateException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -406,7 +406,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SourceProvisioningArtifactPropertiesMap
+	public class SourceProvisioningArtifactPropertiesMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -676,7 +676,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OperationNotSupportedException
+	public class OperationNotSupportedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1022,7 +1022,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProvisioningArtifactInfo
+	public class ProvisioningArtifactInfo : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1245,7 +1245,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ServiceActionDefinitionMap
+	public class ServiceActionDefinitionMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1379,7 +1379,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceInUseException
+	public class ResourceInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2996,7 +2996,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExecutionParameterMap
+	public class ExecutionParameterMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4188,7 +4188,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProductViewAggregations
+	public class ProductViewAggregations : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4216,7 +4216,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProductViewFilters
+	public class ProductViewFilters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4399,7 +4399,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProvisionedProductFilters
+	public class ProvisionedProductFilters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4728,7 +4728,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProvisionedProductProperties
+	public class ProvisionedProductProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

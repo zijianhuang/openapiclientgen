@@ -318,7 +318,7 @@ namespace MyNS
 	/// Relationship
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Relationship
+	public class Relationship : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -364,7 +364,7 @@ namespace MyNS
 	/// All Attraction's extensions
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttractionExtensions
+	public class AttractionExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -626,7 +626,7 @@ namespace MyNS
 	/// Event's display settings extension
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DisplaySettingExtension
+	public class DisplaySettingExtension : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1665,12 +1665,12 @@ namespace MyNS
 	/// All Event's extensions
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EventExtensions
+	public class EventExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Extension
+	public class Extension : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1795,7 +1795,7 @@ namespace MyNS
 	/// Venue's geocode extension
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GeolocationVenueExtensions
+	public class GeolocationVenueExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1803,7 +1803,7 @@ namespace MyNS
 	/// Venue's Host extension
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HostExtension
+	public class HostExtension : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1980,7 +1980,7 @@ namespace MyNS
 	/// The Attraction Tool (TAT) extension
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TatExtension
+	public class TatExtension : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1988,7 +1988,7 @@ namespace MyNS
 	/// Attraction's extension (ticketmaster source)
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TicketmasterAttractionExtensions
+	public class TicketmasterAttractionExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1996,7 +1996,7 @@ namespace MyNS
 	/// Event's extension (ticketmaster source)
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TicketmasterEventExtensions
+	public class TicketmasterEventExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2004,7 +2004,7 @@ namespace MyNS
 	/// Venue's extension (ticketmaster source)
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TicketmasterVenueExtensions
+	public class TicketmasterVenueExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2012,7 +2012,7 @@ namespace MyNS
 	/// All Venue's extensions
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VenueExtensions
+	public class VenueExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

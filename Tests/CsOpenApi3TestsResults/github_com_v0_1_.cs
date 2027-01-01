@@ -1799,7 +1799,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HangupAllCallsParameters
+	public class HangupAllCallsParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2495,10 +2495,8 @@ namespace MyNS
 		
 		/// <summary>
 		/// Adjust the pitch
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Single.MaxValue)]
 		public System.Nullable<System.Single> Pitch { get; set; }
 		
 		/// <summary>
@@ -2521,18 +2519,14 @@ namespace MyNS
 		
 		/// <summary>
 		/// Adjust the rate
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Single.MaxValue)]
 		public System.Nullable<System.Single> Rate { get; set; }
 		
 		/// <summary>
 		/// Adjust the tempo
-		/// Minimum: 0
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		[System.ComponentModel.DataAnnotations.Range(0, System.Single.MaxValue)]
 		public System.Nullable<System.Single> Tempo { get; set; }
 	}
 	

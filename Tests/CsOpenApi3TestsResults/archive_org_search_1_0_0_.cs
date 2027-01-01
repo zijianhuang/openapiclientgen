@@ -34,7 +34,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Hit
+	public class Hit : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

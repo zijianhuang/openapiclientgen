@@ -1304,7 +1304,7 @@ namespace MyNS
 	/// When custom mappings are configured on the resource, the result is included here.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomMappings
+	public class CustomMappings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2622,7 +2622,7 @@ namespace MyNS
 		/// Status of this merchant.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public LocationStatus Status { get; set; }
+		public System.Nullable<MerchantStatus> Status { get; set; }
 		
 		/// <summary>
 		/// The date and time when the object was last updated.
@@ -2687,6 +2687,20 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		custom = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum MerchantStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		active = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		inactive = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		other = 2,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

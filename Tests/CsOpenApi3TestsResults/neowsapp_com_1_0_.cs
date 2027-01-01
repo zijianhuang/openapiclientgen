@@ -104,7 +104,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HashMap_string_List_NearEarthObject_
+	public class HashMap_string_List_NearEarthObject_ : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

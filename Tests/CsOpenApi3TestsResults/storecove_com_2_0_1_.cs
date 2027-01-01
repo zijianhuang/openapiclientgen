@@ -31,7 +31,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="party")]
-		public Party Party { get; set; }
+		public ReceiverParty Party { get; set; }
 		
 		/// <summary>
 		/// A list of legal and tax identifiers for this customer.
@@ -44,7 +44,7 @@ namespace MyNS
 	/// A party that can receive or send invoices
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Party
+	public class ReceiverParty
 	{
 		
 		/// <summary>
@@ -3198,7 +3198,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="party")]
-		public Party Party { get; set; }
+		public ReceiverParty Party { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -20709,6 +20709,38 @@ namespace MyNS
 	}
 	
 	/// <summary>
+	/// A party that can receive or send invoices
+	/// </summary>
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Party
+	{
+		
+		/// <summary>
+		/// The address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="address")]
+		public Address Address { get; set; }
+		
+		/// <summary>
+		/// The name of the company receiving the invoice
+		/// Required
+		/// Min length: 2
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="companyName")]
+		[System.ComponentModel.DataAnnotations.MinLength(2)]
+		public string CompanyName { get; set; }
+		
+		/// <summary>
+		/// Contact details for the invoice
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="contact")]
+		public Contact Contact { get; set; }
+	}
+	
+	/// <summary>
 	/// The originator of the line.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -22236,38 +22268,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		rfc822 = 0,
-	}
-	
-	/// <summary>
-	/// A party that can receive or send invoices
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ReceiverParty
-	{
-		
-		/// <summary>
-		/// The address
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="address")]
-		public Address Address { get; set; }
-		
-		/// <summary>
-		/// The name of the company receiving the invoice
-		/// Required
-		/// Min length: 2
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="companyName")]
-		[System.ComponentModel.DataAnnotations.MinLength(2)]
-		public string CompanyName { get; set; }
-		
-		/// <summary>
-		/// Contact details for the invoice
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="contact")]
-		public Contact Contact { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

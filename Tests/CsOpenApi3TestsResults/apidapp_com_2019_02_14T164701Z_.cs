@@ -19,7 +19,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Empty
+	public class Empty : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

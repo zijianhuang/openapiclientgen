@@ -19,7 +19,7 @@ namespace MyNS
 	
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Questions_Collection
+	public class Questions_Collection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

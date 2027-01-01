@@ -367,7 +367,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class AttractionExtensions
+	public class AttractionExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1310,7 +1310,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class EventExtensions
+	public class EventExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1357,7 +1357,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Extension
+	public class Extension : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1444,7 +1444,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class HostExtension
+	public class HostExtension : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1537,7 +1537,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class PublicVisibility
+	public class PublicVisibility : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1635,7 +1635,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Source
+	public class Source : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1644,7 +1644,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class TatExtension
+	public class TatExtension : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1653,7 +1653,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class TicketmasterAttractionExtensions
+	public class TicketmasterAttractionExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1677,7 +1677,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class TicketmasterVenueExtensions
+	public class TicketmasterVenueExtensions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

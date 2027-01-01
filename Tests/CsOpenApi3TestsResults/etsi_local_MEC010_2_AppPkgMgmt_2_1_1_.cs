@@ -815,7 +815,7 @@ namespace MyNS
 	/// Additional information of application package artifacts that are not application software images. Type is TBD
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AppPkgArtifactInfo
+	public class AppPkgArtifactInfo : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1027,7 +1027,7 @@ namespace MyNS
 	/// 'This data type represents a list of key-value pairs. The order of the pairs in the list is not significant. In JSON, a set of key-value pairs is represented as an object. It shall comply with the provisions defined in clause 4 of IETF RFC 8259'
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KeyValuePairs
+	public class KeyValuePairs : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1167,7 +1167,7 @@ namespace MyNS
 	/// Information of application software image in application package. Type is TBD
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AppPkgSWImageInfo
+	public class AppPkgSWImageInfo : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1315,7 +1315,7 @@ namespace MyNS
 	/// See MEC011
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CategoryRef
+	public class CategoryRef : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1471,7 +1471,7 @@ namespace MyNS
 	/// See MEC011
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SecurityInfo
+	public class SecurityInfo : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -4360,7 +4360,7 @@ namespace MyNS
 	/// A valid ISO 3166-1 Alpha-2 or ISO 3166-1 Alpha-3 code.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ISOCountryCode
+	public class ISOCountryCode : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6358,7 +6358,7 @@ namespace MyNS
 	/// Subscription metadata; different for each customer
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubscriptionMetadata
+	public class SubscriptionMetadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7796,15 +7796,9 @@ namespace MyNS
 		/// </summary>
 		/// <param name="added_date">Show images added on the specified date</param>
 		/// <param name="added_date_start">Show images added on or after the specified date</param>
-		/// <param name="aspect_ratio_min">Show images with the specified aspect ratio or higher, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image
-		/// Minimum: 0
-		// </param>
-		/// <param name="aspect_ratio_max">Show images with the specified aspect ratio or lower, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image
-		/// Minimum: 0
-		// </param>
-		/// <param name="aspect_ratio">Show images with the specified aspect ratio, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image
-		/// Minimum: 0
-		// </param>
+		/// <param name="aspect_ratio_min">Show images with the specified aspect ratio or higher, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image</param>
+		/// <param name="aspect_ratio_max">Show images with the specified aspect ratio or lower, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image</param>
+		/// <param name="aspect_ratio">Show images with the specified aspect ratio, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image</param>
 		/// <param name="added_date_end">Show images added before the specified date</param>
 		/// <param name="category">Show images with the specified Shutterstock-defined category; specify a category name or ID</param>
 		/// <param name="color">Specify either a hexadecimal color in the format '4F21EA' or 'grayscale'; the API returns images that use similar colors</param>
@@ -9755,15 +9749,9 @@ namespace MyNS
 		/// </summary>
 		/// <param name="added_date">Show images added on the specified date</param>
 		/// <param name="added_date_start">Show images added on or after the specified date</param>
-		/// <param name="aspect_ratio_min">Show images with the specified aspect ratio or higher, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image
-		/// Minimum: 0
-		// </param>
-		/// <param name="aspect_ratio_max">Show images with the specified aspect ratio or lower, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image
-		/// Minimum: 0
-		// </param>
-		/// <param name="aspect_ratio">Show images with the specified aspect ratio, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image
-		/// Minimum: 0
-		// </param>
+		/// <param name="aspect_ratio_min">Show images with the specified aspect ratio or higher, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image</param>
+		/// <param name="aspect_ratio_max">Show images with the specified aspect ratio or lower, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image</param>
+		/// <param name="aspect_ratio">Show images with the specified aspect ratio, using a positive decimal of the width divided by the height, such as 1.7778 for a 16:9 image</param>
 		/// <param name="ai_search">Set to true and specify the `ai_objective` and `ai_industry` parameters to use AI-powered search; the API returns information about how well images meet the objective for the industry </param>
 		/// <param name="ai_labels_limit">For AI-powered search, specify the maximum number of labels to return
 		/// Minimum: 0

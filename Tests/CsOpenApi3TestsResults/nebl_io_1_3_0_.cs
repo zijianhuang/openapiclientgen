@@ -519,7 +519,7 @@ namespace MyNS
 	/// Depending on the function called, the structure and information contained in this object will vary
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GetStatusResponse
+	public class GetStatusResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -1454,7 +1454,7 @@ namespace MyNS
 		/// <param name="filter">Filter your Virtual Numbers by tag or by number.</param>
 		/// <returns>A 200 OK response means your request has been successful. Your Virtual Number(s) will be returned in the response body.
 		///</returns>
-		public async Task<string> GetNumbersAsync(int limit, int offset, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetNumbersReturn> GetNumbersAsync(int limit, int offset, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "virtual-numbers?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1468,7 +1468,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<GetNumbersReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1636,7 +1636,7 @@ namespace MyNS
 		/// Max length: 10
 		// </param>
 		/// <returns>Successful Response</returns>
-		public async Task<string> GetRecipientOptoutsAsync(int limit, int offset, string virtual_number, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetRecipientOptoutsReturn> GetRecipientOptoutsAsync(int limit, int offset, string virtual_number, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "virtual-numbers/{virtual_number}/optouts?limit="+limit+"&offset="+offset;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1650,7 +1650,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<GetRecipientOptoutsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1813,6 +1813,40 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="reportUrl")]
 		public string ReportUrl { get; set; }
+	}
+	
+	public class GetNumbersReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="paging")]
+		public Paging Paging { get; set; }
+		
+		/// <summary>
+		/// The paginated results of your request. To fetch the next set of results, send another request and provide the succeeding offset value.
+		///
+		/// Minimum items: 0
+		/// Maximum items: 50
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="virtualNumbers")]
+		[System.ComponentModel.DataAnnotations.Length(0, 50)]
+		public Virtual_number[] VirtualNumbers { get; set; }
+	}
+	
+	public class GetRecipientOptoutsReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="paging")]
+		public Paging Paging { get; set; }
+		
+		/// <summary>
+		/// The paginated results of your request. To fetch the next set of results, send another request and provide the succeeding offset value.
+		///
+		/// Minimum items: 0
+		/// Maximum items: 50
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="recipientOptouts")]
+		[System.ComponentModel.DataAnnotations.Length(0, 50)]
+		public Recipient_optout[] RecipientOptouts { get; set; }
 	}
 }
 

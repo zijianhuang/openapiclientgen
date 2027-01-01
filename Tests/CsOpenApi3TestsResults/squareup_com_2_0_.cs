@@ -18012,7 +18012,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GANSource
+	public class GANSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -18662,12 +18662,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Info
+	public class Info : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InfoCode
+	public class InfoCode : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -22868,7 +22868,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Reason
+	public class Reason : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -26140,7 +26140,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Status
+	public class Status : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -26494,7 +26494,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Type
+	public class Type : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -29263,7 +29263,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Invoice_delivery_methodInvoiceDeliveryMethod
+	public class Invoice_delivery_methodInvoiceDeliveryMethod : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

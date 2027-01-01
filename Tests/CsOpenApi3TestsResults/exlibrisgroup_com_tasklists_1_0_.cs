@@ -82,7 +82,7 @@ namespace MyNS
 		/// <param name="printout_id">A list of Printout IDs (for example: 123,456,778) from 1 to the limit of 100 Optional. Use of this option overrides all of the filtering parameters</param>
 		/// <param name="op">The operation to perform on the printout. Currently, the options are: 'mark_as_printed','mark_as_canceled'</param>
 		/// <returns>OK - This method returns an object based on rest_printouts.xsd. See [here](/alma/apis/docs/xsd/rest_printouts.xsd)</returns>
-		public async Task PostSlashalmawsSlashv1Slashtask_listsSlashprintoutsAsync(string letter, string status, string printer_id, string printout_id, string op, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> PostSlashalmawsSlashv1Slashtask_listsSlashprintoutsAsync(string letter, string status, string printer_id, string printout_id, string op, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "almaws/v1/task-lists/printouts?letter=" + (letter==null? "" : System.Uri.EscapeDataString(letter))+"&status=" + (status==null? "" : System.Uri.EscapeDataString(status))+"&printer_id=" + (printer_id==null? "" : System.Uri.EscapeDataString(printer_id))+"&printout_id=" + (printout_id==null? "" : System.Uri.EscapeDataString(printout_id))+"&op=" + (op==null? "" : System.Uri.EscapeDataString(op));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -90,6 +90,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Schema>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -104,7 +106,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="printout_id">The Printout ID</param>
 		/// <returns>OK - This method returns an object based on rest_printout.xsd. See [here](/alma/apis/docs/xsd/rest_printout.xsd)</returns>
-		public async Task GetSlashalmawsSlashv1Slashtask_listsSlashprintoutsSlashprintout_idAsync(string printout_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Items> GetSlashalmawsSlashv1Slashtask_listsSlashprintoutsSlashprintout_idAsync(string printout_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "almaws/v1/task-lists/printouts/"+ (printout_id==null? "" : System.Uri.EscapeDataString(printout_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -117,6 +119,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Items>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -132,7 +136,7 @@ namespace MyNS
 		/// <param name="printout_id">The Printout ID</param>
 		/// <param name="op">The operation to perform on the printout. Currently, the options are 'mark_as_printed','mark_as_canceled'</param>
 		/// <returns>OK - This method returns an object based on rest_printout.xsd. See [here](/alma/apis/docs/xsd/rest_printout.xsd)</returns>
-		public async Task PostSlashalmawsSlashv1Slashtask_listsSlashprintoutsSlashprintout_idAsync(string printout_id, string op, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Items> PostSlashalmawsSlashv1Slashtask_listsSlashprintoutsSlashprintout_idAsync(string printout_id, string op, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "almaws/v1/task-lists/printouts/"+ (printout_id==null? "" : System.Uri.EscapeDataString(printout_id))+"&op=" + (op==null? "" : System.Uri.EscapeDataString(op));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -140,6 +144,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Items>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -198,7 +204,7 @@ namespace MyNS
 		/// <param name="reported">Show reported results: Y/N. Optional.</param>
 		/// <param name="printed">Show printed results: Y/N. Optional.</param>
 		/// <returns>OK - This method returns an object based on rest_requested_resources.xsd. See [here](/alma/apis/docs/xsd/rest_requested_resources.xsd)</returns>
-		public async Task PostSlashalmawsSlashv1Slashtask_listsSlashrequested_resourcesAsync(string library, string circ_desk, string op, string location, string pickup_inst, string reported, string printed, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> PostSlashalmawsSlashv1Slashtask_listsSlashrequested_resourcesAsync(string library, string circ_desk, string op, string location, string pickup_inst, string reported, string printed, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "almaws/v1/task-lists/requested-resources?library=" + (library==null? "" : System.Uri.EscapeDataString(library))+"&circ_desk=" + (circ_desk==null? "" : System.Uri.EscapeDataString(circ_desk))+"&op=" + (op==null? "" : System.Uri.EscapeDataString(op))+"&location=" + (location==null? "" : System.Uri.EscapeDataString(location))+"&pickup_inst=" + (pickup_inst==null? "" : System.Uri.EscapeDataString(pickup_inst))+"&reported=" + (reported==null? "" : System.Uri.EscapeDataString(reported))+"&printed=" + (printed==null? "" : System.Uri.EscapeDataString(printed));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -206,6 +212,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Schema>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -262,7 +270,7 @@ namespace MyNS
 		/// <param name="requested_format">Requested format of the resource. Optional. List of possible formats can be retrieved using the [GET almaws/v1/conf/code-tables/RequestFormats API](https://developers.exlibrisgroup.com/alma/apis/conf/GET/gwPcGly021p29HpB7XTI4K7cQ0vuYHLS4NSgDGmcRpRYqx5hIMRTng9SIKO5Vof+/37088dc9-c685-4641-bc7f-60b5ca7cabed).</param>
 		/// <param name="supplied_format">Supplied Format of the resource. Optional. List of possible formats can be retrieved using the [GET almaws/v1/conf/code-tables/RequestFormats API](https://developers.exlibrisgroup.com/alma/apis/conf/GET/gwPcGly021p29HpB7XTI4K7cQ0vuYHLS4NSgDGmcRpRYqx5hIMRTng9SIKO5Vof+/37088dc9-c685-4641-bc7f-60b5ca7cabed).</param>
 		/// <returns>OK - This method returns an object based on rest_user_resource_sharing_request.xsd. See [here](/alma/apis/docs/xsd/rest_user_resource_sharing_request.xsd)</returns>
-		public async Task PostSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsAsync(string library, string op, string status, string printed, string reported, string partner, string requested_format, string supplied_format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Items> PostSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsAsync(string library, string op, string status, string printed, string reported, string partner, string requested_format, string supplied_format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "almaws/v1/task-lists/rs/lending-requests?library=" + (library==null? "" : System.Uri.EscapeDataString(library))+"&op=" + (op==null? "" : System.Uri.EscapeDataString(op))+"&status=" + (status==null? "" : System.Uri.EscapeDataString(status))+"&printed=" + (printed==null? "" : System.Uri.EscapeDataString(printed))+"&reported=" + (reported==null? "" : System.Uri.EscapeDataString(reported))+"&partner=" + (partner==null? "" : System.Uri.EscapeDataString(partner))+"&requested_format=" + (requested_format==null? "" : System.Uri.EscapeDataString(requested_format))+"&supplied_format=" + (supplied_format==null? "" : System.Uri.EscapeDataString(supplied_format));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -270,6 +278,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Items>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -749,7 +759,665 @@ namespace MyNS
 		/// UserResourceSharingRequest object.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="user_resource_sharing_request")]
-		public string[] User_resource_sharing_request { get; set; }
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_request[] GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_request { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_request
+	{
+		
+		/// <summary>
+		/// List of additional barcodes. Note that the first one appears in the main barcode field.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="additional_barcode")]
+		public string[] Additional_barcode { get; set; }
+		
+		/// <summary>
+		/// The name of an additional contact.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="additional_person_name")]
+		public string Additional_person_name { get; set; }
+		
+		/// <summary>
+		/// Indication whether the requester has agreed to the copyright terms. Mandatory for borrowing requests. Currently not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="agree_to_copyright_terms")]
+		public System.Nullable<System.Boolean> Agree_to_copyright_terms { get; set; }
+		
+		/// <summary>
+		/// Indication whether other formats besides the value in format field are acceptable. Default is false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="allow_other_formats")]
+		public System.Nullable<System.Boolean> Allow_other_formats { get; set; }
+		
+		/// <summary>
+		/// Author of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="author")]
+		public string Author { get; set; }
+		
+		/// <summary>
+		/// Author initials of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="author_initials")]
+		public string Author_initials { get; set; }
+		
+		/// <summary>
+		/// Barcode of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="barcode")]
+		public string Barcode { get; set; }
+		
+		/// <summary>
+		/// The note of the bibliographic record.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bib_note")]
+		public string Bib_note { get; set; }
+		
+		/// <summary>
+		/// The call number of the book. Indicates the library shelf on which the books are located.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="call_number")]
+		public string Call_number { get; set; }
+		
+		/// <summary>
+		/// The chapter number in the journal that contains the article.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="chapter")]
+		public string Chapter { get; set; }
+		
+		/// <summary>
+		/// For a book chapter, the author of this chapter.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="chapter_author")]
+		public string Chapter_author { get; set; }
+		
+		/// <summary>
+		/// For a book chapter, the title of this chapter.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="chapter_title")]
+		public string Chapter_title { get; set; }
+		
+		/// <summary>
+		/// Type of the requested resource. For example, book or article. Mandatory for borrowing requests. Mandatory when creating a lending request unless mms_id is supplied. For borrowing requests, possible codes are listed in 'PhysicalReadingListCitationTypes' [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API): BK / CR. For lending requests, possible codes are listed in PR_CitationType [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API): BOOK / JOURNAL.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="citation_type")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestCitation_type Citation_type { get; set; }
+		
+		/// <summary>
+		/// The copyright status of the request. Relevant if requested format is Digital, and 'rs_borrower_copyright_management' in customer parameters is true. Possible options are listed in 'ResourceSharingCopyrightsStatus' [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API), default is generated per request. Relevant for GET, POST and PUT of borrowing requests, and GET of lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="copyright_status")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestCopyright_status Copyright_status { get; set; }
+		
+		/// <summary>
+		/// The request creation date.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="created_date")]
+		public System.Nullable<System.DateOnly> Created_date { get; set; }
+		
+		/// <summary>
+		/// The request creation time.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="created_time")]
+		public System.Nullable<System.DateTimeOffset> Created_time { get; set; }
+		
+		/// <summary>
+		/// The doi of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="doi")]
+		public string Doi { get; set; }
+		
+		/// <summary>
+		/// The edition of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="edition")]
+		public string Edition { get; set; }
+		
+		/// <summary>
+		/// The editor of the book (typically used for books where chapters have different authors).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="editor")]
+		public string Editor { get; set; }
+		
+		/// <summary>
+		/// The end page of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="end_page")]
+		public string End_page { get; set; }
+		
+		/// <summary>
+		/// External identifier of the resource sharing request. Mandatory when creating a lending request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="external_id")]
+		public string External_id { get; set; }
+		
+		/// <summary>
+		/// Format of the resource requested. For example, physical or digital. Mandatory. Possible codes are listed in RequestFormats [code tables](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="format")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestFormat Format { get; set; }
+		
+		/// <summary>
+		/// The code of the fund. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="fund")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestFund Fund { get; set; }
+		
+		/// <summary>
+		/// Indication whether the request has active notes. Output parameter.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="has_active_notes")]
+		public System.Nullable<System.Boolean> Has_active_notes { get; set; }
+		
+		/// <summary>
+		/// ISBN of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="isbn")]
+		public string Isbn { get; set; }
+		
+		/// <summary>
+		/// ISSN of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="issn")]
+		public string Issn { get; set; }
+		
+		/// <summary>
+		/// The issue of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="issue")]
+		public string Issue { get; set; }
+		
+		/// <summary>
+		/// The title of the journal. Relevant when an article is requested.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="journal_title")]
+		public string Journal_title { get; set; }
+		
+		/// <summary>
+		/// Last date the request is needed. Optional.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="last_interest_date")]
+		public System.Nullable<System.DateOnly> Last_interest_date { get; set; }
+		
+		/// <summary>
+		/// Date by which the last change to the request was made.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="last_modified_date")]
+		public System.Nullable<System.DateOnly> Last_modified_date { get; set; }
+		
+		/// <summary>
+		/// Time by which the last change to the request was made.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="last_modified_time")]
+		public System.Nullable<System.DateTimeOffset> Last_modified_time { get; set; }
+		
+		/// <summary>
+		/// The library of congress number of the book.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="lcc_number")]
+		public string Lcc_number { get; set; }
+		
+		/// <summary>
+		/// The code of the resource sharing request Level of Service. Possible options are listed in 'LevelOfService' [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API), default is generated per request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="level_of_service")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestLevel_of_service Level_of_service { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="lost_damaged_fee")]
+		public Shipping_cost Lost_damaged_fee { get; set; }
+		
+		/// <summary>
+		/// Maximum fee the user is willing to pay for the request. Currently not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="maximum_fee")]
+		public System.Nullable<System.Single> Maximum_fee { get; set; }
+		
+		/// <summary>
+		/// MMS ID of the requested resource. Borrowing request: this is relevant after physical material has arrived. Lending request: if supplied when creating a request, the request will be attached to this bib record. See [GET BIB API](https://developers.exlibrisgroup.com/alma/apis/bibs/GET/gwPcGly021om4RTvtjbPleCklCGxeYAf3JPdiJpJhUA=/af2fb69d-64f4-42bc-bb05-d8a0ae56936e).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="mms_id")]
+		public string Mms_id { get; set; }
+		
+		/// <summary>
+		/// Indication whether patron information is needed. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="need_patron_info")]
+		public System.Nullable<System.Boolean> Need_patron_info { get; set; }
+		
+		/// <summary>
+		/// General note.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="note")]
+		public string Note { get; set; }
+		
+		/// <summary>
+		/// The oclc number of the book.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="oclc_number")]
+		public string Oclc_number { get; set; }
+		
+		/// <summary>
+		/// The other standard id of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="other_standard_id")]
+		public string Other_standard_id { get; set; }
+		
+		/// <summary>
+		/// The resource sharing library code. See [Get libraries API](https://developers.exlibrisgroup.com/alma/apis/conf/GET/gwPcGly021p29HpB7XTI4Dp4I8TKv6CAxBlD4LyRaVE=/37088dc9-c685-4641-bc7f-60b5ca7cabed). Borrowing request: Optional. Used only when there are more than one resource sharing library defined for the user. Lending request: Mandatory.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="owner")]
+		public string Owner { get; set; }
+		
+		/// <summary>
+		/// The relevant pages of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="pages")]
+		public string Pages { get; set; }
+		
+		/// <summary>
+		/// The part of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="part")]
+		public string Part { get; set; }
+		
+		/// <summary>
+		/// The code of the partner related to this request. See [Get partners API](https://developers.exlibrisgroup.com/alma/apis/partners/GET/gwPcGly021piAVNPLaef7suP1zfa6Lui/8883ef41-c3b8-4792-9ff8-cb6b729d6e07). Mandatory when creating a lending request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="partner")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestPartner Partner { get; set; }
+		
+		/// <summary>
+		/// The pickup library code where the resource will be delivered. Relevant and mandatory for physical format delivery Borrowing request. Optional for digital format. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="pickup_location")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestPickup_location Pickup_location { get; set; }
+		
+		/// <summary>
+		/// The pickup location type. The pickup location type. Possible values are: LIBRARY, CIRCULATION_DESK.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="pickup_location_type")]
+		public string Pickup_location_type { get; set; }
+		
+		/// <summary>
+		/// The publication place of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="place_of_publication")]
+		public string Place_of_publication { get; set; }
+		
+		/// <summary>
+		/// The pmid of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="pmid")]
+		public string Pmid { get; set; }
+		
+		/// <summary>
+		/// Preferred send method. Possible options are listed in 'ResourceSharingRequestSendMethod' [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API). Currently not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="preferred_send_method")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestPreferred_send_method Preferred_send_method { get; set; }
+		
+		/// <summary>
+		/// Indication whether the request is printed. Output parameter. Relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="printed")]
+		public System.Nullable<System.Boolean> Printed { get; set; }
+		
+		/// <summary>
+		/// Publisher of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="publisher")]
+		public string Publisher { get; set; }
+		
+		/// <summary>
+		/// The code of the reading room where the item will be picked up. Mandatory when for_reading_room_only is true. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reading_room")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestReading_room Reading_room { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="receive_cost")]
+		public Shipping_cost Receive_cost { get; set; }
+		
+		/// <summary>
+		/// The remote record id of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="remote_record_id")]
+		public string Remote_record_id { get; set; }
+		
+		/// <summary>
+		/// Indication whether the request is reported. Output parameter. Relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reported")]
+		public System.Nullable<System.Boolean> Reported { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="request_cost")]
+		public Shipping_cost Request_cost { get; set; }
+		
+		/// <summary>
+		/// Internal identifier of the resource sharing request in Alma, generated by Alma. Should be used in subsequent queries regarding the request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="request_id")]
+		public string Request_id { get; set; }
+		
+		/// <summary>
+		/// The requested language for the resource sharing request. Possible codes are the enabled fields in ResourceSharingLanguages [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API). Default is null.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="requested_language")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestRequested_language Requested_language { get; set; }
+		
+		/// <summary>
+		/// A description of the requested media. possible values are 1-7 (codes from request media code table), and the codes from 'AdditionalRequestedMedia' [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API). The valid values are according to the Requested media definition mapping table.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="requested_media")]
+		public string Requested_media { get; set; }
+		
+		/// <summary>
+		/// The primary identifier and full name of the requesting user. Relevant for borrowing requests. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="requester")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestRequester Requester { get; set; }
+		
+		/// <summary>
+		/// List of related notes that appear in the Notes tab in the UI..
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="rs_note")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestRs_note[] GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestRs_note { get; set; }
+		
+		/// <summary>
+		/// The series title number of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="series_title_number")]
+		public string Series_title_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="shipping_cost")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestShipping_cost Shipping_cost { get; set; }
+		
+		/// <summary>
+		/// The source of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="source")]
+		public string Source { get; set; }
+		
+		/// <summary>
+		/// Indication whether edition is used in ISO Protocol and in Locate process. Default is true. Relevant when a book is requested.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="specific_edition")]
+		public System.Nullable<System.Boolean> Specific_edition { get; set; }
+		
+		/// <summary>
+		/// The relevant start page of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="start_page")]
+		public string Start_page { get; set; }
+		
+		/// <summary>
+		/// The resource sharing request status. Borrowing request: Possible codes are listed in MandatoryBorrowingWorkflowSteps or OptionalBorrowingWorkflowSteps [code tables](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API). Lending request: Possible codes are listed in MandatoryLendingWorkflowSteps or OptionalLendingWorkflowSteps [code tables](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestStatus Status { get; set; }
+		
+		/// <summary>
+		/// Format of the supplied item. For example, physical or digital. Possible codes are listed in RequestFormats [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API). Relevant only after the request is supplied.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="supplied_format")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestSupplied_format Supplied_format { get; set; }
+		
+		/// <summary>
+		/// Borrowing request: In use with alternative_address only. In use when sending in digital format. Lending request: Requester's Email.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="text_email")]
+		public string Text_email { get; set; }
+		
+		/// <summary>
+		/// In use with alternative_address only. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="text_postal_1")]
+		public string Text_postal_1 { get; set; }
+		
+		/// <summary>
+		/// In use with alternative_address only. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="text_postal_2")]
+		public string Text_postal_2 { get; set; }
+		
+		/// <summary>
+		/// In use with alternative_address only. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="text_postal_3")]
+		public string Text_postal_3 { get; set; }
+		
+		/// <summary>
+		/// In use with alternative_address only. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="text_postal_4")]
+		public string Text_postal_4 { get; set; }
+		
+		/// <summary>
+		/// Title of the requested resource. Mandatory unless mms_id is supplied.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An indication of whether the delivery should be to an alternative address. Default is false. Not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="use_alternative_address")]
+		public System.Nullable<System.Boolean> Use_alternative_address { get; set; }
+		
+		/// <summary>
+		/// The request linked to the resource sharing request. Borrowing requests: this is the related user request. Lending requests: this is the move/digitization request (if exists). See [GET user's request API](https://developers.exlibrisgroup.com/alma/apis/users/GET/gwPcGly021r0XQMGAttqcPPFoLNxBoEZbQsUC/MWTX7aNWi0EYKYFUfYyI8KvpG73JPdiJpJhUA=/0aa8d36f-53d6-48ff-8996-485b90b103e4).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="user_request")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestUser_request User_request { get; set; }
+		
+		/// <summary>
+		/// The volume number of the journal that contains the article.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="volume")]
+		public string Volume { get; set; }
+		
+		/// <summary>
+		/// Indication whether patron is willing to pay. Currently not relevant for lending requests.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="willing_to_pay")]
+		public System.Nullable<System.Boolean> Willing_to_pay { get; set; }
+		
+		/// <summary>
+		/// Publication date of the requested resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="year")]
+		public string Year { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestCitation_type
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestCopyright_status
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestFormat
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestFund
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestLevel_of_service
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestPartner
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestPickup_location
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestPreferred_send_method
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestReading_room
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestRequested_language
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestRequester
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestRs_note
+	{
+		
+		/// <summary>
+		/// The note's text. Mandatory.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="content")]
+		public string Content { get; set; }
+		
+		/// <summary>
+		/// The creator of the note.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="created_by")]
+		public string Created_by { get; set; }
+		
+		/// <summary>
+		/// The creation date of the note. Default is the current date.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="created_date")]
+		public System.Nullable<System.DateOnly> Created_date { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestShipping_cost
+	{
+		
+		/// <summary>
+		/// The currency. Possible values are listed in 'Currency_CT' [code table](https://developers.exlibrisgroup.com/blog/Working-with-the-code-tables-API).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="currency")]
+		public GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestShipping_costCurrency Currency { get; set; }
+		
+		/// <summary>
+		/// The total sum.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="sum")]
+		public double Sum { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestShipping_costCurrency
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestStatus
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestSupplied_format
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="desc")]
+		public string Desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class GetSlashalmawsSlashv1Slashtask_listsSlashrsSlashlending_requestsReturnUser_resource_sharing_requestUser_request
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="link")]
+		public string Link { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
 	}
 }
 

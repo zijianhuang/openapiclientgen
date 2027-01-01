@@ -140,7 +140,7 @@ namespace MyNS
 		/// The HTTP method we use to call `voice_fallback_url`. Can be: `GET` or `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_method")]
-		public Voicev1byoc_trunkStatus_callback_method Voice_fallback_method { get; set; }
+		public System.Nullable<Voicev1byoc_trunkVoice_fallback_method> Voice_fallback_method { get; set; }
 		
 		/// <summary>
 		/// The URL that we call when an error occurs while retrieving or executing the TwiML requested from `voice_url`.
@@ -152,7 +152,7 @@ namespace MyNS
 		/// The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="voice_method")]
-		public Voicev1byoc_trunkStatus_callback_method Voice_method { get; set; }
+		public System.Nullable<Voicev1byoc_trunkVoice_method> Voice_method { get; set; }
 		
 		/// <summary>
 		/// The URL we call using the `voice_method` when the BYOC Trunk receives a call.
@@ -163,6 +163,52 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum Voicev1byoc_trunkStatus_callback_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Voicev1byoc_trunkVoice_fallback_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Voicev1byoc_trunkVoice_method
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]

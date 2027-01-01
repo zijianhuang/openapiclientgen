@@ -127,7 +127,7 @@ namespace MyNS
 	/// A válaszhoz tartozó referenciák.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TransitReferences
+	public class TransitReferences : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2491,7 +2491,7 @@ namespace MyNS
 		/// A megálló típusa. Deprecated: használjuk a `style` attribútumot.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public TransitRouteType Type { get; set; }
+		public System.Nullable<TransitStopType> Type { get; set; }
 		
 		/// <summary>
 		/// A megálló utazástervező azonosítója, amelyet a `fromPlace` és a `toPlace` megadásához lehet használni.
@@ -2504,6 +2504,68 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wheelchairBoarding")]
 		public System.Nullable<System.Boolean> WheelchairBoarding { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum TransitStopType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		WALK = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BICYCLE = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CAR = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TRAM = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SUBWAY = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SUBURBAN_RAILWAY = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RAIL = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		COACH = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BUS = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TROLLEYBUS = 9,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FERRY = 10,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CABLE_CAR = 11,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GONDOLA = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FUNICULAR = 13,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TRANSIT = 14,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TRAINISH = 15,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BUSISH = 16,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LEG_SWITCH = 17,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CUSTOM_MOTOR_VEHICLE = 18,
 	}
 	
 	/// <summary>

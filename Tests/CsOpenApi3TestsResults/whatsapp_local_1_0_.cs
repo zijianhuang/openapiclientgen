@@ -193,7 +193,7 @@ namespace MyNS
 	/// The media object containing audio
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Audio
+	public class Audio : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -438,7 +438,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Config
+	public class Config : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -826,7 +826,7 @@ namespace MyNS
 	/// The media object containing a document
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Document
+	public class Document : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1237,7 +1237,7 @@ namespace MyNS
 	/// The media object containing an image
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Image
+	public class Image : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1752,7 +1752,7 @@ namespace MyNS
 	/// The media object containing a video
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Video
+	public class Video : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

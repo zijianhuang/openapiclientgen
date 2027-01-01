@@ -1249,7 +1249,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class OBRisk2
+	public class OBRisk2 : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2926,7 +2926,7 @@ namespace MyNS
 		/// <param name="fromStatementDateTime">The UTC ISO 8601 Date Time to filter statements FROM NB Time component is optional - set to 00:00:00 for just Date. If the Date Time contains a timezone, the ASPSP must ignore the timezone component.</param>
 		/// <param name="toStatementDateTime">The UTC ISO 8601 Date Time to filter statements TO NB Time component is optional - set to 00:00:00 for just Date. If the Date Time contains a timezone, the ASPSP must ignore the timezone component.</param>
 		/// <returns>Statements Read</returns>
-		public async Task<OBReadStatement2> Accounts_accountIdStatementsGetByFromStatementDateTimeAndToStatementDateTimeAsync(string accountId, System.DateTimeOffset fromStatementDateTime, System.DateTimeOffset toStatementDateTime, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<OBReadStatement2> Accounts_accountIdStatementsGetByFromStatementDateTimeAndToStatementDateTimeAsync(string accountId, string fromStatementDateTime, string toStatementDateTime, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounts/"+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/statements&fromStatementDateTime=" + fromStatementDateTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&toStatementDateTime=" + toStatementDateTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3051,7 +3051,7 @@ namespace MyNS
 		/// <param name="fromBookingDateTime">The UTC ISO 8601 Date Time to filter transactions FROM NB Time component is optional - set to 00:00:00 for just Date. If the Date Time contains a timezone, the ASPSP must ignore the timezone component.</param>
 		/// <param name="toBookingDateTime">The UTC ISO 8601 Date Time to filter transactions TO NB Time component is optional - set to 00:00:00 for just Date. If the Date Time contains a timezone, the ASPSP must ignore the timezone component.</param>
 		/// <returns>Transactions Read</returns>
-		public async Task<OBReadTransaction6> Accounts_accountIdTransactionsGetByFromBookingDateTimeAndToBookingDateTimeAsync(string accountId, System.DateTimeOffset fromBookingDateTime, System.DateTimeOffset toBookingDateTime, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<OBReadTransaction6> Accounts_accountIdTransactionsGetByFromBookingDateTimeAndToBookingDateTimeAsync(string accountId, string fromBookingDateTime, string toBookingDateTime, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounts/"+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/transactions&fromBookingDateTime=" + fromBookingDateTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&toBookingDateTime=" + toBookingDateTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);

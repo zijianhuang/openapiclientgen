@@ -1379,7 +1379,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Check
+	public class Check : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1507,7 +1507,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CheckDiscriminator
+	public class CheckDiscriminator : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2378,7 +2378,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Expression
+	public class Expression : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2452,7 +2452,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Flags
+	public class Flags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2814,7 +2814,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class GeoViewLayer
+	public class GeoViewLayer : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4208,12 +4208,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Node
+	public class Node : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotificationEndpoint
+	public class NotificationEndpoint : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4316,7 +4316,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotificationEndpointDiscriminator
+	public class NotificationEndpointDiscriminator : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4363,7 +4363,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotificationRule
+	public class NotificationRule : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4605,7 +4605,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotificationRuleDiscriminator
+	public class NotificationRuleDiscriminator : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5086,17 +5086,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostCheck
+	public class PostCheck : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostNotificationEndpoint
+	public class PostNotificationEndpoint : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostNotificationRule
+	public class PostNotificationRule : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5116,7 +5116,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyKey
+	public class PropertyKey : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5987,7 +5987,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Secrets
+	public class Secrets : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6432,7 +6432,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Statement
+	public class Statement : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7068,7 +7068,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> DryRun { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="envRefs")]
-		public System.Collections.Generic.Dictionary<string, object> EnvRefs { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> EnvRefs { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="orgID")]
 		public string OrgID { get; set; }
@@ -8404,7 +8404,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VariableProperties
+	public class VariableProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -9093,7 +9093,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Threshold
+	public class Threshold : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -9390,7 +9390,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ViewProperties
+	public class ViewProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

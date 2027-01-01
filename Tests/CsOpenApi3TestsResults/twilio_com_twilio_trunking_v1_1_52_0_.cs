@@ -552,7 +552,7 @@ namespace MyNS
 		/// The HTTP method we use to call `sms_fallback_url`. Can be: `GET` or `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sms_fallback_method")]
-		public Trunkingv1trunkDisaster_recovery_method Sms_fallback_method { get; set; }
+		public System.Nullable<Trunkingv1trunkphone_numberSms_fallback_method> Sms_fallback_method { get; set; }
 		
 		/// <summary>
 		/// The URL that we call using the `sms_fallback_method` when an error occurs while retrieving or executing the TwiML from `sms_url`.
@@ -564,7 +564,7 @@ namespace MyNS
 		/// The HTTP method we use to call `sms_url`. Can be: `GET` or `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sms_method")]
-		public Trunkingv1trunkDisaster_recovery_method Sms_method { get; set; }
+		public System.Nullable<Trunkingv1trunkphone_numberSms_method> Sms_method { get; set; }
 		
 		/// <summary>
 		/// The URL we call using the `sms_method` when the phone number receives an incoming SMS message.
@@ -582,7 +582,7 @@ namespace MyNS
 		/// The HTTP method we use to call `status_callback`. Can be: `GET` or `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status_callback_method")]
-		public Trunkingv1trunkDisaster_recovery_method Status_callback_method { get; set; }
+		public System.Nullable<Trunkingv1trunkphone_numberStatus_callback_method> Status_callback_method { get; set; }
 		
 		/// <summary>
 		/// The SID of the Trunk that handles calls to the phone number. If a `trunk_sid` is present, we ignore all of the voice URLs and voice applications and use those set on the Trunk. Setting a `trunk_sid` will automatically delete your `voice_application_sid` and vice versa.
@@ -622,7 +622,7 @@ namespace MyNS
 		/// The HTTP method that we use to call `voice_fallback_url`. Can be: `GET` or `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_method")]
-		public Trunkingv1trunkDisaster_recovery_method Voice_fallback_method { get; set; }
+		public System.Nullable<Trunkingv1trunkphone_numberVoice_fallback_method> Voice_fallback_method { get; set; }
 		
 		/// <summary>
 		/// The URL that we call using the `voice_fallback_method` when an error occurs retrieving or executing the TwiML requested by `url`.
@@ -634,13 +634,128 @@ namespace MyNS
 		/// The HTTP method we use to call `voice_url`. Can be: `GET` or `POST`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="voice_method")]
-		public Trunkingv1trunkDisaster_recovery_method Voice_method { get; set; }
+		public System.Nullable<Trunkingv1trunkphone_numberVoice_method> Voice_method { get; set; }
 		
 		/// <summary>
 		/// The URL we call using the `voice_method` when the phone number receives a call. The `voice_url` is not be used if a `voice_application_sid` or a `trunk_sid` is set.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="voice_url")]
 		public string Voice_url { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Trunkingv1trunkphone_numberSms_fallback_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Trunkingv1trunkphone_numberSms_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Trunkingv1trunkphone_numberStatus_callback_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Trunkingv1trunkphone_numberVoice_fallback_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Trunkingv1trunkphone_numberVoice_method
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HEAD = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GET = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		POST = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATCH = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PUT = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DELETE = 5,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

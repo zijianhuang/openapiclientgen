@@ -197,32 +197,32 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFDisallowedNameException
+	public class WAFDisallowedNameException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFInternalErrorException
+	public class WAFInternalErrorException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFInvalidAccountException
+	public class WAFInvalidAccountException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFInvalidParameterException
+	public class WAFInvalidParameterException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFStaleDataException
+	public class WAFStaleDataException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFLimitsExceededException
+	public class WAFLimitsExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1333,17 +1333,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFTagOperationException
+	public class WAFTagOperationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFTagOperationInternalErrorException
+	public class WAFTagOperationInternalErrorException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFBadRequestException
+	public class WAFBadRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2046,17 +2046,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFInvalidOperationException
+	public class WAFInvalidOperationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFNonexistentItemException
+	public class WAFNonexistentItemException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFEntityMigrationException
+	public class WAFEntityMigrationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2171,12 +2171,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFReferencedItemException
+	public class WAFReferencedItemException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFNonEmptyEntityException
+	public class WAFNonEmptyEntityException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3733,7 +3733,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFServiceLinkedRoleErrorException
+	public class WAFServiceLinkedRoleErrorException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3762,7 +3762,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFInvalidPermissionPolicyException
+	public class WAFInvalidPermissionPolicyException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3882,7 +3882,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFNonexistentContainerException
+	public class WAFNonexistentContainerException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4174,7 +4174,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFInvalidRegexPatternException
+	public class WAFInvalidRegexPatternException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4442,7 +4442,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WAFSubscriptionNotFoundException
+	public class WAFSubscriptionNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

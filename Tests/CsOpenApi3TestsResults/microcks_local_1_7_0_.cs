@@ -157,7 +157,7 @@ namespace MyNS
 	/// A generic map of counter
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CounterMap
+	public class CounterMap : System.Collections.Generic.Dictionary<string, System.Double>
 	{
 	}
 	
@@ -300,7 +300,7 @@ namespace MyNS
 	/// Abstract representation of a Service or API exchange type (request/response, event based, ...)
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Exchange
+	public class Exchange : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -665,7 +665,7 @@ namespace MyNS
 	/// A map which keys are already used labels keys and values are already used values for this key
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LabelsMap
+	public class LabelsMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -799,7 +799,7 @@ namespace MyNS
 	/// Specification of additional headers for a Service/API operations. Keys are operation name or "globals" (if header applies to all), values are Header objects DTO.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OperationHeaders
+	public class OperationHeaders : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

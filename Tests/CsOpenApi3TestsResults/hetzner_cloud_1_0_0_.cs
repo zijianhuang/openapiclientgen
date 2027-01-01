@@ -10387,7 +10387,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="architecture")]
-		public IsosGetByNameAndArchitectureAndInclude_architecture_wildcardReturnIsosArchitecture Architecture { get; set; }
+		public System.Nullable<Isos_idGetReturnIsoArchitecture> Architecture { get; set; }
 		
 		/// <summary>
 		/// ISO 8601 timestamp of deprecation, null if ISO is still available. After the deprecation time it will no longer be possible to attach the ISO to Servers.
@@ -10428,6 +10428,19 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Isos_idGetReturnIsoType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum Isos_idGetReturnIsoArchitecture
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="x86")]
+		x86 = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="arm")]
+		arm = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -18911,7 +18924,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="architecture")]
-		public IsosGetByNameAndArchitectureAndInclude_architecture_wildcardReturnIsosArchitecture Architecture { get; set; }
+		public System.Nullable<ServersGetByNameAndLabel_selectorAndSortAndStatusReturnServersIsoArchitecture> Architecture { get; set; }
 		
 		/// <summary>
 		/// ISO 8601 timestamp of deprecation, null if ISO is still available. After the deprecation time it will no longer be possible to attach the ISO to Servers.
@@ -18952,6 +18965,19 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public ServersGetByNameAndLabel_selectorAndSortAndStatusReturnServersIsoType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum ServersGetByNameAndLabel_selectorAndSortAndStatusReturnServersIsoArchitecture
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="x86")]
+		x86 = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="arm")]
+		arm = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -20137,7 +20163,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="architecture")]
-		public IsosGetByNameAndArchitectureAndInclude_architecture_wildcardReturnIsosArchitecture Architecture { get; set; }
+		public System.Nullable<Servers_idGetReturnServerIsoArchitecture> Architecture { get; set; }
 		
 		/// <summary>
 		/// ISO 8601 timestamp of deprecation, null if ISO is still available. After the deprecation time it will no longer be possible to attach the ISO to Servers.
@@ -20178,6 +20204,19 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Servers_idGetReturnServerIsoType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum Servers_idGetReturnServerIsoArchitecture
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="x86")]
+		x86 = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="arm")]
+		arm = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -21079,7 +21118,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="architecture")]
-		public IsosGetByNameAndArchitectureAndInclude_architecture_wildcardReturnIsosArchitecture Architecture { get; set; }
+		public System.Nullable<Servers_idPutReturnServerIsoArchitecture> Architecture { get; set; }
 		
 		/// <summary>
 		/// ISO 8601 timestamp of deprecation, null if ISO is still available. After the deprecation time it will no longer be possible to attach the ISO to Servers.
@@ -21120,6 +21159,19 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Servers_idPutReturnServerIsoType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum Servers_idPutReturnServerIsoArchitecture
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="x86")]
+		x86 = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="arm")]
+		arm = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]

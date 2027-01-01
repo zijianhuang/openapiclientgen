@@ -3200,7 +3200,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Ifttt_rule_patch
+	public class Ifttt_rule_patch : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3915,17 +3915,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Rule_patch
+	public class Rule_patch : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Rule_post
+	public class Rule_post : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Rule_response
+	public class Rule_response : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

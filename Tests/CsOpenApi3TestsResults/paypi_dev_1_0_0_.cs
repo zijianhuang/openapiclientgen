@@ -114,9 +114,9 @@ namespace MyNS
 	public class CheckCodePostPostBody
 	{
 		
-		[System.ComponentModel.DefaultValue("123456")]
+		[System.ComponentModel.DefaultValue(123456)]
 		[System.Runtime.Serialization.DataMember(Name="code")]
-		public string Code { get; set; } = "123456";
+		public string Code { get; set; } = 123456;
 		
 		[System.ComponentModel.DefaultValue("test@test.com")]
 		[System.Runtime.Serialization.DataMember(Name="email")]

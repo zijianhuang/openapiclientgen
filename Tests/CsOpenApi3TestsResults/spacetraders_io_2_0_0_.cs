@@ -49,7 +49,7 @@ namespace MyNS
 		/// Minimum: 1
 		/// Maximum: 20
 		// </param>
-		public async Task<string> Get_factionsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_factionsReturn> Get_factionsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "factions?page="+page+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -63,7 +63,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_factionsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -77,7 +77,7 @@ namespace MyNS
 		/// Get_faction factions/{factionSymbol}
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_factionAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_factionReturn> Get_factionAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "factions/{factionSymbol}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -91,7 +91,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_factionReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -105,7 +105,7 @@ namespace MyNS
 		/// Get_my_agent my/agent
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_my_agentAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_my_agentReturn> Get_my_agentAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/agent";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -119,7 +119,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_my_agentReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -140,7 +140,7 @@ namespace MyNS
 		/// Maximum: 20
 		// </param>
 		/// <returns>OK</returns>
-		public async Task<string> Get_contractsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_contractsReturn> Get_contractsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/contracts?page="+page+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -154,7 +154,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_contractsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -168,7 +168,7 @@ namespace MyNS
 		/// Get_contract my/contracts/{contractId}
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_contractAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_contractReturn> Get_contractAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/contracts/{contractId}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -182,7 +182,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_contractReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -279,7 +279,7 @@ namespace MyNS
 		/// Maximum: 20
 		// </param>
 		/// <returns>OK</returns>
-		public async Task<string> Get_my_shipsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_my_shipsReturn> Get_my_shipsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships?page="+page+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -293,7 +293,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_my_shipsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -306,7 +306,7 @@ namespace MyNS
 		/// Purchase a ship
 		/// Purchase_ship my/ships
 		/// </summary>
-		public async Task Purchase_shipAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Purchase_shipAsync(Purchase_shipPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -334,7 +334,7 @@ namespace MyNS
 		/// Get_my_ship my/ships/{shipSymbol}
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_my_shipAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_my_shipReturn> Get_my_shipAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -348,7 +348,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_my_shipReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -362,7 +362,7 @@ namespace MyNS
 		/// Get_my_ship_cargo my/ships/{shipSymbol}/cargo
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_my_ship_cargoAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_my_ship_cargoReturn> Get_my_ship_cargoAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/cargo";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -376,7 +376,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_my_ship_cargoReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -418,7 +418,7 @@ namespace MyNS
 		/// Get_ship_cooldown my/ships/{shipSymbol}/cooldown
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_ship_cooldownAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_ship_cooldownReturn> Get_ship_cooldownAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/cooldown";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -432,7 +432,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_ship_cooldownReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -470,7 +470,7 @@ namespace MyNS
 		/// Extract resources from the waypoint into your ship. Send an optional survey as the payload to target specific yields.
 		/// Extract_resources my/ships/{shipSymbol}/extract
 		/// </summary>
-		public async Task Extract_resourcesAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Extract_resourcesAsync(Extract_resourcesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/extract";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -558,7 +558,7 @@ namespace MyNS
 		/// Get_ship_nav my/ships/{shipSymbol}/nav
 		/// </summary>
 		/// <returns>The current nav status of the ship.</returns>
-		public async Task<string> Get_ship_navAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_ship_navReturn> Get_ship_navAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/nav";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -572,7 +572,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_ship_navReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -586,7 +586,7 @@ namespace MyNS
 		/// Patch_ship_nav my/ships/{shipSymbol}/nav
 		/// </summary>
 		/// <returns>The updated nav status of the ship.</returns>
-		public async Task<string> Patch_ship_navAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Patch_ship_navReturn> Patch_ship_navAsync(Patch_ship_navPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/nav";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -602,7 +602,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Patch_ship_navReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1002,7 +1002,7 @@ namespace MyNS
 		/// Get_system systems/{systemSymbol}
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_systemAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_systemReturn> Get_systemAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "systems/{systemSymbol}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1016,7 +1016,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_systemReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1037,7 +1037,7 @@ namespace MyNS
 		/// Maximum: 20
 		// </param>
 		/// <returns>OK</returns>
-		public async Task<string> Get_system_waypointsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_system_waypointsReturn> Get_system_waypointsAsync(int page, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "systems/{systemSymbol}/waypoints?page="+page+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1051,7 +1051,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_system_waypointsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1065,7 +1065,7 @@ namespace MyNS
 		/// Get_waypoint systems/{systemSymbol}/waypoints/{waypointSymbol}
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_waypointAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_waypointReturn> Get_waypointAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "systems/{systemSymbol}/waypoints/{waypointSymbol}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1079,7 +1079,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_waypointReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1172,6 +1172,75 @@ namespace MyNS
 		}
 	}
 	
+	public class Get_factionsReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Faction[] Data { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public Meta Meta { get; set; }
+	}
+	
+	public class Get_factionReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Faction Data { get; set; }
+	}
+	
+	public class Get_my_agentReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Agent Data { get; set; }
+	}
+	
+	public class Get_contractsReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Contract[] Data { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public Meta Meta { get; set; }
+	}
+	
+	public class Get_contractReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Contract Data { get; set; }
+	}
+	
 	public class Accept_contractReturn
 	{
 		
@@ -1180,7 +1249,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Accept_contractReturnData Data { get; set; }
+	}
+	
+	public class Accept_contractReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public Agent Agent { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="contract")]
+		public Contract Contract { get; set; }
 	}
 	
 	public class Deliver_contractPostBody
@@ -1216,7 +1303,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Deliver_contractReturnData Data { get; set; }
+	}
+	
+	public class Deliver_contractReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public Cargo Cargo { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="contract")]
+		public Contract Contract { get; set; }
 	}
 	
 	public class Fulfill_contractReturn
@@ -1227,7 +1332,95 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Fulfill_contractReturnData Data { get; set; }
+	}
+	
+	public class Fulfill_contractReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public Agent Agent { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="contract")]
+		public Contract Contract { get; set; }
+	}
+	
+	public class Get_my_shipsReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Ship[] Data { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public Meta Meta { get; set; }
+	}
+	
+	public class Purchase_shipPostBody
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="shipType")]
+		public Type ShipType { get; set; }
+		
+		/// <summary>
+		/// The symbol of the waypoint you want to purchase the ship at.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="waypointSymbol")]
+		public string WaypointSymbol { get; set; }
+	}
+	
+	public class Get_my_shipReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Ship Data { get; set; }
+	}
+	
+	public class Get_my_ship_cargoReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Cargo Data { get; set; }
+	}
+	
+	public class Get_ship_cooldownReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Cooldown Data { get; set; }
 	}
 	
 	public class Dock_shipReturn
@@ -1238,7 +1431,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Dock_shipReturnData Data { get; set; }
+	}
+	
+	public class Dock_shipReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="nav")]
+		public Nav Nav { get; set; }
+	}
+	
+	public class Extract_resourcesPostBody
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="survey")]
+		public Items Survey { get; set; }
 	}
 	
 	public class JettisonPostBody
@@ -1269,7 +1480,18 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public JettisonReturnData Data { get; set; }
+	}
+	
+	public class JettisonReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public Cargo Cargo { get; set; }
 	}
 	
 	public class Jump_shipPostBody
@@ -1292,7 +1514,50 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Jump_shipReturnData Data { get; set; }
+	}
+	
+	public class Jump_shipReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cooldown")]
+		public Cooldown Cooldown { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="nav")]
+		public Nav Nav { get; set; }
+	}
+	
+	public class Get_ship_navReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Nav Data { get; set; }
+	}
+	
+	public class Patch_ship_navPatchBody
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="flightMode")]
+		public FlightMode FlightMode { get; set; }
+	}
+	
+	public class Patch_ship_navReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Nav Data { get; set; }
 	}
 	
 	public class Navigate_shipPostBody
@@ -1315,7 +1580,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Navigate_shipReturnData Data { get; set; }
+	}
+	
+	public class Navigate_shipReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fuel")]
+		public Fuel Fuel { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="nav")]
+		public Nav Nav { get; set; }
 	}
 	
 	public class Orbit_shipReturn
@@ -1326,7 +1609,18 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Orbit_shipReturnData Data { get; set; }
+	}
+	
+	public class Orbit_shipReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="nav")]
+		public Nav Nav { get; set; }
 	}
 	
 	public class Purchase_cargoPostBody
@@ -1398,7 +1692,103 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Ship_refineReturnData Data { get; set; }
+	}
+	
+	public class Ship_refineReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public Cargo Cargo { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="consumed")]
+		public Ship_refineReturnDataConsumed[] Ship_refineReturnDataConsumed { get; set; }
+		
+		/// <summary>
+		/// A cooldown is a period of time in which a ship cannot perform certain actions.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cooldown")]
+		public Ship_refineReturnDataCooldown Cooldown { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="produced")]
+		public Ship_refineReturnDataProduced[] Ship_refineReturnDataProduced { get; set; }
+	}
+	
+	public class Ship_refineReturnDataConsumed
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="tradeSymbol")]
+		public string TradeSymbol { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="units")]
+		public System.Nullable<System.Int32> Units { get; set; }
+	}
+	
+	public class Ship_refineReturnDataCooldown
+	{
+		
+		/// <summary>
+		/// The date and time when the cooldown expires in ISO 8601 format
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expiration")]
+		public System.DateTimeOffset Expiration { get; set; }
+		
+		/// <summary>
+		/// The remaining duration of the cooldown in seconds
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="remainingSeconds")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int RemainingSeconds { get; set; }
+		
+		/// <summary>
+		/// The symbol of the ship that is on cooldown
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="shipSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string ShipSymbol { get; set; }
+		
+		/// <summary>
+		/// The total duration of the cooldown in seconds
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="totalSeconds")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int TotalSeconds { get; set; }
+	}
+	
+	public class Ship_refineReturnDataProduced
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="tradeSymbol")]
+		public string TradeSymbol { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="units")]
+		public System.Nullable<System.Int32> Units { get; set; }
 	}
 	
 	public class Refuel_shipReturn
@@ -1409,7 +1799,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Refuel_shipReturnData Data { get; set; }
+	}
+	
+	public class Refuel_shipReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public Agent Agent { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fuel")]
+		public Fuel Fuel { get; set; }
 	}
 	
 	public class Sell_cargoPostBody
@@ -1463,7 +1871,18 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Transfer_cargoReturnData Data { get; set; }
+	}
+	
+	public class Transfer_cargoReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public Cargo Cargo { get; set; }
 	}
 	
 	public class Warp_shipPostBody
@@ -1486,7 +1905,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public Warp_shipReturnData Data { get; set; }
+	}
+	
+	public class Warp_shipReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fuel")]
+		public Fuel Fuel { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="nav")]
+		public Nav Nav { get; set; }
 	}
 	
 	public class RegisterPostBody
@@ -1591,7 +2028,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="waypoints")]
-		public string[] Waypoints { get; set; }
+		public Get_systemsReturnDataWaypoints[] Get_systemsReturnDataWaypoints { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1656,6 +2093,38 @@ namespace MyNS
 		UNSTABLE = 9,
 	}
 	
+	public class Get_systemsReturnDataWaypoints
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Type Type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="x")]
+		public int X { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="y")]
+		public int Y { get; set; }
+	}
+	
 	public class Get_systemsReturnMeta
 	{
 		
@@ -1681,6 +2150,362 @@ namespace MyNS
 		public int Total { get; set; }
 	}
 	
+	public class Get_systemReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Items Data { get; set; }
+	}
+	
+	public class Get_system_waypointsReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Get_system_waypointsReturnData[] Get_system_waypointsReturnData { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public Meta Meta { get; set; }
+	}
+	
+	public class Get_system_waypointsReturnData
+	{
+		
+		/// <summary>
+		/// The chart of a system or waypoint, which makes the location visible to other agents.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="chart")]
+		public Get_system_waypointsReturnDataChart Chart { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="faction")]
+		public Get_system_waypointsReturnDataFaction Faction { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="orbitals")]
+		public Get_system_waypointsReturnDataOrbitals[] Get_system_waypointsReturnDataOrbitals { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="systemSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string SystemSymbol { get; set; }
+		
+		/// <summary>
+		/// The traits of the waypoint.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="traits")]
+		public Get_system_waypointsReturnDataTraits[] Get_system_waypointsReturnDataTraits { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Type Type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="x")]
+		public int X { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="y")]
+		public int Y { get; set; }
+	}
+	
+	public class Get_system_waypointsReturnDataChart
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="submittedBy")]
+		public string SubmittedBy { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="submittedOn")]
+		public System.Nullable<System.DateTimeOffset> SubmittedOn { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="waypointSymbol")]
+		public string WaypointSymbol { get; set; }
+	}
+	
+	public class Get_system_waypointsReturnDataFaction
+	{
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+	}
+	
+	public class Get_system_waypointsReturnDataOrbitals
+	{
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+	}
+	
+	public class Get_system_waypointsReturnDataTraits
+	{
+		
+		/// <summary>
+		/// A description of the trait.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// The name of the trait.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The unique identifier of the trait.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public Get_system_waypointsReturnDataTraitsSymbol Symbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Get_system_waypointsReturnDataTraitsSymbol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		UNCHARTED = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MARKETPLACE = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SHIPYARD = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		OUTPOST = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SCATTERED_SETTLEMENTS = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SPRAWLING_CITIES = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MEGA_STRUCTURES = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		OVERCROWDED = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HIGH_TECH = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CORRUPT = 9,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BUREAUCRATIC = 10,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TRADING_HUB = 11,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		INDUSTRIAL = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BLACK_MARKET = 13,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RESEARCH_FACILITY = 14,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MILITARY_BASE = 15,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SURVEILLANCE_OUTPOST = 16,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXPLORATION_OUTPOST = 17,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MINERAL_DEPOSITS = 18,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		COMMON_METAL_DEPOSITS = 19,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PRECIOUS_METAL_DEPOSITS = 20,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RARE_METAL_DEPOSITS = 21,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		METHANE_POOLS = 22,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ICE_CRYSTALS = 23,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXPLOSIVE_GASES = 24,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		STRONG_MAGNETOSPHERE = 25,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		VIBRANT_AURORAS = 26,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SALT_FLATS = 27,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CANYONS = 28,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PERPETUAL_DAYLIGHT = 29,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PERPETUAL_OVERCAST = 30,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DRY_SEABEDS = 31,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MAGMA_SEAS = 32,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SUPERVOLCANOES = 33,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ASH_CLOUDS = 34,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		VAST_RUINS = 35,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MUTATED_FLORA = 36,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TERRAFORMED = 37,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXTREME_TEMPERATURES = 38,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXTREME_PRESSURE = 39,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DIVERSE_LIFE = 40,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SCARCE_LIFE = 41,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FOSSILS = 42,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		WEAK_GRAVITY = 43,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		STRONG_GRAVITY = 44,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CRUSHING_GRAVITY = 45,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TOXIC_ATMOSPHERE = 46,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CORROSIVE_ATMOSPHERE = 47,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BREATHABLE_ATMOSPHERE = 48,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		JOVIAN = 49,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ROCKY = 50,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		VOLCANIC = 51,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FROZEN = 52,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SWAMP = 53,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BARREN = 54,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TEMPERATE = 55,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		JUNGLE = 56,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		OCEAN = 57,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		STRIPPED = 58,
+	}
+	
+	public class Get_waypointReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Items Data { get; set; }
+	}
+	
 	public class Get_jump_gateReturn
 	{
 		
@@ -1701,7 +2526,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectedSystems")]
-		public string[] ConnectedSystems { get; set; }
+		public Get_jump_gateReturnDataConnectedSystems[] Get_jump_gateReturnDataConnectedSystems { get; set; }
 		
 		/// <summary>
 		/// The symbol of the faction that owns the gate.
@@ -1716,6 +2541,62 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="jumpRange")]
 		public double JumpRange { get; set; }
+	}
+	
+	public class Get_jump_gateReturnDataConnectedSystems
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="distance")]
+		public int Distance { get; set; }
+		
+		/// <summary>
+		/// The symbol of the faction that owns the connected jump gate in the system.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="factionSymbol")]
+		public string FactionSymbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="sectorSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string SectorSymbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Type Type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="x")]
+		public int X { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="y")]
+		public int Y { get; set; }
 	}
 	
 	public class Get_marketReturn
@@ -1738,7 +2619,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="exchange")]
-		public string[] Exchange { get; set; }
+		public Items[] Exchange { get; set; }
 		
 		/// <summary>
 		/// The list of goods that are exported from this market.
@@ -1754,7 +2635,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="imports")]
-		public string[] Imports { get; set; }
+		public Items[] Imports { get; set; }
 		
 		/// <summary>
 		/// The symbol of the market. The symbol is the same as the waypoint where the market is located.
@@ -2315,7 +3196,7 @@ namespace MyNS
 		/// The ships that are currently available for purchase at the shipyard.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ships")]
-		public string[] Ships { get; set; }
+		public Get_shipyardReturnDataShips[] Get_shipyardReturnDataShips { get; set; }
 		
 		/// <summary>
 		/// The symbol of the shipyard. The symbol is the same as the waypoint where the shipyard is located.
@@ -2374,6 +3255,69 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		SHIP_REFINING_FREIGHTER = 9,
+	}
+	
+	public class Get_shipyardReturnDataShips
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="engine")]
+		public Engine Engine { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="frame")]
+		public Frame Frame { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="modules")]
+		public Items[] Modules { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="mounts")]
+		public Items[] Mounts { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="purchasePrice")]
+		public int PurchasePrice { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="reactor")]
+		public Reactor Reactor { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Type Type { get; set; }
 	}
 	
 	public class Get_shipyardReturnDataTransactions

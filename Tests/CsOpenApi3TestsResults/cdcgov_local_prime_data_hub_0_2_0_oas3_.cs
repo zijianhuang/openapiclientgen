@@ -578,7 +578,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class RedoxConfiguration
+	public class RedoxConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

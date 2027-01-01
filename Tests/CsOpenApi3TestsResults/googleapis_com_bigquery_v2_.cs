@@ -5588,12 +5588,12 @@ namespace MyNS
 	/// Represents a single JSON object.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class JsonObject
+	public class JsonObject : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class JsonValue
+	public class JsonValue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

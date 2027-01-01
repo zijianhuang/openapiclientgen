@@ -218,12 +218,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AristaSwitchDataSource
+	public class AristaSwitchDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AristaSwitchDataSourceRequest
+	public class AristaSwitchDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -722,12 +722,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BaseManager
+	public class BaseManager : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BaseNSXManager
+	public class BaseNSXManager : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -778,7 +778,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BaseServiceGroup
+	public class BaseServiceGroup : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -816,22 +816,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BrocadeSwitchDataSource
+	public class BrocadeSwitchDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BrocadeSwitchDataSourceRequest
+	public class BrocadeSwitchDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CheckpointFirewallDataSource
+	public class CheckpointFirewallDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CheckpointFirewallDataSourceRequest
+	public class CheckpointFirewallDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1096,7 +1096,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EC2Firewall
+	public class EC2Firewall : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1112,7 +1112,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EC2IPSet
+	public class EC2IPSet : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1128,7 +1128,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EC2NetworkInterface
+	public class EC2NetworkInterface : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1158,7 +1158,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EC2Service
+	public class EC2Service : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1701,22 +1701,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HPOneViewManagerDataSource
+	public class HPOneViewManagerDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HPOneViewManagerDataSourceRequest
+	public class HPOneViewManagerDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HPVCManagerDataSource
+	public class HPVCManagerDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HPVCManagerDataSourceRequest
+	public class HPVCManagerDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1756,12 +1756,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class JuniperSwitchDataSource
+	public class JuniperSwitchDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class JuniperSwitchDataSourceRequest
+	public class JuniperSwitchDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2165,12 +2165,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PanFirewallDataSource
+	public class PanFirewallDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PanFirewallDataSourceRequest
+	public class PanFirewallDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2555,12 +2555,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UCSManagerDataSource
+	public class UCSManagerDataSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UCSManagerDataSourceRequest
+	public class UCSManagerDataSourceRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2732,7 +2732,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Vnic
+	public class Vnic : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

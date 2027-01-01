@@ -66,21 +66,21 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 	}
 	
 	/// <summary>
@@ -132,21 +132,21 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 	}
 	
 	/// <summary>
@@ -275,21 +275,21 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 	}
 	
 	/// <summary>
@@ -406,21 +406,21 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 	}
 	
 	/// <summary>
@@ -465,21 +465,21 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 	}
 	
 	/// <summary>
@@ -560,21 +560,21 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 	}
 	
 	/// <summary>
@@ -691,21 +691,21 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 	}
 	
 	/// <summary>
@@ -750,7 +750,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="distance")]
-		public double Distance { get; set; }
+		public string Distance { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -764,14 +764,14 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public double Latitude { get; set; }
+		public string Latitude { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public double Longitude { get; set; }
+		public string Longitude { get; set; }
 		
 		/// <summary>
 		/// Required

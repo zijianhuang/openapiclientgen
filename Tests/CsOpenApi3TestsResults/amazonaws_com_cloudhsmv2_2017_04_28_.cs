@@ -91,32 +91,32 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CloudHsmAccessDeniedException
+	public class CloudHsmAccessDeniedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CloudHsmInternalFailureException
+	public class CloudHsmInternalFailureException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CloudHsmInvalidRequestException
+	public class CloudHsmInvalidRequestException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CloudHsmResourceNotFoundException
+	public class CloudHsmResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CloudHsmServiceException
+	public class CloudHsmServiceException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CloudHsmTagException
+	public class CloudHsmTagException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -300,7 +300,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExternalSubnetMapping
+	public class ExternalSubnetMapping : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -545,7 +545,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Filters
+	public class Filters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

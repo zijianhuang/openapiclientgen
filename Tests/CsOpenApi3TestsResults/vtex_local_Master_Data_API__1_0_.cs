@@ -175,7 +175,7 @@ namespace MyNS
 	/// This can be any pure JSON document. Add new _Key-Value_ pairs to test.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DocumentRequest
+	public class DocumentRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

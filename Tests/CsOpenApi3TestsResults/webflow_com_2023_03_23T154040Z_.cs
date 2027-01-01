@@ -1736,7 +1736,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class Empty
+	public class Empty : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4377,7 +4377,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class PostHeartbeats
+	public class PostHeartbeats : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4667,7 +4667,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class PostTransitionExecution
+	public class PostTransitionExecution : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7010,7 +7010,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class GroundTruthList
+	public class GroundTruthList : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

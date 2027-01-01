@@ -333,7 +333,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InputStream
+	public class InputStream : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

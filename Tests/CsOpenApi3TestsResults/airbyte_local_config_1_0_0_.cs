@@ -370,7 +370,7 @@ namespace MyNS
 	/// Stream schema using Json Schema specs.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StreamJsonSchema
+	public class StreamJsonSchema : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -765,7 +765,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class StateBlob
+	public class StateBlob : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -981,7 +981,7 @@ namespace MyNS
 	/// JSONSchema representation of the field
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FieldSchema
+	public class FieldSchema : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1172,7 +1172,7 @@ namespace MyNS
 		/// The values required to configure OAuth flows. The schema for this must match the `OAuthConfigSpecification.oauthUserInputFromConnectorConfigSpecification` schema.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="oAuthInputConfiguration")]
-		public OAuthConfiguration OAuthInputConfiguration { get; set; }
+		public OAuthInputConfiguration OAuthInputConfiguration { get; set; }
 		
 		/// <summary>
 		/// The query parameters present in the redirect URL after a user granted consent e.g auth code
@@ -1195,7 +1195,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CompleteOAuthResponse
+	public class CompleteOAuthResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1207,7 +1207,7 @@ namespace MyNS
 		/// The values required to configure OAuth flows. The schema for this must match the `OAuthConfigSpecification.oauthUserInputFromConnectorConfigSpecification` schema.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="oAuthInputConfiguration")]
-		public OAuthConfiguration OAuthInputConfiguration { get; set; }
+		public OAuthInputConfiguration OAuthInputConfiguration { get; set; }
 		
 		/// <summary>
 		/// The query parameters present in the redirect URL after a user granted consent e.g auth code
@@ -2035,7 +2035,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomerioNotificationConfiguration
+	public class CustomerioNotificationConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2301,7 +2301,7 @@ namespace MyNS
 	/// The values required to configure the destination. The schema for this must match the schema return by destination_definition_specifications/get for the destinationDefinition.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DestinationConfiguration
+	public class DestinationConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2548,7 +2548,7 @@ namespace MyNS
 	/// The specification for what values are required to configure the destinationDefinition.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DestinationDefinitionSpecification
+	public class DestinationDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2560,7 +2560,7 @@ namespace MyNS
 		public AdvancedAuth AdvancedAuth { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="authSpecification")]
-		public AuthSpecification AuthSpecification { get; set; }
+		public DestinationAuthSpecification AuthSpecification { get; set; }
 		
 		/// <summary>
 		/// The specification for what values are required to configure the destinationDefinition.
@@ -2654,7 +2654,7 @@ namespace MyNS
 		/// The values required to configure OAuth flows. The schema for this must match the `OAuthConfigSpecification.oauthUserInputFromConnectorConfigSpecification` schema.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="oAuthInputConfiguration")]
-		public OAuthConfiguration OAuthInputConfiguration { get; set; }
+		public OAuthInputConfiguration OAuthInputConfiguration { get; set; }
 		
 		/// <summary>
 		/// The url to redirect to after getting the user consent
@@ -3569,7 +3569,7 @@ namespace MyNS
 	/// The values required to configure OAuth flows. The schema for this must match the `OAuthConfigSpecification.oauthUserInputFromConnectorConfigSpecification` schema.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OAuthConfiguration
+	public class OAuthConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3589,7 +3589,7 @@ namespace MyNS
 	/// The values required to configure OAuth flows. The schema for this must match the `OAuthConfigSpecification.oauthUserInputFromConnectorConfigSpecification` schema.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OAuthInputConfiguration
+	public class OAuthInputConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4131,7 +4131,7 @@ namespace MyNS
 	/// The values required to configure the source. The schema for this must match the schema return by source_definition_specifications/get for the source.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SourceConfiguration
+	public class SourceConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4246,7 +4246,7 @@ namespace MyNS
 	/// The specification for what values are required to configure the sourceDefinition.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SourceDefinitionSpecification
+	public class SourceDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4258,7 +4258,7 @@ namespace MyNS
 		public AdvancedAuth AdvancedAuth { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="authSpecification")]
-		public AuthSpecification AuthSpecification { get; set; }
+		public SourceAuthSpecification AuthSpecification { get; set; }
 		
 		/// <summary>
 		/// The specification for what values are required to configure the sourceDefinition.
@@ -4417,7 +4417,7 @@ namespace MyNS
 		/// The values required to configure OAuth flows. The schema for this must match the `OAuthConfigSpecification.oauthUserInputFromConnectorConfigSpecification` schema.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="oAuthInputConfiguration")]
-		public OAuthConfiguration OAuthInputConfiguration { get; set; }
+		public OAuthInputConfiguration OAuthInputConfiguration { get; set; }
 		
 		/// <summary>
 		/// The url to redirect to after getting the user consent

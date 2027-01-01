@@ -745,7 +745,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExecuteWebhookEventRequest
+	public class ExecuteWebhookEventRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1322,7 +1322,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResolveWebhookEventRequest
+	public class ResolveWebhookEventRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

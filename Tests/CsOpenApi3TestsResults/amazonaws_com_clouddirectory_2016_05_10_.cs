@@ -480,7 +480,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LinkNameToObjectIdentifierMap
+	public class LinkNameToObjectIdentifierMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2068,7 +2068,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RuleMap
+	public class RuleMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2671,7 +2671,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ObjectIdentifierToLinkNameMap
+	public class ObjectIdentifierToLinkNameMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3915,7 +3915,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RuleParameterMap
+	public class RuleParameterMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

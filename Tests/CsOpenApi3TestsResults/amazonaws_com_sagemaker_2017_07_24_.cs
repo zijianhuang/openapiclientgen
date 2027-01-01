@@ -69,12 +69,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFound
+	public class ResourceNotFound : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceLimitExceeded
+	public class ResourceLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -169,12 +169,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ModelPackageSummaries
+	public class ModelPackageSummaries : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchDescribeModelPackageErrorMap
+	public class BatchDescribeModelPackageErrorMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -287,7 +287,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LineageEntityParameters
+	public class LineageEntityParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -888,7 +888,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EnvironmentMap
+	public class EnvironmentMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1549,7 +1549,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HyperParameters
+	public class HyperParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1902,7 +1902,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TransformEnvironmentMap
+	public class TransformEnvironmentMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2316,7 +2316,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceInUse
+	public class ResourceInUse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3177,12 +3177,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FillingTransformations
+	public class FillingTransformations : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AggregationTransformations
+	public class AggregationTransformations : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3839,7 +3839,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MonitoringEnvironmentMap
+	public class MonitoringEnvironmentMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7070,7 +7070,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HyperParameterTrainingJobEnvironmentMap
+	public class HyperParameterTrainingJobEnvironmentMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8958,7 +8958,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConflictException
+	public class ConflictException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -9420,7 +9420,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomerMetadataMap
+	public class CustomerMetadataMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -10832,7 +10832,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProcessingEnvironmentMap
+	public class ProcessingEnvironmentMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -11253,7 +11253,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class HookParameters
+	public class HookParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -11272,7 +11272,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CollectionParameters
+	public class CollectionParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -11314,7 +11314,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RuleParameters
+	public class RuleParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -11357,7 +11357,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProfilingParameters
+	public class ProfilingParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -11399,7 +11399,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrainingEnvironmentMap
+	public class TrainingEnvironmentMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -11672,12 +11672,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrialComponentParameters
+	public class TrialComponentParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrialComponentArtifacts
+	public class TrialComponentArtifacts : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -13683,7 +13683,7 @@ namespace MyNS
 	/// The mapping of all supported processing unit (CPU, GPU, etc...) to inference container definitions for the candidate. This field is populated for the V2 API only (for example, for jobs created by calling <code>CreateAutoMLJobV2</code>).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AutoMLInferenceContainerDefinitions
+	public class AutoMLInferenceContainerDefinitions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -27247,7 +27247,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class QueryProperties
+	public class QueryProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -29326,7 +29326,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ModelVariantActionMap
+	public class ModelVariantActionMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -31234,7 +31234,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FillingTransformationMap
+	public class FillingTransformationMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

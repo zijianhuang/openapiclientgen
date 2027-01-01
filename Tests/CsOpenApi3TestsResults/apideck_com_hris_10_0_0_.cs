@@ -290,7 +290,7 @@ namespace MyNS
 		/// Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currency")]
-		public System.Nullable<BankAccountCurrency> Currency { get; set; }
+		public Currency Currency { get; set; }
 		
 		/// <summary>
 		/// The International Bank Account Number (IBAN).
@@ -319,8 +319,11 @@ namespace MyNS
 		other = 2,
 	}
 	
+	/// <summary>
+	/// Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum BankAccountCurrency
+	public enum Currency
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -1200,563 +1203,6 @@ namespace MyNS
 		public int Status_code { get; set; }
 	}
 	
-	/// <summary>
-	/// Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Currency
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		UNKNOWN_CURRENCY = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AED = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AFN = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ALL = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AMD = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ANG = 5,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AOA = 6,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ARS = 7,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AUD = 8,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AWG = 9,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		AZN = 10,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BAM = 11,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BBD = 12,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BDT = 13,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BGN = 14,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BHD = 15,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BIF = 16,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BMD = 17,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BND = 18,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BOB = 19,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BOV = 20,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BRL = 21,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BSD = 22,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BTN = 23,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BWP = 24,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BYR = 25,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BZD = 26,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CAD = 27,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CDF = 28,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CHE = 29,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CHF = 30,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CHW = 31,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CLF = 32,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CLP = 33,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CNY = 34,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		COP = 35,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		COU = 36,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CRC = 37,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CUC = 38,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CUP = 39,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CVE = 40,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		CZK = 41,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		DJF = 42,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		DKK = 43,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		DOP = 44,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		DZD = 45,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		EGP = 46,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ERN = 47,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ETB = 48,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		EUR = 49,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FJD = 50,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		FKP = 51,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GBP = 52,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GEL = 53,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GHS = 54,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GIP = 55,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GMD = 56,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GNF = 57,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GTQ = 58,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		GYD = 59,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HKD = 60,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HNL = 61,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HRK = 62,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HTG = 63,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		HUF = 64,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		IDR = 65,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ILS = 66,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		INR = 67,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		IQD = 68,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		IRR = 69,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ISK = 70,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		JMD = 71,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		JOD = 72,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		JPY = 73,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KES = 74,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KGS = 75,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KHR = 76,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KMF = 77,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KPW = 78,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KRW = 79,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KWD = 80,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KYD = 81,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		KZT = 82,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LAK = 83,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LBP = 84,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LKR = 85,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LRD = 86,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LSL = 87,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LTL = 88,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LVL = 89,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		LYD = 90,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MAD = 91,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MDL = 92,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MGA = 93,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MKD = 94,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MMK = 95,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MNT = 96,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MOP = 97,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MRO = 98,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MUR = 99,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MVR = 100,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MWK = 101,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MXN = 102,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MXV = 103,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MYR = 104,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		MZN = 105,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NAD = 106,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NGN = 107,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NIO = 108,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NOK = 109,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NPR = 110,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NZD = 111,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		OMR = 112,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PAB = 113,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PEN = 114,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PGK = 115,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PHP = 116,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PKR = 117,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PLN = 118,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		PYG = 119,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		QAR = 120,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RON = 121,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RSD = 122,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RUB = 123,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RWF = 124,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SAR = 125,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SBD = 126,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SCR = 127,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SDG = 128,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SEK = 129,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SGD = 130,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SHP = 131,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SLL = 132,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SOS = 133,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SRD = 134,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SSP = 135,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		STD = 136,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SVC = 137,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SYP = 138,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SZL = 139,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		THB = 140,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TJS = 141,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TMT = 142,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TND = 143,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TOP = 144,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TRC = 145,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TRY = 146,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TTD = 147,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TWD = 148,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		TZS = 149,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		UAH = 150,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		UGX = 151,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		USD = 152,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		USN = 153,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		USS = 154,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		UYI = 155,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		UYU = 156,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		UZS = 157,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		VEF = 158,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		VND = 159,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		VUV = 160,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		WST = 161,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XAF = 162,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XAG = 163,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XAU = 164,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XBA = 165,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XBB = 166,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XBC = 167,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XBD = 168,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XCD = 169,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XDR = 170,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XOF = 171,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XPD = 172,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XPF = 173,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XPT = 174,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XTS = 175,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		XXX = 176,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		YER = 177,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ZAR = 178,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ZMK = 179,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ZMW = 180,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		BTC = 181,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ETH = 182,
-	}
-	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class CustomField
 	{
@@ -1789,7 +1235,7 @@ namespace MyNS
 	/// When custom mappings are configured on the resource, the result is included here.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomMappings
+	public class CustomMappings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2265,7 +1711,7 @@ namespace MyNS
 		/// The employment status of the employee, indicating whether they are currently employed, inactive, terminated, or in another status.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="employment_status")]
-		public System.Nullable<EmployeeEmployment_status> Employment_status { get; set; }
+		public EmploymentStatus Employment_status { get; set; }
 		
 		/// <summary>
 		/// The ethnicity of the employee
@@ -2289,7 +1735,7 @@ namespace MyNS
 		/// The gender represents the gender identity of a person.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="gender")]
-		public System.Nullable<EmployeeGender> Gender { get; set; }
+		public Gender Gender { get; set; }
 		
 		/// <summary>
 		/// A unique identifier for an object.
@@ -2464,7 +1910,7 @@ namespace MyNS
 		/// Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currency")]
-		public BankAccountCurrency Currency { get; set; }
+		public Currency Currency { get; set; }
 		
 		/// <summary>
 		/// The date on which a change to an employee's compensation takes effect.
@@ -2494,13 +1940,13 @@ namespace MyNS
 		/// Frequency of employee compensation.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="payment_frequency")]
-		public System.Nullable<EmployeeCompensationPayment_frequency> Payment_frequency { get; set; }
+		public PaymentFrequency Payment_frequency { get; set; }
 		
 		/// <summary>
 		/// Unit of measurement for employee compensation.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="payment_unit")]
-		public System.Nullable<EmployeeCompensationPayment_unit> Payment_unit { get; set; }
+		public PaymentUnit Payment_unit { get; set; }
 		
 		/// <summary>
 		/// The amount paid per payment unit.
@@ -2529,8 +1975,11 @@ namespace MyNS
 		other = 4,
 	}
 	
+	/// <summary>
+	/// Frequency of employee compensation.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EmployeeCompensationPayment_frequency
+	public enum PaymentFrequency
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2549,8 +1998,11 @@ namespace MyNS
 		other = 4,
 	}
 	
+	/// <summary>
+	/// Unit of measurement for employee compensation.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EmployeeCompensationPayment_unit
+	public enum PaymentUnit
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2628,8 +2080,11 @@ namespace MyNS
 		other = 5,
 	}
 	
+	/// <summary>
+	/// The employment status of the employee, indicating whether they are currently employed, inactive, terminated, or in another status.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EmployeeEmployment_status
+	public enum EmploymentStatus
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2645,8 +2100,11 @@ namespace MyNS
 		other = 3,
 	}
 	
+	/// <summary>
+	/// The gender represents the gender identity of a person.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EmployeeGender
+	public enum Gender
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2679,7 +2137,7 @@ namespace MyNS
 		/// Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currency")]
-		public BankAccountCurrency Currency { get; set; }
+		public Currency Currency { get; set; }
 		
 		/// <summary>
 		/// A unique identifier for an object.
@@ -2718,7 +2176,7 @@ namespace MyNS
 		/// Unit of measurement for employee compensation.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="payment_unit")]
-		public EmployeeCompensationPayment_unit Payment_unit { get; set; }
+		public PaymentUnit Payment_unit { get; set; }
 		
 		/// <summary>
 		/// The position and responsibilities of the person within the organization.
@@ -2769,7 +2227,7 @@ namespace MyNS
 		/// The employment status of the employee, indicating whether they are currently employed, inactive, terminated, or in another status.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="employment_status")]
-		public EmployeeEmployment_status Employment_status { get; set; }
+		public EmploymentStatus Employment_status { get; set; }
 		
 		/// <summary>
 		/// The first name of the person.
@@ -2828,7 +2286,7 @@ namespace MyNS
 		/// The gender represents the gender identity of a person.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="gender")]
-		public EmployeeGender Gender { get; set; }
+		public Gender Gender { get; set; }
 		
 		/// <summary>
 		/// A unique identifier for an object.
@@ -3416,7 +2874,7 @@ namespace MyNS
 		/// Employment status to filter on
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="employment_status")]
-		public EmployeeEmployment_status Employment_status { get; set; }
+		public EmploymentStatus Employment_status { get; set; }
 		
 		/// <summary>
 		/// First Name to filter on
@@ -3486,49 +2944,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		desc = 1,
-	}
-	
-	/// <summary>
-	/// The employment status of the employee, indicating whether they are currently employed, inactive, terminated, or in another status.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum EmploymentStatus
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		active = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		inactive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		terminated = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		other = 3,
-	}
-	
-	/// <summary>
-	/// The gender represents the gender identity of a person.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Gender
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		male = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		female = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		unisex = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		other = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		not_specified = 4,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -4080,7 +3495,7 @@ namespace MyNS
 		/// Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currency")]
-		public BankAccountCurrency Currency { get; set; }
+		public Currency Currency { get; set; }
 		
 		/// <summary>
 		/// When custom mappings are configured on the resource, the result is included here.
@@ -4346,7 +3761,7 @@ namespace MyNS
 		/// The employment status of the employee, indicating whether they are currently employed, inactive, terminated, or in another status.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="employment_status")]
-		public EmployeeEmployment_status Employment_status { get; set; }
+		public EmploymentStatus Employment_status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="end_date")]
 		public System.Nullable<System.DateOnly> End_date { get; set; }
@@ -5096,29 +4511,6 @@ namespace MyNS
 		public string Example_downstream_property { get; set; }
 	}
 	
-	/// <summary>
-	/// Frequency of employee compensation.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PaymentFrequency
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		weekly = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		biweekly = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		monthly = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="pro-rata")]
-		proMinusrata = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		other = 4,
-	}
-	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class PaymentRequiredResponse
 	{
@@ -5158,32 +4550,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type_name")]
 		public string Type_name { get; set; }
-	}
-	
-	/// <summary>
-	/// Unit of measurement for employee compensation.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PaymentUnit
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		hour = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		week = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		month = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		year = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		paycheck = 4,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		other = 5,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

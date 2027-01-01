@@ -4359,7 +4359,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="conclusion")]
-		public Check_runConclusion Conclusion { get; set; }
+		public System.Nullable<Check_suiteConclusion> Conclusion { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4432,7 +4432,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public Check_runStatus Status { get; set; }
+		public System.Nullable<Check_suiteStatus> Status { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4447,6 +4447,32 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
 		public string Url { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Check_suiteConclusion
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		success = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		failure = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		neutral = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		cancelled = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		skipped = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		timed_out = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		action_required = 6,
 	}
 	
 	/// <summary>
@@ -6165,6 +6191,20 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Triage { get; set; }
 	}
 	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Check_suiteStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		queued = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		in_progress = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		completed = 2,
+	}
+	
 	/// <summary>
 	/// Check suite configuration preferences for a repository.
 	/// </summary>
@@ -6283,7 +6323,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public System.Nullable<Code_scanning_alertDismissed_reason> Dismissed_reason { get; set; }
+		public Code_scanning_alert_dismissed_reason Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// The GitHub URL of the alert resource.
@@ -6335,8 +6375,11 @@ namespace MyNS
 		public string Url { get; set; }
 	}
 	
+	/// <summary>
+	/// **Required when the state is dismissed.** The reason for dismissing or closing the alert. Can be one of: `false positive`, `won't fix`, and `used in tests`.
+	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanning_alertDismissed_reason
+	public enum Code_scanning_alert_dismissed_reason
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -6474,26 +6517,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		library = 3,
-	}
-	
-	/// <summary>
-	/// **Required when the state is dismissed.** The reason for dismissing or closing the alert. Can be one of: `false positive`, `won't fix`, and `used in tests`.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanning_alert_dismissed_reason
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false positive")]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="won't fix")]
-		won_t_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="used in tests")]
-		used_in_tests = 3,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -6643,7 +6666,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public System.Nullable<Code_scanning_alert_itemsDismissed_reason> Dismissed_reason { get; set; }
+		public Code_scanning_alert_dismissed_reason Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// The GitHub URL of the alert resource.
@@ -6700,23 +6723,6 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanning_alert_itemsDismissed_reason
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false positive")]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="won't fix")]
-		won_t_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="used in tests")]
-		used_in_tests = 3,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class Code_scanning_alert_rule_summary
 	{
 		
@@ -6742,7 +6748,24 @@ namespace MyNS
 		/// The severity of the alert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="severity")]
-		public Code_scanning_alert_ruleSeverity Severity { get; set; }
+		public System.Nullable<Code_scanning_alert_rule_summarySeverity> Severity { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Code_scanning_alert_rule_summarySeverity
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		none = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		note = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		warning = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		error = 3,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -14185,7 +14208,7 @@ namespace MyNS
 	/// Issue Event for Issue
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Issue_event_for_issue
+	public class Issue_event_for_issue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -14989,7 +15012,7 @@ namespace MyNS
 	/// Language
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Language
+	public class Language : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
@@ -21167,9 +21190,8 @@ namespace MyNS
 		/// <summary>
 		/// The side of the first line of the range for a multi-line comment.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Pull_request_review_commentSide.RIGHT)]
 		[System.Runtime.Serialization.DataMember(Name="start_side")]
-		public Pull_request_review_commentSide Start_side { get; set; } = Pull_request_review_commentSide.RIGHT;
+		public System.Nullable<Pull_request_review_commentStart_side> Start_side { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -21255,6 +21277,17 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum Pull_request_review_commentSide
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LEFT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RIGHT = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Pull_request_review_commentStart_side
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -23346,9 +23379,8 @@ namespace MyNS
 		/// <summary>
 		/// The side of the first line of the range for a multi-line comment.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Pull_request_review_commentSide.RIGHT)]
 		[System.Runtime.Serialization.DataMember(Name="start_side")]
-		public Pull_request_review_commentSide Start_side { get; set; } = Pull_request_review_commentSide.RIGHT;
+		public System.Nullable<Review_commentStart_side> Start_side { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -23399,6 +23431,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="self")]
 		public Link Self { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Review_commentStart_side
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LEFT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RIGHT = 1,
 	}
 	
 	/// <summary>
@@ -26058,7 +26101,7 @@ namespace MyNS
 	/// Timeline Event
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Timeline_issue_events
+	public class Timeline_issue_events : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -26910,7 +26953,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Webhook_config_insecure_ssl
+	public class Webhook_config_insecure_ssl : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -35616,9 +35659,9 @@ namespace MyNS
 		/// </summary>
 		/// <param name="workflow_id">The ID of the workflow. You can also pass the workflow file name as a string.</param>
 		/// <returns>Response</returns>
-		public async Task<Workflow> ActionsSlashget_workflowAsync(string owner, string repo, int workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Workflow> ActionsSlashget_workflowAsync(string owner, string repo, string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id;
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -35648,9 +35691,9 @@ namespace MyNS
 		/// ActionsSlashcreate_workflow_dispatch repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches
 		/// </summary>
 		/// <param name="workflow_id">The ID of the workflow. You can also pass the workflow file name as a string.</param>
-		public async Task ActionsSlashcreate_workflow_dispatchAsync(string owner, string repo, int workflow_id, ActionsSlashcreate_workflow_dispatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ActionsSlashcreate_workflow_dispatchAsync(string owner, string repo, string workflow_id, ActionsSlashcreate_workflow_dispatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id+"/dispatches";
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/dispatches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
@@ -35686,9 +35729,9 @@ namespace MyNS
 		/// <param name="page">Page number of the results to fetch.</param>
 		/// <param name="exclude_pull_requests">If `true` pull requests are omitted from the response (empty array).</param>
 		/// <returns>Response</returns>
-		public async Task<ActionsSlashlist_workflow_runsReturn> ActionsSlashlist_workflow_runsAsync(string owner, string repo, int workflow_id, string actor, string branch, string _event, ActionsSlashlist_workflow_runs_for_repoStatus status, int per_page, int page, System.DateTimeOffset created, bool exclude_pull_requests, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ActionsSlashlist_workflow_runsReturn> ActionsSlashlist_workflow_runsAsync(string owner, string repo, string workflow_id, string actor, string branch, string _event, ActionsSlashlist_workflow_runs_for_repoStatus status, int per_page, int page, System.DateTimeOffset created, bool exclude_pull_requests, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+workflow_id+"/runs&actor=" + (actor==null? "" : System.Uri.EscapeDataString(actor))+"&branch=" + (branch==null? "" : System.Uri.EscapeDataString(branch))+"&event=" + (_event==null? "" : System.Uri.EscapeDataString(_event))+"&status=" + status+"&per_page="+per_page+"&page="+page+"&created=" + created.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&exclude_pull_requests="+exclude_pull_requests;
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/actions/workflows/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/runs&actor=" + (actor==null? "" : System.Uri.EscapeDataString(actor))+"&branch=" + (branch==null? "" : System.Uri.EscapeDataString(branch))+"&event=" + (_event==null? "" : System.Uri.EscapeDataString(_event))+"&status=" + status+"&per_page="+per_page+"&page="+page+"&created=" + created.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&exclude_pull_requests="+exclude_pull_requests;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -37159,9 +37202,9 @@ namespace MyNS
 		/// <param name="_ref">The Git reference for the results you want to list. The `ref` for a branch can be formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.</param>
 		/// <param name="state">Set to `open`, `fixed`, or `dismissed` to list code scanning alerts in a specific state.</param>
 		/// <returns>Response</returns>
-		public async Task<Code_scanning_alert_items[]> Code_scanningSlashlist_alerts_for_repoAsync(string owner, string repo, string tool_name, string tool_guid, int page, int per_page, string _ref, Code_scanning_alert_state state, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Code_scanning_alert_items[]> Code_scanningSlashlist_alerts_for_repoAsync(string owner, string repo, string tool_name, Code_scanning_analysis_tool_guid tool_guid, int page, int per_page, string _ref, Code_scanning_alert_state state, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/alerts&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + (tool_guid==null? "" : System.Uri.EscapeDataString(tool_guid))+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&state=" + state;
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/alerts&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + tool_guid+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&state=" + state;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -37271,9 +37314,9 @@ namespace MyNS
 		/// <param name="_ref">The Git reference for the analyses you want to list. The `ref` for a branch can be formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.</param>
 		/// <param name="sarif_id">Filter analyses belonging to the same SARIF upload.</param>
 		/// <returns>Response</returns>
-		public async Task<Code_scanning_analysis[]> Code_scanningSlashlist_recent_analysesAsync(string owner, string repo, string tool_name, string tool_guid, int page, int per_page, string _ref, string sarif_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Code_scanning_analysis[]> Code_scanningSlashlist_recent_analysesAsync(string owner, string repo, string tool_name, Code_scanning_analysis_tool_guid tool_guid, int page, int per_page, string _ref, string sarif_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/analyses&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + (tool_guid==null? "" : System.Uri.EscapeDataString(tool_guid))+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&sarif_id=" + (sarif_id==null? "" : System.Uri.EscapeDataString(sarif_id));
+			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/code-scanning/analyses&tool_name=" + (tool_name==null? "" : System.Uri.EscapeDataString(tool_name))+"&tool_guid=" + tool_guid+"&page="+page+"&per_page="+per_page+"&ref=" + (_ref==null? "" : System.Uri.EscapeDataString(_ref))+"&sarif_id=" + (sarif_id==null? "" : System.Uri.EscapeDataString(sarif_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -50414,7 +50457,7 @@ namespace MyNS
 		/// **Required when the state is dismissed.** The reason for dismissing or closing the alert. Can be one of: `false positive`, `won't fix`, and `used in tests`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dismissed_reason")]
-		public System.Nullable<Code_scanningSlashupdate_alertPatchBodyDismissed_reason> Dismissed_reason { get; set; }
+		public Code_scanning_alert_dismissed_reason Dismissed_reason { get; set; }
 		
 		/// <summary>
 		/// Sets the state of the code scanning alert. Can be one of `open` or `dismissed`. You must provide `dismissed_reason` when you set the state to `dismissed`.
@@ -50423,23 +50466,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="state")]
 		public Code_scanning_alert_set_state State { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum Code_scanningSlashupdate_alertPatchBodyDismissed_reason
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		_null = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="false positive")]
-		false_positive = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="won't fix")]
-		won_t_fix = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="used in tests")]
-		used_in_tests = 3,
 	}
 	
 	public class Code_scanningSlashupload_sarifPostBody

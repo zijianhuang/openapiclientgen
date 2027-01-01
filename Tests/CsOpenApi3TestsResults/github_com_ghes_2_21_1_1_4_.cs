@@ -3162,7 +3162,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="conclusion")]
-		public Check_runConclusion Conclusion { get; set; }
+		public System.Nullable<Check_suiteConclusion> Conclusion { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3235,7 +3235,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public Check_runStatus Status { get; set; }
+		public System.Nullable<Check_suiteStatus> Status { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3250,6 +3250,32 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
 		public string Url { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Check_suiteConclusion
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		success = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		failure = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		neutral = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		cancelled = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		skipped = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		timed_out = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		action_required = 6,
 	}
 	
 	/// <summary>
@@ -5012,6 +5038,20 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="triage")]
 		public System.Nullable<System.Boolean> Triage { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Check_suiteStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		queued = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		in_progress = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		completed = 2,
 	}
 	
 	/// <summary>
@@ -13334,7 +13374,7 @@ namespace MyNS
 	/// Issue Event for Issue
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Issue_event_for_issue
+	public class Issue_event_for_issue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -13909,7 +13949,7 @@ namespace MyNS
 	/// Language
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Language
+	public class Language : System.Collections.Generic.Dictionary<string, System.Int32>
 	{
 	}
 	
@@ -19671,9 +19711,8 @@ namespace MyNS
 		/// <summary>
 		/// The side of the first line of the range for a multi-line comment.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Pull_request_review_commentSide.RIGHT)]
 		[System.Runtime.Serialization.DataMember(Name="start_side")]
-		public Pull_request_review_commentSide Start_side { get; set; } = Pull_request_review_commentSide.RIGHT;
+		public System.Nullable<Pull_request_review_commentStart_side> Start_side { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -19759,6 +19798,17 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum Pull_request_review_commentSide
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LEFT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RIGHT = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Pull_request_review_commentStart_side
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -21810,9 +21860,8 @@ namespace MyNS
 		/// <summary>
 		/// The side of the first line of the range for a multi-line comment.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Pull_request_review_commentSide.RIGHT)]
 		[System.Runtime.Serialization.DataMember(Name="start_side")]
-		public Pull_request_review_commentSide Start_side { get; set; } = Pull_request_review_commentSide.RIGHT;
+		public System.Nullable<Review_commentStart_side> Start_side { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -21863,6 +21912,17 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="self")]
 		public Link Self { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Review_commentStart_side
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LEFT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RIGHT = 1,
 	}
 	
 	/// <summary>
@@ -24344,7 +24404,7 @@ namespace MyNS
 	/// Timeline Event
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Timeline_issue_events
+	public class Timeline_issue_events : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -25196,7 +25256,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Webhook_config_insecure_ssl
+	public class Webhook_config_insecure_ssl : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

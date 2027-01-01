@@ -36,7 +36,7 @@ namespace MyNS
 	/// Table names and the respective item attributes from the tables.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchGetResponseMap
+	public class BatchGetResponseMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -44,7 +44,7 @@ namespace MyNS
 	/// A map of the table name and corresponding items to get by primary key. While requesting items, each table name can be invoked only once per operation.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchGetRequestMap
+	public class BatchGetRequestMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -62,22 +62,22 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ProvisionedThroughputExceededException
+	public class ProvisionedThroughputExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceNotFoundException
+	public class ResourceNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RequestLimitExceeded
+	public class RequestLimitExceeded : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InternalServerError
+	public class InternalServerError : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -96,7 +96,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchWriteResponseMap
+	public class BatchWriteResponseMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -104,7 +104,7 @@ namespace MyNS
 	/// <p>A map of table name to list-of-write-requests.</p> <p>Key: The table name corresponding to the list of requests</p> <p>Value: Essentially a list of request items. Each request item could contain either a <code>PutRequest</code> or <code>DeleteRequest</code>. Never both.</p>
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchWriteItemRequestMap
+	public class BatchWriteItemRequestMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -121,7 +121,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitExceededException
+	public class LimitExceededException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -316,7 +316,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResourceInUseException
+	public class ResourceInUseException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -335,7 +335,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttributeMap
+	public class AttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -419,7 +419,7 @@ namespace MyNS
 	/// Designates an attribute for a conditional modification. The <code>Expected</code> parameter allows you to provide an attribute name, and whether or not Amazon DynamoDB should check to see if the attribute has a particular value before modifying it.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExpectedAttributeMap
+	public class ExpectedAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -444,7 +444,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConditionalCheckFailedException
+	public class ConditionalCheckFailedException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -614,7 +614,7 @@ namespace MyNS
 	/// A map of the attributes for the item, and must include the primary key values that define the item. Other attribute name-value pairs can be provided for the item.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PutItemInputAttributeMap
+	public class PutItemInputAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -805,7 +805,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FilterConditionMap
+	public class FilterConditionMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -867,7 +867,7 @@ namespace MyNS
 	/// Map of attribute name to the new value and action for the update. The attribute names specify the attributes to modify, and cannot contain any primary key attributes.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttributeUpdates
+	public class AttributeUpdates : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

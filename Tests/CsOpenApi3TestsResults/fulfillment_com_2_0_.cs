@@ -164,7 +164,7 @@ namespace MyNS
 		// </param>
 		/// <param name="hydrate">Adds additional information to the response, uses a CSV format for multiple values.'</param>
 		/// <returns>OK</returns>
-		public async Task<object> Get_ordersAsync(string fromDate, string toDate, int[] merchantIds, int[] warehouseIds, int page, int limit, string[] hydrate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> Get_ordersAsync(string fromDate, string toDate, int[] merchantIds, int[] warehouseIds, int page, int limit, string[] hydrate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orders?fromDate=" + (fromDate==null? "" : System.Uri.EscapeDataString(fromDate))+"&toDate=" + (toDate==null? "" : System.Uri.EscapeDataString(toDate))+"&"+string.Join("&", merchantIds.Select(z => $"merchantIds={z}"))+"&"+string.Join("&", warehouseIds.Select(z => $"warehouseIds={z}"))+"&page="+page+"&limit="+limit+"&"+string.Join("&", hydrate.Select(z => $"hydrate={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -178,7 +178,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Schema>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -223,7 +223,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of order that needs to be canceled</param>
 		/// <returns>Your order was successfully canceled</returns>
-		public async Task Delete_orders_idAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> Delete_orders_idAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orders/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -236,6 +236,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Schema>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -252,7 +254,7 @@ namespace MyNS
 		/// <param name="merchantId">Providing your `merchantId` indicates the `id` is your `merchantOrderId`. Although it is not necessary to provide this it will speed up your results when using your `merchantOrderId` however it will slow your results when using the FDC provided `id`</param>
 		/// <param name="hydrate">Adds additional information to the response, uses a CSV format for multiple values.'</param>
 		/// <returns>Order Found</returns>
-		public async Task GetOrderAsync(string id, int merchantId, string[] hydrate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> GetOrderAsync(string id, int merchantId, string[] hydrate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orders/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&merchantId="+merchantId+"&"+string.Join("&", hydrate.Select(z => $"hydrate={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -265,6 +267,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Schema>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -280,7 +284,7 @@ namespace MyNS
 		/// <param name="id">The FDC order Id</param>
 		/// <param name="requestBody">Shipping Details</param>
 		/// <returns>Order Found</returns>
-		public async Task Put_orders_id_shipAsync(int id, Put_orders_id_shipPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> Put_orders_id_shipAsync(int id, Put_orders_id_shipPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orders/"+id+"/ship";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -295,6 +299,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Schema>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -310,7 +316,7 @@ namespace MyNS
 		/// <param name="id">The FDC order Id</param>
 		/// <param name="requestBody">New status event</param>
 		/// <returns>Order Found</returns>
-		public async Task Put_orders_id_statusAsync(int id, Put_orders_id_statusPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Schema> Put_orders_id_statusAsync(int id, Put_orders_id_statusPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orders/"+id+"/status";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -325,6 +331,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Schema>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -375,7 +383,7 @@ namespace MyNS
 		/// Put_returns returns
 		/// </summary>
 		/// <param name="requestBody">RMA</param>
-		public async Task Put_returnsAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Put_returnsAsync(Put_returnsPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "returns";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -403,7 +411,7 @@ namespace MyNS
 		/// Get_track track
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Get_trackAsync(string trackingNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Get_trackReturn> Get_trackAsync(string trackingNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "track?trackingNumber=" + (trackingNumber==null? "" : System.Uri.EscapeDataString(trackingNumber));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -417,7 +425,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Get_trackReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1184,10 +1192,186 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string[] Data { get; set; }
+		public Get_returnsReturnData[] Get_returnsReturnData { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="meta")]
 		public Get_returnsReturnMeta Meta { get; set; }
+	}
+	
+	public class Get_returnsReturnData
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="comments")]
+		public string Comments { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="createdAt")]
+		public System.DateTimeOffset CreatedAt { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="createdBy")]
+		public UpdatedBy CreatedBy { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="order")]
+		public Get_returnsReturnDataOrder Order { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="reason")]
+		public Get_returnsReturnDataReason Reason { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="returnedBy")]
+		public string ReturnedBy { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="rmaItems")]
+		public Get_returnsReturnDataRmaItems[] Get_returnsReturnDataRmaItems { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="rmaNumber")]
+		public string RmaNumber { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public Get_returnsReturnDataStatus Status { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="updatedAt")]
+		public System.DateTimeOffset UpdatedAt { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="updatedBy")]
+		public Get_returnsReturnDataUpdatedBy UpdatedBy { get; set; }
+	}
+	
+	public class Get_returnsReturnDataOrder
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="merchantId")]
+		public System.Nullable<System.Int32> MerchantId { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="merchantOrderId")]
+		public string MerchantOrderId { get; set; }
+	}
+	
+	public class Get_returnsReturnDataReason
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+	}
+	
+	public class Get_returnsReturnDataRmaItems
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="comments")]
+		public string Comments { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="item")]
+		public Get_returnsReturnDataRmaItemsItem Item { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="nonRestockedReason")]
+		public Get_returnsReturnDataRmaItemsNonRestockedReason NonRestockedReason { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="quantityExpected")]
+		public System.Nullable<System.Int32> QuantityExpected { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="quantityRestocked")]
+		public System.Nullable<System.Int32> QuantityRestocked { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="quantityReturned")]
+		public System.Nullable<System.Int32> QuantityReturned { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="quantityShipped")]
+		public System.Nullable<System.Int32> QuantityShipped { get; set; }
+	}
+	
+	public class Get_returnsReturnDataRmaItemsItem
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sku")]
+		public string Sku { get; set; }
+	}
+	
+	public class Get_returnsReturnDataRmaItemsNonRestockedReason
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+	}
+	
+	public class Get_returnsReturnDataStatus
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+	}
+	
+	public class Get_returnsReturnDataUpdatedBy
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
 	}
 	
 	public class Get_returnsReturnMeta
@@ -1225,6 +1409,258 @@ namespace MyNS
 		public System.Nullable<System.Int32> TotalPages { get; set; }
 	}
 	
+	public class Put_returnsPutBody
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="items")]
+		public Put_returnsPutBodyItems[] Put_returnsPutBodyItems { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="merchantOrderId")]
+		public string MerchantOrderId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="recipient")]
+		public Recipient Recipient { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="rmaNumber")]
+		public string RmaNumber { get; set; }
+	}
+	
+	public class Put_returnsPutBodyItems
+	{
+		
+		/// <summary>
+		/// Required
+		/// Minimum: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="quantityExpected")]
+		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
+		public int QuantityExpected { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="sku")]
+		public string Sku { get; set; }
+	}
+	
+	public class Get_trackReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="destination")]
+		public Origin Destination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="fdcOrderId")]
+		public System.Nullable<System.Int32> FdcOrderId { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="firstCheckedDateTime")]
+		public System.Nullable<System.DateTimeOffset> FirstCheckedDateTime { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="firstTransitEvent")]
+		public System.Nullable<System.DateTimeOffset> FirstTransitEvent { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="lastCheckedDateTime")]
+		public System.Nullable<System.DateTimeOffset> LastCheckedDateTime { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="lastUpdatedDateTime")]
+		public System.Nullable<System.DateTimeOffset> LastUpdatedDateTime { get; set; }
+		
+		/// <summary>
+		/// GeoJSon Feature
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="origin")]
+		public Get_trackReturnOrigin Origin { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="statusCategoryCode")]
+		public System.Nullable<System.Int32> StatusCategoryCode { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="statusDateTime")]
+		public System.Nullable<System.DateTimeOffset> StatusDateTime { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="statusMessage")]
+		public string StatusMessage { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="trackedEvents")]
+		public Get_trackReturnTrackedEvents[] Get_trackReturnTrackedEvents { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="trackingNumber")]
+		public Get_trackReturnTrackingNumber TrackingNumber { get; set; }
+	}
+	
+	public class Get_trackReturnOrigin
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="bbox")]
+		public string[] Bbox { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="centerline")]
+		public Geometry Centerline { get; set; }
+		
+		/// <summary>
+		/// GeoJSon geometry
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="geometry")]
+		public Get_trackReturnOriginGeometry Geometry { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public Get_trackReturnOriginProperties Properties { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Get_trackReturnOriginType Type { get; set; }
+	}
+	
+	public class Get_trackReturnOriginGeometry
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="coordinates")]
+		public _1[] Coordinates { get; set; }
+		
+		/// <summary>
+		/// the geometry type
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Get_trackReturnOriginGeometryType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Get_trackReturnOriginGeometryType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		Point = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LineString = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		Polygon = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MultiPoint = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MultiLineString = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MultiPolygon = 5,
+	}
+	
+	public class Get_trackReturnOriginProperties
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Get_trackReturnOriginType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		Feature = 0,
+	}
+	
+	public class Get_trackReturnTrackedEvents
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="eventCategory")]
+		public string EventCategory { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="eventCategoryCode")]
+		public System.Nullable<System.Int32> EventCategoryCode { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="eventDateTime")]
+		public System.Nullable<System.DateTimeOffset> EventDateTime { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="eventLocation")]
+		public Origin EventLocation { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="eventSource")]
+		public System.Nullable<Get_trackReturnTrackedEventsEventSource> EventSource { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="eventStatus")]
+		public string EventStatus { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Get_trackReturnTrackedEventsEventSource
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		carrier = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="internal")]
+		_internal = 1,
+	}
+	
+	public class Get_trackReturnTrackingNumber
+	{
+		
+		/// <summary>
+		/// The computer readable alternative to the human readable
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="barcodeScanValue")]
+		public string BarcodeScanValue { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="carrier")]
+		public Get_trackReturnTrackingNumberCarrier Carrier { get; set; }
+		
+		/// <summary>
+		/// The human readable tracking number recipients (consignee) expect
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class Get_trackReturnTrackingNumberCarrier
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+	}
+	
 	public class Get_users_meReturn
 	{
 		
@@ -1235,7 +1671,7 @@ namespace MyNS
 		public string ApiKey { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="contactInfo")]
-		public string ContactInfo { get; set; }
+		public Get_users_meReturnContactInfo ContactInfo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="createDate")]
 		public System.Nullable<System.DateTimeOffset> CreateDate { get; set; }
@@ -1267,6 +1703,57 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="username")]
 		public string Username { get; set; }
+	}
+	
+	public class Get_users_meReturnContactInfo
+	{
+		
+		/// <summary>
+		/// Depricated
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="apiKey")]
+		public string ApiKey { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="contactInfo")]
+		public OriginalConsignee ContactInfo { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="createDate")]
+		public System.Nullable<System.DateTimeOffset> CreateDate { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="deptLeader")]
+		public System.Nullable<System.Boolean> DeptLeader { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="merchant")]
+		public Get_users_meReturnContactInfoMerchant Merchant { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public System.Nullable<System.Boolean> Status { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updatedAt")]
+		public System.Nullable<System.DateTimeOffset> UpdatedAt { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updatedBy")]
+		public System.Nullable<System.DateTimeOffset> UpdatedBy { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="username")]
+		public string Username { get; set; }
+	}
+	
+	public class Get_users_meReturnContactInfoMerchant
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
 	}
 	
 	public class Get_users_meReturnMerchant

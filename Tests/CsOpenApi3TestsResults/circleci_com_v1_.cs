@@ -394,7 +394,7 @@ namespace MyNS
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class BuildParameters
+	public class BuildParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

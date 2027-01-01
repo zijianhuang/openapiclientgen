@@ -12770,10 +12770,9 @@ namespace MyNS
 		/// Min length: 21
 		/// Max length: 21
 		/// </summary>
-		[System.ComponentModel.DefaultValue(CaseUpdatePacerOptionsResponseRefreshType.fetchNewDocketEntries)]
 		[System.Runtime.Serialization.DataMember(Name="refreshType")]
 		[System.ComponentModel.DataAnnotations.Length(21, 21)]
-		public CaseUpdatePacerOptionsResponseRefreshType RefreshType { get; set; } = CaseUpdatePacerOptionsResponseRefreshType.fetchNewDocketEntries;
+		public System.Nullable<CaseUpdatePacerOptionsRefreshType> RefreshType { get; set; }
 	}
 	
 	public class CaseUpdatePacerOptionsAdditionalPageArray
@@ -12802,6 +12801,17 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="page")]
 		[System.ComponentModel.DataAnnotations.Length(11, 15)]
 		public CaseUpdatePacerOptionsResponseAdditionalPageArrayPage Page { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CaseUpdatePacerOptionsRefreshType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		fetchNewDocketEntries = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		fetchAllDocketEntries = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -19213,7 +19223,7 @@ namespace MyNS
 		// </param>
 		/// <param name="pageNumber">Query parameter specifying the page number of the search results to be retrieved.</param>
 		/// <returns>The request is recieved.</returns>
-		public async Task<DocketEntryPrimaryDocuments> GetPrimaryDocumentsForDocketEntriesAsync(int docketNumber, bool inLibrary, System.DateTimeOffset afterFirstFetchDate, System.DateTimeOffset libraryDate, int pageNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DocketEntryPrimaryDocuments> GetPrimaryDocumentsForDocketEntriesAsync(int docketNumber, bool inLibrary, string afterFirstFetchDate, string libraryDate, int pageNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "case/{caseId}/docketEntries/primaryDocuments?docketNumber="+docketNumber+"&inLibrary="+inLibrary+"&afterFirstFetchDate=" + afterFirstFetchDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&libraryDate=" + libraryDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&pageNumber="+pageNumber;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19252,7 +19262,7 @@ namespace MyNS
 		// </param>
 		/// <param name="pageNumber">Query parameter specifying the page number of the search results to be retrieved.</param>
 		/// <returns>The request is recieved.</returns>
-		public async Task<DocketEntrySecondaryDocuments> GetSecondaryDocumentsForDocketEntriesAsync(int docketNumber, bool inLibrary, System.DateTimeOffset afterFirstFetchDate, System.DateTimeOffset libraryDate, int pageNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DocketEntrySecondaryDocuments> GetSecondaryDocumentsForDocketEntriesAsync(int docketNumber, bool inLibrary, string afterFirstFetchDate, string libraryDate, int pageNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "case/{caseId}/docketEntries/secondaryDocuments?docketNumber="+docketNumber+"&inLibrary="+inLibrary+"&afterFirstFetchDate=" + afterFirstFetchDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&libraryDate=" + libraryDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&pageNumber="+pageNumber;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19298,7 +19308,7 @@ namespace MyNS
 		// </param>
 		/// <param name="pageNumber">The page for which the result should be retrieved.</param>
 		/// <returns>The request is recieved.</returns>
-		public async Task<CaseDocuments> GetCaseDocumentsAsync(bool inLibrary, System.DateTimeOffset afterFirstFetchDate, System.DateTimeOffset libraryDate, System.DateTimeOffset firstFetchDate, GetCaseDocumentsSortBy sortBy, int pageNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CaseDocuments> GetCaseDocumentsAsync(bool inLibrary, string afterFirstFetchDate, string libraryDate, string firstFetchDate, GetCaseDocumentsSortBy sortBy, int pageNumber, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "case/{caseId}/documents?inLibrary="+inLibrary+"&afterFirstFetchDate=" + afterFirstFetchDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&libraryDate=" + libraryDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&firstFetchDate=" + firstFetchDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&sortBy=" + sortBy+"&pageNumber="+pageNumber;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25442,13 +25452,13 @@ namespace MyNS
 					string caseTitle, 
 					int caseOffice, 
 					int caseSequenceNumber, 
-					int caseYear, 
+					string caseYear, 
 					string[] caseTypeArray, 
 					string[] courtRegionIdArray, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
 					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
 					int pageNumber, 
@@ -25577,18 +25587,18 @@ namespace MyNS
 					string caseNumber, 
 					int pacerCaseId, 
 					string caseTitle, 
-					int caseOffice, 
+					string caseOffice, 
 					int caseSequenceNumber, 
 					int caseYear, 
 					string[] caseTypeArray, 
 					string[] natureOfSuitsArray, 
 					string[] courtRegionIdArray, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					AppealCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -25761,16 +25771,16 @@ namespace MyNS
 					string[] caseTypeArray, 
 					string[] federalBankruptcyChapterArray, 
 					string[] courtRegionIdArray, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
-					System.DateTimeOffset caseDischargedStartDate, 
-					System.DateTimeOffset caseDischargedEndDate, 
-					System.DateTimeOffset caseDismissedStartDate, 
-					System.DateTimeOffset caseDismissedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
+					string caseDischargedStartDate, 
+					string caseDischargedEndDate, 
+					string caseDismissedStartDate, 
+					string caseDismissedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					BankruptcyCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -25921,12 +25931,12 @@ namespace MyNS
 					string[] caseTypeArray, 
 					string[] natureOfSuitsArray, 
 					string[] courtRegionIdArray, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					CivilCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -26069,12 +26079,12 @@ namespace MyNS
 					int caseYear, 
 					string[] caseTypeArray, 
 					string[] courtRegionIdArray, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					CriminalCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -26219,12 +26229,12 @@ namespace MyNS
 					int caseYear, 
 					string[] caseTypeArray, 
 					string[] courtRegionIdArray, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					MultiDistrictCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -26405,12 +26415,12 @@ namespace MyNS
 					string[] courtRegionIdArray, 
 					int caseYearFrom, 
 					int caseYearTo, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					AllCourtsPacerCaseLocatorPartySearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -26591,12 +26601,12 @@ namespace MyNS
 					string[] courtRegionIdArray, 
 					int caseYearFrom, 
 					int caseYearTo, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					AppealCourtsPacerCaseLocatorPartySearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -26809,16 +26819,16 @@ namespace MyNS
 					int caseYearTo, 
 					string ssnOrEin, 
 					string fourDigitSsn, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
-					System.DateTimeOffset caseDischargedStartDate, 
-					System.DateTimeOffset caseDischargedEndDate, 
-					System.DateTimeOffset caseDismissedStartDate, 
-					System.DateTimeOffset caseDismissedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
+					string caseDischargedStartDate, 
+					string caseDischargedEndDate, 
+					string caseDismissedStartDate, 
+					string caseDismissedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					BankruptcyCourtsPacerCaseLocatorPartySearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -26999,12 +27009,12 @@ namespace MyNS
 					string[] courtRegionIdArray, 
 					int caseYearFrom, 
 					int caseYearTo, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					CivilCourtsPacerCaseLocatorPartySearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -27185,12 +27195,12 @@ namespace MyNS
 					string[] courtRegionIdArray, 
 					int caseYearFrom, 
 					int caseYearTo, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					CriminalCourtsPacerCaseLocatorPartySearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -27373,12 +27383,12 @@ namespace MyNS
 					string[] courtRegionIdArray, 
 					int caseYearFrom, 
 					int caseYearTo, 
-					System.DateTimeOffset caseFiledStartDate, 
-					System.DateTimeOffset caseFiledEndDate, 
-					System.DateTimeOffset caseTerminatedStartDate, 
-					System.DateTimeOffset caseTerminatedEndDate, 
+					string caseFiledStartDate, 
+					string caseFiledEndDate, 
+					string caseTerminatedStartDate, 
+					string caseTerminatedEndDate, 
 					string sortParameterQuery, 
-					AllCourtsPacerCaseLocatorCaseSearchCaseStatus caseStatus, 
+					MultiDistrictCourtsPacerCaseLocatorPartySearchCaseStatus caseStatus, 
 					int pageNumber, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -27657,6 +27667,116 @@ namespace MyNS
 	}
 	
 	public enum AllCourtsPacerCaseLocatorCaseSearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum AppealCourtsPacerCaseLocatorCaseSearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum BankruptcyCourtsPacerCaseLocatorCaseSearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum CivilCourtsPacerCaseLocatorCaseSearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum CriminalCourtsPacerCaseLocatorCaseSearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum MultiDistrictCourtsPacerCaseLocatorCaseSearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum AllCourtsPacerCaseLocatorPartySearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum AppealCourtsPacerCaseLocatorPartySearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum BankruptcyCourtsPacerCaseLocatorPartySearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum CivilCourtsPacerCaseLocatorPartySearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum CriminalCourtsPacerCaseLocatorPartySearchCaseStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		open = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		closed = 1,
+	}
+	
+	public enum MultiDistrictCourtsPacerCaseLocatorPartySearchCaseStatus
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
