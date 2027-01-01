@@ -34,7 +34,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				{
 					if (op.RequestBody.Content.TryGetValue("application/json", out content)
 						&& content.Schema?.Type is { } schemaType
-						&& (schemaType & ~JsonSchemaType.Null) != JsonSchemaType.Object)
+						&& (schemaType & ~JsonSchemaType.Null) != JsonSchemaType.Object) //the request has a JSON body whose schema declares a type, and that type isn't an object (ignoring nullability).
 					{
 						try
 						{

@@ -151,7 +151,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					IOpenApiSchema items = schema.Items;
 					if (items is not OpenApiSchemaReference { Reference.Id: { } itemsRefId }) //Array type with casual schema
 					{
-						JsonSchemaType itemsType = (items?.Type ?? default) & ~JsonSchemaType.Null;
+						JsonSchemaType itemsType = (items?.Type ?? default) & ~JsonSchemaType.Null; //get the item type, ignoring nullability, or 0 if there isn't one.
 
 						if (items?.Properties?.Count > 0) //casual member type definition in an array type
 						{
@@ -533,7 +533,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					if (valueSchema.Properties is not { Count: > 0 } //not casual type
 						&& valueSchema is not OpenApiSchemaReference // not complex type
 						&& valueSchema.Items == null // not casual array type
-						&& (valueSchema.Type & ~JsonSchemaType.Null) is null or JsonSchemaType.Object)
+						&& (valueSchema.Type & ~JsonSchemaType.Null) is null or JsonSchemaType.Object //the value schema has no type, or its type is object (ignoring nullability)
+					) 
 					{
 						dicValueTypeRef = new CodeTypeReference(typeof(object));
 					}
@@ -732,7 +733,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 
 				//Sometimes people make a number default with value string. And this mistake seems common. Better to tolerate.
-				if ((s.Type & ~JsonSchemaType.Null) == JsonSchemaType.String)
+				if ((s.Type & ~JsonSchemaType.Null) == JsonSchemaType.String) //the schema's type is string, or string or null.
 				{
 					// Handle a blank default date/date-time otherwise the code generated is invalid
 					if (s.Format is "date" or "date-time" && string.IsNullOrEmpty(text))
@@ -743,12 +744,13 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					return "\"" + EscapeString(text) + "\"";
 				}
 
-				if (s.AllOf is { Count: > 0 } && s.AllOf[0] is OpenApiSchemaReference { Reference.Id: { } typeRef })
+				if (s.AllOf is { Count: > 0 } && s.AllOf[0] is OpenApiSchemaReference { Reference.Id: { } typeRef }) //the schema's first allOf entry is a $ref with an ID, and it captures that ID in typeRef
 				{
 					var refinedTypeName = Renamer.RefineTypeName(typeRef, "");
 					return $"{refinedTypeName}.{Renamer.RefineEnumValue(text)}";
 				}
 
+				//the first anyOf option is a string type, and text isn't already wrapped in quotes (or at least doesn't start with one)
 				if (s.AnyOf is { Count: > 0 }
 					&& (s.AnyOf[0].Type & ~JsonSchemaType.Null) == JsonSchemaType.String
 					&& !text.StartsWith('"'))

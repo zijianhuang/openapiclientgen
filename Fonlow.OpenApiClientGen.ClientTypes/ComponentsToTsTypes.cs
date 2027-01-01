@@ -139,7 +139,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					IOpenApiSchema items = schema.Items;
 					if (items is not OpenApiSchemaReference { Reference.Id: { } itemsRefId }) //Array type with casual schema
 					{
-						JsonSchemaType itemsType = (items?.Type ?? default) & ~JsonSchemaType.Null;
+						JsonSchemaType itemsType = (items?.Type ?? default) & ~JsonSchemaType.Null; //get the item type, ignoring nullability, or 0 if there isn't one
 
 						if (items?.Properties?.Count > 0) //casual member type definition in an array type
 						{
