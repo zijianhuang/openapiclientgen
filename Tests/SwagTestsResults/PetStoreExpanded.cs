@@ -44,7 +44,45 @@ namespace MyNS
 		/// </summary>
 		public System.Collections.Generic.Dictionary<string, int> Logit_bias { get; set; }
 		
+		/// <summary>
+		/// Set of 16 key-value pairs that can be attached to an object. This can be
+		///useful for storing additional information about the object in a structured
+		///format, and querying for objects via API or the dashboard. 
+		///Keys are strings with a maximum length of 64 characters. Values are strings
+		///with a maximum length of 512 characters.
+		///
+		/// </summary>
+		public Metadata Metadata { get; set; }
+		
+		/// <summary>
+		/// The maximum number of [tokens](/tokenizer) that can be generated in the completion.
+		///
+		///The token count of your prompt plus `max_tokens` cannot exceed the model's context length. [Example Python code](https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken) for counting tokens.
+		///
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public System.Nullable<System.Int32> Max_tokens { get; set; }
+		
+		/// <summary>
+		/// How many completions to generate for each prompt.
+		///
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Range(1, 128)]
+		public System.Nullable<System.Int32> N { get; set; }
+		
 		public string Tag { get; set; }
+	}
+	
+	/// <summary>
+	/// Set of 16 key-value pairs that can be attached to an object. This can be
+	///useful for storing additional information about the object in a structured
+	///format, and querying for objects via API or the dashboard. 
+	///Keys are strings with a maximum length of 64 characters. Values are strings
+	///with a maximum length of 512 characters.
+	///
+	/// </summary>
+	public class Metadata
+	{
 	}
 	
 	public class Error

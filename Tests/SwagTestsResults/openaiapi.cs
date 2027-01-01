@@ -304,6 +304,19 @@ namespace MyNS
 	}
 	
 	/// <summary>
+	/// Set of 16 key-value pairs that can be attached to an object. This can be
+	///useful for storing additional information about the object in a structured
+	///format, and querying for objects via API or the dashboard. 
+	///
+	///Keys are strings with a maximum length of 64 characters. Values are strings
+	///with a maximum length of 512 characters.
+	///
+	/// </summary>
+	public class Metadata
+	{
+	}
+	
+	/// <summary>
 	/// Represents an event emitted when streaming a Run.
 	///
 	///Each event in a server-sent events stream has an `event` and `data` property:
@@ -4778,7 +4791,7 @@ namespace MyNS
 		///
 		/// Minimum: 0
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(0, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Max_tokens { get; set; }
 		
 		/// <summary>
@@ -6898,7 +6911,7 @@ namespace MyNS
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Max_prompt_tokens { get; set; }
 		
 		/// <summary>
@@ -6906,7 +6919,7 @@ namespace MyNS
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Max_completion_tokens { get; set; }
 		
 		public TruncationObject Truncation_strategy { get; set; }
@@ -6948,7 +6961,7 @@ namespace MyNS
 		/// The number of most recent messages from the thread when constructing the context for the run.
 		/// Minimum: 1
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(1, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Last_messages { get; set; }
 	}
 	
@@ -7106,7 +7119,7 @@ namespace MyNS
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Max_prompt_tokens { get; set; }
 		
 		/// <summary>
@@ -7114,7 +7127,7 @@ namespace MyNS
 		///
 		/// Minimum: 256
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Max_completion_tokens { get; set; }
 		
 		public TruncationObject Truncation_strategy { get; set; }
@@ -7686,6 +7699,18 @@ namespace MyNS
 		///
 		/// </summary>
 		public VectorStoreFileAttributes Attributes { get; set; }
+	}
+	
+	/// <summary>
+	/// Set of 16 key-value pairs that can be attached to an object. This can be 
+	///useful for storing additional information about the object in a structured 
+	///format, and querying for objects via API or the dashboard. Keys are strings 
+	///with a maximum length of 64 characters. Values are strings with a maximum 
+	///length of 512 characters, booleans, or numbers.
+	///
+	/// </summary>
+	public class VectorStoreFileAttributes
+	{
 	}
 	
 	public class CreateVectorStoreFileRequest
@@ -8607,14 +8632,14 @@ namespace MyNS
 		/// Only include items created after this timestamp (inclusive). This is a query parameter used to select responses.
 		/// Minimum: 0
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(0, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Created_after { get; set; }
 		
 		/// <summary>
 		/// Only include items created before this timestamp (inclusive). This is a query parameter used to select responses.
 		/// Minimum: 0
 		/// </summary>
-		[System.ComponentModel.DataAnnotations.Range(0, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Created_before { get; set; }
 		
 		/// <summary>
@@ -11898,7 +11923,7 @@ namespace MyNS
 		/// Minimum: 256
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Max_prompt_tokens { get; set; }
 		
 		/// <summary>
@@ -11908,7 +11933,7 @@ namespace MyNS
 		/// Minimum: 256
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
-		[System.ComponentModel.DataAnnotations.Range(256, System.String.MaxValue)]
+		[System.ComponentModel.DataAnnotations.Range(256, System.Int32.MaxValue)]
 		public System.Nullable<System.Int32> Max_completion_tokens { get; set; }
 		
 		/// <summary>

@@ -631,7 +631,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (!string.IsNullOrEmpty(fieldSchema.Maximum) || !string.IsNullOrEmpty(fieldSchema.Minimum))
 			{
-				Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(fieldSchema.Type?.ToString().ToLowerOrdinal(), fieldSchema.Format);
+				Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(fieldSchema.Type.GetJsonSchemaTypeString().ToLowerOrdinal(), fieldSchema.Format);
 				List<CodeAttributeArgument> attributeParams = new();
 				if (fieldSchema.Type == JsonSchemaType.String)
 				{

@@ -259,6 +259,7 @@ namespace SwagTests
 				ContainerNameStrategy = ContainerNameStrategy.Tags,
 				GenerateBothAsyncAndSync = false,
 				HandleHttpRequestHeaders = true,
+				DataAnnotationsEnabled = true,
 			});
 		}
 

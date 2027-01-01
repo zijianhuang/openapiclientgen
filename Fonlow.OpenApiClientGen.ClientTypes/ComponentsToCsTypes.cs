@@ -146,7 +146,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						typeDeclaration.CustomAttributes.Add(new CodeAttributeDeclaration("System.SerializableAttribute"));
 					}
 				}
-				else if (type == JsonSchemaType.Array) // wrapper of array. Microsoft OpenApi library could not intepret this as type alias, so I have to register the alias myself.
+				else if ((type & JsonSchemaType.Array) == JsonSchemaType.Array) // wrapper of array. Microsoft OpenApi library could not intepret this as type alias, so I have to register the alias myself.
 				{
 					IOpenApiSchema items = schema.Items;
 					if (items is not OpenApiSchemaReference { Reference.Id: { } itemsRefId }) //Array type with casual schema
@@ -202,13 +202,13 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						Trace.TraceInformation($"TypeAliasDic.Add({refId}, {typeNameX})");
 					}
 				}
-				else if (type.HasValue && type != JsonSchemaType.Object)
+				else if (type.HasValue && (type & JsonSchemaType.Object) != JsonSchemaType.Object)
 				{
 					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.GetJsonSchemaTypeString().ToLowerOrdinal(), null);
 					TypeAliasDic.Add(refId, clrType.FullName);
 					Trace.TraceInformation($"TypeAliasDic.Add({refId}, {clrType.FullName}) -- clrType: {clrType.FullName}");
 				}
-				else if (type == JsonSchemaType.Object || !type.HasValue)//object alias without properties
+				else if ((type & JsonSchemaType.Object) == JsonSchemaType.Object || !type.HasValue)//object alias without properties
 				{
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
 					CreateTypeDocComment(refId, schema, typeDeclaration);
