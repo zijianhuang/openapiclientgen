@@ -125,7 +125,8 @@ namespace MyNS
 		/// PostChargeStations v1/chargestations
 		/// </summary>
 		/// <param name="requestBody">Include charge station properties to create here</param>
-		public async Task PostChargeStationsAsync(Schema1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Returns the newly created chargestion object</returns>
+		public async Task<PostChargeStationsReturn> PostChargeStationsAsync(Schema1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/chargestations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -140,6 +141,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostChargeStationsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -306,7 +309,8 @@ namespace MyNS
 		/// Use to request a delete an existing reservation. The request will wait for the charge station to process the command. It will timeout after 60 seconds.
 		/// Cancelreservation v1/commands/cancelreservation
 		/// </summary>
-		public async Task CancelreservationAsync(CancelreservationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<CancelreservationReturn> CancelreservationAsync(CancelreservationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/cancelreservation";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -321,6 +325,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CancelreservationReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -332,7 +338,8 @@ namespace MyNS
 		/// Delete a smart charging schedule
 		/// Deletechargingschedule v1/commands/chargingschedule
 		/// </summary>
-		public async Task DeletechargingscheduleAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<DeletechargingscheduleReturn> DeletechargingscheduleAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/chargingschedule";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -345,6 +352,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeletechargingscheduleReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -356,7 +365,8 @@ namespace MyNS
 		/// Set one of charging power or current of a specific chargestation connector
 		/// Setchargingschedule v1/commands/chargingschedule
 		/// </summary>
-		public async Task SetchargingscheduleAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<SetchargingscheduleReturn> SetchargingscheduleAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/chargingschedule";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -371,6 +381,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SetchargingscheduleReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -382,7 +394,8 @@ namespace MyNS
 		/// Use to request a remote start command. The request will wait for the charge station to process the command. It will timeout after 60 seconds.
 		/// Remotestart v1/commands/remotestart
 		/// </summary>
-		public async Task RemotestartAsync(RemotestartPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<RemotestartReturn> RemotestartAsync(RemotestartPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/remotestart";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -397,6 +410,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RemotestartReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -409,6 +424,7 @@ namespace MyNS
 		/// Remotestop v1/commands/remotestop
 		/// </summary>
 		/// <param name="requestBody">Remote stop transaction info here.</param>
+		/// <returns>A successful response</returns>
 		public async Task RemotestopAsync(RemotestopPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/remotestop";
@@ -435,7 +451,8 @@ namespace MyNS
 		/// Use to request a reserve command. The request will wait for the charge station to process the command. It will timeout after 60 seconds.
 		/// Reserve v1/commands/reserve
 		/// </summary>
-		public async Task ReserveAsync(ReservePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<ReserveReturn> ReserveAsync(ReservePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/reserve";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -450,6 +467,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ReserveReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -461,7 +480,8 @@ namespace MyNS
 		/// Use to request a reset command. The request will wait for the charge station to process the command. It will timeout after 60 seconds.
 		/// Reset v1/commands/reset
 		/// </summary>
-		public async Task ResetAsync(ResetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<ResetReturn> ResetAsync(ResetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/reset";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -476,6 +496,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResetReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -487,7 +509,8 @@ namespace MyNS
 		/// Use to request an unlock command for a connector. The request will wait for the charge station to process the command. It will timeout after 60 seconds.
 		/// Unlockconnector v1/commands/unlockconnector
 		/// </summary>
-		public async Task UnlockconnectorAsync(UnlockconnectorPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<UnlockconnectorReturn> UnlockconnectorAsync(UnlockconnectorPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/unlockconnector";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -502,6 +525,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnlockconnectorReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -541,7 +566,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of charge station</param>
 		/// <param name="requestBody">Charge Station Variable to set</param>
-		public async Task PatchChargeStationVariableAsync(string id, PatchChargeStationVariablePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<PatchChargeStationVariableReturn> PatchChargeStationVariableAsync(string id, PatchChargeStationVariablePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/commands/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/variables";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -556,6 +582,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PatchChargeStationVariableReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -605,7 +633,8 @@ namespace MyNS
 		/// PostConfigurations v1/configurations
 		/// </summary>
 		/// <param name="requestBody">Include Configuration properties to create here</param>
-		public async Task PostConfigurationsAsync(PostConfigurationsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<PostConfigurationsReturn> PostConfigurationsAsync(PostConfigurationsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/configurations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -620,6 +649,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostConfigurationsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -784,7 +815,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of connector that needs to be updated</param>
 		/// <param name="requestBody">Include connector properties to update here</param>
-		public async Task PatchConnectorAsync(string id, PatchConnectorPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Returns the updated connector object</returns>
+		public async Task<PatchConnectorReturn> PatchConnectorAsync(string id, PatchConnectorPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/connectors/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -799,6 +831,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PatchConnectorReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1189,6 +1223,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of organization that needs to be updated</param>
 		/// <param name="requestBody">Include organization properties to create here</param>
+		/// <returns>Returns the modified Organization Object</returns>
 		public async Task PatchOrganizationAsync(string id, PatchOrganizationPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/organizations/"+ (id==null? "" : System.Uri.EscapeDataString(id));
@@ -1307,7 +1342,8 @@ namespace MyNS
 		/// Updatereservation v1/reservations/{id}
 		/// </summary>
 		/// <param name="id">ID of the reservation that needs to be fetched</param>
-		public async Task UpdatereservationAsync(string id, UpdatereservationPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful response</returns>
+		public async Task<UpdatereservationReturn> UpdatereservationAsync(string id, UpdatereservationPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/reservations/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1322,6 +1358,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UpdatereservationReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1375,7 +1413,8 @@ namespace MyNS
 		/// PostTokens v1/tokens
 		/// </summary>
 		/// <param name="requestBody">Include token properties to create here</param>
-		public async Task PostTokensAsync(PostTokensPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Returns a newly created token object</returns>
+		public async Task<PostTokensReturn> PostTokensAsync(PostTokensPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/tokens";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1390,6 +1429,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostTokensReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1457,7 +1498,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of token that needs to be updated</param>
 		/// <param name="requestBody">Include token properties to create here</param>
-		public async Task PatchTokenAsync(string id, PatchTokenPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Returns the updated token</returns>
+		public async Task<PatchTokenReturn> PatchTokenAsync(string id, PatchTokenPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/tokens/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1472,6 +1514,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PatchTokenReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1824,6 +1868,19 @@ namespace MyNS
 		asc = 1,
 	}
 	
+	public class PostChargeStationsReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="chargestation")]
+		public string Chargestation { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+	}
+	
 	public class PatchChargeStationReturn
 	{
 		
@@ -1844,6 +1901,45 @@ namespace MyNS
 		public string Reservation { get; set; }
 	}
 	
+	public class CancelreservationReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string Result { get; set; }
+	}
+	
+	public class DeletechargingscheduleReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+	}
+	
+	public class SetchargingscheduleReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+	}
+	
 	public class RemotestartPostBody
 	{
 		
@@ -1858,6 +1954,19 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="token")]
 		public string Token { get; set; }
+	}
+	
+	public class RemotestartReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
 	}
 	
 	public class RemotestopPostBody
@@ -1892,6 +2001,19 @@ namespace MyNS
 		public string Token { get; set; }
 	}
 	
+	public class ReserveReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+	}
+	
 	public class ResetPostBody
 	{
 		
@@ -1902,6 +2024,19 @@ namespace MyNS
 		public string Type { get; set; }
 	}
 	
+	public class ResetReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string Result { get; set; }
+	}
+	
 	public class UnlockconnectorPostBody
 	{
 		
@@ -1910,6 +2045,19 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="connector")]
 		public string Connector { get; set; }
+	}
+	
+	public class UnlockconnectorReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
 	}
 	
 	public class PatchChargeStationVariablePatchBody
@@ -1945,6 +2093,19 @@ namespace MyNS
 		TransactionMessageAttempts = 5,
 	}
 	
+	public class PatchChargeStationVariableReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string Result { get; set; }
+	}
+	
 	public class PostConfigurationsPostBody
 	{
 		
@@ -1953,6 +2114,19 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="value")]
 		public string Value { get; set; }
+	}
+	
+	public class PostConfigurationsReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string Result { get; set; }
 	}
 	
 	public class PostConnectorsPostBody
@@ -2010,6 +2184,19 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
+	}
+	
+	public class PatchConnectorReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string Result { get; set; }
 	}
 	
 	public class GetDriversReturn
@@ -2594,6 +2781,19 @@ namespace MyNS
 		public System.Nullable<System.Int32> Evse { get; set; }
 	}
 	
+	public class UpdatereservationReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string Result { get; set; }
+	}
+	
 	public class GetTokensReturn
 	{
 		
@@ -2643,6 +2843,19 @@ namespace MyNS
 		public string Type { get; set; }
 	}
 	
+	public class PostTokensReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string[] Result { get; set; }
+	}
+	
 	public class PatchTokenPatchBody
 	{
 		
@@ -2660,6 +2873,19 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
+	}
+	
+	public class PatchTokenReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ok")]
+		public System.Nullable<System.Boolean> Ok { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="result")]
+		public string[] Result { get; set; }
 	}
 	
 	public enum GetTransactionsStatus

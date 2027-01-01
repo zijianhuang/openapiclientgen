@@ -404,7 +404,7 @@ namespace MyNS
 		/// The recommendation metadata.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public System.Collections.Generic.Dictionary<string, object> Metadata { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Metadata { get; set; }
 		
 		/// <summary>
 		/// The recommendation-type GUID.

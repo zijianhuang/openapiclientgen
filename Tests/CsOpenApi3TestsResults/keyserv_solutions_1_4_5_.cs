@@ -562,7 +562,7 @@ namespace MyNS
 		/// <summary>
 		/// ProductsApi_Save v1/ProductsApi/Save
 		/// </summary>
-		public async Task ProductsApi_SaveAsync(ProductCreateModify requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductView> ProductsApi_SaveAsync(ProductCreateModify requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/ProductsApi/Save";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -577,6 +577,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProductView>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -859,7 +861,7 @@ namespace MyNS
 		/// <summary>
 		/// SubscriptionsApi_Save v1/SubscriptionsApi/Save
 		/// </summary>
-		public async Task SubscriptionsApi_SaveAsync(SubscriptionCreateModify requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<KeyView> SubscriptionsApi_SaveAsync(SubscriptionCreateModify requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/SubscriptionsApi/Save";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -874,6 +876,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<KeyView>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

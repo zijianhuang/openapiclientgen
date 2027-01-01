@@ -2096,7 +2096,8 @@ namespace MyNS
 		/// LeadsAdd lead/leads
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task LeadsAddAsync(bool raw, Lead requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Lead created</returns>
+		public async Task<CreateLeadResponse> LeadsAddAsync(bool raw, Lead requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lead/leads?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2111,6 +2112,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateLeadResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -600,7 +600,8 @@ namespace MyNS
 		/// Min length: 34
 		/// Max length: 34
 		// </param>
-		public async Task CreateSinkTestAsync(string Sid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Eventsv1sinksink_test> CreateSinkTestAsync(string Sid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Sinks/"+ (Sid==null? "" : System.Uri.EscapeDataString(Sid))+"/Test";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -608,6 +609,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Eventsv1sinksink_test>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -6095,7 +6095,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The CIS line type object.</param>
-		public async Task PostCisLineTypeIntoEmployerAsync(string EmployerId, CisLineType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostCisLineTypeIntoEmployerAsync(string EmployerId, CisLineType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/CisLineTypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6110,6 +6111,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6352,7 +6355,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="DpsMessageId">The DPS message unique identifier. E.g. DPS001</param>
-		public async Task PutDpsMessageAsync(string EmployerId, string DpsMessageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The dps message object.</returns>
+		public async Task<DpsMessage> PutDpsMessageAsync(string EmployerId, string DpsMessageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/DpsMessage/"+ (DpsMessageId==null? "" : System.Uri.EscapeDataString(DpsMessageId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6360,6 +6364,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DpsMessage>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6402,7 +6408,8 @@ namespace MyNS
 		/// PostDpsMessage Employer/{EmployerId}/DpsMessages
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
-		public async Task PostDpsMessageAsync(string EmployerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostDpsMessageAsync(string EmployerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/DpsMessages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6410,6 +6417,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7073,7 +7082,8 @@ namespace MyNS
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="EmployeeId">The employees' unique identifier. E.g EE001</param>
 		/// <param name="requestBody">The pay instruction object.</param>
-		public async Task PostPayInstructionAsync(string EmployerId, string EmployeeId, PayInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostPayInstructionAsync(string EmployerId, string EmployeeId, PayInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/Employee/"+ (EmployeeId==null? "" : System.Uri.EscapeDataString(EmployeeId))+"/PayInstructions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7088,6 +7098,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7645,7 +7657,8 @@ namespace MyNS
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="EmployeeId">The employees' unique identifier. E.g EE001</param>
 		/// <param name="SecretId">The secret unique identifier. E.g ERSEC001</param>
-		public async Task PutEmployeeSecretAsync(string EmployerId, string EmployeeId, string SecretId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The employee secret object.</returns>
+		public async Task<EmployeeSecret> PutEmployeeSecretAsync(string EmployerId, string EmployeeId, string SecretId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/Employee/"+ (EmployeeId==null? "" : System.Uri.EscapeDataString(EmployeeId))+"/Secret/"+ (SecretId==null? "" : System.Uri.EscapeDataString(SecretId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7653,6 +7666,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EmployeeSecret>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7697,7 +7712,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="EmployeeId">The employees' unique identifier. E.g EE001</param>
-		public async Task PostEmployeeSecretAsync(string EmployerId, string EmployeeId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostEmployeeSecretAsync(string EmployerId, string EmployeeId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/Employee/"+ (EmployeeId==null? "" : System.Uri.EscapeDataString(EmployeeId))+"/Secrets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7705,6 +7721,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8047,7 +8065,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The employee object.</param>
-		public async Task PostEmployeeIntoEmployerAsync(string EmployerId, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostEmployeeIntoEmployerAsync(string EmployerId, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/Employees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -8062,6 +8081,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8703,7 +8724,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The holiday scheme object.</param>
-		public async Task PostHolidaySchemeIntoEmployerAsync(string EmployerId, HolidayScheme requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostHolidaySchemeIntoEmployerAsync(string EmployerId, HolidayScheme requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/HolidaySchemes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -8718,6 +8740,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8931,7 +8955,8 @@ namespace MyNS
 		/// PostJournalInstruction Employer/{EmployerId}/JournalInstructions
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
-		public async Task PostJournalInstructionAsync(string EmployerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostJournalInstructionAsync(string EmployerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/JournalInstructions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -8939,6 +8964,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9245,7 +9272,8 @@ namespace MyNS
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="NominalCodeId">The nominal code unique identifier. E.g. NOM001</param>
 		/// <param name="requestBody">The nominal code object.</param>
-		public async Task PutNominalCodeAsync(string EmployerId, string NominalCodeId, NominalCode requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The nominal code object.</returns>
+		public async Task<NominalCode> PutNominalCodeAsync(string EmployerId, string NominalCodeId, NominalCode requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/NominalCode/"+ (NominalCodeId==null? "" : System.Uri.EscapeDataString(NominalCodeId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -9260,6 +9288,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<NominalCode>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9333,7 +9363,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The nominal code object.</param>
-		public async Task PostNominalCodeAsync(string EmployerId, NominalCode requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostNominalCodeAsync(string EmployerId, NominalCode requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/NominalCodes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9348,6 +9379,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9778,7 +9811,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The pay code object.</param>
-		public async Task PostPayCodeAsync(string EmployerId, PayCode requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostPayCodeAsync(string EmployerId, PayCode requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/PayCodes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9793,6 +9827,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10709,7 +10745,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The pay schedule object.</param>
-		public async Task PostPayScheduleAsync(string EmployerId, PaySchedule requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostPayScheduleAsync(string EmployerId, PaySchedule requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/PaySchedules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10724,6 +10761,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11097,7 +11136,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The pension object.</param>
-		public async Task PostPensionIntoEmployerAsync(string EmployerId, Pension requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostPensionIntoEmployerAsync(string EmployerId, Pension requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/Pensions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11112,6 +11152,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11334,7 +11376,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The reporting instruction object.</param>
-		public async Task PostReportingInstructionAsync(string EmployerId, ReportingInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostReportingInstructionAsync(string EmployerId, ReportingInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/ReportingInstructions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11349,6 +11392,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11886,7 +11931,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="SecretId">The secret unique identifier. E.g ERSEC001</param>
-		public async Task PutEmployerSecretAsync(string EmployerId, string SecretId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The employer secret object.</returns>
+		public async Task<EmployerSecret> PutEmployerSecretAsync(string EmployerId, string SecretId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/Secret/"+ (SecretId==null? "" : System.Uri.EscapeDataString(SecretId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -11894,6 +11940,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EmployerSecret>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11936,7 +11984,8 @@ namespace MyNS
 		/// PostEmployerSecret Employer/{EmployerId}/Secrets
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
-		public async Task PostEmployerSecretAsync(string EmployerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostEmployerSecretAsync(string EmployerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/Secrets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11944,6 +11993,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12351,7 +12402,8 @@ namespace MyNS
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="SubContractorId">The sub contractors' unique identifier. E.g SUB001</param>
 		/// <param name="requestBody">The CIS instruction object.</param>
-		public async Task PostCisInstructionIntoSubContractorAsync(string EmployerId, string SubContractorId, CisInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostCisInstructionIntoSubContractorAsync(string EmployerId, string SubContractorId, CisInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/SubContractor/"+ (SubContractorId==null? "" : System.Uri.EscapeDataString(SubContractorId))+"/CisInstructions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12366,6 +12418,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13097,7 +13151,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="EmployerId">The employers' unique identifier. E.g ER001</param>
 		/// <param name="requestBody">The sub contractor object.</param>
-		public async Task PostSubContractorIntoEmployerAsync(string EmployerId, SubContractor requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostSubContractorIntoEmployerAsync(string EmployerId, SubContractor requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employer/"+ (EmployerId==null? "" : System.Uri.EscapeDataString(EmployerId))+"/SubContractors";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13112,6 +13167,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13792,7 +13849,8 @@ namespace MyNS
 		/// PostEmployer Employers
 		/// </summary>
 		/// <param name="requestBody">The employer object.</param>
-		public async Task PostEmployerAsync(Employer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostEmployerAsync(Employer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Employers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13807,6 +13865,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14019,7 +14079,8 @@ namespace MyNS
 		/// PostNewBatchJob Jobs/Batch
 		/// </summary>
 		/// <param name="requestBody">The the batch job instruction object.</param>
-		public async Task PostNewBatchJobAsync(BatchJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostNewBatchJobAsync(BatchJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Jobs/Batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14034,6 +14095,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14185,7 +14248,8 @@ namespace MyNS
 		/// PostNewCisJob Jobs/Cis
 		/// </summary>
 		/// <param name="requestBody">The the CIS job instruction object.</param>
-		public async Task PostNewCisJobAsync(CisJobInstructionBase requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostNewCisJobAsync(CisJobInstructionBase requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Jobs/Cis";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14200,6 +14264,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14351,7 +14417,8 @@ namespace MyNS
 		/// PostNewDpsJob Jobs/Dps
 		/// </summary>
 		/// <param name="requestBody">The the DPS job instruction object.</param>
-		public async Task PostNewDpsJobAsync(DpsJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostNewDpsJobAsync(DpsJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Jobs/Dps";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14366,6 +14433,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14546,7 +14615,8 @@ namespace MyNS
 		/// PostNewPayRunJob Jobs/PayRuns
 		/// </summary>
 		/// <param name="requestBody">The pay run job instruction object.</param>
-		public async Task PostNewPayRunJobAsync(PayRunJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostNewPayRunJobAsync(PayRunJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Jobs/PayRuns";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14561,6 +14631,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14712,7 +14784,8 @@ namespace MyNS
 		/// PostNewRtiJob Jobs/Rti
 		/// </summary>
 		/// <param name="requestBody">The the RTI job instruction object.</param>
-		public async Task PostNewRtiJobAsync(RtiJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostNewRtiJobAsync(RtiJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Jobs/Rti";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14727,6 +14800,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14878,7 +14953,8 @@ namespace MyNS
 		/// PostNewThirdPartyJob Jobs/ThirdParty
 		/// </summary>
 		/// <param name="requestBody">The the third party job instruction object.</param>
-		public async Task PostNewThirdPartyJobAsync(ThirdPartyJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostNewThirdPartyJobAsync(ThirdPartyJobInstruction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Jobs/ThirdParty";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14893,6 +14969,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15121,7 +15199,8 @@ namespace MyNS
 		/// Creates a new Journal instruction teamplte object
 		/// PostJournalInstructionTemplate JournalInstructions
 		/// </summary>
-		public async Task PostJournalInstructionTemplateAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostJournalInstructionTemplateAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "JournalInstructions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15129,6 +15208,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16357,7 +16438,8 @@ namespace MyNS
 		/// PostReportDefinition Reports
 		/// </summary>
 		/// <param name="requestBody">The report definition object.</param>
-		public async Task PostReportDefinitionAsync(ReportDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostReportDefinitionAsync(ReportDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Reports";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16372,6 +16454,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16497,7 +16581,8 @@ namespace MyNS
 		/// PutApplicationSecret Secret/{SecretId}
 		/// </summary>
 		/// <param name="SecretId">The secret unique identifier. E.g ERSEC001</param>
-		public async Task PutApplicationSecretAsync(string SecretId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The application secret object.</returns>
+		public async Task<ApplicationSecret> PutApplicationSecretAsync(string SecretId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Secret/"+ (SecretId==null? "" : System.Uri.EscapeDataString(SecretId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -16505,6 +16590,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApplicationSecret>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16545,7 +16632,8 @@ namespace MyNS
 		/// Create new Application secret using auto generated resource location key
 		/// PostApplicationSecret Secrets
 		/// </summary>
-		public async Task PostApplicationSecretAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostApplicationSecretAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Secrets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16553,6 +16641,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16738,7 +16828,8 @@ namespace MyNS
 		/// PostTransformDefinition Transforms
 		/// </summary>
 		/// <param name="requestBody">The transform definition object to be executed against the report data.</param>
-		public async Task PostTransformDefinitionAsync(TransformDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The link object.</returns>
+		public async Task<Link> PostTransformDefinitionAsync(TransformDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Transforms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16753,6 +16844,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Link>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

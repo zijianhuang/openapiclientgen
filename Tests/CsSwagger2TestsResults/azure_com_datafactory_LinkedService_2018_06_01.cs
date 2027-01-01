@@ -877,7 +877,7 @@ namespace MyNS
 		/// Additional tags for cluster resources. This property is ignored in instance pool configurations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterCustomTags")]
-		public System.Collections.Generic.Dictionary<string, object> NewClusterCustomTags { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> NewClusterCustomTags { get; set; }
 		
 		/// <summary>
 		/// The driver node type for the new job cluster. This property is ignored in instance pool configurations. Type: string (or Expression with resultType string).
@@ -913,13 +913,13 @@ namespace MyNS
 		/// A set of optional, user-specified Spark configuration key-value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterSparkConf")]
-		public System.Collections.Generic.Dictionary<string, object> NewClusterSparkConf { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> NewClusterSparkConf { get; set; }
 		
 		/// <summary>
 		/// A set of optional, user-specified Spark environment variables key-value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterSparkEnvVars")]
-		public System.Collections.Generic.Dictionary<string, object> NewClusterSparkEnvVars { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> NewClusterSparkEnvVars { get; set; }
 		
 		/// <summary>
 		/// If not using an existing interactive cluster, this specifies the Spark version of a new job cluster or instance pool nodes created for each run of this activity. Required if instancePoolId is specified. Type: string (or Expression with resultType string).
@@ -4081,7 +4081,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.

@@ -1333,6 +1333,7 @@ namespace MyNS
 		/// <summary>
 		/// Post_SlashautomationSlashv4SlashactionsSlashcallbacksSlashcomplete_completeBatch automation/v4/actions/callbacks/complete
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlashautomationSlashv4SlashactionsSlashcallbacksSlashcomplete_completeBatchAsync(BatchInputCallbackCompletionBatchRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automation/v4/actions/callbacks/complete";
@@ -1358,6 +1359,7 @@ namespace MyNS
 		/// <summary>
 		/// Post_SlashautomationSlashv4SlashactionsSlashcallbacksSlashcallbackIdSlashcomplete_complete automation/v4/actions/callbacks/{callbackId}/complete
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlashautomationSlashv4SlashactionsSlashcallbacksSlashcallbackIdSlashcomplete_completeAsync(string callbackId, CallbackCompletionRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automation/v4/actions/callbacks/"+ (callbackId==null? "" : System.Uri.EscapeDataString(callbackId))+"/complete";
@@ -1412,7 +1414,8 @@ namespace MyNS
 		/// <summary>
 		/// Post_SlashautomationSlashv4SlashactionsSlashappId_create automation/v4/actions/{appId}
 		/// </summary>
-		public async Task Post_SlashautomationSlashv4SlashactionsSlashappId_createAsync(int appId, PublicActionDefinitionEgg requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<PublicActionDefinition> Post_SlashautomationSlashv4SlashactionsSlashappId_createAsync(int appId, PublicActionDefinitionEgg requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automation/v4/actions/"+appId;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1427,6 +1430,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PublicActionDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1437,6 +1442,7 @@ namespace MyNS
 		/// <summary>
 		/// Delete_SlashautomationSlashv4SlashactionsSlashappIdSlashdefinitionId_archive automation/v4/actions/{appId}/{definitionId}
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashautomationSlashv4SlashactionsSlashappIdSlashdefinitionId_archiveAsync(string definitionId, int appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automation/v4/actions/"+appId+"/"+ (definitionId==null? "" : System.Uri.EscapeDataString(definitionId));
@@ -1541,6 +1547,7 @@ namespace MyNS
 		/// <summary>
 		/// Delete_SlashautomationSlashv4SlashactionsSlashappIdSlashdefinitionIdSlashfunctionsSlashfunctionType_archiveByFunctionType automation/v4/actions/{appId}/{definitionId}/functions/{functionType}
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashautomationSlashv4SlashactionsSlashappIdSlashdefinitionIdSlashfunctionsSlashfunctionType_archiveByFunctionTypeAsync(string definitionId, PublicActionFunctionIdentifierFunctionType functionType, int appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automation/v4/actions/"+appId+"/"+ (definitionId==null? "" : System.Uri.EscapeDataString(definitionId))+"/functions/"+functionType;
@@ -1590,6 +1597,7 @@ namespace MyNS
 		/// <summary>
 		/// Delete_SlashautomationSlashv4SlashactionsSlashappIdSlashdefinitionIdSlashfunctionsSlashfunctionTypeSlashfunctionId_archive automation/v4/actions/{appId}/{definitionId}/functions/{functionType}/{functionId}
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashautomationSlashv4SlashactionsSlashappIdSlashdefinitionIdSlashfunctionsSlashfunctionTypeSlashfunctionId_archiveAsync(string definitionId, PublicActionFunctionIdentifierFunctionType functionType, string functionId, int appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automation/v4/actions/"+appId+"/"+ (definitionId==null? "" : System.Uri.EscapeDataString(definitionId))+"/functions/"+functionType+"/"+ (functionId==null? "" : System.Uri.EscapeDataString(functionId));

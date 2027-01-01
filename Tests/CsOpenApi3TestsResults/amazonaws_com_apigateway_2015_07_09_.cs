@@ -3436,7 +3436,8 @@ namespace MyNS
 		/// Create an ApiKey resource.
 		/// CreateApiKey apikeys
 		/// </summary>
-		public async Task CreateApiKeyAsync(CreateApiKeyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ApiKey> CreateApiKeyAsync(CreateApiKeyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apikeys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3451,6 +3452,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiKey>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3495,7 +3498,8 @@ namespace MyNS
 		/// CreateAuthorizer restapis/{restapi_id}/authorizers
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
-		public async Task CreateAuthorizerAsync(string restapi_id, CreateAuthorizerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Authorizer> CreateAuthorizerAsync(string restapi_id, CreateAuthorizerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/authorizers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3510,6 +3514,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Authorizer>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3552,7 +3558,8 @@ namespace MyNS
 		/// CreateBasePathMapping domainnames/{domain_name}/basepathmappings
 		/// </summary>
 		/// <param name="domain_name">The domain name of the BasePathMapping resource to create.</param>
-		public async Task CreateBasePathMappingAsync(string domain_name, CreateBasePathMappingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<BasePathMapping> CreateBasePathMappingAsync(string domain_name, CreateBasePathMappingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domainnames/"+ (domain_name==null? "" : System.Uri.EscapeDataString(domain_name))+"/basepathmappings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3567,6 +3574,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BasePathMapping>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3609,7 +3618,8 @@ namespace MyNS
 		/// CreateDeployment restapis/{restapi_id}/deployments
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
-		public async Task CreateDeploymentAsync(string restapi_id, CreateDeploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Deployment> CreateDeploymentAsync(string restapi_id, CreateDeploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/deployments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3624,6 +3634,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Deployment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3666,7 +3678,8 @@ namespace MyNS
 		/// CreateDocumentationPart restapis/{restapi_id}/documentation/parts
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
-		public async Task CreateDocumentationPartAsync(string restapi_id, CreateDocumentationPartPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<DocumentationPart> CreateDocumentationPartAsync(string restapi_id, CreateDocumentationPartPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/documentation/parts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3681,6 +3694,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DocumentationPart>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3759,7 +3774,8 @@ namespace MyNS
 		/// CreateDocumentationVersion restapis/{restapi_id}/documentation/versions
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
-		public async Task CreateDocumentationVersionAsync(string restapi_id, CreateDocumentationVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<DocumentationVersion> CreateDocumentationVersionAsync(string restapi_id, CreateDocumentationVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/documentation/versions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3774,6 +3790,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DocumentationVersion>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3815,7 +3833,8 @@ namespace MyNS
 		/// Creates a new domain name.
 		/// CreateDomainName domainnames
 		/// </summary>
-		public async Task CreateDomainNameAsync(CreateDomainNamePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<DomainName> CreateDomainNameAsync(CreateDomainNamePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domainnames";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3830,6 +3849,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DomainName>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3871,7 +3892,8 @@ namespace MyNS
 		/// CreateModel restapis/{restapi_id}/models
 		/// </summary>
 		/// <param name="restapi_id">The RestApi identifier under which the Model will be created.</param>
-		public async Task CreateModelAsync(string restapi_id, CreateModelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Model> CreateModelAsync(string restapi_id, CreateModelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/models";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3886,6 +3908,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Model>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3928,7 +3952,8 @@ namespace MyNS
 		/// CreateRequestValidator restapis/{restapi_id}/requestvalidators
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
-		public async Task CreateRequestValidatorAsync(string restapi_id, CreateRequestValidatorPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<RequestValidator> CreateRequestValidatorAsync(string restapi_id, CreateRequestValidatorPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/requestvalidators";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3943,6 +3968,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RequestValidator>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3986,7 +4013,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
 		/// <param name="parent_id">The parent resource's identifier.</param>
-		public async Task CreateResourceAsync(string restapi_id, string parent_id, CreateResourcePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Resource> CreateResourceAsync(string restapi_id, string parent_id, CreateResourcePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/resources/"+ (parent_id==null? "" : System.Uri.EscapeDataString(parent_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4001,6 +4029,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Resource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4012,7 +4042,8 @@ namespace MyNS
 		/// Creates a new RestApi resource.
 		/// CreateRestApi restapis
 		/// </summary>
-		public async Task CreateRestApiAsync(CreateRestApiPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<RestApi> CreateRestApiAsync(CreateRestApiPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4027,6 +4058,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RestApi>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4068,7 +4101,8 @@ namespace MyNS
 		/// CreateStage restapis/{restapi_id}/stages
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
-		public async Task CreateStageAsync(string restapi_id, CreateStagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Stage> CreateStageAsync(string restapi_id, CreateStagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/stages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4083,6 +4117,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Stage>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4123,7 +4159,8 @@ namespace MyNS
 		/// Creates a usage plan with the throttle and quota limits, as well as the associated API stages, specified in the payload.
 		/// CreateUsagePlan usageplans
 		/// </summary>
-		public async Task CreateUsagePlanAsync(CreateUsagePlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<UsagePlan> CreateUsagePlanAsync(CreateUsagePlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "usageplans";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4138,6 +4175,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UsagePlan>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4180,7 +4219,8 @@ namespace MyNS
 		/// CreateUsagePlanKey usageplans/{usageplanId}/keys
 		/// </summary>
 		/// <param name="usageplanId">The Id of the UsagePlan resource representing the usage plan containing the to-be-created UsagePlanKey resource representing a plan customer.</param>
-		public async Task CreateUsagePlanKeyAsync(string usageplanId, CreateUsagePlanKeyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<UsagePlanKey> CreateUsagePlanKeyAsync(string usageplanId, CreateUsagePlanKeyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "usageplans/"+ (usageplanId==null? "" : System.Uri.EscapeDataString(usageplanId))+"/keys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4195,6 +4235,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UsagePlanKey>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5061,7 +5103,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
 		/// <param name="response_type">The response type of the associated GatewayResponse</param>
-		public async Task PutGatewayResponseAsync(string restapi_id, GatewayResponseType response_type, PutGatewayResponsePutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<GatewayResponse> PutGatewayResponseAsync(string restapi_id, GatewayResponseType response_type, PutGatewayResponsePutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/gatewayresponses/"+response_type;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5076,6 +5119,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GatewayResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5178,7 +5223,8 @@ namespace MyNS
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
 		/// <param name="resource_id">Specifies a put integration request's resource ID.</param>
 		/// <param name="http_method">Specifies the HTTP method for the integration.</param>
-		public async Task PutIntegrationAsync(string restapi_id, string resource_id, string http_method, PutIntegrationPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Integration> PutIntegrationAsync(string restapi_id, string resource_id, string http_method, PutIntegrationPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/resources/"+ (resource_id==null? "" : System.Uri.EscapeDataString(resource_id))+"/methods/"+ (http_method==null? "" : System.Uri.EscapeDataString(http_method))+"/integration";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5193,6 +5239,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Integration>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5299,7 +5347,8 @@ namespace MyNS
 		/// <param name="resource_id">Specifies a put integration response request's resource identifier.</param>
 		/// <param name="http_method">Specifies a put integration response request's HTTP method.</param>
 		/// <param name="status_code">Specifies the status code that is used to map the integration response to an existing MethodResponse.</param>
-		public async Task PutIntegrationResponseAsync(string restapi_id, string resource_id, string http_method, string status_code, PutIntegrationResponsePutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<IntegrationResponse> PutIntegrationResponseAsync(string restapi_id, string resource_id, string http_method, string status_code, PutIntegrationResponsePutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/resources/"+ (resource_id==null? "" : System.Uri.EscapeDataString(resource_id))+"/methods/"+ (http_method==null? "" : System.Uri.EscapeDataString(http_method))+"/integration/responses/"+ (status_code==null? "" : System.Uri.EscapeDataString(status_code));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5314,6 +5363,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IntegrationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5418,7 +5469,8 @@ namespace MyNS
 		/// <param name="restapi_id">The string identifier of the associated RestApi.</param>
 		/// <param name="resource_id">The Resource identifier for the new Method resource.</param>
 		/// <param name="http_method">Specifies the method request's HTTP method type.</param>
-		public async Task PutMethodAsync(string restapi_id, string resource_id, string http_method, PutMethodPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Method> PutMethodAsync(string restapi_id, string resource_id, string http_method, PutMethodPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/resources/"+ (resource_id==null? "" : System.Uri.EscapeDataString(resource_id))+"/methods/"+ (http_method==null? "" : System.Uri.EscapeDataString(http_method));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5433,6 +5485,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Method>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5571,7 +5625,8 @@ namespace MyNS
 		/// <param name="resource_id">The Resource identifier for the Method resource.</param>
 		/// <param name="http_method">The HTTP verb of the Method resource.</param>
 		/// <param name="status_code">The method response's status code.</param>
-		public async Task PutMethodResponseAsync(string restapi_id, string resource_id, string http_method, string status_code, PutMethodResponsePutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<MethodResponse> PutMethodResponseAsync(string restapi_id, string resource_id, string http_method, string status_code, PutMethodResponsePutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/resources/"+ (resource_id==null? "" : System.Uri.EscapeDataString(resource_id))+"/methods/"+ (http_method==null? "" : System.Uri.EscapeDataString(http_method))+"/responses/"+ (status_code==null? "" : System.Uri.EscapeDataString(status_code));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5586,6 +5641,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MethodResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5601,7 +5658,8 @@ namespace MyNS
 		/// <param name="resource_id">The Resource identifier for the MethodResponse resource.</param>
 		/// <param name="http_method">The HTTP verb of the Method resource.</param>
 		/// <param name="status_code">The status code for the MethodResponse resource.</param>
-		public async Task UpdateMethodResponseAsync(string restapi_id, string resource_id, string http_method, string status_code, UpdateMethodResponsePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<MethodResponse> UpdateMethodResponseAsync(string restapi_id, string resource_id, string http_method, string status_code, UpdateMethodResponsePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/resources/"+ (resource_id==null? "" : System.Uri.EscapeDataString(resource_id))+"/methods/"+ (http_method==null? "" : System.Uri.EscapeDataString(http_method))+"/responses/"+ (status_code==null? "" : System.Uri.EscapeDataString(status_code));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -5616,6 +5674,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MethodResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6362,7 +6422,8 @@ namespace MyNS
 		/// Generates a ClientCertificate resource.
 		/// GenerateClientCertificate clientcertificates
 		/// </summary>
-		public async Task GenerateClientCertificateAsync(GenerateClientCertificatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ClientCertificate> GenerateClientCertificateAsync(GenerateClientCertificatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "clientcertificates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6377,6 +6438,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ClientCertificate>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6774,7 +6837,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="format">A query parameter to specify the input format to imported API keys. Currently, only the <code>csv</code> format is supported.</param>
 		/// <param name="failonwarnings">A query parameter to indicate whether to rollback ApiKey importation (<code>true</code>) or not (<code>false</code>) when error is encountered.</param>
-		public async Task ImportApiKeysAsync(ApiKeysFormat format, bool failonwarnings, ImportApiKeysMode mode, ImportApiKeysPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ApiKeyIds> ImportApiKeysAsync(ApiKeysFormat format, bool failonwarnings, ImportApiKeysMode mode, ImportApiKeysPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apikeys#mode=import&format?format=" + format+"&failonwarnings="+failonwarnings+"&mode=" + mode;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6789,6 +6853,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiKeyIds>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6802,7 +6868,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="failonwarnings">A query parameter to indicate whether to rollback the API creation (<code>true</code>) or not (<code>false</code>) when a warning is encountered. The default value is <code>false</code>.</param>
 		/// <param name="parameters"><p>A key-value map of context-specific query string parameters specifying the behavior of different API importing operations. The following shows operation-specific parameters and their supported values.</p> <p> To exclude DocumentationParts from the import, set <code>parameters</code> as <code>ignore=documentation</code>.</p> <p> To configure the endpoint type, set <code>parameters</code> as <code>endpointConfigurationTypes=EDGE</code>, <code>endpointConfigurationTypes=REGIONAL</code>, or <code>endpointConfigurationTypes=PRIVATE</code>. The default endpoint type is <code>EDGE</code>.</p> <p> To handle imported <code>basepath</code>, set <code>parameters</code> as <code>basepath=ignore</code>, <code>basepath=prepend</code> or <code>basepath=split</code>.</p> <p>For example, the AWS CLI command to exclude documentation from the imported API is:</p> <p>The AWS CLI command to set the regional endpoint on the imported API is:</p></param>
-		public async Task ImportRestApiAsync(bool failonwarnings, System.Collections.Generic.Dictionary<string, string> parameters, ImportApiKeysMode mode, ImportRestApiPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<RestApi> ImportRestApiAsync(bool failonwarnings, System.Collections.Generic.Dictionary<string, string> parameters, ImportApiKeysMode mode, ImportRestApiPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "restapis#mode=import?failonwarnings="+failonwarnings+"&parameters=" + parameters+"&mode=" + mode;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6817,6 +6884,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RestApi>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

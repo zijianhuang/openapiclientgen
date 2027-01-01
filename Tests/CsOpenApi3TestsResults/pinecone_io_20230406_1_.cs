@@ -916,6 +916,7 @@ namespace MyNS
 		/// This operation creates a Pinecone collection.
 		/// Create_collection collections
 		/// </summary>
+		/// <returns>The collection has been successfully created.</returns>
 		public async Task Create_collectionAsync(CollectionDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "collections";
@@ -1024,6 +1025,7 @@ namespace MyNS
 		/// This operation creates a Pinecone index. You can use it to specify the measure of similarity, the dimension of vectors to be stored in the index, the numbers of replicas to use, and more.
 		/// Create_index databases
 		/// </summary>
+		/// <returns>The collection has been successfully created.</returns>
 		public async Task Create_indexAsync(IndexDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "databases";
@@ -1104,6 +1106,7 @@ namespace MyNS
 		/// This operation specifies the pod type and number of replicas for an index.
 		/// Configure_index databases/{indexName}
 		/// </summary>
+		/// <returns>The index has been successfully updated.</returns>
 		public async Task Configure_indexAsync(IndexConfiguration requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "databases/{indexName}";

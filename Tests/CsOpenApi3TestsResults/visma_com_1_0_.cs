@@ -12364,7 +12364,8 @@ namespace MyNS
 		/// This route requires authentication, returns 204 http status when successful.
 		/// HeartBeat_GetAuthorization heartbeat/authorized
 		/// </summary>
-		public async Task HeartBeat_GetAuthorizationAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> HeartBeat_GetAuthorizationAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "heartbeat/authorized";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -12377,6 +12378,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12526,7 +12529,8 @@ namespace MyNS
 		/// Activities_PostActivity v1/activities
 		/// </summary>
 		/// <param name="requestBody">ActivityModel</param>
-		public async Task Activities_PostActivityAsync(ActivityModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created activity</returns>
+		public async Task<ActivityModel> Activities_PostActivityAsync(ActivityModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activities";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12541,6 +12545,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ActivityModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12583,7 +12589,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="activityGuid">ID of the activity from which to delete the participant. If an activity occurrence guid is given, this will create an exception to the recurring activity and delete the participant from that.</param>
 		/// <param name="activityParticipantGuid">ID of the participant</param>
-		public async Task ActivityParticipants_DeleteActivityParticipantAsync(string activityGuid, string activityParticipantGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ActivityParticipants_DeleteActivityParticipantAsync(string activityGuid, string activityParticipantGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activities/"+ (activityGuid==null? "" : System.Uri.EscapeDataString(activityGuid))+"/activityparticipants/"+ (activityParticipantGuid==null? "" : System.Uri.EscapeDataString(activityParticipantGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12596,6 +12603,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12609,7 +12618,8 @@ namespace MyNS
 		/// Activities_DeleteActivity v1/activities/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the activity to delete</param>
-		public async Task Activities_DeleteActivityAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Activities_DeleteActivityAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activities/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12622,6 +12632,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12693,7 +12705,8 @@ namespace MyNS
 		/// Activities_DeleteExceptions v1/activities/{guid}/exceptions
 		/// </summary>
 		/// <param name="guid">ID of the recurring activity</param>
-		public async Task Activities_DeleteExceptionsAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Activities_DeleteExceptionsAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activities/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"/exceptions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12706,6 +12719,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12718,7 +12733,8 @@ namespace MyNS
 		/// ActivityParticipants_PostActivityParticipant v1/activityparticipants
 		/// </summary>
 		/// <param name="requestBody">ActivityParticipantModel</param>
-		public async Task ActivityParticipants_PostActivityParticipantAsync(ActivityParticipantModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added participant</returns>
+		public async Task<ActivityParticipantModel> ActivityParticipants_PostActivityParticipantAsync(ActivityParticipantModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activityparticipants";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12733,6 +12749,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ActivityParticipantModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12836,7 +12854,8 @@ namespace MyNS
 		/// ActivityTypes_PostActivityType v1/activitytypes
 		/// </summary>
 		/// <param name="requestBody">Activity type</param>
-		public async Task ActivityTypes_PostActivityTypeAsync(ActivityTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted ActivityType</returns>
+		public async Task<ActivityTypeModel> ActivityTypes_PostActivityTypeAsync(ActivityTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activitytypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12851,6 +12870,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ActivityTypeModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12865,7 +12886,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the activity type to delete</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the activity type to which to move usages of this activity type. Default null. If activity type is in use and usages aren't moved the deletion might fail.</param>
-		public async Task ActivityTypes_DeleteActivityTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ActivityTypes_DeleteActivityTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/activitytypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12878,6 +12900,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12980,7 +13004,8 @@ namespace MyNS
 		/// Addresses_DeleteAddress v1/addresses/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the address to delete.</param>
-		public async Task Addresses_DeleteAddressAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Addresses_DeleteAddressAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/addresses/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12993,6 +13018,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13255,7 +13282,8 @@ namespace MyNS
 		/// CommunicationTypes_PostCommunicationType v1/communicationtypes
 		/// </summary>
 		/// <param name="requestBody">CommunicationTypeModel.</param>
-		public async Task CommunicationTypes_PostCommunicationTypeAsync(CommunicationTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created communication type.</returns>
+		public async Task<CommunicationTypeModel> CommunicationTypes_PostCommunicationTypeAsync(CommunicationTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/communicationtypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13270,6 +13298,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CommunicationTypeModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13283,7 +13313,8 @@ namespace MyNS
 		/// CommunicationTypes_DeleteCommunicationType v1/communicationtypes/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the communication type.</param>
-		public async Task CommunicationTypes_DeleteCommunicationTypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CommunicationTypes_DeleteCommunicationTypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/communicationtypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13296,6 +13327,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13398,7 +13431,8 @@ namespace MyNS
 		/// ContactCommunications_PostContactCommunication v1/contactcommunications
 		/// </summary>
 		/// <param name="requestBody">ContactCommunicationModel.</param>
-		public async Task ContactCommunications_PostContactCommunicationAsync(ContactCommunicationModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted contact communication.</returns>
+		public async Task<ContactCommunicationModel> ContactCommunications_PostContactCommunicationAsync(ContactCommunicationModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactcommunications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13413,6 +13447,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ContactCommunicationModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13426,7 +13462,8 @@ namespace MyNS
 		/// ContactCommunications_DeleteContactCommunication v1/contactcommunications/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the contact's communication.</param>
-		public async Task ContactCommunications_DeleteContactCommunicationAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ContactCommunications_DeleteContactCommunicationAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactcommunications/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13439,6 +13476,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13544,7 +13583,8 @@ namespace MyNS
 		/// Contacts_PostContact v1/contactpersons
 		/// </summary>
 		/// <param name="requestBody">ContactModel.</param>
-		public async Task Contacts_PostContactAsync(ContactModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted contact.</returns>
+		public async Task<ContactModel> Contacts_PostContactAsync(ContactModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactpersons";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13559,6 +13599,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ContactModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13599,7 +13641,8 @@ namespace MyNS
 		/// Contacts_DeleteContact v1/contactpersons/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the contact.</param>
-		public async Task Contacts_DeleteContactAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Contacts_DeleteContactAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactpersons/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13612,6 +13655,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13715,7 +13760,8 @@ namespace MyNS
 		/// ContactRoles_PostContactRole v1/contactroles
 		/// </summary>
 		/// <param name="requestBody">ContactRoleModel.</param>
-		public async Task ContactRoles_PostContactRoleAsync(ContactRoleModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created contact role.</returns>
+		public async Task<ContactRoleModel> ContactRoles_PostContactRoleAsync(ContactRoleModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactroles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13730,6 +13776,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ContactRoleModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13744,7 +13792,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the contact role to delete.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the contact role to which to move usages of this contact role. Default null. If contact role is in use and usages aren't moved the deletion might fail.</param>
-		public async Task ContactRoles_DeleteContactRoleAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ContactRoles_DeleteContactRoleAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contactroles/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13757,6 +13806,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13887,7 +13938,8 @@ namespace MyNS
 		/// Returns: No Content (204) if succeeded. Not found (404) if the keyword or the link can't be found.
 		/// Keywords_DeleteContactKeyword v1/contacts/{contactGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_DeleteContactKeywordAsync(string contactGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Keywords_DeleteContactKeywordAsync(string contactGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contacts/"+ (contactGuid==null? "" : System.Uri.EscapeDataString(contactGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13900,6 +13952,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13911,7 +13965,8 @@ namespace MyNS
 		/// Link existing keyword to contact
 		/// Keywords_LinkKeywordToContact v1/contacts/{contactGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_LinkKeywordToContactAsync(string contactGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created contact keyword link.</returns>
+		public async Task<ContactKeywordModel> Keywords_LinkKeywordToContactAsync(string contactGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/contacts/"+ (contactGuid==null? "" : System.Uri.EscapeDataString(contactGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13919,6 +13974,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ContactKeywordModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13964,7 +14021,8 @@ namespace MyNS
 		/// CostAccounts_PostCostAccount v1/costaccounts
 		/// </summary>
 		/// <param name="requestBody">CostAccountModel.</param>
-		public async Task CostAccounts_PostCostAccountAsync(CostAccountModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created cost account.</returns>
+		public async Task<CostAccountModel> CostAccounts_PostCostAccountAsync(CostAccountModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/costaccounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13979,6 +14037,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CostAccountModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13992,7 +14052,8 @@ namespace MyNS
 		/// CostAccounts_DeleteCostAccount v1/costaccounts/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the cost account to delete.</param>
-		public async Task CostAccounts_DeleteCostAccountAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CostAccounts_DeleteCostAccountAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/costaccounts/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14005,6 +14066,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14112,7 +14175,8 @@ namespace MyNS
 		/// CostCenters_PostCostCenter v1/costcenters
 		/// </summary>
 		/// <param name="requestBody">CostCenterModel.</param>
-		public async Task CostCenters_PostCostCenterAsync(CostCenterModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created cost center.</returns>
+		public async Task<CostCenterModel> CostCenters_PostCostCenterAsync(CostCenterModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/costcenters";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14127,6 +14191,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CostCenterModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14140,7 +14206,8 @@ namespace MyNS
 		/// CostCenters_DeleteCostCenter v1/costcenters/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the cost center to delete.</param>
-		public async Task CostCenters_DeleteCostCenterAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CostCenters_DeleteCostCenterAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/costcenters/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14153,6 +14220,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14316,7 +14385,8 @@ namespace MyNS
 		/// CustomerCountrySettings_PostCustomerCountrySettings v1/customercountrysettings
 		/// </summary>
 		/// <param name="requestBody">CustomerCountrySettingsModel.</param>
-		public async Task CustomerCountrySettings_PostCustomerCountrySettingsAsync(CustomerCountrySettingsInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted customer country setting.</returns>
+		public async Task<CustomerCountrySettingsOutputModel> CustomerCountrySettings_PostCustomerCountrySettingsAsync(CustomerCountrySettingsInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customercountrysettings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14331,6 +14401,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomerCountrySettingsOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14344,7 +14416,8 @@ namespace MyNS
 		/// CustomerCountrySettings_DeleteCustomerCountrySetting v1/customercountrysettings/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the customer country setting.</param>
-		public async Task CustomerCountrySettings_DeleteCustomerCountrySettingAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CustomerCountrySettings_DeleteCustomerCountrySettingAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customercountrysettings/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14357,6 +14430,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14432,7 +14507,8 @@ namespace MyNS
 		/// CustomerMarketSegments_PostCustomerMarketSegment v1/customermarketsegments
 		/// </summary>
 		/// <param name="requestBody">CustomerMarketSegmentModel.</param>
-		public async Task CustomerMarketSegments_PostCustomerMarketSegmentAsync(CustomerMarketSegmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created customer market segment.</returns>
+		public async Task<CustomerMarketSegmentModel> CustomerMarketSegments_PostCustomerMarketSegmentAsync(CustomerMarketSegmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customermarketsegments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14447,6 +14523,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomerMarketSegmentModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14460,7 +14538,8 @@ namespace MyNS
 		/// CustomerMarketSegments_DeleteCustomerMarketSegment v1/customermarketsegments/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the customer market segment to delete.</param>
-		public async Task CustomerMarketSegments_DeleteCustomerMarketSegmentAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CustomerMarketSegments_DeleteCustomerMarketSegmentAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customermarketsegments/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14473,6 +14552,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14548,7 +14629,8 @@ namespace MyNS
 		/// Customers_PostCustomer v1/customers
 		/// </summary>
 		/// <param name="requestBody">CustomerModel.</param>
-		public async Task Customers_PostCustomerAsync(CustomerModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted customer.</returns>
+		public async Task<CustomerModel> Customers_PostCustomerAsync(CustomerModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14563,6 +14645,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomerModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14608,7 +14692,8 @@ namespace MyNS
 		/// CustomerCustomProperties_PostCustomerCustomProperty v1/customers/customproperties
 		/// </summary>
 		/// <param name="requestBody">CustomerCustomPropertyModel.</param>
-		public async Task CustomerCustomProperties_PostCustomerCustomPropertyAsync(CustomPropertyModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created customer custom property.</returns>
+		public async Task<CustomPropertyModel[]> CustomerCustomProperties_PostCustomerCustomPropertyAsync(CustomPropertyModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customproperties";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14623,6 +14708,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomPropertyModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14635,7 +14722,8 @@ namespace MyNS
 		/// CustomerCustomPropertySelectionItems_PostCustomerCustomPropertySelectionItem v1/customers/customproperties/customercustompropertyselectionitems
 		/// </summary>
 		/// <param name="requestBody">CustomPropertySelectionItemInputModel.</param>
-		public async Task CustomerCustomPropertySelectionItems_PostCustomerCustomPropertySelectionItemAsync(CustomerCustomPropertySelectionItemInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created customer custom property.</returns>
+		public async Task<CustomerCustomPropertySelectionItemOutputModel> CustomerCustomPropertySelectionItems_PostCustomerCustomPropertySelectionItemAsync(CustomerCustomPropertySelectionItemInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customproperties/customercustompropertyselectionitems";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14650,6 +14738,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomerCustomPropertySelectionItemOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14663,7 +14753,8 @@ namespace MyNS
 		/// CustomerCustomPropertySelectionItems_DeleteCustomerCustomPropertySelectionItem v1/customers/customproperties/customercustompropertyselectionitems/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the customer custom property selection item.</param>
-		public async Task CustomerCustomPropertySelectionItems_DeleteCustomerCustomPropertySelectionItemAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CustomerCustomPropertySelectionItems_DeleteCustomerCustomPropertySelectionItemAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customproperties/customercustompropertyselectionitems/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14676,6 +14767,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14778,7 +14871,8 @@ namespace MyNS
 		/// CustomerCustomProperties_DeleteCustomerCustomProperty v1/customers/customproperties/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the customer custom property.</param>
-		public async Task CustomerCustomProperties_DeleteCustomerCustomPropertyAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CustomerCustomProperties_DeleteCustomerCustomPropertyAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customproperties/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14791,6 +14885,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14861,7 +14957,8 @@ namespace MyNS
 		/// CustomerCustomValues_PostCustomerCustomValue v1/customers/customvalues
 		/// </summary>
 		/// <param name="requestBody">CustomerCustomValueModel.</param>
-		public async Task CustomerCustomValues_PostCustomerCustomValueAsync(CustomerCustomValueModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created customer custom value.</returns>
+		public async Task<CustomerCustomValueModel[]> CustomerCustomValues_PostCustomerCustomValueAsync(CustomerCustomValueModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customvalues";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14876,6 +14973,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomerCustomValueModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14889,7 +14988,8 @@ namespace MyNS
 		/// CustomerCustomValues_DeleteCustomerCustomValue v1/customers/customvalues/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the customer custom value.</param>
-		public async Task CustomerCustomValues_DeleteCustomerCustomValueAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> CustomerCustomValues_DeleteCustomerCustomValueAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/customvalues/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14902,6 +15002,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15004,7 +15106,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="customerGuid">ID of the customer to add the address for.</param>
 		/// <param name="requestBody">AddressModel.</param>
-		public async Task Addresses_PostCustomerAddressAsync(string customerGuid, AddressModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created address.</returns>
+		public async Task<AddressModel> Addresses_PostCustomerAddressAsync(string customerGuid, AddressModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (customerGuid==null? "" : System.Uri.EscapeDataString(customerGuid))+"/addresses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15019,6 +15122,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddressModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15270,7 +15375,8 @@ namespace MyNS
 		/// Customers_DeleteCustomer v1/customers/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the customer.</param>
-		public async Task Customers_DeleteCustomerAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Customers_DeleteCustomerAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -15283,6 +15389,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15353,7 +15461,8 @@ namespace MyNS
 		/// SalesNotes_PostCustomerSalesNotes v1/customersalesnotes
 		/// </summary>
 		/// <param name="requestBody">SalesNoteOutputModel</param>
-		public async Task SalesNotes_PostCustomerSalesNotesAsync(CustomerSalesNoteInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created customer sales note.</returns>
+		public async Task<CustomerSalesNoteOutputModel> SalesNotes_PostCustomerSalesNotesAsync(CustomerSalesNoteInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customersalesnotes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15368,6 +15477,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomerSalesNoteOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15381,7 +15492,8 @@ namespace MyNS
 		/// SalesNotes_DeleteCustomerSalesNote v1/customersalesnotes/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the customer sales note.</param>
-		public async Task SalesNotes_DeleteCustomerSalesNoteAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> SalesNotes_DeleteCustomerSalesNoteAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customersalesnotes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -15394,6 +15506,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15619,7 +15733,8 @@ namespace MyNS
 		/// Returns: No Content (204) if succeeded. Not found (404) if the keyword or the link can't be found.
 		/// Keywords_DeleteFileKeyword v1/files/{fileGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_DeleteFileKeywordAsync(string fileGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Keywords_DeleteFileKeywordAsync(string fileGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/files/"+ (fileGuid==null? "" : System.Uri.EscapeDataString(fileGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -15632,6 +15747,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15643,7 +15760,8 @@ namespace MyNS
 		/// Link existing keyword to file
 		/// Keywords_LinkKeywordToFile v1/files/{fileGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_LinkKeywordToFileAsync(string fileGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created file keyword link.</returns>
+		public async Task<FileKeywordModel> Keywords_LinkKeywordToFileAsync(string fileGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/files/"+ (fileGuid==null? "" : System.Uri.EscapeDataString(fileGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15651,6 +15769,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FileKeywordModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15694,7 +15814,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">GUID used to get the file.</param>
 		/// <returns>Get file data by ID</returns>
-		public async Task FileData_GetDataForFileAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ExceptionModel> FileData_GetDataForFileAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/files/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"/filedata";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15707,6 +15827,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15750,7 +15872,8 @@ namespace MyNS
 		/// FlatRates_PostFlatRate v1/flatrates
 		/// </summary>
 		/// <param name="requestBody">FlatRateModel.</param>
-		public async Task FlatRates_PostFlatRateAsync(FlatRateInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created flat rate.</returns>
+		public async Task<FlatRateOutputModel> FlatRates_PostFlatRateAsync(FlatRateInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flatrates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15765,6 +15888,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FlatRateOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15778,7 +15903,8 @@ namespace MyNS
 		/// FlatRates_DeleteFlatRate v1/flatrates/{guid}
 		/// </summary>
 		/// <param name="guid">ID of flat rate.</param>
-		public async Task FlatRates_DeleteFlatRateAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> FlatRates_DeleteFlatRateAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flatrates/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -15791,6 +15917,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15862,7 +15990,8 @@ namespace MyNS
 		/// FlextimeAdjustments_PostFlextimeAdjustment v1/flextimeadjustments
 		/// </summary>
 		/// <param name="requestBody">FlextimeAdjustmentInputModel.</param>
-		public async Task FlextimeAdjustments_PostFlextimeAdjustmentAsync(FlextimeAdjustmentInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted FlextimeAdjustment.</returns>
+		public async Task<FlextimeAdjustmentOutputModel> FlextimeAdjustments_PostFlextimeAdjustmentAsync(FlextimeAdjustmentInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flextimeadjustments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15877,6 +16006,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FlextimeAdjustmentOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15890,7 +16021,8 @@ namespace MyNS
 		/// FlextimeAdjustments_DeleteFlextimeAdjustment v1/flextimeadjustments/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the flextime adjustment to delete.</param>
-		public async Task FlextimeAdjustments_DeleteFlextimeAdjustmentAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> FlextimeAdjustments_DeleteFlextimeAdjustmentAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flextimeadjustments/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -15903,6 +16035,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16068,7 +16202,8 @@ namespace MyNS
 		/// Industries_PostIndustry v1/industries
 		/// </summary>
 		/// <param name="requestBody">IndustryModel.</param>
-		public async Task Industries_PostIndustryAsync(IndustryModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted industry.</returns>
+		public async Task<IndustryModel> Industries_PostIndustryAsync(IndustryModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/industries";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16083,6 +16218,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IndustryModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16097,7 +16234,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the industry to delete.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the industry to which to move usages of this industry. Default null. If industry is in use and usages aren't moved the deletion might fail.</param>
-		public async Task Industries_DeleteIndustryAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Industries_DeleteIndustryAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/industries/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -16110,6 +16248,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16266,7 +16406,8 @@ namespace MyNS
 		/// InvoiceRows_DeleteInvoiceRow v1/invoicerows/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the invoice row.</param>
-		public async Task InvoiceRows_DeleteInvoiceRowAsync(string guid, bool setAsNonBillable, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> InvoiceRows_DeleteInvoiceRowAsync(string guid, bool setAsNonBillable, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicerows/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&setAsNonBillable="+setAsNonBillable;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -16279,6 +16420,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16601,7 +16744,8 @@ namespace MyNS
 		/// Invoices_PostInvoiceCreation v1/invoices
 		/// </summary>
 		/// <param name="requestBody">CreateInvoiceModel</param>
-		public async Task Invoices_PostInvoiceCreationAsync(CreateInvoiceModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created invoice(s)</returns>
+		public async Task<InvoiceOutputModel[]> Invoices_PostInvoiceCreationAsync(CreateInvoiceModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16616,6 +16760,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<InvoiceOutputModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16629,7 +16775,8 @@ namespace MyNS
 		/// Invoices_DeleteInvoice v1/invoices/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the invoice to delete.</param>
-		public async Task Invoices_DeleteInvoiceAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Invoices_DeleteInvoiceAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -16642,6 +16789,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16715,7 +16864,7 @@ namespace MyNS
 		/// <param name="invoiceType">Optional: type of invoice.</param>
 		/// <param name="pdfGetOptions">Optional: what to include in the PDF. Defaults to InvoicePdfGetOptions.All.</param>
 		/// <returns>Get an invoice PDF</returns>
-		public async Task Pdf_GetInvoicePdfAsync(string guid, InvoiceType invoiceType, InvoicePdfGetOptions pdfGetOptions, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ExceptionModel> Pdf_GetInvoicePdfAsync(string guid, InvoiceType invoiceType, InvoicePdfGetOptions pdfGetOptions, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"/pdf&invoiceType=" + invoiceType+"&pdfGetOptions=" + pdfGetOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16728,6 +16877,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16741,7 +16892,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">The invoice GUID.</param>
 		/// <param name="projectGuid">The project GUID.</param>
-		public async Task Invoices_DeleteProjectFromInvoiceAsync(string guid, string projectGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Invoices_DeleteProjectFromInvoiceAsync(string guid, string projectGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -16754,6 +16906,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16795,7 +16949,7 @@ namespace MyNS
 		/// Finvoices_GetFinvoiceByInvoiceGuid v1/invoices/{invoiceGuid}/finvoice
 		/// </summary>
 		/// <returns>Exports single invoice as Finvoice</returns>
-		public async Task Finvoices_GetFinvoiceByInvoiceGuidAsync(string invoiceGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ExceptionModel> Finvoices_GetFinvoiceByInvoiceGuidAsync(string invoiceGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoices/"+ (invoiceGuid==null? "" : System.Uri.EscapeDataString(invoiceGuid))+"/finvoice";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16808,6 +16962,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17224,7 +17380,8 @@ namespace MyNS
 		/// InvoiceStatuses_PostInvoiceStatus v1/invoicestatuses
 		/// </summary>
 		/// <param name="requestBody">InvoiceStatusModel.</param>
-		public async Task InvoiceStatuses_PostInvoiceStatusAsync(InvoiceStatusModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted invoice status.</returns>
+		public async Task<InvoiceStatusModel> InvoiceStatuses_PostInvoiceStatusAsync(InvoiceStatusModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicestatuses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17239,6 +17396,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<InvoiceStatusModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17252,7 +17411,8 @@ namespace MyNS
 		/// InvoiceStatuses_DeleteInvoiceStatus v1/invoicestatuses/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the invoice status to delete.</param>
-		public async Task InvoiceStatuses_DeleteInvoiceStatusAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> InvoiceStatuses_DeleteInvoiceStatusAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicestatuses/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -17265,6 +17425,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17335,7 +17497,7 @@ namespace MyNS
 		/// Finvoices_GetFinvoicesByInvoiceStatus v1/invoicestatuses/{invoiceStatusGuid}/finvoices
 		/// </summary>
 		/// <returns>Exports all invoices by invoice status as stream of multiple Finvoices</returns>
-		public async Task Finvoices_GetFinvoicesByInvoiceStatusAsync(string invoiceStatusGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ExceptionModel> Finvoices_GetFinvoicesByInvoiceStatusAsync(string invoiceStatusGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/invoicestatuses/"+ (invoiceStatusGuid==null? "" : System.Uri.EscapeDataString(invoiceStatusGuid))+"/finvoices";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17348,6 +17510,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17451,7 +17615,8 @@ namespace MyNS
 		/// Keywords_PostKeyword v1/keywords
 		/// </summary>
 		/// <param name="requestBody">KeywordModel.</param>
-		public async Task Keywords_PostKeywordAsync(KeywordModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created contact role.</returns>
+		public async Task<KeywordModel> Keywords_PostKeywordAsync(KeywordModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/keywords";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17466,6 +17631,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<KeywordModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17480,7 +17647,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">GUID used to get the keyword.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the keyword to which to move usages of this keyword. Default null. If keyword is in use and usages aren't moved the deletion might fail.</param>
-		public async Task Keywords_DeleteKeywordAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Keywords_DeleteKeywordAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -17493,6 +17661,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17631,7 +17801,8 @@ namespace MyNS
 		/// LeadSources_PostLeadSource v1/leadsources
 		/// </summary>
 		/// <param name="requestBody">LeadSourceModel.</param>
-		public async Task LeadSources_PostLeadSourceAsync(LeadSourceModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted lead source.</returns>
+		public async Task<LeadSourceModel> LeadSources_PostLeadSourceAsync(LeadSourceModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/leadsources";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17646,6 +17817,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LeadSourceModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17660,7 +17833,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the lead source to delete.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the lead source to which to move usages of this lead source. Default null. If industry is in use and usages aren't moved the deletion might fail.</param>
-		public async Task LeadSources_DeleteLeadSourceAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> LeadSources_DeleteLeadSourceAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/leadsources/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -17673,6 +17847,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18145,7 +18321,8 @@ namespace MyNS
 		/// <param name="client_id">Client id.</param>
 		/// <param name="redirect_uri">Url where to redirect after code has been retrieved.</param>
 		/// <param name="scope">Scopes that client requests. If scopes that are not allowed for the client are requested, returns unauthorized.</param>
-		public async Task PublicBearerAuthentication_GetAuthorizationCodeAsync(string response_type, string state, string client_id, string redirect_uri, string scope, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> PublicBearerAuthentication_GetAuthorizationCodeAsync(string response_type, string state, string client_id, string redirect_uri, string scope, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/login/oauth/authorize?response_type=" + (response_type==null? "" : System.Uri.EscapeDataString(response_type))+"&state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&client_id=" + (client_id==null? "" : System.Uri.EscapeDataString(client_id))+"&redirect_uri=" + (redirect_uri==null? "" : System.Uri.EscapeDataString(redirect_uri))+"&scope=" + (scope==null? "" : System.Uri.EscapeDataString(scope));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18158,6 +18335,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18203,7 +18382,8 @@ namespace MyNS
 		/// MarketSegments_PostMarketSegment v1/marketsegments
 		/// </summary>
 		/// <param name="requestBody">MarketSegmentModel.</param>
-		public async Task MarketSegments_PostMarketSegmentAsync(MarketSegmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created market segment.</returns>
+		public async Task<MarketSegmentModel> MarketSegments_PostMarketSegmentAsync(MarketSegmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/marketsegments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18218,6 +18398,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MarketSegmentModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18232,7 +18414,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the market segment to delete.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the lead source to which to move usages of this market segment. Default null.</param>
-		public async Task MarketSegments_DeleteMarketSegmentAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> MarketSegments_DeleteMarketSegmentAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/marketsegments/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -18245,6 +18428,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18459,7 +18644,8 @@ namespace MyNS
 		/// Overtimes_PostOvertime v1/overtimes
 		/// </summary>
 		/// <param name="requestBody">OvertimeModel.</param>
-		public async Task Overtimes_PostOvertimeAsync(OvertimeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created overtime.</returns>
+		public async Task<OvertimeModel> Overtimes_PostOvertimeAsync(OvertimeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/overtimes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18474,6 +18660,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OvertimeModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18487,7 +18675,8 @@ namespace MyNS
 		/// Overtimes_DeleteOvertime v1/overtimes/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the overtime to delete.</param>
-		public async Task Overtimes_DeleteOvertimeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Overtimes_DeleteOvertimeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/overtimes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -18500,6 +18689,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18666,7 +18857,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="addToAllSubPhases">Optional: Add member to all sub phases. Default true.</param>
 		/// <param name="requestBody">PhaseMemberModel.</param>
-		public async Task PhaseMembers_PostPhaseMemberAsync(bool addToAllSubPhases, PhaseMemberModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added member.</returns>
+		public async Task<PhaseMemberModel> PhaseMembers_PostPhaseMemberAsync(bool addToAllSubPhases, PhaseMemberModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phasemembers?addToAllSubPhases="+addToAllSubPhases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18681,6 +18873,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PhaseMemberModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18696,7 +18890,8 @@ namespace MyNS
 		/// <param name="userGuid">GUID of the phase member to remove</param>
 		/// <param name="resourceAllocationAction">Optional: The action to be applied to the user's resource allocations</param>
 		/// <param name="transferToUserGuid">Optional: GUID of the user to whom the resource allocations are transferred.</param>
-		public async Task PhaseMembers_DeletePhaseMemberAsync(string userGuid, ResourceAllocationAction resourceAllocationAction, string transferToUserGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> PhaseMembers_DeletePhaseMemberAsync(string userGuid, ResourceAllocationAction resourceAllocationAction, string transferToUserGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phasemembers/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"&resourceAllocationAction=" + resourceAllocationAction+"&transferToUserGuid=" + (transferToUserGuid==null? "" : System.Uri.EscapeDataString(transferToUserGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -18709,6 +18904,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18784,7 +18981,8 @@ namespace MyNS
 		/// Phases_PostPhase v1/phases
 		/// </summary>
 		/// <param name="requestBody">PhaseOutputModel</param>
-		public async Task Phases_PostPhaseAsync(PhaseInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created phase</returns>
+		public async Task<PhaseOutputModel> Phases_PostPhaseAsync(PhaseInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phases";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18799,6 +18997,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PhaseOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18812,7 +19012,8 @@ namespace MyNS
 		/// Phases_DeletePhase v1/phases/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the phase.</param>
-		public async Task Phases_DeletePhaseAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Phases_DeletePhaseAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phases/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -18825,6 +19026,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19042,7 +19245,8 @@ namespace MyNS
 		/// PhaseStatusTypes_PostPhaseStatusType v1/phasestatustypes
 		/// </summary>
 		/// <param name="requestBody">PhaseStatusTypeModel</param>
-		public async Task PhaseStatusTypes_PostPhaseStatusTypeAsync(PhaseStatusTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created phase status type</returns>
+		public async Task<PhaseStatusTypeModel> PhaseStatusTypes_PostPhaseStatusTypeAsync(PhaseStatusTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phasestatustypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19057,6 +19261,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PhaseStatusTypeModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19071,7 +19277,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the phase status type to delete</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the phase status type to which to move usages of this phase status type. Default null. If phase status type is in use and usages aren't moved the deletion might fail.</param>
-		public async Task PhaseStatusTypes_DeletePhaseStatusTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> PhaseStatusTypes_DeletePhaseStatusTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/phasestatustypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -19084,6 +19291,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19435,7 +19644,8 @@ namespace MyNS
 		/// ProductCategories_PostProductCategory v1/productcategories
 		/// </summary>
 		/// <param name="requestBody">ProductCategoryModel.</param>
-		public async Task ProductCategories_PostProductCategoryAsync(ProductCategoryModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created product category.</returns>
+		public async Task<ProductCategoryModel> ProductCategories_PostProductCategoryAsync(ProductCategoryModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/productcategories";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19450,6 +19660,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProductCategoryModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19463,7 +19675,8 @@ namespace MyNS
 		/// ProductCategories_DeleteProductCategory v1/productcategories/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the product category to delete.</param>
-		public async Task ProductCategories_DeleteProductCategoryAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProductCategories_DeleteProductCategoryAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/productcategories/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -19476,6 +19689,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19547,7 +19762,8 @@ namespace MyNS
 		/// ProductCountrySettings_PostProductCountrySettings v1/productcountrysettings
 		/// </summary>
 		/// <param name="requestBody">ProductCountrySettingsModel</param>
-		public async Task ProductCountrySettings_PostProductCountrySettingsAsync(ProductCountrySettingsModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted product country setting</returns>
+		public async Task<ProductCountrySettingsModel> ProductCountrySettings_PostProductCountrySettingsAsync(ProductCountrySettingsModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/productcountrysettings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19562,6 +19778,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProductCountrySettingsModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19575,7 +19793,8 @@ namespace MyNS
 		/// ProductCountrySettings_DeleteProductCountrySetting v1/productcountrysettings/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the product country setting.</param>
-		public async Task ProductCountrySettings_DeleteProductCountrySettingAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProductCountrySettings_DeleteProductCountrySettingAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/productcountrysettings/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -19588,6 +19807,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19691,7 +19912,8 @@ namespace MyNS
 		/// Products_PostProduct v1/products
 		/// </summary>
 		/// <param name="requestBody">ProductModel.</param>
-		public async Task Products_PostProductAsync(ProductInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created product.</returns>
+		public async Task<ProductOutputModel> Products_PostProductAsync(ProductInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19706,6 +19928,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProductOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19719,7 +19943,8 @@ namespace MyNS
 		/// Products_DeleteProduct v1/products/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the product to delete.</param>
-		public async Task Products_DeleteProductAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Products_DeleteProductAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -19732,6 +19957,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19831,7 +20058,8 @@ namespace MyNS
 		/// ProjectBillingCustomers_PostProjectBillingCustomer v1/projectbillingcustomers
 		/// </summary>
 		/// <param name="requestBody">ProjectBillingCustomerModel.</param>
-		public async Task ProjectBillingCustomers_PostProjectBillingCustomerAsync(ProjectBillingCustomerModel2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created billing customer.</returns>
+		public async Task<ProjectBillingCustomerModel2> ProjectBillingCustomers_PostProjectBillingCustomerAsync(ProjectBillingCustomerModel2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectbillingcustomers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19846,6 +20074,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectBillingCustomerModel2>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19859,7 +20089,8 @@ namespace MyNS
 		/// ProjectBillingCustomers_DeleteProjectBillingCustomer v1/projectbillingcustomers/{guid}
 		/// </summary>
 		/// <param name="guid">GUID of the project billing customer to remove.</param>
-		public async Task ProjectBillingCustomers_DeleteProjectBillingCustomerAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectBillingCustomers_DeleteProjectBillingCustomerAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectbillingcustomers/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -19872,6 +20103,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19973,7 +20206,8 @@ namespace MyNS
 		/// ProjectFees_PostProjectFee v1/projectfees
 		/// </summary>
 		/// <param name="requestBody">ProjectFeeInputModel.</param>
-		public async Task ProjectFees_PostProjectFeeAsync(ProjectFeeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project fees.</returns>
+		public async Task<ProjectFeeOutputModel[]> ProjectFees_PostProjectFeeAsync(ProjectFeeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectfees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19988,6 +20222,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectFeeOutputModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20001,7 +20237,8 @@ namespace MyNS
 		/// ProjectFees_DeleteProjectFree v1/projectfees/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project fee.</param>
-		public async Task ProjectFees_DeleteProjectFreeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectFees_DeleteProjectFreeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectfees/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20014,6 +20251,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20112,7 +20351,8 @@ namespace MyNS
 		/// ProjectForecasts_PostForecast v1/projectforecasts
 		/// </summary>
 		/// <param name="requestBody">ProjectForecastOutputInputModel</param>
-		public async Task ProjectForecasts_PostForecastAsync(ProjectForecastInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Project forecast</returns>
+		public async Task<ProjectForecastOutputModel> ProjectForecasts_PostForecastAsync(ProjectForecastInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectforecasts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20127,6 +20367,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectForecastOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20140,7 +20382,8 @@ namespace MyNS
 		/// ProjectForecasts_DeleteForecast v1/projectforecasts/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the project forecast to delete</param>
-		public async Task ProjectForecasts_DeleteForecastAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectForecasts_DeleteForecastAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectforecasts/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20153,6 +20396,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20224,7 +20469,8 @@ namespace MyNS
 		/// ProjectInvoiceSettings_PostProjectInvoiceSettings v1/projectinvoicesettings
 		/// </summary>
 		/// <param name="requestBody">Project invoice settings.</param>
-		public async Task ProjectInvoiceSettings_PostProjectInvoiceSettingsAsync(ProjectInvoiceSettingsInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project invoice settings.</returns>
+		public async Task<ProjectInvoiceSettingsOutputModel> ProjectInvoiceSettings_PostProjectInvoiceSettingsAsync(ProjectInvoiceSettingsInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectinvoicesettings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20239,6 +20485,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectInvoiceSettingsOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20252,7 +20500,8 @@ namespace MyNS
 		/// ProjectInvoiceSettings_DeleteProjectInvoiceSettings v1/projectinvoicesettings/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the project invoice settings to delete.</param>
-		public async Task ProjectInvoiceSettings_DeleteProjectInvoiceSettingsAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectInvoiceSettings_DeleteProjectInvoiceSettingsAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectinvoicesettings/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20265,6 +20514,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20336,7 +20587,8 @@ namespace MyNS
 		/// Files_PostProjectLink v1/projectlinks
 		/// </summary>
 		/// <param name="requestBody">ProjectFileModel.</param>
-		public async Task Files_PostProjectLinkAsync(ProjectFileModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project file.</returns>
+		public async Task<ProjectFileModel> Files_PostProjectLinkAsync(ProjectFileModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectlinks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20351,6 +20603,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectFileModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20363,7 +20617,8 @@ namespace MyNS
 		/// ProjectMemberCostExceptions_Post v1/projectmembercostexceptions
 		/// </summary>
 		/// <param name="requestBody">ProjectMemberCostExceptionModel.</param>
-		public async Task ProjectMemberCostExceptions_PostAsync(ProjectMemberCostExceptionInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted link.</returns>
+		public async Task<ProjectMemberCostExceptionOutputModel> ProjectMemberCostExceptions_PostAsync(ProjectMemberCostExceptionInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectmembercostexceptions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20378,6 +20633,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectMemberCostExceptionOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20391,7 +20648,8 @@ namespace MyNS
 		/// ProjectMemberCostExceptions_Delete v1/projectmembercostexceptions/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project member cost exception.</param>
-		public async Task ProjectMemberCostExceptions_DeleteAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectMemberCostExceptions_DeleteAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectmembercostexceptions/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20404,6 +20662,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20475,7 +20735,8 @@ namespace MyNS
 		/// ProjectProducts_PostProjectProduct v1/projectproducts
 		/// </summary>
 		/// <param name="requestBody">projectProductModel</param>
-		public async Task ProjectProducts_PostProjectProductAsync(ProjectProductInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added project product</returns>
+		public async Task<ProjectProductOutputModel> ProjectProducts_PostProjectProductAsync(ProjectProductInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectproducts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20490,6 +20751,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectProductOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20503,7 +20766,8 @@ namespace MyNS
 		/// ProjectProducts_DeleteProjectProduct v1/projectproducts/{guid}
 		/// </summary>
 		/// <param name="guid">GUID of the project product to remove.</param>
-		public async Task ProjectProducts_DeleteProjectProductAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectProducts_DeleteProjectProductAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectproducts/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20516,6 +20780,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20559,7 +20825,8 @@ namespace MyNS
 		/// ProjectRecurringFeeRules_PostProjectRecurringFeeRule v1/projectrecurringfeerules
 		/// </summary>
 		/// <param name="requestBody">ProjectRecurringFeeRuleModel.</param>
-		public async Task ProjectRecurringFeeRules_PostProjectRecurringFeeRuleAsync(ProjectRecurringFeeRuleInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created ProjectRecurringFeeRules.</returns>
+		public async Task<ProjectRecurringFeeRuleOutputModel[]> ProjectRecurringFeeRules_PostProjectRecurringFeeRuleAsync(ProjectRecurringFeeRuleInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectrecurringfeerules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20574,6 +20841,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectRecurringFeeRuleOutputModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20587,7 +20856,8 @@ namespace MyNS
 		/// ProjectRecurringFeeRules_DeleteProjectRecurringFeeRule v1/projectrecurringfeerules/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project recurring fee rule.</param>
-		public async Task ProjectRecurringFeeRules_DeleteProjectRecurringFeeRuleAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectRecurringFeeRules_DeleteProjectRecurringFeeRuleAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectrecurringfeerules/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20600,6 +20870,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20729,7 +21001,8 @@ namespace MyNS
 		/// Projects_PostProject v1/projects
 		/// </summary>
 		/// <param name="requestBody">ProjectInputModelBase</param>
-		public async Task Projects_PostProjectAsync(ProjectInputModelBase requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project</returns>
+		public async Task<ProjectOutputModel> Projects_PostProjectAsync(ProjectInputModelBase requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20744,6 +21017,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20789,7 +21064,8 @@ namespace MyNS
 		/// ProjectCustomProperties_PostProjectCustomProperty v1/projects/customproperties
 		/// </summary>
 		/// <param name="requestBody">ProjectCustomPropertyModel.</param>
-		public async Task ProjectCustomProperties_PostProjectCustomPropertyAsync(CustomPropertyModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project custom property.</returns>
+		public async Task<CustomPropertyModel[]> ProjectCustomProperties_PostProjectCustomPropertyAsync(CustomPropertyModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customproperties";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20804,6 +21080,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomPropertyModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20816,7 +21094,8 @@ namespace MyNS
 		/// ProjectCustomPropertySelectionItems_PostProjectCustomPropertySelectionItem v1/projects/customproperties/projectcustompropertyselectionitems
 		/// </summary>
 		/// <param name="requestBody">CustomPropertySelectionItemInputModel.</param>
-		public async Task ProjectCustomPropertySelectionItems_PostProjectCustomPropertySelectionItemAsync(ProjectCustomPropertySelectionItemInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project custom property.</returns>
+		public async Task<ProjectCustomPropertySelectionItemOutputModel> ProjectCustomPropertySelectionItems_PostProjectCustomPropertySelectionItemAsync(ProjectCustomPropertySelectionItemInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customproperties/projectcustompropertyselectionitems";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20831,6 +21110,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectCustomPropertySelectionItemOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20844,7 +21125,8 @@ namespace MyNS
 		/// ProjectCustomPropertySelectionItems_DeleteProjectCustomPropertySelectionItem v1/projects/customproperties/projectcustompropertyselectionitems/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project custom property selection item.</param>
-		public async Task ProjectCustomPropertySelectionItems_DeleteProjectCustomPropertySelectionItemAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectCustomPropertySelectionItems_DeleteProjectCustomPropertySelectionItemAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customproperties/projectcustompropertyselectionitems/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20857,6 +21139,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20959,7 +21243,8 @@ namespace MyNS
 		/// ProjectCustomProperties_DeleteProjectCustomProperty v1/projects/customproperties/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project custom property.</param>
-		public async Task ProjectCustomProperties_DeleteProjectCustomPropertyAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectCustomProperties_DeleteProjectCustomPropertyAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customproperties/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -20972,6 +21257,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21042,7 +21329,8 @@ namespace MyNS
 		/// ProjectCustomValues_PostProjectCustomValue v1/projects/customvalues
 		/// </summary>
 		/// <param name="requestBody">ProjectCustomValueModel.</param>
-		public async Task ProjectCustomValues_PostProjectCustomValueAsync(ProjectCustomValueModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project custom value.</returns>
+		public async Task<ProjectCustomValueModel[]> ProjectCustomValues_PostProjectCustomValueAsync(ProjectCustomValueModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customvalues";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21057,6 +21345,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectCustomValueModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21070,7 +21360,8 @@ namespace MyNS
 		/// ProjectCustomValues_DeleteProjectCustomValue v1/projects/customvalues/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project custom value.</param>
-		public async Task ProjectCustomValues_DeleteProjectCustomValueAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectCustomValues_DeleteProjectCustomValueAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/customvalues/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -21083,6 +21374,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21154,7 +21447,8 @@ namespace MyNS
 		/// Projects_DeleteProject v1/projects/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the project to delete</param>
-		public async Task Projects_DeleteProjectAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Projects_DeleteProjectAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -21167,6 +21461,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21388,7 +21684,8 @@ namespace MyNS
 		/// Returns: No Content (204) if succeeded. Not found (404) if the keyword or the link can't be found.
 		/// Keywords_DeleteProjectKeyword v1/projects/{projectGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_DeleteProjectKeywordAsync(string projectGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Keywords_DeleteProjectKeywordAsync(string projectGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -21401,6 +21698,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21412,7 +21711,8 @@ namespace MyNS
 		/// Link existing keyword to project
 		/// Keywords_LinkKeywordToProject v1/projects/{projectGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_LinkKeywordToProjectAsync(string projectGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project keyword link.</returns>
+		public async Task<ProjectKeywordModel> Keywords_LinkKeywordToProjectAsync(string projectGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21420,6 +21720,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectKeywordModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21464,7 +21766,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="projectGuid">ID of the project.</param>
 		/// <param name="isVolumePricing">Get the custom volume pricing price list or regular custom price list. Default is false.</param>
-		public async Task PriceLists_PostCustomPricelistAsync(string projectGuid, bool isVolumePricing, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CustomPriceListOutputModel> PriceLists_PostCustomPricelistAsync(string projectGuid, bool isVolumePricing, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/pricelists/custom&isVolumePricing="+isVolumePricing;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21472,6 +21774,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomPriceListOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21626,7 +21930,8 @@ namespace MyNS
 		/// Minimum: 1
 		/// Maximum: 12
 		// </param>
-		public async Task ProjectForecasts_DeleteForecastsAsync(string projectGuid, int year, int month, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectForecasts_DeleteForecastsAsync(string projectGuid, int year, int month, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectforecasts&year="+year+"&month="+month;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -21639,6 +21944,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21741,7 +22048,8 @@ namespace MyNS
 		/// ProjectProducts_DeleteAllProjectProducts v1/projects/{projectGuid}/projectproducts
 		/// </summary>
 		/// <param name="projectGuid">GUID of the project from where project products to remove.</param>
-		public async Task ProjectProducts_DeleteAllProjectProductsAsync(string projectGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectProducts_DeleteAllProjectProductsAsync(string projectGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (projectGuid==null? "" : System.Uri.EscapeDataString(projectGuid))+"/projectproducts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -21754,6 +22062,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22235,7 +22545,8 @@ namespace MyNS
 		/// SalesNotes_PostProjectSalesNotes v1/projectsalesnotes
 		/// </summary>
 		/// <param name="requestBody">SalesNoteOutputModel</param>
-		public async Task SalesNotes_PostProjectSalesNotesAsync(ProjectSalesNoteInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project sales note.</returns>
+		public async Task<ProjectSalesNoteOutputModel> SalesNotes_PostProjectSalesNotesAsync(ProjectSalesNoteInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectsalesnotes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22250,6 +22561,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectSalesNoteOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22263,7 +22576,8 @@ namespace MyNS
 		/// SalesNotes_DeleteProjectSalesNote v1/projectsalesnotes/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project sales note.</param>
-		public async Task SalesNotes_DeleteProjectSalesNoteAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> SalesNotes_DeleteProjectSalesNoteAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectsalesnotes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -22276,6 +22590,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22380,7 +22696,8 @@ namespace MyNS
 		/// ProjectStatusTypes_PostProjectStatusType v1/projectstatustypes
 		/// </summary>
 		/// <param name="requestBody">ProjectStatusTypeModel</param>
-		public async Task ProjectStatusTypes_PostProjectStatusTypeAsync(ProjectStatusTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Project status type</returns>
+		public async Task<ProjectStatusTypeModel> ProjectStatusTypes_PostProjectStatusTypeAsync(ProjectStatusTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectstatustypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22395,6 +22712,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectStatusTypeModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22409,7 +22728,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the projectStatusType to delete</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the project status type to which to move usages of this project status type. Default null. If project status type is in use and usages aren't moved the deletion might fail.</param>
-		public async Task ProjectStatusTypes_DeleteProjectStatusTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectStatusTypes_DeleteProjectStatusTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectstatustypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -22422,6 +22742,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22526,7 +22848,8 @@ namespace MyNS
 		/// ProjectTaskStatuses_PostProjectTaskStatus v1/projecttaskstatuses
 		/// </summary>
 		/// <param name="requestBody">ProjectTaskStatusModel.</param>
-		public async Task ProjectTaskStatuses_PostProjectTaskStatusAsync(ProjectTaskStatusModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Project task status. </returns>
+		public async Task<ProjectTaskStatusModel> ProjectTaskStatuses_PostProjectTaskStatusAsync(ProjectTaskStatusModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projecttaskstatuses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22541,6 +22864,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectTaskStatusModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22555,7 +22880,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the project task status to delete.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the project task status to which to move usages of this project task status. Default null.</param>
-		public async Task ProjectTaskStatuses_DeleteProjectTaskStatusAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectTaskStatuses_DeleteProjectTaskStatusAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projecttaskstatuses/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -22568,6 +22894,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22697,7 +23025,8 @@ namespace MyNS
 		/// ProjectTravelExpenses_PostProjectTravelExpense v1/projecttravelexpenses
 		/// </summary>
 		/// <param name="requestBody">ProjectTravelExpenseInputModel.</param>
-		public async Task ProjectTravelExpenses_PostProjectTravelExpenseAsync(ProjectTravelExpenseInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created project travel expense.</returns>
+		public async Task<ProjectTravelExpenseOutputModel> ProjectTravelExpenses_PostProjectTravelExpenseAsync(ProjectTravelExpenseInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projecttravelexpenses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22712,6 +23041,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectTravelExpenseOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22725,7 +23056,8 @@ namespace MyNS
 		/// ProjectTravelExpenses_DeleteProjectTravelExpense v1/projecttravelexpenses/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the project travel expense.</param>
-		public async Task ProjectTravelExpenses_DeleteProjectTravelExpenseAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectTravelExpenses_DeleteProjectTravelExpenseAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projecttravelexpenses/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -22738,6 +23070,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22839,7 +23173,8 @@ namespace MyNS
 		/// ProjectWorkHourPrices_PostProjectWorkHourPrice v1/projectworkhourprices
 		/// </summary>
 		/// <param name="requestBody">ProjectWorkHourPriceInputModel</param>
-		public async Task ProjectWorkHourPrices_PostProjectWorkHourPriceAsync(ProjectWorkHourPriceInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created work hour prices</returns>
+		public async Task<ProjectWorkHourPriceOutputModel> ProjectWorkHourPrices_PostProjectWorkHourPriceAsync(ProjectWorkHourPriceInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectworkhourprices";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22854,6 +23189,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectWorkHourPriceOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22867,7 +23204,8 @@ namespace MyNS
 		/// ProjectWorkHourPrices_DeleteProjectWorkHourPrice v1/projectworkhourprices/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the work hour price.</param>
-		public async Task ProjectWorkHourPrices_DeleteProjectWorkHourPriceAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectWorkHourPrices_DeleteProjectWorkHourPriceAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectworkhourprices/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -22880,6 +23218,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22951,7 +23291,8 @@ namespace MyNS
 		/// ProjectWorkTypes_PostProjectWorktype v1/projectworktypes
 		/// </summary>
 		/// <param name="requestBody">ProjectWorkTypeModel.</param>
-		public async Task ProjectWorkTypes_PostProjectWorktypeAsync(ProjectWorkTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added project work type.</returns>
+		public async Task<ProjectWorkTypeModel> ProjectWorkTypes_PostProjectWorktypeAsync(ProjectWorkTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectworktypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22966,6 +23307,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectWorkTypeModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22979,7 +23322,8 @@ namespace MyNS
 		/// ProjectWorkTypes_DeleteProjectWorktype v1/projectworktypes/{guid}
 		/// </summary>
 		/// <param name="guid">GUID of the project work type to remove.</param>
-		public async Task ProjectWorkTypes_DeleteProjectWorktypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProjectWorkTypes_DeleteProjectWorktypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projectworktypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -22992,6 +23336,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23066,7 +23412,8 @@ namespace MyNS
 		/// ProposalFees_PostProposalFee v1/proposalfeerows
 		/// </summary>
 		/// <param name="requestBody">ProposalFeeModel</param>
-		public async Task ProposalFees_PostProposalFeeAsync(ProposalFeeRowInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created proposal fee row.</returns>
+		public async Task<ProposalFeeRowOutputModel> ProposalFees_PostProposalFeeAsync(ProposalFeeRowInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalfeerows";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23081,6 +23428,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProposalFeeRowOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23094,7 +23443,8 @@ namespace MyNS
 		/// ProposalFees_DeleteProposalFee v1/proposalfeerows/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the proposal fee row to delete</param>
-		public async Task ProposalFees_DeleteProposalFeeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProposalFees_DeleteProposalFeeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalfeerows/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -23107,6 +23457,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23208,7 +23560,8 @@ namespace MyNS
 		/// Proposals_PostProposal v1/proposals
 		/// </summary>
 		/// <param name="requestBody">ProposalInputModel</param>
-		public async Task Proposals_PostProposalAsync(ProposalInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created proposal.</returns>
+		public async Task<ProposalOutputModel> Proposals_PostProposalAsync(ProposalInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposals";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23223,6 +23576,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProposalOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23236,7 +23591,8 @@ namespace MyNS
 		/// Proposals_DeleteProposal v1/proposals/{guid}
 		/// </summary>
 		/// <param name="guid">Guid for the proposal to delete</param>
-		public async Task Proposals_DeleteProposalAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Proposals_DeleteProposalAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposals/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -23249,6 +23605,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23500,7 +23858,8 @@ namespace MyNS
 		/// ProposalStatuses_PostProposalStatus v1/proposalstatuses
 		/// </summary>
 		/// <param name="requestBody">ProposalStatusModel</param>
-		public async Task ProposalStatuses_PostProposalStatusAsync(ProposalStatusInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted proposal status</returns>
+		public async Task<ProposalStatusOutputModel> ProposalStatuses_PostProposalStatusAsync(ProposalStatusInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalstatuses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23515,6 +23874,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProposalStatusOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23529,7 +23890,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the proposal status to delete</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the proposal status to which to move usages of this proposal status. Default null. If proposal status is in use and usages aren't moved the deletion might fail.</param>
-		public async Task ProposalStatuses_DeleteProposalStatusAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProposalStatuses_DeleteProposalStatusAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalstatuses/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -23542,6 +23904,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23670,7 +24034,8 @@ namespace MyNS
 		/// ProposalSubtotals_PostProposalSubtotal v1/proposalsubtotals
 		/// </summary>
 		/// <param name="requestBody">ProposalSubtotalModel</param>
-		public async Task ProposalSubtotals_PostProposalSubtotalAsync(ProposalSubtotalInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created proposal subtotal.</returns>
+		public async Task<ProposalSubtotalOutputModel> ProposalSubtotals_PostProposalSubtotalAsync(ProposalSubtotalInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalsubtotals";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23685,6 +24050,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProposalSubtotalOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23698,7 +24065,8 @@ namespace MyNS
 		/// ProposalSubtotals_DeleteProposalSubtotal v1/proposalsubtotals/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the proposal subtotal to delete.</param>
-		public async Task ProposalSubtotals_DeleteProposalSubtotalAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProposalSubtotals_DeleteProposalSubtotalAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalsubtotals/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -23711,6 +24079,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23812,7 +24182,8 @@ namespace MyNS
 		/// ProposalWorkhours_PostProposalWorkhour v1/proposalworkrows
 		/// </summary>
 		/// <param name="requestBody">ProposalWorkhourModel</param>
-		public async Task ProposalWorkhours_PostProposalWorkhourAsync(ProposalWorkhourRowInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created proposal work row.</returns>
+		public async Task<ProposalWorkhourRowOutputModel> ProposalWorkhours_PostProposalWorkhourAsync(ProposalWorkhourRowInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalworkrows";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23827,6 +24198,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProposalWorkhourRowOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23840,7 +24213,8 @@ namespace MyNS
 		/// ProposalWorkhours_DeleteProposalWorkhour v1/proposalworkrows/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the proposal work row to delete.</param>
-		public async Task ProposalWorkhours_DeleteProposalWorkhourAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ProposalWorkhours_DeleteProposalWorkhourAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/proposalworkrows/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -23853,6 +24227,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23984,7 +24360,8 @@ namespace MyNS
 		/// ResourceAllocations_PostResourceAllocation v1/resourceallocations
 		/// </summary>
 		/// <param name="requestBody">ResourceAllocationInputModel</param>
-		public async Task ResourceAllocations_PostResourceAllocationAsync(ResourceAllocationInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created resource allocation</returns>
+		public async Task<ResourceAllocationOutputModel> ResourceAllocations_PostResourceAllocationAsync(ResourceAllocationInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/resourceallocations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23999,6 +24376,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceAllocationOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24045,7 +24424,8 @@ namespace MyNS
 		/// ResourceAllocations_DeleteResourceAllocation v1/resourceallocations/{guid}
 		/// </summary>
 		/// <param name="guid">ID of the resource allocation to delete</param>
-		public async Task ResourceAllocations_DeleteResourceAllocationAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> ResourceAllocations_DeleteResourceAllocationAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/resourceallocations/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -24058,6 +24438,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24164,7 +24546,8 @@ namespace MyNS
 		/// RoleAllocations_PostRoleAllocation v1/roleallocations
 		/// </summary>
 		/// <param name="requestBody">Role allocation to insert.</param>
-		public async Task RoleAllocations_PostRoleAllocationAsync(RoleAllocationInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>RoleAllocationModel.</returns>
+		public async Task<RoleAllocationOutputModel> RoleAllocations_PostRoleAllocationAsync(RoleAllocationInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/roleallocations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24179,6 +24562,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleAllocationOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24192,7 +24577,8 @@ namespace MyNS
 		/// RoleAllocations_DeleteRoleAllocation v1/roleallocations/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the role allocation to delete.</param>
-		public async Task RoleAllocations_DeleteRoleAllocationAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> RoleAllocations_DeleteRoleAllocationAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/roleallocations/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -24205,6 +24591,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24307,7 +24695,8 @@ namespace MyNS
 		/// Roles_PostRole v1/roles
 		/// </summary>
 		/// <param name="requestBody">RoleInputModel.</param>
-		public async Task Roles_PostRoleAsync(RoleInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created role.</returns>
+		public async Task<RoleOutputModel> Roles_PostRoleAsync(RoleInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/roles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24322,6 +24711,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24335,7 +24726,8 @@ namespace MyNS
 		/// Roles_DeleteRole v1/roles/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the role to delete.</param>
-		public async Task Roles_DeleteRoleAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Roles_DeleteRoleAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/roles/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -24348,6 +24740,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24480,7 +24874,8 @@ namespace MyNS
 		/// SalesAccounts_PostSalesAccount v1/salesaccounts
 		/// </summary>
 		/// <param name="requestBody">SalesAccountModel.</param>
-		public async Task SalesAccounts_PostSalesAccountAsync(SalesAccountModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created sales account.</returns>
+		public async Task<SalesAccountModel> SalesAccounts_PostSalesAccountAsync(SalesAccountModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesaccounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24495,6 +24890,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SalesAccountModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24508,7 +24905,8 @@ namespace MyNS
 		/// SalesAccounts_DeleteSalesAccount v1/salesaccounts/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the sales account to delete.</param>
-		public async Task SalesAccounts_DeleteSalesAccountAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> SalesAccounts_DeleteSalesAccountAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesaccounts/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -24521,6 +24919,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24675,7 +25075,8 @@ namespace MyNS
 		/// SalesStatusTypes_PostSalesStatusType v1/salesstatustypes
 		/// </summary>
 		/// <param name="requestBody">salesStatusType</param>
-		public async Task SalesStatusTypes_PostSalesStatusTypeAsync(SalesStatusTypeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Sales status type</returns>
+		public async Task<SalesStatusTypeOutputModel> SalesStatusTypes_PostSalesStatusTypeAsync(SalesStatusTypeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesstatustypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24690,6 +25091,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SalesStatusTypeOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24704,7 +25107,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the sales status type to delete.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the sales status type to which to move usages of this sales status type. Default null. If sales status type is in use and usages aren't moved the deletion might fail.</param>
-		public async Task SalesStatusTypes_DeleteSalesStatusTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> SalesStatusTypes_DeleteSalesStatusTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesstatustypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -24717,6 +25121,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24787,7 +25193,7 @@ namespace MyNS
 		/// Logout. Invalidates refresh token. Access token will be invalid when it expires.
 		/// PublicBearerAuthentication_Logout v1/signout
 		/// </summary>
-		public async Task PublicBearerAuthentication_LogoutAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ExceptionModel> PublicBearerAuthentication_LogoutAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/signout";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24802,6 +25208,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24845,7 +25253,8 @@ namespace MyNS
 		/// TimeEntries_PostTimeEntry v1/timeentries
 		/// </summary>
 		/// <param name="requestBody">TimeEntryModel.</param>
-		public async Task TimeEntries_PostTimeEntryAsync(TimeEntryModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created time entry.</returns>
+		public async Task<TimeEntryModel[]> TimeEntries_PostTimeEntryAsync(TimeEntryModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/timeentries";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24860,6 +25269,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TimeEntryModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24873,7 +25284,8 @@ namespace MyNS
 		/// TimeEntries_DeleteTimeEntry v1/timeentries/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the time entry.</param>
-		public async Task TimeEntries_DeleteTimeEntryAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> TimeEntries_DeleteTimeEntryAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/timeentries/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -24886,6 +25298,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24989,7 +25403,8 @@ namespace MyNS
 		/// TimeEntryTypes_PostTimeEntryType v1/timeentrytypes
 		/// </summary>
 		/// <param name="requestBody">TimeEntryTypeModel.</param>
-		public async Task TimeEntryTypes_PostTimeEntryTypeAsync(TimeEntryTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created time entry type.</returns>
+		public async Task<TimeEntryTypeModel> TimeEntryTypes_PostTimeEntryTypeAsync(TimeEntryTypeModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/timeentrytypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25004,6 +25419,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TimeEntryTypeModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25017,7 +25434,8 @@ namespace MyNS
 		/// TimeEntryTypes_DeleteTimeEntryType v1/timeentrytypes/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the time entry type.</param>
-		public async Task TimeEntryTypes_DeleteTimeEntryTypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> TimeEntryTypes_DeleteTimeEntryTypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/timeentrytypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -25030,6 +25448,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25130,7 +25550,8 @@ namespace MyNS
 		/// TravelExpenseTypeCountrySettings_PostTravelExpenseTypeCountrySettings v1/travelexpensetypecountrysettings
 		/// </summary>
 		/// <param name="requestBody">Travel expense type country setting model</param>
-		public async Task TravelExpenseTypeCountrySettings_PostTravelExpenseTypeCountrySettingsAsync(TravelExpenseTypeCountrySettingsModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added travel expense type country setting</returns>
+		public async Task<TravelExpenseTypeCountrySettingsModel> TravelExpenseTypeCountrySettings_PostTravelExpenseTypeCountrySettingsAsync(TravelExpenseTypeCountrySettingsModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelexpensetypecountrysettings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25145,6 +25566,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TravelExpenseTypeCountrySettingsModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25158,7 +25581,8 @@ namespace MyNS
 		/// TravelExpenseTypeCountrySettings_DeleteTravelExpenseTypeCountrySetting v1/travelexpensetypecountrysettings/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the travel expense type country setting.</param>
-		public async Task TravelExpenseTypeCountrySettings_DeleteTravelExpenseTypeCountrySettingAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> TravelExpenseTypeCountrySettings_DeleteTravelExpenseTypeCountrySettingAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelexpensetypecountrysettings/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -25171,6 +25595,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25248,7 +25674,8 @@ namespace MyNS
 		/// TravelExpenseTypes_PostTravelExpenseType v1/travelexpensetypes
 		/// </summary>
 		/// <param name="requestBody">TravelExpenseTypeInputModel.</param>
-		public async Task TravelExpenseTypes_PostTravelExpenseTypeAsync(TravelExpenseTypeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created travel expense type.</returns>
+		public async Task<TravelExpenseTypeOutputModel> TravelExpenseTypes_PostTravelExpenseTypeAsync(TravelExpenseTypeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelexpensetypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25263,6 +25690,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TravelExpenseTypeOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25275,7 +25704,8 @@ namespace MyNS
 		/// TravelExpenseTypes_DeleteTravelExpenseType v1/travelexpensetypes/{guid}
 		/// </summary>
 		/// <param name="guid">Guid for the travel expense type to delete.</param>
-		public async Task TravelExpenseTypes_DeleteTravelExpenseTypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> TravelExpenseTypes_DeleteTravelExpenseTypeAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelexpensetypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -25288,6 +25718,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25446,7 +25878,8 @@ namespace MyNS
 		/// <param name="addAllUnreimbursedTravelExpenses">Optional: Add all of user's unreimbursed travel expenses to reimbursement. Default is true. If TravelExpenseReimbursementStartDate is given in organization settings, travel expenses are added from that date onwards. If value is false then expenses from includedProjectTravelExpenses list are added.</param>
 		/// <param name="includedProjectTravelExpenses">Optional: A list of included projectTravelExpense GUIDs belonging to the user. If addAllUnreimbursedTravelExpenses is true then this list is ignored.</param>
 		/// <param name="requestBody">TravelReimbursementModel</param>
-		public async Task TravelReimbursements_PostTravelReimbursementAsync(bool addAllUnreimbursedTravelExpenses, string[] includedProjectTravelExpenses, TravelReimbursementInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added travel reimbursement</returns>
+		public async Task<TravelReimbursementOutputModel> TravelReimbursements_PostTravelReimbursementAsync(bool addAllUnreimbursedTravelExpenses, string[] includedProjectTravelExpenses, TravelReimbursementInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursements?addAllUnreimbursedTravelExpenses="+addAllUnreimbursedTravelExpenses+"&"+string.Join("&", includedProjectTravelExpenses.Select(z => $"includedProjectTravelExpenses={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25461,6 +25894,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TravelReimbursementOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25473,7 +25908,8 @@ namespace MyNS
 		/// TravelReimbursements_DeleteTravelReimbursement v1/travelreimbursements/{guid}
 		/// </summary>
 		/// <param name="guid">GUID of travel reimbursement</param>
-		public async Task TravelReimbursements_DeleteTravelReimbursementAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> TravelReimbursements_DeleteTravelReimbursementAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursements/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -25486,6 +25922,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25557,7 +25995,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">The travel reimbursement GUID.</param>
 		/// <returns>Get a travel reimbursement PDF</returns>
-		public async Task Pdf_GetTravelReimbursementPdfAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ExceptionModel> Pdf_GetTravelReimbursementPdfAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursements/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"/pdf";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -25570,6 +26008,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25645,7 +26085,8 @@ namespace MyNS
 		/// TravelReimbursementStatus_PostTravelReimbursementStatus v1/travelreimbursementstatuses
 		/// </summary>
 		/// <param name="requestBody">TravelReimbursementStatusModel.</param>
-		public async Task TravelReimbursementStatus_PostTravelReimbursementStatusAsync(TravelReimbursementStatusModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created travel reimbursement status.</returns>
+		public async Task<TravelReimbursementStatusModel> TravelReimbursementStatus_PostTravelReimbursementStatusAsync(TravelReimbursementStatusModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursementstatuses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25660,6 +26101,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TravelReimbursementStatusModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25674,7 +26117,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">ID for the travel reimbursement status to delete.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the travel reimbursement status to which to move usages of this travel reimbursement status. Default null. If travel reimbursement status is in use and usages aren't moved the deletion might fail.</param>
-		public async Task TravelReimbursementStatus_DeleteTravelReimbursementStatusAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> TravelReimbursementStatus_DeleteTravelReimbursementStatusAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/travelreimbursementstatuses/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -25687,6 +26131,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25794,7 +26240,8 @@ namespace MyNS
 		/// Users_PostUser v1/users
 		/// </summary>
 		/// <param name="requestBody">UserModel.</param>
-		public async Task Users_PostUserAsync(UserInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created user.</returns>
+		public async Task<UserOutputModel> Users_PostUserAsync(UserInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25809,6 +26256,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25852,7 +26301,8 @@ namespace MyNS
 		/// UserCustomProperties_PostUserCustomProperty v1/users/customproperties
 		/// </summary>
 		/// <param name="requestBody">UserCustomPropertyModel.</param>
-		public async Task UserCustomProperties_PostUserCustomPropertyAsync(UserCustomPropertyInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created user custom property.</returns>
+		public async Task<UserCustomPropertyOutputModel> UserCustomProperties_PostUserCustomPropertyAsync(UserCustomPropertyInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customproperties";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25867,6 +26317,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserCustomPropertyOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25879,7 +26331,8 @@ namespace MyNS
 		/// UserCustomPropertySelectionItems_PostUserCustomPropertySelectionItem v1/users/customproperties/usercustompropertyselectionitems
 		/// </summary>
 		/// <param name="requestBody">UserPropertySelectionItemInputModel.</param>
-		public async Task UserCustomPropertySelectionItems_PostUserCustomPropertySelectionItemAsync(UserCustomPropertySelectionItemInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created user custom property.</returns>
+		public async Task<UserCustomPropertySelectionItemOutputModel> UserCustomPropertySelectionItems_PostUserCustomPropertySelectionItemAsync(UserCustomPropertySelectionItemInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customproperties/usercustompropertyselectionitems";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25894,6 +26347,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserCustomPropertySelectionItemOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25907,7 +26362,8 @@ namespace MyNS
 		/// UserCustomPropertySelectionItems_DeleteUserCustomPropertySelectionItem v1/users/customproperties/usercustompropertyselectionitems/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the user custom property selection item.</param>
-		public async Task UserCustomPropertySelectionItems_DeleteUserCustomPropertySelectionItemAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> UserCustomPropertySelectionItems_DeleteUserCustomPropertySelectionItemAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customproperties/usercustompropertyselectionitems/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -25920,6 +26376,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26022,7 +26480,8 @@ namespace MyNS
 		/// UserCustomProperties_DeleteUserCustomProperty v1/users/customproperties/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the user custom property.</param>
-		public async Task UserCustomProperties_DeleteUserCustomPropertyAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> UserCustomProperties_DeleteUserCustomPropertyAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customproperties/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -26035,6 +26494,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26105,7 +26566,8 @@ namespace MyNS
 		/// UserCustomValues_PostUserCustomValue v1/users/customvalues
 		/// </summary>
 		/// <param name="requestBody">UserCustomValueModel.</param>
-		public async Task UserCustomValues_PostUserCustomValueAsync(UserCustomValueInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created user custom value.</returns>
+		public async Task<UserCustomValueOutputModel[]> UserCustomValues_PostUserCustomValueAsync(UserCustomValueInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customvalues";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -26120,6 +26582,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserCustomValueOutputModel[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26133,7 +26597,8 @@ namespace MyNS
 		/// UserCustomValues_DeleteUserCustomValue v1/users/customvalues/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the user custom value.</param>
-		public async Task UserCustomValues_DeleteUserCustomValueAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> UserCustomValues_DeleteUserCustomValueAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/customvalues/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -26146,6 +26611,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26217,7 +26684,8 @@ namespace MyNS
 		/// Users_DeleteUser v1/users/{guid}
 		/// </summary>
 		/// <param name="guid">ID of the user.</param>
-		public async Task Users_DeleteUserAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Users_DeleteUserAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -26230,6 +26698,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26423,7 +26893,8 @@ namespace MyNS
 		/// Returns: No Content (204) if succeeded. Not found (404) if the keyword or the link can't be found.
 		/// Keywords_DeleteUserKeyword v1/users/{userGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_DeleteUserKeywordAsync(string userGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> Keywords_DeleteUserKeywordAsync(string userGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -26436,6 +26907,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26447,7 +26920,8 @@ namespace MyNS
 		/// Link existing keyword to user
 		/// Keywords_LinkKeywordToUser v1/users/{userGuid}/keywords/{guid}
 		/// </summary>
-		public async Task Keywords_LinkKeywordToUserAsync(string userGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created user keyword link.</returns>
+		public async Task<UserKeywordModel> Keywords_LinkKeywordToUserAsync(string userGuid, string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/users/"+ (userGuid==null? "" : System.Uri.EscapeDataString(userGuid))+"/keywords/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -26455,6 +26929,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserKeywordModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26871,7 +27347,8 @@ namespace MyNS
 		/// VatRates_PostVatRate v1/vatrates
 		/// </summary>
 		/// <param name="requestBody">VatRateInputModel</param>
-		public async Task VatRates_PostVatRateAsync(VatRateInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Inserted vat rate</returns>
+		public async Task<VatRateOutputModel> VatRates_PostVatRateAsync(VatRateInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/vatrates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -26886,6 +27363,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<VatRateOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26899,7 +27378,8 @@ namespace MyNS
 		/// VatRates_DeleteVatRate v1/vatrates/{guid}
 		/// </summary>
 		/// <param name="guid">GUID for the vat rate to delete</param>
-		public async Task VatRates_DeleteVatRateAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> VatRates_DeleteVatRateAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/vatrates/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -26912,6 +27392,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26984,7 +27466,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="resetFlextime">Optional. Reset flextime to zero when new work contract starts or keep the flextime value. Default true = reset flextime.</param>
 		/// <param name="requestBody">WorkContractOutputModel.</param>
-		public async Task WorkContracts_PostWorkContractAsync(bool resetFlextime, WorkContractInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created work contract.</returns>
+		public async Task<WorkContractOutputModel> WorkContracts_PostWorkContractAsync(bool resetFlextime, WorkContractInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/workcontracts?resetFlextime="+resetFlextime;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -26999,6 +27482,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WorkContractOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27012,7 +27497,8 @@ namespace MyNS
 		/// WorkContracts_DeleteWorkContract v1/workcontracts/{guid}
 		/// </summary>
 		/// <param name="guid">ID for the work contract to delete.</param>
-		public async Task WorkContracts_DeleteWorkContractAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> WorkContracts_DeleteWorkContractAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/workcontracts/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -27025,6 +27511,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27154,7 +27642,8 @@ namespace MyNS
 		/// WorkHours_PostWorkHour v1/workhours
 		/// </summary>
 		/// <param name="requestBody">WorkHourInputModel</param>
-		public async Task WorkHours_PostWorkHourAsync(WorkHourInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created work hour</returns>
+		public async Task<WorkHourOutputModel> WorkHours_PostWorkHourAsync(WorkHourInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/workhours";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27169,6 +27658,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WorkHourOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27182,7 +27673,8 @@ namespace MyNS
 		/// WorkHours_DeleteWorkHour v1/workhours/{guid}
 		/// </summary>
 		/// <param name="guid">GUID used to delete the work hour.</param>
-		public async Task WorkHours_DeleteWorkHourAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> WorkHours_DeleteWorkHourAsync(string guid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/workhours/"+ (guid==null? "" : System.Uri.EscapeDataString(guid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -27195,6 +27687,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27301,7 +27795,8 @@ namespace MyNS
 		/// WorkTypes_PostWorkType v1/worktypes
 		/// </summary>
 		/// <param name="requestBody">WorkTypeModel.</param>
-		public async Task WorkTypes_PostWorkTypeAsync(WorkTypeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created work type.</returns>
+		public async Task<WorkTypeOutputModel> WorkTypes_PostWorkTypeAsync(WorkTypeInputModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/worktypes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27316,6 +27811,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WorkTypeOutputModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27330,7 +27827,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="guid">GUID used to delete the work type.</param>
 		/// <param name="moveUsagesToGuid">Optional: ID of the work type to which to move usages of this work type. Default null. If work type is in use and usages aren't moved the deletion might fail.</param>
-		public async Task WorkTypes_DeleteWorkTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Default error response</returns>
+		public async Task<ExceptionModel> WorkTypes_DeleteWorkTypeAsync(string guid, string moveUsagesToGuid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/worktypes/"+ (guid==null? "" : System.Uri.EscapeDataString(guid))+"&moveUsagesToGuid=" + (moveUsagesToGuid==null? "" : System.Uri.EscapeDataString(moveUsagesToGuid));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -27343,6 +27841,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExceptionModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -750,7 +750,8 @@ namespace MyNS
 		/// <param name="serviceId">Service ID of the service supporting the action.</param>
 		/// <param name="actionId">Action ID of the action to execute.</param>
 		/// <param name="requestBody">Any parameters required by the action are supplied as a JSON object in the request body. The properties of this object depend on the service action being invoked.</param>
-		public async Task ExecuteActionAsync(string serviceId, string actionId, ExecBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error response</returns>
+		public async Task<ErrorModel> ExecuteActionAsync(string serviceId, string actionId, ExecBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/actions/"+ (serviceId==null? "" : System.Uri.EscapeDataString(serviceId))+"/"+ (actionId==null? "" : System.Uri.EscapeDataString(actionId))+"/exec";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -765,6 +766,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

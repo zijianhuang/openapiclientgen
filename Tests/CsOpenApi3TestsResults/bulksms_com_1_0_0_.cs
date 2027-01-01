@@ -1332,7 +1332,8 @@ namespace MyNS
 		///
 		///One `SubmissionEntry` can produce many messages, and your request may contain multiple such entries.
 		///</param>
-		public async Task MessagesPostByDeduplication_idAndAuto_unicodeAndSchedule_dateAndSchedule_descriptionAsync(int deduplication_id, bool auto_unicode, System.DateTimeOffset schedule_date, string schedule_description, SubmissionEntry[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An array of the messages that were created from the request</returns>
+		public async Task<Message[]> MessagesPostByDeduplication_idAndAuto_unicodeAndSchedule_dateAndSchedule_descriptionAsync(int deduplication_id, bool auto_unicode, System.DateTimeOffset schedule_date, string schedule_description, SubmissionEntry[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "messages?deduplication-id="+deduplication_id+"&auto-unicode="+auto_unicode+"&schedule-date=" + schedule_date.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&schedule-description=" + (schedule_description==null? "" : System.Uri.EscapeDataString(schedule_description));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1350,6 +1351,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Message[]>(jsonReader);
 			}
 			finally
 			{
@@ -1384,7 +1389,8 @@ namespace MyNS
 		/// <param name="to">The phone number of the recipient.</param>
 		/// <param name="body">The text you want to send.</param>
 		/// <param name="deduplication_id">Refer to the `deduplication-id` parameter.</param>
-		public async Task MessagesSendGetByToAndBodyAndDeduplication_idAsync(string to, string body, string deduplication_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An array of messages</returns>
+		public async Task<Message[]> MessagesSendGetByToAndBodyAndDeduplication_idAsync(string to, string body, string deduplication_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "messages/send?to=" + (to==null? "" : System.Uri.EscapeDataString(to))+"&body=" + (body==null? "" : System.Uri.EscapeDataString(body))+"&deduplication-id=" + (deduplication_id==null? "" : System.Uri.EscapeDataString(deduplication_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1397,6 +1403,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Message[]>(jsonReader);
 			}
 			finally
 			{

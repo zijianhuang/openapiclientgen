@@ -745,7 +745,7 @@ namespace MyNS
 		/// <param name="api">The api id.</param>
 		/// <param name="force">If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)</param>
 		/// <returns>OK</returns>
-		public async Task Registry_DeleteApiAsync(string project, string location, string api, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Status> Registry_DeleteApiAsync(string project, string location, string api, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/apis/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"&force="+force;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -758,6 +758,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -906,7 +908,7 @@ namespace MyNS
 		/// <param name="deployment">The deployment id.</param>
 		/// <param name="force">If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)</param>
 		/// <returns>OK</returns>
-		public async Task Registry_DeleteApiDeploymentAsync(string project, string location, string api, string deployment, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Status> Registry_DeleteApiDeploymentAsync(string project, string location, string api, string deployment, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/apis/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/deployments/"+ (deployment==null? "" : System.Uri.EscapeDataString(deployment))+"&force="+force;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -919,6 +921,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1202,7 +1206,7 @@ namespace MyNS
 		/// <param name="version">The version id.</param>
 		/// <param name="force">If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)</param>
 		/// <returns>OK</returns>
-		public async Task Registry_DeleteApiVersionAsync(string project, string location, string api, string version, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Status> Registry_DeleteApiVersionAsync(string project, string location, string api, string version, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/apis/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/versions/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"&force="+force;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1215,6 +1219,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1368,7 +1374,7 @@ namespace MyNS
 		/// <param name="spec">The spec id.</param>
 		/// <param name="force">If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)</param>
 		/// <returns>OK</returns>
-		public async Task Registry_DeleteApiSpecAsync(string project, string location, string api, string version, string spec, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Status> Registry_DeleteApiSpecAsync(string project, string location, string api, string version, string spec, bool force, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/apis/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/versions/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"/specs/"+ (spec==null? "" : System.Uri.EscapeDataString(spec))+"&force="+force;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1381,6 +1387,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1501,7 +1509,7 @@ namespace MyNS
 		/// <param name="version">The version id.</param>
 		/// <param name="spec">The spec id.</param>
 		/// <returns>OK</returns>
-		public async Task Registry_GetApiSpecContentsAsync(string project, string location, string api, string version, string spec, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Status> Registry_GetApiSpecContentsAsync(string project, string location, string api, string version, string spec, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/apis/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/versions/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"/specs/"+ (spec==null? "" : System.Uri.EscapeDataString(spec))+":getContents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1514,6 +1522,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1697,7 +1707,7 @@ namespace MyNS
 		/// <param name="location">The location id.</param>
 		/// <param name="artifact">The artifact id.</param>
 		/// <returns>OK</returns>
-		public async Task Registry_DeleteArtifactAsync(string project, string location, string artifact, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Status> Registry_DeleteArtifactAsync(string project, string location, string artifact, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/artifacts/"+ (artifact==null? "" : System.Uri.EscapeDataString(artifact));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1710,6 +1720,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1790,7 +1802,7 @@ namespace MyNS
 		/// <param name="location">The location id.</param>
 		/// <param name="artifact">The artifact id.</param>
 		/// <returns>OK</returns>
-		public async Task Registry_GetArtifactContentsAsync(string project, string location, string artifact, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Status> Registry_GetArtifactContentsAsync(string project, string location, string artifact, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/projects/"+ (project==null? "" : System.Uri.EscapeDataString(project))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/artifacts/"+ (artifact==null? "" : System.Uri.EscapeDataString(artifact))+":getContents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1803,6 +1815,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

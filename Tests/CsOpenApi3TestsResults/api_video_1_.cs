@@ -2275,7 +2275,8 @@ namespace MyNS
 		/// Create a player for your video, and customise it.
 		/// POST_players players
 		/// </summary>
-		public async Task POST_playersAsync(PlayerCreationPayload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Player> POST_playersAsync(PlayerCreationPayload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "players";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2290,6 +2291,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Player>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2611,7 +2614,8 @@ namespace MyNS
 		/// POST_video videos
 		/// </summary>
 		/// <param name="requestBody">video to create</param>
-		public async Task POST_videoAsync(Video_create_payload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Video> POST_videoAsync(Video_create_payload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "videos";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2626,6 +2630,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Video>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3028,7 +3034,8 @@ namespace MyNS
 		/// * ```video.source.recorded```  This event is similar to ```video.encoding.quality.completed```, but tells you if a livestream has been recorded as a VOD.
 		/// POST_webhooks webhooks
 		/// </summary>
-		public async Task POST_webhooksAsync(Webhooks_create_payload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Webhook> POST_webhooksAsync(Webhooks_create_payload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3043,6 +3050,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Webhook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

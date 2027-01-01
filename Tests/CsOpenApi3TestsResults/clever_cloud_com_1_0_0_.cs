@@ -3025,6 +3025,7 @@ namespace MyNS
 		/// Retrieve events as they come through a websocket connection. To have authorization, you have to send a `{ "message_type": "oauth", "authorization": "oauth authorization string" }` message
 		/// EventsEvent_socketGet events/event-socket
 		/// </summary>
+		/// <returns><No description></returns>
 		public async Task EventsEvent_socketGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "events/event-socket";
@@ -3341,6 +3342,7 @@ namespace MyNS
 		/// Logs_socket_appIdGet logs-socket/{appId}
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task Logs_socket_appIdGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs-socket/"+ (appId==null? "" : System.Uri.EscapeDataString(appId));
@@ -3365,6 +3367,7 @@ namespace MyNS
 		/// Fetch all the logs drains (ccadmin dedicated route)
 		/// LogsDrainsGet logs/drains
 		/// </summary>
+		/// <returns><No description></returns>
 		public async Task LogsDrainsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/drains";
@@ -3390,6 +3393,7 @@ namespace MyNS
 		/// LogsDrains_drainIdPut logs/drains/{drainId}
 		/// </summary>
 		/// <param name="drainId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task LogsDrains_drainIdPutAsync(string drainId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/drains/"+ (drainId==null? "" : System.Uri.EscapeDataString(drainId));
@@ -3411,6 +3415,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="appId">Application Id</param>
 		/// <param name="download">Tell the user-agent to download the body as a file</param>
+		/// <returns><No description></returns>
 		public async Task LogsLogs_chunked_appIdGetByDownloadAsync(string appId, bool download, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/logs-chunked/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"&download="+download;
@@ -3439,6 +3444,7 @@ namespace MyNS
 		/// <param name="since">Only fetch logs newer than this (ISO-8601 formatted) date</param>
 		/// <param name="filter">A pattern to filter with</param>
 		/// <param name="deployment_id">Only fetch logs emitted by this deployment</param>
+		/// <returns><No description></returns>
 		public async Task LogsLogs_socket_appIdGetBySinceAndFilterAndDeployment_idAsync(string appId, System.DateTimeOffset since, string filter, string deployment_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/logs-socket/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"&since=" + since.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&deployment_id=" + (deployment_id==null? "" : System.Uri.EscapeDataString(deployment_id));
@@ -3470,6 +3476,7 @@ namespace MyNS
 		/// <param name="before">Highest bounds for logs date, ISO 8601</param>
 		/// <param name="filter">A pattern to filter with</param>
 		/// <param name="deployment_id">Only fetch logs emitted by this deployment</param>
+		/// <returns><No description></returns>
 		public async Task Logs_appIdGetByLimitAndOrderAndAfterAndBeforeAndFilterAndDeployment_idAsync(string appId, int limit, Logs_appIdGetByLimitAndOrderAndAfterAndBeforeAndFilterAndDeployment_idOrder order, System.DateTimeOffset after, System.DateTimeOffset before, string filter, string deployment_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"&limit="+limit+"&order=" + order+"&after=" + after.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&before=" + before.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&deployment_id=" + (deployment_id==null? "" : System.Uri.EscapeDataString(deployment_id));
@@ -3495,6 +3502,7 @@ namespace MyNS
 		/// Logs_appIdDrainsGet logs/{appId}/drains
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task Logs_appIdDrainsGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains";
@@ -3520,6 +3528,7 @@ namespace MyNS
 		/// Logs_appIdDrainsPost logs/{appId}/drains
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task Logs_appIdDrainsPostAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains";
@@ -3540,6 +3549,7 @@ namespace MyNS
 		/// Logs_appIdDrains_idOrUrlDelete logs/{appId}/drains/:idOrUrl
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task Logs_appIdDrains_idOrUrlDeleteAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains/:idOrUrl";
@@ -3565,6 +3575,7 @@ namespace MyNS
 		/// Logs_appIdDrains_idOrUrlGet logs/{appId}/drains/:idOrUrl
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task Logs_appIdDrains_idOrUrlGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains/:idOrUrl";
@@ -3590,6 +3601,7 @@ namespace MyNS
 		/// Logs_appIdSseGet logs/{appId}/sse
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task Logs_appIdSseGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/sse";
@@ -3663,6 +3675,7 @@ namespace MyNS
 		/// NotificationsEmailhooks_ownerIdGet notifications/emailhooks/{ownerId}
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsEmailhooks_ownerIdGetAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/emailhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId));
@@ -3688,6 +3701,7 @@ namespace MyNS
 		/// NotificationsEmailhooks_ownerIdPost notifications/emailhooks/{ownerId}
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsEmailhooks_ownerIdPostAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/emailhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId));
@@ -3708,6 +3722,7 @@ namespace MyNS
 		/// NotificationsEmailhooks_ownerId_idDelete notifications/emailhooks/{ownerId}/:id
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsEmailhooks_ownerId_idDeleteAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/emailhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId))+"/:id";
@@ -3733,6 +3748,7 @@ namespace MyNS
 		/// NotificationsEmailhooks_ownerId_idPut notifications/emailhooks/{ownerId}/:id
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsEmailhooks_ownerId_idPutAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/emailhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId))+"/:id";
@@ -3752,6 +3768,7 @@ namespace MyNS
 		/// list available events
 		/// NotificationsInfoEventsGet notifications/info/events
 		/// </summary>
+		/// <returns><No description></returns>
 		public async Task NotificationsInfoEventsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/info/events";
@@ -3776,6 +3793,7 @@ namespace MyNS
 		/// list available webhook formats
 		/// NotificationsInfoWebhookformatsGet notifications/info/webhookformats
 		/// </summary>
+		/// <returns><No description></returns>
 		public async Task NotificationsInfoWebhookformatsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/info/webhookformats";
@@ -3801,6 +3819,7 @@ namespace MyNS
 		/// NotificationsWebhooks_ownerIdGet notifications/webhooks/{ownerId}
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsWebhooks_ownerIdGetAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/webhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId));
@@ -3826,6 +3845,7 @@ namespace MyNS
 		/// NotificationsWebhooks_ownerIdPost notifications/webhooks/{ownerId}
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsWebhooks_ownerIdPostAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/webhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId));
@@ -3846,6 +3866,7 @@ namespace MyNS
 		/// NotificationsWebhooks_ownerId_idDelete notifications/webhooks/{ownerId}/:id
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsWebhooks_ownerId_idDeleteAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/webhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId))+"/:id";
@@ -3871,6 +3892,7 @@ namespace MyNS
 		/// NotificationsWebhooks_ownerId_idPut notifications/webhooks/{ownerId}/:id
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task NotificationsWebhooks_ownerId_idPutAsync(string ownerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notifications/webhooks/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId))+"/:id";
@@ -10249,6 +10271,7 @@ namespace MyNS
 		/// V2ProvidersAddon_matomoResources_matomoIdDelete v2/providers/addon-matomo/resources/{matomoId}
 		/// </summary>
 		/// <param name="matomoId">Automatically added</param>
+		/// <returns>default response</returns>
 		public async Task V2ProvidersAddon_matomoResources_matomoIdDeleteAsync(string matomoId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/providers/addon-matomo/resources/"+ (matomoId==null? "" : System.Uri.EscapeDataString(matomoId));
@@ -10274,6 +10297,7 @@ namespace MyNS
 		/// V3Logs_appIdGet v3/logs/{appId}
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task V3Logs_appIdGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId));
@@ -10299,6 +10323,7 @@ namespace MyNS
 		/// V3Logs_appIdDrainsGet v3/logs/{appId}/drains
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task V3Logs_appIdDrainsGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains";
@@ -10324,6 +10349,7 @@ namespace MyNS
 		/// V3Logs_appIdDrainsPost v3/logs/{appId}/drains
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task V3Logs_appIdDrainsPostAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains";
@@ -10344,6 +10370,7 @@ namespace MyNS
 		/// V3Logs_appIdDrains_idOrUrlDelete v3/logs/{appId}/drains/:idOrUrl
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task V3Logs_appIdDrains_idOrUrlDeleteAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains/:idOrUrl";
@@ -10369,6 +10396,7 @@ namespace MyNS
 		/// V3Logs_appIdDrains_idOrUrlGet v3/logs/{appId}/drains/:idOrUrl
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task V3Logs_appIdDrains_idOrUrlGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/drains/:idOrUrl";
@@ -10394,6 +10422,7 @@ namespace MyNS
 		/// V3Logs_appIdLogs_chunkedGet v3/logs/{appId}/logs-chunked
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task V3Logs_appIdLogs_chunkedGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/logs-chunked";
@@ -10419,6 +10448,7 @@ namespace MyNS
 		/// V3Logs_appIdLogs_socketGet v3/logs/{appId}/logs-socket
 		/// </summary>
 		/// <param name="appId">Automatically added</param>
+		/// <returns><No description></returns>
 		public async Task V3Logs_appIdLogs_socketGetAsync(string appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/logs-socket";
@@ -10444,6 +10474,7 @@ namespace MyNS
 		/// V4Addon_providersAddon_matomoAddons_matomoIdGet v4/addon-providers/addon-matomo/addons/{matomoId}
 		/// </summary>
 		/// <param name="matomoId">Automatically added</param>
+		/// <returns>default response</returns>
 		public async Task V4Addon_providersAddon_matomoAddons_matomoIdGetAsync(string matomoId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/addon-providers/addon-matomo/addons/"+ (matomoId==null? "" : System.Uri.EscapeDataString(matomoId));
@@ -10469,6 +10500,7 @@ namespace MyNS
 		/// V4Addon_providersAddon_matomoTokenValidateGetByKeycloakToken v4/addon-providers/addon-matomo/token/validate
 		/// </summary>
 		/// <param name="keycloakToken">Environment variable injected on the app with 'KEYCLOAK_TOKEN' name</param>
+		/// <returns>default response</returns>
 		public async Task V4Addon_providersAddon_matomoTokenValidateGetByKeycloakTokenAsync(string keycloakToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/addon-providers/addon-matomo/token/validate?keycloakToken=" + (keycloakToken==null? "" : System.Uri.EscapeDataString(keycloakToken));
@@ -10621,7 +10653,8 @@ namespace MyNS
 		/// V4NetworkgroupsOrganisations_ownerIdNetworkgroupsPost v4/networkgroups/organisations/{ownerId}/networkgroups
 		/// </summary>
 		/// <param name="ownerId">Automatically added</param>
-		public async Task V4NetworkgroupsOrganisations_ownerIdNetworkgroupsPostAsync(string ownerId, WannabeNetworkGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<NetworkGroup> V4NetworkgroupsOrganisations_ownerIdNetworkgroupsPostAsync(string ownerId, WannabeNetworkGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/networkgroups/organisations/"+ (ownerId==null? "" : System.Uri.EscapeDataString(ownerId))+"/networkgroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10639,6 +10672,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<NetworkGroup>(jsonReader);
 			}
 			finally
 			{

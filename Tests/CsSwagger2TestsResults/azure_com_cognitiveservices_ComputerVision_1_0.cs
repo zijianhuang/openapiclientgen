@@ -581,7 +581,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="boundingBox")]
-		public Int32[] BoundingBox { get; set; }
+		public int[] BoundingBox { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="text")]
 		public string Text { get; set; }
@@ -595,7 +595,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="boundingBox")]
-		public Int32[] BoundingBox { get; set; }
+		public int[] BoundingBox { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="text")]
 		public string Text { get; set; }

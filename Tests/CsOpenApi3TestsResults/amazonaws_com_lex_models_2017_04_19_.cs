@@ -2426,7 +2426,8 @@ namespace MyNS
 		/// Min length: 2
 		/// Max length: 50
 		// </param>
-		public async Task CreateBotVersionAsync(string name, CreateBotVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateBotVersionResponse> CreateBotVersionAsync(string name, CreateBotVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "bots/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/versions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2441,6 +2442,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateBotVersionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2456,7 +2459,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 100
 		// </param>
-		public async Task CreateIntentVersionAsync(string name, CreateIntentVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateIntentVersionResponse> CreateIntentVersionAsync(string name, CreateIntentVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "intents/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/versions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2471,6 +2475,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateIntentVersionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2486,7 +2492,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 100
 		// </param>
-		public async Task CreateSlotTypeVersionAsync(string name, CreateSlotTypeVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSlotTypeVersionResponse> CreateSlotTypeVersionAsync(string name, CreateSlotTypeVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "slottypes/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/versions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2501,6 +2508,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSlotTypeVersionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3758,7 +3767,8 @@ namespace MyNS
 		/// Starts a job to import a resource to Amazon Lex.
 		/// StartImport imports/
 		/// </summary>
-		public async Task StartImportAsync(StartImportPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<StartImportResponse> StartImportAsync(StartImportPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "imports/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3773,6 +3783,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StartImportResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

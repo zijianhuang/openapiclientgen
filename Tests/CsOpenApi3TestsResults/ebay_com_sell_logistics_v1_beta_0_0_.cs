@@ -818,7 +818,8 @@ namespace MyNS
 		/// CreateFromShippingQuote shipment/create_from_shipping_quote
 		/// </summary>
 		/// <param name="requestBody">The create shipment from quote request.</param>
-		public async Task CreateFromShippingQuoteAsync(CreateShipmentFromQuoteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Shipment> CreateFromShippingQuoteAsync(CreateShipmentFromQuoteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "shipment/create_from_shipping_quote";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -833,6 +834,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Shipment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -922,7 +925,8 @@ namespace MyNS
 		/// CreateShippingQuote shipping_quote
 		/// </summary>
 		/// <param name="requestBody">The request object for <b>createShippingQuote</b>.</param>
-		public async Task CreateShippingQuoteAsync(ShippingQuoteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<ShippingQuote> CreateShippingQuoteAsync(ShippingQuoteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "shipping_quote";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -937,6 +941,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ShippingQuote>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

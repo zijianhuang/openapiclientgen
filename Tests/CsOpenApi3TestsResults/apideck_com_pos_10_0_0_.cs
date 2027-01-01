@@ -6385,7 +6385,8 @@ namespace MyNS
 		/// ItemsAdd pos/items
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task ItemsAddAsync(bool raw, Item requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Items</returns>
+		public async Task<CreateItemResponse> ItemsAddAsync(bool raw, Item requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/items?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6400,6 +6401,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateItemResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6541,7 +6544,8 @@ namespace MyNS
 		/// LocationsAdd pos/locations
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task LocationsAddAsync(bool raw, Location requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Locations</returns>
+		public async Task<CreateLocationResponse> LocationsAddAsync(bool raw, Location requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/locations?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6556,6 +6560,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateLocationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6697,7 +6703,8 @@ namespace MyNS
 		/// MerchantsAdd pos/merchants
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task MerchantsAddAsync(bool raw, Merchant requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Merchants</returns>
+		public async Task<CreateMerchantResponse> MerchantsAddAsync(bool raw, Merchant requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/merchants?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6712,6 +6719,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMerchantResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6853,7 +6862,8 @@ namespace MyNS
 		/// ModifierGroupsAdd pos/modifier-groups
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task ModifierGroupsAddAsync(bool raw, ModifierGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>ModifierGroups</returns>
+		public async Task<CreateModifierGroupResponse> ModifierGroupsAddAsync(bool raw, ModifierGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/modifier-groups?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6868,6 +6878,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateModifierGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7009,7 +7021,8 @@ namespace MyNS
 		/// ModifiersAdd pos/modifiers
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task ModifiersAddAsync(bool raw, Modifier requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Modifiers</returns>
+		public async Task<CreateModifierResponse> ModifiersAddAsync(bool raw, Modifier requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/modifiers?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7024,6 +7037,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateModifierResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7167,7 +7182,8 @@ namespace MyNS
 		/// OrderTypesAdd pos/order-types
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task OrderTypesAddAsync(bool raw, OrderType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OrderTypes</returns>
+		public async Task<CreateOrderTypeResponse> OrderTypesAddAsync(bool raw, OrderType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/order-types?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7182,6 +7198,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrderTypeResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7324,7 +7342,8 @@ namespace MyNS
 		/// OrdersAdd pos/orders
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task OrdersAddAsync(bool raw, Order requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Orders</returns>
+		public async Task<CreateOrderResponse> OrdersAddAsync(bool raw, Order requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/orders?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7339,6 +7358,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrderResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7448,7 +7469,8 @@ namespace MyNS
 		/// <param name="id">ID of the record you are acting upon.</param>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
 		/// <param name="fields">The 'fields' parameter allows API users to specify the fields they want to include in the API response. If this parameter is not present, the API will return all available fields. If this parameter is present, only the fields specified in the comma-separated string will be included in the response. Nested properties can also be requested by using a dot notation. <br /><br />Example: `fields=name,email,addresses.city`<br /><br />In the example above, the response will only include the fields "name", "email" and "addresses.city". If any other fields are available, they will be excluded.</param>
-		public async Task OrdersPayAsync(string id, bool raw, string fields, Order requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Orders</returns>
+		public async Task<CreateOrderResponse> OrdersPayAsync(string id, bool raw, string fields, Order requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/orders/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/pay&raw="+raw+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7463,6 +7485,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrderResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7511,7 +7535,8 @@ namespace MyNS
 		/// PaymentsAdd pos/payments
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task PaymentsAddAsync(bool raw, PosPayment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>PosPayments</returns>
+		public async Task<CreatePosPaymentResponse> PaymentsAddAsync(bool raw, PosPayment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/payments?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7526,6 +7551,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatePosPaymentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7667,7 +7694,8 @@ namespace MyNS
 		/// TendersAdd pos/tenders
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task TendersAddAsync(bool raw, Tender requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Tenders</returns>
+		public async Task<CreateTenderResponse> TendersAddAsync(bool raw, Tender requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pos/tenders?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7682,6 +7710,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateTenderResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

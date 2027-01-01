@@ -6333,7 +6333,7 @@ namespace MyNS
 		/// GetAPI 
 		/// </summary>
 		/// <returns>Metadata response</returns>
-		public async Task GetAPIAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ErrorModel> GetAPIAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6346,6 +6346,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7153,7 +7155,7 @@ namespace MyNS
 		/// GetXSD schema
 		/// </summary>
 		/// <returns>Metadata response</returns>
-		public async Task GetXSDAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ErrorModel> GetXSDAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schema";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -7166,6 +7168,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

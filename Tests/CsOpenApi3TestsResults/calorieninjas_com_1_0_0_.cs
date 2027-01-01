@@ -45,6 +45,7 @@ namespace MyNS
 		/// Min length: 0
 		/// Max length: 1500
 		// </param>
+		/// <returns>Default response</returns>
 		public async Task V1NutritionGetByQueryAsync(string query, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/nutrition?query=" + (query==null? "" : System.Uri.EscapeDataString(query));

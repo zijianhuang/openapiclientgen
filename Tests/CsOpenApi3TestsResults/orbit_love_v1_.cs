@@ -633,6 +633,7 @@ namespace MyNS
 		/// Use this method when you know an identity of the member (github, email, twitter, etc.) but not their Orbit ID. Pass fields in the member object to update the member in addition to creating the activity.
 		/// _workspace_slugActivitiesPost {workspace_slug}/activities
 		/// </summary>
+		/// <returns>success</returns>
 		public async Task _workspace_slugActivitiesPostAsync(string workspace_slug, Activity_and_identity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (workspace_slug==null? "" : System.Uri.EscapeDataString(workspace_slug))+"/activities";
@@ -934,6 +935,7 @@ namespace MyNS
 		/// Create a Custom or a Content activity for a member
 		/// _workspace_slugMembers_member_slugActivitiesPost {workspace_slug}/members/{member_slug}/activities
 		/// </summary>
+		/// <returns>success</returns>
 		public async Task _workspace_slugMembers_member_slugActivitiesPostAsync(string workspace_slug, string member_slug, Custom_or_post_activity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (workspace_slug==null? "" : System.Uri.EscapeDataString(workspace_slug))+"/members/"+ (member_slug==null? "" : System.Uri.EscapeDataString(member_slug))+"/activities";
@@ -1040,6 +1042,7 @@ namespace MyNS
 		/// Add identity to a member
 		/// _workspace_slugMembers_member_slugIdentitiesPost {workspace_slug}/members/{member_slug}/identities
 		/// </summary>
+		/// <returns>success</returns>
 		public async Task _workspace_slugMembers_member_slugIdentitiesPostAsync(string workspace_slug, string member_slug, Identity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (workspace_slug==null? "" : System.Uri.EscapeDataString(workspace_slug))+"/members/"+ (member_slug==null? "" : System.Uri.EscapeDataString(member_slug))+"/identities";
@@ -1094,6 +1097,7 @@ namespace MyNS
 		/// Create a note
 		/// _workspace_slugMembers_member_slugNotesPost {workspace_slug}/members/{member_slug}/notes
 		/// </summary>
+		/// <returns>note created</returns>
 		public async Task _workspace_slugMembers_member_slugNotesPostAsync(string workspace_slug, string member_slug, Note requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (workspace_slug==null? "" : System.Uri.EscapeDataString(workspace_slug))+"/members/"+ (member_slug==null? "" : System.Uri.EscapeDataString(member_slug))+"/notes";
@@ -1335,6 +1339,7 @@ namespace MyNS
 		/// Create a webhook
 		/// _workspace_slugWebhooksPost {workspace_slug}/webhooks
 		/// </summary>
+		/// <returns>webhook created</returns>
 		public async Task _workspace_slugWebhooksPostAsync(string workspace_slug, Webhook_subscription requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (workspace_slug==null? "" : System.Uri.EscapeDataString(workspace_slug))+"/webhooks";

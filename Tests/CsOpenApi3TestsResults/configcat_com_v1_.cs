@@ -4524,7 +4524,8 @@ namespace MyNS
 		/// V1Configs_configIdSettingsPost v1/configs/{configId}/settings
 		/// </summary>
 		/// <param name="configId">The identifier of the Config.</param>
-		public async Task V1Configs_configIdSettingsPostAsync(string configId, CreateSettingInitialValues requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>When the creation was successful.</returns>
+		public async Task<SettingModel> V1Configs_configIdSettingsPostAsync(string configId, CreateSettingInitialValues requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/configs/"+ (configId==null? "" : System.Uri.EscapeDataString(configId))+"/settings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4542,6 +4543,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SettingModel>(jsonReader);
 			}
 			finally
 			{
@@ -5222,7 +5227,8 @@ namespace MyNS
 		/// V1Organizations_organizationIdProductsPost v1/organizations/{organizationId}/products
 		/// </summary>
 		/// <param name="organizationId">The identifier of the Organization.</param>
-		public async Task V1Organizations_organizationIdProductsPostAsync(string organizationId, CreateProductRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>When the creation was successful.</returns>
+		public async Task<ProductModel> V1Organizations_organizationIdProductsPostAsync(string organizationId, CreateProductRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/products";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5240,6 +5246,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ProductModel>(jsonReader);
 			}
 			finally
 			{
@@ -5536,7 +5546,8 @@ namespace MyNS
 		/// V1Products_productIdConfigsPost v1/products/{productId}/configs
 		/// </summary>
 		/// <param name="productId">The identifier of the Product.</param>
-		public async Task V1Products_productIdConfigsPostAsync(string productId, CreateConfigRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>When the creation was successful.</returns>
+		public async Task<ConfigModel> V1Products_productIdConfigsPostAsync(string productId, CreateConfigRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+ (productId==null? "" : System.Uri.EscapeDataString(productId))+"/configs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5554,6 +5565,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ConfigModel>(jsonReader);
 			}
 			finally
 			{
@@ -5599,7 +5614,8 @@ namespace MyNS
 		/// V1Products_productIdEnvironmentsPost v1/products/{productId}/environments
 		/// </summary>
 		/// <param name="productId">The identifier of the Product.</param>
-		public async Task V1Products_productIdEnvironmentsPostAsync(string productId, CreateEnvironmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>When the creation was successful.</returns>
+		public async Task<EnvironmentModel> V1Products_productIdEnvironmentsPostAsync(string productId, CreateEnvironmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+ (productId==null? "" : System.Uri.EscapeDataString(productId))+"/environments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5617,6 +5633,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<EnvironmentModel>(jsonReader);
 			}
 			finally
 			{
@@ -5753,7 +5773,8 @@ namespace MyNS
 		/// V1Products_productIdPermissionsPost v1/products/{productId}/permissions
 		/// </summary>
 		/// <param name="productId">The identifier of the Product.</param>
-		public async Task V1Products_productIdPermissionsPostAsync(string productId, CreatePermissionGroupRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>When the creation was successful.</returns>
+		public async Task<PermissionGroupModel> V1Products_productIdPermissionsPostAsync(string productId, CreatePermissionGroupRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+ (productId==null? "" : System.Uri.EscapeDataString(productId))+"/permissions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5771,6 +5792,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<PermissionGroupModel>(jsonReader);
 			}
 			finally
 			{
@@ -5816,7 +5841,8 @@ namespace MyNS
 		/// V1Products_productIdSegmentsPost v1/products/{productId}/segments
 		/// </summary>
 		/// <param name="productId">The identifier of the Product.</param>
-		public async Task V1Products_productIdSegmentsPostAsync(string productId, CreateSegmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>When the creation was successful.</returns>
+		public async Task<SegmentModel> V1Products_productIdSegmentsPostAsync(string productId, CreateSegmentModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+ (productId==null? "" : System.Uri.EscapeDataString(productId))+"/segments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5834,6 +5860,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SegmentModel>(jsonReader);
 			}
 			finally
 			{
@@ -5879,7 +5909,8 @@ namespace MyNS
 		/// V1Products_productIdTagsPost v1/products/{productId}/tags
 		/// </summary>
 		/// <param name="productId">The identifier of the Organization.</param>
-		public async Task V1Products_productIdTagsPostAsync(string productId, CreateTagModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>When the creation was successful.</returns>
+		public async Task<TagModel> V1Products_productIdTagsPostAsync(string productId, CreateTagModel requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+ (productId==null? "" : System.Uri.EscapeDataString(productId))+"/tags";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5897,6 +5928,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<TagModel>(jsonReader);
 			}
 			finally
 			{

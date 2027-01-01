@@ -841,7 +841,8 @@ namespace MyNS
 		/// CreateCall self/calls
 		/// </summary>
 		/// <param name="requestBody">Place call parameters</param>
-		public async Task CreateCallAsync(CallCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful</returns>
+		public async Task<Call[]> CreateCallAsync(CallCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "self/calls";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -856,6 +857,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Call[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1205,7 +1208,8 @@ namespace MyNS
 		/// CreateWebhook self/webhooks
 		/// </summary>
 		/// <param name="requestBody">Webhook create parameters</param>
-		public async Task CreateWebhookAsync(WebhookCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful</returns>
+		public async Task<Webhook> CreateWebhookAsync(WebhookCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "self/webhooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1220,6 +1224,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Webhook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

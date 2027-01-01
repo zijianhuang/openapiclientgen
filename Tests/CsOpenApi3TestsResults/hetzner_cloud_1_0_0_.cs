@@ -146,7 +146,8 @@ namespace MyNS
 		/// 
 		/// CertificatesPost certificates
 		/// </summary>
-		public async Task CertificatesPostAsync(CertificatesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `certificate` key contains the Certificate that was just created. For type `managed` Certificates the `action` key contains the Action that allows for tracking the issuance process. For type `uploaded` Certificates the `action` is always null.</returns>
+		public async Task<CertificatesPostReturn> CertificatesPostAsync(CertificatesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "certificates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -164,6 +165,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CertificatesPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -327,7 +332,8 @@ namespace MyNS
 		/// Certificates_idActionsRetryPost certificates/{id}/actions/retry
 		/// </summary>
 		/// <param name="id">ID of the Certificate</param>
-		public async Task Certificates_idActionsRetryPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the resulting Action</returns>
+		public async Task<Certificates_idActionsRetryPostReturn> Certificates_idActionsRetryPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "certificates/"+id+"/actions/retry";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -335,6 +341,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Certificates_idActionsRetryPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -483,7 +493,8 @@ namespace MyNS
 		/// 
 		/// FirewallsPost firewalls
 		/// </summary>
-		public async Task FirewallsPostAsync(FirewallsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `firewall` key contains the Firewall that was just created</returns>
+		public async Task<FirewallsPostReturn> FirewallsPostAsync(FirewallsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "firewalls";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -501,6 +512,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<FirewallsPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -663,7 +678,8 @@ namespace MyNS
 		/// Firewalls_idActionsApply_to_resourcesPost firewalls/{id}/actions/apply_to_resources
 		/// </summary>
 		/// <param name="id">ID of the Firewall</param>
-		public async Task Firewalls_idActionsApply_to_resourcesPostAsync(int id, Firewalls_idActionsApply_to_resourcesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `actions` key contains multiple `apply_firewall` Actions</returns>
+		public async Task<Firewalls_idActionsApply_to_resourcesPostReturn> Firewalls_idActionsApply_to_resourcesPostAsync(int id, Firewalls_idActionsApply_to_resourcesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "firewalls/"+id+"/actions/apply_to_resources";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -681,6 +697,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Firewalls_idActionsApply_to_resourcesPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -705,7 +725,8 @@ namespace MyNS
 		/// Firewalls_idActionsRemove_from_resourcesPost firewalls/{id}/actions/remove_from_resources
 		/// </summary>
 		/// <param name="id">ID of the Firewall</param>
-		public async Task Firewalls_idActionsRemove_from_resourcesPostAsync(int id, Firewalls_idActionsRemove_from_resourcesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `actions` key contains multiple `remove_firewall` Actions</returns>
+		public async Task<Firewalls_idActionsRemove_from_resourcesPostReturn> Firewalls_idActionsRemove_from_resourcesPostAsync(int id, Firewalls_idActionsRemove_from_resourcesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "firewalls/"+id+"/actions/remove_from_resources";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -723,6 +744,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Firewalls_idActionsRemove_from_resourcesPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -746,7 +771,8 @@ namespace MyNS
 		/// Firewalls_idActionsSet_rulesPost firewalls/{id}/actions/set_rules
 		/// </summary>
 		/// <param name="id">ID of the Firewall</param>
-		public async Task Firewalls_idActionsSet_rulesPostAsync(int id, Firewalls_idActionsSet_rulesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains one `set_firewall_rules` Action plus one `apply_firewall` Action per resource where the Firewall is active</returns>
+		public async Task<Firewalls_idActionsSet_rulesPostReturn> Firewalls_idActionsSet_rulesPostAsync(int id, Firewalls_idActionsSet_rulesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "firewalls/"+id+"/actions/set_rules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -764,6 +790,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Firewalls_idActionsSet_rulesPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -842,7 +872,8 @@ namespace MyNS
 		/// Floating_ipsPost floating_ips
 		/// </summary>
 		/// <param name="requestBody">The `type` argument is required while `home_location` and `server` are mutually exclusive.</param>
-		public async Task Floating_ipsPostAsync(Floating_ipsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `floating_ip` key in the reply contains the object that was just created</returns>
+		public async Task<Floating_ipsPostReturn> Floating_ipsPostAsync(Floating_ipsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "floating_ips";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -860,6 +891,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Floating_ipsPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1000,7 +1035,8 @@ namespace MyNS
 		/// Floating_ips_idActionsAssignPost floating_ips/{id}/actions/assign
 		/// </summary>
 		/// <param name="id">ID of the Floating IP</param>
-		public async Task Floating_ips_idActionsAssignPostAsync(int id, Floating_ips_idActionsAssignPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `assign` Action</returns>
+		public async Task<Floating_ips_idActionsAssignPostReturn> Floating_ips_idActionsAssignPostAsync(int id, Floating_ips_idActionsAssignPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "floating_ips/"+id+"/actions/assign";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1018,6 +1054,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Floating_ips_idActionsAssignPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1035,7 +1075,8 @@ namespace MyNS
 		///
 		///The target hostname is set by passing `dns_ptr`.
 		///</param>
-		public async Task Floating_ips_idActionsChange_dns_ptrPostAsync(int id, Floating_ips_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_dns_ptr` Action</returns>
+		public async Task<Floating_ips_idActionsChange_dns_ptrPostReturn> Floating_ips_idActionsChange_dns_ptrPostAsync(int id, Floating_ips_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "floating_ips/"+id+"/actions/change_dns_ptr";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1053,6 +1094,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Floating_ips_idActionsChange_dns_ptrPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1066,7 +1111,8 @@ namespace MyNS
 		/// Floating_ips_idActionsChange_protectionPost floating_ips/{id}/actions/change_protection
 		/// </summary>
 		/// <param name="id">ID of the Floating IP</param>
-		public async Task Floating_ips_idActionsChange_protectionPostAsync(int id, Floating_ips_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_protection` Action</returns>
+		public async Task<Floating_ips_idActionsChange_protectionPostReturn> Floating_ips_idActionsChange_protectionPostAsync(int id, Floating_ips_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "floating_ips/"+id+"/actions/change_protection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1084,6 +1130,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Floating_ips_idActionsChange_protectionPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1097,7 +1147,8 @@ namespace MyNS
 		/// Floating_ips_idActionsUnassignPost floating_ips/{id}/actions/unassign
 		/// </summary>
 		/// <param name="id">ID of the Floating IP</param>
-		public async Task Floating_ips_idActionsUnassignPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `unassign` Action</returns>
+		public async Task<Floating_ips_idActionsUnassignPostReturn> Floating_ips_idActionsUnassignPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "floating_ips/"+id+"/actions/unassign";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1105,6 +1156,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Floating_ips_idActionsUnassignPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1317,7 +1372,8 @@ namespace MyNS
 		/// Images_idActionsChange_protectionPost images/{id}/actions/change_protection
 		/// </summary>
 		/// <param name="id">ID of the Image</param>
-		public async Task Images_idActionsChange_protectionPostAsync(int id, Images_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_protection` Action</returns>
+		public async Task<Images_idActionsChange_protectionPostReturn> Images_idActionsChange_protectionPostAsync(int id, Images_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "images/"+id+"/actions/change_protection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1335,6 +1391,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Images_idActionsChange_protectionPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1551,7 +1611,8 @@ namespace MyNS
 		/// 
 		/// Load_balancersPost load_balancers
 		/// </summary>
-		public async Task Load_balancersPostAsync(Load_balancersPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `load_balancer` key contains the Load Balancer that was just created</returns>
+		public async Task<Load_balancersPostReturn> Load_balancersPostAsync(Load_balancersPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1569,6 +1630,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancersPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1720,7 +1785,8 @@ namespace MyNS
 		/// Load_balancers_idActionsAdd_servicePost load_balancers/{id}/actions/add_service
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsAdd_servicePostAsync(int id, Load_balancers_idActionsAdd_servicePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `add_service` Action</returns>
+		public async Task<Load_balancers_idActionsAdd_servicePostReturn> Load_balancers_idActionsAdd_servicePostAsync(int id, Load_balancers_idActionsAdd_servicePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/add_service";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1738,6 +1804,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsAdd_servicePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1763,7 +1833,8 @@ namespace MyNS
 		/// Load_balancers_idActionsAdd_targetPost load_balancers/{id}/actions/add_target
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsAdd_targetPostAsync(int id, Load_balancers_idActionsAdd_targetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `add_target` Action</returns>
+		public async Task<Load_balancers_idActionsAdd_targetPostReturn> Load_balancers_idActionsAdd_targetPostAsync(int id, Load_balancers_idActionsAdd_targetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/add_target";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1781,6 +1852,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsAdd_targetPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1803,7 +1878,8 @@ namespace MyNS
 		/// Load_balancers_idActionsAttach_to_networkPost load_balancers/{id}/actions/attach_to_network
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsAttach_to_networkPostAsync(int id, Load_balancers_idActionsAttach_to_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `attach_to_network` Action</returns>
+		public async Task<Load_balancers_idActionsAttach_to_networkPostReturn> Load_balancers_idActionsAttach_to_networkPostAsync(int id, Load_balancers_idActionsAttach_to_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/attach_to_network";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1821,6 +1897,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsAttach_to_networkPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1834,7 +1914,8 @@ namespace MyNS
 		/// Load_balancers_idActionsChange_algorithmPost load_balancers/{id}/actions/change_algorithm
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsChange_algorithmPostAsync(int id, Load_balancers_idActionsChange_algorithmPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_algorithm` Action</returns>
+		public async Task<Load_balancers_idActionsChange_algorithmPostReturn> Load_balancers_idActionsChange_algorithmPostAsync(int id, Load_balancers_idActionsChange_algorithmPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/change_algorithm";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1852,6 +1933,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsChange_algorithmPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1869,7 +1954,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
 		/// <param name="requestBody">Select the IP address for which to change the DNS entry by passing `ip`. It can be either IPv4 or IPv6. The target hostname is set by passing `dns_ptr`.</param>
-		public async Task Load_balancers_idActionsChange_dns_ptrPostAsync(int id, Load_balancers_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Load_balancers_idActionsChange_dns_ptrPostReturn> Load_balancers_idActionsChange_dns_ptrPostAsync(int id, Load_balancers_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/change_dns_ptr";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1887,6 +1973,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsChange_dns_ptrPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1900,7 +1990,8 @@ namespace MyNS
 		/// Load_balancers_idActionsChange_protectionPost load_balancers/{id}/actions/change_protection
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsChange_protectionPostAsync(int id, Load_balancers_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_protection` Action</returns>
+		public async Task<Load_balancers_idActionsChange_protectionPostReturn> Load_balancers_idActionsChange_protectionPostAsync(int id, Load_balancers_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/change_protection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1918,6 +2009,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsChange_protectionPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1938,7 +2033,8 @@ namespace MyNS
 		/// Load_balancers_idActionsChange_typePost load_balancers/{id}/actions/change_type
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsChange_typePostAsync(int id, Load_balancers_idActionsChange_typePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_load_balancer_type` Action</returns>
+		public async Task<Load_balancers_idActionsChange_typePostReturn> Load_balancers_idActionsChange_typePostAsync(int id, Load_balancers_idActionsChange_typePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/change_type";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1956,6 +2052,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsChange_typePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1969,7 +2069,8 @@ namespace MyNS
 		/// Load_balancers_idActionsDelete_servicePost load_balancers/{id}/actions/delete_service
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsDelete_servicePostAsync(int id, Load_balancers_idActionsDelete_servicePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `delete_service` Action</returns>
+		public async Task<Load_balancers_idActionsDelete_servicePostReturn> Load_balancers_idActionsDelete_servicePostAsync(int id, Load_balancers_idActionsDelete_servicePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/delete_service";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1987,6 +2088,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsDelete_servicePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2000,7 +2105,8 @@ namespace MyNS
 		/// Load_balancers_idActionsDetach_from_networkPost load_balancers/{id}/actions/detach_from_network
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsDetach_from_networkPostAsync(int id, Load_balancers_idActionsDetach_from_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `detach_from_network` Action</returns>
+		public async Task<Load_balancers_idActionsDetach_from_networkPostReturn> Load_balancers_idActionsDetach_from_networkPostAsync(int id, Load_balancers_idActionsDetach_from_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/detach_from_network";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2018,6 +2124,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsDetach_from_networkPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2039,7 +2149,8 @@ namespace MyNS
 		/// Load_balancers_idActionsDisable_public_interfacePost load_balancers/{id}/actions/disable_public_interface
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsDisable_public_interfacePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `disable_public_interface` Action</returns>
+		public async Task<Load_balancers_idActionsDisable_public_interfacePostReturn> Load_balancers_idActionsDisable_public_interfacePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/disable_public_interface";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2047,6 +2158,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsDisable_public_interfacePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2060,7 +2175,8 @@ namespace MyNS
 		/// Load_balancers_idActionsEnable_public_interfacePost load_balancers/{id}/actions/enable_public_interface
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsEnable_public_interfacePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `enable_public_interface` Action</returns>
+		public async Task<Load_balancers_idActionsEnable_public_interfacePostReturn> Load_balancers_idActionsEnable_public_interfacePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/enable_public_interface";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2068,6 +2184,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsEnable_public_interfacePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2081,7 +2201,8 @@ namespace MyNS
 		/// Load_balancers_idActionsRemove_targetPost load_balancers/{id}/actions/remove_target
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsRemove_targetPostAsync(int id, Load_balancers_idActionsRemove_targetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `remove_target` Action</returns>
+		public async Task<Load_balancers_idActionsRemove_targetPostReturn> Load_balancers_idActionsRemove_targetPostAsync(int id, Load_balancers_idActionsRemove_targetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/remove_target";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2099,6 +2220,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsRemove_targetPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2119,7 +2244,8 @@ namespace MyNS
 		/// Load_balancers_idActionsUpdate_servicePost load_balancers/{id}/actions/update_service
 		/// </summary>
 		/// <param name="id">ID of the Load Balancer</param>
-		public async Task Load_balancers_idActionsUpdate_servicePostAsync(int id, Load_balancers_idActionsUpdate_servicePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `update_service` Action</returns>
+		public async Task<Load_balancers_idActionsUpdate_servicePostReturn> Load_balancers_idActionsUpdate_servicePostAsync(int id, Load_balancers_idActionsUpdate_servicePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "load_balancers/"+id+"/actions/update_service";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2137,6 +2263,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Load_balancers_idActionsUpdate_servicePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2332,7 +2462,8 @@ namespace MyNS
 		/// 
 		/// NetworksPost networks
 		/// </summary>
-		public async Task NetworksPostAsync(NetworksPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `network` key contains the network that was just created</returns>
+		public async Task<NetworksPostReturn> NetworksPostAsync(NetworksPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2350,6 +2481,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<NetworksPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2500,7 +2635,8 @@ namespace MyNS
 		/// Networks_idActionsAdd_routePost networks/{id}/actions/add_route
 		/// </summary>
 		/// <param name="id">ID of the Network</param>
-		public async Task Networks_idActionsAdd_routePostAsync(int id, Networks_idActionsAdd_routePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `add_route` Action</returns>
+		public async Task<Networks_idActionsAdd_routePostReturn> Networks_idActionsAdd_routePostAsync(int id, Networks_idActionsAdd_routePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+id+"/actions/add_route";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2518,6 +2654,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Networks_idActionsAdd_routePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2534,7 +2674,8 @@ namespace MyNS
 		/// Networks_idActionsAdd_subnetPost networks/{id}/actions/add_subnet
 		/// </summary>
 		/// <param name="id">ID of the Network</param>
-		public async Task Networks_idActionsAdd_subnetPostAsync(int id, Networks_idActionsAdd_subnetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `add_subnet` Action</returns>
+		public async Task<Networks_idActionsAdd_subnetPostReturn> Networks_idActionsAdd_subnetPostAsync(int id, Networks_idActionsAdd_subnetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+id+"/actions/add_subnet";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2552,6 +2693,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Networks_idActionsAdd_subnetPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2572,7 +2717,8 @@ namespace MyNS
 		/// Networks_idActionsChange_ip_rangePost networks/{id}/actions/change_ip_range
 		/// </summary>
 		/// <param name="id">ID of the Network</param>
-		public async Task Networks_idActionsChange_ip_rangePostAsync(int id, Networks_idActionsChange_ip_rangePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_ip_range` Action</returns>
+		public async Task<Networks_idActionsChange_ip_rangePostReturn> Networks_idActionsChange_ip_rangePostAsync(int id, Networks_idActionsChange_ip_rangePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+id+"/actions/change_ip_range";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2590,6 +2736,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Networks_idActionsChange_ip_rangePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2606,7 +2756,8 @@ namespace MyNS
 		/// Networks_idActionsChange_protectionPost networks/{id}/actions/change_protection
 		/// </summary>
 		/// <param name="id">ID of the Network</param>
-		public async Task Networks_idActionsChange_protectionPostAsync(int id, Networks_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_protection` Action</returns>
+		public async Task<Networks_idActionsChange_protectionPostReturn> Networks_idActionsChange_protectionPostAsync(int id, Networks_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+id+"/actions/change_protection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2624,6 +2775,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Networks_idActionsChange_protectionPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2640,7 +2795,8 @@ namespace MyNS
 		/// Networks_idActionsDelete_routePost networks/{id}/actions/delete_route
 		/// </summary>
 		/// <param name="id">ID of the Network</param>
-		public async Task Networks_idActionsDelete_routePostAsync(int id, Networks_idActionsDelete_routePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `delete_route` Action</returns>
+		public async Task<Networks_idActionsDelete_routePostReturn> Networks_idActionsDelete_routePostAsync(int id, Networks_idActionsDelete_routePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+id+"/actions/delete_route";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2658,6 +2814,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Networks_idActionsDelete_routePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2674,7 +2834,8 @@ namespace MyNS
 		/// Networks_idActionsDelete_subnetPost networks/{id}/actions/delete_subnet
 		/// </summary>
 		/// <param name="id">ID of the Network</param>
-		public async Task Networks_idActionsDelete_subnetPostAsync(int id, Networks_idActionsDelete_subnetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `delete_subnet` Action</returns>
+		public async Task<Networks_idActionsDelete_subnetPostReturn> Networks_idActionsDelete_subnetPostAsync(int id, Networks_idActionsDelete_subnetPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+id+"/actions/delete_subnet";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2692,6 +2853,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Networks_idActionsDelete_subnetPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2771,7 +2936,8 @@ namespace MyNS
 		/// 
 		/// Placement_groupsPost placement_groups
 		/// </summary>
-		public async Task Placement_groupsPostAsync(Placement_groupsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `PlacementGroup` key contains the PlacementGroup that was just created.</returns>
+		public async Task<Placement_groupsPostReturn> Placement_groupsPostAsync(Placement_groupsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "placement_groups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2789,6 +2955,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Placement_groupsPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2980,7 +3150,8 @@ namespace MyNS
 		/// Primary_ipsPost primary_ips
 		/// </summary>
 		/// <param name="requestBody">The `type` argument is required while `datacenter` and `assignee_id` are mutually exclusive.</param>
-		public async Task Primary_ipsPostAsync(Primary_ipsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `primary_ip` key contains the Primary IP that was just created</returns>
+		public async Task<Primary_ipsPostReturn> Primary_ipsPostAsync(Primary_ipsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "primary_ips";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2998,6 +3169,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Primary_ipsPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3126,7 +3301,8 @@ namespace MyNS
 		/// Primary_ips_idActionsAssignPost primary_ips/{id}/actions/assign
 		/// </summary>
 		/// <param name="id">ID of the Primary IP</param>
-		public async Task Primary_ips_idActionsAssignPostAsync(int id, Primary_ips_idActionsAssignPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Primary_ips_idActionsAssignPostReturn> Primary_ips_idActionsAssignPostAsync(int id, Primary_ips_idActionsAssignPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "primary_ips/"+id+"/actions/assign";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3144,6 +3320,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Primary_ips_idActionsAssignPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3161,7 +3341,8 @@ namespace MyNS
 		///
 		///The target hostname is set by passing `dns_ptr`.
 		///</param>
-		public async Task Primary_ips_idActionsChange_dns_ptrPostAsync(int id, Primary_ips_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_dns_ptr` Action</returns>
+		public async Task<Primary_ips_idActionsChange_dns_ptrPostReturn> Primary_ips_idActionsChange_dns_ptrPostAsync(int id, Primary_ips_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "primary_ips/"+id+"/actions/change_dns_ptr";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3179,6 +3360,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Primary_ips_idActionsChange_dns_ptrPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3195,7 +3380,8 @@ namespace MyNS
 		/// Primary_ips_idActionsChange_protectionPost primary_ips/{id}/actions/change_protection
 		/// </summary>
 		/// <param name="id">ID of the Primary IP</param>
-		public async Task Primary_ips_idActionsChange_protectionPostAsync(int id, Primary_ips_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_protection` Action</returns>
+		public async Task<Primary_ips_idActionsChange_protectionPostReturn> Primary_ips_idActionsChange_protectionPostAsync(int id, Primary_ips_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "primary_ips/"+id+"/actions/change_protection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3213,6 +3399,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Primary_ips_idActionsChange_protectionPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3238,7 +3428,8 @@ namespace MyNS
 		/// Primary_ips_idActionsUnassignPost primary_ips/{id}/actions/unassign
 		/// </summary>
 		/// <param name="id">ID of the Primary IP</param>
-		public async Task Primary_ips_idActionsUnassignPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Primary_ips_idActionsUnassignPostReturn> Primary_ips_idActionsUnassignPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "primary_ips/"+id+"/actions/unassign";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3246,6 +3437,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Primary_ips_idActionsUnassignPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3377,7 +3572,8 @@ namespace MyNS
 		///| `primary_ip_datacenter_mismatch` | The specified Primary IP is in a different datacenter      |
 		///| `primary_ip_version_mismatch`    | The specified Primary IP has the wrong IP Version          |
 		///</param>
-		public async Task ServersPostAsync(ServersPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `server` key in the reply contains a Server object with this structure</returns>
+		public async Task<ServersPostReturn> ServersPostAsync(ServersPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3395,6 +3591,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ServersPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3550,7 +3750,8 @@ namespace MyNS
 		/// Servers_idActionsAdd_to_placement_groupPost servers/{id}/actions/add_to_placement_group
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsAdd_to_placement_groupPostAsync(int id, Servers_idActionsAdd_to_placement_groupPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsAdd_to_placement_groupPostReturn> Servers_idActionsAdd_to_placement_groupPostAsync(int id, Servers_idActionsAdd_to_placement_groupPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/add_to_placement_group";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3568,6 +3769,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsAdd_to_placement_groupPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3584,7 +3789,8 @@ namespace MyNS
 		/// Servers_idActionsAttach_isoPost servers/{id}/actions/attach_iso
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsAttach_isoPostAsync(int id, Servers_idActionsAttach_isoPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsAttach_isoPostReturn> Servers_idActionsAttach_isoPostAsync(int id, Servers_idActionsAttach_isoPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/attach_iso";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3602,6 +3808,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsAttach_isoPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3629,7 +3839,8 @@ namespace MyNS
 		/// Servers_idActionsAttach_to_networkPost servers/{id}/actions/attach_to_network
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsAttach_to_networkPostAsync(int id, Servers_idActionsAttach_to_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsAttach_to_networkPostReturn> Servers_idActionsAttach_to_networkPostAsync(int id, Servers_idActionsAttach_to_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/attach_to_network";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3647,6 +3858,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsAttach_to_networkPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3660,7 +3875,8 @@ namespace MyNS
 		/// Servers_idActionsChange_alias_ipsPost servers/{id}/actions/change_alias_ips
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsChange_alias_ipsPostAsync(int id, Servers_idActionsChange_alias_ipsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsChange_alias_ipsPostReturn> Servers_idActionsChange_alias_ipsPostAsync(int id, Servers_idActionsChange_alias_ipsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/change_alias_ips";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3678,6 +3894,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsChange_alias_ipsPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3695,7 +3915,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
 		/// <param name="requestBody">Select the IP address for which to change the DNS entry by passing `ip`. It can be either IPv4 or IPv6. The target hostname is set by passing `dns_ptr`.</param>
-		public async Task Servers_idActionsChange_dns_ptrPostAsync(int id, Servers_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsChange_dns_ptrPostReturn> Servers_idActionsChange_dns_ptrPostAsync(int id, Servers_idActionsChange_dns_ptrPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/change_dns_ptr";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3713,6 +3934,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsChange_dns_ptrPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3726,7 +3951,8 @@ namespace MyNS
 		/// Servers_idActionsChange_protectionPost servers/{id}/actions/change_protection
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsChange_protectionPostAsync(int id, Servers_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsChange_protectionPostReturn> Servers_idActionsChange_protectionPostAsync(int id, Servers_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/change_protection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3744,6 +3970,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsChange_protectionPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3773,7 +4003,8 @@ namespace MyNS
 		/// Servers_idActionsChange_typePost servers/{id}/actions/change_type
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsChange_typePostAsync(int id, Servers_idActionsChange_typePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsChange_typePostReturn> Servers_idActionsChange_typePostAsync(int id, Servers_idActionsChange_typePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/change_type";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3791,6 +4022,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsChange_typePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3809,7 +4044,11 @@ namespace MyNS
 		/// Servers_idActionsCreate_imagePost servers/{id}/actions/create_image
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsCreate_imagePostAsync(int id, Servers_idActionsCreate_imagePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `image` key in the reply contains an the created Image, which is an object with this structure
+		///
+		///The `action` key in the reply contains an Action object with this structure
+		///</returns>
+		public async Task<Servers_idActionsCreate_imagePostReturn> Servers_idActionsCreate_imagePostAsync(int id, Servers_idActionsCreate_imagePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/create_image";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3827,6 +4066,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsCreate_imagePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3840,7 +4083,8 @@ namespace MyNS
 		/// Servers_idActionsDetach_from_networkPost servers/{id}/actions/detach_from_network
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsDetach_from_networkPostAsync(int id, Servers_idActionsDetach_from_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsDetach_from_networkPostReturn> Servers_idActionsDetach_from_networkPostAsync(int id, Servers_idActionsDetach_from_networkPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/detach_from_network";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3858,6 +4102,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsDetach_from_networkPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3871,7 +4119,8 @@ namespace MyNS
 		/// Servers_idActionsDetach_isoPost servers/{id}/actions/detach_iso
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsDetach_isoPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsDetach_isoPostReturn> Servers_idActionsDetach_isoPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/detach_iso";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3879,6 +4128,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsDetach_isoPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3895,7 +4148,8 @@ namespace MyNS
 		/// Servers_idActionsDisable_backupPost servers/{id}/actions/disable_backup
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsDisable_backupPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsDisable_backupPostReturn> Servers_idActionsDisable_backupPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/disable_backup";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3903,6 +4157,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsDisable_backupPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3921,7 +4179,8 @@ namespace MyNS
 		/// Servers_idActionsDisable_rescuePost servers/{id}/actions/disable_rescue
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsDisable_rescuePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsDisable_rescuePostReturn> Servers_idActionsDisable_rescuePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/disable_rescue";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3929,6 +4188,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsDisable_rescuePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3945,7 +4208,8 @@ namespace MyNS
 		/// Servers_idActionsEnable_backupPost servers/{id}/actions/enable_backup
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsEnable_backupPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsEnable_backupPostReturn> Servers_idActionsEnable_backupPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/enable_backup";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3953,6 +4217,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsEnable_backupPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -3973,7 +4241,11 @@ namespace MyNS
 		/// Servers_idActionsEnable_rescuePost servers/{id}/actions/enable_rescue
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsEnable_rescuePostAsync(int id, Servers_idActionsEnable_rescuePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `root_password` key in the reply contains the root password that can be used to access the booted rescue system.
+		///
+		///The `action` key in the reply contains an Action object with this structure
+		///</returns>
+		public async Task<Servers_idActionsEnable_rescuePostReturn> Servers_idActionsEnable_rescuePostAsync(int id, Servers_idActionsEnable_rescuePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/enable_rescue";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3991,6 +4263,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsEnable_rescuePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4004,7 +4280,8 @@ namespace MyNS
 		/// Servers_idActionsPoweroffPost servers/{id}/actions/poweroff
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsPoweroffPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsPoweroffPostReturn> Servers_idActionsPoweroffPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/poweroff";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4012,6 +4289,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsPoweroffPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4025,7 +4306,8 @@ namespace MyNS
 		/// Servers_idActionsPoweronPost servers/{id}/actions/poweron
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsPoweronPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsPoweronPostReturn> Servers_idActionsPoweronPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/poweron";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4033,6 +4315,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsPoweronPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4046,7 +4332,8 @@ namespace MyNS
 		/// Servers_idActionsRebootPost servers/{id}/actions/reboot
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsRebootPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsRebootPostReturn> Servers_idActionsRebootPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/reboot";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4054,6 +4341,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsRebootPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4073,7 +4364,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
 		/// <param name="requestBody">To select which Image to rebuild from you can either pass an ID or a name as the `image` argument. Passing a name only works for `system` Images since the other Image types do not have a name set.</param>
-		public async Task Servers_idActionsRebuildPostAsync(int id, Servers_idActionsRebuildPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsRebuildPostReturn> Servers_idActionsRebuildPostAsync(int id, Servers_idActionsRebuildPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/rebuild";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4091,6 +4383,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsRebuildPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4105,7 +4401,8 @@ namespace MyNS
 		/// Servers_idActionsRemove_from_placement_groupPost servers/{id}/actions/remove_from_placement_group
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsRemove_from_placement_groupPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsRemove_from_placement_groupPostReturn> Servers_idActionsRemove_from_placement_groupPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/remove_from_placement_group";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4113,6 +4410,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsRemove_from_placement_groupPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4126,7 +4427,8 @@ namespace MyNS
 		/// Servers_idActionsRequest_consolePost servers/{id}/actions/request_console
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsRequest_consolePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsRequest_consolePostReturn> Servers_idActionsRequest_consolePostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/request_console";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4134,6 +4436,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsRequest_consolePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4147,7 +4453,8 @@ namespace MyNS
 		/// Servers_idActionsResetPost servers/{id}/actions/reset
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsResetPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsResetPostReturn> Servers_idActionsResetPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/reset";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4155,6 +4462,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsResetPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4173,7 +4484,11 @@ namespace MyNS
 		/// Servers_idActionsReset_passwordPost servers/{id}/actions/reset_password
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsReset_passwordPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `root_password` key in the reply contains the new root password that will be active if the Action succeeds.
+		///
+		///The `action` key in the reply contains an Action object with this structure:
+		///</returns>
+		public async Task<Servers_idActionsReset_passwordPostReturn> Servers_idActionsReset_passwordPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/reset_password";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4181,6 +4496,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsReset_passwordPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4194,7 +4513,8 @@ namespace MyNS
 		/// Servers_idActionsShutdownPost servers/{id}/actions/shutdown
 		/// </summary>
 		/// <param name="id">ID of the Server</param>
-		public async Task Servers_idActionsShutdownPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key in the reply contains an Action object with this structure</returns>
+		public async Task<Servers_idActionsShutdownPostReturn> Servers_idActionsShutdownPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servers/"+id+"/actions/shutdown";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4202,6 +4522,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Servers_idActionsShutdownPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4338,7 +4662,8 @@ namespace MyNS
 		/// Creates a new SSH key with the given `name` and `public_key`. Once an SSH key is created, it can be used in other calls such as creating Servers.
 		/// Ssh_keysPost ssh_keys
 		/// </summary>
-		public async Task Ssh_keysPostAsync(Ssh_keysPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `ssh_key` key in the reply contains the object that was just created</returns>
+		public async Task<Ssh_keysPostReturn> Ssh_keysPostAsync(Ssh_keysPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ssh_keys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4356,6 +4681,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Ssh_keysPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4511,7 +4840,11 @@ namespace MyNS
 		/// 
 		/// VolumesPost volumes
 		/// </summary>
-		public async Task VolumesPostAsync(VolumesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `volume` key contains the Volume that was just created
+		///
+		///The `action` key contains the Action tracking Volume creation
+		///</returns>
+		public async Task<VolumesPostReturn> VolumesPostAsync(VolumesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "volumes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4529,6 +4862,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<VolumesPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4671,7 +5008,8 @@ namespace MyNS
 		/// Volumes_idActionsAttachPost volumes/{id}/actions/attach
 		/// </summary>
 		/// <param name="id">ID of the Volume</param>
-		public async Task Volumes_idActionsAttachPostAsync(int id, Volumes_idActionsAttachPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `attach_volume` Action</returns>
+		public async Task<Volumes_idActionsAttachPostReturn> Volumes_idActionsAttachPostAsync(int id, Volumes_idActionsAttachPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "volumes/"+id+"/actions/attach";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4689,6 +5027,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Volumes_idActionsAttachPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4702,7 +5044,8 @@ namespace MyNS
 		/// Volumes_idActionsChange_protectionPost volumes/{id}/actions/change_protection
 		/// </summary>
 		/// <param name="id">ID of the Volume</param>
-		public async Task Volumes_idActionsChange_protectionPostAsync(int id, Volumes_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `change_protection` Action</returns>
+		public async Task<Volumes_idActionsChange_protectionPostReturn> Volumes_idActionsChange_protectionPostAsync(int id, Volumes_idActionsChange_protectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "volumes/"+id+"/actions/change_protection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4720,6 +5063,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Volumes_idActionsChange_protectionPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4733,7 +5080,8 @@ namespace MyNS
 		/// Volumes_idActionsDetachPost volumes/{id}/actions/detach
 		/// </summary>
 		/// <param name="id">ID of the Volume</param>
-		public async Task Volumes_idActionsDetachPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `detach_volume` Action</returns>
+		public async Task<Volumes_idActionsDetachPostReturn> Volumes_idActionsDetachPostAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "volumes/"+id+"/actions/detach";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4741,6 +5089,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Volumes_idActionsDetachPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -4754,7 +5106,8 @@ namespace MyNS
 		/// Volumes_idActionsResizePost volumes/{id}/actions/resize
 		/// </summary>
 		/// <param name="id">ID of the Volume</param>
-		public async Task Volumes_idActionsResizePostAsync(int id, Volumes_idActionsResizePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The `action` key contains the `resize_volume` Action</returns>
+		public async Task<Volumes_idActionsResizePostReturn> Volumes_idActionsResizePostAsync(int id, Volumes_idActionsResizePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "volumes/"+id+"/actions/resize";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4772,6 +5125,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Volumes_idActionsResizePostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -5546,6 +5903,276 @@ namespace MyNS
 		public CertificatesGetBySortAndNameAndLabel_selectorAndTypeType Type { get; set; }
 	}
 	
+	public class CertificatesPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public CertificatesPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="certificate")]
+		public CertificatesPostReturnCertificate Certificate { get; set; }
+	}
+	
+	public class CertificatesPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public CertificatesPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public CertificatesPostReturnActionResources[] CertificatesPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class CertificatesPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class CertificatesPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class CertificatesPostReturnCertificate
+	{
+		
+		/// <summary>
+		/// Certificate and chain in PEM format, in order so that each record directly certifies the one preceding
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="certificate")]
+		public string Certificate { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Domains and subdomains covered by the Certificate
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="domain_names")]
+		public string[] Domain_names { get; set; }
+		
+		/// <summary>
+		/// SHA256 fingerprint of the Certificate
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fingerprint")]
+		public string Fingerprint { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Certificate stops being valid (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="not_valid_after")]
+		public string Not_valid_after { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Certificate becomes valid (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="not_valid_before")]
+		public string Not_valid_before { get; set; }
+		
+		/// <summary>
+		/// Current status of a type `managed` Certificate, always *null* for type `uploaded` Certificates
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CertificatesPostReturnCertificateStatus Status { get; set; }
+		
+		/// <summary>
+		/// Type of the Certificate
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public CertificatesGetBySortAndNameAndLabel_selectorAndTypeType Type { get; set; }
+		
+		/// <summary>
+		/// Resources currently using the Certificate
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="used_by")]
+		public CertificatesPostReturnCertificateUsed_by[] CertificatesPostReturnCertificateUsed_by { get; set; }
+	}
+	
+	public class CertificatesPostReturnCertificateStatus
+	{
+		
+		/// <summary>
+		/// If issuance or renewal reports `failed`, this property contains information about what happened
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public CertificatesPostReturnCertificateStatusError Error { get; set; }
+		
+		/// <summary>
+		/// Status of the issuance process of the Certificate
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="issuance")]
+		public CertificatesGetBySortAndNameAndLabel_selectorAndTypeReturnCertificatesStatusIssuance Issuance { get; set; }
+		
+		/// <summary>
+		/// Status of the renewal process of the Certificate.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="renewal")]
+		public CertificatesGetBySortAndNameAndLabel_selectorAndTypeReturnCertificatesStatusRenewal Renewal { get; set; }
+	}
+	
+	public class CertificatesPostReturnCertificateStatusError
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class CertificatesPostReturnCertificateUsed_by
+	{
+		
+		/// <summary>
+		/// ID of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Certificates_idGetReturn
 	{
 		
@@ -6121,6 +6748,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="total_entries")]
 		public System.Nullable<System.Double> Total_entries { get; set; }
+	}
+	
+	public class Certificates_idActionsRetryPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Certificates_idActionsRetryPostReturnAction Action { get; set; }
+	}
+	
+	public class Certificates_idActionsRetryPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Certificates_idActionsRetryPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Certificates_idActionsRetryPostReturnActionResources[] Certificates_idActionsRetryPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Certificates_idActionsRetryPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Certificates_idActionsRetryPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Certificates_idActions_action_idGetReturn
@@ -7017,6 +7763,301 @@ namespace MyNS
 		_out = 1,
 	}
 	
+	public class FirewallsPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="actions")]
+		public FirewallsPostReturnActions[] FirewallsPostReturnActions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="firewall")]
+		public FirewallsPostReturnFirewall Firewall { get; set; }
+	}
+	
+	public class FirewallsPostReturnActions
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public FirewallsPostReturnActionsError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public FirewallsPostReturnActionsResources[] FirewallsPostReturnActionsResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class FirewallsPostReturnActionsError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class FirewallsPostReturnActionsResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class FirewallsPostReturnFirewall
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="applied_to")]
+		public FirewallsPostReturnFirewallApplied_to[] FirewallsPostReturnFirewallApplied_to { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="rules")]
+		public FirewallsPostReturnFirewallRules[] FirewallsPostReturnFirewallRules { get; set; }
+	}
+	
+	public class FirewallsPostReturnFirewallApplied_to
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="applied_to_resources")]
+		public FirewallsPostReturnFirewallApplied_toApplied_to_resources[] FirewallsPostReturnFirewallApplied_toApplied_to_resources { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="label_selector")]
+		public FirewallsPostReturnFirewallApplied_toLabel_selector Label_selector { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="server")]
+		public FirewallsPostReturnFirewallApplied_toServer Server { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public FirewallsGetBySortAndNameAndLabel_selectorReturnFirewallsApplied_toType Type { get; set; }
+	}
+	
+	public class FirewallsPostReturnFirewallApplied_toApplied_to_resources
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="server")]
+		public FirewallsPostReturnFirewallApplied_toApplied_to_resourcesServer Server { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public FirewallsGetBySortAndNameAndLabel_selectorReturnFirewallsApplied_toApplied_to_resourcesType Type { get; set; }
+	}
+	
+	public class FirewallsPostReturnFirewallApplied_toApplied_to_resourcesServer
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+	}
+	
+	public class FirewallsPostReturnFirewallApplied_toLabel_selector
+	{
+		
+		/// <summary>
+		/// Label selector
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="selector")]
+		public string Selector { get; set; }
+	}
+	
+	public class FirewallsPostReturnFirewallApplied_toServer
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+	}
+	
+	public class FirewallsPostReturnFirewallRules
+	{
+		
+		/// <summary>
+		/// Description of the Rule
+		/// Max length: 255
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		[System.ComponentModel.DataAnnotations.MaxLength(255)]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// List of permitted IPv4/IPv6 addresses in CIDR notation. Use `0.0.0.0/0` to allow all IPv4 addresses and `::/0` to allow all IPv6 addresses. You can specify 100 CIDRs at most.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="destination_ips")]
+		public string[] Destination_ips { get; set; }
+		
+		/// <summary>
+		/// Select traffic direction on which rule should be applied. Use `source_ips` for direction `in` and `destination_ips` for direction `out`.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="direction")]
+		public FirewallsPostReturnFirewallRulesDirection Direction { get; set; }
+		
+		/// <summary>
+		/// Port or port range to which traffic will be allowed, only applicable for protocols TCP and UDP. A port range can be specified by separating two ports with a dash, e.g `1024-5000`.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="port")]
+		public string Port { get; set; }
+		
+		/// <summary>
+		/// Type of traffic to allow
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protocol")]
+		public FirewallsGetBySortAndNameAndLabel_selectorReturnFirewallsRulesProtocol Protocol { get; set; }
+		
+		/// <summary>
+		/// List of permitted IPv4/IPv6 addresses in CIDR notation. Use `0.0.0.0/0` to allow all IPv4 addresses and `::/0` to allow all IPv6 addresses. You can specify 100 CIDRs at most.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="source_ips")]
+		public string[] Source_ips { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum FirewallsPostReturnFirewallRulesDirection
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="in")]
+		_in = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="out")]
+		_out = 1,
+	}
+	
 	public class Firewalls_idGetReturn
 	{
 		
@@ -7710,6 +8751,191 @@ namespace MyNS
 		public int Id { get; set; }
 	}
 	
+	public class Firewalls_idActionsApply_to_resourcesPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="actions")]
+		public Firewalls_idActionsApply_to_resourcesPostReturnActions[] Firewalls_idActionsApply_to_resourcesPostReturnActions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public Firewalls_idActionsApply_to_resourcesPostReturnMeta Meta { get; set; }
+	}
+	
+	public class Firewalls_idActionsApply_to_resourcesPostReturnActions
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Firewalls_idActionsApply_to_resourcesPostReturnActionsError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Firewalls_idActionsApply_to_resourcesPostReturnActionsResources[] Firewalls_idActionsApply_to_resourcesPostReturnActionsResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Firewalls_idActionsApply_to_resourcesPostReturnActionsError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Firewalls_idActionsApply_to_resourcesPostReturnActionsResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Firewalls_idActionsApply_to_resourcesPostReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public Firewalls_idActionsApply_to_resourcesPostReturnMetaPagination Pagination { get; set; }
+	}
+	
+	public class Firewalls_idActionsApply_to_resourcesPostReturnMetaPagination
+	{
+		
+		/// <summary>
+		/// ID of the last page available. Can be null if the current page is the last one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="last_page")]
+		public System.Nullable<System.Double> Last_page { get; set; }
+		
+		/// <summary>
+		/// ID of the next page. Can be null if the current page is the last one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="next_page")]
+		public System.Nullable<System.Double> Next_page { get; set; }
+		
+		/// <summary>
+		/// Current page number
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="page")]
+		public double Page { get; set; }
+		
+		/// <summary>
+		/// Maximum number of items shown per page in the response
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="per_page")]
+		public double Per_page { get; set; }
+		
+		/// <summary>
+		/// ID of the previous page. Can be null if the current page is the first one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="previous_page")]
+		public System.Nullable<System.Double> Previous_page { get; set; }
+		
+		/// <summary>
+		/// The total number of entries that exist in the database for this query. Nullable if unknown.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="total_entries")]
+		public System.Nullable<System.Double> Total_entries { get; set; }
+	}
+	
 	public class Firewalls_idActionsRemove_from_resourcesPostPostBody
 	{
 		
@@ -7766,6 +8992,191 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public int Id { get; set; }
+	}
+	
+	public class Firewalls_idActionsRemove_from_resourcesPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="actions")]
+		public Firewalls_idActionsRemove_from_resourcesPostReturnActions[] Firewalls_idActionsRemove_from_resourcesPostReturnActions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public Firewalls_idActionsRemove_from_resourcesPostReturnMeta Meta { get; set; }
+	}
+	
+	public class Firewalls_idActionsRemove_from_resourcesPostReturnActions
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Firewalls_idActionsRemove_from_resourcesPostReturnActionsError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Firewalls_idActionsRemove_from_resourcesPostReturnActionsResources[] Firewalls_idActionsRemove_from_resourcesPostReturnActionsResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Firewalls_idActionsRemove_from_resourcesPostReturnActionsError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Firewalls_idActionsRemove_from_resourcesPostReturnActionsResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Firewalls_idActionsRemove_from_resourcesPostReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public Firewalls_idActionsRemove_from_resourcesPostReturnMetaPagination Pagination { get; set; }
+	}
+	
+	public class Firewalls_idActionsRemove_from_resourcesPostReturnMetaPagination
+	{
+		
+		/// <summary>
+		/// ID of the last page available. Can be null if the current page is the last one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="last_page")]
+		public System.Nullable<System.Double> Last_page { get; set; }
+		
+		/// <summary>
+		/// ID of the next page. Can be null if the current page is the last one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="next_page")]
+		public System.Nullable<System.Double> Next_page { get; set; }
+		
+		/// <summary>
+		/// Current page number
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="page")]
+		public double Page { get; set; }
+		
+		/// <summary>
+		/// Maximum number of items shown per page in the response
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="per_page")]
+		public double Per_page { get; set; }
+		
+		/// <summary>
+		/// ID of the previous page. Can be null if the current page is the first one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="previous_page")]
+		public System.Nullable<System.Double> Previous_page { get; set; }
+		
+		/// <summary>
+		/// The total number of entries that exist in the database for this query. Nullable if unknown.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="total_entries")]
+		public System.Nullable<System.Double> Total_entries { get; set; }
 	}
 	
 	public class Firewalls_idActionsSet_rulesPostPostBody
@@ -7839,6 +9250,191 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="out")]
 		_out = 1,
+	}
+	
+	public class Firewalls_idActionsSet_rulesPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="actions")]
+		public Firewalls_idActionsSet_rulesPostReturnActions[] Firewalls_idActionsSet_rulesPostReturnActions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public Firewalls_idActionsSet_rulesPostReturnMeta Meta { get; set; }
+	}
+	
+	public class Firewalls_idActionsSet_rulesPostReturnActions
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Firewalls_idActionsSet_rulesPostReturnActionsError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Firewalls_idActionsSet_rulesPostReturnActionsResources[] Firewalls_idActionsSet_rulesPostReturnActionsResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Firewalls_idActionsSet_rulesPostReturnActionsError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Firewalls_idActionsSet_rulesPostReturnActionsResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Firewalls_idActionsSet_rulesPostReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public Firewalls_idActionsSet_rulesPostReturnMetaPagination Pagination { get; set; }
+	}
+	
+	public class Firewalls_idActionsSet_rulesPostReturnMetaPagination
+	{
+		
+		/// <summary>
+		/// ID of the last page available. Can be null if the current page is the last one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="last_page")]
+		public System.Nullable<System.Double> Last_page { get; set; }
+		
+		/// <summary>
+		/// ID of the next page. Can be null if the current page is the last one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="next_page")]
+		public System.Nullable<System.Double> Next_page { get; set; }
+		
+		/// <summary>
+		/// Current page number
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="page")]
+		public double Page { get; set; }
+		
+		/// <summary>
+		/// Maximum number of items shown per page in the response
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="per_page")]
+		public double Per_page { get; set; }
+		
+		/// <summary>
+		/// ID of the previous page. Can be null if the current page is the first one.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="previous_page")]
+		public System.Nullable<System.Double> Previous_page { get; set; }
+		
+		/// <summary>
+		/// The total number of entries that exist in the database for this query. Nullable if unknown.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="total_entries")]
+		public System.Nullable<System.Double> Total_entries { get; set; }
 	}
 	
 	public class Firewalls_idActions_action_idGetReturn
@@ -8306,6 +9902,328 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Floating_ipsGetByNameAndLabel_selectorAndSortReturnFloating_ipsType Type { get; set; }
+	}
+	
+	public class Floating_ipsPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Floating_ipsPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="floating_ip")]
+		public Floating_ipsPostReturnFloating_ip Floating_ip { get; set; }
+	}
+	
+	public class Floating_ipsPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Floating_ipsPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Floating_ipsPostReturnActionResources[] Floating_ipsPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Floating_ipsPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Floating_ipsPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Floating_ipsPostReturnFloating_ip
+	{
+		
+		/// <summary>
+		/// Whether the IP is blocked
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="blocked")]
+		public bool Blocked { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Description of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Array of reverse DNS entries
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public Floating_ipsPostReturnFloating_ipDns_ptr[] Floating_ipsPostReturnFloating_ipDns_ptr { get; set; }
+		
+		/// <summary>
+		/// Location the Floating IP was created in. Routing is optimized for this Location.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="home_location")]
+		public Floating_ipsPostReturnFloating_ipHome_location Home_location { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// IP address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public Floating_ipsPostReturnFloating_ipProtection Protection { get; set; }
+		
+		/// <summary>
+		/// ID of the Server the Floating IP is assigned to, null if it is not assigned at all
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="server")]
+		public System.Nullable<System.Int32> Server { get; set; }
+		
+		/// <summary>
+		/// Type of the Floating IP
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Floating_ipsGetByNameAndLabel_selectorAndSortReturnFloating_ipsType Type { get; set; }
+	}
+	
+	public class Floating_ipsPostReturnFloating_ipDns_ptr
+	{
+		
+		/// <summary>
+		/// DNS pointer for the specific IP address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public string Dns_ptr { get; set; }
+		
+		/// <summary>
+		/// Single IPv4 or IPv6 address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class Floating_ipsPostReturnFloating_ipHome_location
+	{
+		
+		/// <summary>
+		/// City the Location is closest to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="city")]
+		public string City { get; set; }
+		
+		/// <summary>
+		/// ISO 3166-1 alpha-2 code of the country the Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="country")]
+		public string Country { get; set; }
+		
+		/// <summary>
+		/// Description of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public double Id { get; set; }
+		
+		/// <summary>
+		/// Latitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="latitude")]
+		public double Latitude { get; set; }
+		
+		/// <summary>
+		/// Longitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="longitude")]
+		public double Longitude { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Name of network zone this Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="network_zone")]
+		public string Network_zone { get; set; }
+	}
+	
+	public class Floating_ipsPostReturnFloating_ipProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Resource from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
 	}
 	
 	public class Floating_ips_idGetReturn
@@ -8941,6 +10859,125 @@ namespace MyNS
 		public int Server { get; set; }
 	}
 	
+	public class Floating_ips_idActionsAssignPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Floating_ips_idActionsAssignPostReturnAction Action { get; set; }
+	}
+	
+	public class Floating_ips_idActionsAssignPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Floating_ips_idActionsAssignPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Floating_ips_idActionsAssignPostReturnActionResources[] Floating_ips_idActionsAssignPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Floating_ips_idActionsAssignPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Floating_ips_idActionsAssignPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Floating_ips_idActionsChange_dns_ptrPostPostBody
 	{
 		
@@ -8961,6 +10998,125 @@ namespace MyNS
 		public string Ip { get; set; }
 	}
 	
+	public class Floating_ips_idActionsChange_dns_ptrPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Floating_ips_idActionsChange_dns_ptrPostReturnAction Action { get; set; }
+	}
+	
+	public class Floating_ips_idActionsChange_dns_ptrPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Floating_ips_idActionsChange_dns_ptrPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Floating_ips_idActionsChange_dns_ptrPostReturnActionResources[] Floating_ips_idActionsChange_dns_ptrPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Floating_ips_idActionsChange_dns_ptrPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Floating_ips_idActionsChange_dns_ptrPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Floating_ips_idActionsChange_protectionPostPostBody
 	{
 		
@@ -8969,6 +11125,244 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="delete")]
 		public System.Nullable<System.Boolean> Delete { get; set; }
+	}
+	
+	public class Floating_ips_idActionsChange_protectionPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Floating_ips_idActionsChange_protectionPostReturnAction Action { get; set; }
+	}
+	
+	public class Floating_ips_idActionsChange_protectionPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Floating_ips_idActionsChange_protectionPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Floating_ips_idActionsChange_protectionPostReturnActionResources[] Floating_ips_idActionsChange_protectionPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Floating_ips_idActionsChange_protectionPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Floating_ips_idActionsChange_protectionPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Floating_ips_idActionsUnassignPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Floating_ips_idActionsUnassignPostReturnAction Action { get; set; }
+	}
+	
+	public class Floating_ips_idActionsUnassignPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Floating_ips_idActionsUnassignPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Floating_ips_idActionsUnassignPostReturnActionResources[] Floating_ips_idActionsUnassignPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Floating_ips_idActionsUnassignPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Floating_ips_idActionsUnassignPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Floating_ips_idActions_action_idGetReturn
@@ -10091,6 +12485,125 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="delete")]
 		public System.Nullable<System.Boolean> Delete { get; set; }
+	}
+	
+	public class Images_idActionsChange_protectionPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Images_idActionsChange_protectionPostReturnAction Action { get; set; }
+	}
+	
+	public class Images_idActionsChange_protectionPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Images_idActionsChange_protectionPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Images_idActionsChange_protectionPostReturnActionResources[] Images_idActionsChange_protectionPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Images_idActionsChange_protectionPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Images_idActionsChange_protectionPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Images_idActions_action_idGetReturn
@@ -12096,6 +14609,876 @@ namespace MyNS
 		public int Id { get; set; }
 	}
 	
+	public class Load_balancersPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancersPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="load_balancer")]
+		public Load_balancersPostReturnLoad_balancer Load_balancer { get; set; }
+	}
+	
+	public class Load_balancersPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancersPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancersPostReturnActionResources[] Load_balancersPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancersPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancersPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancer
+	{
+		
+		/// <summary>
+		/// Algorithm of the Load Balancer
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="algorithm")]
+		public Load_balancersPostReturnLoad_balancerAlgorithm Algorithm { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Free Traffic for the current billing period in bytes
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="included_traffic")]
+		public int Included_traffic { get; set; }
+		
+		/// <summary>
+		/// Inbound Traffic for the current billing period in bytes
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ingoing_traffic")]
+		public System.Nullable<System.Int32> Ingoing_traffic { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="load_balancer_type")]
+		public Load_balancersPostReturnLoad_balancerLoad_balancer_type Load_balancer_type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="location")]
+		public Load_balancersPostReturnLoad_balancerLocation Location { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Outbound Traffic for the current billing period in bytes
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="outgoing_traffic")]
+		public System.Nullable<System.Int32> Outgoing_traffic { get; set; }
+		
+		/// <summary>
+		/// Private networks information
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="private_net")]
+		public Load_balancersPostReturnLoad_balancerPrivate_net[] Load_balancersPostReturnLoad_balancerPrivate_net { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public Load_balancersPostReturnLoad_balancerProtection Protection { get; set; }
+		
+		/// <summary>
+		/// Public network information
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="public_net")]
+		public Load_balancersPostReturnLoad_balancerPublic_net Public_net { get; set; }
+		
+		/// <summary>
+		/// List of services that belong to this Load Balancer
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="services")]
+		public Load_balancersPostReturnLoad_balancerServices[] Load_balancersPostReturnLoad_balancerServices { get; set; }
+		
+		/// <summary>
+		/// List of targets that belong to this Load Balancer
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="targets")]
+		public Load_balancersPostReturnLoad_balancerTargets[] Load_balancersPostReturnLoad_balancerTargets { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerAlgorithm
+	{
+		
+		/// <summary>
+		/// Type of the algorithm
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Load_balancersGetBySortAndNameAndLabel_selectorReturnLoad_balancersAlgorithmType Type { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerLoad_balancer_type
+	{
+		
+		/// <summary>
+		/// Point in time when the Load Balancer type is deprecated (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deprecated")]
+		public string Deprecated { get; set; }
+		
+		/// <summary>
+		/// Description of the Load Balancer type
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Load Balancer type
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public double Id { get; set; }
+		
+		/// <summary>
+		/// Number of SSL Certificates that can be assigned to a single Load Balancer
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="max_assigned_certificates")]
+		public double Max_assigned_certificates { get; set; }
+		
+		/// <summary>
+		/// Number of maximum simultaneous open connections
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="max_connections")]
+		public double Max_connections { get; set; }
+		
+		/// <summary>
+		/// Number of services a Load Balancer of this type can have
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="max_services")]
+		public double Max_services { get; set; }
+		
+		/// <summary>
+		/// Number of targets a single Load Balancer can have
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="max_targets")]
+		public double Max_targets { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Load Balancer type
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Prices in different network zones
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="prices")]
+		public Load_balancersPostReturnLoad_balancerLoad_balancer_typePrices[] Load_balancersPostReturnLoad_balancerLoad_balancer_typePrices { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerLoad_balancer_typePrices
+	{
+		
+		/// <summary>
+		/// Name of the Location the price is for
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="location")]
+		public string Location { get; set; }
+		
+		/// <summary>
+		/// Hourly costs for a Resource in this Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="price_hourly")]
+		public Load_balancersPostReturnLoad_balancerLoad_balancer_typePricesPrice_hourly Price_hourly { get; set; }
+		
+		/// <summary>
+		/// Monthly costs for a Resource in this Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="price_monthly")]
+		public Load_balancersPostReturnLoad_balancerLoad_balancer_typePricesPrice_monthly Price_monthly { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerLoad_balancer_typePricesPrice_hourly
+	{
+		
+		/// <summary>
+		/// Price with VAT added
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="gross")]
+		public string Gross { get; set; }
+		
+		/// <summary>
+		/// Price without VAT
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="net")]
+		public string Net { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerLoad_balancer_typePricesPrice_monthly
+	{
+		
+		/// <summary>
+		/// Price with VAT added
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="gross")]
+		public string Gross { get; set; }
+		
+		/// <summary>
+		/// Price without VAT
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="net")]
+		public string Net { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerLocation
+	{
+		
+		/// <summary>
+		/// City the Location is closest to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="city")]
+		public string City { get; set; }
+		
+		/// <summary>
+		/// ISO 3166-1 alpha-2 code of the country the Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="country")]
+		public string Country { get; set; }
+		
+		/// <summary>
+		/// Description of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public double Id { get; set; }
+		
+		/// <summary>
+		/// Latitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="latitude")]
+		public double Latitude { get; set; }
+		
+		/// <summary>
+		/// Longitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="longitude")]
+		public double Longitude { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Name of network zone this Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="network_zone")]
+		public string Network_zone { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerPrivate_net
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="network")]
+		public System.Nullable<System.Int32> Network { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Resource from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerPublic_net
+	{
+		
+		/// <summary>
+		/// Public Interface enabled or not
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public bool Enabled { get; set; }
+		
+		/// <summary>
+		/// IP address (v4)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ipv4")]
+		public Load_balancersPostReturnLoad_balancerPublic_netIpv4 Ipv4 { get; set; }
+		
+		/// <summary>
+		/// IP address (v6)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ipv6")]
+		public Load_balancersPostReturnLoad_balancerPublic_netIpv6 Ipv6 { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerPublic_netIpv4
+	{
+		
+		/// <summary>
+		/// Reverse DNS PTR entry for the IPv4 address of this Load Balancer
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public string Dns_ptr { get; set; }
+		
+		/// <summary>
+		/// IP address (v4) of this Load Balancer
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerPublic_netIpv6
+	{
+		
+		/// <summary>
+		/// Reverse DNS PTR entry for the IPv6 address of this Load Balancer
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public string Dns_ptr { get; set; }
+		
+		/// <summary>
+		/// IP address (v6) of this Load Balancer
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerServices
+	{
+		
+		/// <summary>
+		/// Port the Load Balancer will balance to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="destination_port")]
+		public int Destination_port { get; set; }
+		
+		/// <summary>
+		/// Service health check
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="health_check")]
+		public Load_balancersPostReturnLoad_balancerServicesHealth_check Health_check { get; set; }
+		
+		/// <summary>
+		/// Configuration option for protocols http and https
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="http")]
+		public Load_balancersPostReturnLoad_balancerServicesHttp Http { get; set; }
+		
+		/// <summary>
+		/// Port the Load Balancer listens on
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="listen_port")]
+		public int Listen_port { get; set; }
+		
+		/// <summary>
+		/// Protocol of the Load Balancer
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protocol")]
+		public Load_balancersGetBySortAndNameAndLabel_selectorReturnLoad_balancersServicesProtocol Protocol { get; set; }
+		
+		/// <summary>
+		/// Is Proxyprotocol enabled or not
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="proxyprotocol")]
+		public bool Proxyprotocol { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerServicesHealth_check
+	{
+		
+		/// <summary>
+		/// Additional configuration for protocol http
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="http")]
+		public Load_balancersPostReturnLoad_balancerServicesHealth_checkHttp Http { get; set; }
+		
+		/// <summary>
+		/// Time interval in seconds health checks are performed
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="interval")]
+		public int Interval { get; set; }
+		
+		/// <summary>
+		/// Port the health check will be performed on
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="port")]
+		public int Port { get; set; }
+		
+		/// <summary>
+		/// Type of the health check
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protocol")]
+		public Load_balancersGetBySortAndNameAndLabel_selectorReturnLoad_balancersServicesHealth_checkProtocol Protocol { get; set; }
+		
+		/// <summary>
+		/// Unsuccessful retries needed until a target is considered unhealthy; an unhealthy target needs the same number of successful retries to become healthy again
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="retries")]
+		public int Retries { get; set; }
+		
+		/// <summary>
+		/// Time in seconds after an attempt is considered a timeout
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="timeout")]
+		public int Timeout { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerServicesHealth_checkHttp
+	{
+		
+		/// <summary>
+		/// Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="domain")]
+		public string Domain { get; set; }
+		
+		/// <summary>
+		/// HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="path")]
+		public string Path { get; set; }
+		
+		/// <summary>
+		/// String that must be contained in HTTP response in order to pass the health check
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="response")]
+		public string Response { get; set; }
+		
+		/// <summary>
+		/// List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. The default is to pass the health check for any status code between 2?? and 3??.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status_codes")]
+		public string[] Status_codes { get; set; }
+		
+		/// <summary>
+		/// Use HTTPS for health check
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="tls")]
+		public System.Nullable<System.Boolean> Tls { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerServicesHttp
+	{
+		
+		/// <summary>
+		/// IDs of the Certificates to use for TLS/SSL termination by the Load Balancer; empty for TLS/SSL passthrough or if `protocol` is "http"
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="certificates")]
+		public int[] Certificates { get; set; }
+		
+		/// <summary>
+		/// Lifetime of the cookie used for sticky sessions
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cookie_lifetime")]
+		public System.Nullable<System.Int32> Cookie_lifetime { get; set; }
+		
+		/// <summary>
+		/// Name of the cookie used for sticky sessions
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cookie_name")]
+		public string Cookie_name { get; set; }
+		
+		/// <summary>
+		/// Redirect HTTP requests to HTTPS. Only available if protocol is "https". Default `false`
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="redirect_http")]
+		public System.Nullable<System.Boolean> Redirect_http { get; set; }
+		
+		/// <summary>
+		/// Use sticky sessions. Only available if protocol is "http" or "https". Default `false`
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="sticky_sessions")]
+		public System.Nullable<System.Boolean> Sticky_sessions { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargets
+	{
+		
+		/// <summary>
+		/// List of health statuses of the services on this target. Only present for target types "server" and "ip".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="health_status")]
+		public Load_balancersPostReturnLoad_balancerTargetsHealth_status[] Load_balancersPostReturnLoad_balancerTargetsHealth_status { get; set; }
+		
+		/// <summary>
+		/// IP targets where the traffic should be routed to. It is only possible to use the (Public or vSwitch) IPs of Hetzner Online Root Servers belonging to the project owner. IPs belonging to other users are blocked. Additionally IPs belonging to services provided by Hetzner Cloud (Servers, Load Balancers, ...) are blocked as well. Only present for target type "ip".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public Load_balancersPostReturnLoad_balancerTargetsIp Ip { get; set; }
+		
+		/// <summary>
+		/// Label selector used to determine targets. Only present for target type "label_selector".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="label_selector")]
+		public Load_balancersPostReturnLoad_balancerTargetsLabel_selector Label_selector { get; set; }
+		
+		/// <summary>
+		/// Server where the traffic should be routed to. Only present for target type "server".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="server")]
+		public Load_balancersPostReturnLoad_balancerTargetsServer Server { get; set; }
+		
+		/// <summary>
+		/// List of resolved label selector target Servers. Only present for type "label_selector".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="targets")]
+		public Load_balancersPostReturnLoad_balancerTargetsTargets[] Load_balancersPostReturnLoad_balancerTargetsTargets { get; set; }
+		
+		/// <summary>
+		/// Type of the resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Load_balancersGetBySortAndNameAndLabel_selectorReturnLoad_balancersTargetsType Type { get; set; }
+		
+		/// <summary>
+		/// Use the private network IP instead of the public IP. Default value is false. Only present for target types "server" and "label_selector".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="use_private_ip")]
+		public System.Nullable<System.Boolean> Use_private_ip { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargetsHealth_status
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="listen_port")]
+		public System.Nullable<System.Int32> Listen_port { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public Load_balancersGetBySortAndNameAndLabel_selectorReturnLoad_balancersTargetsHealth_statusStatus Status { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargetsIp
+	{
+		
+		/// <summary>
+		/// IP of a server that belongs to the same customer (public IPv4/IPv6) or private IP in a Subnetwork type vswitch.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargetsLabel_selector
+	{
+		
+		/// <summary>
+		/// Label selector
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="selector")]
+		public string Selector { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargetsServer
+	{
+		
+		/// <summary>
+		/// ID of the Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargetsTargets
+	{
+		
+		/// <summary>
+		/// List of health statuses of the services on this target. Only present for target types "server" and "ip".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="health_status")]
+		public Load_balancersPostReturnLoad_balancerTargetsTargetsHealth_status[] Load_balancersPostReturnLoad_balancerTargetsTargetsHealth_status { get; set; }
+		
+		/// <summary>
+		/// Server where the traffic should be routed to. Only present for target type "server".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="server")]
+		public Load_balancersPostReturnLoad_balancerTargetsTargetsServer Server { get; set; }
+		
+		/// <summary>
+		/// Type of the resource. Here always "server".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+		
+		/// <summary>
+		/// Use the private network IP instead of the public IP. Default value is false. Only present for target types "server" and "label_selector".
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="use_private_ip")]
+		public System.Nullable<System.Boolean> Use_private_ip { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargetsTargetsHealth_status
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="listen_port")]
+		public System.Nullable<System.Int32> Listen_port { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public Load_balancersGetBySortAndNameAndLabel_selectorReturnLoad_balancersTargetsHealth_statusStatus Status { get; set; }
+	}
+	
+	public class Load_balancersPostReturnLoad_balancerTargetsTargetsServer
+	{
+		
+		/// <summary>
+		/// ID of the Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+	}
+	
 	public class Load_balancers_idGetReturn
 	{
 		
@@ -14037,6 +17420,125 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Sticky_sessions { get; set; }
 	}
 	
+	public class Load_balancers_idActionsAdd_servicePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsAdd_servicePostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAdd_servicePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsAdd_servicePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsAdd_servicePostReturnActionResources[] Load_balancers_idActionsAdd_servicePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAdd_servicePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAdd_servicePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Load_balancers_idActionsAdd_targetPostPostBody
 	{
 		
@@ -14109,6 +17611,125 @@ namespace MyNS
 		public double Id { get; set; }
 	}
 	
+	public class Load_balancers_idActionsAdd_targetPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsAdd_targetPostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAdd_targetPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsAdd_targetPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsAdd_targetPostReturnActionResources[] Load_balancers_idActionsAdd_targetPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAdd_targetPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAdd_targetPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Load_balancers_idActionsAttach_to_networkPostPostBody
 	{
 		
@@ -14127,6 +17748,125 @@ namespace MyNS
 		public double Network { get; set; }
 	}
 	
+	public class Load_balancers_idActionsAttach_to_networkPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsAttach_to_networkPostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAttach_to_networkPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsAttach_to_networkPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsAttach_to_networkPostReturnActionResources[] Load_balancers_idActionsAttach_to_networkPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAttach_to_networkPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsAttach_to_networkPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Load_balancers_idActionsChange_algorithmPostPostBody
 	{
 		
@@ -14137,6 +17877,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public Load_balancersGetBySortAndNameAndLabel_selectorReturnLoad_balancersAlgorithmType Type { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_algorithmPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsChange_algorithmPostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_algorithmPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsChange_algorithmPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsChange_algorithmPostReturnActionResources[] Load_balancers_idActionsChange_algorithmPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_algorithmPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_algorithmPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Load_balancers_idActionsChange_dns_ptrPostPostBody
@@ -14159,6 +18018,125 @@ namespace MyNS
 		public string Ip { get; set; }
 	}
 	
+	public class Load_balancers_idActionsChange_dns_ptrPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsChange_dns_ptrPostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_dns_ptrPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsChange_dns_ptrPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsChange_dns_ptrPostReturnActionResources[] Load_balancers_idActionsChange_dns_ptrPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_dns_ptrPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_dns_ptrPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Load_balancers_idActionsChange_protectionPostPostBody
 	{
 		
@@ -14167,6 +18145,125 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="delete")]
 		public System.Nullable<System.Boolean> Delete { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_protectionPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsChange_protectionPostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_protectionPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsChange_protectionPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsChange_protectionPostReturnActionResources[] Load_balancers_idActionsChange_protectionPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_protectionPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_protectionPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Load_balancers_idActionsChange_typePostPostBody
@@ -14181,6 +18278,125 @@ namespace MyNS
 		public string Load_balancer_type { get; set; }
 	}
 	
+	public class Load_balancers_idActionsChange_typePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsChange_typePostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_typePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsChange_typePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsChange_typePostReturnActionResources[] Load_balancers_idActionsChange_typePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_typePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsChange_typePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Load_balancers_idActionsDelete_servicePostPostBody
 	{
 		
@@ -14193,6 +18409,125 @@ namespace MyNS
 		public double Listen_port { get; set; }
 	}
 	
+	public class Load_balancers_idActionsDelete_servicePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsDelete_servicePostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDelete_servicePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsDelete_servicePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsDelete_servicePostReturnActionResources[] Load_balancers_idActionsDelete_servicePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDelete_servicePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDelete_servicePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Load_balancers_idActionsDetach_from_networkPostPostBody
 	{
 		
@@ -14203,6 +18538,363 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="network")]
 		public double Network { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDetach_from_networkPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsDetach_from_networkPostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDetach_from_networkPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsDetach_from_networkPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsDetach_from_networkPostReturnActionResources[] Load_balancers_idActionsDetach_from_networkPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDetach_from_networkPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDetach_from_networkPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDisable_public_interfacePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsDisable_public_interfacePostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDisable_public_interfacePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsDisable_public_interfacePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsDisable_public_interfacePostReturnActionResources[] Load_balancers_idActionsDisable_public_interfacePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDisable_public_interfacePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsDisable_public_interfacePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Load_balancers_idActionsEnable_public_interfacePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsEnable_public_interfacePostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsEnable_public_interfacePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsEnable_public_interfacePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsEnable_public_interfacePostReturnActionResources[] Load_balancers_idActionsEnable_public_interfacePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsEnable_public_interfacePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsEnable_public_interfacePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Load_balancers_idActionsRemove_targetPostPostBody
@@ -14269,6 +18961,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public double Id { get; set; }
+	}
+	
+	public class Load_balancers_idActionsRemove_targetPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsRemove_targetPostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsRemove_targetPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsRemove_targetPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsRemove_targetPostReturnActionResources[] Load_balancers_idActionsRemove_targetPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsRemove_targetPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsRemove_targetPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Load_balancers_idActionsUpdate_servicePostPostBody
@@ -14441,6 +19252,125 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sticky_sessions")]
 		public System.Nullable<System.Boolean> Sticky_sessions { get; set; }
+	}
+	
+	public class Load_balancers_idActionsUpdate_servicePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Load_balancers_idActionsUpdate_servicePostReturnAction Action { get; set; }
+	}
+	
+	public class Load_balancers_idActionsUpdate_servicePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Load_balancers_idActionsUpdate_servicePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Load_balancers_idActionsUpdate_servicePostReturnActionResources[] Load_balancers_idActionsUpdate_servicePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Load_balancers_idActionsUpdate_servicePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Load_balancers_idActionsUpdate_servicePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Load_balancers_idActions_action_idGetReturn
@@ -15136,6 +20066,161 @@ namespace MyNS
 		public System.Nullable<System.Int32> Vswitch_id { get; set; }
 	}
 	
+	public class NetworksPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="network")]
+		public NetworksPostReturnNetwork Network { get; set; }
+	}
+	
+	public class NetworksPostReturnNetwork
+	{
+		
+		/// <summary>
+		/// Point in time when the Network was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// ID of the Network
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// IPv4 prefix of the whole Network
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip_range")]
+		public string Ip_range { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public string Labels { get; set; }
+		
+		/// <summary>
+		/// Array of IDs of Load Balancers attached to this Network
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="load_balancers")]
+		public int[] Load_balancers { get; set; }
+		
+		/// <summary>
+		/// Name of the Network
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Network
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public NetworksPostReturnNetworkProtection Protection { get; set; }
+		
+		/// <summary>
+		/// Array of routes set in this Network
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="routes")]
+		public NetworksPostReturnNetworkRoutes[] NetworksPostReturnNetworkRoutes { get; set; }
+		
+		/// <summary>
+		/// Array of IDs of Servers attached to this Network
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="servers")]
+		public int[] Servers { get; set; }
+		
+		/// <summary>
+		/// Array subnets allocated in this Network
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="subnets")]
+		public NetworksPostReturnNetworkSubnets[] NetworksPostReturnNetworkSubnets { get; set; }
+	}
+	
+	public class NetworksPostReturnNetworkProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Network from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
+	}
+	
+	public class NetworksPostReturnNetworkRoutes
+	{
+		
+		/// <summary>
+		/// Destination network or host of this route. Must not overlap with an existing ip_range in any subnets or with any destinations in other routes or with the first IP of the networks ip_range or with 172.31.1.1. Must be one of the private IPv4 ranges of RFC1918.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="destination")]
+		public string Destination { get; set; }
+		
+		/// <summary>
+		/// Gateway for the route. Cannot be the first IP of the networks ip_range and also cannot be 172.31.1.1 as this IP is being used as a gateway for the public network interface of Servers.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="gateway")]
+		public string Gateway { get; set; }
+	}
+	
+	public class NetworksPostReturnNetworkSubnets
+	{
+		
+		/// <summary>
+		/// Gateway for Servers attached to this subnet. For subnets of type Server this is always the first IP of the network IP range.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="gateway")]
+		public string Gateway { get; set; }
+		
+		/// <summary>
+		/// Range to allocate IPs from. Must be a Subnet of the ip_range of the parent network object and must not overlap with any other subnets or with any destinations in routes. Minimum Network size is /30. We suggest that you pick a bigger Network with a /24 netmask.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ip_range")]
+		public string Ip_range { get; set; }
+		
+		/// <summary>
+		/// Name of Network zone. The Location object contains the `network_zone` property each Location belongs to.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="network_zone")]
+		public string Network_zone { get; set; }
+		
+		/// <summary>
+		/// Type of Subnetwork
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public NetworksGetByNameAndLabel_selectorReturnNetworksSubnetsType Type { get; set; }
+	}
+	
 	public class Networks_idGetReturn
 	{
 		
@@ -15732,6 +20817,125 @@ namespace MyNS
 		public string Gateway { get; set; }
 	}
 	
+	public class Networks_idActionsAdd_routePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Networks_idActionsAdd_routePostReturnAction Action { get; set; }
+	}
+	
+	public class Networks_idActionsAdd_routePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Networks_idActionsAdd_routePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Networks_idActionsAdd_routePostReturnActionResources[] Networks_idActionsAdd_routePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Networks_idActionsAdd_routePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Networks_idActionsAdd_routePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Networks_idActionsAdd_subnetPostPostBody
 	{
 		
@@ -15764,6 +20968,125 @@ namespace MyNS
 		public System.Nullable<System.Int32> Vswitch_id { get; set; }
 	}
 	
+	public class Networks_idActionsAdd_subnetPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Networks_idActionsAdd_subnetPostReturnAction Action { get; set; }
+	}
+	
+	public class Networks_idActionsAdd_subnetPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Networks_idActionsAdd_subnetPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Networks_idActionsAdd_subnetPostReturnActionResources[] Networks_idActionsAdd_subnetPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Networks_idActionsAdd_subnetPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Networks_idActionsAdd_subnetPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Networks_idActionsChange_ip_rangePostPostBody
 	{
 		
@@ -15776,6 +21099,125 @@ namespace MyNS
 		public string Ip_range { get; set; }
 	}
 	
+	public class Networks_idActionsChange_ip_rangePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Networks_idActionsChange_ip_rangePostReturnAction Action { get; set; }
+	}
+	
+	public class Networks_idActionsChange_ip_rangePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Networks_idActionsChange_ip_rangePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Networks_idActionsChange_ip_rangePostReturnActionResources[] Networks_idActionsChange_ip_rangePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Networks_idActionsChange_ip_rangePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Networks_idActionsChange_ip_rangePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Networks_idActionsChange_protectionPostPostBody
 	{
 		
@@ -15784,6 +21226,125 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="delete")]
 		public System.Nullable<System.Boolean> Delete { get; set; }
+	}
+	
+	public class Networks_idActionsChange_protectionPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Networks_idActionsChange_protectionPostReturnAction Action { get; set; }
+	}
+	
+	public class Networks_idActionsChange_protectionPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Networks_idActionsChange_protectionPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Networks_idActionsChange_protectionPostReturnActionResources[] Networks_idActionsChange_protectionPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Networks_idActionsChange_protectionPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Networks_idActionsChange_protectionPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Networks_idActionsDelete_routePostPostBody
@@ -15806,6 +21367,125 @@ namespace MyNS
 		public string Gateway { get; set; }
 	}
 	
+	public class Networks_idActionsDelete_routePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Networks_idActionsDelete_routePostReturnAction Action { get; set; }
+	}
+	
+	public class Networks_idActionsDelete_routePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Networks_idActionsDelete_routePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Networks_idActionsDelete_routePostReturnActionResources[] Networks_idActionsDelete_routePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Networks_idActionsDelete_routePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Networks_idActionsDelete_routePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Networks_idActionsDelete_subnetPostPostBody
 	{
 		
@@ -15816,6 +21496,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="ip_range")]
 		public string Ip_range { get; set; }
+	}
+	
+	public class Networks_idActionsDelete_subnetPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Networks_idActionsDelete_subnetPostReturnAction Action { get; set; }
+	}
+	
+	public class Networks_idActionsDelete_subnetPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Networks_idActionsDelete_subnetPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Networks_idActionsDelete_subnetPostReturnActionResources[] Networks_idActionsDelete_subnetPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Networks_idActionsDelete_subnetPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Networks_idActionsDelete_subnetPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Networks_idActions_action_idGetReturn
@@ -16123,6 +21922,180 @@ namespace MyNS
 		
 		/// <summary>
 		/// Define the Placement Group Type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Placement_groupsGetBySortAndNameAndLabel_selectorAndTypeType Type { get; set; }
+	}
+	
+	public class Placement_groupsPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Placement_groupsPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="placement_group")]
+		public Placement_groupsPostReturnPlacement_group Placement_group { get; set; }
+	}
+	
+	public class Placement_groupsPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Placement_groupsPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Placement_groupsPostReturnActionResources[] Placement_groupsPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Placement_groupsPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Placement_groupsPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Placement_groupsPostReturnPlacement_group
+	{
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Array of IDs of Servers that are part of this Placement Group
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="servers")]
+		public int[] Servers { get; set; }
+		
+		/// <summary>
+		/// Type of the Placement Group
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
@@ -17280,6 +23253,407 @@ namespace MyNS
 		public Floating_ipsGetByNameAndLabel_selectorAndSortReturnFloating_ipsType Type { get; set; }
 	}
 	
+	public class Primary_ipsPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Primary_ipsPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="primary_ip")]
+		public Primary_ipsPostReturnPrimary_ip Primary_ip { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Primary_ipsPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Primary_ipsPostReturnActionResources[] Primary_ipsPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnPrimary_ip
+	{
+		
+		/// <summary>
+		/// ID of the resource the Primary IP is assigned to, null if it is not assigned at all
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="assignee_id")]
+		public System.Nullable<System.Int32> Assignee_id { get; set; }
+		
+		/// <summary>
+		/// Resource type the Primary IP can be assigned to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="assignee_type")]
+		public FirewallsGetBySortAndNameAndLabel_selectorReturnFirewallsApplied_toApplied_to_resourcesType Assignee_type { get; set; }
+		
+		/// <summary>
+		/// Delete this Primary IP when the resource it is assigned to is deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="auto_delete")]
+		public bool Auto_delete { get; set; }
+		
+		/// <summary>
+		/// Whether the IP is blocked
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="blocked")]
+		public bool Blocked { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Datacenter this Primary IP is located at
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="datacenter")]
+		public Primary_ipsPostReturnPrimary_ipDatacenter Datacenter { get; set; }
+		
+		/// <summary>
+		/// Array of reverse DNS entries
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public Primary_ipsPostReturnPrimary_ipDns_ptr[] Primary_ipsPostReturnPrimary_ipDns_ptr { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// IP address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public Primary_ipsPostReturnPrimary_ipProtection Protection { get; set; }
+		
+		/// <summary>
+		/// Type of the Primary IP
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Floating_ipsGetByNameAndLabel_selectorAndSortReturnFloating_ipsType Type { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnPrimary_ipDatacenter
+	{
+		
+		/// <summary>
+		/// Description of the Datacenter
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="location")]
+		public Primary_ipsPostReturnPrimary_ipDatacenterLocation Location { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Datacenter
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The Server types the Datacenter can handle
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="server_types")]
+		public Primary_ipsPostReturnPrimary_ipDatacenterServer_types Server_types { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnPrimary_ipDatacenterLocation
+	{
+		
+		/// <summary>
+		/// City the Location is closest to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="city")]
+		public string City { get; set; }
+		
+		/// <summary>
+		/// ISO 3166-1 alpha-2 code of the country the Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="country")]
+		public string Country { get; set; }
+		
+		/// <summary>
+		/// Description of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public double Id { get; set; }
+		
+		/// <summary>
+		/// Latitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="latitude")]
+		public double Latitude { get; set; }
+		
+		/// <summary>
+		/// Longitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="longitude")]
+		public double Longitude { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Name of network zone this Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="network_zone")]
+		public string Network_zone { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnPrimary_ipDatacenterServer_types
+	{
+		
+		/// <summary>
+		/// IDs of Server types that are supported and for which the Datacenter has enough resources left
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="available")]
+		public double[] Available { get; set; }
+		
+		/// <summary>
+		/// IDs of Server types that are supported and for which the Datacenter has enough resources left
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="available_for_migration")]
+		public double[] Available_for_migration { get; set; }
+		
+		/// <summary>
+		/// IDs of Server types that are supported in the Datacenter
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="supported")]
+		public double[] Supported { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnPrimary_ipDns_ptr
+	{
+		
+		/// <summary>
+		/// DNS pointer for the specific IP address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public string Dns_ptr { get; set; }
+		
+		/// <summary>
+		/// Single IPv4 or IPv6 address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class Primary_ipsPostReturnPrimary_ipProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Resource from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
+	}
+	
 	public class Primary_ips_idGetReturn
 	{
 		
@@ -17902,6 +24276,125 @@ namespace MyNS
 		public FirewallsGetBySortAndNameAndLabel_selectorReturnFirewallsApplied_toApplied_to_resourcesType Assignee_type { get; set; }
 	}
 	
+	public class Primary_ips_idActionsAssignPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Primary_ips_idActionsAssignPostReturnAction Action { get; set; }
+	}
+	
+	public class Primary_ips_idActionsAssignPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Primary_ips_idActionsAssignPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Primary_ips_idActionsAssignPostReturnActionResources[] Primary_ips_idActionsAssignPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Primary_ips_idActionsAssignPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Primary_ips_idActionsAssignPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Primary_ips_idActionsChange_dns_ptrPostPostBody
 	{
 		
@@ -17922,6 +24415,125 @@ namespace MyNS
 		public string Ip { get; set; }
 	}
 	
+	public class Primary_ips_idActionsChange_dns_ptrPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Primary_ips_idActionsChange_dns_ptrPostReturnAction Action { get; set; }
+	}
+	
+	public class Primary_ips_idActionsChange_dns_ptrPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Primary_ips_idActionsChange_dns_ptrPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Primary_ips_idActionsChange_dns_ptrPostReturnActionResources[] Primary_ips_idActionsChange_dns_ptrPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Primary_ips_idActionsChange_dns_ptrPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Primary_ips_idActionsChange_dns_ptrPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Primary_ips_idActionsChange_protectionPostPostBody
 	{
 		
@@ -17930,6 +24542,244 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="delete")]
 		public System.Nullable<System.Boolean> Delete { get; set; }
+	}
+	
+	public class Primary_ips_idActionsChange_protectionPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Primary_ips_idActionsChange_protectionPostReturnAction Action { get; set; }
+	}
+	
+	public class Primary_ips_idActionsChange_protectionPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Primary_ips_idActionsChange_protectionPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Primary_ips_idActionsChange_protectionPostReturnActionResources[] Primary_ips_idActionsChange_protectionPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Primary_ips_idActionsChange_protectionPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Primary_ips_idActionsChange_protectionPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Primary_ips_idActionsUnassignPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Primary_ips_idActionsUnassignPostReturnAction Action { get; set; }
+	}
+	
+	public class Primary_ips_idActionsUnassignPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Primary_ips_idActionsUnassignPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Primary_ips_idActionsUnassignPostReturnActionResources[] Primary_ips_idActionsUnassignPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Primary_ips_idActionsUnassignPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Primary_ips_idActionsUnassignPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Server_typesGetByNameReturn
@@ -19554,6 +26404,1187 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ipv6")]
 		public System.Nullable<System.Int32> Ipv6 { get; set; }
+	}
+	
+	public class ServersPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public ServersPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="next_actions")]
+		public ServersPostReturnNext_actions[] ServersPostReturnNext_actions { get; set; }
+		
+		/// <summary>
+		/// Root password when no SSH keys have been specified
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="root_password")]
+		public string Root_password { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="server")]
+		public ServersPostReturnServer Server { get; set; }
+	}
+	
+	public class ServersPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public ServersPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public ServersPostReturnActionResources[] ServersPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class ServersPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class ServersPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class ServersPostReturnNext_actions
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public ServersPostReturnNext_actionsError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public ServersPostReturnNext_actionsResources[] ServersPostReturnNext_actionsResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class ServersPostReturnNext_actionsError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class ServersPostReturnNext_actionsResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class ServersPostReturnServer
+	{
+		
+		/// <summary>
+		/// Time window (UTC) in which the backup will run, or null if the backups are not enabled
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="backup_window")]
+		public string Backup_window { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Datacenter this Resource is located at
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="datacenter")]
+		public ServersPostReturnServerDatacenter Datacenter { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="image")]
+		public ServersPostReturnServerImage Image { get; set; }
+		
+		/// <summary>
+		/// Free Traffic for the current billing period in bytes
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="included_traffic")]
+		public System.Nullable<System.Double> Included_traffic { get; set; }
+		
+		/// <summary>
+		/// Inbound Traffic for the current billing period in bytes
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ingoing_traffic")]
+		public System.Nullable<System.Double> Ingoing_traffic { get; set; }
+		
+		/// <summary>
+		/// ISO Image that is attached to this Server. Null if no ISO is attached.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="iso")]
+		public ServersPostReturnServerIso Iso { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="load_balancers")]
+		public int[] Load_balancers { get; set; }
+		
+		/// <summary>
+		/// True if Server has been locked and is not available to user
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="locked")]
+		public bool Locked { get; set; }
+		
+		/// <summary>
+		/// Name of the Server (must be unique per Project and a valid hostname as per RFC 1123)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Outbound Traffic for the current billing period in bytes
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="outgoing_traffic")]
+		public System.Nullable<System.Double> Outgoing_traffic { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="placement_group")]
+		public ServersPostReturnServerPlacement_group Placement_group { get; set; }
+		
+		/// <summary>
+		/// Size of the primary Disk
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="primary_disk_size")]
+		public double Primary_disk_size { get; set; }
+		
+		/// <summary>
+		/// Private networks information
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="private_net")]
+		public ServersPostReturnServerPrivate_net[] ServersPostReturnServerPrivate_net { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public ServersPostReturnServerProtection Protection { get; set; }
+		
+		/// <summary>
+		/// Public network information. The Server's IPv4 address can be found in `public_net->ipv4->ip`
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="public_net")]
+		public ServersPostReturnServerPublic_net Public_net { get; set; }
+		
+		/// <summary>
+		/// True if rescue mode is enabled. Server will then boot into rescue system on next reboot
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="rescue_enabled")]
+		public bool Rescue_enabled { get; set; }
+		
+		/// <summary>
+		/// Type of Server - determines how much ram, disk and cpu a Server has
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="server_type")]
+		public ServersPostReturnServerServer_type Server_type { get; set; }
+		
+		/// <summary>
+		/// Status of the Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ServersGetByNameAndLabel_selectorAndSortAndStatusReturnServersStatus Status { get; set; }
+		
+		/// <summary>
+		/// IDs of Volumes assigned to this Server
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="volumes")]
+		public int[] Volumes { get; set; }
+	}
+	
+	public class ServersPostReturnServerDatacenter
+	{
+		
+		/// <summary>
+		/// Description of the Datacenter
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="location")]
+		public ServersPostReturnServerDatacenterLocation Location { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Datacenter
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The Server types the Datacenter can handle
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="server_types")]
+		public ServersPostReturnServerDatacenterServer_types Server_types { get; set; }
+	}
+	
+	public class ServersPostReturnServerDatacenterLocation
+	{
+		
+		/// <summary>
+		/// City the Location is closest to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="city")]
+		public string City { get; set; }
+		
+		/// <summary>
+		/// ISO 3166-1 alpha-2 code of the country the Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="country")]
+		public string Country { get; set; }
+		
+		/// <summary>
+		/// Description of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public double Id { get; set; }
+		
+		/// <summary>
+		/// Latitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="latitude")]
+		public double Latitude { get; set; }
+		
+		/// <summary>
+		/// Longitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="longitude")]
+		public double Longitude { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Name of network zone this Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="network_zone")]
+		public string Network_zone { get; set; }
+	}
+	
+	public class ServersPostReturnServerDatacenterServer_types
+	{
+		
+		/// <summary>
+		/// IDs of Server types that are supported and for which the Datacenter has enough resources left
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="available")]
+		public double[] Available { get; set; }
+		
+		/// <summary>
+		/// IDs of Server types that are supported and for which the Datacenter has enough resources left
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="available_for_migration")]
+		public double[] Available_for_migration { get; set; }
+		
+		/// <summary>
+		/// IDs of Server types that are supported in the Datacenter
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="supported")]
+		public double[] Supported { get; set; }
+	}
+	
+	public class ServersPostReturnServerImage
+	{
+		
+		/// <summary>
+		/// ID of Server the Image is bound to. Only set for Images of type `backup`.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="bound_to")]
+		public System.Nullable<System.Int32> Bound_to { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Information about the Server the Image was created from
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created_from")]
+		public ServersPostReturnServerImageCreated_from Created_from { get; set; }
+		
+		/// <summary>
+		/// Point in time where the Image was deleted (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deleted")]
+		public string Deleted { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Image is considered to be deprecated (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deprecated")]
+		public string Deprecated { get; set; }
+		
+		/// <summary>
+		/// Description of the Image
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Size of the disk contained in the Image in GB
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="disk_size")]
+		public double Disk_size { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Size of the Image file in our storage in GB. For snapshot Images this is the value relevant for calculating costs for the Image.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="image_size")]
+		public System.Nullable<System.Double> Image_size { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Image. This value is only set for system Images.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Flavor of operating system contained in the Image
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="os_flavor")]
+		public ImagesGetBySortAndTypeAndStatusAndBound_toAndInclude_deprecatedAndNameAndLabel_selectorAndArchitectureReturnImagesOs_flavor Os_flavor { get; set; }
+		
+		/// <summary>
+		/// Operating system version
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="os_version")]
+		public string Os_version { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public ServersPostReturnServerImageProtection Protection { get; set; }
+		
+		/// <summary>
+		/// Indicates that rapid deploy of the Image is available
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="rapid_deploy")]
+		public System.Nullable<System.Boolean> Rapid_deploy { get; set; }
+		
+		/// <summary>
+		/// Whether the Image can be used or if it's still being created or unavailable
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ImagesGetBySortAndTypeAndStatusAndBound_toAndInclude_deprecatedAndNameAndLabel_selectorAndArchitectureReturnImagesStatus Status { get; set; }
+		
+		/// <summary>
+		/// Type of the Image
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public ImagesGetBySortAndTypeAndStatusAndBound_toAndInclude_deprecatedAndNameAndLabel_selectorAndArchitectureReturnImagesType Type { get; set; }
+	}
+	
+	public class ServersPostReturnServerImageCreated_from
+	{
+		
+		/// <summary>
+		/// ID of the Server the Image was created from
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Server name at the time the Image was created
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class ServersPostReturnServerImageProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Resource from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
+	}
+	
+	public class ServersPostReturnServerIso
+	{
+		
+		/// <summary>
+		/// Type of cpu architecture this iso is compatible with. Null indicates no restriction on the architecture (wildcard).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="architecture")]
+		public System.Nullable<ServersPostReturnServerIsoArchitecture> Architecture { get; set; }
+		
+		/// <summary>
+		/// ISO 8601 timestamp of deprecation, null if ISO is still available. After the deprecation time it will no longer be possible to attach the ISO to Servers.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deprecated")]
+		public string Deprecated { get; set; }
+		
+		/// <summary>
+		/// Description of the ISO
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the ISO. Only set for public ISOs
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Type of the ISO
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public ServersPostReturnServerIsoType Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum ServersPostReturnServerIsoArchitecture
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="x86")]
+		x86 = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="arm")]
+		arm = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum ServersPostReturnServerIsoType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="public")]
+		_public = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="private")]
+		_private = 1,
+	}
+	
+	public class ServersPostReturnServerPlacement_group
+	{
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Array of IDs of Servers that are part of this Placement Group
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="servers")]
+		public int[] Servers { get; set; }
+		
+		/// <summary>
+		/// Type of the Placement Group
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Placement_groupsGetBySortAndNameAndLabel_selectorAndTypeType Type { get; set; }
+	}
+	
+	public class ServersPostReturnServerPrivate_net
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="alias_ips")]
+		public string[] Alias_ips { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="mac_address")]
+		public string Mac_address { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="network")]
+		public System.Nullable<System.Int32> Network { get; set; }
+	}
+	
+	public class ServersPostReturnServerProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Server from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
+		
+		/// <summary>
+		/// If true, prevents the Server from being rebuilt
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="rebuild")]
+		public bool Rebuild { get; set; }
+	}
+	
+	public class ServersPostReturnServerPublic_net
+	{
+		
+		/// <summary>
+		/// Firewalls applied to the public network interface of this Server
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="firewalls")]
+		public ServersPostReturnServerPublic_netFirewalls[] ServersPostReturnServerPublic_netFirewalls { get; set; }
+		
+		/// <summary>
+		/// IDs of Floating IPs assigned to this Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="floating_ips")]
+		public int[] Floating_ips { get; set; }
+		
+		/// <summary>
+		/// IP address (v4) and its reverse DNS entry of this Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ipv4")]
+		public ServersPostReturnServerPublic_netIpv4 Ipv4 { get; set; }
+		
+		/// <summary>
+		/// IPv6 network assigned to this Server and its reverse DNS entry
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ipv6")]
+		public ServersPostReturnServerPublic_netIpv6 Ipv6 { get; set; }
+	}
+	
+	public class ServersPostReturnServerPublic_netFirewalls
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// Status of the Firewall on the Server
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ServersGetByNameAndLabel_selectorAndSortAndStatusReturnServersPublic_netFirewallsStatus Status { get; set; }
+	}
+	
+	public class ServersPostReturnServerPublic_netIpv4
+	{
+		
+		/// <summary>
+		/// If the IP is blocked by our anti abuse dept
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="blocked")]
+		public bool Blocked { get; set; }
+		
+		/// <summary>
+		/// Reverse DNS PTR entry for the IPv4 addresses of this Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public string Dns_ptr { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// IP address (v4) of this Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class ServersPostReturnServerPublic_netIpv6
+	{
+		
+		/// <summary>
+		/// If the IP is blocked by our anti abuse dept
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="blocked")]
+		public bool Blocked { get; set; }
+		
+		/// <summary>
+		/// Reverse DNS PTR entries for the IPv6 addresses of this Server, `null` by default
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public ServersPostReturnServerPublic_netIpv6Dns_ptr[] ServersPostReturnServerPublic_netIpv6Dns_ptr { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// IP address (v6) of this Server
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class ServersPostReturnServerPublic_netIpv6Dns_ptr
+	{
+		
+		/// <summary>
+		/// DNS pointer for the specific IP address
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="dns_ptr")]
+		public string Dns_ptr { get; set; }
+		
+		/// <summary>
+		/// Single IPv6 address of this Server for which the reverse DNS entry has been set up
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ip")]
+		public string Ip { get; set; }
+	}
+	
+	public class ServersPostReturnServerServer_type
+	{
+		
+		/// <summary>
+		/// Number of cpu cores a Server of this type will have
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cores")]
+		public double Cores { get; set; }
+		
+		/// <summary>
+		/// Type of cpu
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cpu_type")]
+		public Server_typesGetByNameReturnServer_typesCpu_type Cpu_type { get; set; }
+		
+		/// <summary>
+		/// True if Server type is deprecated
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deprecated")]
+		public bool Deprecated { get; set; }
+		
+		/// <summary>
+		/// Description of the Server type
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Disk size a Server of this type will have in GB
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="disk")]
+		public double Disk { get; set; }
+		
+		/// <summary>
+		/// ID of the Server type
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Memory a Server of this type will have in GB
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="memory")]
+		public double Memory { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Server type
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Prices in different Locations
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="prices")]
+		public ServersPostReturnServerServer_typePrices[] ServersPostReturnServerServer_typePrices { get; set; }
+		
+		/// <summary>
+		/// Type of Server boot drive. Local has higher speed. Network has better availability.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="storage_type")]
+		public Server_typesGetByNameReturnServer_typesStorage_type Storage_type { get; set; }
+	}
+	
+	public class ServersPostReturnServerServer_typePrices
+	{
+		
+		/// <summary>
+		/// Name of the Location the price is for
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="location")]
+		public string Location { get; set; }
+		
+		/// <summary>
+		/// Hourly costs for a Server type in this Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="price_hourly")]
+		public ServersPostReturnServerServer_typePricesPrice_hourly Price_hourly { get; set; }
+		
+		/// <summary>
+		/// Monthly costs for a Server type in this Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="price_monthly")]
+		public ServersPostReturnServerServer_typePricesPrice_monthly Price_monthly { get; set; }
+	}
+	
+	public class ServersPostReturnServerServer_typePricesPrice_hourly
+	{
+		
+		/// <summary>
+		/// Price with VAT added
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="gross")]
+		public string Gross { get; set; }
+		
+		/// <summary>
+		/// Price without VAT
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="net")]
+		public string Net { get; set; }
+	}
+	
+	public class ServersPostReturnServerServer_typePricesPrice_monthly
+	{
+		
+		/// <summary>
+		/// Price with VAT added
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="gross")]
+		public string Gross { get; set; }
+		
+		/// <summary>
+		/// Price without VAT
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="net")]
+		public string Net { get; set; }
 	}
 	
 	public class Servers_idDeleteReturn
@@ -21820,6 +29851,125 @@ namespace MyNS
 		public int Placement_group { get; set; }
 	}
 	
+	public class Servers_idActionsAdd_to_placement_groupPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsAdd_to_placement_groupPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsAdd_to_placement_groupPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsAdd_to_placement_groupPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsAdd_to_placement_groupPostReturnActionResources[] Servers_idActionsAdd_to_placement_groupPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsAdd_to_placement_groupPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsAdd_to_placement_groupPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Servers_idActionsAttach_isoPostPostBody
 	{
 		
@@ -21830,6 +29980,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="iso")]
 		public string Iso { get; set; }
+	}
+	
+	public class Servers_idActionsAttach_isoPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsAttach_isoPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsAttach_isoPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsAttach_isoPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsAttach_isoPostReturnActionResources[] Servers_idActionsAttach_isoPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsAttach_isoPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsAttach_isoPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Servers_idActionsAttach_to_networkPostPostBody
@@ -21856,6 +30125,125 @@ namespace MyNS
 		public int Network { get; set; }
 	}
 	
+	public class Servers_idActionsAttach_to_networkPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsAttach_to_networkPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsAttach_to_networkPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsAttach_to_networkPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsAttach_to_networkPostReturnActionResources[] Servers_idActionsAttach_to_networkPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsAttach_to_networkPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsAttach_to_networkPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Servers_idActionsChange_alias_ipsPostPostBody
 	{
 		
@@ -21874,6 +30262,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="network")]
 		public int Network { get; set; }
+	}
+	
+	public class Servers_idActionsChange_alias_ipsPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsChange_alias_ipsPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsChange_alias_ipsPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsChange_alias_ipsPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsChange_alias_ipsPostReturnActionResources[] Servers_idActionsChange_alias_ipsPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsChange_alias_ipsPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsChange_alias_ipsPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Servers_idActionsChange_dns_ptrPostPostBody
@@ -21896,6 +30403,125 @@ namespace MyNS
 		public string Ip { get; set; }
 	}
 	
+	public class Servers_idActionsChange_dns_ptrPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsChange_dns_ptrPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsChange_dns_ptrPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsChange_dns_ptrPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsChange_dns_ptrPostReturnActionResources[] Servers_idActionsChange_dns_ptrPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsChange_dns_ptrPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsChange_dns_ptrPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Servers_idActionsChange_protectionPostPostBody
 	{
 		
@@ -21910,6 +30536,125 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rebuild")]
 		public System.Nullable<System.Boolean> Rebuild { get; set; }
+	}
+	
+	public class Servers_idActionsChange_protectionPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsChange_protectionPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsChange_protectionPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsChange_protectionPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsChange_protectionPostReturnActionResources[] Servers_idActionsChange_protectionPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsChange_protectionPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsChange_protectionPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Servers_idActionsChange_typePostPostBody
@@ -21930,6 +30675,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="upgrade_disk")]
 		public bool Upgrade_disk { get; set; }
+	}
+	
+	public class Servers_idActionsChange_typePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsChange_typePostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsChange_typePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsChange_typePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsChange_typePostReturnActionResources[] Servers_idActionsChange_typePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsChange_typePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsChange_typePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Servers_idActionsCreate_imagePostPostBody
@@ -21977,6 +30841,294 @@ namespace MyNS
 		backup = 1,
 	}
 	
+	public class Servers_idActionsCreate_imagePostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsCreate_imagePostReturnAction Action { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="image")]
+		public Servers_idActionsCreate_imagePostReturnImage Image { get; set; }
+	}
+	
+	public class Servers_idActionsCreate_imagePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsCreate_imagePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsCreate_imagePostReturnActionResources[] Servers_idActionsCreate_imagePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsCreate_imagePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsCreate_imagePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsCreate_imagePostReturnImage
+	{
+		
+		/// <summary>
+		/// ID of Server the Image is bound to. Only set for Images of type `backup`.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="bound_to")]
+		public System.Nullable<System.Int32> Bound_to { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Information about the Server the Image was created from
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created_from")]
+		public Servers_idActionsCreate_imagePostReturnImageCreated_from Created_from { get; set; }
+		
+		/// <summary>
+		/// Point in time where the Image was deleted (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deleted")]
+		public string Deleted { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Image is considered to be deprecated (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deprecated")]
+		public string Deprecated { get; set; }
+		
+		/// <summary>
+		/// Description of the Image
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Size of the disk contained in the Image in GB
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="disk_size")]
+		public double Disk_size { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Size of the Image file in our storage in GB. For snapshot Images this is the value relevant for calculating costs for the Image.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="image_size")]
+		public System.Nullable<System.Double> Image_size { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Image. This value is only set for system Images.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Flavor of operating system contained in the Image
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="os_flavor")]
+		public ImagesGetBySortAndTypeAndStatusAndBound_toAndInclude_deprecatedAndNameAndLabel_selectorAndArchitectureReturnImagesOs_flavor Os_flavor { get; set; }
+		
+		/// <summary>
+		/// Operating system version
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="os_version")]
+		public string Os_version { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public Servers_idActionsCreate_imagePostReturnImageProtection Protection { get; set; }
+		
+		/// <summary>
+		/// Indicates that rapid deploy of the Image is available
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="rapid_deploy")]
+		public System.Nullable<System.Boolean> Rapid_deploy { get; set; }
+		
+		/// <summary>
+		/// Whether the Image can be used or if it's still being created or unavailable
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ImagesGetBySortAndTypeAndStatusAndBound_toAndInclude_deprecatedAndNameAndLabel_selectorAndArchitectureReturnImagesStatus Status { get; set; }
+		
+		/// <summary>
+		/// Type of the Image
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public ImagesGetBySortAndTypeAndStatusAndBound_toAndInclude_deprecatedAndNameAndLabel_selectorAndArchitectureReturnImagesType Type { get; set; }
+	}
+	
+	public class Servers_idActionsCreate_imagePostReturnImageCreated_from
+	{
+		
+		/// <summary>
+		/// ID of the Server the Image was created from
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Server name at the time the Image was created
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class Servers_idActionsCreate_imagePostReturnImageProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Resource from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
+	}
+	
 	public class Servers_idActionsDetach_from_networkPostPostBody
 	{
 		
@@ -21987,6 +31139,601 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="network")]
 		public int Network { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_from_networkPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsDetach_from_networkPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_from_networkPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsDetach_from_networkPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsDetach_from_networkPostReturnActionResources[] Servers_idActionsDetach_from_networkPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_from_networkPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_from_networkPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_isoPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsDetach_isoPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_isoPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsDetach_isoPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsDetach_isoPostReturnActionResources[] Servers_idActionsDetach_isoPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_isoPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsDetach_isoPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_backupPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsDisable_backupPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_backupPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsDisable_backupPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsDisable_backupPostReturnActionResources[] Servers_idActionsDisable_backupPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_backupPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_backupPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_rescuePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsDisable_rescuePostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_rescuePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsDisable_rescuePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsDisable_rescuePostReturnActionResources[] Servers_idActionsDisable_rescuePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_rescuePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsDisable_rescuePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsEnable_backupPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsEnable_backupPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsEnable_backupPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsEnable_backupPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsEnable_backupPostReturnActionResources[] Servers_idActionsEnable_backupPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsEnable_backupPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsEnable_backupPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Servers_idActionsEnable_rescuePostPostBody
@@ -22018,6 +31765,484 @@ namespace MyNS
 		linux32 = 1,
 	}
 	
+	public class Servers_idActionsEnable_rescuePostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsEnable_rescuePostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Password that will be set for this Server once the Action succeeds
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="root_password")]
+		public string Root_password { get; set; }
+	}
+	
+	public class Servers_idActionsEnable_rescuePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsEnable_rescuePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsEnable_rescuePostReturnActionResources[] Servers_idActionsEnable_rescuePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsEnable_rescuePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsEnable_rescuePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsPoweroffPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsPoweroffPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsPoweroffPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsPoweroffPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsPoweroffPostReturnActionResources[] Servers_idActionsPoweroffPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsPoweroffPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsPoweroffPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsPoweronPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsPoweronPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsPoweronPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsPoweronPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsPoweronPostReturnActionResources[] Servers_idActionsPoweronPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsPoweronPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsPoweronPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsRebootPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsRebootPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsRebootPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsRebootPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsRebootPostReturnActionResources[] Servers_idActionsRebootPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsRebootPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsRebootPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Servers_idActionsRebuildPostPostBody
 	{
 		
@@ -22028,6 +32253,740 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="image")]
 		public string Image { get; set; }
+	}
+	
+	public class Servers_idActionsRebuildPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsRebuildPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// New root password when not using SSH keys
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="root_password")]
+		public string Root_password { get; set; }
+	}
+	
+	public class Servers_idActionsRebuildPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsRebuildPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsRebuildPostReturnActionResources[] Servers_idActionsRebuildPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsRebuildPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsRebuildPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsRemove_from_placement_groupPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsRemove_from_placement_groupPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsRemove_from_placement_groupPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsRemove_from_placement_groupPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsRemove_from_placement_groupPostReturnActionResources[] Servers_idActionsRemove_from_placement_groupPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsRemove_from_placement_groupPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsRemove_from_placement_groupPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsRequest_consolePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsRequest_consolePostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// VNC password to use for this connection (this password only works in combination with a wss_url with valid token)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="password")]
+		public string Password { get; set; }
+		
+		/// <summary>
+		/// URL of websocket proxy to use; this includes a token which is valid for a limited time only
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="wss_url")]
+		public string Wss_url { get; set; }
+	}
+	
+	public class Servers_idActionsRequest_consolePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsRequest_consolePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsRequest_consolePostReturnActionResources[] Servers_idActionsRequest_consolePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsRequest_consolePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsRequest_consolePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsResetPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsResetPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsResetPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsResetPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsResetPostReturnActionResources[] Servers_idActionsResetPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsResetPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsResetPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsReset_passwordPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsReset_passwordPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Password that will be set for this Server once the Action succeeds
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="root_password")]
+		public string Root_password { get; set; }
+	}
+	
+	public class Servers_idActionsReset_passwordPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsReset_passwordPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsReset_passwordPostReturnActionResources[] Servers_idActionsReset_passwordPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsReset_passwordPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsReset_passwordPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Servers_idActionsShutdownPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Servers_idActionsShutdownPostReturnAction Action { get; set; }
+	}
+	
+	public class Servers_idActionsShutdownPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Servers_idActionsShutdownPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Servers_idActionsShutdownPostReturnActionResources[] Servers_idActionsShutdownPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Servers_idActionsShutdownPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Servers_idActionsShutdownPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Servers_idActions_action_idGetReturn
@@ -22383,6 +33342,69 @@ namespace MyNS
 		
 		/// <summary>
 		/// Name of the SSH key
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Public key
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="public_key")]
+		public string Public_key { get; set; }
+	}
+	
+	public class Ssh_keysPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ssh_key")]
+		public Ssh_keysPostReturnSsh_key Ssh_key { get; set; }
+	}
+	
+	public class Ssh_keysPostReturnSsh_key
+	{
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Fingerprint of public key
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fingerprint")]
+		public string Fingerprint { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
@@ -22881,6 +33903,419 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="size")]
 		public int Size { get; set; }
+	}
+	
+	public class VolumesPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public VolumesPostReturnAction Action { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="next_actions")]
+		public VolumesPostReturnNext_actions[] VolumesPostReturnNext_actions { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="volume")]
+		public VolumesPostReturnVolume Volume { get; set; }
+	}
+	
+	public class VolumesPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public VolumesPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public VolumesPostReturnActionResources[] VolumesPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class VolumesPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class VolumesPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class VolumesPostReturnNext_actions
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public VolumesPostReturnNext_actionsError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public VolumesPostReturnNext_actionsResources[] VolumesPostReturnNext_actionsResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class VolumesPostReturnNext_actionsError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class VolumesPostReturnNext_actionsResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class VolumesPostReturnVolume
+	{
+		
+		/// <summary>
+		/// Point in time when the Resource was created (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public string Created { get; set; }
+		
+		/// <summary>
+		/// Filesystem of the Volume if formatted on creation, null if not formatted on creation
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="format")]
+		public string Format { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// User-defined labels (key-value pairs)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="labels")]
+		public System.Collections.Generic.Dictionary<string, string> Labels { get; set; }
+		
+		/// <summary>
+		/// Device path on the file system for the Volume
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="linux_device")]
+		public string Linux_device { get; set; }
+		
+		/// <summary>
+		/// Location of the Volume. Volume can only be attached to Servers in the same Location.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="location")]
+		public VolumesPostReturnVolumeLocation Location { get; set; }
+		
+		/// <summary>
+		/// Name of the Resource. Must be unique per Project.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Protection configuration for the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="protection")]
+		public VolumesPostReturnVolumeProtection Protection { get; set; }
+		
+		/// <summary>
+		/// ID of the Server the Volume is attached to, null if it is not attached at all
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="server")]
+		public System.Nullable<System.Int32> Server { get; set; }
+		
+		/// <summary>
+		/// Size in GB of the Volume
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="size")]
+		public double Size { get; set; }
+		
+		/// <summary>
+		/// Current status of the Volume
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public VolumesGetByStatusAndSortAndNameAndLabel_selectorReturnVolumesStatus Status { get; set; }
+	}
+	
+	public class VolumesPostReturnVolumeLocation
+	{
+		
+		/// <summary>
+		/// City the Location is closest to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="city")]
+		public string City { get; set; }
+		
+		/// <summary>
+		/// ISO 3166-1 alpha-2 code of the country the Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="country")]
+		public string Country { get; set; }
+		
+		/// <summary>
+		/// Description of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// ID of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public double Id { get; set; }
+		
+		/// <summary>
+		/// Latitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="latitude")]
+		public double Latitude { get; set; }
+		
+		/// <summary>
+		/// Longitude of the city closest to the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="longitude")]
+		public double Longitude { get; set; }
+		
+		/// <summary>
+		/// Unique identifier of the Location
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Name of network zone this Location resides in
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="network_zone")]
+		public string Network_zone { get; set; }
+	}
+	
+	public class VolumesPostReturnVolumeProtection
+	{
+		
+		/// <summary>
+		/// If true, prevents the Resource from being deleted
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="delete")]
+		public bool Delete { get; set; }
 	}
 	
 	public class Volumes_idGetReturn
@@ -23535,6 +34970,125 @@ namespace MyNS
 		public int Server { get; set; }
 	}
 	
+	public class Volumes_idActionsAttachPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Volumes_idActionsAttachPostReturnAction Action { get; set; }
+	}
+	
+	public class Volumes_idActionsAttachPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Volumes_idActionsAttachPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Volumes_idActionsAttachPostReturnActionResources[] Volumes_idActionsAttachPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Volumes_idActionsAttachPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Volumes_idActionsAttachPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class Volumes_idActionsChange_protectionPostPostBody
 	{
 		
@@ -23543,6 +35097,244 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="delete")]
 		public System.Nullable<System.Boolean> Delete { get; set; }
+	}
+	
+	public class Volumes_idActionsChange_protectionPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Volumes_idActionsChange_protectionPostReturnAction Action { get; set; }
+	}
+	
+	public class Volumes_idActionsChange_protectionPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Volumes_idActionsChange_protectionPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Volumes_idActionsChange_protectionPostReturnActionResources[] Volumes_idActionsChange_protectionPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Volumes_idActionsChange_protectionPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Volumes_idActionsChange_protectionPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class Volumes_idActionsDetachPostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Volumes_idActionsDetachPostReturnAction Action { get; set; }
+	}
+	
+	public class Volumes_idActionsDetachPostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Volumes_idActionsDetachPostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Volumes_idActionsDetachPostReturnActionResources[] Volumes_idActionsDetachPostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Volumes_idActionsDetachPostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Volumes_idActionsDetachPostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Volumes_idActionsResizePostPostBody
@@ -23555,6 +35347,125 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="size")]
 		public double Size { get; set; }
+	}
+	
+	public class Volumes_idActionsResizePostReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public Volumes_idActionsResizePostReturnAction Action { get; set; }
+	}
+	
+	public class Volumes_idActionsResizePostReturnAction
+	{
+		
+		/// <summary>
+		/// Command executed in the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="command")]
+		public string Command { get; set; }
+		
+		/// <summary>
+		/// Error message for the Action if error occurred, otherwise null
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Volumes_idActionsResizePostReturnActionError Error { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was finished (in ISO-8601 format). Only set if the Action is finished otherwise null.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="finished")]
+		public string Finished { get; set; }
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Progress of Action in percent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="progress")]
+		public double Progress { get; set; }
+		
+		/// <summary>
+		/// Resources the Action relates to
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resources")]
+		public Volumes_idActionsResizePostReturnActionResources[] Volumes_idActionsResizePostReturnActionResources { get; set; }
+		
+		/// <summary>
+		/// Point in time when the Action was started (in ISO-8601 format)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="started")]
+		public string Started { get; set; }
+		
+		/// <summary>
+		/// Status of the Action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public ActionsGetByIdAndSortAndStatusReturnActionsStatus Status { get; set; }
+	}
+	
+	public class Volumes_idActionsResizePostReturnActionError
+	{
+		
+		/// <summary>
+		/// Fixed machine readable code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Humanized error message
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Volumes_idActionsResizePostReturnActionResources
+	{
+		
+		/// <summary>
+		/// ID of the Resource
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Type of resource referenced
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class Volumes_idActions_action_idGetReturn

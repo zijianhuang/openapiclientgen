@@ -1428,7 +1428,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 64
 		// </param>
-		public async Task CreateProfilingGroupAsync(string clientToken, CreateProfilingGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateProfilingGroupResponse> CreateProfilingGroupAsync(string clientToken, CreateProfilingGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "profilingGroups#clientToken?clientToken=" + (clientToken==null? "" : System.Uri.EscapeDataString(clientToken));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1443,6 +1444,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateProfilingGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

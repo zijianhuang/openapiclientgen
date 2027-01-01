@@ -578,7 +578,8 @@ namespace MyNS
 		/// Merge generated PDFs together
 		/// CombineSubmissions combined_submissions
 		/// </summary>
-		public async Task CombineSubmissionsAsync(CombineSubmissionsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>combined submission created</returns>
+		public async Task<CombineSubmissionsReturn> CombineSubmissionsAsync(CombineSubmissionsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "combined_submissions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -593,6 +594,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CombineSubmissionsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -658,7 +661,8 @@ namespace MyNS
 		/// Merge submission PDFs, template PDFs, or custom files
 		/// CombinePdfs combined_submissions?v=2
 		/// </summary>
-		public async Task CombinePdfsAsync(CombinePdfsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>combined submission created</returns>
+		public async Task<CombinePdfsReturn> CombinePdfsAsync(CombinePdfsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "combined_submissions?v=2";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -673,6 +677,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CombinePdfsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -684,7 +690,8 @@ namespace MyNS
 		/// Create a new custom file from a cached presign upload
 		/// CreateCustomFileFromUpload custom_files
 		/// </summary>
-		public async Task CreateCustomFileFromUploadAsync(CreateCustomFileFromUploadPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>returns the custom file</returns>
+		public async Task<CreateCustomFileFromUploadReturn> CreateCustomFileFromUploadAsync(CreateCustomFileFromUploadPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "custom_files";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -699,6 +706,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCustomFileFromUploadReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -766,7 +775,8 @@ namespace MyNS
 		/// Creates a new data request token for form authentication
 		/// CreateDataRequestToken data_requests/{data_request_id}/tokens
 		/// </summary>
-		public async Task CreateDataRequestTokenAsync(string data_request_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>token created</returns>
+		public async Task<CreateDataRequestTokenReturn> CreateDataRequestTokenAsync(string data_request_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data_requests/"+ (data_request_id==null? "" : System.Uri.EscapeDataString(data_request_id))+"/tokens";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -774,6 +784,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDataRequestTokenReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1295,7 +1307,8 @@ namespace MyNS
 		/// Generates a new PDF
 		/// GeneratePDF templates/{template_id}/submissions
 		/// </summary>
-		public async Task GeneratePDFAsync(string template_id, GeneratePDFPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>submission created</returns>
+		public async Task<GeneratePDFReturn> GeneratePDFAsync(string template_id, GeneratePDFPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates/"+ (template_id==null? "" : System.Uri.EscapeDataString(template_id))+"/submissions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1310,6 +1323,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GeneratePDFReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1321,7 +1336,8 @@ namespace MyNS
 		/// Generates multiple PDFs
 		/// BatchGeneratePdfV1 templates/{template_id}/submissions/batch
 		/// </summary>
-		public async Task BatchGeneratePdfV1Async(string template_id, string[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>submissions created</returns>
+		public async Task<BatchGeneratePdfV1Return[]> BatchGeneratePdfV1Async(string template_id, string[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates/"+ (template_id==null? "" : System.Uri.EscapeDataString(template_id))+"/submissions/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1336,6 +1352,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchGeneratePdfV1Return[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1374,7 +1392,8 @@ namespace MyNS
 		/// Create a new PDF template from a cached presign upload
 		/// CreatePDFTemplateFromUpload templates?desc=cached_upload
 		/// </summary>
-		public async Task CreatePDFTemplateFromUploadAsync(CreatePDFTemplateFromUploadPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>returns a pending template</returns>
+		public async Task<CreatePDFTemplateFromUploadReturn> CreatePDFTemplateFromUploadAsync(CreatePDFTemplateFromUploadPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates?desc=cached_upload";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1389,6 +1408,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatePDFTemplateFromUploadReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1400,7 +1421,8 @@ namespace MyNS
 		/// Create a new HTML template
 		/// CreateHTMLTemplate templates?desc=html
 		/// </summary>
-		public async Task CreateHTMLTemplateAsync(CreateHTMLTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>returns a created template</returns>
+		public async Task<CreateHTMLTemplateReturn> CreateHTMLTemplateAsync(CreateHTMLTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates?desc=html";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1415,6 +1437,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateHTMLTemplateReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1568,6 +1592,102 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="test")]
 		public System.Nullable<System.Boolean> Test { get; set; }
+	}
+	
+	public class CombineSubmissionsReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="combined_submission")]
+		public CombineSubmissionsReturnCombined_submission Combined_submission { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public string[] Errors { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CombineSubmissionsReturnStatus Status { get; set; }
+	}
+	
+	public class CombineSubmissionsReturnCombined_submission
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="actions")]
+		public Combined_submission_action[] Actions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="download_url")]
+		public string Download_url { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="error_message")]
+		public string Error_message { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expired")]
+		public bool Expired { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expires_at")]
+		public string Expires_at { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expires_in")]
+		public System.Nullable<System.Int32> Expires_in { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="metadata")]
+		public string Metadata { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="password")]
+		public string Password { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_hash")]
+		public string Pdf_hash { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Array member types: , 
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="source_pdfs")]
+		public object[] Source_pdfs { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="state")]
+		public ListCombinedSubmissionsReturnState State { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="submission_ids")]
+		public string[] Submission_ids { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CombineSubmissionsReturnStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		success = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		error = 1,
 	}
 	
 	public class ExpireCombinedSubmissionReturn
@@ -1725,6 +1845,91 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Test { get; set; }
 	}
 	
+	public class CombinePdfsReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="combined_submission")]
+		public CombinePdfsReturnCombined_submission Combined_submission { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public string[] Errors { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CombineSubmissionsReturnStatus Status { get; set; }
+	}
+	
+	public class CombinePdfsReturnCombined_submission
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="actions")]
+		public Combined_submission_action[] Actions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="download_url")]
+		public string Download_url { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="error_message")]
+		public string Error_message { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expired")]
+		public bool Expired { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expires_at")]
+		public string Expires_at { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expires_in")]
+		public System.Nullable<System.Int32> Expires_in { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="metadata")]
+		public string Metadata { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="password")]
+		public string Password { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_hash")]
+		public string Pdf_hash { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Array member types: , 
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="source_pdfs")]
+		public object[] Source_pdfs { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="state")]
+		public ListCombinedSubmissionsReturnState State { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="submission_ids")]
+		public string[] Submission_ids { get; set; }
+	}
+	
 	public class CreateCustomFileFromUploadPostBody
 	{
 		
@@ -1736,6 +1941,45 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="cache_id")]
 		[System.ComponentModel.DataAnnotations.MinLength(1)]
 		public string Cache_id { get; set; }
+	}
+	
+	public class CreateCustomFileFromUploadReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="custom_file")]
+		public CreateCustomFileFromUploadReturnCustom_file Custom_file { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public string[] Errors { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CombineSubmissionsReturnStatus Status { get; set; }
+	}
+	
+	public class CreateCustomFileFromUploadReturnCustom_file
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
 	}
 	
 	public class UpdateDataRequestPutBody
@@ -1799,18 +2043,60 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public UpdateDataRequestReturnStatus Status { get; set; }
+		public CombineSubmissionsReturnStatus Status { get; set; }
 	}
 	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum UpdateDataRequestReturnStatus
+	public class CreateDataRequestTokenReturn
 	{
 		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		success = 0,
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public string[] Errors { get; set; }
 		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		error = 1,
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CombineSubmissionsReturnStatus Status { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="token")]
+		public CreateDataRequestTokenReturnToken Token { get; set; }
+	}
+	
+	public class CreateDataRequestTokenReturnToken
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data_request_url")]
+		public string Data_request_url { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expires_at")]
+		public string Expires_at { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="secret")]
+		public string Secret { get; set; }
 	}
 	
 	public class ListFoldersReturn
@@ -2009,7 +2295,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public UpdateDataRequestReturnStatus Status { get; set; }
+		public CombineSubmissionsReturnStatus Status { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2559,7 +2845,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public UpdateDataRequestReturnStatus Status { get; set; }
+		public CombineSubmissionsReturnStatus Status { get; set; }
 	}
 	
 	public class AddFieldsToTemplatePutBody
@@ -3138,7 +3424,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public UpdateDataRequestReturnStatus Status { get; set; }
+		public CombineSubmissionsReturnStatus Status { get; set; }
 	}
 	
 	public class CopyTemplatePostBody
@@ -3596,6 +3882,48 @@ namespace MyNS
 		public System.Nullable<System.Int32> Order { get; set; }
 	}
 	
+	public class GeneratePDFReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public string[] Errors { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CombineSubmissionsReturnStatus Status { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="submission")]
+		public Submission Submission { get; set; }
+	}
+	
+	public class BatchGeneratePdfV1Return
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public string[] Errors { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CombineSubmissionsReturnStatus Status { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="submission")]
+		public Submission Submission { get; set; }
+	}
+	
 	public class GetFullTemplateReturn
 	{
 		
@@ -4048,6 +4376,113 @@ namespace MyNS
 		html = 1,
 	}
 	
+	public class CreatePDFTemplateFromUploadReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="allow_additional_properties")]
+		public bool Allow_additional_properties { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="editable_submissions")]
+		public bool Editable_submissions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expiration_interval")]
+		public ListTemplatesReturnExpiration_interval Expiration_interval { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expire_after")]
+		public System.Nullable<System.Double> Expire_after { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expire_submissions")]
+		public bool Expire_submissions { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="locked")]
+		public bool Locked { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="parent_folder_id")]
+		public string Parent_folder_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="path")]
+		public string Path { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="public_submissions")]
+		public bool Public_submissions { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="public_web_form")]
+		public bool Public_web_form { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="redirect_url")]
+		public string Redirect_url { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="slack_webhook_url")]
+		public string Slack_webhook_url { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="template_type")]
+		public string Template_type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="webhook_url")]
+		public string Webhook_url { get; set; }
+	}
+	
 	public class CreateHTMLTemplatePostBody
 	{
 		
@@ -4114,6 +4549,113 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="template_type")]
 		public CreatePDFTemplateFromUploadPostBodyTemplateTemplate_type Template_type { get; set; }
 		
+		[System.Runtime.Serialization.DataMember(Name="webhook_url")]
+		public string Webhook_url { get; set; }
+	}
+	
+	public class CreateHTMLTemplateReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="allow_additional_properties")]
+		public bool Allow_additional_properties { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="editable_submissions")]
+		public bool Editable_submissions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expiration_interval")]
+		public ListTemplatesReturnExpiration_interval Expiration_interval { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expire_after")]
+		public System.Nullable<System.Double> Expire_after { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expire_submissions")]
+		public bool Expire_submissions { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="locked")]
+		public bool Locked { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="parent_folder_id")]
+		public string Parent_folder_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="path")]
+		public string Path { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="public_submissions")]
+		public bool Public_submissions { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="public_web_form")]
+		public bool Public_web_form { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="redirect_url")]
+		public string Redirect_url { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="slack_webhook_url")]
+		public string Slack_webhook_url { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="template_type")]
+		public string Template_type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="webhook_url")]
 		public string Webhook_url { get; set; }
 	}

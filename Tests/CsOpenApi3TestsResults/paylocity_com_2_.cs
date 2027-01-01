@@ -4487,7 +4487,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="companyId">Company Id</param>
 		/// <param name="requestBody">Employee Model</param>
-		public async Task Add_employeeAsync(string companyId, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successfully added</returns>
+		public async Task<EmployeeIdResponse> Add_employeeAsync(string companyId, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/companies/"+ (companyId==null? "" : System.Uri.EscapeDataString(companyId))+"/employees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4502,6 +4503,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EmployeeIdResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4916,6 +4919,7 @@ namespace MyNS
 		/// <param name="companyId">Company Id</param>
 		/// <param name="employeeId">Employee Id</param>
 		/// <param name="requestBody">LocalTax Model</param>
+		/// <returns>Successfully added</returns>
 		public async Task Add_local_taxAsync(string companyId, string employeeId, LocalTax requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/companies/"+ (companyId==null? "" : System.Uri.EscapeDataString(companyId))+"/employees/"+ (employeeId==null? "" : System.Uri.EscapeDataString(employeeId))+"/localTaxes";
@@ -5327,7 +5331,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="companyId">Company Id</param>
 		/// <param name="requestBody">StagedEmployee Model</param>
-		public async Task Add_new_employee_to_Web_LinkAsync(string companyId, StagedEmployee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successfully Added</returns>
+		public async Task<TrackingNumberResponse[]> Add_new_employee_to_Web_LinkAsync(string companyId, StagedEmployee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/weblinkstaging/companies/"+ (companyId==null? "" : System.Uri.EscapeDataString(companyId))+"/employees/newemployees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5342,6 +5347,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TrackingNumberResponse[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

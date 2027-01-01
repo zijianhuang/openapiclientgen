@@ -778,6 +778,7 @@ namespace MyNS
 		/// <summary>
 		/// Delete_SlashwebhooksSlashv3SlashappIdSlashsettings_clear webhooks/v3/{appId}/settings
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashwebhooksSlashv3SlashappIdSlashsettings_clearAsync(int appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhooks/v3/"+appId+"/settings";
@@ -881,7 +882,8 @@ namespace MyNS
 		/// <summary>
 		/// Post_SlashwebhooksSlashv3SlashappIdSlashsubscriptions_create webhooks/v3/{appId}/subscriptions
 		/// </summary>
-		public async Task Post_SlashwebhooksSlashv3SlashappIdSlashsubscriptions_createAsync(int appId, SubscriptionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<SubscriptionResponse> Post_SlashwebhooksSlashv3SlashappIdSlashsubscriptions_createAsync(int appId, SubscriptionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhooks/v3/"+appId+"/subscriptions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -896,6 +898,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SubscriptionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -934,6 +938,7 @@ namespace MyNS
 		/// <summary>
 		/// Delete_SlashwebhooksSlashv3SlashappIdSlashsubscriptionsSlashsubscriptionId_archive webhooks/v3/{appId}/subscriptions/{subscriptionId}
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashwebhooksSlashv3SlashappIdSlashsubscriptionsSlashsubscriptionId_archiveAsync(int subscriptionId, int appId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhooks/v3/"+appId+"/subscriptions/"+subscriptionId;

@@ -2677,7 +2677,8 @@ namespace MyNS
 		/// <param name="app_id">Min length: 1
 		/// Max length: 256
 		// </param>
-		public async Task Create_endpoint_api_v1_app__app_id__endpoint__postAsync(string app_id, EndpointIn requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful Response</returns>
+		public async Task<EndpointOut> Create_endpoint_api_v1_app__app_id__endpoint__postAsync(string app_id, EndpointIn requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/endpoint/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2692,6 +2693,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EndpointOut>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3247,7 +3250,8 @@ namespace MyNS
 		/// <param name="app_id">Min length: 1
 		/// Max length: 256
 		// </param>
-		public async Task Create_integration_api_v1_app__app_id__integration__postAsync(string app_id, IntegrationIn requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful Response</returns>
+		public async Task<IntegrationOut> Create_integration_api_v1_app__app_id__integration__postAsync(string app_id, IntegrationIn requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/app/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/integration/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3262,6 +3266,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IntegrationOut>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3986,7 +3992,8 @@ namespace MyNS
 		/// This operation does not preserve the description and schemas.
 		/// Create_event_type_api_v1_event_type__post api/v1/event-type/
 		/// </summary>
-		public async Task Create_event_type_api_v1_event_type__postAsync(EventTypeIn requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful Response</returns>
+		public async Task<EventTypeOut> Create_event_type_api_v1_event_type__postAsync(EventTypeIn requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/event-type/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4001,6 +4008,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EventTypeOut>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

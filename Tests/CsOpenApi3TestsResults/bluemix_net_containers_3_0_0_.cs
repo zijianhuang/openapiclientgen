@@ -2122,7 +2122,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="name">Choose a name for your container. The characters in the name can include uppercase letters, lowercase letters, numbers, periods (.), underscores (_), or hyphens (-), but the name must start with a letter.</param>
 		/// <param name="requestBody">Summary of input parameter to create a container in IBM Containers.</param>
-		public async Task ContainersCreatePostByNameAsync(string name, CreateContainer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK. The creation of a single container with the specified attributes has been initiated.</returns>
+		public async Task<ContainerId> ContainersCreatePostByNameAsync(string name, CreateContainer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "containers/create?name=" + (name==null? "" : System.Uri.EscapeDataString(name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2140,6 +2141,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ContainerId>(jsonReader);
 			}
 			finally
 			{
@@ -2279,7 +2284,8 @@ namespace MyNS
 		/// ContainersGroupsPost containers/groups
 		/// </summary>
 		/// <param name="requestBody">Attributes that are required to create a container group in your space.</param>
-		public async Task ContainersGroupsPostAsync(ContainersGroupsPostRequiredAttributes requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created. Your container group was successfully created.</returns>
+		public async Task<ContainersGroupsPostCreatedInfo> ContainersGroupsPostAsync(ContainersGroupsPostRequiredAttributes requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "containers/groups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2297,6 +2303,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ContainersGroupsPostCreatedInfo>(jsonReader);
 			}
 			finally
 			{
@@ -2405,7 +2415,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="name_or_id">The name or unique ID of the container group to which you want to map a public route. Run `cf ic group list` or call the `GET /containers/groups` endpoint to retrieve a list of container groups in your space.</param>
 		/// <param name="requestBody">The public route that is mapped to the container group. A public route consists of the host name and domain.</param>
-		public async Task ContainersGroups_name_or_idMaproutePostAsync(string name_or_id, Route requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK. The route that you specified was successfully mapped to the container group.</returns>
+		public async Task<ContainersGroupsNameOrIdMaproutePostInfo> ContainersGroups_name_or_idMaproutePostAsync(string name_or_id, Route requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "containers/groups/"+ (name_or_id==null? "" : System.Uri.EscapeDataString(name_or_id))+"/maproute";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2423,6 +2434,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ContainersGroupsNameOrIdMaproutePostInfo>(jsonReader);
 			}
 			finally
 			{
@@ -2439,7 +2454,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="name_or_id">The name or unique ID (UUID) of the container group that you want to inspect.</param>
 		/// <param name="requestBody">The public route that is unmapped from the container group. A public route consists of the host name and domain.</param>
-		public async Task ContainersGroups_name_or_idUnmaproutePostAsync(string name_or_id, Route requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK. The route that you specified was successfully unmapped from the container group.</returns>
+		public async Task<ContainersGroupsNameOrIdMaproutePostInfo> ContainersGroups_name_or_idUnmaproutePostAsync(string name_or_id, Route requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "containers/groups/"+ (name_or_id==null? "" : System.Uri.EscapeDataString(name_or_id))+"/unmaproute";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2457,6 +2473,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ContainersGroupsNameOrIdMaproutePostInfo>(jsonReader);
 			}
 			finally
 			{
@@ -2659,7 +2679,8 @@ namespace MyNS
 		/// Containers_idStatusGet containers/{id}/status
 		/// </summary>
 		/// <param name="id">The unique identifier that represents the container. Run `cf ic ps`, or call the `GET /containers/json` endpoint to retrieve the ID of the container.</param>
-		public async Task Containers_idStatusGetAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK. The current status of a container is returned.</returns>
+		public async Task<GetContainerStatus> Containers_idStatusGetAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "containers/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/status";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2672,6 +2693,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<GetContainerStatus>(jsonReader);
 			}
 			finally
 			{
@@ -3084,7 +3109,8 @@ namespace MyNS
 		/// RegistryNamespaces_namespacePut registry/namespaces/{namespace}
 		/// </summary>
 		/// <param name="_namespace">The name for your namespace to create your private Docker images registry in Bluemix. You cannot change the name afterward. The namespace can be 4-30 characters long, must start with at least one letter or number, and can only contain lowercase letters, numbers or underscores (_). You can test the availability of your namespace by calling the `GET /registry/namespaces/<namespace>` endpoint. When a HTTP code `404 Not Found` is returned, the namespace is available in Bluemix. </param>
-		public async Task RegistryNamespaces_namespacePutAsync(string _namespace, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK. The namespace is successfully set for your organization.</returns>
+		public async Task<Namespace> RegistryNamespaces_namespacePutAsync(string _namespace, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "registry/namespaces/"+ (_namespace==null? "" : System.Uri.EscapeDataString(_namespace));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -3092,6 +3118,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Namespace>(jsonReader);
 			}
 			finally
 			{
@@ -3134,7 +3164,8 @@ namespace MyNS
 		/// This endpoint requests to generate a new TLS (Transport Layer Security) certificate on the server and to update the existing user TLS certificate (corresponding IBM Containers command: `cf ic init`).
 		/// TlskeyRefreshPut tlskey/refresh
 		/// </summary>
-		public async Task TlskeyRefreshPutAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Ok. A list of updated certificates is returned.</returns>
+		public async Task<CertificateRefresh> TlskeyRefreshPutAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tlskey/refresh";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -3142,6 +3173,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CertificateRefresh>(jsonReader);
 			}
 			finally
 			{
@@ -3160,7 +3195,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="name">The name of the volume. The name must be unique for a space and can contain uppercase letters, lowercase letters, numbers, underscores (_), and hyphens (-).</param>
 		/// <param name="fsName">The name of the file share that the volume is hosted on. File shares can have different storage sizes and IOPS based on the required workload. If this field is left blank, the volume is hosted on the default file share.</param>
-		public async Task VolumesCreatePostByNameAndFsNameAsync(string name, string fsName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created. Your volume was successfully created in your space.</returns>
+		public async Task<Volume> VolumesCreatePostByNameAndFsNameAsync(string name, string fsName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "volumes/create?name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&fsName=" + (fsName==null? "" : System.Uri.EscapeDataString(fsName));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3168,6 +3204,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Volume>(jsonReader);
 			}
 			finally
 			{

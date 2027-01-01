@@ -178,7 +178,7 @@ namespace MyNS
 		/// Gets additional details specific to this recommended action.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public System.Collections.Generic.Dictionary<string, object> Details { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Details { get; set; }
 		
 		/// <summary>
 		/// Contains error information for an Azure SQL Database, Server or Elastic Pool Recommended Action.

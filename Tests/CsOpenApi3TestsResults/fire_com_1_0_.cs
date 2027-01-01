@@ -74,7 +74,8 @@ namespace MyNS
 		/// AddAccount v1/accounts
 		/// </summary>
 		/// <param name="requestBody">Details of the new account</param>
-		public async Task AddAccountAsync(AddAccountPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The details of the new account</returns>
+		public async Task<AddAccountReturn> AddAccountAsync(AddAccountPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/accounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -89,6 +90,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddAccountReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1485,6 +1488,104 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currency")]
 		public GetAccountsReturnAccountsCurrencyCode Currency { get; set; }
+	}
+	
+	public class AddAccountReturn
+	{
+		
+		/// <summary>
+		/// the balance of the account (in minor currency units - pence, cent etc. 434050 == 4,340.50 GBP for a GBP account).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="balance")]
+		public System.Nullable<System.Int64> Balance { get; set; }
+		
+		/// <summary>
+		/// the BIC of the account (provided if currency is EUR).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cbic")]
+		public string Cbic { get; set; }
+		
+		/// <summary>
+		/// the Account Number of the account.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ccan")]
+		public string Ccan { get; set; }
+		
+		/// <summary>
+		/// the IBAN of the account (provided if currency is EUR).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ciban")]
+		public string Ciban { get; set; }
+		
+		/// <summary>
+		/// the Sort Code of the account.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cnsc")]
+		public string Cnsc { get; set; }
+		
+		/// <summary>
+		/// Internal Use
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="colour")]
+		public string Colour { get; set; }
+		
+		/// <summary>
+		/// The currency.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="currency")]
+		public AddAccountReturnCurrency Currency { get; set; }
+		
+		/// <summary>
+		/// true if this is the default account for this currency. This will be the account that general fees are taken from (as opposed to per-transaction fees).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="defaultAccount")]
+		public System.Nullable<System.Boolean> DefaultAccount { get; set; }
+		
+		/// <summary>
+		/// Whether or not direct debits can be set up on this account.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="directDebitsAllowed")]
+		public System.Nullable<System.Boolean> DirectDebitsAllowed { get; set; }
+		
+		/// <summary>
+		/// Indicates that this account is for collecting Fire Open Payments only. All other payments to this account will be returned.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="fopOnly")]
+		public System.Nullable<System.Boolean> FopOnly { get; set; }
+		
+		/// <summary>
+		/// identifier for the fire.com account (assigned by fire.com)
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ican")]
+		public System.Nullable<System.Int64> Ican { get; set; }
+		
+		/// <summary>
+		/// the name the user gives to the account to help them identify it.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Live accounts can be used as normal. Migrated accounts were used before Brexit and are read-only.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public GetAccountsReturnAccountsStatus Status { get; set; }
+	}
+	
+	public class AddAccountReturnCurrency
+	{
+		
+		/// <summary>
+		/// The three letter code for the currency - either `EUR` or `GBP`.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public GetAccountsReturnAccountsCurrencyCode Code { get; set; }
+		
+		/// <summary>
+		/// The name of the currency
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
 	}
 	
 	public class GetAccountByIdReturn

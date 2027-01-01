@@ -504,7 +504,7 @@ namespace MyNS
 		/// This POST-Method creates a new project.
 		/// Projects_create projects/
 		/// </summary>
-		public async Task Projects_createAsync(ProjectRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProjectResponse> Projects_createAsync(ProjectRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -519,6 +519,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProjectResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -586,7 +588,7 @@ namespace MyNS
 		/// This POST-Method creates a new report.
 		/// Reports_create reports/
 		/// </summary>
-		public async Task Reports_createAsync(ReportRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ReportResponse> Reports_createAsync(ReportRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -601,6 +603,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ReportResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

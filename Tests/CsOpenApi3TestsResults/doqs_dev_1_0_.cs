@@ -953,7 +953,8 @@ namespace MyNS
 		/// Create Template
 		/// Create_template_designer_templates_post designer/templates
 		/// </summary>
-		public async Task Create_template_designer_templates_postAsync(CreateOrUpdateTemplateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful Response</returns>
+		public async Task<ResponseOk_DesignerTemplate_> Create_template_designer_templates_postAsync(CreateOrUpdateTemplateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "designer/templates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -968,6 +969,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResponseOk_DesignerTemplate_>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

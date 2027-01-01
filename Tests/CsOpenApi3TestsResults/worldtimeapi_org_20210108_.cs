@@ -288,7 +288,8 @@ namespace MyNS
 		/// a listing of all timezones.
 		/// TimezoneGet timezone
 		/// </summary>
-		public async Task TimezoneGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>the list of available timezones in JSON format</returns>
+		public async Task<string[]> TimezoneGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "timezone";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -301,6 +302,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<string[]>(jsonReader);
 			}
 			finally
 			{
@@ -312,7 +317,8 @@ namespace MyNS
 		/// a listing of all timezones.
 		/// Timezone_txtGet timezone.txt
 		/// </summary>
-		public async Task Timezone_txtGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>the list of available timezones in plain text</returns>
+		public async Task<string> Timezone_txtGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "timezone.txt";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -325,6 +331,9 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using System.IO.StreamReader streamReader = new System.IO.StreamReader(streamContent);
+				return streamReader.ReadToEnd();;
 			}
 			finally
 			{

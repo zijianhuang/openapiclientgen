@@ -10151,6 +10151,7 @@ namespace MyNS
 		/// Replace_videos_in_album_alt1 me/albums/{album_id}/videos
 		/// </summary>
 		/// <param name="album_id">The ID of the album.</param>
+		/// <returns>The videos were added.</returns>
 		public async Task Replace_videos_in_album_alt1Async(double album_id, Replace_videos_in_album_alt1PutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/albums/"+album_id+"/videos";
@@ -10541,6 +10542,7 @@ namespace MyNS
 		/// Add a custom logo
 		/// Create_custom_logo_alt1 me/customlogos
 		/// </summary>
+		/// <returns>The custom logo was created.</returns>
 		public async Task Create_custom_logo_alt1Async(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/customlogos";
@@ -11004,7 +11006,8 @@ namespace MyNS
 		/// Create an On Demand page
 		/// Create_vod_alt1 me/ondemand/pages
 		/// </summary>
-		public async Task Create_vod_alt1Async(Create_vod_alt1PostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The On Demand page was created.</returns>
+		public async Task<On_demand_page> Create_vod_alt1Async(Create_vod_alt1PostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/ondemand/pages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11019,6 +11022,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<On_demand_page>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11468,7 +11473,8 @@ namespace MyNS
 		/// This method creates a new project for the specified user.
 		/// Create_project_alt1 me/projects
 		/// </summary>
-		public async Task Create_project_alt1Async(Create_project_alt1PostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The project was created.</returns>
+		public async Task<Project> Create_project_alt1Async(Create_project_alt1PostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11483,6 +11489,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Project>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12322,6 +12330,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="genre_id">The ID of the genre.</param>
 		/// <param name="ondemand_id">The ID of the On Demand.</param>
+		/// <returns>The genre was added.</returns>
 		public async Task Add_vod_genreAsync(string genre_id, double ondemand_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ondemand/pages/"+ondemand_id+"/genres/"+ (genre_id==null? "" : System.Uri.EscapeDataString(genre_id));
@@ -12402,6 +12411,7 @@ namespace MyNS
 		/// Add_vod_poster ondemand/pages/{ondemand_id}/pictures
 		/// </summary>
 		/// <param name="ondemand_id">The ID of the On Demand.</param>
+		/// <returns>The poster was added.</returns>
 		public async Task Add_vod_posterAsync(double ondemand_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ondemand/pages/"+ondemand_id+"/pictures";
@@ -12667,6 +12677,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="country">The country code.</param>
 		/// <param name="ondemand_id">The ID of the On Demand.</param>
+		/// <returns>The region was added.</returns>
 		public async Task Add_vod_regionAsync(string country, double ondemand_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ondemand/pages/"+ondemand_id+"/regions/"+ (country==null? "" : System.Uri.EscapeDataString(country));
@@ -13165,6 +13176,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="album_id">The ID of the album.</param>
 		/// <param name="user_id">The ID of the user.</param>
+		/// <returns>The custom thumbnail was added to the album.</returns>
 		public async Task Create_album_custom_thumbAsync(double album_id, double user_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+user_id+"/albums/"+album_id+"/custom_thumbnails";
@@ -13271,6 +13283,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="album_id">The ID of the album.</param>
 		/// <param name="user_id">The ID of the user.</param>
+		/// <returns>The logo was added to the album.</returns>
 		public async Task Create_album_logoAsync(double album_id, double user_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+user_id+"/albums/"+album_id+"/logos";
@@ -13386,6 +13399,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="album_id">The ID of the album.</param>
 		/// <param name="user_id">The ID of the user.</param>
+		/// <returns>The videos were added.</returns>
 		public async Task Replace_videos_in_albumAsync(double album_id, double user_id, Replace_videos_in_albumPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+user_id+"/albums/"+album_id+"/videos";
@@ -13791,6 +13805,7 @@ namespace MyNS
 		/// Create_custom_logo users/{user_id}/customlogos
 		/// </summary>
 		/// <param name="user_id">The ID of the user.</param>
+		/// <returns>The custom logo was created.</returns>
 		public async Task Create_custom_logoAsync(double user_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+user_id+"/customlogos";
@@ -14272,7 +14287,8 @@ namespace MyNS
 		/// Create_vod users/{user_id}/ondemand/pages
 		/// </summary>
 		/// <param name="user_id">The ID of the user.</param>
-		public async Task Create_vodAsync(double user_id, Create_vodPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The On Demand page was created.</returns>
+		public async Task<On_demand_page> Create_vodAsync(double user_id, Create_vodPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+user_id+"/ondemand/pages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14287,6 +14303,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<On_demand_page>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14717,7 +14735,8 @@ namespace MyNS
 		/// Create_project users/{user_id}/projects
 		/// </summary>
 		/// <param name="user_id">The ID of the user.</param>
-		public async Task Create_projectAsync(double user_id, Create_projectPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The project was created.</returns>
+		public async Task<Project> Create_projectAsync(double user_id, Create_projectPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+user_id+"/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14732,6 +14751,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Project>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14974,6 +14995,7 @@ namespace MyNS
 		/// <param name="user_id">The ID of the user.</param>
 		/// <param name="signature">The crypto signature of the completed upload.</param>
 		/// <param name="video_file_id">The ID of the uploaded file.</param>
+		/// <returns>The streaming upload is complete.</returns>
 		public async Task Complete_streaming_uploadAsync(double upload, double user_id, string signature, double video_file_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+user_id+"/uploads/"+upload+"?signature=" + (signature==null? "" : System.Uri.EscapeDataString(signature))+"&video_file_id="+video_file_id;
@@ -16064,6 +16086,7 @@ namespace MyNS
 		/// Create_video_custom_logo videos/{video_id}/timelinethumbnails
 		/// </summary>
 		/// <param name="video_id">The ID of the video.</param>
+		/// <returns>Standard request.</returns>
 		public async Task Create_video_custom_logoAsync(double video_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "videos/"+video_id+"/timelinethumbnails";

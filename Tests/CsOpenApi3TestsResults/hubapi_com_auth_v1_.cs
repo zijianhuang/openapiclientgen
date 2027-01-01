@@ -326,6 +326,7 @@ namespace MyNS
 		/// <summary>
 		/// Delete_SlashoauthSlashv1Slashrefresh_tokensSlashtoken_archive oauth/v1/refresh-tokens/{token}
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashoauthSlashv1Slashrefresh_tokensSlashtoken_archiveAsync(string token, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "oauth/v1/refresh-tokens/"+ (token==null? "" : System.Uri.EscapeDataString(token));

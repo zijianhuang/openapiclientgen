@@ -5744,7 +5744,8 @@ namespace MyNS
 		/// ActivitiesAdd crm/activities
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task ActivitiesAddAsync(bool raw, Activity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Activity created</returns>
+		public async Task<CreateActivityResponse> ActivitiesAddAsync(bool raw, Activity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/activities?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5759,6 +5760,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateActivityResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5903,7 +5906,8 @@ namespace MyNS
 		/// CompaniesAdd crm/companies
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task CompaniesAddAsync(bool raw, Company requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Company created</returns>
+		public async Task<CreateCompanyResponse> CompaniesAddAsync(bool raw, Company requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/companies?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5918,6 +5922,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCompanyResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6062,7 +6068,8 @@ namespace MyNS
 		/// ContactsAdd crm/contacts
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task ContactsAddAsync(bool raw, Contact requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Contact created</returns>
+		public async Task<CreateContactResponse> ContactsAddAsync(bool raw, Contact requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/contacts?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6077,6 +6084,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateContactResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6221,7 +6230,8 @@ namespace MyNS
 		/// LeadsAdd crm/leads
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task LeadsAddAsync(bool raw, Lead requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Lead created</returns>
+		public async Task<CreateLeadResponse> LeadsAddAsync(bool raw, Lead requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/leads?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6236,6 +6246,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateLeadResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6378,7 +6390,8 @@ namespace MyNS
 		/// NotesAdd crm/notes
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task NotesAddAsync(bool raw, Note requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Note created</returns>
+		public async Task<CreateNoteResponse> NotesAddAsync(bool raw, Note requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/notes?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6393,6 +6406,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNoteResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6537,7 +6552,8 @@ namespace MyNS
 		/// OpportunitiesAdd crm/opportunities
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task OpportunitiesAddAsync(bool raw, Opportunity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Opportunity created</returns>
+		public async Task<CreateOpportunityResponse> OpportunitiesAddAsync(bool raw, Opportunity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/opportunities?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6552,6 +6568,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOpportunityResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6694,7 +6712,8 @@ namespace MyNS
 		/// PipelinesAdd crm/pipelines
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task PipelinesAddAsync(bool raw, Pipeline requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Pipeline created</returns>
+		public async Task<CreatePipelineResponse> PipelinesAddAsync(bool raw, Pipeline requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/pipelines?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6709,6 +6728,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatePipelineResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6851,7 +6872,8 @@ namespace MyNS
 		/// UsersAdd crm/users
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task UsersAddAsync(bool raw, User requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>User created</returns>
+		public async Task<CreateUserResponse> UsersAddAsync(bool raw, User requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/users?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6866,6 +6888,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateUserResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -963,6 +963,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="registrierkasseUuid">The `_uuid` of the `Registrierkasse` to retrieve the `Beleg` collection.</param>
 		/// <param name="requestBody">An object that contains all data for a particular `Abschlussbeleg`.</param>
+		/// <returns>The `Abschlussbeleg` has been created, signed and added to the "Datenerfassungsprotokoll".</returns>
 		public async Task Registrierkassen_registrierkasseUuidAbschlussPostAsync(string registrierkasseUuid, Abschlussbelegdaten requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "registrierkassen/"+ (registrierkasseUuid==null? "" : System.Uri.EscapeDataString(registrierkasseUuid))+"/abschluss";
@@ -1064,6 +1065,7 @@ namespace MyNS
 		/// <param name="registrierkasseUuid">The `_uuid` of the `Registrierkasse` to use for signing data.</param>
 		/// <param name="belegUuid">The `_uuid` of the `Beleg` to store.</param>
 		/// <param name="requestBody">An object that contains all data for a particular `Beleg` and is formatted according to RKSV "Signaturformat".</param>
+		/// <returns>The `Beleg` has been signed and added to the "Datenerfassungsprotokoll".</returns>
 		public async Task Registrierkassen_registrierkasseUuidBelege_belegUuidPutAsync(string registrierkasseUuid, string belegUuid, Belegdaten requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "registrierkassen/"+ (registrierkasseUuid==null? "" : System.Uri.EscapeDataString(registrierkasseUuid))+"/belege/"+ (belegUuid==null? "" : System.Uri.EscapeDataString(belegUuid));

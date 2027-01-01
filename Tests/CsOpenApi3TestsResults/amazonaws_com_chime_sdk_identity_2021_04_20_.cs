@@ -1172,7 +1172,8 @@ namespace MyNS
 		/// <p>Creates an Amazon Chime SDK messaging <code>AppInstance</code> under an AWS account. Only SDK messaging customers use this API. <code>CreateAppInstance</code> supports idempotency behavior as described in the AWS API Standard.</p> <p>identity</p>
 		/// CreateAppInstance app-instances
 		/// </summary>
-		public async Task CreateAppInstanceAsync(CreateAppInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAppInstanceResponse> CreateAppInstanceAsync(CreateAppInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app-instances";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1187,6 +1188,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAppInstanceResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1239,7 +1242,8 @@ namespace MyNS
 		/// Min length: 5
 		/// Max length: 1600
 		// </param>
-		public async Task CreateAppInstanceAdminAsync(string appInstanceArn, CreateAppInstanceAdminPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAppInstanceAdminResponse> CreateAppInstanceAdminAsync(string appInstanceArn, CreateAppInstanceAdminPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app-instances/"+ (appInstanceArn==null? "" : System.Uri.EscapeDataString(appInstanceArn))+"/admins";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1254,6 +1258,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAppInstanceAdminResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1306,7 +1312,8 @@ namespace MyNS
 		/// Creates a bot under an Amazon Chime <code>AppInstance</code>. The request consists of a unique <code>Configuration</code> and <code>Name</code> for that bot.
 		/// CreateAppInstanceBot app-instance-bots
 		/// </summary>
-		public async Task CreateAppInstanceBotAsync(CreateAppInstanceBotPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAppInstanceBotResponse> CreateAppInstanceBotAsync(CreateAppInstanceBotPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app-instance-bots";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1321,6 +1328,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAppInstanceBotResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1332,7 +1341,8 @@ namespace MyNS
 		/// Creates a user under an Amazon Chime <code>AppInstance</code>. The request consists of a unique <code>appInstanceUserId</code> and <code>Name</code> for that user.
 		/// CreateAppInstanceUser app-instance-users
 		/// </summary>
-		public async Task CreateAppInstanceUserAsync(CreateAppInstanceUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAppInstanceUserResponse> CreateAppInstanceUserAsync(CreateAppInstanceUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app-instance-users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1347,6 +1357,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAppInstanceUserResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1955,7 +1967,8 @@ namespace MyNS
 		/// Min length: 5
 		/// Max length: 1600
 		// </param>
-		public async Task RegisterAppInstanceUserEndpointAsync(string appInstanceUserArn, RegisterAppInstanceUserEndpointPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<RegisterAppInstanceUserEndpointResponse> RegisterAppInstanceUserEndpointAsync(string appInstanceUserArn, RegisterAppInstanceUserEndpointPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app-instance-users/"+ (appInstanceUserArn==null? "" : System.Uri.EscapeDataString(appInstanceUserArn))+"/endpoints";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1970,6 +1983,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RegisterAppInstanceUserEndpointResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -280,6 +280,7 @@ namespace MyNS
 		/// <summary>
 		/// Get_collection_changeset buckets/{bid}/collections/{cid}/changeset
 		/// </summary>
+		/// <returns>UNDOCUMENTED RESPONSE</returns>
 		public async Task Get_collection_changesetAsync(string _since, string _expected, int _limit, string bucket, string collection, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/{bid}/collections/{cid}/changeset?_since=" + (_since==null? "" : System.Uri.EscapeDataString(_since))+"&_expected=" + (_expected==null? "" : System.Uri.EscapeDataString(_expected))+"&_limit="+_limit+"&bucket=" + (bucket==null? "" : System.Uri.EscapeDataString(bucket))+"&collection=" + (collection==null? "" : System.Uri.EscapeDataString(collection));
@@ -411,6 +412,7 @@ namespace MyNS
 		/// <summary>
 		/// Delete_attachment buckets/{bucket_id}/collections/{collection_id}/records/{id}/attachment
 		/// </summary>
+		/// <returns>UNDOCUMENTED RESPONSE</returns>
 		public async Task Delete_attachmentAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/{bucket_id}/collections/{collection_id}/records/{id}/attachment";
@@ -434,6 +436,7 @@ namespace MyNS
 		/// <summary>
 		/// Create_attachment buckets/{bucket_id}/collections/{collection_id}/records/{id}/attachment
 		/// </summary>
+		/// <returns>UNDOCUMENTED RESPONSE</returns>
 		public async Task Create_attachmentAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/{bucket_id}/collections/{collection_id}/records/{id}/attachment";

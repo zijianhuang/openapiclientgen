@@ -4136,7 +4136,8 @@ namespace MyNS
 		/// Create application.
 		/// CreateApplication CreateApplication
 		/// </summary>
-		public async Task CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Application> CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateApplication";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4151,6 +4152,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Application>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4162,7 +4165,8 @@ namespace MyNS
 		/// Creates a new Launch Configuration Template.
 		/// CreateLaunchConfigurationTemplate CreateLaunchConfigurationTemplate
 		/// </summary>
-		public async Task CreateLaunchConfigurationTemplateAsync(CreateLaunchConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<LaunchConfigurationTemplate> CreateLaunchConfigurationTemplateAsync(CreateLaunchConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateLaunchConfigurationTemplate";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4177,6 +4181,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LaunchConfigurationTemplate>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4188,7 +4194,8 @@ namespace MyNS
 		/// Creates a new ReplicationConfigurationTemplate.
 		/// CreateReplicationConfigurationTemplate CreateReplicationConfigurationTemplate
 		/// </summary>
-		public async Task CreateReplicationConfigurationTemplateAsync(CreateReplicationConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ReplicationConfigurationTemplate> CreateReplicationConfigurationTemplateAsync(CreateReplicationConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateReplicationConfigurationTemplate";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4203,6 +4210,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ReplicationConfigurationTemplate>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4214,7 +4223,8 @@ namespace MyNS
 		/// Create wave.
 		/// CreateWave CreateWave
 		/// </summary>
-		public async Task CreateWaveAsync(CreateWavePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Wave> CreateWaveAsync(CreateWavePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateWave";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4229,6 +4239,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Wave>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

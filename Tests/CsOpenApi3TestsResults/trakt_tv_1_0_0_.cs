@@ -1363,6 +1363,7 @@ namespace MyNS
 		/// **Note:** If a checkin is already in progress, a `409` HTTP status code will returned. The response will contain an `expires_at` timestamp which is when the user can check in again.
 		/// CheckinPost checkin
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task CheckinPostAsync(CheckinPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "checkin";
@@ -1414,6 +1415,7 @@ namespace MyNS
 		/// | `medium` | boolean |
 		/// CommentsPost comments
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task CommentsPostAsync(CommentsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "comments";
@@ -1777,6 +1779,7 @@ namespace MyNS
 		/// Comments_idRepliesPost comments/{id}/replies
 		/// </summary>
 		/// <param name="id">Automatically added</param>
+		/// <returns>Created</returns>
 		public async Task Comments_idRepliesPostAsync(string id, Comments_idRepliesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "comments/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/replies";
@@ -3269,6 +3272,7 @@ namespace MyNS
 		/// | `app_date` | string | Build date of the app. |
 		/// ScrobblePausePost scrobble/pause
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task ScrobblePausePostAsync(ScrobblePausePostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrobble/pause";
@@ -3312,6 +3316,7 @@ namespace MyNS
 		/// | `app_date` | string | Build date of the app. |
 		/// ScrobbleStartPost scrobble/start
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task ScrobbleStartPostAsync(ScrobbleStartPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrobble/start";
@@ -3359,6 +3364,7 @@ namespace MyNS
 		/// **Note:** If the same item was just scrobbled, a `409` HTTP status code will returned to avoid scrobbling a duplicate. The response will contain a `watched_at` timestamp when the item was last scrobbled and a `expires_at` timestamp when the item can be scrobbled again.
 		/// ScrobbleStopPost scrobble/stop
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task ScrobbleStopPostAsync(ScrobbleStopPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrobble/stop";
@@ -4894,6 +4900,7 @@ namespace MyNS
 		/// | `3d` | boolean | Set `true` if in 3D. |
 		/// SyncCollectionPost sync/collection
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task SyncCollectionPostAsync(SyncCollectionPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sync/collection";
@@ -5024,6 +5031,7 @@ namespace MyNS
 		/// | `watched_at` | datetime | UTC datetime when the item was watched. Set to `released` to automatically use the initial release date + runtime *(episodes only)*. |
 		/// SyncHistoryPost sync/history
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task SyncHistoryPostAsync(SyncHistoryPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sync/history";
@@ -5258,6 +5266,7 @@ namespace MyNS
 		/// | `rated_at` | datetime | UTC datetime when the item was rated. |
 		/// SyncRatingsPost sync/ratings
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task SyncRatingsPostAsync(SyncRatingsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sync/ratings";
@@ -5378,6 +5387,7 @@ namespace MyNS
 		/// | `shows` | array | Array of `show` objects. |
 		/// SyncRecommendationsPost sync/recommendations
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task SyncRecommendationsPostAsync(SyncRecommendationsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sync/recommendations";
@@ -5572,6 +5582,7 @@ namespace MyNS
 		/// | `episodes` | array | Array of `episode` objects. |
 		/// SyncWatchlistPost sync/watchlist
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task SyncWatchlistPostAsync(SyncWatchlistPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sync/watchlist";
@@ -5777,6 +5788,7 @@ namespace MyNS
 		/// | `users` | array | Array of `user` objects. |
 		/// UsersHidden_sectionPost users/hidden/{section}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task UsersHidden_sectionPostAsync(UsersHidden_sectionPostSection section, Add_hidden_itemsBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/hidden/"+section;
@@ -6158,6 +6170,7 @@ namespace MyNS
 		/// Users_idFollowPost users/{id}/follow
 		/// </summary>
 		/// <param name="id">User slug</param>
+		/// <returns>Created</returns>
 		public async Task Users_idFollowPostAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/follow";
@@ -6404,6 +6417,7 @@ namespace MyNS
 		/// Users_idListsPost users/{id}/lists
 		/// </summary>
 		/// <param name="id">Automatically added</param>
+		/// <returns>Created</returns>
 		public async Task Users_idListsPostAsync(string id, Users_idListsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/lists";
@@ -6667,6 +6681,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">User slug</param>
 		/// <param name="list_id">Trakt ID or Trakt slug</param>
+		/// <returns>Created</returns>
 		public async Task Users_idLists_list_idItemsPostAsync(string id, string list_id, Users_idLists_list_idItemsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/items";

@@ -3539,7 +3539,8 @@ namespace MyNS
 		/// Creates an Api resource.
 		/// CreateApi v2/apis
 		/// </summary>
-		public async Task CreateApiAsync(CreateApiPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateApiResponse> CreateApiAsync(CreateApiPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3554,6 +3555,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateApiResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3596,7 +3599,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="basepath">Specifies how to interpret the base path of the API during import. Valid values are ignore, prepend, and split. The default value is ignore. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api-basePath.html">Set the OpenAPI basePath Property</a>. Supported only for HTTP APIs.</param>
 		/// <param name="failOnWarnings">Specifies whether to rollback the API creation when a warning is encountered. By default, API creation continues if a warning is encountered.</param>
-		public async Task ImportApiAsync(string basepath, bool failOnWarnings, ImportApiPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ImportApiResponse> ImportApiAsync(string basepath, bool failOnWarnings, ImportApiPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis?basepath=" + (basepath==null? "" : System.Uri.EscapeDataString(basepath))+"&failOnWarnings="+failOnWarnings;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -3611,6 +3615,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ImportApiResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3623,7 +3629,8 @@ namespace MyNS
 		/// CreateApiMapping v2/domainnames/{domainName}/apimappings
 		/// </summary>
 		/// <param name="domainName">The domain name.</param>
-		public async Task CreateApiMappingAsync(string domainName, CreateApiMappingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateApiMappingResponse> CreateApiMappingAsync(string domainName, CreateApiMappingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/domainnames/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/apimappings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3638,6 +3645,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateApiMappingResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3680,7 +3689,8 @@ namespace MyNS
 		/// CreateAuthorizer v2/apis/{apiId}/authorizers
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
-		public async Task CreateAuthorizerAsync(string apiId, CreateAuthorizerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAuthorizerResponse> CreateAuthorizerAsync(string apiId, CreateAuthorizerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/authorizers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3695,6 +3705,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAuthorizerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3737,7 +3749,8 @@ namespace MyNS
 		/// CreateDeployment v2/apis/{apiId}/deployments
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
-		public async Task CreateDeploymentAsync(string apiId, CreateDeploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateDeploymentResponse> CreateDeploymentAsync(string apiId, CreateDeploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/deployments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3752,6 +3765,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDeploymentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3793,7 +3808,8 @@ namespace MyNS
 		/// Creates a domain name.
 		/// CreateDomainName v2/domainnames
 		/// </summary>
-		public async Task CreateDomainNameAsync(CreateDomainNamePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateDomainNameResponse> CreateDomainNameAsync(CreateDomainNamePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/domainnames";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3808,6 +3824,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDomainNameResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3849,7 +3867,8 @@ namespace MyNS
 		/// CreateIntegration v2/apis/{apiId}/integrations
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
-		public async Task CreateIntegrationAsync(string apiId, CreateIntegrationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateIntegrationResult> CreateIntegrationAsync(string apiId, CreateIntegrationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/integrations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3864,6 +3883,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateIntegrationResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3907,7 +3928,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
 		/// <param name="integrationId">The integration ID.</param>
-		public async Task CreateIntegrationResponseAsync(string apiId, string integrationId, CreateIntegrationResponsePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateIntegrationResponseResponse> CreateIntegrationResponseAsync(string apiId, string integrationId, CreateIntegrationResponsePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/integrations/"+ (integrationId==null? "" : System.Uri.EscapeDataString(integrationId))+"/integrationresponses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3922,6 +3944,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateIntegrationResponseResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3965,7 +3989,8 @@ namespace MyNS
 		/// CreateModel v2/apis/{apiId}/models
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
-		public async Task CreateModelAsync(string apiId, CreateModelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateModelResponse> CreateModelAsync(string apiId, CreateModelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/models";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3980,6 +4005,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateModelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4022,7 +4049,8 @@ namespace MyNS
 		/// CreateRoute v2/apis/{apiId}/routes
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
-		public async Task CreateRouteAsync(string apiId, CreateRoutePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateRouteResult> CreateRouteAsync(string apiId, CreateRoutePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/routes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4037,6 +4065,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateRouteResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4080,7 +4110,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
 		/// <param name="routeId">The route ID.</param>
-		public async Task CreateRouteResponseAsync(string apiId, string routeId, CreateRouteResponsePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateRouteResponseResponse> CreateRouteResponseAsync(string apiId, string routeId, CreateRouteResponsePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/routes/"+ (routeId==null? "" : System.Uri.EscapeDataString(routeId))+"/routeresponses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4095,6 +4126,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateRouteResponseResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4138,7 +4171,8 @@ namespace MyNS
 		/// CreateStage v2/apis/{apiId}/stages
 		/// </summary>
 		/// <param name="apiId">The API identifier.</param>
-		public async Task CreateStageAsync(string apiId, CreateStagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateStageResponse> CreateStageAsync(string apiId, CreateStagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"/stages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4153,6 +4187,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateStageResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4194,7 +4230,8 @@ namespace MyNS
 		/// Creates a VPC link.
 		/// CreateVpcLink v2/vpclinks
 		/// </summary>
-		public async Task CreateVpcLinkAsync(CreateVpcLinkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateVpcLinkResponse> CreateVpcLinkAsync(CreateVpcLinkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/vpclinks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4209,6 +4246,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateVpcLinkResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4331,7 +4370,8 @@ namespace MyNS
 		/// <param name="apiId">The API identifier.</param>
 		/// <param name="basepath">Specifies how to interpret the base path of the API during import. Valid values are ignore, prepend, and split. The default value is ignore. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api-basePath.html">Set the OpenAPI basePath Property</a>. Supported only for HTTP APIs.</param>
 		/// <param name="failOnWarnings">Specifies whether to rollback the API creation when a warning is encountered. By default, API creation continues if a warning is encountered.</param>
-		public async Task ReimportApiAsync(string apiId, string basepath, bool failOnWarnings, ReimportApiPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ReimportApiResponse> ReimportApiAsync(string apiId, string basepath, bool failOnWarnings, ReimportApiPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/apis/"+ (apiId==null? "" : System.Uri.EscapeDataString(apiId))+"&basepath=" + (basepath==null? "" : System.Uri.EscapeDataString(basepath))+"&failOnWarnings="+failOnWarnings;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -4346,6 +4386,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ReimportApiResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5528,7 +5570,8 @@ namespace MyNS
 		/// TagResource v2/tags/{resource_arn}
 		/// </summary>
 		/// <param name="resource_arn">The resource ARN for the tag.</param>
-		public async Task TagResourceAsync(string resource_arn, TagResourcePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<TagResourceResponse> TagResourceAsync(string resource_arn, TagResourcePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/tags/{resource_arn}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5543,6 +5586,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TagResourceResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -74,6 +74,7 @@ namespace MyNS
 		/// form of choices.
 		/// Create_a_New_Question questions
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Create_a_New_QuestionAsync(Create_a_New_QuestionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "questions";

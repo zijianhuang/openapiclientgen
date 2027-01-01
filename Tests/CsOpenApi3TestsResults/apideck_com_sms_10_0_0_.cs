@@ -1652,7 +1652,8 @@ namespace MyNS
 		/// MessagesAdd sms/messages
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task MessagesAddAsync(bool raw, Message requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Messages</returns>
+		public async Task<CreateMessageResponse> MessagesAddAsync(bool raw, Message requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sms/messages?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1667,6 +1668,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMessageResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

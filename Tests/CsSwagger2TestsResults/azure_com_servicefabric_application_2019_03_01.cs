@@ -451,37 +451,37 @@ namespace MyNS
 		/// <summary>
 		/// The amount of time to retry health evaluation when the application or cluster is unhealthy before FailureAction is executed. It is first interpreted as a string representing an ISO 8601 duration. If that fails, then it is interpreted as a number representing the total number of milliseconds.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("PT0H10M0S")]
+		[System.ComponentModel.DefaultValue(PT0H10M0S)]
 		[System.Runtime.Serialization.DataMember(Name="healthCheckRetryTimeout")]
-		public string HealthCheckRetryTimeout { get; set; } = "PT0H10M0S";
+		public string HealthCheckRetryTimeout { get; set; } = PT0H10M0S;
 		
 		/// <summary>
 		/// The amount of time that the application or cluster must remain healthy before the upgrade proceeds to the next upgrade domain. It is first interpreted as a string representing an ISO 8601 duration. If that fails, then it is interpreted as a number representing the total number of milliseconds.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("PT0H2M0S")]
+		[System.ComponentModel.DefaultValue(PT0H2M0S)]
 		[System.Runtime.Serialization.DataMember(Name="healthCheckStableDuration")]
-		public string HealthCheckStableDuration { get; set; } = "PT0H2M0S";
+		public string HealthCheckStableDuration { get; set; } = PT0H2M0S;
 		
 		/// <summary>
 		/// The amount of time to wait after completing an upgrade domain before applying health policies. It is first interpreted as a string representing an ISO 8601 duration. If that fails, then it is interpreted as a number representing the total number of milliseconds.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("0")]
+		[System.ComponentModel.DefaultValue(0)]
 		[System.Runtime.Serialization.DataMember(Name="healthCheckWaitDuration")]
-		public string HealthCheckWaitDuration { get; set; } = "0";
+		public string HealthCheckWaitDuration { get; set; } = 0;
 		
 		/// <summary>
 		/// The amount of time each upgrade domain has to complete before FailureAction is executed. It is first interpreted as a string representing an ISO 8601 duration. If that fails, then it is interpreted as a number representing the total number of milliseconds.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("P10675199DT02H48M05.4775807S")]
+		[System.ComponentModel.DefaultValue(P10675199DT02H48M05.4775807S)]
 		[System.Runtime.Serialization.DataMember(Name="upgradeDomainTimeout")]
-		public string UpgradeDomainTimeout { get; set; } = "P10675199DT02H48M05.4775807S";
+		public string UpgradeDomainTimeout { get; set; } = P10675199DT02H48M05.4775807S;
 		
 		/// <summary>
 		/// The amount of time the overall upgrade has to complete before FailureAction is executed. It is first interpreted as a string representing an ISO 8601 duration. If that fails, then it is interpreted as a number representing the total number of milliseconds.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("P10675199DT02H48M05.4775807S")]
+		[System.ComponentModel.DefaultValue(P10675199DT02H48M05.4775807S)]
 		[System.Runtime.Serialization.DataMember(Name="upgradeTimeout")]
-		public string UpgradeTimeout { get; set; } = "P10675199DT02H48M05.4775807S";
+		public string UpgradeTimeout { get; set; } = P10675199DT02H48M05.4775807S;
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]

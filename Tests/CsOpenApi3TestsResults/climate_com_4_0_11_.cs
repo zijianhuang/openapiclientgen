@@ -1560,7 +1560,8 @@ namespace MyNS
 		/// Requires `exports:read` and `plantingActivitySummary:read` scope.
 		/// V4ExportsPost v4/exports
 		/// </summary>
-		public async Task V4ExportsPostAsync(Export requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<CreatedExport> V4ExportsPostAsync(Export requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/exports";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1578,6 +1579,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CreatedExport>(jsonReader);
 			}
 			finally
 			{
@@ -2336,7 +2341,8 @@ namespace MyNS
 		/// </details>
 		/// V4UploadsPost v4/uploads
 		/// </summary>
-		public async Task V4UploadsPostAsync(Upload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Returns a new upload with ID used to PUT file contents.</returns>
+		public async Task<string> V4UploadsPostAsync(Upload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/uploads";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2354,6 +2360,9 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				return jsonReader.ReadAsString();
 			}
 			finally
 			{

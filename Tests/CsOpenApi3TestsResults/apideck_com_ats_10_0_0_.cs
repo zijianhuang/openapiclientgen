@@ -3135,7 +3135,8 @@ namespace MyNS
 		/// ApplicantsAdd ats/applicants
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task ApplicantsAddAsync(bool raw, Applicant requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Applicants</returns>
+		public async Task<CreateApplicantResponse> ApplicantsAddAsync(bool raw, Applicant requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ats/applicants?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3150,6 +3151,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateApplicantResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3291,7 +3294,8 @@ namespace MyNS
 		/// ApplicationsAdd ats/applications
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task ApplicationsAddAsync(bool raw, Application requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Applications</returns>
+		public async Task<CreateApplicationResponse> ApplicationsAddAsync(bool raw, Application requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ats/applications?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3306,6 +3310,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateApplicationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

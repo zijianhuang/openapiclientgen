@@ -1000,7 +1000,8 @@ namespace MyNS
 		/// 
 		/// Project_username_projectPost project/{username}/{project}
 		/// </summary>
-		public async Task Project_username_projectPostAsync(Project_username_projectPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>returns a summary of the build</returns>
+		public async Task<BuildSummary> Project_username_projectPostAsync(Project_username_projectPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "project/{username}/{project}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1018,6 +1019,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<BuildSummary>(jsonReader);
 			}
 			finally
 			{
@@ -1304,7 +1309,8 @@ namespace MyNS
 		/// 
 		/// Project_username_projectSsh_keyPost project/{username}/{project}/ssh-key
 		/// </summary>
-		public async Task Project_username_projectSsh_keyPostAsync(Project_username_projectSsh_keyPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>no response expected</returns>
+		public async Task<Project_username_projectSsh_keyPostReturn> Project_username_projectSsh_keyPostAsync(Project_username_projectSsh_keyPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "project/{username}/{project}/ssh-key";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1322,6 +1328,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Project_username_projectSsh_keyPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1337,7 +1347,8 @@ namespace MyNS
 		/// 
 		/// Project_username_projectTree_branchPost project/{username}/{project}/tree/{branch}
 		/// </summary>
-		public async Task Project_username_projectTree_branchPostAsync(Project_username_projectTree_branchPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>returns a summary of the build</returns>
+		public async Task<Build> Project_username_projectTree_branchPostAsync(Project_username_projectTree_branchPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "project/{username}/{project}/tree/{branch}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1355,6 +1366,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Build>(jsonReader);
 			}
 			finally
 			{
@@ -1698,6 +1713,13 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="private_key")]
 		public string Private_key { get; set; }
+	}
+	
+	public class Project_username_projectSsh_keyPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
 	}
 	
 	public class Project_username_projectTree_branchPostPostBody

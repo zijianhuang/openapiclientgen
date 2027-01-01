@@ -865,7 +865,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="appId">The ID of the target app.</param>
 		/// <param name="requestBody">The new card definition.</param>
-		public async Task Post_SlashcrmSlashv3SlashextensionsSlashcardsSlashappId_createAsync(int appId, CardCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<CardResponse> Post_SlashcrmSlashv3SlashextensionsSlashcardsSlashappId_createAsync(int appId, CardCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/v3/extensions/cards/"+appId;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -880,6 +881,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CardResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -894,6 +897,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="appId">The ID of the target app.</param>
 		/// <param name="cardId">The ID of the card to delete.</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashcrmSlashv3SlashextensionsSlashcardsSlashappIdSlashcardId_archiveAsync(int appId, string cardId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "crm/v3/extensions/cards/"+appId+"/"+ (cardId==null? "" : System.Uri.EscapeDataString(cardId));

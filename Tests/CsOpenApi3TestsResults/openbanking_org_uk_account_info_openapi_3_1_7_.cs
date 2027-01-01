@@ -14524,7 +14524,8 @@ namespace MyNS
 		/// CreateAccountAccessConsents account-access-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateAccountAccessConsentsAsync(OBReadConsent1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Account Access Consents Created</returns>
+		public async Task<OBReadConsentResponse1> CreateAccountAccessConsentsAsync(OBReadConsent1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account-access-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14539,6 +14540,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBReadConsentResponse1>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

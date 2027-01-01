@@ -15779,7 +15779,8 @@ namespace MyNS
 		/// 
 		/// CreateGroup v4/groups
 		/// </summary>
-		public async Task CreateGroupAsync(CreateGroupRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Group> CreateGroupAsync(CreateGroupRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/groups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15794,6 +15795,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Group>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16833,7 +16836,8 @@ namespace MyNS
 		/// 
 		/// CreateFileUploadChannel v4/nodes/files/uploads
 		/// </summary>
-		public async Task CreateFileUploadChannelAsync(CreateFileUploadRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CreateFileUploadResponse> CreateFileUploadChannelAsync(CreateFileUploadRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/files/uploads";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16848,6 +16852,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateFileUploadResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16997,7 +17003,8 @@ namespace MyNS
 		/// CompleteFileUpload v4/nodes/files/uploads/{upload_id}
 		/// </summary>
 		/// <param name="upload_id">Upload channel ID</param>
-		public async Task CompleteFileUploadAsync(string upload_id, CompleteUploadRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Node> CompleteFileUploadAsync(string upload_id, CompleteUploadRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/files/uploads/"+ (upload_id==null? "" : System.Uri.EscapeDataString(upload_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -17012,6 +17019,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Node>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17082,7 +17091,8 @@ namespace MyNS
 		/// GeneratePresignedUrlsFiles v4/nodes/files/uploads/{upload_id}/s3_urls
 		/// </summary>
 		/// <param name="upload_id">Upload channel ID</param>
-		public async Task GeneratePresignedUrlsFilesAsync(string upload_id, GeneratePresignedUrlsRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<PresignedUrlList> GeneratePresignedUrlsFilesAsync(string upload_id, GeneratePresignedUrlsRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/files/uploads/"+ (upload_id==null? "" : System.Uri.EscapeDataString(upload_id))+"/s3_urls";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17097,6 +17107,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PresignedUrlList>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17376,7 +17388,8 @@ namespace MyNS
 		/// 
 		/// CreateFolder v4/nodes/folders
 		/// </summary>
-		public async Task CreateFolderAsync(CreateFolderRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Node> CreateFolderAsync(CreateFolderRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/folders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17391,6 +17404,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Node>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17531,7 +17546,8 @@ namespace MyNS
 		/// `'\\', '<','>', ':', '\"', '|', '?', '*', '/', leading '-', trailing '.' `
 		/// CreateRoom v4/nodes/rooms
 		/// </summary>
-		public async Task CreateRoomAsync(CreateRoomRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Node> CreateRoomAsync(CreateRoomRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/rooms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17546,6 +17562,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Node>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18493,7 +18511,8 @@ namespace MyNS
 		/// SetRoomS3Tags v4/nodes/rooms/{room_id}/s3_tags
 		/// </summary>
 		/// <param name="room_id">Room ID</param>
-		public async Task SetRoomS3TagsAsync(long room_id, S3TagIds requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<S3TagList> SetRoomS3TagsAsync(long room_id, S3TagIds requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/rooms/"+room_id+"/s3_tags";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18508,6 +18527,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<S3TagList>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19201,7 +19222,8 @@ namespace MyNS
 		/// CreateNodeComment v4/nodes/{node_id}/comments
 		/// </summary>
 		/// <param name="node_id">Node ID</param>
-		public async Task CreateNodeCommentAsync(long node_id, CreateNodeCommentRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Comment> CreateNodeCommentAsync(long node_id, CreateNodeCommentRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/"+node_id+"/comments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19216,6 +19238,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Comment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19253,7 +19277,8 @@ namespace MyNS
 		/// CopyNodes v4/nodes/{node_id}/copy_to
 		/// </summary>
 		/// <param name="node_id">Target parent node ID</param>
-		public async Task CopyNodesAsync(long node_id, CopyNodesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Node> CopyNodesAsync(long node_id, CopyNodesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/"+node_id+"/copy_to";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19268,6 +19293,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Node>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19553,7 +19580,8 @@ namespace MyNS
 		/// AddFavorite v4/nodes/{node_id}/favorite
 		/// </summary>
 		/// <param name="node_id">Node ID</param>
-		public async Task AddFavoriteAsync(long node_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Node> AddFavoriteAsync(long node_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/nodes/"+node_id+"/favorite";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19561,6 +19589,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Node>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19843,7 +19873,8 @@ namespace MyNS
 		/// 
 		/// CreateCustomer v4/provisioning/customers
 		/// </summary>
-		public async Task CreateCustomerAsync(NewCustomerRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<NewCustomerResponse> CreateCustomerAsync(NewCustomerRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/provisioning/customers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19858,6 +19889,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<NewCustomerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20104,7 +20137,8 @@ namespace MyNS
 		/// SetCustomerAttributes v4/provisioning/customers/{customer_id}/customerAttributes
 		/// </summary>
 		/// <param name="customer_id">Customer ID</param>
-		public async Task SetCustomerAttributesAsync(long customer_id, CustomerAttributes requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Customer> SetCustomerAttributesAsync(long customer_id, CustomerAttributes requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/provisioning/customers/"+customer_id+"/customerAttributes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20119,6 +20153,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Customer>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20491,7 +20527,8 @@ namespace MyNS
 		/// </details>
 		/// CreateTenantWebhook v4/provisioning/webhooks
 		/// </summary>
-		public async Task CreateTenantWebhookAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Webhook> CreateTenantWebhookAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/provisioning/webhooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20506,6 +20543,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Webhook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20780,7 +20819,8 @@ namespace MyNS
 		/// GenerateDownloadUrlPublic v4/public/shares/downloads/{access_key}
 		/// </summary>
 		/// <param name="access_key">Access key</param>
-		public async Task GenerateDownloadUrlPublicAsync(string access_key, PublicDownloadTokenGenerateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<PublicDownloadTokenGenerateResponse> GenerateDownloadUrlPublicAsync(string access_key, PublicDownloadTokenGenerateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/public/shares/downloads/"+ (access_key==null? "" : System.Uri.EscapeDataString(access_key));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20795,6 +20835,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PublicDownloadTokenGenerateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20918,7 +20960,8 @@ namespace MyNS
 		/// CreateShareUploadChannel v4/public/shares/uploads/{access_key}
 		/// </summary>
 		/// <param name="access_key">Access key</param>
-		public async Task CreateShareUploadChannelAsync(string access_key, CreateShareUploadChannelRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CreateShareUploadChannelResponse> CreateShareUploadChannelAsync(string access_key, CreateShareUploadChannelRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/public/shares/uploads/"+ (access_key==null? "" : System.Uri.EscapeDataString(access_key));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20933,6 +20976,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateShareUploadChannelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21070,7 +21115,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="access_key">Access key</param>
 		/// <param name="upload_id">Upload channel ID</param>
-		public async Task CompleteFileUploadViaShareAsync(string access_key, string upload_id, UserFileKeyList requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<PublicUploadedFileData> CompleteFileUploadViaShareAsync(string access_key, string upload_id, UserFileKeyList requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/public/shares/uploads/"+ (access_key==null? "" : System.Uri.EscapeDataString(access_key))+"/"+ (upload_id==null? "" : System.Uri.EscapeDataString(upload_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -21085,6 +21131,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PublicUploadedFileData>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21156,7 +21204,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="access_key">Access key</param>
 		/// <param name="upload_id">Upload channel ID</param>
-		public async Task GeneratePresignedUrlsPublicAsync(string access_key, string upload_id, GeneratePresignedUrlsRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<PresignedUrlList> GeneratePresignedUrlsPublicAsync(string access_key, string upload_id, GeneratePresignedUrlsRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/public/shares/uploads/"+ (access_key==null? "" : System.Uri.EscapeDataString(access_key))+"/"+ (upload_id==null? "" : System.Uri.EscapeDataString(upload_id))+"/s3_urls";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21171,6 +21220,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PresignedUrlList>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22434,7 +22485,8 @@ namespace MyNS
 		/// </details>
 		/// CreateWebhook v4/settings/webhooks
 		/// </summary>
-		public async Task CreateWebhookAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Webhook> CreateWebhookAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/settings/webhooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22449,6 +22501,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Webhook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22864,7 +22918,8 @@ namespace MyNS
 		/// may not be displayed correctly in short messages (SMS).
 		/// CreateDownloadShare v4/shares/downloads
 		/// </summary>
-		public async Task CreateDownloadShareAsync(CreateDownloadShareRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<DownloadShare> CreateDownloadShareAsync(CreateDownloadShareRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/shares/downloads";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22879,6 +22934,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DownloadShare>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23308,7 +23365,8 @@ namespace MyNS
 		/// may not be displayed correctly in short messages (SMS).
 		/// CreateUploadShare v4/shares/uploads
 		/// </summary>
-		public async Task CreateUploadShareAsync(CreateUploadShareRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<UploadShare> CreateUploadShareAsync(CreateUploadShareRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/shares/uploads";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23323,6 +23381,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UploadShare>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23700,7 +23760,8 @@ namespace MyNS
 		/// None.
 		/// CreateAdConfig v4/system/config/auth/ads
 		/// </summary>
-		public async Task CreateAdConfigAsync(CreateActiveDirectoryConfigRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<ActiveDirectoryConfig> CreateAdConfigAsync(CreateActiveDirectoryConfigRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/system/config/auth/ads";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23715,6 +23776,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ActiveDirectoryConfig>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -23893,7 +23956,8 @@ namespace MyNS
 		/// None.
 		/// CreateOpenIdIdpConfig v4/system/config/auth/openid/idps
 		/// </summary>
-		public async Task CreateOpenIdIdpConfigAsync(CreateOpenIdIdpConfigRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<OpenIdIdpConfig> CreateOpenIdIdpConfigAsync(CreateOpenIdIdpConfigRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/system/config/auth/openid/idps";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23908,6 +23972,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OpenIdIdpConfig>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24125,7 +24191,8 @@ namespace MyNS
 		/// None.
 		/// CreateRadiusConfig v4/system/config/auth/radius
 		/// </summary>
-		public async Task CreateRadiusConfigAsync(RadiusConfigCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<RadiusConfig> CreateRadiusConfigAsync(RadiusConfigCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/system/config/auth/radius";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24140,6 +24207,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RadiusConfig>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -24320,7 +24389,8 @@ namespace MyNS
 		/// Default approval validity: **½ year**
 		/// CreateOAuthClient v4/system/config/oauth/clients
 		/// </summary>
-		public async Task CreateOAuthClientAsync(CreateOAuthClientRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<OAuthClient> CreateOAuthClientAsync(CreateOAuthClientRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/system/config/oauth/clients";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -24335,6 +24405,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OAuthClient>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25723,7 +25795,8 @@ namespace MyNS
 		/// 
 		/// CreateS3Config v4/system/config/storage/s3
 		/// </summary>
-		public async Task CreateS3ConfigAsync(S3ConfigCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<S3Config> CreateS3ConfigAsync(S3ConfigCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/system/config/storage/s3";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25738,6 +25811,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<S3Config>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25856,7 +25931,8 @@ namespace MyNS
 		/// * Maximum of **20 mandatory S3 tags** is allowed.
 		/// CreateS3Tag v4/system/config/storage/s3/tags
 		/// </summary>
-		public async Task CreateS3TagAsync(S3TagCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<S3Tag> CreateS3TagAsync(S3TagCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/system/config/storage/s3/tags";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25871,6 +25947,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<S3Tag>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26022,7 +26100,8 @@ namespace MyNS
 		/// CompleteFileUploadByToken v4/uploads/{token}
 		/// </summary>
 		/// <param name="token">Upload token</param>
-		public async Task CompleteFileUploadByTokenAsync(string token, CompleteUploadRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Node> CompleteFileUploadByTokenAsync(string token, CompleteUploadRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/uploads/"+ (token==null? "" : System.Uri.EscapeDataString(token));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -26037,6 +26116,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Node>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26639,7 +26720,8 @@ namespace MyNS
 		/// None.
 		/// GetTotpSetupInformation v4/user/account/mfa/totp
 		/// </summary>
-		public async Task GetTotpSetupInformationAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<TotpSetupResponse> GetTotpSetupInformationAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/account/mfa/totp";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -26652,6 +26734,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TotpSetupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27313,7 +27397,8 @@ namespace MyNS
 		/// * Maximum value length is **4096**
 		/// SetProfileAttributes v4/user/profileAttributes
 		/// </summary>
-		public async Task SetProfileAttributesAsync(ProfileAttributesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<ProfileAttributes> SetProfileAttributesAsync(ProfileAttributesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/profileAttributes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27328,6 +27413,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProfileAttributes>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27541,6 +27628,7 @@ namespace MyNS
 		/// Maximum number of subscriptions is 200.
 		/// SubscribeDownloadShares v4/user/subscriptions/download_shares
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task SubscribeDownloadSharesAsync(UpdateSubscriptionsBulkRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/subscriptions/download_shares";
@@ -27621,7 +27709,8 @@ namespace MyNS
 		/// SubscribeDownloadShare v4/user/subscriptions/download_shares/{share_id}
 		/// </summary>
 		/// <param name="share_id">Share ID</param>
-		public async Task SubscribeDownloadShareAsync(long share_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<SubscribedDownloadShare> SubscribeDownloadShareAsync(long share_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/subscriptions/download_shares/"+share_id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27629,6 +27718,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SubscribedDownloadShare>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27752,6 +27843,7 @@ namespace MyNS
 		/// Maximum number of subscriptions is 200.
 		/// UpdateNodeSubscriptions v4/user/subscriptions/nodes
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task UpdateNodeSubscriptionsAsync(UpdateSubscriptionsBulkRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/subscriptions/nodes";
@@ -27832,7 +27924,8 @@ namespace MyNS
 		/// SubscribeNode v4/user/subscriptions/nodes/{node_id}
 		/// </summary>
 		/// <param name="node_id">Node ID</param>
-		public async Task SubscribeNodeAsync(long node_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<SubscribedNode> SubscribeNodeAsync(long node_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/subscriptions/nodes/"+node_id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27840,6 +27933,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SubscribedNode>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27965,6 +28060,7 @@ namespace MyNS
 		/// Maximum number of subscriptions is 200.
 		/// SubscribeUploadShares v4/user/subscriptions/upload_shares
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task SubscribeUploadSharesAsync(UpdateSubscriptionsBulkRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/subscriptions/upload_shares";
@@ -28045,7 +28141,8 @@ namespace MyNS
 		/// SubscribeUploadShare v4/user/subscriptions/upload_shares/{share_id}
 		/// </summary>
 		/// <param name="share_id">Share ID</param>
-		public async Task SubscribeUploadShareAsync(long share_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<SubscribedUploadShare> SubscribeUploadShareAsync(long share_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/user/subscriptions/upload_shares/"+share_id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -28053,6 +28150,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SubscribedUploadShare>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -28228,7 +28327,8 @@ namespace MyNS
 		/// </details>
 		/// CreateUser v4/users
 		/// </summary>
-		public async Task CreateUserAsync(CreateUserRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<UserData> CreateUserAsync(CreateUserRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -28243,6 +28343,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserData>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -28781,7 +28883,8 @@ namespace MyNS
 		/// SetUserAttributes v4/users/{user_id}/userAttributes
 		/// </summary>
 		/// <param name="user_id">User ID</param>
-		public async Task SetUserAttributesAsync(long user_id, UserAttributes requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<UserData> SetUserAttributesAsync(long user_id, UserAttributes requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/users/"+user_id+"/userAttributes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -28796,6 +28899,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserData>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

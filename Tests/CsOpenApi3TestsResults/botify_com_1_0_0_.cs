@@ -1721,7 +1721,8 @@ namespace MyNS
 		/// Creates a new UrlExport object and starts a task that will export the results into a csv. Returns the model id that manages the task
 		/// CreateUrlsExport analyses/{username}/{project_slug}/{analysis_slug}/urls/export
 		/// </summary>
-		public async Task CreateUrlsExportAsync(CreateUrlsExportArea area, UrlsQuery requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CsvExportStatus> CreateUrlsExportAsync(CreateUrlsExportArea area, UrlsQuery requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "analyses/{username}/{project_slug}/{analysis_slug}/urls/export?area=" + area;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1736,6 +1737,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CsvExportStatus>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1776,7 +1779,8 @@ namespace MyNS
 		/// Return most frequent segments (= suggested patterns in the previous version) for a Botify Query.
 		/// GetUrlsSuggestedFilters analyses/{username}/{project_slug}/{analysis_slug}/urls/suggested_filters
 		/// </summary>
-		public async Task GetUrlsSuggestedFiltersAsync(GetUrlsSuggestedFiltersArea area, UrlsAggsQuery requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<UrlsAggsQuery> GetUrlsSuggestedFiltersAsync(GetUrlsSuggestedFiltersArea area, UrlsAggsQuery requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "analyses/{username}/{project_slug}/{analysis_slug}/urls/suggested_filters?area=" + area;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1791,6 +1795,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UrlsAggsQuery>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1862,7 +1868,8 @@ namespace MyNS
 		/// Match and replace parts of a URL based on rules passed in POST data.
 		/// TestUrlRewritingRules projects/{username}/{project_slug}/features/url_rewriting/rules_validator
 		/// </summary>
-		public async Task TestUrlRewritingRulesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<URLRewritingRulesSerializer> TestUrlRewritingRulesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/{username}/{project_slug}/features/url_rewriting/rules_validator";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1870,6 +1877,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<URLRewritingRulesSerializer>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1946,7 +1955,8 @@ namespace MyNS
 		/// Minimum: 1
 		/// Maximum: 20
 		// </param>
-		public async Task GetProjectUrlsAggsAsync(GetProjectUrlsAggsArea area, string last_analysis_slug, int nb_analyses, UrlsAggsQuery[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<Default> GetProjectUrlsAggsAsync(GetProjectUrlsAggsArea area, string last_analysis_slug, int nb_analyses, UrlsAggsQuery[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/{username}/{project_slug}/urls/aggs?area=" + area+"&last_analysis_slug=" + (last_analysis_slug==null? "" : System.Uri.EscapeDataString(last_analysis_slug))+"&nb_analyses="+nb_analyses;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1961,6 +1971,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Default>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

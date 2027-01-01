@@ -648,7 +648,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="prefix">Optionally limits the query to only those channels whose name starts with the given prefix</param>
 		/// <param name="by">optionally specifies whether to return just channel names (by=id) or ChannelDetails (by=value)</param>
-		public async Task GetMetadataOfAllChannelsAsync(int limit, string prefix, GetMetadataOfAllChannelsBy by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetMetadataOfAllChannelsAsync(int limit, string prefix, GetMetadataOfAllChannelsBy by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "channels?limit="+limit+"&prefix=" + (prefix==null? "" : System.Uri.EscapeDataString(prefix))+"&by=" + by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -661,6 +662,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -703,6 +706,7 @@ namespace MyNS
 		/// GetMessagesByChannel channels/{channel_id}/messages
 		/// </summary>
 		/// <param name="channel_id">The [Channel's ID](https://www.ably.io/documentation/rest/channels).</param>
+		/// <returns>Error</returns>
 		public async Task GetMessagesByChannelAsync(string channel_id, string start, int limit, string end, GetMessagesByChannelDirection direction, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "channels/"+ (channel_id==null? "" : System.Uri.EscapeDataString(channel_id))+"/messages&start=" + (start==null? "" : System.Uri.EscapeDataString(start))+"&limit="+limit+"&end=" + (end==null? "" : System.Uri.EscapeDataString(end))+"&direction=" + direction;
@@ -729,7 +733,8 @@ namespace MyNS
 		/// PublishMessagesToChannel channels/{channel_id}/messages
 		/// </summary>
 		/// <param name="channel_id">The [Channel's ID](https://www.ably.io/documentation/rest/channels).</param>
-		public async Task PublishMessagesToChannelAsync(string channel_id, Message requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> PublishMessagesToChannelAsync(string channel_id, Message requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "channels/"+ (channel_id==null? "" : System.Uri.EscapeDataString(channel_id))+"/messages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -744,6 +749,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -786,7 +793,8 @@ namespace MyNS
 		/// GetPresenceHistoryOfChannel channels/{channel_id}/presence/history
 		/// </summary>
 		/// <param name="channel_id">The [Channel's ID](https://www.ably.io/documentation/rest/channels).</param>
-		public async Task GetPresenceHistoryOfChannelAsync(string channel_id, string start, int limit, string end, GetMessagesByChannelDirection direction, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetPresenceHistoryOfChannelAsync(string channel_id, string start, int limit, string end, GetMessagesByChannelDirection direction, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "channels/"+ (channel_id==null? "" : System.Uri.EscapeDataString(channel_id))+"/presence/history&start=" + (start==null? "" : System.Uri.EscapeDataString(start))+"&limit="+limit+"&end=" + (end==null? "" : System.Uri.EscapeDataString(end))+"&direction=" + direction;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -799,6 +807,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -812,7 +822,8 @@ namespace MyNS
 		/// RequestAccessToken keys/{keyName}/requestToken
 		/// </summary>
 		/// <param name="keyName">The [key name](https://www.ably.io/documentation/rest-api/token-request-spec#api-key-format) comprises of the app ID and key ID of an API key.</param>
-		public async Task RequestAccessTokenAsync(string keyName, TokenRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> RequestAccessTokenAsync(string keyName, TokenRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "keys/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"/requestToken";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -827,6 +838,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -842,7 +855,8 @@ namespace MyNS
 		/// <param name="channel">Filter to restrict to subscriptions associated with that channel.</param>
 		/// <param name="deviceId">Must be set when clientId is empty, cannot be used with clientId.</param>
 		/// <param name="clientId">Must be set when deviceId is empty, cannot be used with deviceId.</param>
-		public async Task DeletePushDeviceDetailsAsync(string channel, string deviceId, string clientId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> DeletePushDeviceDetailsAsync(string channel, string deviceId, string clientId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/channelSubscriptions?channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&clientId=" + (clientId==null? "" : System.Uri.EscapeDataString(clientId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -855,6 +869,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -873,7 +889,8 @@ namespace MyNS
 		/// <param name="limit">The maximum number of records to return.
 		/// Maximum: 1000
 		// </param>
-		public async Task GetPushSubscriptionsOnChannelsAsync(string channel, string deviceId, string clientId, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetPushSubscriptionsOnChannelsAsync(string channel, string deviceId, string clientId, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/channelSubscriptions?channel=" + (channel==null? "" : System.Uri.EscapeDataString(channel))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&clientId=" + (clientId==null? "" : System.Uri.EscapeDataString(clientId))+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -886,6 +903,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -898,7 +917,8 @@ namespace MyNS
 		/// Subscribe either a single device or all devices associated with a client ID to receive push notifications from messages sent to a channel.
 		/// SubscribePushDeviceToChannel push/channelSubscriptions
 		/// </summary>
-		public async Task SubscribePushDeviceToChannelAsync(SubscribePushDeviceToChannelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> SubscribePushDeviceToChannelAsync(SubscribePushDeviceToChannelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/channelSubscriptions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -913,6 +933,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -925,7 +947,8 @@ namespace MyNS
 		/// Returns a paginated response of channel names.
 		/// GetChannelsWithPushSubscribers push/channels
 		/// </summary>
-		public async Task GetChannelsWithPushSubscribersAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetChannelsWithPushSubscribersAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/channels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -938,6 +961,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -952,7 +977,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="deviceId">Optional filter to restrict to devices associated with that deviceId. Cannot be used with clientId.</param>
 		/// <param name="clientId">Optional filter to restrict to devices associated with that clientId. Cannot be used with deviceId.</param>
-		public async Task UnregisterAllPushDevicesAsync(string deviceId, string clientId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> UnregisterAllPushDevicesAsync(string deviceId, string clientId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations?deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&clientId=" + (clientId==null? "" : System.Uri.EscapeDataString(clientId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -965,6 +991,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -982,7 +1010,8 @@ namespace MyNS
 		/// <param name="limit">The maximum number of records to return.
 		/// Maximum: 1000
 		// </param>
-		public async Task GetRegisteredPushDevicesAsync(string deviceId, string clientId, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetRegisteredPushDevicesAsync(string deviceId, string clientId, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations?deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&clientId=" + (clientId==null? "" : System.Uri.EscapeDataString(clientId))+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -995,6 +1024,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1007,7 +1038,8 @@ namespace MyNS
 		/// Register a device’s details, including the information necessary to deliver push notifications to it. Requires "push-admin" capability.
 		/// RegisterPushDevice push/deviceRegistrations
 		/// </summary>
-		public async Task RegisterPushDeviceAsync(DeviceDetails requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> RegisterPushDeviceAsync(DeviceDetails requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1022,6 +1054,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1035,7 +1069,8 @@ namespace MyNS
 		/// UnregisterPushDevice push/deviceRegistrations/{device_id}
 		/// </summary>
 		/// <param name="device_id">Device's ID.</param>
-		public async Task UnregisterPushDeviceAsync(string device_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> UnregisterPushDeviceAsync(string device_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations/"+ (device_id==null? "" : System.Uri.EscapeDataString(device_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1048,6 +1083,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1061,7 +1098,8 @@ namespace MyNS
 		/// GetPushDeviceDetails push/deviceRegistrations/{device_id}
 		/// </summary>
 		/// <param name="device_id">Device's ID.</param>
-		public async Task GetPushDeviceDetailsAsync(string device_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetPushDeviceDetailsAsync(string device_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations/"+ (device_id==null? "" : System.Uri.EscapeDataString(device_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1074,6 +1112,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1087,7 +1127,8 @@ namespace MyNS
 		/// PatchPushDeviceDetails push/deviceRegistrations/{device_id}
 		/// </summary>
 		/// <param name="device_id">Device's ID.</param>
-		public async Task PatchPushDeviceDetailsAsync(string device_id, DeviceDetails requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> PatchPushDeviceDetailsAsync(string device_id, DeviceDetails requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations/"+ (device_id==null? "" : System.Uri.EscapeDataString(device_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1102,6 +1143,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1115,7 +1158,8 @@ namespace MyNS
 		/// PutPushDeviceDetails push/deviceRegistrations/{device_id}
 		/// </summary>
 		/// <param name="device_id">Device's ID.</param>
-		public async Task PutPushDeviceDetailsAsync(string device_id, DeviceDetails requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> PutPushDeviceDetailsAsync(string device_id, DeviceDetails requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations/"+ (device_id==null? "" : System.Uri.EscapeDataString(device_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1130,6 +1174,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1143,7 +1189,8 @@ namespace MyNS
 		/// UpdatePushDeviceDetails push/deviceRegistrations/{device_id}/resetUpdateToken
 		/// </summary>
 		/// <param name="device_id">Device's ID.</param>
-		public async Task UpdatePushDeviceDetailsAsync(string device_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> UpdatePushDeviceDetailsAsync(string device_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/deviceRegistrations/"+ (device_id==null? "" : System.Uri.EscapeDataString(device_id))+"/resetUpdateToken";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1156,6 +1203,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1168,7 +1217,8 @@ namespace MyNS
 		/// A convenience endpoint to deliver a push notification payload to a single device or set of devices identified by their client identifier.
 		/// PublishPushNotificationToDevices push/publish
 		/// </summary>
-		public async Task PublishPushNotificationToDevicesAsync(PublishPushNotificationToDevicesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> PublishPushNotificationToDevicesAsync(PublishPushNotificationToDevicesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "push/publish";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1183,6 +1233,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1196,7 +1248,8 @@ namespace MyNS
 		/// GetStats stats
 		/// </summary>
 		/// <param name="unit">Specifies the unit of aggregation in the returned results.</param>
-		public async Task GetStatsAsync(string start, int limit, string end, GetMessagesByChannelDirection direction, GetStatsUnit unit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetStatsAsync(string start, int limit, string end, GetMessagesByChannelDirection direction, GetStatsUnit unit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stats?start=" + (start==null? "" : System.Uri.EscapeDataString(start))+"&limit="+limit+"&end=" + (end==null? "" : System.Uri.EscapeDataString(end))+"&direction=" + direction+"&unit=" + unit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1209,6 +1262,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1221,7 +1276,8 @@ namespace MyNS
 		/// This returns the service time in milliseconds since the epoch.
 		/// GetTime time
 		/// </summary>
-		public async Task GetTimeAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Error</returns>
+		public async Task<Error> GetTimeAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "time";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1234,6 +1290,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

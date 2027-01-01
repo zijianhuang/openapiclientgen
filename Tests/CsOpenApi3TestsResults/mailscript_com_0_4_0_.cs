@@ -1737,7 +1737,8 @@ namespace MyNS
 		/// AddAction actions
 		/// </summary>
 		/// <param name="requestBody">Add action body</param>
-		public async Task AddActionAsync(AddActionCombineRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<AddActionResponse> AddActionAsync(AddActionCombineRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "actions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1752,6 +1753,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddActionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1929,7 +1932,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="address">ID of address</param>
 		/// <param name="requestBody">Key body</param>
-		public async Task AddKeyAsync(string address, AddKeyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<AddKeyResponse> AddKeyAsync(string address, AddKeyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "addresses/"+ (address==null? "" : System.Uri.EscapeDataString(address))+"/keys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1944,6 +1948,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddKeyResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2339,7 +2345,8 @@ namespace MyNS
 		/// AddTrigger triggers
 		/// </summary>
 		/// <param name="requestBody">Trigger body</param>
-		public async Task AddTriggerAsync(AddTriggerRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful add operation</returns>
+		public async Task<AddTriggerResponse> AddTriggerAsync(AddTriggerRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "triggers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2354,6 +2361,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddTriggerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2502,7 +2511,8 @@ namespace MyNS
 		/// AddVerification verifications
 		/// </summary>
 		/// <param name="requestBody">Key body</param>
-		public async Task AddVerificationAsync(AddEmailVerificationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<AddVerificationResponse> AddVerificationAsync(AddEmailVerificationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "verifications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2517,6 +2527,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddVerificationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2585,6 +2597,7 @@ namespace MyNS
 		/// AddWorkflow workflows
 		/// </summary>
 		/// <param name="requestBody">Workflow body</param>
+		/// <returns>successful operation</returns>
 		public async Task AddWorkflowAsync(AddWorkflowRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "workflows";
@@ -2721,6 +2734,7 @@ namespace MyNS
 		/// AddWorkspace workspaces
 		/// </summary>
 		/// <param name="requestBody">request body</param>
+		/// <returns>successful operation</returns>
 		public async Task AddWorkspaceAsync(AddWorkspaceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "workspaces";

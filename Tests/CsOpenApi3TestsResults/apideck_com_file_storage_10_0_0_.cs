@@ -3395,7 +3395,7 @@ namespace MyNS
 		/// <param name="id">ID of the record you are acting upon.</param>
 		/// <param name="fields">The 'fields' parameter allows API users to specify the fields they want to include in the API response. If this parameter is not present, the API will return all available fields. If this parameter is present, only the fields specified in the comma-separated string will be included in the response. Nested properties can also be requested by using a dot notation. <br /><br />Example: `fields=name,email,addresses.city`<br /><br />In the example above, the response will only include the fields "name", "email" and "addresses.city". If any other fields are available, they will be excluded.</param>
 		/// <returns>File Download</returns>
-		public async Task FilesDownloadAsync(string id, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UnexpectedErrorResponse> FilesDownloadAsync(string id, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/files/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/download&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3408,6 +3408,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3424,7 +3426,7 @@ namespace MyNS
 		/// <param name="fields">The 'fields' parameter allows API users to specify the fields they want to include in the API response. If this parameter is not present, the API will return all available fields. If this parameter is present, only the fields specified in the comma-separated string will be included in the response. Nested properties can also be requested by using a dot notation. <br /><br />Example: `fields=name,email,addresses.city`<br /><br />In the example above, the response will only include the fields "name", "email" and "addresses.city". If any other fields are available, they will be excluded.</param>
 		/// <param name="format">File format to export this file to. A list of available file formats for the current file is available as `export_formats` on the File resource.</param>
 		/// <returns>File Download</returns>
-		public async Task FilesExportAsync(string id, string fields, string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UnexpectedErrorResponse> FilesExportAsync(string id, string fields, string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/files/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/export&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields))+"&format=" + (format==null? "" : System.Uri.EscapeDataString(format));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3437,6 +3439,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

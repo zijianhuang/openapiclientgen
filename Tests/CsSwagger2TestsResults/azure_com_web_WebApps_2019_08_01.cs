@@ -908,9 +908,9 @@ namespace MyNS
 		/// <summary>
 		/// .NET Framework version.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("v4.6")]
+		[System.ComponentModel.DefaultValue(v4.6)]
 		[System.Runtime.Serialization.DataMember(Name="netFrameworkVersion")]
-		public string NetFrameworkVersion { get; set; } = "v4.6";
+		public string NetFrameworkVersion { get; set; } = v4.6;
 		
 		/// <summary>
 		/// Version of Node.js.
@@ -3013,9 +3013,9 @@ namespace MyNS
 		/// <summary>
 		/// .NET Framework version.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("v4.6")]
+		[System.ComponentModel.DefaultValue(v4.6)]
 		[System.Runtime.Serialization.DataMember(Name="netFrameworkVersion")]
-		public string NetFrameworkVersion { get; set; } = "v4.6";
+		public string NetFrameworkVersion { get; set; } = v4.6;
 		
 		/// <summary>
 		/// Version of Node.js.

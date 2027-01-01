@@ -697,7 +697,8 @@ namespace MyNS
 		/// Minimum: 128
 		/// Maximum: 1024
 		// </param>
-		public async Task UploadFunctionAsync(string FunctionName, Runtime Runtime, string Role, string Handler, UploadFunctionMode Mode, string Description, int Timeout, int MemorySize, UploadFunctionPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<FunctionConfiguration> UploadFunctionAsync(string FunctionName, Runtime Runtime, string Role, string Handler, UploadFunctionMode Mode, string Description, int Timeout, int MemorySize, UploadFunctionPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "2014-11-13/functions/"+ (FunctionName==null? "" : System.Uri.EscapeDataString(FunctionName))+"#Runtime&Role&Handler&Mode&Runtime=" + Runtime+"&Role=" + (Role==null? "" : System.Uri.EscapeDataString(Role))+"&Handler=" + (Handler==null? "" : System.Uri.EscapeDataString(Handler))+"&Mode=" + Mode+"&Description=" + (Description==null? "" : System.Uri.EscapeDataString(Description))+"&Timeout="+Timeout+"&MemorySize="+MemorySize;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -712,6 +713,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FunctionConfiguration>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

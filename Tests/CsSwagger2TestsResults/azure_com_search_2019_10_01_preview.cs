@@ -369,9 +369,9 @@ namespace MyNS
 		/// <summary>
 		/// A description of any extra actions that may be required.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("None")]
+		[System.ComponentModel.DefaultValue(None)]
 		[System.Runtime.Serialization.DataMember(Name="actionsRequired")]
-		public string ActionsRequired { get; set; } = "None";
+		public string ActionsRequired { get; set; } = None;
 		
 		/// <summary>
 		/// The description for the private link service connection state.

@@ -1652,7 +1652,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference integration runtime name.
@@ -1901,7 +1901,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -2267,7 +2267,7 @@ namespace MyNS
 		/// Dimensions emitted by Pipeline.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runDimensions")]
-		public System.Collections.Generic.Dictionary<string, object> RunDimensions { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> RunDimensions { get; set; }
 		
 		/// <summary>
 		/// Definition of variable for a Pipeline.
@@ -3157,7 +3157,7 @@ namespace MyNS
 		/// Status of the upstream pipelines.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dependencyStatus")]
-		public System.Collections.Generic.Dictionary<string, object> DependencyStatus { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> DependencyStatus { get; set; }
 		
 		/// <summary>
 		/// Trigger error message.

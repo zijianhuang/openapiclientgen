@@ -140,7 +140,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Pipeline reference type.

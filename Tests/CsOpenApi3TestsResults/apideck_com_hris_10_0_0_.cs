@@ -5205,7 +5205,8 @@ namespace MyNS
 		/// CompaniesAdd hris/companies
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task CompaniesAddAsync(bool raw, HrisCompany requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Companies</returns>
+		public async Task<CreateHrisCompanyResponse> CompaniesAddAsync(bool raw, HrisCompany requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "hris/companies?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5220,6 +5221,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateHrisCompanyResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5362,7 +5365,8 @@ namespace MyNS
 		/// DepartmentsAdd hris/departments
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task DepartmentsAddAsync(bool raw, Department requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Departments</returns>
+		public async Task<CreateDepartmentResponse> DepartmentsAddAsync(bool raw, Department requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "hris/departments?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5377,6 +5381,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDepartmentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5521,7 +5527,8 @@ namespace MyNS
 		/// EmployeesAdd hris/employees
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task EmployeesAddAsync(bool raw, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Employees</returns>
+		public async Task<CreateEmployeeResponse> EmployeesAddAsync(bool raw, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "hris/employees?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5536,6 +5543,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateEmployeeResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5839,7 +5848,8 @@ namespace MyNS
 		/// TimeOffRequestsAdd hris/time-off-requests
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task TimeOffRequestsAddAsync(bool raw, TimeOffRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TimeOffRequests</returns>
+		public async Task<CreateTimeOffRequestResponse> TimeOffRequestsAddAsync(bool raw, TimeOffRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "hris/time-off-requests?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5854,6 +5864,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateTimeOffRequestResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

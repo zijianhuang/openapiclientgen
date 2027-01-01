@@ -3844,7 +3844,8 @@ namespace MyNS
 		/// Creates an app
 		/// AppsPostByAccount_id accounts/{account_id}/apps
 		/// </summary>
-		public async Task AppsPostByAccount_idAsync(string account_id, App_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>App created</returns>
+		public async Task<App_response> AppsPostByAccount_idAsync(string account_id, App_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounts/"+ (account_id==null? "" : System.Uri.EscapeDataString(account_id))+"/apps";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3859,6 +3860,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<App_response>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3897,7 +3900,8 @@ namespace MyNS
 		/// Creates a key
 		/// KeysPostByApp_id apps/{app_id}/keys
 		/// </summary>
-		public async Task KeysPostByApp_idAsync(string app_id, Key_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Key created</returns>
+		public async Task<Key_response> KeysPostByApp_idAsync(string app_id, Key_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/keys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3912,6 +3916,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Key_response>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3999,7 +4005,8 @@ namespace MyNS
 		/// Creates a namespace
 		/// NamespacesPostByApp_id apps/{app_id}/namespaces
 		/// </summary>
-		public async Task NamespacesPostByApp_idAsync(string app_id, Namespace_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Namespace created</returns>
+		public async Task<Namespace_response> NamespacesPostByApp_idAsync(string app_id, Namespace_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/namespaces";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4014,6 +4021,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Namespace_response>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4105,7 +4114,8 @@ namespace MyNS
 		/// Creates a queue
 		/// QueuesPostByApp_id apps/{app_id}/queues
 		/// </summary>
-		public async Task QueuesPostByApp_idAsync(string app_id, Queue requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Queue created</returns>
+		public async Task<Queue_response> QueuesPostByApp_idAsync(string app_id, Queue requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/queues";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4120,6 +4130,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Queue_response>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4182,7 +4194,8 @@ namespace MyNS
 		/// Creates a Integration Rule
 		/// RulesPostByApp_id apps/{app_id}/rules
 		/// </summary>
-		public async Task RulesPostByApp_idAsync(string app_id, Rule_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Integration Rule created</returns>
+		public async Task<Rule_response> RulesPostByApp_idAsync(string app_id, Rule_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (app_id==null? "" : System.Uri.EscapeDataString(app_id))+"/rules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4197,6 +4210,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Rule_response>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

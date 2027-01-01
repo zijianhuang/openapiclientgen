@@ -6044,7 +6044,8 @@ namespace MyNS
 		/// 
 		/// Add_tracks_to_playlist playlists/{playlist_id}/tracks
 		/// </summary>
-		public async Task Add_tracks_to_playlistAsync(string playlist_id, int position, string uris, Add_tracks_to_playlistPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A snapshot ID for the playlist</returns>
+		public async Task<Add_tracks_to_playlistReturn> Add_tracks_to_playlistAsync(string playlist_id, int position, string uris, Add_tracks_to_playlistPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "playlists/"+ (playlist_id==null? "" : System.Uri.EscapeDataString(playlist_id))+"/tracks&position="+position+"&uris=" + (uris==null? "" : System.Uri.EscapeDataString(uris));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6059,6 +6060,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Add_tracks_to_playlistReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6572,7 +6575,8 @@ namespace MyNS
 		/// 
 		/// Create_playlist users/{user_id}/playlists
 		/// </summary>
-		public async Task Create_playlistAsync(string user_id, Create_playlistPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A playlist</returns>
+		public async Task<PlaylistObject> Create_playlistAsync(string user_id, Create_playlistPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (user_id==null? "" : System.Uri.EscapeDataString(user_id))+"/playlists";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6587,6 +6591,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PlaylistObject>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6919,6 +6925,13 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="uris")]
 		public string[] Uris { get; set; }
+	}
+	
+	public class Add_tracks_to_playlistReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="snapshot_id")]
+		public string Snapshot_id { get; set; }
 	}
 	
 	public class Reorder_or_replace_playlists_tracksPutBody

@@ -1320,6 +1320,7 @@ namespace MyNS
 		/// It is possible to check the current window using the request Get window to change seller.
 		/// UpdateWindowToChangeSeller api/checkout/pvt/configuration/window-to-change-seller
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task UpdateWindowToChangeSellerAsync(WaitingTime requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/checkout/pvt/configuration/window-to-change-seller";

@@ -12298,7 +12298,8 @@ namespace MyNS
 		/// Creates a new channel
 		/// CreateChannel prod/channels
 		/// </summary>
-		public async Task CreateChannelAsync(CreateChannelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateChannelResponse> CreateChannelAsync(CreateChannelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "prod/channels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12313,6 +12314,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateChannelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12356,7 +12359,8 @@ namespace MyNS
 		/// Create an input
 		/// CreateInput prod/inputs
 		/// </summary>
-		public async Task CreateInputAsync(CreateInputPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateInputResponse> CreateInputAsync(CreateInputPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "prod/inputs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12371,6 +12375,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateInputResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12475,7 +12481,8 @@ namespace MyNS
 		/// Create a new multiplex.
 		/// CreateMultiplex prod/multiplexes
 		/// </summary>
-		public async Task CreateMultiplexAsync(CreateMultiplexPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMultiplexResponse> CreateMultiplexAsync(CreateMultiplexPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "prod/multiplexes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12490,6 +12497,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMultiplexResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12536,7 +12545,8 @@ namespace MyNS
 		/// CreateMultiplexProgram prod/multiplexes/{multiplexId}/programs
 		/// </summary>
 		/// <param name="multiplexId">ID of the multiplex where the program is to be created.</param>
-		public async Task CreateMultiplexProgramAsync(string multiplexId, CreateMultiplexProgramPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMultiplexProgramResponse> CreateMultiplexProgramAsync(string multiplexId, CreateMultiplexProgramPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "prod/multiplexes/"+ (multiplexId==null? "" : System.Uri.EscapeDataString(multiplexId))+"/programs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12551,6 +12561,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMultiplexProgramResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12598,7 +12610,8 @@ namespace MyNS
 		/// CreatePartnerInput prod/inputs/{inputId}/partners
 		/// </summary>
 		/// <param name="inputId">Unique ID of the input.</param>
-		public async Task CreatePartnerInputAsync(string inputId, CreatePartnerInputPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatePartnerInputResponse> CreatePartnerInputAsync(string inputId, CreatePartnerInputPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "prod/inputs/"+ (inputId==null? "" : System.Uri.EscapeDataString(inputId))+"/partners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12613,6 +12626,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatePartnerInputResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13574,7 +13589,8 @@ namespace MyNS
 		/// PurchaseOffering prod/offerings/{offeringId}/purchase
 		/// </summary>
 		/// <param name="offeringId">Offering to purchase, e.g. '87654321'</param>
-		public async Task PurchaseOfferingAsync(string offeringId, PurchaseOfferingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<PurchaseOfferingResponse> PurchaseOfferingAsync(string offeringId, PurchaseOfferingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "prod/offerings/"+ (offeringId==null? "" : System.Uri.EscapeDataString(offeringId))+"/purchase";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13589,6 +13605,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PurchaseOfferingResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

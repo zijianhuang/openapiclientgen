@@ -110,7 +110,8 @@ namespace MyNS
 		/// Create a pet
 		/// CreatePets pets
 		/// </summary>
-		public async Task CreatePetsAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Null response</returns>
+		public async Task<Error> CreatePetsAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -118,6 +119,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

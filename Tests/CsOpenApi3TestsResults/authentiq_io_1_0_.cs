@@ -455,7 +455,8 @@ namespace MyNS
 		/// CreateClient client
 		/// </summary>
 		/// <param name="requestBody">Client Object</param>
-		public async Task CreateClientAsync(Client requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Client created</returns>
+		public async Task<ProblemDetail> CreateClientAsync(Client requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "client";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -470,6 +471,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProblemDetail>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -484,7 +487,8 @@ namespace MyNS
 		/// ClientClient_id client/{client_id}
 		/// </summary>
 		/// <param name="client_id">Client identifier</param>
-		public async Task ClientClient_idAsync(string client_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Problem Detail error response</returns>
+		public async Task<ProblemDetail> ClientClient_idAsync(string client_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "client/"+ (client_id==null? "" : System.Uri.EscapeDataString(client_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -497,6 +501,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProblemDetail>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

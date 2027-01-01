@@ -2512,7 +2512,8 @@ namespace MyNS
 		/// CustomersAdd customer-support/customers
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task CustomersAddAsync(bool raw, CustomerSupportCustomer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>CustomerSupportCustomers</returns>
+		public async Task<CreateCustomerSupportCustomerResponse> CustomersAddAsync(bool raw, CustomerSupportCustomer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "customer-support/customers?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2527,6 +2528,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCustomerSupportCustomerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

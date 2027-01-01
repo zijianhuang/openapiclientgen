@@ -2531,7 +2531,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="rootContentId">The content Id</param>
 		/// <param name="userEmail">The user email</param>
-		public async Task Courses_rootContentIdPermissions_userEmailPostAsync(string rootContentId, string userEmail, Courses_rootContentIdPermissions_userEmailPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>user successfully added to the course with the specified permission.</returns>
+		public async Task<Courses_rootContentIdPermissions_userEmailPostReturn> Courses_rootContentIdPermissions_userEmailPostAsync(string rootContentId, string userEmail, Courses_rootContentIdPermissions_userEmailPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "courses/"+ (rootContentId==null? "" : System.Uri.EscapeDataString(rootContentId))+"/permissions/"+ (userEmail==null? "" : System.Uri.EscapeDataString(userEmail));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2549,6 +2550,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Courses_rootContentIdPermissions_userEmailPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -2591,7 +2596,8 @@ namespace MyNS
 		/// Creates a new offering.
 		/// OfferingsPost offerings
 		/// </summary>
-		public async Task OfferingsPostAsync(OfferingRequired requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>offering created</returns>
+		public async Task<OfferingMetadataResponse> OfferingsPostAsync(OfferingRequired requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "offerings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2609,6 +2615,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<OfferingMetadataResponse>(jsonReader);
 			}
 			finally
 			{
@@ -3539,7 +3549,8 @@ namespace MyNS
 		/// Offerings_offeringIdChannelsPost offerings/{offeringId}/channels
 		/// </summary>
 		/// <param name="offeringId">offering's id</param>
-		public async Task Offerings_offeringIdChannelsPostAsync(string offeringId, ChannelRequired requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>channel successfully added</returns>
+		public async Task<ChannelResponse> Offerings_offeringIdChannelsPostAsync(string offeringId, ChannelRequired requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "offerings/"+ (offeringId==null? "" : System.Uri.EscapeDataString(offeringId))+"/channels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3557,6 +3568,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ChannelResponse>(jsonReader);
 			}
 			finally
 			{
@@ -3729,7 +3744,8 @@ namespace MyNS
 		/// Offerings_offeringIdGroupsPost offerings/{offeringId}/groups
 		/// </summary>
 		/// <param name="offeringId">offering's id</param>
-		public async Task Offerings_offeringIdGroupsPostAsync(string offeringId, AssessmentGroupRequired requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>assessment group successfully added</returns>
+		public async Task<AssessmentGroupResponse> Offerings_offeringIdGroupsPostAsync(string offeringId, AssessmentGroupRequired requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "offerings/"+ (offeringId==null? "" : System.Uri.EscapeDataString(offeringId))+"/groups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3747,6 +3763,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AssessmentGroupResponse>(jsonReader);
 			}
 			finally
 			{
@@ -3793,7 +3813,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="offeringId">offering's id</param>
 		/// <param name="groupId">Assessment group id</param>
-		public async Task Offerings_offeringIdGroups_groupIdLearnersPostAsync(string offeringId, string groupId, Offerings_offeringIdGroups_groupIdLearnersPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Succesful response</returns>
+		public async Task<UserResponse> Offerings_offeringIdGroups_groupIdLearnersPostAsync(string offeringId, string groupId, Offerings_offeringIdGroups_groupIdLearnersPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "offerings/"+ (offeringId==null? "" : System.Uri.EscapeDataString(offeringId))+"/groups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"/learners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3811,6 +3832,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<UserResponse>(jsonReader);
 			}
 			finally
 			{
@@ -4062,7 +4087,8 @@ namespace MyNS
 		/// Offerings_offeringIdUsersPost offerings/{offeringId}/users
 		/// </summary>
 		/// <param name="offeringId">offering's id</param>
-		public async Task Offerings_offeringIdUsersPostAsync(string offeringId, OfferingUser[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>user successfully added to the offering</returns>
+		public async Task<OfferingUserAddResponse[]> Offerings_offeringIdUsersPostAsync(string offeringId, OfferingUser[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "offerings/"+ (offeringId==null? "" : System.Uri.EscapeDataString(offeringId))+"/users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4080,6 +4106,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<OfferingUserAddResponse[]>(jsonReader);
 			}
 			finally
 			{
@@ -4251,7 +4281,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="offeringId">offering's id</param>
 		/// <param name="userEmail">user's email</param>
-		public async Task Offerings_offeringIdUsers_userEmailBadgesAwardPostAsync(string offeringId, string userEmail, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Awarded badge response</returns>
+		public async Task<AwardedResponse> Offerings_offeringIdUsers_userEmailBadgesAwardPostAsync(string offeringId, string userEmail, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "offerings/"+ (offeringId==null? "" : System.Uri.EscapeDataString(offeringId))+"/users/"+ (userEmail==null? "" : System.Uri.EscapeDataString(userEmail))+"/badges/award";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4259,6 +4290,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AwardedResponse>(jsonReader);
 			}
 			finally
 			{
@@ -4334,7 +4369,8 @@ namespace MyNS
 		/// UsersPost users
 		/// </summary>
 		/// <param name="requestBody">user</param>
-		public async Task UsersPostAsync(User requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>user added</returns>
+		public async Task<UserResponse> UsersPostAsync(User requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4352,6 +4388,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<UserResponse>(jsonReader);
 			}
 			finally
 			{
@@ -4770,6 +4810,13 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="isReviewer")]
 		public System.Nullable<System.Boolean> IsReviewer { get; set; }
+	}
+	
+	public class Courses_rootContentIdPermissions_userEmailPostReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="contentId")]
+		public string ContentId { get; set; }
 	}
 	
 	public enum Offerings_offeringIdAnalyticsPulsesResponsesGetByPulseTypeAndResponseTimePulseType

@@ -2586,7 +2586,8 @@ namespace MyNS
 		/// Min length: 17
 		/// Max length: 2048
 		// </param>
-		public async Task CreateRuleAsync(string listenerIdentifier, string serviceIdentifier, CreateRulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateRuleResponse> CreateRuleAsync(string listenerIdentifier, string serviceIdentifier, CreateRulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "services/"+ (serviceIdentifier==null? "" : System.Uri.EscapeDataString(serviceIdentifier))+"/listeners/"+ (listenerIdentifier==null? "" : System.Uri.EscapeDataString(listenerIdentifier))+"/rules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2601,6 +2602,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateRuleResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2655,7 +2658,8 @@ namespace MyNS
 		/// Enables access logs to be sent to Amazon CloudWatch, Amazon S3, and Amazon Kinesis Data Firehose. The service network owner can use the access logs to audit the services in the network. The service network owner will only see access logs from clients and services that are associated with their service network. Access log entries represent traffic originated from VPCs associated with that network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/monitoring-access-logs.html">Access logs</a> in the <i>Amazon VPC Lattice User Guide</i>.
 		/// CreateAccessLogSubscription accesslogsubscriptions
 		/// </summary>
-		public async Task CreateAccessLogSubscriptionAsync(CreateAccessLogSubscriptionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAccessLogSubscriptionResponse> CreateAccessLogSubscriptionAsync(CreateAccessLogSubscriptionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accesslogsubscriptions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2670,6 +2674,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAccessLogSubscriptionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2685,7 +2691,8 @@ namespace MyNS
 		/// Min length: 17
 		/// Max length: 2048
 		// </param>
-		public async Task CreateListenerAsync(string serviceIdentifier, CreateListenerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateListenerResponse> CreateListenerAsync(string serviceIdentifier, CreateListenerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "services/"+ (serviceIdentifier==null? "" : System.Uri.EscapeDataString(serviceIdentifier))+"/listeners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2700,6 +2707,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateListenerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2750,7 +2759,8 @@ namespace MyNS
 		/// <p>Creates a service. A service is any software application that can run on instances containers, or serverless functions within an account or virtual private cloud (VPC).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html">Services</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 		/// CreateService services
 		/// </summary>
-		public async Task CreateServiceAsync(CreateServicePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateServiceResponse> CreateServiceAsync(CreateServicePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "services";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2765,6 +2775,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateServiceResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2811,7 +2823,8 @@ namespace MyNS
 		/// <p>Creates a service network. A service network is a logical boundary for a collection of services. You can associate services and VPCs with a service network.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html">Service networks</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 		/// CreateServiceNetwork servicenetworks
 		/// </summary>
-		public async Task CreateServiceNetworkAsync(CreateServiceNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateServiceNetworkResponse> CreateServiceNetworkAsync(CreateServiceNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "servicenetworks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2826,6 +2839,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateServiceNetworkResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3016,7 +3031,8 @@ namespace MyNS
 		/// <p>Creates a target group. A target group is a collection of targets, or compute resources, that run your application or service. A target group can only be used by a single service.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/target-groups.html">Target groups</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 		/// CreateTargetGroup targetgroups
 		/// </summary>
-		public async Task CreateTargetGroupAsync(CreateTargetGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateTargetGroupResponse> CreateTargetGroupAsync(CreateTargetGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "targetgroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3031,6 +3047,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateTargetGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

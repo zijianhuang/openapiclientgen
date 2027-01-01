@@ -6556,7 +6556,8 @@ namespace MyNS
 		/// Creates a new DM Conversation.
 		/// DmConversationIdCreate 2/dm_conversations
 		/// </summary>
-		public async Task DmConversationIdCreateAsync(CreateDmConversationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request has succeeded.</returns>
+		public async Task<CreateDmEventResponse> DmConversationIdCreateAsync(CreateDmConversationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "2/dm_conversations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6571,6 +6572,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDmEventResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6638,7 +6641,8 @@ namespace MyNS
 		/// DmConversationWithUserEventIdCreate 2/dm_conversations/with/{participant_id}/messages
 		/// </summary>
 		/// <param name="participant_id">The ID of the recipient user that will receive the DM.</param>
-		public async Task DmConversationWithUserEventIdCreateAsync(string participant_id, CreateMessageRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request has succeeded.</returns>
+		public async Task<CreateDmEventResponse> DmConversationWithUserEventIdCreateAsync(string participant_id, CreateMessageRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "2/dm_conversations/with/"+ (participant_id==null? "" : System.Uri.EscapeDataString(participant_id))+"/messages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6653,6 +6657,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDmEventResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6666,7 +6672,8 @@ namespace MyNS
 		/// DmConversationByIdEventIdCreate 2/dm_conversations/{dm_conversation_id}/messages
 		/// </summary>
 		/// <param name="dm_conversation_id">The DM Conversation ID.</param>
-		public async Task DmConversationByIdEventIdCreateAsync(string dm_conversation_id, CreateMessageRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request has succeeded.</returns>
+		public async Task<CreateDmEventResponse> DmConversationByIdEventIdCreateAsync(string dm_conversation_id, CreateMessageRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "2/dm_conversations/"+ (dm_conversation_id==null? "" : System.Uri.EscapeDataString(dm_conversation_id))+"/messages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6681,6 +6688,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDmEventResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7487,7 +7496,8 @@ namespace MyNS
 		/// Causes the User to create a Tweet under the authorized account.
 		/// CreateTweet 2/tweets
 		/// </summary>
-		public async Task CreateTweetAsync(TweetCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request has succeeded.</returns>
+		public async Task<TweetCreateResponse> CreateTweetAsync(TweetCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "2/tweets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7502,6 +7512,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TweetCreateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

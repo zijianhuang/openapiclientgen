@@ -2794,7 +2794,8 @@ namespace MyNS
 		/// This operation creates a data set.
 		/// CreateDataSet v1/data-sets
 		/// </summary>
-		public async Task CreateDataSetAsync(CreateDataSetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateDataSetResponse> CreateDataSetAsync(CreateDataSetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/data-sets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2809,6 +2810,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDataSetResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2855,7 +2858,8 @@ namespace MyNS
 		/// This operation creates an event action.
 		/// CreateEventAction v1/event-actions
 		/// </summary>
-		public async Task CreateEventActionAsync(CreateEventActionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateEventActionResponse> CreateEventActionAsync(CreateEventActionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/event-actions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2870,6 +2874,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateEventActionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2916,7 +2922,8 @@ namespace MyNS
 		/// This operation creates a job.
 		/// CreateJob v1/jobs
 		/// </summary>
-		public async Task CreateJobAsync(CreateJobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateJobResponse> CreateJobAsync(CreateJobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/jobs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2931,6 +2938,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateJobResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2979,7 +2988,8 @@ namespace MyNS
 		/// CreateRevision v1/data-sets/{DataSetId}/revisions
 		/// </summary>
 		/// <param name="DataSetId">The unique identifier for a data set.</param>
-		public async Task CreateRevisionAsync(string DataSetId, CreateRevisionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateRevisionResponse> CreateRevisionAsync(string DataSetId, CreateRevisionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/data-sets/"+ (DataSetId==null? "" : System.Uri.EscapeDataString(DataSetId))+"/revisions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2994,6 +3004,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateRevisionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

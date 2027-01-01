@@ -1874,7 +1874,8 @@ namespace MyNS
 		/// Creates a personal access token (PAT) for the current user. A personal access token (PAT) is similar to a password. It is associated with your user identity for use across all spaces and projects in Amazon CodeCatalyst. You use PATs to access CodeCatalyst from resources that include integrated development environments (IDEs) and Git-based source repositories. PATs represent you in Amazon CodeCatalyst and you can manage them in your user settings.For more information, see <a href="https://docs.aws.amazon.com/codecatalyst/latest/userguide/ipa-tokens-keys.html">Managing personal access tokens in Amazon CodeCatalyst</a>.
 		/// CreateAccessToken v1/accessTokens
 		/// </summary>
-		public async Task CreateAccessTokenAsync(CreateAccessTokenPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAccessTokenResponse> CreateAccessTokenAsync(CreateAccessTokenPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/accessTokens";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1889,6 +1890,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAccessTokenResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1939,7 +1942,8 @@ namespace MyNS
 		/// Min length: 3
 		/// Max length: 63
 		// </param>
-		public async Task CreateDevEnvironmentAsync(string spaceName, string projectName, CreateDevEnvironmentPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateDevEnvironmentResponse> CreateDevEnvironmentAsync(string spaceName, string projectName, CreateDevEnvironmentPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/spaces/"+ (spaceName==null? "" : System.Uri.EscapeDataString(spaceName))+"/projects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/devEnvironments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1954,6 +1958,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDevEnvironmentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2008,7 +2014,8 @@ namespace MyNS
 		/// Min length: 3
 		/// Max length: 63
 		// </param>
-		public async Task CreateProjectAsync(string spaceName, CreateProjectPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateProjectResponse> CreateProjectAsync(string spaceName, CreateProjectPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/spaces/"+ (spaceName==null? "" : System.Uri.EscapeDataString(spaceName))+"/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2023,6 +2030,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateProjectResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2081,7 +2090,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 100
 		// </param>
-		public async Task CreateSourceRepositoryAsync(string spaceName, string projectName, string name, CreateSourceRepositoryPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSourceRepositoryResponse> CreateSourceRepositoryAsync(string spaceName, string projectName, string name, CreateSourceRepositoryPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/spaces/"+ (spaceName==null? "" : System.Uri.EscapeDataString(spaceName))+"/projects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/sourceRepositories/"+ (name==null? "" : System.Uri.EscapeDataString(name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2096,6 +2106,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSourceRepositoryResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2201,7 +2213,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 100
 		// </param>
-		public async Task CreateSourceRepositoryBranchAsync(string spaceName, string projectName, string sourceRepositoryName, string name, CreateSourceRepositoryBranchPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSourceRepositoryBranchResponse> CreateSourceRepositoryBranchAsync(string spaceName, string projectName, string sourceRepositoryName, string name, CreateSourceRepositoryBranchPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/spaces/"+ (spaceName==null? "" : System.Uri.EscapeDataString(spaceName))+"/projects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/sourceRepositories/"+ (sourceRepositoryName==null? "" : System.Uri.EscapeDataString(sourceRepositoryName))+"/branches/"+ (name==null? "" : System.Uri.EscapeDataString(name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2216,6 +2229,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSourceRepositoryBranchResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

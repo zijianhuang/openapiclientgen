@@ -894,7 +894,8 @@ namespace MyNS
 		/// Creates a discoverer.
 		/// CreateDiscoverer v1/discoverers
 		/// </summary>
-		public async Task CreateDiscovererAsync(CreateDiscovererPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateDiscovererResponse> CreateDiscovererAsync(CreateDiscovererPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/discoverers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -909,6 +910,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDiscovererResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -953,7 +956,8 @@ namespace MyNS
 		/// CreateRegistry v1/registries/name/{registryName}
 		/// </summary>
 		/// <param name="registryName">The name of the registry.</param>
-		public async Task CreateRegistryAsync(string registryName, CreateRegistryPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateRegistryResponse> CreateRegistryAsync(string registryName, CreateRegistryPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/registries/name/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -968,6 +972,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateRegistryResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1064,7 +1070,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="registryName">The name of the registry.</param>
 		/// <param name="schemaName">The name of the schema.</param>
-		public async Task CreateSchemaAsync(string registryName, string schemaName, CreateSchemaPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSchemaResponse> CreateSchemaAsync(string registryName, string schemaName, CreateSchemaPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/registries/name/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/schemas/name/"+ (schemaName==null? "" : System.Uri.EscapeDataString(schemaName));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1079,6 +1086,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSchemaResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

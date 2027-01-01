@@ -2768,7 +2768,8 @@ namespace MyNS
 		/// 
 		/// WebhooksPost webhooks
 		/// </summary>
-		public async Task WebhooksPostAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CreateWebhookResponse> WebhooksPostAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2783,6 +2784,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateWebhookResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2898,7 +2901,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="webhookId">The unique identifier for the webhook.
 		///</param>
-		public async Task WebhooksPostByWebhookIdAsync(string webhookId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful response</returns>
+		public async Task<WebhookEventCallback> WebhooksPostByWebhookIdAsync(string webhookId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhooks/"+ (webhookId==null? "" : System.Uri.EscapeDataString(webhookId))+"/ping";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2906,6 +2910,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebhookEventCallback>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

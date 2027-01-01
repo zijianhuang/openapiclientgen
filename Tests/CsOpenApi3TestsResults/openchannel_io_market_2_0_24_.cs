@@ -2584,6 +2584,7 @@ namespace MyNS
 		/// <param name="limit">The maximum number of results to return per page</param>
 		/// <param name="userId">The unique id of the user requesting this resource</param>
 		/// <param name="isOwner">Whether this result should only contain apps that are owned by this user</param>
+		/// <returns>OK</returns>
 		public async Task AppsGetByQueryAndSortAndPageNumberAndLimitAndUserIdAndIsOwnerAsync(string query, string sort, int pageNumber, int limit, string userId, bool isOwner, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&isOwner="+isOwner;
@@ -2621,6 +2622,7 @@ namespace MyNS
 		/// <param name="restrict">JSON object to restrict users from owning or viewing this app. Example: {'view':{'country':['Canada','Mexico']},'own':{'country':['Canada','Mexico']}} restricts users from canada and mexico from viewing or owning this app</param>
 		/// <param name="allow">JSON object to restrict users from owning or viewing this app. Example: {'view':{'country':['Canada','Mexico']},'own':{'country':['Canada','Mexico']}} restricts users from canada and mexico from viewing or owning this app</param>
 		/// <param name="access">JSON array of data access requirements</param>
+		/// <returns>OK</returns>
 		public async Task AppsPostByDeveloperIdAndNameAndTypeAndModelAndCustomDataAndAttributesAndRestrictAndAllowAndAccessAsync(string developerId, string name, string type, string model, string customData, string attributes, string restrict, string allow, string access, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps?developerId=" + (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&model=" + (model==null? "" : System.Uri.EscapeDataString(model))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData))+"&attributes=" + (attributes==null? "" : System.Uri.EscapeDataString(attributes))+"&restrict=" + (restrict==null? "" : System.Uri.EscapeDataString(restrict))+"&allow=" + (allow==null? "" : System.Uri.EscapeDataString(allow))+"&access=" + (access==null? "" : System.Uri.EscapeDataString(access));
@@ -2645,6 +2647,7 @@ namespace MyNS
 		/// <param name="safeName">The safeName of the App to be located</param>
 		/// <param name="userId">The unique id of the user that is requesting this resource</param>
 		/// <param name="trackViews">Whether this call should be tracked as a 'view' for this app. Default is false.</param>
+		/// <returns>OK</returns>
 		public async Task AppsBySafeName_safeNameGetByUserIdAndTrackViewsAsync(string safeName, string userId, bool trackViews, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/bySafeName/"+ (safeName==null? "" : System.Uri.EscapeDataString(safeName))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&trackViews="+trackViews;
@@ -2678,6 +2681,7 @@ namespace MyNS
 		/// <param name="limit">The maximum number of results to return per page</param>
 		/// <param name="userId">The unique id of the user requesting this resource</param>
 		/// <param name="isOwned">Whether this result should only contain apps that are owned by this user</param>
+		/// <returns>OK</returns>
 		public async Task AppsTextSearchGetByQueryAndTextAndFieldsAndPageNumberAndLimitAndUserIdAndIsOwnedAsync(string query, string text, string fields, int pageNumber, int limit, string userId, bool isOwned, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/textSearch?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&text=" + (text==null? "" : System.Uri.EscapeDataString(text))+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields))+"&pageNumber="+pageNumber+"&limit="+limit+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&isOwned="+isOwned;
@@ -2711,6 +2715,7 @@ namespace MyNS
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
 		/// <param name="developerId">The unique id of the developer requesting this resource</param>
+		/// <returns>OK</returns>
 		public async Task AppsVersionsGetByQueryAndSortAndPageNumberAndLimitAndDeveloperIdAsync(string query, string sort, int pageNumber, int limit, string developerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/versions?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit+"&developerId=" + (developerId==null? "" : System.Uri.EscapeDataString(developerId));
@@ -2768,6 +2773,7 @@ namespace MyNS
 		/// <param name="appId">The id of the App to be located</param>
 		/// <param name="userId">The unique id of the user that is requesting this resource</param>
 		/// <param name="trackViews">Whether this call should be tracked as a 'view' for this app. Default is false.</param>
+		/// <returns>OK</returns>
 		public async Task Apps_appIdGetByUserIdAndTrackViewsAsync(string appId, string userId, bool trackViews, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&trackViews="+trackViews;
@@ -2876,6 +2882,7 @@ namespace MyNS
 		/// <param name="appId">The id of the App to be located</param>
 		/// <param name="version">The version number of the app</param>
 		/// <param name="developerId">The unique id of the developer that is requesting this resource</param>
+		/// <returns>OK</returns>
 		public async Task Apps_appIdVersions_versionGetByDeveloperIdAsync(string appId, int version, string developerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/versions/"+version+"&developerId=" + (developerId==null? "" : System.Uri.EscapeDataString(developerId));
@@ -2917,6 +2924,7 @@ namespace MyNS
 		/// <param name="allow">JSON object to allow users to purchase or view this app. Example: {'purchase':{'country':['Canada','Mexico']}} allows only users from canada and mexico to purchase this app</param>
 		/// <param name="access">JSON array of data access requirements</param>
 		/// <param name="approvalRequired">False if updates should skip the approval process and be available immediately. Default is True</param>
+		/// <returns>OK</returns>
 		public async Task Apps_appIdVersions_versionPatchByDeveloperIdAndNameAndTypeAndModelAndCustomDataAndAttributesAndRestrictAndAllowAndAccessAndApprovalRequiredAsync(string appId, string version, string developerId, string name, string type, string model, string customData, string attributes, string restrict, string allow, string access, string approvalRequired, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/versions/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"&developerId=" + (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&model=" + (model==null? "" : System.Uri.EscapeDataString(model))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData))+"&attributes=" + (attributes==null? "" : System.Uri.EscapeDataString(attributes))+"&restrict=" + (restrict==null? "" : System.Uri.EscapeDataString(restrict))+"&allow=" + (allow==null? "" : System.Uri.EscapeDataString(allow))+"&access=" + (access==null? "" : System.Uri.EscapeDataString(access))+"&approvalRequired=" + (approvalRequired==null? "" : System.Uri.EscapeDataString(approvalRequired));
@@ -2953,6 +2961,7 @@ namespace MyNS
 		/// <param name="allow">JSON object to allow users to purchase or view this app. Example: {'purchase':{'country':['Canada','Mexico']}} allows only users from canada and mexico to purchase this app</param>
 		/// <param name="access">JSON array of data access requirements</param>
 		/// <param name="approvalRequired">False if updates should skip the approval process and be available immediately. Default is True</param>
+		/// <returns>OK</returns>
 		public async Task Apps_appIdVersions_versionPostByDeveloperIdAndNameAndTypeAndModelAndCustomDataAndAttributesAndRestrictAndAllowAndAccessAndApprovalRequiredAsync(string appId, string version, string developerId, string name, string type, string model, string customData, string attributes, string restrict, string allow, string access, string approvalRequired, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "apps/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"/versions/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"&developerId=" + (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&model=" + (model==null? "" : System.Uri.EscapeDataString(model))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData))+"&attributes=" + (attributes==null? "" : System.Uri.EscapeDataString(attributes))+"&restrict=" + (restrict==null? "" : System.Uri.EscapeDataString(restrict))+"&allow=" + (allow==null? "" : System.Uri.EscapeDataString(allow))+"&access=" + (access==null? "" : System.Uri.EscapeDataString(access))+"&approvalRequired=" + (approvalRequired==null? "" : System.Uri.EscapeDataString(approvalRequired));
@@ -3009,6 +3018,7 @@ namespace MyNS
 		/// <param name="marketplaceAmount">The amount (in cents) paid to the marketplace owner as a commission for the purchase of this app. Defaults based on the commission amount configured for this marketplace.</param>
 		/// <param name="developerAmount">The amount (in cents) paid to the owner of the app. Defaults based on the commission amount configured for this marketplace.</param>
 		/// <param name="customData">A custom JSON object to attach to this transaction</param>
+		/// <returns>OK</returns>
 		public async Task Custom_gatewayPayment_ownershipIdPostByAmountAndDateAndFeeAmountAndMarketplaceAmountAndDeveloperAmountAndCustomDataAsync(string ownershipId, int amount, long date, int feeAmount, int marketplaceAmount, int developerAmount, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "custom-gateway/payment/"+ (ownershipId==null? "" : System.Uri.EscapeDataString(ownershipId))+"&amount="+amount+"&date="+date+"&feeAmount="+feeAmount+"&marketplaceAmount="+marketplaceAmount+"&developerAmount="+developerAmount+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3038,6 +3048,7 @@ namespace MyNS
 		/// <param name="marketplaceAmount">The amount (in cents) recovered from the marketplace owner as a commission refund for the purchase of this app</param>
 		/// <param name="developerAmount">The amount (in cents) recovered from the owner of the app</param>
 		/// <param name="customData">A custom JSON object to attach to this transaction</param>
+		/// <returns>OK</returns>
 		public async Task Custom_gatewayRefund_ownershipIdPostByAmountAndDateAndFeeAmountAndMarketplaceAmountAndDeveloperAmountAndCustomDataAsync(string ownershipId, int amount, long date, int feeAmount, int marketplaceAmount, int developerAmount, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "custom-gateway/refund/"+ (ownershipId==null? "" : System.Uri.EscapeDataString(ownershipId))+"&amount="+amount+"&date="+date+"&feeAmount="+feeAmount+"&marketplaceAmount="+marketplaceAmount+"&developerAmount="+developerAmount+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3063,6 +3074,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'name':1} sorts the results by name in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task DeveloperAccountsGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developerAccounts?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -3088,6 +3100,7 @@ namespace MyNS
 		/// DeveloperAccounts_developerAccountIdDelete developerAccounts/{developerAccountId}
 		/// </summary>
 		/// <param name="developerAccountId">The id of the developer account to be updated</param>
+		/// <returns>OK</returns>
 		public async Task DeveloperAccounts_developerAccountIdDeleteAsync(string developerAccountId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developerAccounts/"+ (developerAccountId==null? "" : System.Uri.EscapeDataString(developerAccountId));
@@ -3113,6 +3126,7 @@ namespace MyNS
 		/// DeveloperAccounts_developerAccountIdGet developerAccounts/{developerAccountId}
 		/// </summary>
 		/// <param name="developerAccountId">The id of the developer account to be located</param>
+		/// <returns>OK</returns>
 		public async Task DeveloperAccounts_developerAccountIdGetAsync(string developerAccountId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developerAccounts/"+ (developerAccountId==null? "" : System.Uri.EscapeDataString(developerAccountId));
@@ -3142,6 +3156,7 @@ namespace MyNS
 		/// <param name="email">The contact email address</param>
 		/// <param name="name">The name for the account</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task DeveloperAccounts_developerAccountIdPatchByDeveloperIdAndEmailAndNameAndCustomDataAsync(string developerAccountId, string developerId, string email, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developerAccounts/"+ (developerAccountId==null? "" : System.Uri.EscapeDataString(developerAccountId))+"&developerId=" + (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3166,6 +3181,7 @@ namespace MyNS
 		/// <param name="email">The contact email address</param>
 		/// <param name="name">The name for the account</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task DeveloperAccounts_developerAccountIdPostByDeveloperIdAndEmailAndNameAndCustomDataAsync(string developerAccountId, string developerId, string email, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developerAccounts/"+ (developerAccountId==null? "" : System.Uri.EscapeDataString(developerAccountId))+"&developerId=" + (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3191,6 +3207,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'name':1} sorts the results by name in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task DevelopersGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developers?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -3216,6 +3233,7 @@ namespace MyNS
 		/// Developers_developerIdDelete developers/{developerId}
 		/// </summary>
 		/// <param name="developerId">The id of the developer to be removed</param>
+		/// <returns>OK</returns>
 		public async Task Developers_developerIdDeleteAsync(string developerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developers/"+ (developerId==null? "" : System.Uri.EscapeDataString(developerId));
@@ -3241,6 +3259,7 @@ namespace MyNS
 		/// Developers_developerIdGet developers/{developerId}
 		/// </summary>
 		/// <param name="developerId">The id of the developer to be located</param>
+		/// <returns>OK</returns>
 		public async Task Developers_developerIdGetAsync(string developerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developers/"+ (developerId==null? "" : System.Uri.EscapeDataString(developerId));
@@ -3271,6 +3290,7 @@ namespace MyNS
 		/// <param name="username">The developer's username</param>
 		/// <param name="name">The developer's name</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task Developers_developerIdPatchByTypeAndEmailAndUsernameAndNameAndCustomDataAsync(string developerId, string type, string email, string username, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developers/"+ (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&username=" + (username==null? "" : System.Uri.EscapeDataString(username))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3296,6 +3316,7 @@ namespace MyNS
 		/// <param name="username">The developer's username</param>
 		/// <param name="name">The developer's name</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task Developers_developerIdPostByTypeAndEmailAndUsernameAndNameAndCustomDataAsync(string developerId, string type, string email, string username, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "developers/"+ (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&username=" + (username==null? "" : System.Uri.EscapeDataString(username))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3318,6 +3339,7 @@ namespace MyNS
 		/// Events_eventIdGet events/{eventId}
 		/// </summary>
 		/// <param name="eventId">The id of the event</param>
+		/// <returns>OK</returns>
 		public async Task Events_eventIdGetAsync(string eventId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "events/"+ (eventId==null? "" : System.Uri.EscapeDataString(eventId));
@@ -3346,6 +3368,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'name':1} sorts the results by name in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task FilesGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -3371,6 +3394,7 @@ namespace MyNS
 		/// FilesByIdOrUrlGetByFileIdOrUrl files/byIdOrUrl
 		/// </summary>
 		/// <param name="fileIdOrUrl">The fileId or fileUrl of the file to be returned</param>
+		/// <returns>OK</returns>
 		public async Task FilesByIdOrUrlGetByFileIdOrUrlAsync(string fileIdOrUrl, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/byIdOrUrl?fileIdOrUrl=" + (fileIdOrUrl==null? "" : System.Uri.EscapeDataString(fileIdOrUrl));
@@ -3397,6 +3421,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="fileId">The URL of the file to be uploaded</param>
 		/// <param name="validSeconds">The number of seconds that this signed URL should be valid for. The default is 60.</param>
+		/// <returns>OK</returns>
 		public async Task FilesDownloadGetByFileIdAndValidSecondsAsync(string fileId, int validSeconds, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/download?fileId=" + (fileId==null? "" : System.Uri.EscapeDataString(fileId))+"&validSeconds="+validSeconds;
@@ -3426,6 +3451,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="url">The URL of the file to be uploaded</param>
 		/// <param name="isPrivate">If true, this file will be protected as a private file and require the generation of a signed URL in order to download using the Download File API. The default is false.</param>
+		/// <returns>OK</returns>
 		public async Task FilesUrlPostByUrlAndIsPrivateAsync(string url, bool isPrivate, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/url?url=" + (url==null? "" : System.Uri.EscapeDataString(url))+"&isPrivate="+isPrivate;
@@ -3445,6 +3471,7 @@ namespace MyNS
 		/// Returns the current marketplace
 		/// MarketsThisGet markets/this
 		/// </summary>
+		/// <returns>OK</returns>
 		public async Task MarketsThisGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "markets/this";
@@ -3474,6 +3501,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'date':1} sorts the results by date in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task OwnershipGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ownership?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -3504,6 +3532,7 @@ namespace MyNS
 		/// <param name="modelId">The id of the model associated with this ownership request</param>
 		/// <param name="model">A custom model that will override the app's default model for this install</param>
 		/// <param name="customData">A custom JSON object to attach to this ownership record</param>
+		/// <returns>OK</returns>
 		public async Task OwnershipInstallPostByAppIdAndUserIdAndModelIdAndModelAndCustomDataAsync(string appId, string userId, string modelId, string model, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ownership/install?appId=" + (appId==null? "" : System.Uri.EscapeDataString(appId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&modelId=" + (modelId==null? "" : System.Uri.EscapeDataString(modelId))+"&model=" + (model==null? "" : System.Uri.EscapeDataString(model))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3528,6 +3557,7 @@ namespace MyNS
 		/// <param name="userId">The id of the User requesting to uninstall the App</param>
 		/// <param name="cancelOwnership">True if this app will require payment to be re-installed. Default is false</param>
 		/// <param name="customData">A custom JSON object to attach to this ownership record</param>
+		/// <returns>OK</returns>
 		public async Task OwnershipUninstall_ownershipIdPostByUserIdAndCancelOwnershipAndCustomDataAsync(string ownershipId, string userId, bool cancelOwnership, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ownership/uninstall/"+ (ownershipId==null? "" : System.Uri.EscapeDataString(ownershipId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&cancelOwnership="+cancelOwnership+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3549,6 +3579,7 @@ namespace MyNS
 		/// Ownership_ownershipIdGet ownership/{ownershipId}
 		/// </summary>
 		/// <param name="ownershipId">The id belonging to the ownership record</param>
+		/// <returns>OK</returns>
 		public async Task Ownership_ownershipIdGetAsync(string ownershipId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ownership/"+ (ownershipId==null? "" : System.Uri.EscapeDataString(ownershipId));
@@ -3577,6 +3608,7 @@ namespace MyNS
 		/// <param name="ownershipId">The id of the ownership to be updated</param>
 		/// <param name="customData">Custom JSON object that will be attached to this ownership record</param>
 		/// <param name="expires">The date (in millis) of when this app ownership expires</param>
+		/// <returns>OK</returns>
 		public async Task Ownership_ownershipIdPatchByCustomDataAndExpiresAsync(string ownershipId, string customData, long expires, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ownership/"+ (ownershipId==null? "" : System.Uri.EscapeDataString(ownershipId))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData))+"&expires="+expires;
@@ -3600,6 +3632,7 @@ namespace MyNS
 		/// <param name="ownershipId">The id of the ownership to be updated</param>
 		/// <param name="customData">Custom JSON object that will be attached to this ownership record</param>
 		/// <param name="expires">The date (in millis) of when this app ownership expires</param>
+		/// <returns>OK</returns>
 		public async Task Ownership_ownershipIdPostByCustomDataAndExpiresAsync(string ownershipId, string customData, long expires, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ownership/"+ (ownershipId==null? "" : System.Uri.EscapeDataString(ownershipId))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData))+"&expires="+expires;
@@ -3647,6 +3680,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="appId">The id of the app</param>
 		/// <param name="userId">The id of the user</param>
+		/// <returns>OK</returns>
 		public async Task PermissionApps_appIdGetByUserIdAsync(string appId, string userId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "permission/apps/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId));
@@ -3675,6 +3709,7 @@ namespace MyNS
 		/// <param name="userId">The id of the user</param>
 		/// <param name="date">The time (in milliseconds) of when the user agreed to the access request</param>
 		/// <param name="ip">The ip address of the user agreeing to the access request</param>
+		/// <returns>OK</returns>
 		public async Task PermissionApps_appIdPostByUserIdAndDateAndIpAsync(string appId, string userId, long date, string ip, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "permission/apps/"+ (appId==null? "" : System.Uri.EscapeDataString(appId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&date="+date+"&ip=" + (ip==null? "" : System.Uri.EscapeDataString(ip));
@@ -3700,6 +3735,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'rating':1} sorts the results by rating in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task ReviewsGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reviews?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -3740,6 +3776,7 @@ namespace MyNS
 		/// <param name="mustOwnApp">True if a review can be created only by a user that has owned the app. The default is True.</param>
 		/// <param name="autoApprove">True if the review should be automatically approved. The default is False.</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task ReviewsPostByAppIdAndUserIdAndUserAccountIdAndHeadlineAndRatingAndDescriptionAndTypeAndMustOwnAppAndAutoApproveAndCustomDataAsync(string appId, string userId, string userAccountId, string headline, int rating, string description, string type, bool mustOwnApp, bool autoApprove, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reviews?appId=" + (appId==null? "" : System.Uri.EscapeDataString(appId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&userAccountId=" + (userAccountId==null? "" : System.Uri.EscapeDataString(userAccountId))+"&headline=" + (headline==null? "" : System.Uri.EscapeDataString(headline))+"&rating="+rating+"&description=" + (description==null? "" : System.Uri.EscapeDataString(description))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&mustOwnApp="+mustOwnApp+"&autoApprove="+autoApprove+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3789,6 +3826,7 @@ namespace MyNS
 		/// Reviews_reviewIdGet reviews/{reviewId}
 		/// </summary>
 		/// <param name="reviewId">The id of the review to be located</param>
+		/// <returns>OK</returns>
 		public async Task Reviews_reviewIdGetAsync(string reviewId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reviews/"+ (reviewId==null? "" : System.Uri.EscapeDataString(reviewId));
@@ -3826,6 +3864,7 @@ namespace MyNS
 		// </param>
 		/// <param name="description">The review's description. Limited to 2000 characters.</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task Reviews_reviewIdPatchByUserIdAndUserAccountIdAndHeadlineAndRatingAndDescriptionAndCustomDataAsync(string reviewId, string userId, string userAccountId, string headline, int rating, string description, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reviews/"+ (reviewId==null? "" : System.Uri.EscapeDataString(reviewId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&userAccountId=" + (userAccountId==null? "" : System.Uri.EscapeDataString(userAccountId))+"&headline=" + (headline==null? "" : System.Uri.EscapeDataString(headline))+"&rating="+rating+"&description=" + (description==null? "" : System.Uri.EscapeDataString(description))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3858,6 +3897,7 @@ namespace MyNS
 		// </param>
 		/// <param name="description">The review's description. Limited to 2000 characters.</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task Reviews_reviewIdPostByUserIdAndUserAccountIdAndHeadlineAndRatingAndDescriptionAndCustomDataAsync(string reviewId, string userId, string userAccountId, string headline, int rating, string description, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reviews/"+ (reviewId==null? "" : System.Uri.EscapeDataString(reviewId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&userAccountId=" + (userAccountId==null? "" : System.Uri.EscapeDataString(userAccountId))+"&headline=" + (headline==null? "" : System.Uri.EscapeDataString(headline))+"&rating="+rating+"&description=" + (description==null? "" : System.Uri.EscapeDataString(description))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -3883,6 +3923,7 @@ namespace MyNS
 		/// <param name="userId">The id of the user that is performing the action</param>
 		/// <param name="value">The increment amount. Default is 1 if no value is provided.</param>
 		/// <param name="date">The date (in millis) for when this increment occurred. The default is the current date if no value is provided.</param>
+		/// <returns>OK</returns>
 		public async Task StatsIncrement_fieldPostByAppIdAndUserIdAndValueAndDateAsync(string field, string appId, string userId, int value, long date, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stats/increment/"+ (field==null? "" : System.Uri.EscapeDataString(field))+"&appId=" + (appId==null? "" : System.Uri.EscapeDataString(appId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&value="+value+"&date="+date;
@@ -3908,6 +3949,7 @@ namespace MyNS
 		/// <param name="start">The start date for this series (in millis)</param>
 		/// <param name="end">The end date for this series (in millis)</param>
 		/// <param name="query">A query document. Example: {'developerId': '112'} matches all the apps that have the developer with id 112</param>
+		/// <returns>OK</returns>
 		public async Task StatsSeries_period_fieldsGetByStartAndEndAndQueryAsync(StatsSeries_period_fieldsGetByStartAndEndAndQueryPeriod period, string fields, long start, long end, string query, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stats/series/"+period+"/"+ (fields==null? "" : System.Uri.EscapeDataString(fields))+"&start="+start+"&end="+end+"&query=" + (query==null? "" : System.Uri.EscapeDataString(query));
@@ -3936,6 +3978,7 @@ namespace MyNS
 		/// <param name="query">A query document. Example: {'developerId': '112'} matches all the apps that have the developer with id 112</param>
 		/// <param name="start">The start date for this total (in millis)</param>
 		/// <param name="end">The end date for this total (in millis)</param>
+		/// <returns>OK</returns>
 		public async Task StatsTotalGetByFieldsAndQueryAndStartAndEndAsync(string fields, string query, long start, long end, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stats/total?fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields))+"&query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&start="+start+"&end="+end;
@@ -3963,6 +4006,7 @@ namespace MyNS
 		/// Stripe_gatewayDeveloper_developerIdAccountsGet stripe-gateway/developer/{developerId}/accounts
 		/// </summary>
 		/// <param name="developerId">The id of the developer connecting their Stripe account</param>
+		/// <returns>OK</returns>
 		public async Task Stripe_gatewayDeveloper_developerIdAccountsGetAsync(string developerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stripe-gateway/developer/"+ (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"/accounts";
@@ -3992,6 +4036,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="developerId">The id of the developer connecting their Stripe account</param>
 		/// <param name="redirectUrl">The URL to redirect this developer after they have connected their Stripe account</param>
+		/// <returns>OK</returns>
 		public async Task Stripe_gatewayDeveloper_developerIdAccountsPostByRedirectUrlAsync(string developerId, string redirectUrl, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stripe-gateway/developer/"+ (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"/accounts&redirectUrl=" + (redirectUrl==null? "" : System.Uri.EscapeDataString(redirectUrl));
@@ -4016,6 +4061,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="developerId">The id of the developer disconnecting their Stripe account</param>
 		/// <param name="stripeId">The id of the stripe account to disconnect</param>
+		/// <returns>OK</returns>
 		public async Task Stripe_gatewayDeveloper_developerIdAccounts_stripeIdDeleteAsync(string developerId, string stripeId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stripe-gateway/developer/"+ (developerId==null? "" : System.Uri.EscapeDataString(developerId))+"/accounts/"+ (stripeId==null? "" : System.Uri.EscapeDataString(stripeId));
@@ -4043,6 +4089,7 @@ namespace MyNS
 		/// Stripe_gatewayUser_userIdCardsGet stripe-gateway/user/{userId}/cards
 		/// </summary>
 		/// <param name="userId">The id of the user requesting their credit cards</param>
+		/// <returns>OK</returns>
 		public async Task Stripe_gatewayUser_userIdCardsGetAsync(string userId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stripe-gateway/user/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/cards";
@@ -4072,6 +4119,7 @@ namespace MyNS
 		/// <param name="userId">The id of the user adding their credit card</param>
 		/// <param name="token">The Stripe token returned by the Stripe.js Stripe.card.createToken call</param>
 		/// <param name="isDefault">Set to true if this should be set to be the default credit card</param>
+		/// <returns>OK</returns>
 		public async Task Stripe_gatewayUser_userIdCardsPostByTokenAndIsDefaultAsync(string userId, string token, bool isDefault, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stripe-gateway/user/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/cards&token=" + (token==null? "" : System.Uri.EscapeDataString(token))+"&isDefault="+isDefault;
@@ -4093,6 +4141,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userId">The id of the user removing their credit card</param>
 		/// <param name="cardId">The id of the credit card to remove</param>
+		/// <returns>OK</returns>
 		public async Task Stripe_gatewayUser_userIdCards_cardIdDeleteAsync(string userId, string cardId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stripe-gateway/user/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/cards/"+ (cardId==null? "" : System.Uri.EscapeDataString(cardId));
@@ -4129,6 +4178,7 @@ namespace MyNS
 		/// <param name="address_line2">The card holder's street address</param>
 		/// <param name="address_state">The card holder's city state/province</param>
 		/// <param name="address_zip">The card holder's zip/postal code</param>
+		/// <returns>OK</returns>
 		public async Task Stripe_gatewayUser_userIdCards_cardIdPostByIsDefaultAndAddress_cityAndAddress_countryAndAddress_line1AndAddress_line2AndAddress_stateAndAddress_zipAsync(string userId, string cardId, bool isDefault, string address_city, string address_country, string address_line1, string address_line2, string address_state, string address_zip, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stripe-gateway/user/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/cards/"+ (cardId==null? "" : System.Uri.EscapeDataString(cardId))+"&isDefault="+isDefault+"&address_city=" + (address_city==null? "" : System.Uri.EscapeDataString(address_city))+"&address_country=" + (address_country==null? "" : System.Uri.EscapeDataString(address_country))+"&address_line1=" + (address_line1==null? "" : System.Uri.EscapeDataString(address_line1))+"&address_line2=" + (address_line2==null? "" : System.Uri.EscapeDataString(address_line2))+"&address_state=" + (address_state==null? "" : System.Uri.EscapeDataString(address_state))+"&address_zip=" + (address_zip==null? "" : System.Uri.EscapeDataString(address_zip));
@@ -4154,6 +4204,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'date':1} sorts the results by total in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task TransactionsGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "transactions?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -4236,6 +4287,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="transactionId">The id of the transaction to be updated</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task Transactions_transactionIdPostByCustomDataAsync(string transactionId, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "transactions/"+ (transactionId==null? "" : System.Uri.EscapeDataString(transactionId))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -4261,6 +4313,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'name':1} sorts the results by name in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task UserAccountsGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "userAccounts?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -4286,6 +4339,7 @@ namespace MyNS
 		/// UserAccounts_userAccountIdDelete userAccounts/{userAccountId}
 		/// </summary>
 		/// <param name="userAccountId">The id of the user account to be removed</param>
+		/// <returns>OK</returns>
 		public async Task UserAccounts_userAccountIdDeleteAsync(string userAccountId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "userAccounts/"+ (userAccountId==null? "" : System.Uri.EscapeDataString(userAccountId));
@@ -4311,6 +4365,7 @@ namespace MyNS
 		/// UserAccounts_userAccountIdGet userAccounts/{userAccountId}
 		/// </summary>
 		/// <param name="userAccountId">The id of the user account to be located</param>
+		/// <returns>OK</returns>
 		public async Task UserAccounts_userAccountIdGetAsync(string userAccountId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "userAccounts/"+ (userAccountId==null? "" : System.Uri.EscapeDataString(userAccountId));
@@ -4340,6 +4395,7 @@ namespace MyNS
 		/// <param name="email">The contact email address</param>
 		/// <param name="name">The user account name</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task UserAccounts_userAccountIdPatchByUserIdAndEmailAndNameAndCustomDataAsync(string userAccountId, string userId, string email, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "userAccounts/"+ (userAccountId==null? "" : System.Uri.EscapeDataString(userAccountId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -4364,6 +4420,7 @@ namespace MyNS
 		/// <param name="email">The contact email address</param>
 		/// <param name="name">The user account name</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task UserAccounts_userAccountIdPostByUserIdAndEmailAndNameAndCustomDataAsync(string userAccountId, string userId, string email, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "userAccounts/"+ (userAccountId==null? "" : System.Uri.EscapeDataString(userAccountId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -4389,6 +4446,7 @@ namespace MyNS
 		/// <param name="sort">A sort document. Example: {'name':1} sorts the results by name in ascending order</param>
 		/// <param name="pageNumber">The result set page number to be returned</param>
 		/// <param name="limit">The maximum number of results to return per page</param>
+		/// <returns>OK</returns>
 		public async Task UsersGetByQueryAndSortAndPageNumberAndLimitAsync(string query, string sort, int pageNumber, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users?query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&pageNumber="+pageNumber+"&limit="+limit;
@@ -4416,6 +4474,7 @@ namespace MyNS
 		/// Users_userIdDelete users/{userId}
 		/// </summary>
 		/// <param name="userId">The id of the user to be removed</param>
+		/// <returns>OK</returns>
 		public async Task Users_userIdDeleteAsync(string userId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId));
@@ -4443,6 +4502,7 @@ namespace MyNS
 		/// Users_userIdGet users/{userId}
 		/// </summary>
 		/// <param name="userId">The id of the user to be located</param>
+		/// <returns>OK</returns>
 		public async Task Users_userIdGetAsync(string userId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId));
@@ -4473,6 +4533,7 @@ namespace MyNS
 		/// <param name="username">The user's username</param>
 		/// <param name="name">The user's name</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task Users_userIdPatchByTypeAndEmailAndUsernameAndNameAndCustomDataAsync(string userId, string type, string email, string username, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&username=" + (username==null? "" : System.Uri.EscapeDataString(username))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));
@@ -4498,6 +4559,7 @@ namespace MyNS
 		/// <param name="username">The user's username</param>
 		/// <param name="name">The user's name</param>
 		/// <param name="customData">A custom JSON object that you can create and attach to this record</param>
+		/// <returns>OK</returns>
 		public async Task Users_userIdPostByTypeAndEmailAndUsernameAndNameAndCustomDataAsync(string userId, string type, string email, string username, string name, string customData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"&type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&email=" + (email==null? "" : System.Uri.EscapeDataString(email))+"&username=" + (username==null? "" : System.Uri.EscapeDataString(username))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&customData=" + (customData==null? "" : System.Uri.EscapeDataString(customData));

@@ -2588,7 +2588,8 @@ namespace MyNS
 		/// Account_access_consentsPost account-access-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task Account_access_consentsPostAsync(OBReadConsent1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Account Access Consents Created</returns>
+		public async Task<OBReadConsentResponse1> Account_access_consentsPostAsync(OBReadConsent1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account-access-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2606,6 +2607,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<OBReadConsentResponse1>(jsonReader);
 			}
 			finally
 			{
@@ -3111,7 +3116,8 @@ namespace MyNS
 		/// SandboxPost sandbox
 		/// </summary>
 		/// <param name="requestBody">SandboxRequest</param>
-		public async Task SandboxPostAsync(SandboxRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Sandbox> SandboxPostAsync(SandboxRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sandbox";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3129,6 +3135,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Sandbox>(jsonReader);
 			}
 			finally
 			{

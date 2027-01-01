@@ -2863,7 +2863,8 @@ namespace MyNS
 		/// AddAristaSwitch data-sources/arista-switches
 		/// </summary>
 		/// <param name="requestBody">Add a cisco switch as datasource</param>
-		public async Task AddAristaSwitchAsync(AristaSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<AristaSwitchDataSource> AddAristaSwitchAsync(AristaSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/arista-switches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2878,6 +2879,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AristaSwitchDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3109,7 +3112,8 @@ namespace MyNS
 		/// Add brocade switch as a data source
 		/// AddBrocadeSwitch data-sources/brocade-switches
 		/// </summary>
-		public async Task AddBrocadeSwitchAsync(BrocadeSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<BrocadeSwitchDataSource> AddBrocadeSwitchAsync(BrocadeSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/brocade-switches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3124,6 +3128,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BrocadeSwitchDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3354,7 +3360,8 @@ namespace MyNS
 		/// AddCheckpointFirewall data-sources/checkpoint-firewalls
 		/// </summary>
 		/// <param name="requestBody">Add a vSec Checkpoint firewall as data source</param>
-		public async Task AddCheckpointFirewallAsync(CheckpointFirewallDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<CheckpointFirewallDataSource> AddCheckpointFirewallAsync(CheckpointFirewallDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/checkpoint-firewalls";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3369,6 +3376,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CheckpointFirewallDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3542,7 +3551,8 @@ namespace MyNS
 		/// AddCiscoSwitch data-sources/cisco-switches
 		/// </summary>
 		/// <param name="requestBody">Add a cisco switch as datasource.</param>
-		public async Task AddCiscoSwitchAsync(CiscoSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<CiscoSwitchDataSource> AddCiscoSwitchAsync(CiscoSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/cisco-switches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3557,6 +3567,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CiscoSwitchDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3788,7 +3800,8 @@ namespace MyNS
 		/// Add a dell switch as data source
 		/// AddDellSwitch data-sources/dell-switches
 		/// </summary>
-		public async Task AddDellSwitchAsync(DellSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<DellSwitchDataSource> AddDellSwitchAsync(DellSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/dell-switches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3803,6 +3816,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DellSwitchDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4034,7 +4049,8 @@ namespace MyNS
 		/// Add a hp oneview manager data source
 		/// AddHpovManager data-sources/hpov-managers
 		/// </summary>
-		public async Task AddHpovManagerAsync(HPOneViewManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<HPOneViewManagerDataSource> AddHpovManagerAsync(HPOneViewManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/hpov-managers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4049,6 +4065,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<HPOneViewManagerDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4221,7 +4239,8 @@ namespace MyNS
 		/// AddHpvcManager data-sources/hpvc-managers
 		/// </summary>
 		/// <param name="requestBody">Add a switch as datasource</param>
-		public async Task AddHpvcManagerAsync(HPVCManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<HPVCManagerDataSource> AddHpvcManagerAsync(HPVCManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/hpvc-managers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4236,6 +4255,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<HPVCManagerDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4408,7 +4429,8 @@ namespace MyNS
 		/// AddJuniperSwitch data-sources/juniper-switches
 		/// </summary>
 		/// <param name="requestBody">Add a cisco switch as datasource</param>
-		public async Task AddJuniperSwitchAsync(JuniperSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<JuniperSwitchDataSource> AddJuniperSwitchAsync(JuniperSwitchDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/juniper-switches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4423,6 +4445,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<JuniperSwitchDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4654,7 +4678,8 @@ namespace MyNS
 		/// Add a nsx-v manager data source
 		/// AddNsxvManagerDatasource data-sources/nsxv-managers
 		/// </summary>
-		public async Task AddNsxvManagerDatasourceAsync(NSXVManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<NSXVManagerDataSource> AddNsxvManagerDatasourceAsync(NSXVManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/nsxv-managers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4669,6 +4694,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<NSXVManagerDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4901,7 +4928,8 @@ namespace MyNS
 		/// AddPanoramaFirewall data-sources/panorama-firewalls
 		/// </summary>
 		/// <param name="requestBody">Add a panorama firewall as datasource</param>
-		public async Task AddPanoramaFirewallAsync(PanFirewallDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<PanFirewallDataSource> AddPanoramaFirewallAsync(PanFirewallDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/panorama-firewalls";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4916,6 +4944,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PanFirewallDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5087,7 +5117,8 @@ namespace MyNS
 		/// Add an ucs manager as data source
 		/// AddUcsManager data-sources/ucs-managers
 		/// </summary>
-		public async Task AddUcsManagerAsync(UCSManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<UCSManagerDataSource> AddUcsManagerAsync(UCSManagerDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/ucs-managers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5102,6 +5133,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UCSManagerDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5335,7 +5368,8 @@ namespace MyNS
 		/// AddVcenterDatasource data-sources/vcenters
 		/// </summary>
 		/// <param name="requestBody">VCenter Credentials</param>
-		public async Task AddVcenterDatasourceAsync(VCenterDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<VCenterDataSource> AddVcenterDatasourceAsync(VCenterDataSourceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "data-sources/vcenters";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5350,6 +5384,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<VCenterDataSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6950,7 +6986,8 @@ namespace MyNS
 		/// application. An application name is unique and should not conflict with another application name.
 		/// AddApplication groups/applications
 		/// </summary>
-		public async Task AddApplicationAsync(ApplicationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<Application> AddApplicationAsync(ApplicationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "groups/applications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6965,6 +7002,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Application>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7063,7 +7102,8 @@ namespace MyNS
 		/// AddTier groups/applications/{id}/tiers
 		/// </summary>
 		/// <param name="id">entity id</param>
-		public async Task AddTierAsync(string id, TierRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<Tier> AddTierAsync(string id, TierRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "groups/applications/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/tiers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7078,6 +7118,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Tier>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

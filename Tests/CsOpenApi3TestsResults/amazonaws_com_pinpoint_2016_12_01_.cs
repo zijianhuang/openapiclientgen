@@ -9306,7 +9306,8 @@ namespace MyNS
 		/// <p>Creates an application.</p>
 		/// CreateApp v1/apps
 		/// </summary>
-		public async Task CreateAppAsync(CreateAppPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAppResponse> CreateAppAsync(CreateAppPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/apps";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9321,6 +9322,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAppResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9362,7 +9365,8 @@ namespace MyNS
 		/// CreateCampaign v1/apps/{application_id}/campaigns
 		/// </summary>
 		/// <param name="application_id">The unique identifier for the application. This identifier is displayed as the <b>Project ID</b> on the Amazon Pinpoint console.</param>
-		public async Task CreateCampaignAsync(string application_id, CreateCampaignPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateCampaignResponse> CreateCampaignAsync(string application_id, CreateCampaignPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/apps/{application_id}/campaigns";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9377,6 +9381,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCampaignResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9419,7 +9425,8 @@ namespace MyNS
 		/// CreateEmailTemplate v1/templates/{template_name}/email
 		/// </summary>
 		/// <param name="template_name">The name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.</param>
-		public async Task CreateEmailTemplateAsync(string template_name, CreateEmailTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateEmailTemplateResponse> CreateEmailTemplateAsync(string template_name, CreateEmailTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/templates/{template_name}/email";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9434,6 +9441,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateEmailTemplateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9587,7 +9596,8 @@ namespace MyNS
 		/// CreateImportJob v1/apps/{application_id}/jobs/import
 		/// </summary>
 		/// <param name="application_id">The unique identifier for the application. This identifier is displayed as the <b>Project ID</b> on the Amazon Pinpoint console.</param>
-		public async Task CreateImportJobAsync(string application_id, CreateImportJobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateImportJobResponse> CreateImportJobAsync(string application_id, CreateImportJobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/apps/{application_id}/jobs/import";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9602,6 +9612,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateImportJobResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9644,7 +9656,8 @@ namespace MyNS
 		/// CreateInAppTemplate v1/templates/{template_name}/inapp
 		/// </summary>
 		/// <param name="template_name">The name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.</param>
-		public async Task CreateInAppTemplateAsync(string template_name, CreateInAppTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateInAppTemplateResponse> CreateInAppTemplateAsync(string template_name, CreateInAppTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/templates/{template_name}/inapp";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9659,6 +9672,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateInAppTemplateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9755,7 +9770,8 @@ namespace MyNS
 		/// CreateJourney v1/apps/{application_id}/journeys
 		/// </summary>
 		/// <param name="application_id">The unique identifier for the application. This identifier is displayed as the <b>Project ID</b> on the Amazon Pinpoint console.</param>
-		public async Task CreateJourneyAsync(string application_id, CreateJourneyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateJourneyResponse> CreateJourneyAsync(string application_id, CreateJourneyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/apps/{application_id}/journeys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9770,6 +9786,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateJourneyResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9812,7 +9830,8 @@ namespace MyNS
 		/// CreatePushTemplate v1/templates/{template_name}/push
 		/// </summary>
 		/// <param name="template_name">The name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.</param>
-		public async Task CreatePushTemplateAsync(string template_name, CreatePushTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatePushTemplateResponse> CreatePushTemplateAsync(string template_name, CreatePushTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/templates/{template_name}/push";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9827,6 +9846,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatePushTemplateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9922,7 +9943,8 @@ namespace MyNS
 		/// Creates an Amazon Pinpoint configuration for a recommender model.
 		/// CreateRecommenderConfiguration v1/recommenders
 		/// </summary>
-		public async Task CreateRecommenderConfigurationAsync(CreateRecommenderConfigurationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateRecommenderConfigurationResponse> CreateRecommenderConfigurationAsync(CreateRecommenderConfigurationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/recommenders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9937,6 +9959,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateRecommenderConfigurationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9978,7 +10002,8 @@ namespace MyNS
 		/// CreateSegment v1/apps/{application_id}/segments
 		/// </summary>
 		/// <param name="application_id">The unique identifier for the application. This identifier is displayed as the <b>Project ID</b> on the Amazon Pinpoint console.</param>
-		public async Task CreateSegmentAsync(string application_id, CreateSegmentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSegmentResponse> CreateSegmentAsync(string application_id, CreateSegmentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/apps/{application_id}/segments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9993,6 +10018,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSegmentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10035,7 +10062,8 @@ namespace MyNS
 		/// CreateSmsTemplate v1/templates/{template_name}/sms
 		/// </summary>
 		/// <param name="template_name">The name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.</param>
-		public async Task CreateSmsTemplateAsync(string template_name, CreateSmsTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSmsTemplateResponse> CreateSmsTemplateAsync(string template_name, CreateSmsTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/templates/{template_name}/sms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10050,6 +10078,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSmsTemplateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10146,7 +10176,8 @@ namespace MyNS
 		/// CreateVoiceTemplate v1/templates/{template_name}/voice
 		/// </summary>
 		/// <param name="template_name">The name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.</param>
-		public async Task CreateVoiceTemplateAsync(string template_name, CreateVoiceTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateVoiceTemplateResponse> CreateVoiceTemplateAsync(string template_name, CreateVoiceTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/templates/{template_name}/voice";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10161,6 +10192,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateVoiceTemplateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

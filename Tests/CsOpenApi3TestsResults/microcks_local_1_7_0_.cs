@@ -1889,7 +1889,8 @@ namespace MyNS
 		/// Create a new ImportJob
 		/// CreateImportJob jobs
 		/// </summary>
-		public async Task CreateImportJobAsync(ImportJob requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created ImportJob</returns>
+		public async Task<ImportJob> CreateImportJobAsync(ImportJob requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "jobs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1904,6 +1905,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ImportJob>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2400,7 +2403,8 @@ namespace MyNS
 		/// Create a new Secret
 		/// CreateSecret secrets
 		/// </summary>
-		public async Task CreateSecretAsync(Secret requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created Secret</returns>
+		public async Task<Secret> CreateSecretAsync(Secret requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "secrets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2415,6 +2419,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Secret>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2747,7 +2753,8 @@ namespace MyNS
 		/// Create a new Test
 		/// CreateTest tests
 		/// </summary>
-		public async Task CreateTestAsync(TestRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created TestResult (empty shell cause tests are executed asynchronously)</returns>
+		public async Task<TestResult> CreateTestAsync(TestRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tests";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2762,6 +2769,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TestResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

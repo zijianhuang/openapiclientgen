@@ -948,7 +948,8 @@ namespace MyNS
 		/// Deployments_Create v3/deployments
 		/// </summary>
 		/// <param name="requestBody">The deployment object to create.</param>
-		public async Task Deployments_CreateAsync(CreateDeployment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Deployment was created.</returns>
+		public async Task<CreateDeploymentResult> Deployments_CreateAsync(CreateDeployment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/deployments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -963,6 +964,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDeploymentResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1090,7 +1093,8 @@ namespace MyNS
 		/// Logs_Create v3/logs
 		/// </summary>
 		/// <param name="requestBody">The log object to create.</param>
-		public async Task Logs_CreateAsync(CreateLog requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Log where successfully created.</returns>
+		public async Task<CreateLogResult> Logs_CreateAsync(CreateLog requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/logs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1105,6 +1109,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateLogResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

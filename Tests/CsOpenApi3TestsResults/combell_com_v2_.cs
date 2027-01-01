@@ -2393,6 +2393,7 @@ namespace MyNS
 		/// <param name="domain_name">The domain name.</param>
 		/// <param name="domainName">Automatically added</param>
 		/// <param name="requestBody">The record to create</param>
+		/// <returns>Success</returns>
 		public async Task DNS_recordsPostByDomain_nameAndDomainNameAsync(string domain_name, string domainName, DnsRecord requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dns/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/records?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
@@ -2915,6 +2916,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="domain_name">Linux hosting domain name.</param>
 		/// <param name="domainName">Automatically added</param>
+		/// <returns>Success</returns>
 		public async Task AddScheduledTasksAsync(string domain_name, string domainName, ScheduledTask requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "linuxhostings/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/scheduledtasks?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
@@ -3064,6 +3066,7 @@ namespace MyNS
 		/// <param name="domainName">Automatically added</param>
 		/// <param name="siteName">Automatically added</param>
 		/// <param name="requestBody">Add host header request</param>
+		/// <returns>Success</returns>
 		public async Task CreateHostHeaderAsync(string domain_name, string site_name, string domainName, string siteName, AddHostHeaderRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "linuxhostings/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/sites/"+ (siteName==null? "" : System.Uri.EscapeDataString(siteName))+"/hostheaders?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name))+"&site_name=" + (site_name==null? "" : System.Uri.EscapeDataString(site_name));
@@ -3181,6 +3184,7 @@ namespace MyNS
 		/// <param name="domain_name">Linux hosting domain name.</param>
 		/// <param name="domainName">Automatically added</param>
 		/// <param name="requestBody">SSH key public key.</param>
+		/// <returns>Success</returns>
 		public async Task AddSshKeyAsync(string domain_name, string domainName, AddSshKeyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "linuxhostings/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/ssh/keys?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
@@ -3297,6 +3301,7 @@ namespace MyNS
 		/// <param name="domain_name">Linux hosting domain name.</param>
 		/// <param name="domainName">Automatically added</param>
 		/// <param name="requestBody">Add subsite request</param>
+		/// <returns>Success</returns>
 		public async Task CreateSubsiteAsync(string domain_name, string domainName, AddSubsiteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "linuxhostings/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/subsites?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
@@ -3381,6 +3386,7 @@ namespace MyNS
 		/// CreateMailbox mailboxes
 		/// </summary>
 		/// <param name="requestBody">The add mailbox request.</param>
+		/// <returns>Success</returns>
 		public async Task CreateMailboxAsync(CreateMailboxRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mailboxes";
@@ -3581,6 +3587,7 @@ namespace MyNS
 		/// <param name="domain_name">Mail zone domain name.</param>
 		/// <param name="domainName">Automatically added</param>
 		/// <param name="requestBody">Contains the alias information.</param>
+		/// <returns>Success</returns>
 		public async Task CreateAliasAsync(string domain_name, string domainName, CreateAliasRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mailzones/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/aliases?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
@@ -3698,6 +3705,7 @@ namespace MyNS
 		/// <param name="domain_name">Mail zone domain name.</param>
 		/// <param name="domainName">Automatically added</param>
 		/// <param name="requestBody">Contains the catch-all information.</param>
+		/// <returns>Success</returns>
 		public async Task CreateCatchAllAsync(string domain_name, string domainName, CreateCatchAllRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mailzones/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/catchall?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
@@ -3755,6 +3763,7 @@ namespace MyNS
 		/// <param name="domain_name">Mail zone domain name.</param>
 		/// <param name="domainName">Automatically added</param>
 		/// <param name="requestBody">Contains the smtp domain information.</param>
+		/// <returns>Success</returns>
 		public async Task CreateSmtpDomainAsync(string domain_name, string domainName, CreateSmtpDomainRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mailzones/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/smtpdomains?domain_name=" + (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
@@ -4214,6 +4223,7 @@ namespace MyNS
 		/// Please note that promotional pricing does not apply for purchases made through our API.
 		/// AddSslCertificateRequest sslcertificaterequests
 		/// </summary>
+		/// <returns>Success</returns>
 		public async Task AddSslCertificateRequestAsync(CreateSslCertificateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sslcertificaterequests";

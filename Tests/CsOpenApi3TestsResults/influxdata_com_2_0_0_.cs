@@ -9616,7 +9616,8 @@ namespace MyNS
 		/// List all top level routes
 		/// GetRoutes 
 		/// </summary>
-		public async Task GetRoutesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>All routes</returns>
+		public async Task<Routes> GetRoutesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -9629,6 +9630,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Routes>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9672,7 +9675,8 @@ namespace MyNS
 		/// PostAuthorizations authorizations
 		/// </summary>
 		/// <param name="requestBody">Authorization to create</param>
-		public async Task PostAuthorizationsAsync(AuthorizationPostRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Authorization created</returns>
+		public async Task<Authorization> PostAuthorizationsAsync(AuthorizationPostRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "authorizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9687,6 +9691,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Authorization>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9699,7 +9705,8 @@ namespace MyNS
 		/// DeleteAuthorizationsID authorizations/{authID}
 		/// </summary>
 		/// <param name="authID">The ID of the authorization to delete.</param>
-		public async Task DeleteAuthorizationsIDAsync(string authID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Non 2XX error response from server.</returns>
+		public async Task<Error> DeleteAuthorizationsIDAsync(string authID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "authorizations/"+ (authID==null? "" : System.Uri.EscapeDataString(authID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -9712,6 +9719,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9820,7 +9829,8 @@ namespace MyNS
 		/// PostBuckets buckets
 		/// </summary>
 		/// <param name="requestBody">Bucket to create</param>
-		public async Task PostBucketsAsync(PostBucketRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Bucket created</returns>
+		public async Task<Bucket> PostBucketsAsync(PostBucketRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9835,6 +9845,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Bucket>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9847,7 +9859,8 @@ namespace MyNS
 		/// DeleteBucketsID buckets/{bucketID}
 		/// </summary>
 		/// <param name="bucketID">The ID of the bucket to delete.</param>
-		public async Task DeleteBucketsIDAsync(string bucketID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteBucketsIDAsync(string bucketID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/"+ (bucketID==null? "" : System.Uri.EscapeDataString(bucketID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -9860,6 +9873,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9960,7 +9975,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="bucketID">The bucket ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostBucketsIDLabelsAsync(string bucketID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The newly added label</returns>
+		public async Task<LabelResponse> PostBucketsIDLabelsAsync(string bucketID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/"+ (bucketID==null? "" : System.Uri.EscapeDataString(bucketID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9975,6 +9991,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9988,7 +10006,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="bucketID">The bucket ID.</param>
 		/// <param name="labelID">The ID of the label to delete.</param>
-		public async Task DeleteBucketsIDLabelsIDAsync(string bucketID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteBucketsIDLabelsIDAsync(string bucketID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/"+ (bucketID==null? "" : System.Uri.EscapeDataString(bucketID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10001,6 +10020,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10042,7 +10063,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="bucketID">The bucket ID.</param>
 		/// <param name="requestBody">User to add as member</param>
-		public async Task PostBucketsIDMembersAsync(string bucketID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Member added to bucket</returns>
+		public async Task<ResourceMember> PostBucketsIDMembersAsync(string bucketID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/"+ (bucketID==null? "" : System.Uri.EscapeDataString(bucketID))+"/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10057,6 +10079,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceMember>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10070,7 +10094,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the member to remove.</param>
 		/// <param name="bucketID">The bucket ID.</param>
-		public async Task DeleteBucketsIDMembersIDAsync(string userID, string bucketID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteBucketsIDMembersIDAsync(string userID, string bucketID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/"+ (bucketID==null? "" : System.Uri.EscapeDataString(bucketID))+"/members/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10083,6 +10108,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10124,7 +10151,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="bucketID">The bucket ID.</param>
 		/// <param name="requestBody">User to add as owner</param>
-		public async Task PostBucketsIDOwnersAsync(string bucketID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Bucket owner added</returns>
+		public async Task<ResourceOwner> PostBucketsIDOwnersAsync(string bucketID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/"+ (bucketID==null? "" : System.Uri.EscapeDataString(bucketID))+"/owners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10139,6 +10167,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceOwner>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10152,7 +10182,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the owner to remove.</param>
 		/// <param name="bucketID">The bucket ID.</param>
-		public async Task DeleteBucketsIDOwnersIDAsync(string userID, string bucketID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteBucketsIDOwnersIDAsync(string userID, string bucketID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "buckets/"+ (bucketID==null? "" : System.Uri.EscapeDataString(bucketID))+"/owners/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10165,6 +10196,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10209,7 +10242,8 @@ namespace MyNS
 		/// CreateCheck checks
 		/// </summary>
 		/// <param name="requestBody">Check to create</param>
-		public async Task CreateCheckAsync(PostCheck requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Check created</returns>
+		public async Task<Check> CreateCheckAsync(PostCheck requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "checks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10224,6 +10258,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Check>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10236,7 +10272,8 @@ namespace MyNS
 		/// DeleteChecksID checks/{checkID}
 		/// </summary>
 		/// <param name="checkID">The check ID.</param>
-		public async Task DeleteChecksIDAsync(string checkID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteChecksIDAsync(string checkID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "checks/"+ (checkID==null? "" : System.Uri.EscapeDataString(checkID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10249,6 +10286,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10380,7 +10419,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="checkID">The check ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostChecksIDLabelsAsync(string checkID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The label was added to the check</returns>
+		public async Task<LabelResponse> PostChecksIDLabelsAsync(string checkID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "checks/"+ (checkID==null? "" : System.Uri.EscapeDataString(checkID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10395,6 +10435,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10408,7 +10450,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="checkID">The check ID.</param>
 		/// <param name="labelID">The ID of the label to delete.</param>
-		public async Task DeleteChecksIDLabelsIDAsync(string checkID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteChecksIDLabelsIDAsync(string checkID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "checks/"+ (checkID==null? "" : System.Uri.EscapeDataString(checkID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10421,6 +10464,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10497,7 +10542,8 @@ namespace MyNS
 		/// PostDashboards dashboards
 		/// </summary>
 		/// <param name="requestBody">Dashboard to create</param>
-		public async Task PostDashboardsAsync(CreateDashboardRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added dashboard</returns>
+		public async Task<Dashboard> PostDashboardsAsync(CreateDashboardRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10512,6 +10558,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Dashboard>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10524,7 +10572,8 @@ namespace MyNS
 		/// DeleteDashboardsID dashboards/{dashboardID}
 		/// </summary>
 		/// <param name="dashboardID">The ID of the dashboard to update.</param>
-		public async Task DeleteDashboardsIDAsync(string dashboardID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDashboardsIDAsync(string dashboardID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10537,6 +10586,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10610,7 +10661,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="dashboardID">The ID of the dashboard to update.</param>
 		/// <param name="requestBody">Cell that will be added</param>
-		public async Task PostDashboardsIDCellsAsync(string dashboardID, CreateCell requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Cell successfully added</returns>
+		public async Task<Cell> PostDashboardsIDCellsAsync(string dashboardID, CreateCell requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/cells";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10625,6 +10677,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Cell>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10638,7 +10692,8 @@ namespace MyNS
 		/// PutDashboardsIDCells dashboards/{dashboardID}/cells
 		/// </summary>
 		/// <param name="dashboardID">The ID of the dashboard to update.</param>
-		public async Task PutDashboardsIDCellsAsync(string dashboardID, Cell[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Replaced dashboard cells</returns>
+		public async Task<Dashboard> PutDashboardsIDCellsAsync(string dashboardID, Cell[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/cells";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -10653,6 +10708,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Dashboard>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10666,7 +10723,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="dashboardID">The ID of the dashboard to delete.</param>
 		/// <param name="cellID">The ID of the cell to delete.</param>
-		public async Task DeleteDashboardsIDCellsIDAsync(string dashboardID, string cellID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDashboardsIDCellsIDAsync(string dashboardID, string cellID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/cells/"+ (cellID==null? "" : System.Uri.EscapeDataString(cellID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10679,6 +10737,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10812,7 +10872,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="dashboardID">The dashboard ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostDashboardsIDLabelsAsync(string dashboardID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The label added to the dashboard</returns>
+		public async Task<LabelResponse> PostDashboardsIDLabelsAsync(string dashboardID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10827,6 +10888,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10840,7 +10903,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="dashboardID">The dashboard ID.</param>
 		/// <param name="labelID">The ID of the label to delete.</param>
-		public async Task DeleteDashboardsIDLabelsIDAsync(string dashboardID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDashboardsIDLabelsIDAsync(string dashboardID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10853,6 +10917,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10894,7 +10960,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="dashboardID">The dashboard ID.</param>
 		/// <param name="requestBody">User to add as member</param>
-		public async Task PostDashboardsIDMembersAsync(string dashboardID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added to dashboard members</returns>
+		public async Task<ResourceMember> PostDashboardsIDMembersAsync(string dashboardID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10909,6 +10976,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceMember>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10922,7 +10991,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the member to remove.</param>
 		/// <param name="dashboardID">The dashboard ID.</param>
-		public async Task DeleteDashboardsIDMembersIDAsync(string userID, string dashboardID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDashboardsIDMembersIDAsync(string userID, string dashboardID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/members/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10935,6 +11005,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10976,7 +11048,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="dashboardID">The dashboard ID.</param>
 		/// <param name="requestBody">User to add as owner</param>
-		public async Task PostDashboardsIDOwnersAsync(string dashboardID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added to dashboard owners</returns>
+		public async Task<ResourceOwner> PostDashboardsIDOwnersAsync(string dashboardID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/owners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10991,6 +11064,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceOwner>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11004,7 +11079,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the owner to remove.</param>
 		/// <param name="dashboardID">The dashboard ID.</param>
-		public async Task DeleteDashboardsIDOwnersIDAsync(string userID, string dashboardID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDashboardsIDOwnersIDAsync(string userID, string dashboardID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dashboards/"+ (dashboardID==null? "" : System.Uri.EscapeDataString(dashboardID))+"/owners/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11017,6 +11093,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11062,7 +11140,8 @@ namespace MyNS
 		/// PostDBRP dbrps
 		/// </summary>
 		/// <param name="requestBody">The database retention policy mapping to add</param>
-		public async Task PostDBRPAsync(DBRP requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Database retention policy mapping created</returns>
+		public async Task<DBRP> PostDBRPAsync(DBRP requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dbrps";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11077,6 +11156,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DBRP>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11090,7 +11171,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orgID">Specifies the organization ID of the mapping</param>
 		/// <param name="dbrpID">The database retention policy mapping</param>
-		public async Task DeleteDBRPIDAsync(string orgID, string dbrpID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDBRPIDAsync(string orgID, string dbrpID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "dbrps/"+ (dbrpID==null? "" : System.Uri.EscapeDataString(dbrpID))+"?orgID=" + (orgID==null? "" : System.Uri.EscapeDataString(orgID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11103,6 +11185,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11180,7 +11264,8 @@ namespace MyNS
 		/// <param name="orgID">Specifies the organization ID of the resource.</param>
 		/// <param name="bucketID">Specifies the bucket ID to delete data from.</param>
 		/// <param name="requestBody">Predicate delete request</param>
-		public async Task PostDeleteAsync(string org, string bucket, string orgID, string bucketID, DeletePredicateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>internal server error</returns>
+		public async Task<Error> PostDeleteAsync(string org, string bucket, string orgID, string bucketID, DeletePredicateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "delete?org=" + (org==null? "" : System.Uri.EscapeDataString(org))+"&bucket=" + (bucket==null? "" : System.Uri.EscapeDataString(bucket))+"&orgID=" + (orgID==null? "" : System.Uri.EscapeDataString(orgID))+"&bucketID=" + (bucketID==null? "" : System.Uri.EscapeDataString(bucketID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11195,6 +11280,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11236,7 +11323,8 @@ namespace MyNS
 		/// PostDocumentsTemplates documents/templates
 		/// </summary>
 		/// <param name="requestBody">Template that will be created</param>
-		public async Task PostDocumentsTemplatesAsync(DocumentCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Template created</returns>
+		public async Task<Document> PostDocumentsTemplatesAsync(DocumentCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "documents/templates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11251,6 +11339,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Document>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11263,7 +11353,8 @@ namespace MyNS
 		/// DeleteDocumentsTemplatesID documents/templates/{templateID}
 		/// </summary>
 		/// <param name="templateID">The template ID.</param>
-		public async Task DeleteDocumentsTemplatesIDAsync(string templateID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDocumentsTemplatesIDAsync(string templateID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "documents/templates/"+ (templateID==null? "" : System.Uri.EscapeDataString(templateID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11276,6 +11367,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11376,7 +11469,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="templateID">The template ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostDocumentsTemplatesIDLabelsAsync(string templateID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The label added to the template</returns>
+		public async Task<LabelResponse> PostDocumentsTemplatesIDLabelsAsync(string templateID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "documents/templates/"+ (templateID==null? "" : System.Uri.EscapeDataString(templateID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11391,6 +11485,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11404,7 +11500,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="templateID">The template ID.</param>
 		/// <param name="labelID">The label ID.</param>
-		public async Task DeleteDocumentsTemplatesIDLabelsIDAsync(string templateID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteDocumentsTemplatesIDLabelsIDAsync(string templateID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "documents/templates/"+ (templateID==null? "" : System.Uri.EscapeDataString(templateID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11417,6 +11514,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11511,7 +11610,8 @@ namespace MyNS
 		/// PostLabels labels
 		/// </summary>
 		/// <param name="requestBody">Label to create</param>
-		public async Task PostLabelsAsync(LabelCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added label</returns>
+		public async Task<LabelResponse> PostLabelsAsync(LabelCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11526,6 +11626,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11538,7 +11640,8 @@ namespace MyNS
 		/// DeleteLabelsID labels/{labelID}
 		/// </summary>
 		/// <param name="labelID">The ID of the label to delete.</param>
-		public async Task DeleteLabelsIDAsync(string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteLabelsIDAsync(string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11551,6 +11654,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11649,7 +11754,8 @@ namespace MyNS
 		/// PutMePassword me/password
 		/// </summary>
 		/// <param name="requestBody">New password</param>
-		public async Task PutMePasswordAsync(PasswordResetBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unsuccessful authentication</returns>
+		public async Task<Error> PutMePasswordAsync(PasswordResetBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/password";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -11664,6 +11770,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11708,7 +11816,8 @@ namespace MyNS
 		/// CreateNotificationEndpoint notificationEndpoints
 		/// </summary>
 		/// <param name="requestBody">Notification endpoint to create</param>
-		public async Task CreateNotificationEndpointAsync(PostNotificationEndpoint requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Notification endpoint created</returns>
+		public async Task<NotificationEndpoint> CreateNotificationEndpointAsync(PostNotificationEndpoint requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationEndpoints";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11723,6 +11832,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<NotificationEndpoint>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11735,7 +11846,8 @@ namespace MyNS
 		/// DeleteNotificationEndpointsID notificationEndpoints/{endpointID}
 		/// </summary>
 		/// <param name="endpointID">The notification endpoint ID.</param>
-		public async Task DeleteNotificationEndpointsIDAsync(string endpointID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteNotificationEndpointsIDAsync(string endpointID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationEndpoints/"+ (endpointID==null? "" : System.Uri.EscapeDataString(endpointID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11748,6 +11860,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11879,7 +11993,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="endpointID">The notification endpoint ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostNotificationEndpointIDLabelsAsync(string endpointID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The label was added to the notification endpoint</returns>
+		public async Task<LabelResponse> PostNotificationEndpointIDLabelsAsync(string endpointID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationEndpoints/"+ (endpointID==null? "" : System.Uri.EscapeDataString(endpointID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11894,6 +12009,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11907,7 +12024,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="endpointID">The notification endpoint ID.</param>
 		/// <param name="labelID">The ID of the label to delete.</param>
-		public async Task DeleteNotificationEndpointsIDLabelsIDAsync(string endpointID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteNotificationEndpointsIDLabelsIDAsync(string endpointID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationEndpoints/"+ (endpointID==null? "" : System.Uri.EscapeDataString(endpointID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11920,6 +12038,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11966,7 +12086,8 @@ namespace MyNS
 		/// CreateNotificationRule notificationRules
 		/// </summary>
 		/// <param name="requestBody">Notification rule to create</param>
-		public async Task CreateNotificationRuleAsync(PostNotificationRule requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Notification rule created</returns>
+		public async Task<NotificationRule> CreateNotificationRuleAsync(PostNotificationRule requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationRules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11981,6 +12102,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<NotificationRule>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11993,7 +12116,8 @@ namespace MyNS
 		/// DeleteNotificationRulesID notificationRules/{ruleID}
 		/// </summary>
 		/// <param name="ruleID">The notification rule ID.</param>
-		public async Task DeleteNotificationRulesIDAsync(string ruleID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteNotificationRulesIDAsync(string ruleID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationRules/"+ (ruleID==null? "" : System.Uri.EscapeDataString(ruleID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12006,6 +12130,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12137,7 +12263,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ruleID">The notification rule ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostNotificationRuleIDLabelsAsync(string ruleID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The label was added to the notification rule</returns>
+		public async Task<LabelResponse> PostNotificationRuleIDLabelsAsync(string ruleID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationRules/"+ (ruleID==null? "" : System.Uri.EscapeDataString(ruleID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12152,6 +12279,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12165,7 +12294,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ruleID">The notification rule ID.</param>
 		/// <param name="labelID">The ID of the label to delete.</param>
-		public async Task DeleteNotificationRulesIDLabelsIDAsync(string ruleID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteNotificationRulesIDLabelsIDAsync(string ruleID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "notificationRules/"+ (ruleID==null? "" : System.Uri.EscapeDataString(ruleID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12178,6 +12308,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12252,7 +12384,8 @@ namespace MyNS
 		/// PostOrgs orgs
 		/// </summary>
 		/// <param name="requestBody">Organization to create</param>
-		public async Task PostOrgsAsync(PostOrganizationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Organization created</returns>
+		public async Task<Organization> PostOrgsAsync(PostOrganizationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12267,6 +12400,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Organization>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12279,7 +12414,8 @@ namespace MyNS
 		/// DeleteOrgsID orgs/{orgID}
 		/// </summary>
 		/// <param name="orgID">The ID of the organization to delete.</param>
-		public async Task DeleteOrgsIDAsync(string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteOrgsIDAsync(string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (orgID==null? "" : System.Uri.EscapeDataString(orgID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12292,6 +12428,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12392,7 +12530,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orgID">The organization ID.</param>
 		/// <param name="requestBody">User to add as member</param>
-		public async Task PostOrgsIDMembersAsync(string orgID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added to organization created</returns>
+		public async Task<ResourceMember> PostOrgsIDMembersAsync(string orgID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (orgID==null? "" : System.Uri.EscapeDataString(orgID))+"/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12407,6 +12546,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceMember>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12420,7 +12561,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the member to remove.</param>
 		/// <param name="orgID">The organization ID.</param>
-		public async Task DeleteOrgsIDMembersIDAsync(string userID, string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteOrgsIDMembersIDAsync(string userID, string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (orgID==null? "" : System.Uri.EscapeDataString(orgID))+"/members/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12433,6 +12575,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12474,7 +12618,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orgID">The organization ID.</param>
 		/// <param name="requestBody">User to add as owner</param>
-		public async Task PostOrgsIDOwnersAsync(string orgID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Organization owner added</returns>
+		public async Task<ResourceOwner> PostOrgsIDOwnersAsync(string orgID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (orgID==null? "" : System.Uri.EscapeDataString(orgID))+"/owners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12489,6 +12634,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceOwner>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12502,7 +12649,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the owner to remove.</param>
 		/// <param name="orgID">The organization ID.</param>
-		public async Task DeleteOrgsIDOwnersIDAsync(string userID, string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteOrgsIDOwnersIDAsync(string userID, string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (orgID==null? "" : System.Uri.EscapeDataString(orgID))+"/owners/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12515,6 +12663,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12556,7 +12706,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orgID">The organization ID.</param>
 		/// <param name="requestBody">Secret key value pairs to update/add</param>
-		public async Task PatchOrgsIDSecretsAsync(string orgID, Secrets requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> PatchOrgsIDSecretsAsync(string orgID, Secrets requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (orgID==null? "" : System.Uri.EscapeDataString(orgID))+"/secrets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -12571,6 +12722,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12584,7 +12737,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orgID">The organization ID.</param>
 		/// <param name="requestBody">Secret key to delete</param>
-		public async Task PostOrgsIDSecretsAsync(string orgID, SecretKeys requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> PostOrgsIDSecretsAsync(string orgID, SecretKeys requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (orgID==null? "" : System.Uri.EscapeDataString(orgID))+"/secrets/delete";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12599,6 +12753,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12614,7 +12770,7 @@ namespace MyNS
 		/// <param name="orgID">Specifies the ID of the organization executing the query. If both `orgID` and `org` are specified, `org` takes precedence.</param>
 		/// <param name="requestBody">Flux query or specification to execute</param>
 		/// <returns>Query results</returns>
-		public async Task PostQueryAsync(string org, string orgID, Query requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Error> PostQueryAsync(string org, string orgID, Query requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "query?org=" + (org==null? "" : System.Uri.EscapeDataString(org))+"&orgID=" + (orgID==null? "" : System.Uri.EscapeDataString(orgID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12629,6 +12785,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12815,7 +12973,8 @@ namespace MyNS
 		/// PostScrapers scrapers
 		/// </summary>
 		/// <param name="requestBody">Scraper target to create</param>
-		public async Task PostScrapersAsync(ScraperTargetRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Scraper target created</returns>
+		public async Task<ScraperTargetResponse> PostScrapersAsync(ScraperTargetRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12830,6 +12989,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ScraperTargetResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12842,7 +13003,8 @@ namespace MyNS
 		/// DeleteScrapersID scrapers/{scraperTargetID}
 		/// </summary>
 		/// <param name="scraperTargetID">The identifier of the scraper target.</param>
-		public async Task DeleteScrapersIDAsync(string scraperTargetID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Internal server error</returns>
+		public async Task<Error> DeleteScrapersIDAsync(string scraperTargetID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers/"+ (scraperTargetID==null? "" : System.Uri.EscapeDataString(scraperTargetID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12855,6 +13017,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12955,7 +13119,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="scraperTargetID">The scraper target ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostScrapersIDLabelsAsync(string scraperTargetID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The newly added label</returns>
+		public async Task<LabelResponse> PostScrapersIDLabelsAsync(string scraperTargetID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers/"+ (scraperTargetID==null? "" : System.Uri.EscapeDataString(scraperTargetID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12970,6 +13135,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12983,7 +13150,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="scraperTargetID">The scraper target ID.</param>
 		/// <param name="labelID">The label ID.</param>
-		public async Task DeleteScrapersIDLabelsIDAsync(string scraperTargetID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteScrapersIDLabelsIDAsync(string scraperTargetID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers/"+ (scraperTargetID==null? "" : System.Uri.EscapeDataString(scraperTargetID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -12996,6 +13164,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13037,7 +13207,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="scraperTargetID">The scraper target ID.</param>
 		/// <param name="requestBody">User to add as member</param>
-		public async Task PostScrapersIDMembersAsync(string scraperTargetID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Member added to scraper targets</returns>
+		public async Task<ResourceMember> PostScrapersIDMembersAsync(string scraperTargetID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers/"+ (scraperTargetID==null? "" : System.Uri.EscapeDataString(scraperTargetID))+"/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13052,6 +13223,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceMember>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13065,7 +13238,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of member to remove.</param>
 		/// <param name="scraperTargetID">The scraper target ID.</param>
-		public async Task DeleteScrapersIDMembersIDAsync(string userID, string scraperTargetID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteScrapersIDMembersIDAsync(string userID, string scraperTargetID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers/"+ (scraperTargetID==null? "" : System.Uri.EscapeDataString(scraperTargetID))+"/members/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13078,6 +13252,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13119,7 +13295,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="scraperTargetID">The scraper target ID.</param>
 		/// <param name="requestBody">User to add as owner</param>
-		public async Task PostScrapersIDOwnersAsync(string scraperTargetID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Scraper target owner added</returns>
+		public async Task<ResourceOwner> PostScrapersIDOwnersAsync(string scraperTargetID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers/"+ (scraperTargetID==null? "" : System.Uri.EscapeDataString(scraperTargetID))+"/owners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13134,6 +13311,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceOwner>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13147,7 +13326,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of owner to remove.</param>
 		/// <param name="scraperTargetID">The scraper target ID.</param>
-		public async Task DeleteScrapersIDOwnersIDAsync(string userID, string scraperTargetID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteScrapersIDOwnersIDAsync(string userID, string scraperTargetID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scrapers/"+ (scraperTargetID==null? "" : System.Uri.EscapeDataString(scraperTargetID))+"/owners/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13160,6 +13340,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13201,7 +13383,8 @@ namespace MyNS
 		/// PostSetup setup
 		/// </summary>
 		/// <param name="requestBody">Source to create</param>
-		public async Task PostSetupAsync(OnboardingRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created default user, bucket, org</returns>
+		public async Task<OnboardingResponse> PostSetupAsync(OnboardingRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "setup";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13216,6 +13399,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OnboardingResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13227,7 +13412,8 @@ namespace MyNS
 		/// Exchange basic auth credentials for session
 		/// PostSignin signin
 		/// </summary>
-		public async Task PostSigninAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unsuccessful authentication</returns>
+		public async Task<Error> PostSigninAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "signin";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13235,6 +13421,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13246,7 +13434,8 @@ namespace MyNS
 		/// Expire the current session
 		/// PostSignout signout
 		/// </summary>
-		public async Task PostSignoutAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unsuccessful session expiry</returns>
+		public async Task<Error> PostSignoutAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "signout";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13254,6 +13443,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13294,7 +13485,8 @@ namespace MyNS
 		/// PostSources sources
 		/// </summary>
 		/// <param name="requestBody">Source to create</param>
-		public async Task PostSourcesAsync(Source requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created Source</returns>
+		public async Task<Source> PostSourcesAsync(Source requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sources";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13309,6 +13501,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Source>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13321,7 +13515,8 @@ namespace MyNS
 		/// DeleteSourcesID sources/{sourceID}
 		/// </summary>
 		/// <param name="sourceID">The source ID.</param>
-		public async Task DeleteSourcesIDAsync(string sourceID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteSourcesIDAsync(string sourceID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sources/"+ (sourceID==null? "" : System.Uri.EscapeDataString(sourceID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13334,6 +13529,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13492,7 +13689,8 @@ namespace MyNS
 		/// CreateStack stacks
 		/// </summary>
 		/// <param name="requestBody">Stack to create.</param>
-		public async Task CreateStackAsync(CreateStackPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>InfluxDB Stack created</returns>
+		public async Task<Stack> CreateStackAsync(CreateStackPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stacks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13507,6 +13705,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Stack>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13520,7 +13720,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="stack_id">Theidentifier of the stack.</param>
 		/// <param name="orgID">The identifier of the organization.</param>
-		public async Task DeleteStackAsync(string stack_id, string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteStackAsync(string stack_id, string orgID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stacks/"+ (stack_id==null? "" : System.Uri.EscapeDataString(stack_id))+"&orgID=" + (orgID==null? "" : System.Uri.EscapeDataString(orgID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13533,6 +13734,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13664,7 +13867,8 @@ namespace MyNS
 		/// PostTasks tasks
 		/// </summary>
 		/// <param name="requestBody">Task to create</param>
-		public async Task PostTasksAsync(TaskCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Task created</returns>
+		public async Task<Task_> PostTasksAsync(TaskCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13679,6 +13883,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Task_>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13692,7 +13898,8 @@ namespace MyNS
 		/// DeleteTasksID tasks/{taskID}
 		/// </summary>
 		/// <param name="taskID">The ID of the task to delete.</param>
-		public async Task DeleteTasksIDAsync(string taskID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTasksIDAsync(string taskID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13705,6 +13912,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13806,7 +14015,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="taskID">The task ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostTasksIDLabelsAsync(string taskID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A list of all labels for a task</returns>
+		public async Task<LabelResponse> PostTasksIDLabelsAsync(string taskID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13821,6 +14031,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13834,7 +14046,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="taskID">The task ID.</param>
 		/// <param name="labelID">The label ID.</param>
-		public async Task DeleteTasksIDLabelsIDAsync(string taskID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTasksIDLabelsIDAsync(string taskID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13847,6 +14060,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13916,7 +14131,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="taskID">The task ID.</param>
 		/// <param name="requestBody">User to add as member</param>
-		public async Task PostTasksIDMembersAsync(string taskID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added to task members</returns>
+		public async Task<ResourceMember> PostTasksIDMembersAsync(string taskID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13931,6 +14147,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceMember>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13944,7 +14162,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the member to remove.</param>
 		/// <param name="taskID">The task ID.</param>
-		public async Task DeleteTasksIDMembersIDAsync(string userID, string taskID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTasksIDMembersIDAsync(string userID, string taskID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/members/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -13957,6 +14176,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13998,7 +14219,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="taskID">The task ID.</param>
 		/// <param name="requestBody">User to add as owner</param>
-		public async Task PostTasksIDOwnersAsync(string taskID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Added to task owners</returns>
+		public async Task<ResourceOwner> PostTasksIDOwnersAsync(string taskID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/owners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14013,6 +14235,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceOwner>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14026,7 +14250,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the owner to remove.</param>
 		/// <param name="taskID">The task ID.</param>
-		public async Task DeleteTasksIDOwnersIDAsync(string userID, string taskID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTasksIDOwnersIDAsync(string userID, string taskID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/owners/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14039,6 +14264,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14085,7 +14312,8 @@ namespace MyNS
 		/// Manually start a task run, overriding the current schedule
 		/// PostTasksIDRuns tasks/{taskID}/runs
 		/// </summary>
-		public async Task PostTasksIDRunsAsync(string taskID, RunManually requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Run scheduled to start</returns>
+		public async Task<Run> PostTasksIDRunsAsync(string taskID, RunManually requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/runs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14100,6 +14328,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Run>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14113,7 +14343,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="taskID">The task ID.</param>
 		/// <param name="runID">The run ID.</param>
-		public async Task DeleteTasksIDRunsIDAsync(string taskID, string runID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTasksIDRunsIDAsync(string taskID, string runID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "tasks/"+ (taskID==null? "" : System.Uri.EscapeDataString(taskID))+"/runs/"+ (runID==null? "" : System.Uri.EscapeDataString(runID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14126,6 +14357,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14252,7 +14485,8 @@ namespace MyNS
 		/// PostTelegrafs telegrafs
 		/// </summary>
 		/// <param name="requestBody">Telegraf configuration to create</param>
-		public async Task PostTelegrafsAsync(TelegrafRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Telegraf configuration created</returns>
+		public async Task<Telegraf> PostTelegrafsAsync(TelegrafRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14267,6 +14501,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Telegraf>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14279,7 +14515,8 @@ namespace MyNS
 		/// DeleteTelegrafsID telegrafs/{telegrafID}
 		/// </summary>
 		/// <param name="telegrafID">The Telegraf configuration ID.</param>
-		public async Task DeleteTelegrafsIDAsync(string telegrafID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTelegrafsIDAsync(string telegrafID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs/"+ (telegrafID==null? "" : System.Uri.EscapeDataString(telegrafID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14292,6 +14529,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14392,7 +14631,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="telegrafID">The Telegraf config ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostTelegrafsIDLabelsAsync(string telegrafID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The label added to the Telegraf config</returns>
+		public async Task<LabelResponse> PostTelegrafsIDLabelsAsync(string telegrafID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs/"+ (telegrafID==null? "" : System.Uri.EscapeDataString(telegrafID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14407,6 +14647,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14420,7 +14662,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="telegrafID">The Telegraf config ID.</param>
 		/// <param name="labelID">The label ID.</param>
-		public async Task DeleteTelegrafsIDLabelsIDAsync(string telegrafID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTelegrafsIDLabelsIDAsync(string telegrafID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs/"+ (telegrafID==null? "" : System.Uri.EscapeDataString(telegrafID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14433,6 +14676,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14474,7 +14719,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="telegrafID">The Telegraf config ID.</param>
 		/// <param name="requestBody">User to add as member</param>
-		public async Task PostTelegrafsIDMembersAsync(string telegrafID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Member added to Telegraf config</returns>
+		public async Task<ResourceMember> PostTelegrafsIDMembersAsync(string telegrafID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs/"+ (telegrafID==null? "" : System.Uri.EscapeDataString(telegrafID))+"/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14489,6 +14735,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceMember>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14502,7 +14750,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the member to remove.</param>
 		/// <param name="telegrafID">The Telegraf config ID.</param>
-		public async Task DeleteTelegrafsIDMembersIDAsync(string userID, string telegrafID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTelegrafsIDMembersIDAsync(string userID, string telegrafID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs/"+ (telegrafID==null? "" : System.Uri.EscapeDataString(telegrafID))+"/members/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14515,6 +14764,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14556,7 +14807,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="telegrafID">The Telegraf configuration ID.</param>
 		/// <param name="requestBody">User to add as owner</param>
-		public async Task PostTelegrafsIDOwnersAsync(string telegrafID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Telegraf configuration owner was added. Returns a ResourceOwner that references the User.</returns>
+		public async Task<ResourceOwner> PostTelegrafsIDOwnersAsync(string telegrafID, AddResourceMemberRequestBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs/"+ (telegrafID==null? "" : System.Uri.EscapeDataString(telegrafID))+"/owners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14571,6 +14823,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceOwner>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14584,7 +14838,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The ID of the owner to remove.</param>
 		/// <param name="telegrafID">The Telegraf config ID.</param>
-		public async Task DeleteTelegrafsIDOwnersIDAsync(string userID, string telegrafID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteTelegrafsIDOwnersIDAsync(string userID, string telegrafID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "telegrafs/"+ (telegrafID==null? "" : System.Uri.EscapeDataString(telegrafID))+"/owners/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14597,6 +14852,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14702,7 +14959,8 @@ namespace MyNS
 		/// PostUsers users
 		/// </summary>
 		/// <param name="requestBody">User to create</param>
-		public async Task PostUsersAsync(User requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>User created</returns>
+		public async Task<UserResponse> PostUsersAsync(User requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14717,6 +14975,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14729,7 +14989,8 @@ namespace MyNS
 		/// DeleteUsersID users/{userID}
 		/// </summary>
 		/// <param name="userID">The ID of the user to delete.</param>
-		public async Task DeleteUsersIDAsync(string userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Non 2XX error response from server.</returns>
+		public async Task<Error> DeleteUsersIDAsync(string userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (userID==null? "" : System.Uri.EscapeDataString(userID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14742,6 +15003,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14814,7 +15077,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="userID">The user ID.</param>
 		/// <param name="requestBody">New password</param>
-		public async Task PostUsersIDPasswordAsync(string userID, PasswordResetBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unsuccessful authentication</returns>
+		public async Task<Error> PostUsersIDPasswordAsync(string userID, PasswordResetBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (userID==null? "" : System.Uri.EscapeDataString(userID))+"/password";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14829,6 +15093,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14870,7 +15136,8 @@ namespace MyNS
 		/// PostVariables variables
 		/// </summary>
 		/// <param name="requestBody">Variable to create</param>
-		public async Task PostVariablesAsync(Variable requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Variable created</returns>
+		public async Task<Variable> PostVariablesAsync(Variable requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "variables";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14885,6 +15152,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Variable>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14897,7 +15166,8 @@ namespace MyNS
 		/// DeleteVariablesID variables/{variableID}
 		/// </summary>
 		/// <param name="variableID">The variable ID.</param>
-		public async Task DeleteVariablesIDAsync(string variableID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Non 2XX error response from server.</returns>
+		public async Task<Error> DeleteVariablesIDAsync(string variableID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "variables/"+ (variableID==null? "" : System.Uri.EscapeDataString(variableID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -14910,6 +15180,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15041,7 +15313,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="variableID">The variable ID.</param>
 		/// <param name="requestBody">Label to add</param>
-		public async Task PostVariablesIDLabelsAsync(string variableID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The newly added label</returns>
+		public async Task<LabelResponse> PostVariablesIDLabelsAsync(string variableID, LabelMapping requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "variables/"+ (variableID==null? "" : System.Uri.EscapeDataString(variableID))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15056,6 +15329,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LabelResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15069,7 +15344,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="variableID">The variable ID.</param>
 		/// <param name="labelID">The label ID to delete.</param>
-		public async Task DeleteVariablesIDLabelsIDAsync(string variableID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<Error> DeleteVariablesIDLabelsIDAsync(string variableID, string labelID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "variables/"+ (variableID==null? "" : System.Uri.EscapeDataString(variableID))+"/labels/"+ (labelID==null? "" : System.Uri.EscapeDataString(labelID));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -15082,6 +15358,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

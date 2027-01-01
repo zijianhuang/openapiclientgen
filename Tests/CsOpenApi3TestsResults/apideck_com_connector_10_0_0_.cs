@@ -2405,7 +2405,7 @@ namespace MyNS
 		/// <param name="id">ID of the record you are acting upon.</param>
 		/// <param name="doc_id">ID of the Doc</param>
 		/// <returns>Connectors</returns>
-		public async Task ConnectorDocsOneAsync(string id, string doc_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UnexpectedErrorResponse> ConnectorDocsOneAsync(string id, string doc_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "connector/connectors/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/docs/"+ (doc_id==null? "" : System.Uri.EscapeDataString(doc_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2418,6 +2418,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

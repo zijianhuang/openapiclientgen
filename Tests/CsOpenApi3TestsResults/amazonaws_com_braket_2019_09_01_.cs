@@ -1480,7 +1480,8 @@ namespace MyNS
 		/// Creates an Amazon Braket job.
 		/// CreateJob job
 		/// </summary>
-		public async Task CreateJobAsync(CreateJobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateJobResponse> CreateJobAsync(CreateJobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "job";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1495,6 +1496,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateJobResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1506,7 +1509,8 @@ namespace MyNS
 		/// Creates a quantum task.
 		/// CreateQuantumTask quantum-task
 		/// </summary>
-		public async Task CreateQuantumTaskAsync(CreateQuantumTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateQuantumTaskResponse> CreateQuantumTaskAsync(CreateQuantumTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "quantum-task";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1521,6 +1525,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateQuantumTaskResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

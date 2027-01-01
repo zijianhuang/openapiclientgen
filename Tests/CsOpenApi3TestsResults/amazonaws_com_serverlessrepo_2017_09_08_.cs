@@ -932,7 +932,8 @@ namespace MyNS
 		/// Creates an application, optionally including an AWS SAM file to create the first application version in the same call.
 		/// CreateApplication applications
 		/// </summary>
-		public async Task CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateApplicationResponse> CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -947,6 +948,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateApplicationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -994,7 +997,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="applicationId">The Amazon Resource Name (ARN) of the application.</param>
 		/// <param name="semanticVersion">The semantic version of the new version.</param>
-		public async Task CreateApplicationVersionAsync(string applicationId, string semanticVersion, CreateApplicationVersionPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateApplicationVersionResponse> CreateApplicationVersionAsync(string applicationId, string semanticVersion, CreateApplicationVersionPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications/"+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"/versions/"+ (semanticVersion==null? "" : System.Uri.EscapeDataString(semanticVersion));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1009,6 +1013,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateApplicationVersionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1021,7 +1027,8 @@ namespace MyNS
 		/// CreateCloudFormationChangeSet applications/{applicationId}/changesets
 		/// </summary>
 		/// <param name="applicationId">The Amazon Resource Name (ARN) of the application.</param>
-		public async Task CreateCloudFormationChangeSetAsync(string applicationId, CreateCloudFormationChangeSetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateCloudFormationChangeSetResponse> CreateCloudFormationChangeSetAsync(string applicationId, CreateCloudFormationChangeSetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications/"+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"/changesets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1036,6 +1043,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCloudFormationChangeSetResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1048,7 +1057,8 @@ namespace MyNS
 		/// CreateCloudFormationTemplate applications/{applicationId}/templates
 		/// </summary>
 		/// <param name="applicationId">The Amazon Resource Name (ARN) of the application.</param>
-		public async Task CreateCloudFormationTemplateAsync(string applicationId, CreateCloudFormationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateCloudFormationTemplateResponse> CreateCloudFormationTemplateAsync(string applicationId, CreateCloudFormationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications/"+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"/templates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1063,6 +1073,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCloudFormationTemplateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

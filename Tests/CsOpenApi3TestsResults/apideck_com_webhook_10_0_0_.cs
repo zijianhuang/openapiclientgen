@@ -2187,7 +2187,8 @@ namespace MyNS
 		/// Create a webhook subscription to receive events
 		/// WebhooksAdd webhook/webhooks
 		/// </summary>
-		public async Task WebhooksAddAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Webhooks</returns>
+		public async Task<CreateWebhookResponse> WebhooksAddAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhook/webhooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2202,6 +2203,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateWebhookResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

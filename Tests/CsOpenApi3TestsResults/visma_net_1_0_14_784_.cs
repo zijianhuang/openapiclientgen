@@ -4196,6 +4196,7 @@ namespace MyNS
 		/// SalesOrders_CreateNewItem_ api/v3/SalesOrders
 		/// </summary>
 		/// <param name="requestBody">Information about the sales order to create</param>
+		/// <returns>The order was created successfully, and the Location request header contains the address to call to GET the new sales order</returns>
 		public async Task SalesOrders_CreateNewItem_Async(NewSalesOrderCommand requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v3/SalesOrders";

@@ -245,7 +245,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectorProperties")]
-		public System.Collections.Generic.Dictionary<string, object> ConnectorProperties { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> ConnectorProperties { get; set; }
 		
 		/// <summary>
 		/// Type of connector.
@@ -2100,7 +2100,7 @@ namespace MyNS
 		/// Any custom localized attributes for the Type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="localizedAttributes")]
-		public System.Collections.Generic.Dictionary<string, object> LocalizedAttributes { get; set; }
+		public System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>> LocalizedAttributes { get; set; }
 		
 		/// <summary>
 		/// Medium Image associated with the Property or EntityType.

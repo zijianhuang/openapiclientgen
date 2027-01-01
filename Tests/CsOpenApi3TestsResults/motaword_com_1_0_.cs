@@ -4922,7 +4922,7 @@ namespace MyNS
 		/// GetEndpoints 
 		/// </summary>
 		/// <returns>YAML representation of our OpenAPI definition.</returns>
-		public async Task GetEndpointsAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Error> GetEndpointsAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4935,6 +4935,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Error>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

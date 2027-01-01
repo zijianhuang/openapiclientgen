@@ -42,9 +42,8 @@ namespace MyNS
 		/// <summary>
 		/// User-defined description of the job.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("")]
 		[System.Runtime.Serialization.DataMember(Name="description")]
-		public string Description { get; set; } = "";
+		public string Description { get; set; } = ;
 		
 		/// <summary>
 		/// Scheduling properties of a job.
@@ -717,9 +716,9 @@ namespace MyNS
 		/// <summary>
 		/// The output destination schema.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("dbo")]
+		[System.ComponentModel.DefaultValue(dbo)]
 		[System.Runtime.Serialization.DataMember(Name="schemaName")]
-		public string SchemaName { get; set; } = "dbo";
+		public string SchemaName { get; set; } = dbo;
 		
 		/// <summary>
 		/// The output destination server name.

@@ -1457,7 +1457,8 @@ namespace MyNS
 		/// DeleteModel v2/language/models/{modelId}
 		/// </summary>
 		/// <param name="modelId">Model Id</param>
-		public async Task DeleteModelAsync(string modelId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Deletion submitted</returns>
+		public async Task<DeletionResponse> DeleteModelAsync(string modelId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/language/models/"+ (modelId==null? "" : System.Uri.EscapeDataString(modelId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1470,6 +1471,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeletionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1658,7 +1661,8 @@ namespace MyNS
 		/// DeleteDataset_1 v2/vision/datasets/{datasetId}
 		/// </summary>
 		/// <param name="datasetId">Dataset Id</param>
-		public async Task DeleteDataset_1Async(string datasetId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<DeletionResponse> DeleteDataset_1Async(string datasetId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/vision/datasets/"+ (datasetId==null? "" : System.Uri.EscapeDataString(datasetId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1671,6 +1675,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeletionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1865,7 +1871,8 @@ namespace MyNS
 		/// Deletes the specified model.
 		/// DeleteModel_1 v2/vision/models/{modelId}
 		/// </summary>
-		public async Task DeleteModel_1Async(string modelId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Deletion submitted</returns>
+		public async Task<DeletionResponse> DeleteModel_1Async(string modelId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/vision/models/"+ (modelId==null? "" : System.Uri.EscapeDataString(modelId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1878,6 +1885,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeletionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

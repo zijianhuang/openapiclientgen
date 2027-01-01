@@ -8300,6 +8300,7 @@ namespace MyNS
 		/// GenerateApiKey auth/apiKey
 		/// </summary>
 		/// <param name="requestBody">apiKeyRequest</param>
+		/// <returns>OK</returns>
 		public async Task GenerateApiKeyAsync(ApiKeyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "auth/apiKey";
@@ -8328,6 +8329,7 @@ namespace MyNS
 		/// DeleteApiKey auth/apiKey/{key}
 		/// </summary>
 		/// <param name="key">key</param>
+		/// <returns>OK</returns>
 		public async Task DeleteApiKeyAsync(string key, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "auth/apiKey/"+ (key==null? "" : System.Uri.EscapeDataString(key));
@@ -8378,6 +8380,7 @@ namespace MyNS
 		/// <b>Generate Access Token using client credential authentication.</b><br>This service returns access tokens required to access Yodlee 1.1 APIs. These tokens are the simplest and easiest of several alternatives for authenticating with Yodlee servers.<br>The most commonly used services obtain data specific to an end user (your customer). For these services, you need a <b>user access token</b>. These are simply tokens created with the user name parameter (<b>loginName</b>) set to the id of your end user.  <i><br><br><b>Note:</b> You determine this id and you must ensure it's unique among all your customers.</i> <br><br>Each token issued has an associated user. The token passed in the http headers explicitly names the user referenced in that API call.<br><br>Some of the APIs do administrative work, and don't reference an end user. <br/>One example of administrative work is key management. Another example is registering a new user explicitly, with <b>POST /user/register</b> call or subscribe to webhook, with <b>POST /config/notifications/events/{eventName}</b>. <br/>To invoke these, you need an <b>admin access token</b>. Create this by passing in your admin user login name in place of a regular user name.<br><br>This service also allows for simplified registration of new users. Any time you pass in a user name not already in use, the system will automatically implicitly create a new user for you. <br>This user will naturally have very few associated details. You can later provide additional user information by calling the <b>PUT user/register service</b>.<br><br><b>Notes:</b><li>The content type has to be passed as application/x-www-form-urlencoded.<li>Upgrading to client credential authentication requires infrastructure reconfiguration. <li>Customers wishing to switch from another authentication scheme to client credential authentication, please contact Yodlee Client Services.</li>
 		/// GenerateAccessToken auth/token
 		/// </summary>
+		/// <returns>OK</returns>
 		public async Task GenerateAccessTokenAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "auth/token";
@@ -8453,6 +8456,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="eventName">eventName</param>
 		/// <param name="requestBody">eventRequest</param>
+		/// <returns>OK</returns>
 		public async Task CreateSubscriptionEventAsync(CobrandNotificationEventName eventName, CreateCobrandNotificationEventRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "cobrand/config/notifications/events/"+eventName;
@@ -8639,6 +8643,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="eventName">eventName</param>
 		/// <param name="requestBody">eventRequest</param>
+		/// <returns>OK</returns>
 		public async Task CreateSubscriptionNotificationEventAsync(CobrandNotificationEventName eventName, CreateConfigsNotificationEventRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "configs/notifications/events/"+eventName;
@@ -9431,6 +9436,7 @@ namespace MyNS
 		/// CreateTransactionCategory transactions/categories
 		/// </summary>
 		/// <param name="requestBody">User Transaction Category in JSON format</param>
+		/// <returns>Created Successfully</returns>
 		public async Task CreateTransactionCategoryAsync(TransactionCategoryRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "transactions/categories";
@@ -9514,6 +9520,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="action">To run rules, pass action=run. Only value run is supported</param>
 		/// <param name="ruleParam">rules(JSON format) to categorize the transactions</param>
+		/// <returns>Created Successfully</returns>
 		public async Task CreateOrRunTransactionCategorizationRulesAsync(string action, string ruleParam, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "transactions/categories/rules?action=" + (action==null? "" : System.Uri.EscapeDataString(action))+"&ruleParam=" + (ruleParam==null? "" : System.Uri.EscapeDataString(ruleParam));

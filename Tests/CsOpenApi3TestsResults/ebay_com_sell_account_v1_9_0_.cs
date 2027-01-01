@@ -1988,7 +1988,8 @@ namespace MyNS
 		/// CreateCustomPolicy custom_policy/
 		/// </summary>
 		/// <param name="requestBody">Request to create a new Custom Policy.</param>
-		public async Task CreateCustomPolicyAsync(CustomPolicyCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<string> CreateCustomPolicyAsync(CustomPolicyCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "custom_policy/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2003,6 +2004,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2099,7 +2102,8 @@ namespace MyNS
 		/// CreateFulfillmentPolicy fulfillment_policy/
 		/// </summary>
 		/// <param name="requestBody">Request to create a seller account fulfillment policy.</param>
-		public async Task CreateFulfillmentPolicyAsync(FulfillmentPolicyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<SetFulfillmentPolicyResponse> CreateFulfillmentPolicyAsync(FulfillmentPolicyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "fulfillment_policy/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2114,6 +2118,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SetFulfillmentPolicyResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2294,7 +2300,8 @@ namespace MyNS
 		/// CreatePaymentPolicy payment_policy
 		/// </summary>
 		/// <param name="requestBody">Payment policy request</param>
-		public async Task CreatePaymentPolicyAsync(PaymentPolicyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<SetPaymentPolicyResponse> CreatePaymentPolicyAsync(PaymentPolicyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "payment_policy";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2309,6 +2316,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SetPaymentPolicyResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2662,7 +2671,8 @@ namespace MyNS
 		/// CreateReturnPolicy return_policy
 		/// </summary>
 		/// <param name="requestBody">Return policy request</param>
-		public async Task CreateReturnPolicyAsync(ReturnPolicyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<SetReturnPolicyResponse> CreateReturnPolicyAsync(ReturnPolicyRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "return_policy";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2677,6 +2687,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SetReturnPolicyResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

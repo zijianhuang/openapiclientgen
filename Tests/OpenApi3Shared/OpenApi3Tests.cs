@@ -10073,11 +10073,25 @@ namespace OpenApiDirTests
 			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\paylocity.com\2\");
 		}
 
-		[Fact]
-		public void Test_paypi_dev_1_0_0()
-		{
-			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\paypi.dev\1.0.0\", CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));
-		}
+		//[Fact]
+		//public void Test_paypi_dev_1_0_0() def invalid
+		//{
+		//	helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\paypi.dev\1.0.0\", CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));
+		//}
+		/*
+		       requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                code:
+                  default: 123456
+                  type: string
+                email:
+                  default: test@test.com
+                  type: string
+              type: object
+		 */
 
 		[Fact]
 		public void Test_payrun_io_23_24_2_136()
@@ -10187,11 +10201,11 @@ namespace OpenApiDirTests
 			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\pressassociation.io\2.0\");
 		}
 
-		[Fact()]
-		public void Test_probely_com_1_2_0()
-		{
-			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\probely.com\1.2.0\", CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));
-		}
+		//[Fact()]
+		//public void Test_probely_com_1_2_0()// numbers as enum, not supported.
+		//{
+		//	helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\probely.com\1.2.0\", CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));
+		//}
 
 		[Fact]
 		public void Test_proxykingdom_com_v1()

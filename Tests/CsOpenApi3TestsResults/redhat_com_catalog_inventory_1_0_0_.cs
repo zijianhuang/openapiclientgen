@@ -1948,7 +1948,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of the resource</param>
 		/// <param name="requestBody">Tag attributes to add</param>
-		public async Task TagServiceInventoryAsync(string id, Tag[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>ServiceInventory tagged successful</returns>
+		public async Task<Tag[]> TagServiceInventoryAsync(string id, Tag[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "service_inventories/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/tag";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1963,6 +1964,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Tag[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

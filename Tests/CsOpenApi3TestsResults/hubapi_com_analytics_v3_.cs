@@ -178,6 +178,7 @@ namespace MyNS
 		/// Endpoint to send an instance of a behavioral event
 		/// Post_SlasheventsSlashv3Slashsend events/v3/send
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlasheventsSlashv3SlashsendAsync(BehavioralEventHttpCompletionRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "events/v3/send";

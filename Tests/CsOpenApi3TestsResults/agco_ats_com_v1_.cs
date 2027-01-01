@@ -6186,6 +6186,7 @@ namespace MyNS
 		/// AuthorizationCategories_Delete api/v2/AuthorizationCategories/{id}
 		/// </summary>
 		/// <param name="id">The ID of the authorization category.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCategories_DeleteAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCategories/"+ (id==null? "" : System.Uri.EscapeDataString(id));
@@ -6212,6 +6213,7 @@ namespace MyNS
 		/// AuthorizationCategories_Put api/v2/AuthorizationCategories/{id}
 		/// </summary>
 		/// <param name="requestBody">An authorization category.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCategories_PutAsync(string id, AuthorizationCodesSharedModelsCategory requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCategories/"+ (id==null? "" : System.Uri.EscapeDataString(id));
@@ -6239,6 +6241,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// AuthorizationCategories_RemoveUser api/v2/AuthorizationCategories/{id}/Users/{userID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCategories_RemoveUserAsync(string id, int userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCategories/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/Users/"+userID;
@@ -6264,6 +6267,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// AuthorizationCategories_AddUser api/v2/AuthorizationCategories/{id}/Users/{userID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCategories_AddUserAsync(string id, int userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCategories/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/Users/"+userID;
@@ -6351,6 +6355,7 @@ namespace MyNS
 		/// AuthorizationCodeDefinitions_RemoveCategoryFromDefinition api/v2/AuthorizationCodeDefinitions/{ID}/Categories/{categoryID}
 		/// </summary>
 		/// <param name="categoryID">A category ID, as a GUID.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCodeDefinitions_RemoveCategoryFromDefinitionAsync(string ID, string categoryID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCodeDefinitions/"+ (ID==null? "" : System.Uri.EscapeDataString(ID))+"/Categories/"+ (categoryID==null? "" : System.Uri.EscapeDataString(categoryID));
@@ -6377,6 +6382,7 @@ namespace MyNS
 		/// AuthorizationCodeDefinitions_AddCategoryToDefinition api/v2/AuthorizationCodeDefinitions/{ID}/Categories/{categoryID}
 		/// </summary>
 		/// <param name="categoryID">A category ID, as a GUID.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCodeDefinitions_AddCategoryToDefinitionAsync(string ID, string categoryID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCodeDefinitions/"+ (ID==null? "" : System.Uri.EscapeDataString(ID))+"/Categories/"+ (categoryID==null? "" : System.Uri.EscapeDataString(categoryID));
@@ -6398,6 +6404,7 @@ namespace MyNS
 		/// AuthorizationCodeDefinitions_DeleteAuthorizationCodeDefinition api/v2/AuthorizationCodeDefinitions/{id}
 		/// </summary>
 		/// <param name="id">The ID of the authorization code definition.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCodeDefinitions_DeleteAuthorizationCodeDefinitionAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCodeDefinitions/"+ (id==null? "" : System.Uri.EscapeDataString(id));
@@ -6454,6 +6461,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The ID of the authorization code definition.</param>
 		/// <param name="requestBody">An authorization code definition.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCodeDefinitions_PutAuthorizationCodeDefinitionAsync(string id, AuthorizationCodesSharedModelsAuthorizationCodeDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCodeDefinitions/"+ (id==null? "" : System.Uri.EscapeDataString(id));
@@ -6548,6 +6556,7 @@ namespace MyNS
 		/// AuthorizationCodes_DeleteAuthorizationCode api/v2/AuthorizationCodes/{id}
 		/// </summary>
 		/// <param name="id">The id of the authorization code.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCodes_DeleteAuthorizationCodeAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCodes/"+id;
@@ -6604,6 +6613,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The id of the authorization code.</param>
 		/// <param name="requestBody">The model from which to update an authorization code.</param>
+		/// <returns>API Error Response</returns>
 		public async Task AuthorizationCodes_PutAuthorizationCodeAsync(int id, AuthorizationCodesSharedModelsAuthorizationCode requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/AuthorizationCodes/"+id;
@@ -6846,6 +6856,7 @@ namespace MyNS
 		/// Bundles_DeleteBundle api/v2/Bundles/{ID}
 		/// </summary>
 		/// <param name="ID">The Bundle ID to Delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task Bundles_DeleteBundleAsync(string ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Bundles/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -6902,6 +6913,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ID">The unique ID of the Bundle</param>
 		/// <param name="requestBody">The bundle to modify</param>
+		/// <returns>API Error Response</returns>
 		public async Task Bundles_PutBundleAsync(string ID, UpdateSystemModelsBundle requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Bundles/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -7021,6 +7033,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ClientID">The Client ID</param>
 		/// <param name="requestBody">The Package Report</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageReportsPutByClientIDAsync(string ClientID, UpdateSystemModelsPackageReport requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Clients/"+ (ClientID==null? "" : System.Uri.EscapeDataString(ClientID))+"/PackageReports";
@@ -7050,6 +7063,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ClientID">The Client ID</param>
 		/// <param name="requestBody">The Package Reports</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageReports_BatchAsync(string ClientID, UpdateSystemModelsPackageReport[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Clients/"+ (ClientID==null? "" : System.Uri.EscapeDataString(ClientID))+"/PackageReports/Batch";
@@ -7108,6 +7122,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ID">The Client ID</param>
 		/// <param name="requestBody">Updated Client Object.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Clients_PutAsync(string ID, UpdateSystemModelsClient requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Clients/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -7199,6 +7214,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// ContentDefinitions_PutContentDefinitionAttributes api/v2/ContentDefinitionAttributes/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task ContentDefinitions_PutContentDefinitionAttributesAsync(ContentSubmissionSharedBusinessEntitiesContentDefinitionAttribute[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentDefinitionAttributes/Batch";
@@ -7227,6 +7243,7 @@ namespace MyNS
 		/// ContentDefinitions_DeleteContentDefinitionAttribute api/v2/ContentDefinitionAttributes/{contentDefinitionAttributeID}
 		/// </summary>
 		/// <param name="contentDefinitionAttributeID">The ID of the Attribute to remove.</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentDefinitions_DeleteContentDefinitionAttributeAsync(int contentDefinitionAttributeID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentDefinitionAttributes/"+contentDefinitionAttributeID;
@@ -7254,6 +7271,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="contentDefinitionAttributeID">The ID of the Attribute to update.</param>
 		/// <param name="requestBody">The Attribute to update.</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentDefinitions_PutContentDefinitionAttributeAsync(int contentDefinitionAttributeID, ContentSubmissionSharedBusinessEntitiesContentDefinitionAttribute requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentDefinitionAttributes/"+contentDefinitionAttributeID;
@@ -7352,6 +7370,7 @@ namespace MyNS
 		/// ContentDefinitions_DeleteContentDefinition api/v2/ContentDefinitions/{contentDefinitionID}
 		/// </summary>
 		/// <param name="contentDefinitionID">The ID of the ContentDefinition to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentDefinitions_DeleteContentDefinitionAsync(int contentDefinitionID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentDefinitions/"+contentDefinitionID;
@@ -7411,6 +7430,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="contentDefinitionID">The ID of the ContentDefinition to update</param>
 		/// <param name="requestBody">The updated ContentDefinition</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentDefinitions_PutContentDefinitionAsync(int contentDefinitionID, ContentSubmissionSharedBusinessEntitiesContentDefinition requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentDefinitions/"+contentDefinitionID;
@@ -7502,6 +7522,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// ContentDefinitions_PostContentDefinitionAttributes api/v2/ContentDefinitions/{contentDefinitionID}/Attributes/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task ContentDefinitions_PostContentDefinitionAttributesAsync(int contentDefinitionID, ContentSubmissionSharedBusinessEntitiesContentDefinitionAttribute[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentDefinitions/"+contentDefinitionID+"/Attributes/Batch";
@@ -7600,6 +7621,7 @@ namespace MyNS
 		/// ContentRelease_DeleteContentReleaseVersionn api/v2/ContentReleases/{ContentReleaseId}
 		/// </summary>
 		/// <param name="ContentReleaseId">The ID of the ContentReleaseVersion to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentRelease_DeleteContentReleaseVersionnAsync(int ContentReleaseId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentReleases/"+ContentReleaseId;
@@ -7658,6 +7680,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ContentReleaseId">The ID of the ContentReleaseVersion to update</param>
 		/// <param name="requestBody">The updated ContentReleaseVersion</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentRelease_PutContentDefinitionAsync(int ContentReleaseId, ContentSubmissionSharedBusinessEntitiesContentReleaseVersion requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentReleases/"+ContentReleaseId;
@@ -7685,6 +7708,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// ContentSubmissions_PutContentSubmissionAttributes api/v2/ContentSubmissionAttributes/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissions_PutContentSubmissionAttributesAsync(ContentSubmissionSharedBusinessEntitiesContentSubmissionAttribute[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissionAttributes/Batch";
@@ -7713,6 +7737,7 @@ namespace MyNS
 		/// ContentSubmissions_DeleteContentSubmissionAttribute api/v2/ContentSubmissionAttributes/{contentSubmissionAttributeID}
 		/// </summary>
 		/// <param name="contentSubmissionAttributeID">The ID of the Attribute to remove.</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissions_DeleteContentSubmissionAttributeAsync(int contentSubmissionAttributeID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissionAttributes/"+contentSubmissionAttributeID;
@@ -7740,6 +7765,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="contentSubmissionAttributeID">The ID of the Attribute to update.</param>
 		/// <param name="requestBody">The Attribute to update.</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissions_PutContentSubmissionAttributeAsync(int contentSubmissionAttributeID, ContentSubmissionSharedBusinessEntitiesContentSubmissionAttribute requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissionAttributes/"+contentSubmissionAttributeID;
@@ -7827,6 +7853,7 @@ namespace MyNS
 		/// ContentSubmissionTypes_DeleteContentSubmissionType api/v2/ContentSubmissionTypes/{id}
 		/// </summary>
 		/// <param name="id">The ID of the Content Submission Type</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissionTypes_DeleteContentSubmissionTypeAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissionTypes/"+id;
@@ -7883,6 +7910,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The ID of the Content Submission Type</param>
 		/// <param name="requestBody">The Content Submission Type</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissionTypes_PutContentSubmissionTypeAsync(int id, ContentSubmissionSharedBusinessEntitiesContentSubmissionType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissionTypes/"+id;
@@ -7983,6 +8011,7 @@ namespace MyNS
 		/// ContentSubmissions_DeleteContentSubmission api/v2/ContentSubmissions/{contentSubmissionID}
 		/// </summary>
 		/// <param name="contentSubmissionID">The ID of the ContentSubmission to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissions_DeleteContentSubmissionAsync(int contentSubmissionID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissions/"+contentSubmissionID;
@@ -8042,6 +8071,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="contentSubmissionID">The ID of the ContentSubmission to update</param>
 		/// <param name="requestBody">The updated ContentSubmission</param>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissions_PutContentSubmissionAsync(int contentSubmissionID, ContentSubmissionSharedBusinessEntitiesContentSubmission requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissions/"+contentSubmissionID;
@@ -8133,6 +8163,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// ContentSubmissions_PostContentSubmissionAttributes api/v2/ContentSubmissions/{contentSubmissionID}/Attributes/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task ContentSubmissions_PostContentSubmissionAttributesAsync(int contentSubmissionID, ContentSubmissionSharedBusinessEntitiesContentSubmissionAttribute[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/ContentSubmissions/"+contentSubmissionID+"/Attributes/Batch";
@@ -8345,6 +8376,7 @@ namespace MyNS
 		/// Files_DeleteFile api/v2/Files/{ID}
 		/// </summary>
 		/// <param name="ID">The file's id.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Files_DeleteFileAsync(string ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Files/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -8403,6 +8435,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ID">The file's id</param>
 		/// <param name="requestBody">The file's metadata</param>
+		/// <returns>API Error Response</returns>
 		public async Task Files_PutFileAsync(string ID, GlobalResourcesSharedModelsFileDownload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Files/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -8638,6 +8671,7 @@ namespace MyNS
 		/// GlobalImages_DeleteFile api/v2/GlobalImages/{ID}
 		/// </summary>
 		/// <param name="ID">The GlobalImage's id.</param>
+		/// <returns>API Error Response</returns>
 		public async Task GlobalImages_DeleteFileAsync(string ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/GlobalImages/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -8698,6 +8732,7 @@ namespace MyNS
 		/// <param name="ID">The GlobalImage's id.</param>
 		/// <param name="overridePublisherOrDate">Whether to set the publisher and date to the provided values.</param>
 		/// <param name="requestBody">The GlobalImage's metadata</param>
+		/// <returns>API Error Response</returns>
 		public async Task GlobalImages_PutGlobalImageAsync(string ID, bool overridePublisherOrDate, GlobalResourcesSharedModelsGlobalImage requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/GlobalImages/"+ (ID==null? "" : System.Uri.EscapeDataString(ID))+"&overridePublisherOrDate="+overridePublisherOrDate;
@@ -8842,6 +8877,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// Languages_DeleteLanguage api/v2/Languages/{LocaleID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task Languages_DeleteLanguageAsync(int LocaleID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Languages/"+LocaleID;
@@ -8895,6 +8931,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// Languages_UpdateLanguage api/v2/Languages/{LocaleID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task Languages_UpdateLanguageAsync(int LocaleID, GlobalResourcesSharedModelsLanguage requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Languages/"+LocaleID;
@@ -9018,6 +9055,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ID">The ID of the license</param>
 		/// <param name="requestBody">The license data.</param>
+		/// <returns>API Error Response</returns>
 		public async Task LicenseActivations_PutConfirmAsync(string ID, DealerDBModelsLicenseActivationConfirm requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/LicenseActivations/"+ (ID==null? "" : System.Uri.EscapeDataString(ID))+"/Confirm";
@@ -9191,6 +9229,7 @@ namespace MyNS
 		/// Notifications_PostMail api/v2/Notifications
 		/// </summary>
 		/// <param name="requestBody">The Notification Object.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Notifications_PostMailAsync(APIModelsNotification requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Notifications";
@@ -9281,6 +9320,7 @@ namespace MyNS
 		/// PackageTypes_Delete api/v2/PackageTypes/{ID}
 		/// </summary>
 		/// <param name="ID">The Package Type ID</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageTypes_DeleteAsync(string ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PackageTypes/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -9337,6 +9377,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ID">The ID of the Package Type</param>
 		/// <param name="requestBody">The Package Type to update</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageTypes_PutAsync(string ID, UpdateSystemModelsPackageType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PackageTypes/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -9366,6 +9407,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The ID of the Package Type</param>
 		/// <param name="userID">The userID to link to the package type</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageTypes_RemovePackageTypeUserAsync(string id, int userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PackageTypes/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/Users/"+userID;
@@ -9393,6 +9435,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The ID of the Package Type</param>
 		/// <param name="userID">The userID to link to the package type</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageTypes_AddPackageTypeUserAsync(string id, int userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PackageTypes/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/Users/"+userID;
@@ -9415,6 +9458,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="BundleID">The BundleID</param>
 		/// <param name="PackageTypeID">The PackageTypeID</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageTypetoBundles_DeleteAsync(string BundleID, string PackageTypeID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PackageTypetoBundles?BundleID=" + (BundleID==null? "" : System.Uri.EscapeDataString(BundleID))+"&PackageTypeID=" + (PackageTypeID==null? "" : System.Uri.EscapeDataString(PackageTypeID));
@@ -9472,6 +9516,7 @@ namespace MyNS
 		/// PackageTypetoBundles_Post api/v2/PackageTypetoBundles
 		/// </summary>
 		/// <param name="requestBody">The PackageTypeToBundle to add.</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageTypetoBundles_PostAsync(UpdateSystemModelsPackageTypeIDtoBundle requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PackageTypetoBundles";
@@ -9500,6 +9545,7 @@ namespace MyNS
 		/// PackageTypetoBundles_Put api/v2/PackageTypetoBundles
 		/// </summary>
 		/// <param name="requestBody">The PackageTypeToBundle to update.</param>
+		/// <returns>API Error Response</returns>
 		public async Task PackageTypetoBundles_PutAsync(UpdateSystemModelsPackageTypeIDtoBundle requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PackageTypetoBundles";
@@ -9592,6 +9638,7 @@ namespace MyNS
 		/// Packages_DeletePackage api/v2/Packages/{ID}
 		/// </summary>
 		/// <param name="ID">The Package ID to Delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task Packages_DeletePackageAsync(string ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Packages/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -9648,6 +9695,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ID">The unique ID of the Package</param>
 		/// <param name="requestBody">The package to update.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Packages_PutPackageAsync(string ID, UpdateSystemModelsPackage requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Packages/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -9885,6 +9933,7 @@ namespace MyNS
 		/// PriorityPackages_DeletePriorityPackages api/v2/PriorityPackages/{ID}
 		/// </summary>
 		/// <param name="ID">The Priority Package ID</param>
+		/// <returns>API Error Response</returns>
 		public async Task PriorityPackages_DeletePriorityPackagesAsync(string ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/PriorityPackages/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -10037,6 +10086,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ReleaseId">The release identifier.</param>
 		/// <param name="BundleId">The bundle identifier.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Release_DeleteReleaseBundleAsync(int ReleaseId, string BundleId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Releases/"+ReleaseId+"/Bundle/"+ (BundleId==null? "" : System.Uri.EscapeDataString(BundleId));
@@ -10064,6 +10114,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ReleaseId">The release identifier.</param>
 		/// <param name="BundleId">The bundle identifier.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Release_PostReleaseBundleAsync(int ReleaseId, string BundleId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Releases/"+ReleaseId+"/Bundle/"+ (BundleId==null? "" : System.Uri.EscapeDataString(BundleId));
@@ -10087,6 +10138,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="releaseId">The ID of the Release to update</param>
 		/// <param name="requestBody">The updated Release</param>
+		/// <returns>API Error Response</returns>
 		public async Task Release_PutContentDefinitionAsync(int releaseId, ContentSubmissionSharedBusinessEntitiesRelease requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Releases/"+releaseId;
@@ -10667,6 +10719,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The Role's ID</param>
 		/// <param name="requestBody">A list of changes to the Role's Users</param>
+		/// <returns>API Error Response</returns>
 		public async Task UserPermissionsPutByIdAsync(int id, APIModelsRoleUserChange[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Roles/"+id+"/Users";
@@ -10733,6 +10786,7 @@ namespace MyNS
 		/// StringDefinitions_PostDefinition api/v2/StringDefinitions/Batch
 		/// </summary>
 		/// <param name="requestBody">The StringDefinition Object array, along with originating translation.</param>
+		/// <returns>API Error Response</returns>
 		public async Task StringDefinitions_PostDefinitionAsync(GlobalResourcesSharedModelsStringDefinition[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/StringDefinitions/Batch";
@@ -10761,6 +10815,7 @@ namespace MyNS
 		/// StringDefinitions_UpdateDefinitions api/v2/StringDefinitions/Batch
 		/// </summary>
 		/// <param name="requestBody">The Array of Definitions to update</param>
+		/// <returns>API Error Response</returns>
 		public async Task StringDefinitions_UpdateDefinitionsAsync(GlobalResourcesSharedModelsStringDefinition[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/StringDefinitions/Batch";
@@ -10849,6 +10904,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// StringTranslations_UpdateTranslations api/v2/StringTranslations/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task StringTranslations_UpdateTranslationsAsync(GlobalResourcesSharedModelsStringTranslation[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/StringTranslations/Batch";
@@ -10904,6 +10960,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// StringTranslations_UpdateTranslation api/v2/StringTranslations/{stringId}/{languageId}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task StringTranslations_UpdateTranslationAsync(string stringId, int languageId, GlobalResourcesSharedModelsStringTranslation requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/StringTranslations/"+ (stringId==null? "" : System.Uri.EscapeDataString(stringId))+"/"+languageId;
@@ -11017,6 +11074,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationKeys_UpdateTranslationKey api/v2/TranslationKeys/{ID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationKeys_UpdateTranslationKeyAsync(int ID, OASSupportSharedModelsTranslationKey requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationKeys/"+ID;
@@ -11130,6 +11188,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationRequests_UpdateTranslationRequest api/v2/TranslationRequests/{Id}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationRequests_UpdateTranslationRequestAsync(int Id, bool doResendRequest, GlobalResourcesSharedModelsTranslationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationRequests/"+Id+"?doResendRequest="+doResendRequest;
@@ -11157,6 +11216,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationRequests_UpdateTranslationRequestStrings api/v2/TranslationRequests/{Id}/Strings
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationRequests_UpdateTranslationRequestStringsAsync(int Id, string[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationRequests/"+Id+"/Strings";
@@ -11184,6 +11244,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationSets_UpdateTranslationSetAttributes api/v2/TranslationSetAttributes/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationSets_UpdateTranslationSetAttributesAsync(GlobalResourcesSharedModelsTranslationSetAttribute[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationSetAttributes/Batch";
@@ -11211,6 +11272,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationSets_DeleteTranslationSetAttribute api/v2/TranslationSetAttributes/{ID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationSets_DeleteTranslationSetAttributeAsync(int ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationSetAttributes/"+ID;
@@ -11236,6 +11298,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationSets_UpdateTranslationSetAttribute api/v2/TranslationSetAttributes/{ID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationSets_UpdateTranslationSetAttributeAsync(int ID, GlobalResourcesSharedModelsTranslationSetAttribute requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationSetAttributes/"+ID;
@@ -11321,6 +11384,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationSets_UpdateTranslationSet api/v2/TranslationSets/{ID}
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationSets_UpdateTranslationSetAsync(int ID, GlobalResourcesSharedModelsTranslationSet requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationSets/"+ID;
@@ -11406,6 +11470,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationSets_PostTranslationSetAttributes api/v2/TranslationSets/{ID}/Attributes/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationSets_PostTranslationSetAttributesAsync(int ID, GlobalResourcesSharedModelsTranslationSetAttribute[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationSets/"+ID+"/Attributes/Batch";
@@ -11517,6 +11582,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// TranslationSets_UpdateTranslationSetStrings api/v2/TranslationSets/{ID}/Strings
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task TranslationSets_UpdateTranslationSetStringsAsync(int ID, GlobalResourcesSharedModelsTranslationSetString[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/TranslationSets/"+ID+"/Strings";
@@ -11611,6 +11677,7 @@ namespace MyNS
 		/// <param name="ClientID">The Client ID.  This can be a client ID that has not been registered yet.</param>
 		/// <param name="UpdateGroupID">The Update Group ID</param>
 		/// <param name="Active">Subscribe the client to the Update Group.</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroupClientRelationships_PutSubscriptionByClientIDUpdateGroupIDAsync(string ClientID, string UpdateGroupID, bool Active, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroupClientRelationships?ClientID=" + (ClientID==null? "" : System.Uri.EscapeDataString(ClientID))+"&UpdateGroupID=" + (UpdateGroupID==null? "" : System.Uri.EscapeDataString(UpdateGroupID))+"&Active="+Active;
@@ -11662,6 +11729,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="RelationshipID">The relationship id of the UpdateGroupClientRelationship</param>
 		/// <param name="requestBody">The updated UpdateGroupClientRelationship</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroupClientRelationships_PutSubscriptionAsync(string RelationshipID, UpdateSystemModelsUpdateGroupClientRelationship requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroupClientRelationships/"+ (RelationshipID==null? "" : System.Uri.EscapeDataString(RelationshipID));
@@ -11753,6 +11821,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// UpdateGroupSubscriptions_PostUpdateGroupSubscriptions api/v2/UpdateGroupSubscriptions/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroupSubscriptions_PostUpdateGroupSubscriptionsAsync(UpdateSystemModelsUpdateGroupSubscription[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroupSubscriptions/Batch";
@@ -11780,6 +11849,7 @@ namespace MyNS
 		/// No Documentation Found.
 		/// UpdateGroupSubscriptions_PutUpdateGroupSubscriptions api/v2/UpdateGroupSubscriptions/Batch
 		/// </summary>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroupSubscriptions_PutUpdateGroupSubscriptionsAsync(UpdateSystemModelsUpdateGroupSubscription[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroupSubscriptions/Batch";
@@ -11808,6 +11878,7 @@ namespace MyNS
 		/// UpdateGroupSubscriptions_DeleteUpdateGroupSubscription api/v2/UpdateGroupSubscriptions/{UpdateGroupSubscriptionID}
 		/// </summary>
 		/// <param name="UpdateGroupSubscriptionID">The Update Group Subscription ID to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroupSubscriptions_DeleteUpdateGroupSubscriptionAsync(int UpdateGroupSubscriptionID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroupSubscriptions/"+UpdateGroupSubscriptionID;
@@ -11864,6 +11935,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="UpdateGroupSubscriptionID">The Update Group Subscription ID</param>
 		/// <param name="requestBody">The updated Update Group Subscription</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroupSubscriptions_PutUpdateGroupSubscriptionAsync(int UpdateGroupSubscriptionID, UpdateSystemModelsUpdateGroupSubscription requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroupSubscriptions/"+UpdateGroupSubscriptionID;
@@ -11953,6 +12025,7 @@ namespace MyNS
 		/// UpdateGroups_Delete api/v2/UpdateGroups/{ID}
 		/// </summary>
 		/// <param name="ID">The ID of the Update Group to Delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroups_DeleteAsync(string ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroups/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -12009,6 +12082,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ID">ID of the Update Group</param>
 		/// <param name="requestBody">The Update Group to update.</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroups_PutAsync(string ID, UpdateSystemModelsUpdateGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroups/"+ (ID==null? "" : System.Uri.EscapeDataString(ID));
@@ -12070,6 +12144,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The ID of the update group</param>
 		/// <param name="userID">The userID to link to the update group</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroups_RemoveUpdateGroupUserAsync(string id, int userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroups/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/Users/"+userID;
@@ -12097,6 +12172,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The ID of the update group</param>
 		/// <param name="userID">The userID to link to the update group</param>
+		/// <returns>API Error Response</returns>
 		public async Task UpdateGroups_AddUpdateGroupUserAsync(string id, int userID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UpdateGroups/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/Users/"+userID;
@@ -12216,6 +12292,7 @@ namespace MyNS
 		/// UserContentDefinitions_DeleteUserContentDefinition api/v2/UserContentDefinitions/{userContentDefinitionID}
 		/// </summary>
 		/// <param name="userContentDefinitionID">The ID of the UserContentDefinition to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task UserContentDefinitions_DeleteUserContentDefinitionAsync(int userContentDefinitionID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/UserContentDefinitions/"+userContentDefinitionID;
@@ -12604,6 +12681,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">The User's ID</param>
 		/// <param name="requestBody">A list of changes to the User's Roles</param>
+		/// <returns>API Error Response</returns>
 		public async Task UserPermissions_PutAsync(int id, APIModelsUserRoleChange[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/Users/"+id+"/Roles";
@@ -12941,6 +13019,7 @@ namespace MyNS
 		/// Activities_DeleteActivity api/v2/activities/{activityID}
 		/// </summary>
 		/// <param name="activityID">The id of the activity to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task Activities_DeleteActivityAsync(int activityID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/activities/"+activityID;
@@ -13000,6 +13079,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="activityID">The id of the activity to update</param>
 		/// <param name="requestBody">The updated activity</param>
+		/// <returns>API Error Response</returns>
 		public async Task Activities_PutActivityAsync(int activityID, BuildSystemSharedDTOActivity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/activities/"+activityID;
@@ -13093,6 +13173,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="activityRunID">The ID of the ActivityRun to update ActivityRunStatus for.</param>
 		/// <param name="requestBody">The updated ActivityRun.</param>
+		/// <returns>API Error Response</returns>
 		public async Task ActivityRuns_PutActivityRunAsync(int activityRunID, BuildSystemSharedDTOActivityRun requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/activityRuns/"+activityRunID;
@@ -13153,6 +13234,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="activityRunID">The ID of the ActivityRun to update ActivityRunStatus for.</param>
 		/// <param name="requestBody">The updated ActivityRunStatus.</param>
+		/// <returns>API Error Response</returns>
 		public async Task ActivityRuns_PutActivityRunStatusAsync(int activityRunID, BuildSystemSharedDTOActivityRunStatus requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/activityRuns/"+activityRunID+"/status";
@@ -13304,6 +13386,7 @@ namespace MyNS
 		/// Agents_DeleteAgent api/v2/agents/{agentID}
 		/// </summary>
 		/// <param name="agentID">The id of the Agent to delete.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Agents_DeleteAgentAsync(int agentID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/agents/"+agentID;
@@ -13362,6 +13445,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentID">The id of the Agent to update.</param>
 		/// <param name="requestBody">The updated Agent</param>
+		/// <returns>API Error Response</returns>
 		public async Task Agents_PutAgentAsync(int agentID, BuildSystemSharedDTOAgent requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/agents/"+agentID;
@@ -13421,6 +13505,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentID">The id of the Agent to update.</param>
 		/// <param name="requestBody">The ActivityRun assigned to the agent.  Only the ActivityRunID is used.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Agents_PutAgentActivityRunAsync(int agentID, BuildSystemSharedDTOActivityRun requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/agents/"+agentID+"/ActivityRun";
@@ -13451,6 +13536,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentID">The id of the Agent to update.</param>
 		/// <param name="requestBody">The updated AgentStatus.</param>
+		/// <returns>API Error Response</returns>
 		public async Task Agents_PutAgentStatusAsync(int agentID, BuildSystemSharedDTOAgentStatus requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/agents/"+agentID+"/Status";
@@ -13545,6 +13631,7 @@ namespace MyNS
 		/// JobRuns_DeleteJobRun api/v2/jobRuns/{jobRunID}
 		/// </summary>
 		/// <param name="jobRunID">The id of the JobRun to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task JobRuns_DeleteJobRunAsync(int jobRunID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/jobRuns/"+jobRunID;
@@ -13605,6 +13692,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="jobRunID">The id of the JobRun to update</param>
 		/// <param name="requestBody">The updated JobRun</param>
+		/// <returns>API Error Response</returns>
 		public async Task JobRuns_PutJobRunAsync(int jobRunID, BuildSystemSharedDTOJobRun requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/jobRuns/"+jobRunID;
@@ -13700,6 +13788,7 @@ namespace MyNS
 		/// Jobs_DeleteJob api/v2/jobs/{jobID}
 		/// </summary>
 		/// <param name="jobID">The id of the job to delete</param>
+		/// <returns>API Error Response</returns>
 		public async Task Jobs_DeleteJobAsync(int jobID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/jobs/"+jobID;
@@ -13759,6 +13848,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="jobID">The id of the job to update</param>
 		/// <param name="requestBody">The updated job</param>
+		/// <returns>API Error Response</returns>
 		public async Task Jobs_PutJobAsync(int jobID, BuildSystemSharedDTOJob requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/jobs/"+jobID;
@@ -13882,6 +13972,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="stepID">The step ID of the step to update</param>
 		/// <param name="requestBody">The updated step</param>
+		/// <returns>API Error Response</returns>
 		public async Task Steps_PutStepAsync(int stepID, BuildSystemSharedDTOStep requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/steps/"+stepID;

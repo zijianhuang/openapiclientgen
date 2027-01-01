@@ -2587,7 +2587,8 @@ namespace MyNS
 		/// API endpoints related to end-user agreements.
 		/// Create_EUA_v2 api/v2/agreements/enduser/
 		/// </summary>
-		public async Task Create_EUA_v2Async(EndUserAgreementRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Create enduser agreement</returns>
+		public async Task<EndUserAgreement> Create_EUA_v2Async(EndUserAgreementRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/agreements/enduser/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2602,6 +2603,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EndUserAgreement>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2785,7 +2788,8 @@ namespace MyNS
 		/// Create payment
 		/// Create_payment api/v2/payments/
 		/// </summary>
-		public async Task Create_paymentAsync(PaymentWriteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Create payment</returns>
+		public async Task<PaymentWrite> Create_paymentAsync(PaymentWriteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/payments/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2800,6 +2804,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PaymentWrite>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2870,7 +2876,7 @@ namespace MyNS
 		/// API endpoints related to creditor accounts.
 		/// Payments_creditors_create api/v2/payments/creditors/
 		/// </summary>
-		public async Task Payments_creditors_createAsync(CreditorAccountWriteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CreditorAccountWrite> Payments_creditors_createAsync(CreditorAccountWriteRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/payments/creditors/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2885,6 +2891,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreditorAccountWrite>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3090,7 +3098,8 @@ namespace MyNS
 		/// Create a new requisition
 		/// Requisition_created api/v2/requisitions/
 		/// </summary>
-		public async Task Requisition_createdAsync(RequisitionRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Requisition has been successfully created</returns>
+		public async Task<SpectacularRequisition> Requisition_createdAsync(RequisitionRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/requisitions/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3105,6 +3114,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SpectacularRequisition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

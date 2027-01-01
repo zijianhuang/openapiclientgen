@@ -25007,7 +25007,8 @@ namespace MyNS
 		/// Create a global webhook
 		/// Enterprise_adminSlashcreate_global_webhook admin/hooks
 		/// </summary>
-		public async Task Enterprise_adminSlashcreate_global_webhookAsync(Enterprise_adminSlashcreate_global_webhookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Global_hook> Enterprise_adminSlashcreate_global_webhookAsync(Enterprise_adminSlashcreate_global_webhookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/hooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25022,6 +25023,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Global_hook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25222,7 +25225,8 @@ namespace MyNS
 		/// Note that this API call does not automatically initiate an LDAP sync. Rather, if a `201` is returned, the sync job is queued successfully, and is performed when the instance is ready.
 		/// Enterprise_adminSlashsync_ldap_mapping_for_team admin/ldap/teams/{team_id}/sync
 		/// </summary>
-		public async Task Enterprise_adminSlashsync_ldap_mapping_for_teamAsync(int team_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Enterprise_adminSlashsync_ldap_mapping_for_teamReturn> Enterprise_adminSlashsync_ldap_mapping_for_teamAsync(int team_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/ldap/teams/"+team_id+"/sync";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25230,6 +25234,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Enterprise_adminSlashsync_ldap_mapping_for_teamReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25271,7 +25277,8 @@ namespace MyNS
 		/// Note that this API call does not automatically initiate an LDAP sync. Rather, if a `201` is returned, the sync job is queued successfully, and is performed when the instance is ready.
 		/// Enterprise_adminSlashsync_ldap_mapping_for_user admin/ldap/users/{username}/sync
 		/// </summary>
-		public async Task Enterprise_adminSlashsync_ldap_mapping_for_userAsync(string username, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Enterprise_adminSlashsync_ldap_mapping_for_userReturn> Enterprise_adminSlashsync_ldap_mapping_for_userAsync(string username, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/ldap/users/"+ (username==null? "" : System.Uri.EscapeDataString(username))+"/sync";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25279,6 +25286,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Enterprise_adminSlashsync_ldap_mapping_for_userReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25290,7 +25299,8 @@ namespace MyNS
 		/// Create an organization
 		/// Enterprise_adminSlashcreate_org admin/organizations
 		/// </summary>
-		public async Task Enterprise_adminSlashcreate_orgAsync(Enterprise_adminSlashcreate_orgPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Organization_simple> Enterprise_adminSlashcreate_orgAsync(Enterprise_adminSlashcreate_orgPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/organizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25305,6 +25315,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Organization_simple>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25372,7 +25384,8 @@ namespace MyNS
 		/// Create a pre-receive environment
 		/// Enterprise_adminSlashcreate_pre_receive_environment admin/pre-receive-environments
 		/// </summary>
-		public async Task Enterprise_adminSlashcreate_pre_receive_environmentAsync(Enterprise_adminSlashcreate_pre_receive_environmentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Pre_receive_environment> Enterprise_adminSlashcreate_pre_receive_environmentAsync(Enterprise_adminSlashcreate_pre_receive_environmentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/pre-receive-environments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25387,6 +25400,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Pre_receive_environment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25572,7 +25587,8 @@ namespace MyNS
 		/// Create a pre-receive hook
 		/// Enterprise_adminSlashcreate_pre_receive_hook admin/pre-receive-hooks
 		/// </summary>
-		public async Task Enterprise_adminSlashcreate_pre_receive_hookAsync(Enterprise_adminSlashcreate_pre_receive_hookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Pre_receive_hook> Enterprise_adminSlashcreate_pre_receive_hookAsync(Enterprise_adminSlashcreate_pre_receive_hookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/pre-receive-hooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25587,6 +25603,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Pre_receive_hook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25741,7 +25759,8 @@ namespace MyNS
 		/// If the login name or email address is already associated with an account, the server will return a `422` response.
 		/// Enterprise_adminSlashcreate_user admin/users
 		/// </summary>
-		public async Task Enterprise_adminSlashcreate_userAsync(Enterprise_adminSlashcreate_userPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Simple_user> Enterprise_adminSlashcreate_userAsync(Enterprise_adminSlashcreate_userPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25756,6 +25775,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Simple_user>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25844,7 +25865,8 @@ namespace MyNS
 		/// Create an impersonation OAuth token
 		/// Enterprise_adminSlashcreate_impersonation_o_auth_token admin/users/{username}/authorizations
 		/// </summary>
-		public async Task Enterprise_adminSlashcreate_impersonation_o_auth_tokenAsync(string username, Enterprise_adminSlashcreate_impersonation_o_auth_tokenPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Authorization> Enterprise_adminSlashcreate_impersonation_o_auth_tokenAsync(string username, Enterprise_adminSlashcreate_impersonation_o_auth_tokenPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "admin/users/"+ (username==null? "" : System.Uri.EscapeDataString(username))+"/authorizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25859,6 +25881,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Authorization>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -25901,7 +25925,8 @@ namespace MyNS
 		/// Use this endpoint to complete the handshake necessary when implementing the [GitHub App Manifest flow](https://docs.github.com/enterprise-server@2.19/apps/building-github-apps/creating-github-apps-from-a-manifest/). When you create a GitHub App with the manifest flow, you receive a temporary `code` used to retrieve the GitHub App's `id`, `pem` (private key), and `webhook_secret`.
 		/// AppsSlashcreate_from_manifest app-manifests/{code}/conversions
 		/// </summary>
-		public async Task AppsSlashcreate_from_manifestAsync(string code, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Integration> AppsSlashcreate_from_manifestAsync(string code, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app-manifests/"+ (code==null? "" : System.Uri.EscapeDataString(code))+"/conversions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -25916,6 +25941,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Integration>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26020,7 +26047,8 @@ namespace MyNS
 		/// AppsSlashcreate_installation_access_token app/installations/{installation_id}/access_tokens
 		/// </summary>
 		/// <param name="installation_id">installation_id parameter</param>
-		public async Task AppsSlashcreate_installation_access_tokenAsync(int installation_id, AppsSlashcreate_installation_access_tokenPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Installation_token> AppsSlashcreate_installation_access_tokenAsync(int installation_id, AppsSlashcreate_installation_access_tokenPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app/installations/"+installation_id+"/access_tokens";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -26035,6 +26063,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Installation_token>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -26315,7 +26345,8 @@ namespace MyNS
 		/// Organizations that enforce SAML SSO require personal access tokens to be allowed. Read more about allowing tokens in [the GitHub Help documentation](https://help.github.com/articles/about-identity-and-access-management-with-saml-single-sign-on).
 		/// Oauth_authorizationsSlashcreate_authorization authorizations
 		/// </summary>
-		public async Task Oauth_authorizationsSlashcreate_authorizationAsync(Oauth_authorizationsSlashcreate_authorizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Authorization> Oauth_authorizationsSlashcreate_authorizationAsync(Oauth_authorizationsSlashcreate_authorizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "authorizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -26330,6 +26361,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Authorization>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27015,7 +27048,8 @@ namespace MyNS
 		/// **Note:** Don't name your files "gistfile" with a numerical suffix. This is the format of the automatic naming scheme that Gist uses internally.
 		/// GistsSlashcreate gists
 		/// </summary>
-		public async Task GistsSlashcreateAsync(GistsSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Gist_simple> GistsSlashcreateAsync(GistsSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "gists";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27030,6 +27064,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Gist_simple>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27220,7 +27256,8 @@ namespace MyNS
 		/// GistsSlashcreate_comment gists/{gist_id}/comments
 		/// </summary>
 		/// <param name="gist_id">gist_id parameter</param>
-		public async Task GistsSlashcreate_commentAsync(string gist_id, GistsSlashcreate_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Gist_comment> GistsSlashcreate_commentAsync(string gist_id, GistsSlashcreate_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "gists/"+ (gist_id==null? "" : System.Uri.EscapeDataString(gist_id))+"/comments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27235,6 +27272,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Gist_comment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -27394,7 +27433,8 @@ namespace MyNS
 		/// GistsSlashfork gists/{gist_id}/forks
 		/// </summary>
 		/// <param name="gist_id">gist_id parameter</param>
-		public async Task GistsSlashforkAsync(string gist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Base_gist> GistsSlashforkAsync(string gist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "gists/"+ (gist_id==null? "" : System.Uri.EscapeDataString(gist_id))+"/forks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -27402,6 +27442,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Base_gist>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -28170,7 +28212,8 @@ namespace MyNS
 		/// Here's how you can create a hook that posts payloads in JSON format:
 		/// OrgsSlashcreate_webhook orgs/{org}/hooks
 		/// </summary>
-		public async Task OrgsSlashcreate_webhookAsync(string org, OrgsSlashcreate_webhookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Org_hook> OrgsSlashcreate_webhookAsync(string org, OrgsSlashcreate_webhookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (org==null? "" : System.Uri.EscapeDataString(org))+"/hooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -28185,6 +28228,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Org_hook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -28814,7 +28859,8 @@ namespace MyNS
 		/// Creates an organization project board. Returns a `404 Not Found` status if projects are disabled in the organization. If you do not have sufficient privileges to perform this action, a `401 Unauthorized` or `410 Gone` status is returned.
 		/// ProjectsSlashcreate_for_org orgs/{org}/projects
 		/// </summary>
-		public async Task ProjectsSlashcreate_for_orgAsync(string org, ProjectsSlashcreate_for_orgPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Project> ProjectsSlashcreate_for_orgAsync(string org, ProjectsSlashcreate_for_orgPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (org==null? "" : System.Uri.EscapeDataString(org))+"/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -28829,6 +28875,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Project>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -28981,7 +29029,8 @@ namespace MyNS
 		/// *   `repo` scope to create a private repository
 		/// ReposSlashcreate_in_org orgs/{org}/repos
 		/// </summary>
-		public async Task ReposSlashcreate_in_orgAsync(string org, ReposSlashcreate_in_orgPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Repository> ReposSlashcreate_in_orgAsync(string org, ReposSlashcreate_in_orgPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (org==null? "" : System.Uri.EscapeDataString(org))+"/repos";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -28996,6 +29045,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Repository>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -29040,7 +29091,8 @@ namespace MyNS
 		/// When you create a new team, you automatically become a team maintainer without explicitly adding yourself to the optional array of `maintainers`. For more information, see "[About teams](https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/about-teams)".
 		/// TeamsSlashcreate orgs/{org}/teams
 		/// </summary>
-		public async Task TeamsSlashcreateAsync(string org, TeamsSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Team_full> TeamsSlashcreateAsync(string org, TeamsSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orgs/"+ (org==null? "" : System.Uri.EscapeDataString(org))+"/teams";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29055,6 +29107,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Team_full>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -29181,7 +29235,8 @@ namespace MyNS
 		/// ProjectsSlashmove_card projects/columns/cards/{card_id}/moves
 		/// </summary>
 		/// <param name="card_id">card_id parameter</param>
-		public async Task ProjectsSlashmove_cardAsync(int card_id, ProjectsSlashmove_cardPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<string> ProjectsSlashmove_cardAsync(int card_id, ProjectsSlashmove_cardPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/columns/cards/"+card_id+"/moves";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29196,6 +29251,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -29322,7 +29379,8 @@ namespace MyNS
 		/// ProjectsSlashcreate_card projects/columns/{column_id}/cards
 		/// </summary>
 		/// <param name="column_id">column_id parameter</param>
-		public async Task ProjectsSlashcreate_cardAsync(int column_id, ProjectsSlashcreate_cardPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Project_card> ProjectsSlashcreate_cardAsync(int column_id, ProjectsSlashcreate_cardPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/columns/"+column_id+"/cards";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29337,6 +29395,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Project_card>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -29349,7 +29409,8 @@ namespace MyNS
 		/// ProjectsSlashmove_column projects/columns/{column_id}/moves
 		/// </summary>
 		/// <param name="column_id">column_id parameter</param>
-		public async Task ProjectsSlashmove_columnAsync(int column_id, ProjectsSlashmove_columnPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<string> ProjectsSlashmove_columnAsync(int column_id, ProjectsSlashmove_columnPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/columns/"+column_id+"/moves";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29364,6 +29425,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -29601,7 +29664,8 @@ namespace MyNS
 		/// Create a project column
 		/// ProjectsSlashcreate_column projects/{project_id}/columns
 		/// </summary>
-		public async Task ProjectsSlashcreate_columnAsync(int project_id, ProjectsSlashcreate_columnPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Project_column> ProjectsSlashcreate_columnAsync(int project_id, ProjectsSlashcreate_columnPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/"+project_id+"/columns";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29616,6 +29680,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Project_column>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -30933,7 +30999,8 @@ namespace MyNS
 		/// In a check suite, GitHub limits the number of check runs with the same name to 1000. Once these check runs exceed 1000, GitHub will start to automatically delete older check runs.
 		/// ChecksSlashcreate repos/{owner}/{repo}/check-runs
 		/// </summary>
-		public async Task ChecksSlashcreateAsync(string owner, string repo, ChecksSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Check_run> ChecksSlashcreateAsync(string owner, string repo, ChecksSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/check-runs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -30948,6 +31015,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Check_run>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -31187,7 +31256,8 @@ namespace MyNS
 		/// ChecksSlashrerequest_suite repos/{owner}/{repo}/check-suites/{check_suite_id}/rerequest
 		/// </summary>
 		/// <param name="check_suite_id">check_suite_id parameter</param>
-		public async Task ChecksSlashrerequest_suiteAsync(string owner, string repo, int check_suite_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<string> ChecksSlashrerequest_suiteAsync(string owner, string repo, int check_suite_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/check-suites/"+check_suite_id+"/rerequest";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -31195,6 +31265,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -31304,7 +31376,8 @@ namespace MyNS
 		/// You are limited to sending 50 invitations to a repository per 24 hour period. Note there is no limit if you are inviting organization members to an organization repository.
 		/// ReposSlashadd_collaborator repos/{owner}/{repo}/collaborators/{username}
 		/// </summary>
-		public async Task ReposSlashadd_collaboratorAsync(string owner, string repo, string username, ReposSlashadd_collaboratorPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response when a new invitation is created</returns>
+		public async Task<Repository_invitation> ReposSlashadd_collaboratorAsync(string owner, string repo, string username, ReposSlashadd_collaboratorPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/collaborators/"+ (username==null? "" : System.Uri.EscapeDataString(username));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -31319,6 +31392,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Repository_invitation>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -31664,7 +31739,8 @@ namespace MyNS
 		/// ReposSlashcreate_commit_comment repos/{owner}/{repo}/commits/{commit_sha}/comments
 		/// </summary>
 		/// <param name="commit_sha">commit_sha parameter</param>
-		public async Task ReposSlashcreate_commit_commentAsync(string owner, string repo, string commit_sha, ReposSlashcreate_commit_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Commit_comment> ReposSlashcreate_commit_commentAsync(string owner, string repo, string commit_sha, ReposSlashcreate_commit_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/commits/"+ (commit_sha==null? "" : System.Uri.EscapeDataString(commit_sha))+"/comments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -31679,6 +31755,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Commit_comment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -32275,7 +32353,8 @@ namespace MyNS
 		/// status for the commit to be deployed, but one or more of the required contexts do not have a state of `success`.
 		/// ReposSlashcreate_deployment repos/{owner}/{repo}/deployments
 		/// </summary>
-		public async Task ReposSlashcreate_deploymentAsync(string owner, string repo, ReposSlashcreate_deploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Deployment> ReposSlashcreate_deploymentAsync(string owner, string repo, ReposSlashcreate_deploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/deployments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -32290,6 +32369,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Deployment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -32364,7 +32445,8 @@ namespace MyNS
 		/// ReposSlashcreate_deployment_status repos/{owner}/{repo}/deployments/{deployment_id}/statuses
 		/// </summary>
 		/// <param name="deployment_id">deployment_id parameter</param>
-		public async Task ReposSlashcreate_deployment_statusAsync(string owner, string repo, int deployment_id, ReposSlashcreate_deployment_statusPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Deployment_status> ReposSlashcreate_deployment_statusAsync(string owner, string repo, int deployment_id, ReposSlashcreate_deployment_statusPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/deployments/"+deployment_id+"/statuses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -32379,6 +32461,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Deployment_status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -32507,7 +32591,8 @@ namespace MyNS
 		/// Create a blob
 		/// GitSlashcreate_blob repos/{owner}/{repo}/git/blobs
 		/// </summary>
-		public async Task GitSlashcreate_blobAsync(string owner, string repo, GitSlashcreate_blobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Short_blob> GitSlashcreate_blobAsync(string owner, string repo, GitSlashcreate_blobPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/git/blobs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -32522,6 +32607,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Short_blob>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -32593,7 +32680,8 @@ namespace MyNS
 		/// | `valid` | None of the above errors applied, so the signature is considered to be verified. |
 		/// GitSlashcreate_commit repos/{owner}/{repo}/git/commits
 		/// </summary>
-		public async Task GitSlashcreate_commitAsync(string owner, string repo, GitSlashcreate_commitPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Git_commit> GitSlashcreate_commitAsync(string owner, string repo, GitSlashcreate_commitPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/git/commits";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -32608,6 +32696,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Git_commit>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -32746,7 +32836,8 @@ namespace MyNS
 		/// Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
 		/// GitSlashcreate_ref repos/{owner}/{repo}/git/refs
 		/// </summary>
-		public async Task GitSlashcreate_refAsync(string owner, string repo, GitSlashcreate_refPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Git_ref> GitSlashcreate_refAsync(string owner, string repo, GitSlashcreate_refPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/git/refs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -32761,6 +32852,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Git_ref>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -32857,7 +32950,8 @@ namespace MyNS
 		/// | `valid` | None of the above errors applied, so the signature is considered to be verified. |
 		/// GitSlashcreate_tag repos/{owner}/{repo}/git/tags
 		/// </summary>
-		public async Task GitSlashcreate_tagAsync(string owner, string repo, GitSlashcreate_tagPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Git_tag> GitSlashcreate_tagAsync(string owner, string repo, GitSlashcreate_tagPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/git/tags";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -32872,6 +32966,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Git_tag>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -32941,7 +33037,8 @@ namespace MyNS
 		/// If you use this endpoint to add, delete, or modify the file contents in a tree, you will need to commit the tree and then update a branch to point to the commit. For more information see "[Create a commit](https://docs.github.com/enterprise-server@2.19/rest/reference/git#create-a-commit)" and "[Update a reference](https://docs.github.com/enterprise-server@2.19/rest/reference/git#update-a-reference)."
 		/// GitSlashcreate_tree repos/{owner}/{repo}/git/trees
 		/// </summary>
-		public async Task GitSlashcreate_treeAsync(string owner, string repo, GitSlashcreate_treePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Git_tree> GitSlashcreate_treeAsync(string owner, string repo, GitSlashcreate_treePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/git/trees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -32956,6 +33053,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Git_tree>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -33029,7 +33128,8 @@ namespace MyNS
 		/// share the same `config` as long as those webhooks do not have any `events` that overlap.
 		/// ReposSlashcreate_webhook repos/{owner}/{repo}/hooks
 		/// </summary>
-		public async Task ReposSlashcreate_webhookAsync(string owner, string repo, ReposSlashcreate_webhookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Hook> ReposSlashcreate_webhookAsync(string owner, string repo, ReposSlashcreate_webhookPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/hooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -33044,6 +33144,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Hook>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -33341,7 +33443,8 @@ namespace MyNS
 		/// This endpoint triggers [notifications](https://docs.github.com/en/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. See "[Secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/overview/resources-in-the-rest-api#secondary-rate-limits)" and "[Dealing with secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits)" for details.
 		/// IssuesSlashcreate repos/{owner}/{repo}/issues
 		/// </summary>
-		public async Task IssuesSlashcreateAsync(string owner, string repo, IssuesSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Issue> IssuesSlashcreateAsync(string owner, string repo, IssuesSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/issues";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -33356,6 +33459,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Issue>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -33703,7 +33808,8 @@ namespace MyNS
 		/// IssuesSlashadd_assignees repos/{owner}/{repo}/issues/{issue_number}/assignees
 		/// </summary>
 		/// <param name="issue_number">issue_number parameter</param>
-		public async Task IssuesSlashadd_assigneesAsync(string owner, string repo, int issue_number, IssuesSlashadd_assigneesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Issue_simple> IssuesSlashadd_assigneesAsync(string owner, string repo, int issue_number, IssuesSlashadd_assigneesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/issues/"+issue_number+"/assignees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -33718,6 +33824,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Issue_simple>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -33763,7 +33871,8 @@ namespace MyNS
 		/// IssuesSlashcreate_comment repos/{owner}/{repo}/issues/{issue_number}/comments
 		/// </summary>
 		/// <param name="issue_number">issue_number parameter</param>
-		public async Task IssuesSlashcreate_commentAsync(string owner, string repo, int issue_number, IssuesSlashcreate_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Issue_comment> IssuesSlashcreate_commentAsync(string owner, string repo, int issue_number, IssuesSlashcreate_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/issues/"+issue_number+"/comments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -33778,6 +33887,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Issue_comment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -34143,7 +34254,8 @@ namespace MyNS
 		/// You can create a read-only deploy key.
 		/// ReposSlashcreate_deploy_key repos/{owner}/{repo}/keys
 		/// </summary>
-		public async Task ReposSlashcreate_deploy_keyAsync(string owner, string repo, ReposSlashcreate_deploy_keyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Deploy_key> ReposSlashcreate_deploy_keyAsync(string owner, string repo, ReposSlashcreate_deploy_keyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/keys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -34158,6 +34270,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Deploy_key>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -34252,7 +34366,8 @@ namespace MyNS
 		/// Create a label
 		/// IssuesSlashcreate_label repos/{owner}/{repo}/labels
 		/// </summary>
-		public async Task IssuesSlashcreate_labelAsync(string owner, string repo, IssuesSlashcreate_labelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Label> IssuesSlashcreate_labelAsync(string owner, string repo, IssuesSlashcreate_labelPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/labels";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -34267,6 +34382,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Label>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -34416,7 +34533,8 @@ namespace MyNS
 		/// Merge a branch
 		/// ReposSlashmerge repos/{owner}/{repo}/merges
 		/// </summary>
-		public async Task ReposSlashmergeAsync(string owner, string repo, ReposSlashmergePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful Response (The resulting merge commit)</returns>
+		public async Task<Commit> ReposSlashmergeAsync(string owner, string repo, ReposSlashmergePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/merges";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -34431,6 +34549,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Commit>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -34474,7 +34594,8 @@ namespace MyNS
 		/// Create a milestone
 		/// IssuesSlashcreate_milestone repos/{owner}/{repo}/milestones
 		/// </summary>
-		public async Task IssuesSlashcreate_milestoneAsync(string owner, string repo, IssuesSlashcreate_milestonePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Milestone> IssuesSlashcreate_milestoneAsync(string owner, string repo, IssuesSlashcreate_milestonePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/milestones";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -34489,6 +34610,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Milestone>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -34726,7 +34849,8 @@ namespace MyNS
 		/// Configures a GitHub Enterprise Server Pages site. For more information, see "[About GitHub Pages](/github/working-with-github-pages/about-github-pages)."
 		/// ReposSlashcreate_pages_site repos/{owner}/{repo}/pages
 		/// </summary>
-		public async Task ReposSlashcreate_pages_siteAsync(string owner, string repo, ReposSlashcreate_pages_sitePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Page> ReposSlashcreate_pages_siteAsync(string owner, string repo, ReposSlashcreate_pages_sitePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/pages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -34741,6 +34865,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Page>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -34811,7 +34937,8 @@ namespace MyNS
 		/// Build requests are limited to one concurrent build per repository and one concurrent build per requester. If you request a build while another is still in progress, the second request will be queued until the first completes.
 		/// ReposSlashrequest_pages_build repos/{owner}/{repo}/pages/builds
 		/// </summary>
-		public async Task ReposSlashrequest_pages_buildAsync(string owner, string repo, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Page_build_status> ReposSlashrequest_pages_buildAsync(string owner, string repo, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/pages/builds";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -34819,6 +34946,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Page_build_status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -35037,7 +35166,8 @@ namespace MyNS
 		/// Creates a repository project board. Returns a `404 Not Found` status if projects are disabled in the repository. If you do not have sufficient privileges to perform this action, a `401 Unauthorized` or `410 Gone` status is returned.
 		/// ProjectsSlashcreate_for_repo repos/{owner}/{repo}/projects
 		/// </summary>
-		public async Task ProjectsSlashcreate_for_repoAsync(string owner, string repo, ProjectsSlashcreate_for_repoPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Project> ProjectsSlashcreate_for_repoAsync(string owner, string repo, ProjectsSlashcreate_for_repoPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -35052,6 +35182,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Project>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -35099,7 +35231,8 @@ namespace MyNS
 		/// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team, GitHub Enterprise Server 2.17+, and GitHub Enterprise Cloud. You can create a new pull request. This endpoint triggers [notifications](https://docs.github.com/articles/about-notifications/). Creating content too quickly using this endpoint may result in secondary rate limiting. See "[Secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/overview/resources-in-the-rest-api#secondary-rate-limits)" for details.
 		/// PullsSlashcreate repos/{owner}/{repo}/pulls
 		/// </summary>
-		public async Task PullsSlashcreateAsync(string owner, string repo, PullsSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Pull_request> PullsSlashcreateAsync(string owner, string repo, PullsSlashcreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/pulls";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -35114,6 +35247,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Pull_request>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -35416,7 +35551,8 @@ namespace MyNS
 		/// This endpoint triggers [notifications](https://docs.github.com/en/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. See "[Secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/overview/resources-in-the-rest-api#secondary-rate-limits)" for details.
 		/// PullsSlashcreate_review_comment_alternative repos/{owner}/{repo}/pulls/{pull_number}/comments
 		/// </summary>
-		public async Task PullsSlashcreate_review_comment_alternativeAsync(string owner, string repo, int pull_number, PullsSlashcreate_review_comment_alternativePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Legacy_review_comment> PullsSlashcreate_review_comment_alternativeAsync(string owner, string repo, int pull_number, PullsSlashcreate_review_comment_alternativePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/pulls/"+pull_number+"/comments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -35431,6 +35567,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Legacy_review_comment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -35446,7 +35584,8 @@ namespace MyNS
 		/// PullsSlashcreate_reply_for_review_comment repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies
 		/// </summary>
 		/// <param name="comment_id">comment_id parameter</param>
-		public async Task PullsSlashcreate_reply_for_review_commentAsync(string owner, string repo, int pull_number, int comment_id, PullsSlashcreate_reply_for_review_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Pull_request_review_comment> PullsSlashcreate_reply_for_review_commentAsync(string owner, string repo, int pull_number, int comment_id, PullsSlashcreate_reply_for_review_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/pulls/"+pull_number+"/comments/"+comment_id+"/replies";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -35461,6 +35600,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Pull_request_review_comment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -35641,7 +35782,8 @@ namespace MyNS
 		/// Request reviewers for a pull request
 		/// PullsSlashrequest_reviewers repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
 		/// </summary>
-		public async Task PullsSlashrequest_reviewersAsync(string owner, string repo, int pull_number, PullsSlashrequest_reviewersPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Pull_request_simple> PullsSlashrequest_reviewersAsync(string owner, string repo, int pull_number, PullsSlashrequest_reviewersPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/pulls/"+pull_number+"/requested_reviewers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -35656,6 +35798,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Pull_request_simple>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -36037,7 +36181,8 @@ namespace MyNS
 		/// This endpoint triggers [notifications](https://docs.github.com/en/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. See "[Secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/overview/resources-in-the-rest-api#secondary-rate-limits)" and "[Dealing with secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits)" for details.
 		/// ReposSlashcreate_release repos/{owner}/{repo}/releases
 		/// </summary>
-		public async Task ReposSlashcreate_releaseAsync(string owner, string repo, ReposSlashcreate_releasePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Release> ReposSlashcreate_releaseAsync(string owner, string repo, ReposSlashcreate_releasePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/releases";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -36052,6 +36197,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Release>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -36515,7 +36662,8 @@ namespace MyNS
 		/// Note: there is a limit of 1000 statuses per `sha` and `context` within a repository. Attempts to create more than 1000 statuses will result in a validation error.
 		/// ReposSlashcreate_commit_status repos/{owner}/{repo}/statuses/{sha}
 		/// </summary>
-		public async Task ReposSlashcreate_commit_statusAsync(string owner, string repo, string sha, ReposSlashcreate_commit_statusPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Status> ReposSlashcreate_commit_statusAsync(string owner, string repo, string sha, ReposSlashcreate_commit_statusPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/statuses/"+ (sha==null? "" : System.Uri.EscapeDataString(sha));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -36530,6 +36678,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Status>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -36860,7 +37010,8 @@ namespace MyNS
 		/// *   `repo` scope to create a private repository
 		/// ReposSlashcreate_using_template repos/{template_owner}/{template_repo}/generate
 		/// </summary>
-		public async Task ReposSlashcreate_using_templateAsync(string template_owner, string template_repo, ReposSlashcreate_using_templatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Repository> ReposSlashcreate_using_templateAsync(string template_owner, string template_repo, ReposSlashcreate_using_templatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (template_owner==null? "" : System.Uri.EscapeDataString(template_owner))+"/"+ (template_repo==null? "" : System.Uri.EscapeDataString(template_repo))+"/generate";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -36875,6 +37026,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Repository>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -37447,7 +37600,8 @@ namespace MyNS
 		/// **Note:** With nested teams, the `privacy` for parent teams cannot be `secret`.
 		/// TeamsSlashupdate teams/{team_id}
 		/// </summary>
-		public async Task TeamsSlashupdateAsync(int team_id, TeamsSlashupdatePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Team_full> TeamsSlashupdateAsync(int team_id, TeamsSlashupdatePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "teams/"+team_id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -37462,6 +37616,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Team_full>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -37507,7 +37663,8 @@ namespace MyNS
 		/// This endpoint triggers [notifications](https://docs.github.com/en/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. See "[Secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/overview/resources-in-the-rest-api#secondary-rate-limits)" for details.
 		/// TeamsSlashcreate_discussion teams/{team_id}/discussions
 		/// </summary>
-		public async Task TeamsSlashcreate_discussionAsync(int team_id, TeamsSlashcreate_discussionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Team_discussion> TeamsSlashcreate_discussionAsync(int team_id, TeamsSlashcreate_discussionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "teams/"+team_id+"/discussions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -37522,6 +37679,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Team_discussion>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -37650,7 +37809,8 @@ namespace MyNS
 		/// This endpoint triggers [notifications](https://docs.github.com/en/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. See "[Secondary rate limits](https://docs.github.com/enterprise-server@2.19/rest/overview/resources-in-the-rest-api#secondary-rate-limits)" for details.
 		/// TeamsSlashcreate_discussion_comment teams/{team_id}/discussions/{discussion_number}/comments
 		/// </summary>
-		public async Task TeamsSlashcreate_discussion_commentAsync(int team_id, int discussion_number, TeamsSlashcreate_discussion_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Team_discussion_comment> TeamsSlashcreate_discussion_commentAsync(int team_id, int discussion_number, TeamsSlashcreate_discussion_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "teams/"+team_id+"/discussions/"+discussion_number+"/comments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -37665,6 +37825,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Team_discussion_comment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -37791,7 +37953,8 @@ namespace MyNS
 		/// Create a reaction to a [team discussion comment](https://docs.github.com/enterprise-server@2.19/rest/reference/teams#discussion-comments). OAuth access tokens require the `write:discussion` [scope](https://docs.github.com/enterprise-server@2.19/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/). A response with an HTTP `200` status means that you already added the reaction type to this team discussion comment.
 		/// ReactionsSlashcreate_for_team_discussion_comment teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}/reactions
 		/// </summary>
-		public async Task ReactionsSlashcreate_for_team_discussion_commentAsync(int team_id, int discussion_number, int comment_number, ReactionsSlashcreate_for_team_discussion_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Reaction> ReactionsSlashcreate_for_team_discussion_commentAsync(int team_id, int discussion_number, int comment_number, ReactionsSlashcreate_for_team_discussion_commentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "teams/"+team_id+"/discussions/"+discussion_number+"/comments/"+comment_number+"/reactions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -37806,6 +37969,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Reaction>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -37849,7 +38014,8 @@ namespace MyNS
 		/// Create a reaction to a [team discussion](https://docs.github.com/enterprise-server@2.19/rest/reference/teams#discussions). OAuth access tokens require the `write:discussion` [scope](https://docs.github.com/enterprise-server@2.19/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/). A response with an HTTP `200` status means that you already added the reaction type to this team discussion.
 		/// ReactionsSlashcreate_for_team_discussion teams/{team_id}/discussions/{discussion_number}/reactions
 		/// </summary>
-		public async Task ReactionsSlashcreate_for_team_discussionAsync(int team_id, int discussion_number, ReactionsSlashcreate_for_team_discussionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Reaction> ReactionsSlashcreate_for_team_discussionAsync(int team_id, int discussion_number, ReactionsSlashcreate_for_team_discussionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "teams/"+team_id+"/discussions/"+discussion_number+"/reactions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -37864,6 +38030,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Reaction>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -38469,7 +38637,8 @@ namespace MyNS
 		/// This endpoint is accessible with the `user` scope.
 		/// UsersSlashadd_email_for_authenticated user/emails
 		/// </summary>
-		public async Task UsersSlashadd_email_for_authenticatedAsync(UsersSlashadd_email_for_authenticatedPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Email[]> UsersSlashadd_email_for_authenticatedAsync(UsersSlashadd_email_for_authenticatedPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "user/emails";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -38484,6 +38653,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Email[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -38657,7 +38828,8 @@ namespace MyNS
 		/// Adds a GPG key to the authenticated user's GitHub account. Requires that you are authenticated via Basic Auth, or OAuth with at least `write:gpg_key` [scope](https://docs.github.com/enterprise-server@2.19/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/).
 		/// UsersSlashcreate_gpg_key_for_authenticated user/gpg_keys
 		/// </summary>
-		public async Task UsersSlashcreate_gpg_key_for_authenticatedAsync(UsersSlashcreate_gpg_key_for_authenticatedPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Gpg_key> UsersSlashcreate_gpg_key_for_authenticatedAsync(UsersSlashcreate_gpg_key_for_authenticatedPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "user/gpg_keys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -38672,6 +38844,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Gpg_key>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -38939,7 +39113,8 @@ namespace MyNS
 		/// Adds a public SSH key to the authenticated user's GitHub account. Requires that you are authenticated via Basic Auth, or OAuth with at least `write:public_key` [scope](https://docs.github.com/enterprise-server@2.19/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/).
 		/// UsersSlashcreate_public_ssh_key_for_authenticated user/keys
 		/// </summary>
-		public async Task UsersSlashcreate_public_ssh_key_for_authenticatedAsync(UsersSlashcreate_public_ssh_key_for_authenticatedPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Key> UsersSlashcreate_public_ssh_key_for_authenticatedAsync(UsersSlashcreate_public_ssh_key_for_authenticatedPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "user/keys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -38954,6 +39129,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Key>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -39140,7 +39317,8 @@ namespace MyNS
 		/// Create a user project
 		/// ProjectsSlashcreate_for_authenticated_user user/projects
 		/// </summary>
-		public async Task ProjectsSlashcreate_for_authenticated_userAsync(ProjectsSlashcreate_for_authenticated_userPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Project> ProjectsSlashcreate_for_authenticated_userAsync(ProjectsSlashcreate_for_authenticated_userPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "user/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -39155,6 +39333,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Project>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -39248,7 +39428,8 @@ namespace MyNS
 		/// *   `repo` scope to create a private repository.
 		/// ReposSlashcreate_for_authenticated_user user/repos
 		/// </summary>
-		public async Task ReposSlashcreate_for_authenticated_userAsync(ReposSlashcreate_for_authenticated_userPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Response</returns>
+		public async Task<Repository> ReposSlashcreate_for_authenticated_userAsync(ReposSlashcreate_for_authenticated_userPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "user/repos";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -39263,6 +39444,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Repository>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -40630,6 +40813,13 @@ namespace MyNS
 		public string Ldap_dn { get; set; }
 	}
 	
+	public class Enterprise_adminSlashsync_ldap_mapping_for_teamReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+	}
+	
 	public class Enterprise_adminSlashupdate_ldap_mapping_for_userPatchBody
 	{
 		
@@ -40638,6 +40828,13 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ldap_dn")]
 		public string Ldap_dn { get; set; }
+	}
+	
+	public class Enterprise_adminSlashsync_ldap_mapping_for_userReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
 	}
 	
 	public class Enterprise_adminSlashcreate_orgPostBody

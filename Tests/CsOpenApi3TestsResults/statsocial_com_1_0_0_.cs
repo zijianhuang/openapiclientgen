@@ -696,7 +696,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="upload_hash">Upload hash to be used for inserting handles</param>
 		/// <param name="filter">Filtering options to be used when creating a filtered report. The options must be in JSON form, example: {'gender':['male'],'ages':['18-24'],'countries':['usa']}</param>
-		public async Task ReportsCustomCreateGetByUpload_hashAndFilterAsync(string upload_hash, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Custom_Create> ReportsCustomCreateGetByUpload_hashAndFilterAsync(string upload_hash, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/custom/create/?upload_hash=" + (upload_hash==null? "" : System.Uri.EscapeDataString(upload_hash))+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -709,6 +710,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Custom_Create>(jsonReader);
 			}
 			finally
 			{
@@ -724,7 +729,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="upload_hash">Upload hash to be used for inserting handles</param>
 		/// <param name="filter">Filtering options to be used when creating a filtered report. The options must be in JSON form, example: {'gender':['male'],'ages':['18-24'],'countries':['usa']}</param>
-		public async Task ReportsCustomCreatePostByUpload_hashAndFilterAsync(string upload_hash, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Custom_Create> ReportsCustomCreatePostByUpload_hashAndFilterAsync(string upload_hash, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/custom/create/?upload_hash=" + (upload_hash==null? "" : System.Uri.EscapeDataString(upload_hash))+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -732,6 +738,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Custom_Create>(jsonReader);
 			}
 			finally
 			{
@@ -806,7 +816,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="upload_hash">Upload hash to be used for inserting handles</param>
 		/// <param name="ids">List of twitter ids, separated by commas, to be inserted into report. Ids must be enclosed with brackets ie. [177490485] or [177490485,23423434]</param>
-		public async Task ReportsCustomInsertGetByUpload_hashAndIdsAsync(string upload_hash, string[] ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Custom_Insert> ReportsCustomInsertGetByUpload_hashAndIdsAsync(string upload_hash, string[] ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/custom/insert/?upload_hash=" + (upload_hash==null? "" : System.Uri.EscapeDataString(upload_hash))+"&"+string.Join("&", ids.Select(z => $"ids={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -819,6 +830,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Custom_Insert>(jsonReader);
 			}
 			finally
 			{
@@ -834,7 +849,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="upload_hash">Upload hash to be used for inserting handles</param>
 		/// <param name="ids">List of twitter ids, separated by commas, to be inserted into report. Ids must be enclosed with brackets ie. [177490485] or [177490485,23423434]</param>
-		public async Task ReportsCustomInsertPostByUpload_hashAndIdsAsync(string upload_hash, string[] ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Custom_Insert> ReportsCustomInsertPostByUpload_hashAndIdsAsync(string upload_hash, string[] ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/custom/insert/?upload_hash=" + (upload_hash==null? "" : System.Uri.EscapeDataString(upload_hash))+"&"+string.Join("&", ids.Select(z => $"ids={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -842,6 +858,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Custom_Insert>(jsonReader);
 			}
 			finally
 			{
@@ -978,7 +998,8 @@ namespace MyNS
 		/// <param name="end_date">A unix timestamp. end_date will be set to the next midnight.</param>
 		/// <param name="terms">If you are tracking a single term, then the keyword itself is suffice otherwise, tracking multiple terms must be in JSON form, example '[{"operator":"","word":"http://google.com"},{"operator":"or","word":"#test"},{"operator":"and","word":"test2"}]' Which results in filtering tweets containing 'http://google.com' OR '#test' AND 'test2'. (NOTE) Make sure to URL encode the terms value for multiple terms.</param>
 		/// <param name="filter">Filtering options to be used when creating a filtered report. The options must be in JSON form, example: {'gender':['male'],'ages':['18-24'],'countries':['usa']}</param>
-		public async Task ReportsTweetCreateGetByReport_nameAndStart_dateAndEnd_dateAndTermsAndFilterAsync(string report_name, int start_date, int end_date, string terms, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Create_Tweet> ReportsTweetCreateGetByReport_nameAndStart_dateAndEnd_dateAndTermsAndFilterAsync(string report_name, int start_date, int end_date, string terms, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/tweet/create/?report_name=" + (report_name==null? "" : System.Uri.EscapeDataString(report_name))+"&start_date="+start_date+"&end_date="+end_date+"&terms=" + (terms==null? "" : System.Uri.EscapeDataString(terms))+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -991,6 +1012,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Create_Tweet>(jsonReader);
 			}
 			finally
 			{
@@ -1009,7 +1034,8 @@ namespace MyNS
 		/// <param name="end_date">A unix timestamp. end_date will be set to the next midnight.</param>
 		/// <param name="terms">If you are tracking a single term, then the keyword itself is suffice otherwise, tracking multiple terms must be in JSON form, example '[{"operator":"","word":"http://google.com"},{"operator":"or","word":"#test"},{"operator":"and","word":"test2"}]' Which results in filtering tweets containing 'http://google.com' OR '#test' AND 'test2'. (NOTE) Make sure to URL encode the terms value for multiple terms.</param>
 		/// <param name="filter">Filtering options to be used when creating a filtered report. The options must be in JSON form, example: {'gender':['male'],'ages':['18-24'],'countries':['usa']}</param>
-		public async Task ReportsTweetCreatePostByReport_nameAndStart_dateAndEnd_dateAndTermsAndFilterAsync(string report_name, int start_date, int end_date, string terms, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Create_Tweet> ReportsTweetCreatePostByReport_nameAndStart_dateAndEnd_dateAndTermsAndFilterAsync(string report_name, int start_date, int end_date, string terms, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/tweet/create/?report_name=" + (report_name==null? "" : System.Uri.EscapeDataString(report_name))+"&start_date="+start_date+"&end_date="+end_date+"&terms=" + (terms==null? "" : System.Uri.EscapeDataString(terms))+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1017,6 +1043,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Create_Tweet>(jsonReader);
 			}
 			finally
 			{
@@ -1033,7 +1063,8 @@ namespace MyNS
 		/// <param name="twitter_id">(required if twitter_handle is not supplied) twitter_id must be sent with all client requests. Multiple handles are separated by commas.</param>
 		/// <param name="twitter_handle">(required if twitter_id is not supplied) twitter_handle must be sent with all client requests. Multiple ids are separated by commas.</param>
 		/// <param name="filter">Filtering options to be used when creating a filtered report. The options must be in JSON form, example: {'gender':['male'],'ages':['18-24'],'countries':['usa']}</param>
-		public async Task ReportsTwitterCreateGetByTwitter_idAndTwitter_handleAndFilterAsync(int twitter_id, string twitter_handle, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Create_Twitter> ReportsTwitterCreateGetByTwitter_idAndTwitter_handleAndFilterAsync(int twitter_id, string twitter_handle, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/twitter/create/?twitter_id="+twitter_id+"&twitter_handle=" + (twitter_handle==null? "" : System.Uri.EscapeDataString(twitter_handle))+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1046,6 +1077,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Create_Twitter>(jsonReader);
 			}
 			finally
 			{
@@ -1062,7 +1097,8 @@ namespace MyNS
 		/// <param name="twitter_id">(required if twitter_handle is not supplied) twitter_id must be sent with all client requests. Multiple handles are separated by commas.</param>
 		/// <param name="twitter_handle">(required if twitter_id is not supplied) twitter_handle must be sent with all client requests. Multiple ids are separated by commas.</param>
 		/// <param name="filter">Filtering options to be used when creating a filtered report. The options must be in JSON form, example: {'gender':['male'],'ages':['18-24'],'countries':['usa']}</param>
-		public async Task ReportsTwitterCreatePostByTwitter_idAndTwitter_handleAndFilterAsync(int twitter_id, string twitter_handle, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Create_Twitter> ReportsTwitterCreatePostByTwitter_idAndTwitter_handleAndFilterAsync(int twitter_id, string twitter_handle, string filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/twitter/create/?twitter_id="+twitter_id+"&twitter_handle=" + (twitter_handle==null? "" : System.Uri.EscapeDataString(twitter_handle))+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1070,6 +1106,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Create_Twitter>(jsonReader);
 			}
 			finally
 			{

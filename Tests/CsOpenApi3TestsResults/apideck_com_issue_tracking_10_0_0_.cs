@@ -2968,7 +2968,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
 		/// <param name="collection_id">The collection ID</param>
-		public async Task CollectionTicketsAddAsync(bool raw, string collection_id, Ticket requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Create a Ticket</returns>
+		public async Task<CreateTicketResponse> CollectionTicketsAddAsync(bool raw, string collection_id, Ticket requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tickets?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2983,6 +2984,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateTicketResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3133,7 +3136,8 @@ namespace MyNS
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
 		/// <param name="collection_id">The collection ID</param>
 		/// <param name="ticket_id">ID of the ticket you are acting upon.</param>
-		public async Task CollectionTicketCommentsAddAsync(bool raw, string collection_id, string ticket_id, CollectionTicketComment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Create a Comment</returns>
+		public async Task<CreateCommentResponse> CollectionTicketCommentsAddAsync(bool raw, string collection_id, string ticket_id, CollectionTicketComment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tickets/"+ (ticket_id==null? "" : System.Uri.EscapeDataString(ticket_id))+"/comments?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3148,6 +3152,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCommentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

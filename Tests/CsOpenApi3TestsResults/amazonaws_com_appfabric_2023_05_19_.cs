@@ -1406,7 +1406,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 1011
 		// </param>
-		public async Task CreateAppAuthorizationAsync(string appBundleIdentifier, CreateAppAuthorizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAppAuthorizationResponse> CreateAppAuthorizationAsync(string appBundleIdentifier, CreateAppAuthorizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "appbundles/"+ (appBundleIdentifier==null? "" : System.Uri.EscapeDataString(appBundleIdentifier))+"/appauthorizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1421,6 +1422,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAppAuthorizationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1471,7 +1474,8 @@ namespace MyNS
 		/// Creates an app bundle to collect data from an application using AppFabric.
 		/// CreateAppBundle appbundles
 		/// </summary>
-		public async Task CreateAppBundleAsync(CreateAppBundlePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateAppBundleResponse> CreateAppBundleAsync(CreateAppBundlePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "appbundles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1486,6 +1490,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateAppBundleResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1536,7 +1542,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 1011
 		// </param>
-		public async Task CreateIngestionAsync(string appBundleIdentifier, CreateIngestionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateIngestionResponse> CreateIngestionAsync(string appBundleIdentifier, CreateIngestionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "appbundles/"+ (appBundleIdentifier==null? "" : System.Uri.EscapeDataString(appBundleIdentifier))+"/ingestions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1551,6 +1558,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateIngestionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1606,7 +1615,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 1011
 		// </param>
-		public async Task CreateIngestionDestinationAsync(string appBundleIdentifier, string ingestionIdentifier, CreateIngestionDestinationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateIngestionDestinationResponse> CreateIngestionDestinationAsync(string appBundleIdentifier, string ingestionIdentifier, CreateIngestionDestinationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "appbundles/"+ (appBundleIdentifier==null? "" : System.Uri.EscapeDataString(appBundleIdentifier))+"/ingestions/"+ (ingestionIdentifier==null? "" : System.Uri.EscapeDataString(ingestionIdentifier))+"/ingestiondestinations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1621,6 +1631,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateIngestionDestinationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2112,7 +2124,8 @@ namespace MyNS
 		/// <p>Starts the tasks to search user access status for a specific email address.</p> <p>The tasks are stopped when the user access status data is found. The tasks are terminated when the API calls to the application time out.</p>
 		/// StartUserAccessTasks useraccess/start
 		/// </summary>
-		public async Task StartUserAccessTasksAsync(StartUserAccessTasksPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<StartUserAccessTasksResponse> StartUserAccessTasksAsync(StartUserAccessTasksPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "useraccess/start";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2127,6 +2140,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StartUserAccessTasksResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

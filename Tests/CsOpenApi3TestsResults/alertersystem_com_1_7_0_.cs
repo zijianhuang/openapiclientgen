@@ -40020,7 +40020,8 @@ namespace MyNS
 		/// Api_alert_service_post api/alert-service
 		/// </summary>
 		/// <param name="requestBody">The new AlertService resource</param>
-		public async Task Api_alert_service_postAsync(AlertService_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>AlertService resource created</returns>
+		public async Task<AlertService_get> Api_alert_service_postAsync(AlertService_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/alert-service";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -40035,6 +40036,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AlertService_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -40427,7 +40430,8 @@ namespace MyNS
 		/// Api_monitor_post api/monitor
 		/// </summary>
 		/// <param name="requestBody">The new Monitor resource</param>
-		public async Task Api_monitor_postAsync(Monitor_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Monitor resource created</returns>
+		public async Task<Monitor_get> Api_monitor_postAsync(Monitor_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/monitor";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -40442,6 +40446,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Monitor_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -40749,7 +40755,8 @@ namespace MyNS
 		/// Api_partition_post api/partition
 		/// </summary>
 		/// <param name="requestBody">The new Partition resource</param>
-		public async Task Api_partition_postAsync(Partition_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Partition resource created</returns>
+		public async Task<Partition_get> Api_partition_postAsync(Partition_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/partition";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -40764,6 +40771,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Partition_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -40894,7 +40903,8 @@ namespace MyNS
 		/// Api_ping_post api/ping
 		/// </summary>
 		/// <param name="requestBody">The new Ping resource</param>
-		public async Task Api_ping_postAsync(Ping_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Ping resource created</returns>
+		public async Task<Ping_get> Api_ping_postAsync(Ping_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/ping";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -40909,6 +40919,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Ping_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -41040,7 +41052,8 @@ namespace MyNS
 		/// Api_team_invitation_post api/team-invitation
 		/// </summary>
 		/// <param name="requestBody">The new TeamInvitation resource</param>
-		public async Task Api_team_invitation_postAsync(TeamInvitation_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TeamInvitation resource created</returns>
+		public async Task<TeamInvitation_get> Api_team_invitation_postAsync(TeamInvitation_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/team-invitation";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -41055,6 +41068,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TeamInvitation_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -41388,7 +41403,8 @@ namespace MyNS
 		/// Api_transport_alerta_post api/transport-alerta
 		/// </summary>
 		/// <param name="requestBody">The new TransportAlerta resource</param>
-		public async Task Api_transport_alerta_postAsync(TransportAlerta_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportAlerta resource created</returns>
+		public async Task<TransportAlerta_get> Api_transport_alerta_postAsync(TransportAlerta_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-alerta";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -41403,6 +41419,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportAlerta_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -41533,7 +41551,8 @@ namespace MyNS
 		/// Api_transport_all_my_sms_post api/transport-all-my-sms
 		/// </summary>
 		/// <param name="requestBody">The new TransportAllMySms resource</param>
-		public async Task Api_transport_all_my_sms_postAsync(TransportAllMySms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportAllMySms resource created</returns>
+		public async Task<TransportAllMySms_get> Api_transport_all_my_sms_postAsync(TransportAllMySms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-all-my-sms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -41548,6 +41567,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportAllMySms_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -41678,7 +41699,8 @@ namespace MyNS
 		/// Api_transport_amazon_sns_post api/transport-amazon-sns
 		/// </summary>
 		/// <param name="requestBody">The new TransportAmazonSns resource</param>
-		public async Task Api_transport_amazon_sns_postAsync(TransportAmazonSns_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportAmazonSns resource created</returns>
+		public async Task<TransportAmazonSns_get> Api_transport_amazon_sns_postAsync(TransportAmazonSns_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-amazon-sns";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -41693,6 +41715,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportAmazonSns_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -41823,7 +41847,8 @@ namespace MyNS
 		/// Api_transport_bandwidth_post api/transport-bandwidth
 		/// </summary>
 		/// <param name="requestBody">The new TransportBandwidth resource</param>
-		public async Task Api_transport_bandwidth_postAsync(TransportBandwidth_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportBandwidth resource created</returns>
+		public async Task<TransportBandwidth_get> Api_transport_bandwidth_postAsync(TransportBandwidth_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-bandwidth";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -41838,6 +41863,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportBandwidth_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -41968,7 +41995,8 @@ namespace MyNS
 		/// Api_transport_chatwork_post api/transport-chatwork
 		/// </summary>
 		/// <param name="requestBody">The new TransportChatwork resource</param>
-		public async Task Api_transport_chatwork_postAsync(TransportChatwork_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportChatwork resource created</returns>
+		public async Task<TransportChatwork_get> Api_transport_chatwork_postAsync(TransportChatwork_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-chatwork";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -41983,6 +42011,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportChatwork_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -42113,7 +42143,8 @@ namespace MyNS
 		/// Api_transport_click_send_post api/transport-click-send
 		/// </summary>
 		/// <param name="requestBody">The new TransportClickSend resource</param>
-		public async Task Api_transport_click_send_postAsync(TransportClickSend_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportClickSend resource created</returns>
+		public async Task<TransportClickSend_get> Api_transport_click_send_postAsync(TransportClickSend_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-click-send";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -42128,6 +42159,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportClickSend_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -42258,7 +42291,8 @@ namespace MyNS
 		/// Api_transport_clickatell_post api/transport-clickatell
 		/// </summary>
 		/// <param name="requestBody">The new TransportClickatell resource</param>
-		public async Task Api_transport_clickatell_postAsync(TransportClickatell_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportClickatell resource created</returns>
+		public async Task<TransportClickatell_get> Api_transport_clickatell_postAsync(TransportClickatell_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-clickatell";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -42273,6 +42307,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportClickatell_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -42403,7 +42439,8 @@ namespace MyNS
 		/// Api_transport_contact_everyone_post api/transport-contact-everyone
 		/// </summary>
 		/// <param name="requestBody">The new TransportContactEveryone resource</param>
-		public async Task Api_transport_contact_everyone_postAsync(TransportContactEveryone_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportContactEveryone resource created</returns>
+		public async Task<TransportContactEveryone_get> Api_transport_contact_everyone_postAsync(TransportContactEveryone_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-contact-everyone";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -42418,6 +42455,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportContactEveryone_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -42548,7 +42587,8 @@ namespace MyNS
 		/// Api_transport_discord_post api/transport-discord
 		/// </summary>
 		/// <param name="requestBody">The new TransportDiscord resource</param>
-		public async Task Api_transport_discord_postAsync(TransportDiscord_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportDiscord resource created</returns>
+		public async Task<TransportDiscord_get> Api_transport_discord_postAsync(TransportDiscord_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-discord";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -42563,6 +42603,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportDiscord_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -42693,7 +42735,8 @@ namespace MyNS
 		/// Api_transport_email_post api/transport-email
 		/// </summary>
 		/// <param name="requestBody">The new TransportEmail resource</param>
-		public async Task Api_transport_email_postAsync(TransportEmail_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportEmail resource created</returns>
+		public async Task<TransportEmail_get> Api_transport_email_postAsync(TransportEmail_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-email";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -42708,6 +42751,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportEmail_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -42838,7 +42883,8 @@ namespace MyNS
 		/// Api_transport_engagespot_post api/transport-engagespot
 		/// </summary>
 		/// <param name="requestBody">The new TransportEngagespot resource</param>
-		public async Task Api_transport_engagespot_postAsync(TransportEngagespot_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportEngagespot resource created</returns>
+		public async Task<TransportEngagespot_get> Api_transport_engagespot_postAsync(TransportEngagespot_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-engagespot";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -42853,6 +42899,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportEngagespot_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -42983,7 +43031,8 @@ namespace MyNS
 		/// Api_transport_esendex_post api/transport-esendex
 		/// </summary>
 		/// <param name="requestBody">The new TransportEsendex resource</param>
-		public async Task Api_transport_esendex_postAsync(TransportEsendex_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportEsendex resource created</returns>
+		public async Task<TransportEsendex_get> Api_transport_esendex_postAsync(TransportEsendex_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-esendex";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -42998,6 +43047,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportEsendex_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -43128,7 +43179,8 @@ namespace MyNS
 		/// Api_transport_expo_post api/transport-expo
 		/// </summary>
 		/// <param name="requestBody">The new TransportExpo resource</param>
-		public async Task Api_transport_expo_postAsync(TransportExpo_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportExpo resource created</returns>
+		public async Task<TransportExpo_get> Api_transport_expo_postAsync(TransportExpo_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-expo";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -43143,6 +43195,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportExpo_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -43273,7 +43327,8 @@ namespace MyNS
 		/// Api_transport_firebase_post api/transport-firebase
 		/// </summary>
 		/// <param name="requestBody">The new TransportFirebase resource</param>
-		public async Task Api_transport_firebase_postAsync(TransportFirebase_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportFirebase resource created</returns>
+		public async Task<TransportFirebase_get> Api_transport_firebase_postAsync(TransportFirebase_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-firebase";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -43288,6 +43343,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportFirebase_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -43418,7 +43475,8 @@ namespace MyNS
 		/// Api_transport_forty_six_elks_post api/transport-forty-six-elks
 		/// </summary>
 		/// <param name="requestBody">The new TransportFortySixElks resource</param>
-		public async Task Api_transport_forty_six_elks_postAsync(TransportFortySixElks_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportFortySixElks resource created</returns>
+		public async Task<TransportFortySixElks_get> Api_transport_forty_six_elks_postAsync(TransportFortySixElks_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-forty-six-elks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -43433,6 +43491,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportFortySixElks_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -43563,7 +43623,8 @@ namespace MyNS
 		/// Api_transport_free_mobile_post api/transport-free-mobile
 		/// </summary>
 		/// <param name="requestBody">The new TransportFreeMobile resource</param>
-		public async Task Api_transport_free_mobile_postAsync(TransportFreeMobile_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportFreeMobile resource created</returns>
+		public async Task<TransportFreeMobile_get> Api_transport_free_mobile_postAsync(TransportFreeMobile_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-free-mobile";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -43578,6 +43639,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportFreeMobile_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -43708,7 +43771,8 @@ namespace MyNS
 		/// Api_transport_freshdesk_post api/transport-freshdesk
 		/// </summary>
 		/// <param name="requestBody">The new TransportFreshdesk resource</param>
-		public async Task Api_transport_freshdesk_postAsync(TransportFreshdesk_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportFreshdesk resource created</returns>
+		public async Task<TransportFreshdesk_get> Api_transport_freshdesk_postAsync(TransportFreshdesk_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-freshdesk";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -43723,6 +43787,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportFreshdesk_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -43853,7 +43919,8 @@ namespace MyNS
 		/// Api_transport_gateway_api_post api/transport-gateway-api
 		/// </summary>
 		/// <param name="requestBody">The new TransportGatewayApi resource</param>
-		public async Task Api_transport_gateway_api_postAsync(TransportGatewayApi_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportGatewayApi resource created</returns>
+		public async Task<TransportGatewayApi_get> Api_transport_gateway_api_postAsync(TransportGatewayApi_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-gateway-api";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -43868,6 +43935,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportGatewayApi_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -43998,7 +44067,8 @@ namespace MyNS
 		/// Api_transport_gitter_post api/transport-gitter
 		/// </summary>
 		/// <param name="requestBody">The new TransportGitter resource</param>
-		public async Task Api_transport_gitter_postAsync(TransportGitter_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportGitter resource created</returns>
+		public async Task<TransportGitter_get> Api_transport_gitter_postAsync(TransportGitter_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-gitter";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -44013,6 +44083,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportGitter_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -44143,7 +44215,8 @@ namespace MyNS
 		/// Api_transport_google_chat_post api/transport-google-chat
 		/// </summary>
 		/// <param name="requestBody">The new TransportGoogleChat resource</param>
-		public async Task Api_transport_google_chat_postAsync(TransportGoogleChat_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportGoogleChat resource created</returns>
+		public async Task<TransportGoogleChat_get> Api_transport_google_chat_postAsync(TransportGoogleChat_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-google-chat";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -44158,6 +44231,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportGoogleChat_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -44288,7 +44363,8 @@ namespace MyNS
 		/// Api_transport_gotify_post api/transport-gotify
 		/// </summary>
 		/// <param name="requestBody">The new TransportGotify resource</param>
-		public async Task Api_transport_gotify_postAsync(TransportGotify_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportGotify resource created</returns>
+		public async Task<TransportGotify_get> Api_transport_gotify_postAsync(TransportGotify_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-gotify";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -44303,6 +44379,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportGotify_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -44433,7 +44511,8 @@ namespace MyNS
 		/// Api_transport_help_scout_post api/transport-help-scout
 		/// </summary>
 		/// <param name="requestBody">The new TransportHelpScout resource</param>
-		public async Task Api_transport_help_scout_postAsync(TransportHelpScout_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportHelpScout resource created</returns>
+		public async Task<TransportHelpScout_get> Api_transport_help_scout_postAsync(TransportHelpScout_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-help-scout";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -44448,6 +44527,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportHelpScout_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -44578,7 +44659,8 @@ namespace MyNS
 		/// Api_transport_infobip_post api/transport-infobip
 		/// </summary>
 		/// <param name="requestBody">The new TransportInfobip resource</param>
-		public async Task Api_transport_infobip_postAsync(TransportInfobip_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportInfobip resource created</returns>
+		public async Task<TransportInfobip_get> Api_transport_infobip_postAsync(TransportInfobip_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-infobip";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -44593,6 +44675,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportInfobip_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -44723,7 +44807,8 @@ namespace MyNS
 		/// Api_transport_iqsms_post api/transport-iqsms
 		/// </summary>
 		/// <param name="requestBody">The new TransportIqsms resource</param>
-		public async Task Api_transport_iqsms_postAsync(TransportIqsms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportIqsms resource created</returns>
+		public async Task<TransportIqsms_get> Api_transport_iqsms_postAsync(TransportIqsms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-iqsms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -44738,6 +44823,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportIqsms_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -44868,7 +44955,8 @@ namespace MyNS
 		/// Api_transport_kaz_info_teh_post api/transport-kaz-info-teh
 		/// </summary>
 		/// <param name="requestBody">The new TransportKazInfoTeh resource</param>
-		public async Task Api_transport_kaz_info_teh_postAsync(TransportKazInfoTeh_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportKazInfoTeh resource created</returns>
+		public async Task<TransportKazInfoTeh_get> Api_transport_kaz_info_teh_postAsync(TransportKazInfoTeh_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-kaz-info-teh";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -44883,6 +44971,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportKazInfoTeh_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -45013,7 +45103,8 @@ namespace MyNS
 		/// Api_transport_light_sms_post api/transport-light-sms
 		/// </summary>
 		/// <param name="requestBody">The new TransportLightSms resource</param>
-		public async Task Api_transport_light_sms_postAsync(TransportLightSms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportLightSms resource created</returns>
+		public async Task<TransportLightSms_get> Api_transport_light_sms_postAsync(TransportLightSms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-light-sms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -45028,6 +45119,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportLightSms_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -45158,7 +45251,8 @@ namespace MyNS
 		/// Api_transport_line_notify_post api/transport-line-notify
 		/// </summary>
 		/// <param name="requestBody">The new TransportLineNotify resource</param>
-		public async Task Api_transport_line_notify_postAsync(TransportLineNotify_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportLineNotify resource created</returns>
+		public async Task<TransportLineNotify_get> Api_transport_line_notify_postAsync(TransportLineNotify_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-line-notify";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -45173,6 +45267,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportLineNotify_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -45303,7 +45399,8 @@ namespace MyNS
 		/// Api_transport_linked_in_post api/transport-linked-in
 		/// </summary>
 		/// <param name="requestBody">The new TransportLinkedIn resource</param>
-		public async Task Api_transport_linked_in_postAsync(TransportLinkedIn_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportLinkedIn resource created</returns>
+		public async Task<TransportLinkedIn_get> Api_transport_linked_in_postAsync(TransportLinkedIn_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-linked-in";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -45318,6 +45415,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportLinkedIn_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -45448,7 +45547,8 @@ namespace MyNS
 		/// Api_transport_mailjet_post api/transport-mailjet
 		/// </summary>
 		/// <param name="requestBody">The new TransportMailjet resource</param>
-		public async Task Api_transport_mailjet_postAsync(TransportMailjet_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMailjet resource created</returns>
+		public async Task<TransportMailjet_get> Api_transport_mailjet_postAsync(TransportMailjet_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-mailjet";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -45463,6 +45563,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMailjet_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -45593,7 +45695,8 @@ namespace MyNS
 		/// Api_transport_mastodon_post api/transport-mastodon
 		/// </summary>
 		/// <param name="requestBody">The new TransportMastodon resource</param>
-		public async Task Api_transport_mastodon_postAsync(TransportMastodon_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMastodon resource created</returns>
+		public async Task<TransportMastodon_get> Api_transport_mastodon_postAsync(TransportMastodon_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-mastodon";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -45608,6 +45711,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMastodon_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -45738,7 +45843,8 @@ namespace MyNS
 		/// Api_transport_mattermost_post api/transport-mattermost
 		/// </summary>
 		/// <param name="requestBody">The new TransportMattermost resource</param>
-		public async Task Api_transport_mattermost_postAsync(TransportMattermost_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMattermost resource created</returns>
+		public async Task<TransportMattermost_get> Api_transport_mattermost_postAsync(TransportMattermost_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-mattermost";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -45753,6 +45859,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMattermost_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -45883,7 +45991,8 @@ namespace MyNS
 		/// Api_transport_mercure_post api/transport-mercure
 		/// </summary>
 		/// <param name="requestBody">The new TransportMercure resource</param>
-		public async Task Api_transport_mercure_postAsync(TransportMercure_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMercure resource created</returns>
+		public async Task<TransportMercure_get> Api_transport_mercure_postAsync(TransportMercure_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-mercure";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -45898,6 +46007,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMercure_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -46028,7 +46139,8 @@ namespace MyNS
 		/// Api_transport_message_bird_post api/transport-message-bird
 		/// </summary>
 		/// <param name="requestBody">The new TransportMessageBird resource</param>
-		public async Task Api_transport_message_bird_postAsync(TransportMessageBird_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMessageBird resource created</returns>
+		public async Task<TransportMessageBird_get> Api_transport_message_bird_postAsync(TransportMessageBird_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-message-bird";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -46043,6 +46155,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMessageBird_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -46173,7 +46287,8 @@ namespace MyNS
 		/// Api_transport_message_media_post api/transport-message-media
 		/// </summary>
 		/// <param name="requestBody">The new TransportMessageMedia resource</param>
-		public async Task Api_transport_message_media_postAsync(TransportMessageMedia_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMessageMedia resource created</returns>
+		public async Task<TransportMessageMedia_get> Api_transport_message_media_postAsync(TransportMessageMedia_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-message-media";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -46188,6 +46303,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMessageMedia_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -46318,7 +46435,8 @@ namespace MyNS
 		/// Api_transport_microsoft_teams_post api/transport-microsoft-teams
 		/// </summary>
 		/// <param name="requestBody">The new TransportMicrosoftTeams resource</param>
-		public async Task Api_transport_microsoft_teams_postAsync(TransportMicrosoftTeams_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMicrosoftTeams resource created</returns>
+		public async Task<TransportMicrosoftTeams_get> Api_transport_microsoft_teams_postAsync(TransportMicrosoftTeams_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-microsoft-teams";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -46333,6 +46451,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMicrosoftTeams_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -46463,7 +46583,8 @@ namespace MyNS
 		/// Api_transport_mobyt_post api/transport-mobyt
 		/// </summary>
 		/// <param name="requestBody">The new TransportMobyt resource</param>
-		public async Task Api_transport_mobyt_postAsync(TransportMobyt_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportMobyt resource created</returns>
+		public async Task<TransportMobyt_get> Api_transport_mobyt_postAsync(TransportMobyt_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-mobyt";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -46478,6 +46599,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportMobyt_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -46608,7 +46731,8 @@ namespace MyNS
 		/// Api_transport_octopush_post api/transport-octopush
 		/// </summary>
 		/// <param name="requestBody">The new TransportOctopush resource</param>
-		public async Task Api_transport_octopush_postAsync(TransportOctopush_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportOctopush resource created</returns>
+		public async Task<TransportOctopush_get> Api_transport_octopush_postAsync(TransportOctopush_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-octopush";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -46623,6 +46747,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportOctopush_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -46753,7 +46879,8 @@ namespace MyNS
 		/// Api_transport_one_signal_post api/transport-one-signal
 		/// </summary>
 		/// <param name="requestBody">The new TransportOneSignal resource</param>
-		public async Task Api_transport_one_signal_postAsync(TransportOneSignal_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportOneSignal resource created</returns>
+		public async Task<TransportOneSignal_get> Api_transport_one_signal_postAsync(TransportOneSignal_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-one-signal";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -46768,6 +46895,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportOneSignal_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -46898,7 +47027,8 @@ namespace MyNS
 		/// Api_transport_opsgenie_post api/transport-opsgenie
 		/// </summary>
 		/// <param name="requestBody">The new TransportOpsgenie resource</param>
-		public async Task Api_transport_opsgenie_postAsync(TransportOpsgenie_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportOpsgenie resource created</returns>
+		public async Task<TransportOpsgenie_get> Api_transport_opsgenie_postAsync(TransportOpsgenie_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-opsgenie";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -46913,6 +47043,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportOpsgenie_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -47043,7 +47175,8 @@ namespace MyNS
 		/// Api_transport_orange_sms_post api/transport-orange-sms
 		/// </summary>
 		/// <param name="requestBody">The new TransportOrangeSms resource</param>
-		public async Task Api_transport_orange_sms_postAsync(TransportOrangeSms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportOrangeSms resource created</returns>
+		public async Task<TransportOrangeSms_get> Api_transport_orange_sms_postAsync(TransportOrangeSms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-orange-sms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -47058,6 +47191,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportOrangeSms_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -47188,7 +47323,8 @@ namespace MyNS
 		/// Api_transport_ovh_cloud_post api/transport-ovh-cloud
 		/// </summary>
 		/// <param name="requestBody">The new TransportOvhCloud resource</param>
-		public async Task Api_transport_ovh_cloud_postAsync(TransportOvhCloud_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportOvhCloud resource created</returns>
+		public async Task<TransportOvhCloud_get> Api_transport_ovh_cloud_postAsync(TransportOvhCloud_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-ovh-cloud";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -47203,6 +47339,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportOvhCloud_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -47333,7 +47471,8 @@ namespace MyNS
 		/// Api_transport_pager_duty_post api/transport-pager-duty
 		/// </summary>
 		/// <param name="requestBody">The new TransportPagerDuty resource</param>
-		public async Task Api_transport_pager_duty_postAsync(TransportPagerDuty_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportPagerDuty resource created</returns>
+		public async Task<TransportPagerDuty_get> Api_transport_pager_duty_postAsync(TransportPagerDuty_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-pager-duty";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -47348,6 +47487,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportPagerDuty_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -47478,7 +47619,8 @@ namespace MyNS
 		/// Api_transport_pager_tree_post api/transport-pager-tree
 		/// </summary>
 		/// <param name="requestBody">The new TransportPagerTree resource</param>
-		public async Task Api_transport_pager_tree_postAsync(TransportPagerTree_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportPagerTree resource created</returns>
+		public async Task<TransportPagerTree_get> Api_transport_pager_tree_postAsync(TransportPagerTree_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-pager-tree";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -47493,6 +47635,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportPagerTree_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -47623,7 +47767,8 @@ namespace MyNS
 		/// Api_transport_plivo_post api/transport-plivo
 		/// </summary>
 		/// <param name="requestBody">The new TransportPlivo resource</param>
-		public async Task Api_transport_plivo_postAsync(TransportPlivo_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportPlivo resource created</returns>
+		public async Task<TransportPlivo_get> Api_transport_plivo_postAsync(TransportPlivo_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-plivo";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -47638,6 +47783,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportPlivo_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -47768,7 +47915,8 @@ namespace MyNS
 		/// Api_transport_pushbullet_post api/transport-pushbullet
 		/// </summary>
 		/// <param name="requestBody">The new TransportPushbullet resource</param>
-		public async Task Api_transport_pushbullet_postAsync(TransportPushbullet_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportPushbullet resource created</returns>
+		public async Task<TransportPushbullet_get> Api_transport_pushbullet_postAsync(TransportPushbullet_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-pushbullet";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -47783,6 +47931,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportPushbullet_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -47913,7 +48063,8 @@ namespace MyNS
 		/// Api_transport_pushover_post api/transport-pushover
 		/// </summary>
 		/// <param name="requestBody">The new TransportPushover resource</param>
-		public async Task Api_transport_pushover_postAsync(TransportPushover_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportPushover resource created</returns>
+		public async Task<TransportPushover_get> Api_transport_pushover_postAsync(TransportPushover_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-pushover";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -47928,6 +48079,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportPushover_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -48058,7 +48211,8 @@ namespace MyNS
 		/// Api_transport_pushy_post api/transport-pushy
 		/// </summary>
 		/// <param name="requestBody">The new TransportPushy resource</param>
-		public async Task Api_transport_pushy_postAsync(TransportPushy_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportPushy resource created</returns>
+		public async Task<TransportPushy_get> Api_transport_pushy_postAsync(TransportPushy_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-pushy";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48073,6 +48227,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportPushy_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -48203,7 +48359,8 @@ namespace MyNS
 		/// Api_transport_ring_central_post api/transport-ring-central
 		/// </summary>
 		/// <param name="requestBody">The new TransportRingCentral resource</param>
-		public async Task Api_transport_ring_central_postAsync(TransportRingCentral_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportRingCentral resource created</returns>
+		public async Task<TransportRingCentral_get> Api_transport_ring_central_postAsync(TransportRingCentral_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-ring-central";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48218,6 +48375,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportRingCentral_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -48348,7 +48507,8 @@ namespace MyNS
 		/// Api_transport_rocket_chat_post api/transport-rocket-chat
 		/// </summary>
 		/// <param name="requestBody">The new TransportRocketChat resource</param>
-		public async Task Api_transport_rocket_chat_postAsync(TransportRocketChat_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportRocketChat resource created</returns>
+		public async Task<TransportRocketChat_get> Api_transport_rocket_chat_postAsync(TransportRocketChat_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-rocket-chat";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48363,6 +48523,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportRocketChat_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -48493,7 +48655,8 @@ namespace MyNS
 		/// Api_transport_sendberry_post api/transport-sendberry
 		/// </summary>
 		/// <param name="requestBody">The new TransportSendberry resource</param>
-		public async Task Api_transport_sendberry_postAsync(TransportSendberry_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSendberry resource created</returns>
+		public async Task<TransportSendberry_get> Api_transport_sendberry_postAsync(TransportSendberry_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-sendberry";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48508,6 +48671,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSendberry_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -48638,7 +48803,8 @@ namespace MyNS
 		/// Api_transport_sendinblue_post api/transport-sendinblue
 		/// </summary>
 		/// <param name="requestBody">The new TransportSendinblue resource</param>
-		public async Task Api_transport_sendinblue_postAsync(TransportSendinblue_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSendinblue resource created</returns>
+		public async Task<TransportSendinblue_get> Api_transport_sendinblue_postAsync(TransportSendinblue_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-sendinblue";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48653,6 +48819,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSendinblue_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -48783,7 +48951,8 @@ namespace MyNS
 		/// Api_transport_simple_textin_post api/transport-simple-textin
 		/// </summary>
 		/// <param name="requestBody">The new TransportSimpleTextin resource</param>
-		public async Task Api_transport_simple_textin_postAsync(TransportSimpleTextin_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSimpleTextin resource created</returns>
+		public async Task<TransportSimpleTextin_get> Api_transport_simple_textin_postAsync(TransportSimpleTextin_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-simple-textin";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48798,6 +48967,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSimpleTextin_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -48928,7 +49099,8 @@ namespace MyNS
 		/// Api_transport_sinch_post api/transport-sinch
 		/// </summary>
 		/// <param name="requestBody">The new TransportSinch resource</param>
-		public async Task Api_transport_sinch_postAsync(TransportSinch_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSinch resource created</returns>
+		public async Task<TransportSinch_get> Api_transport_sinch_postAsync(TransportSinch_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-sinch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48943,6 +49115,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSinch_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -49073,7 +49247,8 @@ namespace MyNS
 		/// Api_transport_slack_post api/transport-slack
 		/// </summary>
 		/// <param name="requestBody">The new TransportSlack resource</param>
-		public async Task Api_transport_slack_postAsync(TransportSlack_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSlack resource created</returns>
+		public async Task<TransportSlack_get> Api_transport_slack_postAsync(TransportSlack_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-slack";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -49088,6 +49263,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSlack_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -49218,7 +49395,8 @@ namespace MyNS
 		/// Api_transport_sms_biuras_post api/transport-sms-biuras
 		/// </summary>
 		/// <param name="requestBody">The new TransportSmsBiuras resource</param>
-		public async Task Api_transport_sms_biuras_postAsync(TransportSmsBiuras_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSmsBiuras resource created</returns>
+		public async Task<TransportSmsBiuras_get> Api_transport_sms_biuras_postAsync(TransportSmsBiuras_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-sms-biuras";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -49233,6 +49411,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSmsBiuras_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -49363,7 +49543,8 @@ namespace MyNS
 		/// Api_transport_sms_factor_post api/transport-sms-factor
 		/// </summary>
 		/// <param name="requestBody">The new TransportSmsFactor resource</param>
-		public async Task Api_transport_sms_factor_postAsync(TransportSmsFactor_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSmsFactor resource created</returns>
+		public async Task<TransportSmsFactor_get> Api_transport_sms_factor_postAsync(TransportSmsFactor_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-sms-factor";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -49378,6 +49559,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSmsFactor_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -49508,7 +49691,8 @@ namespace MyNS
 		/// Api_transport_sms77_post api/transport-sms77
 		/// </summary>
 		/// <param name="requestBody">The new TransportSms77 resource</param>
-		public async Task Api_transport_sms77_postAsync(TransportSms77_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSms77 resource created</returns>
+		public async Task<TransportSms77_get> Api_transport_sms77_postAsync(TransportSms77_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-sms77";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -49523,6 +49707,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSms77_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -49653,7 +49839,8 @@ namespace MyNS
 		/// Api_transport_smsapi_post api/transport-smsapi
 		/// </summary>
 		/// <param name="requestBody">The new TransportSmsapi resource</param>
-		public async Task Api_transport_smsapi_postAsync(TransportSmsapi_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSmsapi resource created</returns>
+		public async Task<TransportSmsapi_get> Api_transport_smsapi_postAsync(TransportSmsapi_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-smsapi";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -49668,6 +49855,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSmsapi_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -49798,7 +49987,8 @@ namespace MyNS
 		/// Api_transport_smsc_post api/transport-smsc
 		/// </summary>
 		/// <param name="requestBody">The new TransportSmsc resource</param>
-		public async Task Api_transport_smsc_postAsync(TransportSmsc_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSmsc resource created</returns>
+		public async Task<TransportSmsc_get> Api_transport_smsc_postAsync(TransportSmsc_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-smsc";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -49813,6 +50003,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSmsc_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -49943,7 +50135,8 @@ namespace MyNS
 		/// Api_transport_smsmode_post api/transport-smsmode
 		/// </summary>
 		/// <param name="requestBody">The new TransportSmsmode resource</param>
-		public async Task Api_transport_smsmode_postAsync(TransportSmsmode_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSmsmode resource created</returns>
+		public async Task<TransportSmsmode_get> Api_transport_smsmode_postAsync(TransportSmsmode_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-smsmode";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -49958,6 +50151,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSmsmode_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -50088,7 +50283,8 @@ namespace MyNS
 		/// Api_transport_spot_hit_post api/transport-spot-hit
 		/// </summary>
 		/// <param name="requestBody">The new TransportSpotHit resource</param>
-		public async Task Api_transport_spot_hit_postAsync(TransportSpotHit_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportSpotHit resource created</returns>
+		public async Task<TransportSpotHit_get> Api_transport_spot_hit_postAsync(TransportSpotHit_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-spot-hit";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -50103,6 +50299,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportSpotHit_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -50233,7 +50431,8 @@ namespace MyNS
 		/// Api_transport_telegram_post api/transport-telegram
 		/// </summary>
 		/// <param name="requestBody">The new TransportTelegram resource</param>
-		public async Task Api_transport_telegram_postAsync(TransportTelegram_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportTelegram resource created</returns>
+		public async Task<TransportTelegram_get> Api_transport_telegram_postAsync(TransportTelegram_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-telegram";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -50248,6 +50447,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportTelegram_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -50378,7 +50579,8 @@ namespace MyNS
 		/// Api_transport_telnyx_post api/transport-telnyx
 		/// </summary>
 		/// <param name="requestBody">The new TransportTelnyx resource</param>
-		public async Task Api_transport_telnyx_postAsync(TransportTelnyx_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportTelnyx resource created</returns>
+		public async Task<TransportTelnyx_get> Api_transport_telnyx_postAsync(TransportTelnyx_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-telnyx";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -50393,6 +50595,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportTelnyx_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -50523,7 +50727,8 @@ namespace MyNS
 		/// Api_transport_termii_post api/transport-termii
 		/// </summary>
 		/// <param name="requestBody">The new TransportTermii resource</param>
-		public async Task Api_transport_termii_postAsync(TransportTermii_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportTermii resource created</returns>
+		public async Task<TransportTermii_get> Api_transport_termii_postAsync(TransportTermii_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-termii";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -50538,6 +50743,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportTermii_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -50668,7 +50875,8 @@ namespace MyNS
 		/// Api_transport_trello_post api/transport-trello
 		/// </summary>
 		/// <param name="requestBody">The new TransportTrello resource</param>
-		public async Task Api_transport_trello_postAsync(TransportTrello_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportTrello resource created</returns>
+		public async Task<TransportTrello_get> Api_transport_trello_postAsync(TransportTrello_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-trello";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -50683,6 +50891,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportTrello_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -50813,7 +51023,8 @@ namespace MyNS
 		/// Api_transport_turbo_sms_post api/transport-turbo-sms
 		/// </summary>
 		/// <param name="requestBody">The new TransportTurboSms resource</param>
-		public async Task Api_transport_turbo_sms_postAsync(TransportTurboSms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportTurboSms resource created</returns>
+		public async Task<TransportTurboSms_get> Api_transport_turbo_sms_postAsync(TransportTurboSms_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-turbo-sms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -50828,6 +51039,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportTurboSms_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -50958,7 +51171,8 @@ namespace MyNS
 		/// Api_transport_twilio_post api/transport-twilio
 		/// </summary>
 		/// <param name="requestBody">The new TransportTwilio resource</param>
-		public async Task Api_transport_twilio_postAsync(TransportTwilio_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportTwilio resource created</returns>
+		public async Task<TransportTwilio_get> Api_transport_twilio_postAsync(TransportTwilio_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-twilio";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -50973,6 +51187,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportTwilio_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -51103,7 +51319,8 @@ namespace MyNS
 		/// Api_transport_twitter_post api/transport-twitter
 		/// </summary>
 		/// <param name="requestBody">The new TransportTwitter resource</param>
-		public async Task Api_transport_twitter_postAsync(TransportTwitter_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportTwitter resource created</returns>
+		public async Task<TransportTwitter_get> Api_transport_twitter_postAsync(TransportTwitter_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-twitter";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -51118,6 +51335,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportTwitter_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -51248,7 +51467,8 @@ namespace MyNS
 		/// Api_transport_vonage_post api/transport-vonage
 		/// </summary>
 		/// <param name="requestBody">The new TransportVonage resource</param>
-		public async Task Api_transport_vonage_postAsync(TransportVonage_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportVonage resource created</returns>
+		public async Task<TransportVonage_get> Api_transport_vonage_postAsync(TransportVonage_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-vonage";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -51263,6 +51483,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportVonage_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -51393,7 +51615,8 @@ namespace MyNS
 		/// Api_transport_webhook_post api/transport-webhook
 		/// </summary>
 		/// <param name="requestBody">The new TransportWebhook resource</param>
-		public async Task Api_transport_webhook_postAsync(TransportWebhook_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportWebhook resource created</returns>
+		public async Task<TransportWebhook_get> Api_transport_webhook_postAsync(TransportWebhook_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-webhook";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -51408,6 +51631,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportWebhook_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -51538,7 +51763,8 @@ namespace MyNS
 		/// Api_transport_yunpian_post api/transport-yunpian
 		/// </summary>
 		/// <param name="requestBody">The new TransportYunpian resource</param>
-		public async Task Api_transport_yunpian_postAsync(TransportYunpian_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportYunpian resource created</returns>
+		public async Task<TransportYunpian_get> Api_transport_yunpian_postAsync(TransportYunpian_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-yunpian";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -51553,6 +51779,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportYunpian_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -51683,7 +51911,8 @@ namespace MyNS
 		/// Api_transport_zendesk_post api/transport-zendesk
 		/// </summary>
 		/// <param name="requestBody">The new TransportZendesk resource</param>
-		public async Task Api_transport_zendesk_postAsync(TransportZendesk_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportZendesk resource created</returns>
+		public async Task<TransportZendesk_get> Api_transport_zendesk_postAsync(TransportZendesk_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-zendesk";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -51698,6 +51927,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportZendesk_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -51828,7 +52059,8 @@ namespace MyNS
 		/// Api_transport_zulip_post api/transport-zulip
 		/// </summary>
 		/// <param name="requestBody">The new TransportZulip resource</param>
-		public async Task Api_transport_zulip_postAsync(TransportZulip_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TransportZulip resource created</returns>
+		public async Task<TransportZulip_get> Api_transport_zulip_postAsync(TransportZulip_post requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/transport-zulip";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -51843,6 +52075,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransportZulip_get>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

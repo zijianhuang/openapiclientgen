@@ -2082,7 +2082,8 @@ namespace MyNS
 		/// Scenarios_idEventsPost scenarios/{id}/events
 		/// </summary>
 		/// <param name="id">The unique identifier of the scenario.</param>
-		public async Task Scenarios_idEventsPostAsync(int id, Scenarios_idEventsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Event> Scenarios_idEventsPostAsync(int id, Scenarios_idEventsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scenarios/"+id+"/events";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2100,6 +2101,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Event>(jsonReader);
 			}
 			finally
 			{
@@ -2249,7 +2254,8 @@ namespace MyNS
 		/// Transaction_accounts_idTransactionsPost transaction_accounts/{id}/transactions
 		/// </summary>
 		/// <param name="id">The unique identifier of the transaction account.</param>
-		public async Task Transaction_accounts_idTransactionsPostAsync(int id, Transaction_accounts_idTransactionsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Transaction> Transaction_accounts_idTransactionsPostAsync(int id, Transaction_accounts_idTransactionsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "transaction_accounts/"+id+"/transactions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2267,6 +2273,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Transaction>(jsonReader);
 			}
 			finally
 			{
@@ -2404,7 +2414,8 @@ namespace MyNS
 		/// Transactions_idAttachmentsPost transactions/{id}/attachments
 		/// </summary>
 		/// <param name="id">The unique identifier of the transaction.</param>
-		public async Task Transactions_idAttachmentsPostAsync(int id, Transactions_idAttachmentsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Attachment> Transactions_idAttachmentsPostAsync(int id, Transactions_idAttachmentsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "transactions/"+id+"/attachments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2422,6 +2433,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Attachment>(jsonReader);
 			}
 			finally
 			{
@@ -2560,7 +2575,8 @@ namespace MyNS
 		/// Users_idAccountsPost users/{id}/accounts
 		/// </summary>
 		/// <param name="id">The unique identifier of the user.</param>
-		public async Task Users_idAccountsPostAsync(int id, Users_idAccountsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Account> Users_idAccountsPostAsync(int id, Users_idAccountsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+id+"/accounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2578,6 +2594,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Account>(jsonReader);
 			}
 			finally
 			{
@@ -2793,7 +2813,8 @@ namespace MyNS
 		/// Users_idCategoriesPost users/{id}/categories
 		/// </summary>
 		/// <param name="id">The unique identifier of the user.</param>
-		public async Task Users_idCategoriesPostAsync(int id, Users_idCategoriesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Category> Users_idCategoriesPostAsync(int id, Users_idCategoriesPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+id+"/categories";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2811,6 +2832,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Category>(jsonReader);
 			}
 			finally
 			{
@@ -2945,7 +2970,8 @@ namespace MyNS
 		/// Users_idInstitutionsPost users/{id}/institutions
 		/// </summary>
 		/// <param name="id">The unique identifier of the user</param>
-		public async Task Users_idInstitutionsPostAsync(int id, Users_idInstitutionsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Institution> Users_idInstitutionsPostAsync(int id, Users_idInstitutionsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+id+"/institutions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2963,6 +2989,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Institution>(jsonReader);
 			}
 			finally
 			{

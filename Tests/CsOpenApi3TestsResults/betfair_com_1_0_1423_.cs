@@ -1303,7 +1303,8 @@ namespace MyNS
 		/// RequestPost request
 		/// </summary>
 		/// <param name="requestBody">Requests are sent to socket</param>
-		public async Task RequestPostAsync(AllRequestTypesExample requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Responses are received from socket</returns>
+		public async Task<AllResponseTypesExample> RequestPostAsync(AllRequestTypesExample requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "request";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1321,6 +1322,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AllResponseTypesExample>(jsonReader);
 			}
 			finally
 			{

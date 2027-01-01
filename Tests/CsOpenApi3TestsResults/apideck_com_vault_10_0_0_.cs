@@ -2882,7 +2882,8 @@ namespace MyNS
 		/// <param name="state">An opaque value the applications adds to the initial request that the authorization server includes when redirecting the back to the application. This value must be used by the application to prevent CSRF attacks.</param>
 		/// <param name="redirect_uri">URL to redirect back to after authorization. When left empty the default configured redirect uri will be used.</param>
 		/// <param name="scope">One or more OAuth scopes to request from the connector. OAuth scopes control the set of resources and operations that are allowed after authorization. Refer to the connector's documentation for the available scopes.</param>
-		public async Task ConnectionsAuthorizeAsync(string service_id, string application_id, string state, string redirect_uri, string[] scope, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<UnexpectedErrorResponse> ConnectionsAuthorizeAsync(string service_id, string application_id, string state, string redirect_uri, string[] scope, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "vault/authorize/"+ (service_id==null? "" : System.Uri.EscapeDataString(service_id))+"/"+ (application_id==null? "" : System.Uri.EscapeDataString(application_id))+"&state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&redirect_uri=" + (redirect_uri==null? "" : System.Uri.EscapeDataString(redirect_uri))+"&"+string.Join("&", scope.Select(z => $"scope={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2895,6 +2896,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2912,7 +2915,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="state">An opaque value the applications adds to the initial request that the authorization server includes when redirecting the back to the application. This value must be used by the application to prevent CSRF attacks.</param>
 		/// <param name="code">An authorization code from the connector which Apideck Vault will later exchange for an access token.</param>
-		public async Task ConnectionsCallbackAsync(string state, string code, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<UnexpectedErrorResponse> ConnectionsCallbackAsync(string state, string code, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "vault/callback?state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&code=" + (code==null? "" : System.Uri.EscapeDataString(code));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2925,6 +2929,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2972,7 +2978,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="service_id">Service ID of the resource to return</param>
 		/// <param name="unified_api">Unified API</param>
-		public async Task ConnectionsDeleteAsync(string service_id, string unified_api, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<UnexpectedErrorResponse> ConnectionsDeleteAsync(string service_id, string unified_api, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "vault/connections/"+ (unified_api==null? "" : System.Uri.EscapeDataString(unified_api))+"/"+ (service_id==null? "" : System.Uri.EscapeDataString(service_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2985,6 +2992,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3514,7 +3523,8 @@ namespace MyNS
 		/// <param name="unified_api">Unified API</param>
 		/// <param name="service_id">Service ID of the resource to return</param>
 		/// <param name="target_field_id">ID of the target field to return as a custom mapping.</param>
-		public async Task CustomMappingsDeleteAsync(string unified_api, string service_id, string target_field_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<UnexpectedErrorResponse> CustomMappingsDeleteAsync(string unified_api, string service_id, string target_field_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "vault/custom-mappings/"+ (unified_api==null? "" : System.Uri.EscapeDataString(unified_api))+"/"+ (service_id==null? "" : System.Uri.EscapeDataString(service_id))+"/"+ (target_field_id==null? "" : System.Uri.EscapeDataString(target_field_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3527,6 +3537,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3684,7 +3696,8 @@ namespace MyNS
 		/// <param name="application_id">Application ID of the resource to return</param>
 		/// <param name="state">An opaque value the applications adds to the initial request that the authorization server includes when redirecting the back to the application. This value must be used by the application to prevent CSRF attacks.</param>
 		/// <param name="redirect_uri">URL to redirect back to after authorization. When left empty the default configured redirect uri will be used.</param>
-		public async Task ConnectionsRevokeAsync(string service_id, string application_id, string state, string redirect_uri, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected error</returns>
+		public async Task<UnexpectedErrorResponse> ConnectionsRevokeAsync(string service_id, string application_id, string state, string redirect_uri, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "vault/revoke/"+ (service_id==null? "" : System.Uri.EscapeDataString(service_id))+"/"+ (application_id==null? "" : System.Uri.EscapeDataString(application_id))+"&state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&redirect_uri=" + (redirect_uri==null? "" : System.Uri.EscapeDataString(redirect_uri));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3697,6 +3710,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UnexpectedErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

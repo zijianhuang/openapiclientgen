@@ -2950,7 +2950,8 @@ namespace MyNS
 		/// <param name="legalHoldId">Legal hold ID required to remove the specified legal hold on a recovery point.</param>
 		/// <param name="cancelDescription">String describing the reason for removing the legal hold.</param>
 		/// <param name="retainRecordInDays">The integer amount in days specifying amount of days after this API operation to remove legal hold.</param>
-		public async Task CancelLegalHoldAsync(string legalHoldId, string cancelDescription, int retainRecordInDays, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CancelLegalHoldOutput> CancelLegalHoldAsync(string legalHoldId, string cancelDescription, int retainRecordInDays, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "legal-holds/"+ (legalHoldId==null? "" : System.Uri.EscapeDataString(legalHoldId))+"#cancelDescription&cancelDescription=" + (cancelDescription==null? "" : System.Uri.EscapeDataString(cancelDescription))+"&retainRecordInDays="+retainRecordInDays;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2963,6 +2964,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CancelLegalHoldOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

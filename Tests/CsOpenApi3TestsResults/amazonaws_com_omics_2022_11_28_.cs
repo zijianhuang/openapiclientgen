@@ -5484,7 +5484,8 @@ namespace MyNS
 		/// Creates a run group.
 		/// CreateRunGroup runGroup
 		/// </summary>
-		public async Task CreateRunGroupAsync(CreateRunGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateRunGroupResponse> CreateRunGroupAsync(CreateRunGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "runGroup";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5499,6 +5500,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateRunGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5607,7 +5610,8 @@ namespace MyNS
 		/// Creates a workflow.
 		/// CreateWorkflow workflow
 		/// </summary>
-		public async Task CreateWorkflowAsync(CreateWorkflowPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateWorkflowResponse> CreateWorkflowAsync(CreateWorkflowPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "workflow";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5622,6 +5626,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateWorkflowResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7109,7 +7115,8 @@ namespace MyNS
 		/// Starts a run.
 		/// StartRun run
 		/// </summary>
-		public async Task StartRunAsync(StartRunPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<StartRunResponse> StartRunAsync(StartRunPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "run";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7124,6 +7131,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StartRunResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

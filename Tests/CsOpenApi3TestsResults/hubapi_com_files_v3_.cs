@@ -939,6 +939,7 @@ namespace MyNS
 		/// Asynchronously imports the file at the given URL into the file manager.
 		/// Post_SlashfilesSlashv3SlashfilesSlashimport_from_urlSlashasync_importFromUrl files/v3/files/import-from-url/async
 		/// </summary>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlashfilesSlashv3SlashfilesSlashimport_from_urlSlashasync_importFromUrlAsync(ImportFromUrlInput requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/v3/files/import-from-url/async";
@@ -1094,6 +1095,7 @@ namespace MyNS
 		/// Delete_SlashfilesSlashv3SlashfilesSlashfileId_archive files/v3/files/{fileId}
 		/// </summary>
 		/// <param name="fileId">FileId to delete</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashfilesSlashv3SlashfilesSlashfileId_archiveAsync(string fileId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/v3/files/"+ (fileId==null? "" : System.Uri.EscapeDataString(fileId));
@@ -1181,6 +1183,7 @@ namespace MyNS
 		/// Delete_SlashfilesSlashv3SlashfilesSlashfileIdSlashgdpr_delete_archiveGDPR files/v3/files/{fileId}/gdpr-delete
 		/// </summary>
 		/// <param name="fileId">ID of file to GDPR delete</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashfilesSlashv3SlashfilesSlashfileIdSlashgdpr_delete_archiveGDPRAsync(string fileId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/v3/files/"+ (fileId==null? "" : System.Uri.EscapeDataString(fileId))+"/gdpr-delete";
@@ -1239,7 +1242,8 @@ namespace MyNS
 		/// Post_SlashfilesSlashv3Slashfolders_create files/v3/folders
 		/// </summary>
 		/// <param name="requestBody">Folder creation options</param>
-		public async Task Post_SlashfilesSlashv3Slashfolders_createAsync(FolderInput requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<Folder> Post_SlashfilesSlashv3Slashfolders_createAsync(FolderInput requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/v3/folders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1254,6 +1258,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Folder>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1321,6 +1327,7 @@ namespace MyNS
 		/// Post_SlashfilesSlashv3SlashfoldersSlashupdateSlashasync_updateProperties files/v3/folders/update/async
 		/// </summary>
 		/// <param name="requestBody">Properties to change in the folder</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlashfilesSlashv3SlashfoldersSlashupdateSlashasync_updatePropertiesAsync(FolderUpdateInput requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/v3/folders/update/async";
@@ -1378,6 +1385,7 @@ namespace MyNS
 		/// Delete_SlashfilesSlashv3SlashfoldersSlashfolderId_archive files/v3/folders/{folderId}
 		/// </summary>
 		/// <param name="folderId">ID of folder to delete.</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashfilesSlashv3SlashfoldersSlashfolderId_archiveAsync(string folderId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/v3/folders/"+ (folderId==null? "" : System.Uri.EscapeDataString(folderId));
@@ -1434,6 +1442,7 @@ namespace MyNS
 		/// Delete_SlashfilesSlashv3SlashfoldersSlashfolderPath_archiveByPath files/v3/folders/{folderPath}
 		/// </summary>
 		/// <param name="folderPath">Path of folder to delete</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashfilesSlashv3SlashfoldersSlashfolderPath_archiveByPathAsync(string folderPath, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "files/v3/folders/"+ (folderPath==null? "" : System.Uri.EscapeDataString(folderPath));

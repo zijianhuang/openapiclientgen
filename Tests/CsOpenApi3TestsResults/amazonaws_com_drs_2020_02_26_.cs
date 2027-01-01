@@ -3296,7 +3296,8 @@ namespace MyNS
 		/// Create an extended source server in the target Account based on the source server in staging account.
 		/// CreateExtendedSourceServer CreateExtendedSourceServer
 		/// </summary>
-		public async Task CreateExtendedSourceServerAsync(CreateExtendedSourceServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateExtendedSourceServerResponse> CreateExtendedSourceServerAsync(CreateExtendedSourceServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateExtendedSourceServer";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3311,6 +3312,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateExtendedSourceServerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3322,7 +3325,8 @@ namespace MyNS
 		/// Creates a new Launch Configuration Template.
 		/// CreateLaunchConfigurationTemplate CreateLaunchConfigurationTemplate
 		/// </summary>
-		public async Task CreateLaunchConfigurationTemplateAsync(CreateLaunchConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateLaunchConfigurationTemplateResponse> CreateLaunchConfigurationTemplateAsync(CreateLaunchConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateLaunchConfigurationTemplate";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3337,6 +3341,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateLaunchConfigurationTemplateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3348,7 +3354,8 @@ namespace MyNS
 		/// Creates a new ReplicationConfigurationTemplate.
 		/// CreateReplicationConfigurationTemplate CreateReplicationConfigurationTemplate
 		/// </summary>
-		public async Task CreateReplicationConfigurationTemplateAsync(CreateReplicationConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ReplicationConfigurationTemplate> CreateReplicationConfigurationTemplateAsync(CreateReplicationConfigurationTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateReplicationConfigurationTemplate";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3363,6 +3370,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ReplicationConfigurationTemplate>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3374,7 +3383,8 @@ namespace MyNS
 		/// Create a new Source Network resource for a provided VPC ID.
 		/// CreateSourceNetwork CreateSourceNetwork
 		/// </summary>
-		public async Task CreateSourceNetworkAsync(CreateSourceNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSourceNetworkResponse> CreateSourceNetworkAsync(CreateSourceNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "CreateSourceNetwork";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3389,6 +3399,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSourceNetworkResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

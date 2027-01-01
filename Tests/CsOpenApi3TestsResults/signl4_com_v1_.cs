@@ -2139,7 +2139,8 @@ namespace MyNS
 		/// AlertsPost alerts
 		/// </summary>
 		/// <param name="requestBody">Alert to raise.</param>
-		public async Task AlertsPostAsync(RaiseAlertInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<AlertInfo> AlertsPostAsync(RaiseAlertInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "alerts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2157,6 +2158,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AlertInfo>(jsonReader);
 			}
 			finally
 			{
@@ -2869,7 +2874,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="teamId">ID of the team the category belongs to</param>
 		/// <param name="requestBody">Category to be created</param>
-		public async Task Categories_teamIdPostAsync(string teamId, CategoryInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Returns the newly created category</returns>
+		public async Task<CategoryInfo> Categories_teamIdPostAsync(string teamId, CategoryInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "categories/"+ (teamId==null? "" : System.Uri.EscapeDataString(teamId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2887,6 +2893,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CategoryInfo>(jsonReader);
 			}
 			finally
 			{
@@ -5187,7 +5197,8 @@ namespace MyNS
 		/// WebhooksPost webhooks
 		/// </summary>
 		/// <param name="requestBody">Json object that contains the external URL of the webhook.</param>
-		public async Task WebhooksPostAsync(WebhookBaseInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Action was successful and response contains the id of the newly created webhook.</returns>
+		public async Task<string> WebhooksPostAsync(WebhookBaseInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "webhooks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5205,6 +5216,9 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				return jsonReader.ReadAsString();
 			}
 			finally
 			{

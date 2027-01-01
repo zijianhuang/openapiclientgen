@@ -1856,7 +1856,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Activity.
 		/// CreateActivity activities
 		/// </summary>
-		public async Task CreateActivityAsync(Activity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateActivityAsync(Activity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "activities";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1871,6 +1872,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2067,7 +2070,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Activity Group.
 		/// CreateActivityGroup activitygroups
 		/// </summary>
-		public async Task CreateActivityGroupAsync(ActivityGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateActivityGroupAsync(ActivityGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "activitygroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2082,6 +2086,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2457,7 +2463,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Employee group.
 		/// CreateEmployeeGroup employeegroups
 		/// </summary>
-		public async Task CreateEmployeeGroupAsync(EmployeeGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateEmployeeGroupAsync(EmployeeGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "employeegroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2472,6 +2479,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2657,7 +2666,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Employee.
 		/// CreateEmployee employees
 		/// </summary>
-		public async Task CreateEmployeeAsync(Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateEmployeeAsync(Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "employees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2672,6 +2682,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2950,7 +2962,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Mileage entry.
 		/// CreateMileage mileages
 		/// </summary>
-		public async Task CreateMileageAsync(Mileage requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateMileageAsync(Mileage requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mileages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2965,6 +2978,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3177,7 +3192,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Project Activity.
 		/// CreateProjectActivity project-activities
 		/// </summary>
-		public async Task CreateProjectActivityAsync(ProjectActivity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateProjectActivityAsync(ProjectActivity requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "project-activities";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3192,6 +3208,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3498,7 +3516,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Project employee group.
 		/// CreateProjectEmployeeGroup project-employeegroups
 		/// </summary>
-		public async Task CreateProjectEmployeeGroupAsync(ProjectEmployeeGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateProjectEmployeeGroupAsync(ProjectEmployeeGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "project-employeegroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3513,6 +3532,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3698,7 +3719,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Project employee.
 		/// CreateProjectEmployee project-employees
 		/// </summary>
-		public async Task CreateProjectEmployeeAsync(ProjectEmployee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateProjectEmployeeAsync(ProjectEmployee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "project-employees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3713,6 +3735,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3898,7 +3922,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Project Group.
 		/// CreateProjectGroup projectgroups
 		/// </summary>
-		public async Task CreateProjectGroupAsync(ProjectGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateProjectGroupAsync(ProjectGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projectgroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3913,6 +3938,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4046,7 +4073,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Project.
 		/// CreateProject projects
 		/// </summary>
-		public async Task CreateProjectAsync(Project requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateProjectAsync(Project requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4061,6 +4089,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4399,7 +4429,8 @@ namespace MyNS
 		/// Use this endpoint to create a single Time entry.
 		/// CreateTimeEntry timeentries
 		/// </summary>
-		public async Task CreateTimeEntryAsync(TimeEntry requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreatedResult> CreateTimeEntryAsync(TimeEntry requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "timeentries";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4414,6 +4445,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatedResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

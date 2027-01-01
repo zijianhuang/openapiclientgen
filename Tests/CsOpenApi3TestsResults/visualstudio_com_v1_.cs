@@ -3148,7 +3148,8 @@ namespace MyNS
 		/// <summary>
 		/// ApiV1EnvironmentsPostByAccess api/v1/Environments
 		/// </summary>
-		public async Task ApiV1EnvironmentsPostByAccessAsync(bool access, CreateCloudEnvironmentBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CloudEnvironmentResult> ApiV1EnvironmentsPostByAccessAsync(bool access, CreateCloudEnvironmentBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/Environments?access="+access;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3166,6 +3167,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CloudEnvironmentResult>(jsonReader);
 			}
 			finally
 			{
@@ -4103,6 +4108,7 @@ namespace MyNS
 		/// <summary>
 		/// ApiV1GenevaActionsPrebuildsPoolsCreateorupdatesettingsPost api/v1/GenevaActions/Prebuilds/pools/createorupdatesettings
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task ApiV1GenevaActionsPrebuildsPoolsCreateorupdatesettingsPostAsync(PoolSettingsBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/GenevaActions/Prebuilds/pools/createorupdatesettings";
@@ -4131,6 +4137,7 @@ namespace MyNS
 		/// <summary>
 		/// ApiV1GenevaActionsPrebuildsPoolsDeletePost api/v1/GenevaActions/Prebuilds/pools/delete
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task ApiV1GenevaActionsPrebuildsPoolsDeletePostAsync(PoolSettingsBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/GenevaActions/Prebuilds/pools/delete";
@@ -4352,6 +4359,7 @@ namespace MyNS
 		/// <summary>
 		/// ApiV1PrebuildsPools_poolIdInstancesPost api/v1/Prebuilds/pools/{poolId}/instances
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task ApiV1PrebuildsPools_poolIdInstancesPostAsync(string poolId, CreateEnvironmentPoolResourceBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/Prebuilds/pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"/instances";
@@ -4380,6 +4388,7 @@ namespace MyNS
 		/// <summary>
 		/// ApiV1PrebuildsPools_poolIdInstancesPut api/v1/Prebuilds/pools/{poolId}/instances
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task ApiV1PrebuildsPools_poolIdInstancesPutAsync(string poolId, CreateEnvironmentPoolResourceBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/Prebuilds/pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"/instances";
@@ -6542,7 +6551,8 @@ namespace MyNS
 		/// <summary>
 		/// ApiV2PrebuildsTemplatesPost api/v2/prebuilds/templates
 		/// </summary>
-		public async Task ApiV2PrebuildsTemplatesPostAsync(CreatePrebuildTemplateBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CreateTemplateResult> ApiV2PrebuildsTemplatesPostAsync(CreatePrebuildTemplateBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/prebuilds/templates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6560,6 +6570,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CreateTemplateResult>(jsonReader);
 			}
 			finally
 			{

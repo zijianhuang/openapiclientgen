@@ -205,7 +205,8 @@ namespace MyNS
 		/// Key_register key
 		/// </summary>
 		/// <param name="requestBody">Authentiq ID to register</param>
-		public async Task Key_registerAsync(AuthentiqID requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successfully registered</returns>
+		public async Task<Key_registerReturn> Key_registerAsync(AuthentiqID requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "key";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -220,6 +221,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Key_registerReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -423,6 +426,7 @@ namespace MyNS
 		/// Sign_confirm scope/{job}
 		/// </summary>
 		/// <param name="job">Job ID (20 chars)</param>
+		/// <returns>Error response</returns>
 		public async Task Sign_confirmAsync(string job, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scope/"+ (job==null? "" : System.Uri.EscapeDataString(job));
@@ -467,6 +471,22 @@ namespace MyNS
 		
 		/// <summary>
 		/// pending or done
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+	}
+	
+	public class Key_registerReturn
+	{
+		
+		/// <summary>
+		/// revoke key
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="secret")]
+		public string Secret { get; set; }
+		
+		/// <summary>
+		/// registered
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public string Status { get; set; }

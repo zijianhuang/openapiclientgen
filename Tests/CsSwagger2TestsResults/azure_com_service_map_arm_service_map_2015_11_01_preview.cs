@@ -812,9 +812,9 @@ namespace MyNS
 		/// <summary>
 		/// IPv4 subnet mask.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("255.255.255.255")]
+		[System.ComponentModel.DefaultValue(255.255.255.255)]
 		[System.Runtime.Serialization.DataMember(Name="subnetMask")]
-		public string SubnetMask { get; set; } = "255.255.255.255";
+		public string SubnetMask { get; set; } = 255.255.255.255;
 	}
 	
 	/// <summary>

@@ -6681,7 +6681,8 @@ namespace MyNS
 		/// Creates a new destination that maps a device message to an AWS IoT rule.
 		/// CreateDestination destinations
 		/// </summary>
-		public async Task CreateDestinationAsync(CreateDestinationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateDestinationResponse> CreateDestinationAsync(CreateDestinationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "destinations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6696,6 +6697,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDestinationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6743,7 +6746,8 @@ namespace MyNS
 		/// Creates a new device profile.
 		/// CreateDeviceProfile device-profiles
 		/// </summary>
-		public async Task CreateDeviceProfileAsync(CreateDeviceProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateDeviceProfileResponse> CreateDeviceProfileAsync(CreateDeviceProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "device-profiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6758,6 +6762,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDeviceProfileResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6806,7 +6812,8 @@ namespace MyNS
 		/// Creates a FUOTA task.
 		/// CreateFuotaTask fuota-tasks
 		/// </summary>
-		public async Task CreateFuotaTaskAsync(CreateFuotaTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateFuotaTaskResponse> CreateFuotaTaskAsync(CreateFuotaTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "fuota-tasks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6821,6 +6828,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateFuotaTaskResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6867,7 +6876,8 @@ namespace MyNS
 		/// Creates a multicast group.
 		/// CreateMulticastGroup multicast-groups
 		/// </summary>
-		public async Task CreateMulticastGroupAsync(CreateMulticastGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMulticastGroupResponse> CreateMulticastGroupAsync(CreateMulticastGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "multicast-groups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6882,6 +6892,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMulticastGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6928,7 +6940,8 @@ namespace MyNS
 		/// Creates a new network analyzer configuration.
 		/// CreateNetworkAnalyzerConfiguration network-analyzer-configurations
 		/// </summary>
-		public async Task CreateNetworkAnalyzerConfigurationAsync(CreateNetworkAnalyzerConfigurationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateNetworkAnalyzerConfigurationResponse> CreateNetworkAnalyzerConfigurationAsync(CreateNetworkAnalyzerConfigurationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "network-analyzer-configurations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6943,6 +6956,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkAnalyzerConfigurationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6989,7 +7004,8 @@ namespace MyNS
 		/// Creates a new service profile.
 		/// CreateServiceProfile service-profiles
 		/// </summary>
-		public async Task CreateServiceProfileAsync(CreateServiceProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateServiceProfileResponse> CreateServiceProfileAsync(CreateServiceProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "service-profiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7004,6 +7020,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateServiceProfileResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7051,7 +7069,8 @@ namespace MyNS
 		/// Provisions a wireless device.
 		/// CreateWirelessDevice wireless-devices
 		/// </summary>
-		public async Task CreateWirelessDeviceAsync(CreateWirelessDevicePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateWirelessDeviceResponse> CreateWirelessDeviceAsync(CreateWirelessDevicePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "wireless-devices";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7066,6 +7085,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateWirelessDeviceResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7125,7 +7146,8 @@ namespace MyNS
 		/// Provisions a wireless gateway.
 		/// CreateWirelessGateway wireless-gateways
 		/// </summary>
-		public async Task CreateWirelessGatewayAsync(CreateWirelessGatewayPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateWirelessGatewayResponse> CreateWirelessGatewayAsync(CreateWirelessGatewayPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "wireless-gateways";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7140,6 +7162,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateWirelessGatewayResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7190,7 +7214,8 @@ namespace MyNS
 		/// <param name="Id">The ID of the resource to update.
 		/// Max length: 256
 		// </param>
-		public async Task CreateWirelessGatewayTaskAsync(string Id, CreateWirelessGatewayTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateWirelessGatewayTaskResponse> CreateWirelessGatewayTaskAsync(string Id, CreateWirelessGatewayTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "wireless-gateways/"+ (Id==null? "" : System.Uri.EscapeDataString(Id))+"/tasks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7205,6 +7230,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateWirelessGatewayTaskResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7273,7 +7300,8 @@ namespace MyNS
 		/// Creates a gateway task definition.
 		/// CreateWirelessGatewayTaskDefinition wireless-gateway-task-definitions
 		/// </summary>
-		public async Task CreateWirelessGatewayTaskDefinitionAsync(CreateWirelessGatewayTaskDefinitionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateWirelessGatewayTaskDefinitionResponse> CreateWirelessGatewayTaskDefinitionAsync(CreateWirelessGatewayTaskDefinitionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "wireless-gateway-task-definitions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7288,6 +7316,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateWirelessGatewayTaskDefinitionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9256,7 +9286,8 @@ namespace MyNS
 		/// SendDataToMulticastGroup multicast-groups/{Id}/data
 		/// </summary>
 		/// <param name="Id">Max length: 256</param>
-		public async Task SendDataToMulticastGroupAsync(string Id, SendDataToMulticastGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<SendDataToMulticastGroupResponse> SendDataToMulticastGroupAsync(string Id, SendDataToMulticastGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "multicast-groups/"+ (Id==null? "" : System.Uri.EscapeDataString(Id))+"/data";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9271,6 +9302,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SendDataToMulticastGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9336,7 +9369,8 @@ namespace MyNS
 		/// Start import task for a single wireless device.
 		/// StartSingleWirelessDeviceImportTask wireless_single_device_import_task
 		/// </summary>
-		public async Task StartSingleWirelessDeviceImportTaskAsync(StartSingleWirelessDeviceImportTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<StartSingleWirelessDeviceImportTaskResponse> StartSingleWirelessDeviceImportTaskAsync(StartSingleWirelessDeviceImportTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "wireless_single_device_import_task";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9351,6 +9385,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StartSingleWirelessDeviceImportTaskResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9362,7 +9398,8 @@ namespace MyNS
 		/// Start import task for provisioning Sidewalk devices in bulk using an S3 CSV file.
 		/// StartWirelessDeviceImportTask wireless_device_import_task
 		/// </summary>
-		public async Task StartWirelessDeviceImportTaskAsync(StartWirelessDeviceImportTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<StartWirelessDeviceImportTaskResponse> StartWirelessDeviceImportTaskAsync(StartWirelessDeviceImportTaskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "wireless_device_import_task";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9377,6 +9414,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StartWirelessDeviceImportTaskResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

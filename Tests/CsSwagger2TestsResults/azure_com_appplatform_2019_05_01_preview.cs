@@ -439,7 +439,7 @@ namespace MyNS
 		/// Binding parameters of the Binding resource
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bindingParameters")]
-		public System.Collections.Generic.Dictionary<string, object> BindingParameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> BindingParameters { get; set; }
 		
 		/// <summary>
 		/// Creation time of the Binding resource

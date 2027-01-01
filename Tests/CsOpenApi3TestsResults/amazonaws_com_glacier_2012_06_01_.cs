@@ -1247,7 +1247,8 @@ namespace MyNS
 		/// <param name="accountId">The <code>AccountId</code> value is the AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon S3 Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, do not include any hyphens ('-') in the ID.</param>
 		/// <param name="vaultName">The name of the vault.</param>
 		/// <param name="uploadId">The upload ID of the multipart upload.</param>
-		public async Task CompleteMultipartUploadAsync(string accountId, string vaultName, string uploadId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ArchiveCreationOutput> CompleteMultipartUploadAsync(string accountId, string vaultName, string uploadId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/vaults/"+ (vaultName==null? "" : System.Uri.EscapeDataString(vaultName))+"/multipart-uploads/"+ (uploadId==null? "" : System.Uri.EscapeDataString(uploadId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1255,6 +1256,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ArchiveCreationOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1384,7 +1387,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="accountId">The <code>AccountId</code> value is the AWS account ID. This value must match the AWS account ID associated with the credentials used to sign the request. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon Glacier uses the AWS account ID associated with the credentials used to sign the request. If you specify your account ID, do not include any hyphens ('-') in the ID.</param>
 		/// <param name="vaultName">The name of the vault.</param>
-		public async Task InitiateVaultLockAsync(string accountId, string vaultName, InitiateVaultLockPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<InitiateVaultLockOutput> InitiateVaultLockAsync(string accountId, string vaultName, InitiateVaultLockPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/vaults/"+ (vaultName==null? "" : System.Uri.EscapeDataString(vaultName))+"/lock-policy";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1399,6 +1403,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<InitiateVaultLockOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1462,7 +1468,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="accountId">The <code>AccountId</code> value is the AWS account ID. This value must match the AWS account ID associated with the credentials used to sign the request. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon S3 Glacier uses the AWS account ID associated with the credentials used to sign the request. If you specify your account ID, do not include any hyphens ('-') in the ID.</param>
 		/// <param name="vaultName">The name of the vault.</param>
-		public async Task CreateVaultAsync(string accountId, string vaultName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateVaultOutput> CreateVaultAsync(string accountId, string vaultName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/vaults/"+ (vaultName==null? "" : System.Uri.EscapeDataString(vaultName));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1470,6 +1477,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateVaultOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1907,7 +1916,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="accountId">The <code>AccountId</code> value is the AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon S3 Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, do not include any hyphens ('-') in the ID. </param>
 		/// <param name="vaultName">The name of the vault.</param>
-		public async Task InitiateMultipartUploadAsync(string accountId, string vaultName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<InitiateMultipartUploadOutput> InitiateMultipartUploadAsync(string accountId, string vaultName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/vaults/"+ (vaultName==null? "" : System.Uri.EscapeDataString(vaultName))+"/multipart-uploads";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1915,6 +1925,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<InitiateMultipartUploadOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1986,7 +1998,8 @@ namespace MyNS
 		/// PurchaseProvisionedCapacity {accountId}/provisioned-capacity
 		/// </summary>
 		/// <param name="accountId">The AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '-' (hyphen), in which case Amazon S3 Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, don't include any hyphens ('-') in the ID. </param>
-		public async Task PurchaseProvisionedCapacityAsync(string accountId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<PurchaseProvisionedCapacityOutput> PurchaseProvisionedCapacityAsync(string accountId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/provisioned-capacity";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1994,6 +2007,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PurchaseProvisionedCapacityOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2094,7 +2109,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="vaultName">The name of the vault.</param>
 		/// <param name="accountId">The <code>AccountId</code> value is the AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon S3 Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, do not include any hyphens ('-') in the ID. </param>
-		public async Task UploadArchiveAsync(string vaultName, string accountId, UploadArchivePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ArchiveCreationOutput> UploadArchiveAsync(string vaultName, string accountId, UploadArchivePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/vaults/"+ (vaultName==null? "" : System.Uri.EscapeDataString(vaultName))+"/archives";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2109,6 +2125,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ArchiveCreationOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

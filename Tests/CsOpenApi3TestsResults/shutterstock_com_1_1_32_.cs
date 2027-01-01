@@ -7293,7 +7293,8 @@ namespace MyNS
 		/// CreateTrackCollection v2/audio/collections
 		/// </summary>
 		/// <param name="requestBody">Collection metadata</param>
-		public async Task CreateTrackCollectionAsync(CollectionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successfully created audio collection</returns>
+		public async Task<CollectionCreateResponse> CreateTrackCollectionAsync(CollectionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/audio/collections";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7308,6 +7309,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CollectionCreateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7943,7 +7946,8 @@ namespace MyNS
 		/// CreateCollection v2/catalog/collections
 		/// </summary>
 		/// <param name="requestBody">Create a catalog collection and, optionally, add items.</param>
-		public async Task CreateCollectionAsync(CreateCatalogCollection requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<CatalogCollection> CreateCollectionAsync(CreateCatalogCollection requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/catalog/collections";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7958,6 +7962,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CatalogCollection>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8287,7 +8293,8 @@ namespace MyNS
 		/// UploadImage v2/cv/images
 		/// </summary>
 		/// <param name="requestBody">A Base 64 encoded jpeg or png; images can be no larger than 10mb and can be no larger than 10,000 pixels in width or height</param>
-		public async Task UploadImageAsync(ImageCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<ComputerVisionImageCreateResponse> UploadImageAsync(ImageCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/cv/images";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -8302,6 +8309,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ComputerVisionImageCreateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9205,7 +9214,8 @@ namespace MyNS
 		/// UploadEphemeralImage v2/images
 		/// </summary>
 		/// <param name="requestBody">The image data in JPEG or PNG format</param>
-		public async Task UploadEphemeralImageAsync(ImageCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<ImageCreateResponse> UploadEphemeralImageAsync(ImageCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/images";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9220,6 +9230,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ImageCreateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9298,7 +9310,8 @@ namespace MyNS
 		/// CreateImageCollection v2/images/collections
 		/// </summary>
 		/// <param name="requestBody">The names of the new collections</param>
-		public async Task CreateImageCollectionAsync(CollectionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successfully created image collection</returns>
+		public async Task<CollectionCreateResponse> CreateImageCollectionAsync(CollectionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/images/collections";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9313,6 +9326,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CollectionCreateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10552,7 +10567,8 @@ namespace MyNS
 		/// CreateVideoCollection v2/videos/collections
 		/// </summary>
 		/// <param name="requestBody">Collection metadata</param>
-		public async Task CreateVideoCollectionAsync(CollectionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successfully created video collection</returns>
+		public async Task<CollectionCreateResponse> CreateVideoCollectionAsync(CollectionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/videos/collections";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10567,6 +10583,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CollectionCreateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

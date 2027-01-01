@@ -4045,7 +4045,8 @@ namespace MyNS
 		/// AddFlowMediaStreams v1/flows/{flowArn}/mediaStreams
 		/// </summary>
 		/// <param name="flowArn">The Amazon Resource Name (ARN) of the flow.</param>
-		public async Task AddFlowMediaStreamsAsync(string flowArn, AddFlowMediaStreamsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<AddFlowMediaStreamsResponse> AddFlowMediaStreamsAsync(string flowArn, AddFlowMediaStreamsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flows/"+ (flowArn==null? "" : System.Uri.EscapeDataString(flowArn))+"/mediaStreams";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4060,6 +4061,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddFlowMediaStreamsResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4072,7 +4075,8 @@ namespace MyNS
 		/// AddFlowOutputs v1/flows/{flowArn}/outputs
 		/// </summary>
 		/// <param name="flowArn">The flow that you want to add outputs to.</param>
-		public async Task AddFlowOutputsAsync(string flowArn, AddFlowOutputsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<AddFlowOutputsResponse> AddFlowOutputsAsync(string flowArn, AddFlowOutputsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flows/"+ (flowArn==null? "" : System.Uri.EscapeDataString(flowArn))+"/outputs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4087,6 +4091,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddFlowOutputsResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4099,7 +4105,8 @@ namespace MyNS
 		/// AddFlowSources v1/flows/{flowArn}/source
 		/// </summary>
 		/// <param name="flowArn">The flow that you want to mutate.</param>
-		public async Task AddFlowSourcesAsync(string flowArn, AddFlowSourcesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<AddFlowSourcesResponse> AddFlowSourcesAsync(string flowArn, AddFlowSourcesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flows/"+ (flowArn==null? "" : System.Uri.EscapeDataString(flowArn))+"/source";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4114,6 +4121,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddFlowSourcesResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4126,7 +4135,8 @@ namespace MyNS
 		/// AddFlowVpcInterfaces v1/flows/{flowArn}/vpcInterfaces
 		/// </summary>
 		/// <param name="flowArn">The flow that you want to mutate.</param>
-		public async Task AddFlowVpcInterfacesAsync(string flowArn, AddFlowVpcInterfacesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<AddFlowVpcInterfacesResponse> AddFlowVpcInterfacesAsync(string flowArn, AddFlowVpcInterfacesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flows/"+ (flowArn==null? "" : System.Uri.EscapeDataString(flowArn))+"/vpcInterfaces";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4141,6 +4151,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddFlowVpcInterfacesResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4152,7 +4164,8 @@ namespace MyNS
 		/// Creates a new bridge. The request must include one source.
 		/// CreateBridge v1/bridges
 		/// </summary>
-		public async Task CreateBridgeAsync(CreateBridgePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateBridgeResponse> CreateBridgeAsync(CreateBridgePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bridges";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4167,6 +4180,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateBridgeResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4213,7 +4228,8 @@ namespace MyNS
 		/// Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50).
 		/// CreateFlow v1/flows
 		/// </summary>
-		public async Task CreateFlowAsync(CreateFlowPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateFlowResponse> CreateFlowAsync(CreateFlowPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/flows";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4228,6 +4244,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateFlowResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4273,7 +4291,8 @@ namespace MyNS
 		/// Creates a new gateway. The request must include at least one network (up to 4).
 		/// CreateGateway v1/gateways
 		/// </summary>
-		public async Task CreateGatewayAsync(CreateGatewayPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateGatewayResponse> CreateGatewayAsync(CreateGatewayPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/gateways";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4288,6 +4307,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateGatewayResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4665,7 +4686,8 @@ namespace MyNS
 		/// PurchaseOffering v1/offerings/{offeringArn}
 		/// </summary>
 		/// <param name="offeringArn">The Amazon Resource Name (ARN) of the offering.</param>
-		public async Task PurchaseOfferingAsync(string offeringArn, PurchaseOfferingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<PurchaseOfferingResponse> PurchaseOfferingAsync(string offeringArn, PurchaseOfferingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/offerings/"+ (offeringArn==null? "" : System.Uri.EscapeDataString(offeringArn));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4680,6 +4702,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PurchaseOfferingResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

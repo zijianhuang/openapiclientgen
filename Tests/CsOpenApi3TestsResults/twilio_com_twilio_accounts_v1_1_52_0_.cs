@@ -296,7 +296,8 @@ namespace MyNS
 		/// Create a new secondary Auth Token
 		/// CreateSecondaryAuthToken v1/AuthTokens/Secondary
 		/// </summary>
-		public async Task CreateSecondaryAuthTokenAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Accountsv1secondary_auth_token> CreateSecondaryAuthTokenAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/AuthTokens/Secondary";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -304,6 +305,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Accountsv1secondary_auth_token>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

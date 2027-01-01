@@ -306,7 +306,8 @@ namespace MyNS
 		/// Purchase a ship
 		/// Purchase_ship my/ships
 		/// </summary>
-		public async Task Purchase_shipAsync(Purchase_shipPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Purchase_shipReturn> Purchase_shipAsync(Purchase_shipPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -321,6 +322,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Purchase_shipReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -393,7 +396,8 @@ namespace MyNS
 		/// Charting a location will record your agent as the one who created the chart.
 		/// Create_chart my/ships/{shipSymbol}/chart
 		/// </summary>
-		public async Task Create_chartAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Create_chartReturn> Create_chartAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/chart";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -401,6 +405,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Create_chartReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -470,7 +476,8 @@ namespace MyNS
 		/// Extract resources from the waypoint into your ship. Send an optional survey as the payload to target specific yields.
 		/// Extract_resources my/ships/{shipSymbol}/extract
 		/// </summary>
-		public async Task Extract_resourcesAsync(Extract_resourcesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Extract_resourcesReturn> Extract_resourcesAsync(Extract_resourcesPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/extract";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -485,6 +492,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Extract_resourcesReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -674,7 +683,8 @@ namespace MyNS
 		/// Purchase cargo.
 		/// Purchase_cargo my/ships/{shipSymbol}/purchase
 		/// </summary>
-		public async Task Purchase_cargoAsync(Purchase_cargoPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Purchase_cargoReturn> Purchase_cargoAsync(Purchase_cargoPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/purchase";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -689,6 +699,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Purchase_cargoReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -754,7 +766,8 @@ namespace MyNS
 		/// Activate your ship's sensor arrays to scan for ship information.
 		/// Create_ship_ship_scan my/ships/{shipSymbol}/scan/ships
 		/// </summary>
-		public async Task Create_ship_ship_scanAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Create_ship_ship_scanReturn> Create_ship_ship_scanAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/scan/ships";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -762,6 +775,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Create_ship_ship_scanReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -774,7 +789,8 @@ namespace MyNS
 		/// Activate your ship's sensor arrays to scan for system information.
 		/// Create_ship_system_scan my/ships/{shipSymbol}/scan/systems
 		/// </summary>
-		public async Task Create_ship_system_scanAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Create_ship_system_scanReturn> Create_ship_system_scanAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/scan/systems";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -782,6 +798,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Create_ship_system_scanReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -794,7 +812,8 @@ namespace MyNS
 		/// Activate your ship's sensor arrays to scan for waypoint information.
 		/// Create_ship_waypoint_scan my/ships/{shipSymbol}/scan/waypoints
 		/// </summary>
-		public async Task Create_ship_waypoint_scanAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Create_ship_waypoint_scanReturn> Create_ship_waypoint_scanAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/scan/waypoints";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -802,6 +821,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Create_ship_waypoint_scanReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -814,7 +835,8 @@ namespace MyNS
 		/// Sell cargo.
 		/// Sell_cargo my/ships/{shipSymbol}/sell
 		/// </summary>
-		public async Task Sell_cargoAsync(Sell_cargoPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Sell_cargoReturn> Sell_cargoAsync(Sell_cargoPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/sell";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -829,6 +851,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Sell_cargoReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -843,7 +867,8 @@ namespace MyNS
 		/// Your ship will enter a cooldown between consecutive survey requests. Surveys will eventually expire after a period of time. Multiple ships can use the same survey for extraction.
 		/// Create_survey my/ships/{shipSymbol}/survey
 		/// </summary>
-		public async Task Create_surveyAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Create_surveyReturn> Create_surveyAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "my/ships/{shipSymbol}/survey";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -851,6 +876,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Create_surveyReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -939,7 +966,8 @@ namespace MyNS
 		/// When your contract is fulfilled, you can call `/my/contracts/{contractId}/fulfill` to retrieve payment.
 		/// Register register
 		/// </summary>
-		public async Task RegisterAsync(RegisterPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<RegisterReturn> RegisterAsync(RegisterPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "register";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -954,6 +982,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RegisterReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1390,6 +1420,42 @@ namespace MyNS
 		public string WaypointSymbol { get; set; }
 	}
 	
+	public class Purchase_shipReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Purchase_shipReturnData Data { get; set; }
+	}
+	
+	public class Purchase_shipReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public Agent Agent { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ship")]
+		public Ship Ship { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="transaction")]
+		public Items Transaction { get; set; }
+	}
+	
 	public class Get_my_shipReturn
 	{
 		
@@ -1410,6 +1476,35 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
 		public Cargo Data { get; set; }
+	}
+	
+	public class Create_chartReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Create_chartReturnData Data { get; set; }
+	}
+	
+	public class Create_chartReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="chart")]
+		public Chart Chart { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="waypoint")]
+		public Items Waypoint { get; set; }
 	}
 	
 	public class Get_ship_cooldownReturn
@@ -1450,6 +1545,83 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.DataMember(Name="survey")]
 		public Items Survey { get; set; }
+	}
+	
+	public class Extract_resourcesReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Extract_resourcesReturnData Data { get; set; }
+	}
+	
+	public class Extract_resourcesReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public Cargo Cargo { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cooldown")]
+		public Cooldown Cooldown { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="extraction")]
+		public Extract_resourcesReturnDataExtraction Extraction { get; set; }
+	}
+	
+	public class Extract_resourcesReturnDataExtraction
+	{
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="shipSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string ShipSymbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="yield")]
+		public Extract_resourcesReturnDataExtractionYield Yield { get; set; }
+	}
+	
+	public class Extract_resourcesReturnDataExtractionYield
+	{
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// The number of units extracted that were placed into the ship's cargo hold.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="units")]
+		public int Units { get; set; }
 	}
 	
 	public class JettisonPostBody
@@ -1641,6 +1813,42 @@ namespace MyNS
 		public int Units { get; set; }
 	}
 	
+	public class Purchase_cargoReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Purchase_cargoReturnData Data { get; set; }
+	}
+	
+	public class Purchase_cargoReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public Agent Agent { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public Cargo Cargo { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="transaction")]
+		public Items Transaction { get; set; }
+	}
+	
 	public class Ship_refinePostBody
 	{
 		
@@ -1820,6 +2028,300 @@ namespace MyNS
 		public Fuel Fuel { get; set; }
 	}
 	
+	public class Create_ship_ship_scanReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Create_ship_ship_scanReturnData Data { get; set; }
+	}
+	
+	public class Create_ship_ship_scanReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cooldown")]
+		public Cooldown Cooldown { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ships")]
+		public Create_ship_ship_scanReturnDataShips[] Create_ship_ship_scanReturnDataShips { get; set; }
+	}
+	
+	public class Create_ship_ship_scanReturnDataShips
+	{
+		
+		/// <summary>
+		/// The engine of the ship.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="engine")]
+		public Create_ship_ship_scanReturnDataShipsEngine Engine { get; set; }
+		
+		/// <summary>
+		/// The frame of the ship.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="frame")]
+		public Create_ship_ship_scanReturnDataShipsFrame Frame { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="mounts")]
+		public Create_ship_ship_scanReturnDataShipsMounts[] Create_ship_ship_scanReturnDataShipsMounts { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="nav")]
+		public Nav Nav { get; set; }
+		
+		/// <summary>
+		/// The reactor of the ship.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reactor")]
+		public Create_ship_ship_scanReturnDataShipsReactor Reactor { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="registration")]
+		public Registration Registration { get; set; }
+		
+		/// <summary>
+		/// The globally unique identifier of the ship.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+	}
+	
+	public class Create_ship_ship_scanReturnDataShipsEngine
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+	}
+	
+	public class Create_ship_ship_scanReturnDataShipsFrame
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+	}
+	
+	public class Create_ship_ship_scanReturnDataShipsMounts
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+	}
+	
+	public class Create_ship_ship_scanReturnDataShipsReactor
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+	}
+	
+	public class Create_ship_system_scanReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Create_ship_system_scanReturnData Data { get; set; }
+	}
+	
+	public class Create_ship_system_scanReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cooldown")]
+		public Cooldown Cooldown { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="systems")]
+		public Create_ship_system_scanReturnDataSystems[] Create_ship_system_scanReturnDataSystems { get; set; }
+	}
+	
+	public class Create_ship_system_scanReturnDataSystems
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="distance")]
+		public int Distance { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="sectorSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string SectorSymbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Type Type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="x")]
+		public int X { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="y")]
+		public int Y { get; set; }
+	}
+	
+	public class Create_ship_waypoint_scanReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Create_ship_waypoint_scanReturnData Data { get; set; }
+	}
+	
+	public class Create_ship_waypoint_scanReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cooldown")]
+		public Cooldown Cooldown { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="waypoints")]
+		public Create_ship_waypoint_scanReturnDataWaypoints[] Create_ship_waypoint_scanReturnDataWaypoints { get; set; }
+	}
+	
+	public class Create_ship_waypoint_scanReturnDataWaypoints
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="chart")]
+		public Chart Chart { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="faction")]
+		public Faction Faction { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="orbitals")]
+		public Items[] Orbitals { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="systemSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string SystemSymbol { get; set; }
+		
+		/// <summary>
+		/// The traits of the waypoint.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="traits")]
+		public Items[] Traits { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public Type Type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="x")]
+		public int X { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="y")]
+		public int Y { get; set; }
+	}
+	
 	public class Sell_cargoPostBody
 	{
 		
@@ -1836,6 +2338,146 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="units")]
 		public int Units { get; set; }
+	}
+	
+	public class Sell_cargoReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Sell_cargoReturnData Data { get; set; }
+	}
+	
+	public class Sell_cargoReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public Agent Agent { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public Cargo Cargo { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="transaction")]
+		public Items Transaction { get; set; }
+	}
+	
+	public class Create_surveyReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public Create_surveyReturnData Data { get; set; }
+	}
+	
+	public class Create_surveyReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cooldown")]
+		public Cooldown Cooldown { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="surveys")]
+		public Create_surveyReturnDataSurveys[] Create_surveyReturnDataSurveys { get; set; }
+	}
+	
+	public class Create_surveyReturnDataSurveys
+	{
+		
+		/// <summary>
+		/// A list of deposits that can be found at this location.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deposits")]
+		public Create_surveyReturnDataSurveysDeposits[] Create_surveyReturnDataSurveysDeposits { get; set; }
+		
+		/// <summary>
+		/// The date and time when the survey expires. After this date and time, the survey will no longer be available for extraction.
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expiration")]
+		public System.DateTimeOffset Expiration { get; set; }
+		
+		/// <summary>
+		/// A unique signature for the location of this survey. This signature is verified when attempting an extraction using this survey.
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="signature")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Signature { get; set; }
+		
+		/// <summary>
+		/// The size of the deposit. This value indicates how much can be extracted from the survey before it is exhausted.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="size")]
+		public Create_surveyReturnDataSurveysSize Size { get; set; }
+		
+		/// <summary>
+		/// The symbol of the waypoint that this survey is for.
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+	}
+	
+	public class Create_surveyReturnDataSurveysDeposits
+	{
+		
+		/// <summary>
+		/// The symbol of the deposit.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum Create_surveyReturnDataSurveysSize
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SMALL = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODERATE = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LARGE = 2,
 	}
 	
 	public class Transfer_cargoPostBody
@@ -1967,6 +2609,1509 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		DOMINION = 4,
+	}
+	
+	public class RegisterReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="data")]
+		public RegisterReturnData Data { get; set; }
+	}
+	
+	public class RegisterReturnData
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="agent")]
+		public RegisterReturnDataAgent Agent { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="contract")]
+		public RegisterReturnDataContract Contract { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="faction")]
+		public RegisterReturnDataFaction Faction { get; set; }
+		
+		/// <summary>
+		/// A ship
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="ship")]
+		public RegisterReturnDataShip Ship { get; set; }
+		
+		/// <summary>
+		/// A Bearer token for accessing secured API endpoints.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="token")]
+		public string Token { get; set; }
+	}
+	
+	public class RegisterReturnDataAgent
+	{
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="accountId")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string AccountId { get; set; }
+		
+		/// <summary>
+		/// The number of credits the agent has available. Credits can be negative if funds have been overdrawn.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="credits")]
+		public int Credits { get; set; }
+		
+		/// <summary>
+		/// The headquarters of the agent.
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="headquarters")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Headquarters { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+	}
+	
+	public class RegisterReturnDataContract
+	{
+		
+		/// <summary>
+		/// Whether the contract has been accepted by the agent
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DefaultValue(false)]
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="accepted")]
+		public bool Accepted { get; set; } = false;
+		
+		/// <summary>
+		/// The time at which the contract expires
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="expiration")]
+		public System.DateTimeOffset Expiration { get; set; }
+		
+		/// <summary>
+		/// The symbol of the faction that this contract is for.
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="factionSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string FactionSymbol { get; set; }
+		
+		/// <summary>
+		/// Whether the contract has been fulfilled
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DefaultValue(false)]
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fulfilled")]
+		public bool Fulfilled { get; set; } = false;
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="terms")]
+		public RegisterReturnDataContractTerms Terms { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public RegisterReturnDataContractType Type { get; set; }
+	}
+	
+	public class RegisterReturnDataContractTerms
+	{
+		
+		/// <summary>
+		/// The deadline for the contract.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="deadline")]
+		public System.DateTimeOffset Deadline { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="deliver")]
+		public RegisterReturnDataContractTermsDeliver[] RegisterReturnDataContractTermsDeliver { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="payment")]
+		public RegisterReturnDataContractTermsPayment Payment { get; set; }
+	}
+	
+	public class RegisterReturnDataContractTermsDeliver
+	{
+		
+		/// <summary>
+		/// The destination where goods need to be delivered.
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="destinationSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string DestinationSymbol { get; set; }
+		
+		/// <summary>
+		/// The symbol of the trade good to deliver.
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="tradeSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string TradeSymbol { get; set; }
+		
+		/// <summary>
+		/// The number of units fulfilled on this contract.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="unitsFulfilled")]
+		public int UnitsFulfilled { get; set; }
+		
+		/// <summary>
+		/// The number of units that need to be delivered on this contract.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="unitsRequired")]
+		public int UnitsRequired { get; set; }
+	}
+	
+	public class RegisterReturnDataContractTermsPayment
+	{
+		
+		/// <summary>
+		/// The amount of credits received up front for accepting the contract.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="onAccepted")]
+		public int OnAccepted { get; set; }
+		
+		/// <summary>
+		/// The amount of credits received when the contract is fulfilled.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="onFulfilled")]
+		public int OnFulfilled { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataContractType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PROCUREMENT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TRANSPORT = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SHUTTLE = 2,
+	}
+	
+	public class RegisterReturnDataFaction
+	{
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="headquarters")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Headquarters { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="traits")]
+		public RegisterReturnDataFactionTraits[] RegisterReturnDataFactionTraits { get; set; }
+	}
+	
+	public class RegisterReturnDataFactionTraits
+	{
+		
+		/// <summary>
+		/// A description of the trait.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// The name of the trait.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The unique identifier of the trait.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public RegisterReturnDataFactionTraitsSymbol Symbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataFactionTraitsSymbol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BUREAUCRATIC = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SECRETIVE = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CAPITALISTIC = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		INDUSTRIOUS = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PEACEFUL = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DISTRUSTFUL = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		WELCOMING = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SMUGGLERS = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SCAVENGERS = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REBELLIOUS = 9,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXILES = 10,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PIRATES = 11,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RAIDERS = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CLAN = 13,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GUILD = 14,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DOMINION = 15,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRINGE = 16,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FORSAKEN = 17,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ISOLATED = 18,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		LOCALIZED = 19,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ESTABLISHED = 20,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		NOTABLE = 21,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DOMINANT = 22,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		INESCAPABLE = 23,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		INNOVATIVE = 24,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BOLD = 25,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		VISIONARY = 26,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CURIOUS = 27,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DARING = 28,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXPLORATORY = 29,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RESOURCEFUL = 30,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FLEXIBLE = 31,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		COOPERATIVE = 32,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		UNITED = 33,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		STRATEGIC = 34,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		INTELLIGENT = 35,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RESEARCH_FOCUSED = 36,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		COLLABORATIVE = 37,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PROGRESSIVE = 38,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MILITARISTIC = 39,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TECHNOLOGICALLY_ADVANCED = 40,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		AGGRESSIVE = 41,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		IMPERIALISTIC = 42,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TREASURE_HUNTERS = 43,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DEXTEROUS = 44,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		UNPREDICTABLE = 45,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BRUTAL = 46,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FLEETING = 47,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ADAPTABLE = 48,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SELF_SUFFICIENT = 49,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DEFENSIVE = 50,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PROUD = 51,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DIVERSE = 52,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		INDEPENDENT = 53,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SELF_INTERESTED = 54,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAGMENTED = 55,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		COMMERCIAL = 56,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FREE_MARKETS = 57,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ENTREPRENEURIAL = 58,
+	}
+	
+	public class RegisterReturnDataShip
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="cargo")]
+		public RegisterReturnDataShipCargo Cargo { get; set; }
+		
+		/// <summary>
+		/// The ship's crew service and maintain the ship's systems and equipment.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="crew")]
+		public RegisterReturnDataShipCrew Crew { get; set; }
+		
+		/// <summary>
+		/// The engine determines how quickly a ship travels between waypoints.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="engine")]
+		public RegisterReturnDataShipEngine Engine { get; set; }
+		
+		/// <summary>
+		/// The frame of the ship. The frame determines the number of modules and mounting points of the ship, as well as base fuel capacity. As the condition of the frame takes more wear, the ship will become more sluggish and less maneuverable.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="frame")]
+		public RegisterReturnDataShipFrame Frame { get; set; }
+		
+		/// <summary>
+		/// Details of the ship's fuel tanks including how much fuel was consumed during the last transit or action.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fuel")]
+		public RegisterReturnDataShipFuel Fuel { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="modules")]
+		public RegisterReturnDataShipModules[] RegisterReturnDataShipModules { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="mounts")]
+		public RegisterReturnDataShipMounts[] RegisterReturnDataShipMounts { get; set; }
+		
+		/// <summary>
+		/// The navigation information of the ship.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="nav")]
+		public RegisterReturnDataShipNav Nav { get; set; }
+		
+		/// <summary>
+		/// The reactor of the ship. The reactor is responsible for powering the ship's systems and weapons.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="reactor")]
+		public RegisterReturnDataShipReactor Reactor { get; set; }
+		
+		/// <summary>
+		/// The public registration information of the ship
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="registration")]
+		public RegisterReturnDataShipRegistration Registration { get; set; }
+		
+		/// <summary>
+		/// The globally unique identifier of the ship in the following format: `[AGENT_SYMBOL]_[HEX_ID]`
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+	}
+	
+	public class RegisterReturnDataShipCargo
+	{
+		
+		/// <summary>
+		/// The max number of items that can be stored in the cargo hold.
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="capacity")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int Capacity { get; set; }
+		
+		/// <summary>
+		/// The items currently in the cargo hold.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="inventory")]
+		public RegisterReturnDataShipCargoInventory[] RegisterReturnDataShipCargoInventory { get; set; }
+		
+		/// <summary>
+		/// The number of items currently stored in the cargo hold.
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="units")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int Units { get; set; }
+	}
+	
+	public class RegisterReturnDataShipCargoInventory
+	{
+		
+		/// <summary>
+		/// The description of the cargo item type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// The name of the cargo item type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The unique identifier of the cargo item type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// The number of units of the cargo item.
+		/// Required
+		/// Minimum: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="units")]
+		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
+		public int Units { get; set; }
+	}
+	
+	public class RegisterReturnDataShipCrew
+	{
+		
+		/// <summary>
+		/// The maximum number of crew members the ship can support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="capacity")]
+		public int Capacity { get; set; }
+		
+		/// <summary>
+		/// The current number of crew members on the ship.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="current")]
+		public int Current { get; set; }
+		
+		/// <summary>
+		/// A rough measure of the crew's morale. A higher morale means the crew is happier and more productive. A lower morale means the ship is more prone to accidents.
+		/// Required
+		/// Minimum: 0
+		/// Maximum: 100
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="morale")]
+		[System.ComponentModel.DataAnnotations.Range(0, 100)]
+		public int Morale { get; set; }
+		
+		/// <summary>
+		/// The minimum number of crew members required to maintain the ship.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="required")]
+		public int Required { get; set; }
+		
+		/// <summary>
+		/// The rotation of crew shifts. A stricter shift improves the ship's performance. A more relaxed shift improves the crew's morale.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DefaultValue(RegisterReturnDataShipCrewRotation.STRICT)]
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="rotation")]
+		public RegisterReturnDataShipCrewRotation Rotation { get; set; } = RegisterReturnDataShipCrewRotation.STRICT;
+		
+		/// <summary>
+		/// The amount of credits per crew member paid per hour. Wages are paid when a ship docks at a civilized waypoint.
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="wages")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int Wages { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipCrewRotation
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		STRICT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RELAXED = 1,
+	}
+	
+	public class RegisterReturnDataShipEngine
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="condition")]
+		public Condition Condition { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requirements")]
+		public Requirements Requirements { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Minimum: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="speed")]
+		[System.ComponentModel.DataAnnotations.Range(1, System.Double.MaxValue)]
+		public double Speed { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public RegisterReturnDataShipEngineSymbol Symbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipEngineSymbol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ENGINE_IMPULSE_DRIVE_I = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ENGINE_ION_DRIVE_I = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ENGINE_ION_DRIVE_II = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ENGINE_HYPER_DRIVE_I = 3,
+	}
+	
+	public class RegisterReturnDataShipFrame
+	{
+		
+		/// <summary>
+		/// Condition is a range of 0 to 100 where 0 is completely worn out and 100 is brand new.
+		/// Minimum: 0
+		/// Maximum: 100
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="condition")]
+		[System.ComponentModel.DataAnnotations.Range(0, 100)]
+		public System.Nullable<System.Int32> Condition { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="fuelCapacity")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int FuelCapacity { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="moduleSlots")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int ModuleSlots { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="mountingPoints")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int MountingPoints { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The requirements for installation on a ship
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requirements")]
+		public RegisterReturnDataShipFrameRequirements Requirements { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public RegisterReturnDataShipFrameSymbol Symbol { get; set; }
+	}
+	
+	public class RegisterReturnDataShipFrameRequirements
+	{
+		
+		/// <summary>
+		/// The number of crew required for operation.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="crew")]
+		public System.Nullable<System.Int32> Crew { get; set; }
+		
+		/// <summary>
+		/// The amount of power required from the reactor.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="power")]
+		public System.Nullable<System.Int32> Power { get; set; }
+		
+		/// <summary>
+		/// The number of module slots required for installation.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="slots")]
+		public System.Nullable<System.Int32> Slots { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipFrameSymbol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_PROBE = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_DRONE = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_INTERCEPTOR = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_RACER = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_FIGHTER = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_FRIGATE = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_SHUTTLE = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_EXPLORER = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_MINER = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_LIGHT_FREIGHTER = 9,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_HEAVY_FREIGHTER = 10,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_TRANSPORT = 11,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_DESTROYER = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_CRUISER = 13,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FRAME_CARRIER = 14,
+	}
+	
+	public class RegisterReturnDataShipFuel
+	{
+		
+		/// <summary>
+		/// The maximum amount of fuel the ship's tanks can hold.
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="capacity")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int Capacity { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="consumed")]
+		public RegisterReturnDataShipFuelConsumed Consumed { get; set; }
+		
+		/// <summary>
+		/// The current amount of fuel in the ship's tanks.
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="current")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int Current { get; set; }
+	}
+	
+	public class RegisterReturnDataShipFuelConsumed
+	{
+		
+		/// <summary>
+		/// The amount of fuel consumed by the most recent transit or action.
+		/// Required
+		/// Minimum: 0
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="amount")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public int Amount { get; set; }
+		
+		/// <summary>
+		/// The time at which the fuel was consumed.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="timestamp")]
+		public System.DateTimeOffset Timestamp { get; set; }
+	}
+	
+	public class RegisterReturnDataShipModules
+	{
+		
+		/// <summary>
+		/// Minimum: 0
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="capacity")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public System.Nullable<System.Int32> Capacity { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Minimum: 0
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="range")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public System.Nullable<System.Int32> Range { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requirements")]
+		public Requirements Requirements { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public RegisterReturnDataShipModulesSymbol Symbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipModulesSymbol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_MINERAL_PROCESSOR_I = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_CARGO_HOLD_I = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_CREW_QUARTERS_I = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_ENVOY_QUARTERS_I = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_PASSENGER_CABIN_I = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_MICRO_REFINERY_I = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_ORE_REFINERY_I = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_FUEL_REFINERY_I = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_SCIENCE_LAB_I = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_JUMP_DRIVE_I = 9,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_JUMP_DRIVE_II = 10,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_JUMP_DRIVE_III = 11,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_WARP_DRIVE_I = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_WARP_DRIVE_II = 13,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_WARP_DRIVE_III = 14,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_SHIELD_GENERATOR_I = 15,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MODULE_SHIELD_GENERATOR_II = 16,
+	}
+	
+	public class RegisterReturnDataShipMounts
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="deposits")]
+		public string[] Deposits { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requirements")]
+		public Requirements Requirements { get; set; }
+		
+		/// <summary>
+		/// Minimum: 0
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="strength")]
+		[System.ComponentModel.DataAnnotations.Range(0, System.Int32.MaxValue)]
+		public System.Nullable<System.Int32> Strength { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public RegisterReturnDataShipMountsSymbol Symbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipMountsSymbol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_GAS_SIPHON_I = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_GAS_SIPHON_II = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_GAS_SIPHON_III = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_SURVEYOR_I = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_SURVEYOR_II = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_SURVEYOR_III = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_SENSOR_ARRAY_I = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_SENSOR_ARRAY_II = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_SENSOR_ARRAY_III = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_MINING_LASER_I = 9,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_MINING_LASER_II = 10,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_MINING_LASER_III = 11,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_LASER_CANNON_I = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_MISSILE_LAUNCHER_I = 13,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOUNT_TURRET_I = 14,
+	}
+	
+	public class RegisterReturnDataShipNav
+	{
+		
+		/// <summary>
+		/// The ship's set speed when traveling between waypoints or systems.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DefaultValue(RegisterReturnDataShipNavFlightMode.CRUISE)]
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="flightMode")]
+		public RegisterReturnDataShipNavFlightMode FlightMode { get; set; } = RegisterReturnDataShipNavFlightMode.CRUISE;
+		
+		/// <summary>
+		/// The routing information for the ship's most recent transit or current location.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="route")]
+		public RegisterReturnDataShipNavRoute Route { get; set; }
+		
+		/// <summary>
+		/// The current status of the ship
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public RegisterReturnDataShipNavStatus Status { get; set; }
+		
+		/// <summary>
+		/// The system symbol of the ship's current location.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="systemSymbol")]
+		public string SystemSymbol { get; set; }
+		
+		/// <summary>
+		/// The waypoint symbol of the ship's current location, or if the ship is in-transit, the waypoint symbol of the ship's destination.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="waypointSymbol")]
+		public string WaypointSymbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipNavFlightMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DRIFT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		STEALTH = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CRUISE = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		BURN = 3,
+	}
+	
+	public class RegisterReturnDataShipNavRoute
+	{
+		
+		/// <summary>
+		/// The date time of the ship's arrival. If the ship is in-transit, this is the expected time of arrival.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="arrival")]
+		public System.DateTimeOffset Arrival { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="departure")]
+		public Destination Departure { get; set; }
+		
+		/// <summary>
+		/// The date time of the ship's departure.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="departureTime")]
+		public System.DateTimeOffset DepartureTime { get; set; }
+		
+		/// <summary>
+		/// The destination or departure of a ships nav route.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="destination")]
+		public RegisterReturnDataShipNavRouteDestination Destination { get; set; }
+	}
+	
+	public class RegisterReturnDataShipNavRouteDestination
+	{
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Symbol { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="systemSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string SystemSymbol { get; set; }
+		
+		/// <summary>
+		/// The type of waypoint.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public RegisterReturnDataShipNavRouteDestinationType Type { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="x")]
+		public int X { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="y")]
+		public int Y { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipNavRouteDestinationType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PLANET = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GAS_GIANT = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		MOON = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ORBITAL_STATION = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		JUMP_GATE = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ASTEROID_FIELD = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		NEBULA = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DEBRIS_FIELD = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		GRAVITY_WELL = 8,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipNavStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		IN_TRANSIT = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		IN_ORBIT = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		DOCKED = 2,
+	}
+	
+	public class RegisterReturnDataShipReactor
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="condition")]
+		public Condition Condition { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Minimum: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="powerOutput")]
+		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
+		public int PowerOutput { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requirements")]
+		public Requirements Requirements { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="symbol")]
+		public RegisterReturnDataShipReactorSymbol Symbol { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipReactorSymbol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REACTOR_SOLAR_I = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REACTOR_FUSION_I = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REACTOR_FISSION_I = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REACTOR_CHEMICAL_I = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REACTOR_ANTIMATTER_I = 4,
+	}
+	
+	public class RegisterReturnDataShipRegistration
+	{
+		
+		/// <summary>
+		/// The symbol of the faction the ship is registered with
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="factionSymbol")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string FactionSymbol { get; set; }
+		
+		/// <summary>
+		/// The agent's registered name of the ship
+		/// Required
+		/// Min length: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		[System.ComponentModel.DataAnnotations.MinLength(1)]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The registered role of the ship
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="role")]
+		public RegisterReturnDataShipRegistrationRole Role { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum RegisterReturnDataShipRegistrationRole
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		FABRICATOR = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HARVESTER = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		HAULER = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		INTERCEPTOR = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXCAVATOR = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		TRANSPORT = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REPAIR = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SURVEYOR = 7,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		COMMAND = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		CARRIER = 9,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		PATROL = 10,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SATELLITE = 11,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		EXPLORER = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		REFINERY = 13,
 	}
 	
 	public class Get_systemsReturn

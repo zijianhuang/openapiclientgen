@@ -933,7 +933,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public CalendarEventResource Attributes { get; set; }
+		public Attributes Attributes { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -947,7 +947,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public CalendarEventResource Type { get; set; }
+		public CalendarEventResourceType Type { get; set; }
 	}
 	
 	public class CreateCalendarEventRequestDataRelationships
@@ -965,7 +965,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public CalendarEventResource Data { get; set; }
+		public Data Data { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -999,7 +999,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public CalendarEventResponseResource Attributes { get; set; }
+		public Attributes Attributes { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1013,7 +1013,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public CalendarEventResponseResource Type { get; set; }
+		public CalendarEventResponseResourceType Type { get; set; }
 	}
 	
 	public class CreateCalendarEventResponseRequestDataRelationships
@@ -1034,7 +1034,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public CalendarEventResponseResource Data { get; set; }
+		public Data Data { get; set; }
 	}
 	
 	public class CreateCalendarEventResponseRequestDataRelationshipsUser
@@ -1045,7 +1045,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public CalendarEventResponseResource Data { get; set; }
+		public Data Data { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -4736,14 +4736,14 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public CalendarEventResource Attributes { get; set; }
+		public Attributes Attributes { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="id")]
-		public CalendarEventResource Id { get; set; }
+		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="relationships")]
 		public UpdateCalendarEventRequestDataRelationships Relationships { get; set; }
@@ -4753,7 +4753,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public CalendarEventResource Type { get; set; }
+		public CalendarEventResourceType Type { get; set; }
 	}
 	
 	public class UpdateCalendarEventRequestDataRelationships
@@ -4767,7 +4767,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public CalendarEventResource Data { get; set; }
+		public Data Data { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -5546,6 +5546,7 @@ namespace MyNS
 		/// CreateToken oauth/token
 		/// </summary>
 		/// <param name="include">List of related resources to include in the response</param>
+		/// <returns>Created</returns>
 		public async Task CreateTokenAsync(CreateTokenInclude include, CreateTokenRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "oauth/token?include=" + include;

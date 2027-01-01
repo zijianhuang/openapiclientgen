@@ -579,6 +579,7 @@ namespace MyNS
 		/// Price_TablesPutByPriceTableId pricing/pipeline/catalog/{priceTableId}
 		/// </summary>
 		/// <param name="priceTableId">Price Table Name.</param>
+		/// <returns>Created</returns>
 		public async Task Price_TablesPutByPriceTableIdAsync(string priceTableId, Price_TablesPutByPriceTableIdPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "pricing/pipeline/catalog/"+ (priceTableId==null? "" : System.Uri.EscapeDataString(priceTableId));

@@ -1833,6 +1833,7 @@ namespace MyNS
 		/// Create a new category
 		/// CreateCategories organizations/{organizationUuid}/categories/v2
 		/// </summary>
+		/// <returns>Category created</returns>
 		public async Task CreateCategoriesAsync(string organizationUuid, CreateCategoriesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationUuid==null? "" : System.Uri.EscapeDataString(organizationUuid))+"/categories/v2";
@@ -1937,6 +1938,7 @@ namespace MyNS
 		/// Creates a single discount entity. The location of the newly created discount will be available in the successful response as a HttpHeaders.LOCATION header
 		/// CreateDiscount organizations/{organizationUuid}/discounts
 		/// </summary>
+		/// <returns>Discount created</returns>
 		public async Task CreateDiscountAsync(string organizationUuid, DiscountRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationUuid==null? "" : System.Uri.EscapeDataString(organizationUuid))+"/discounts";
@@ -2248,7 +2250,8 @@ namespace MyNS
 		/// Create a new product
 		/// CreateProduct organizations/{organizationUuid}/products
 		/// </summary>
-		public async Task CreateProductAsync(string organizationUuid, bool returnEntity, ProductCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Product created. It will include the Product in the response only if 'returnEntity' is true</returns>
+		public async Task<ProductResponse> CreateProductAsync(string organizationUuid, bool returnEntity, ProductCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationUuid==null? "" : System.Uri.EscapeDataString(organizationUuid))+"/products&returnEntity="+returnEntity;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2263,6 +2266,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProductResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2492,7 +2497,8 @@ namespace MyNS
 		/// Create new tax rates
 		/// CreateTaxRates v1/taxes
 		/// </summary>
-		public async Task CreateTaxRatesAsync(TaxRatesCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Tax rates created</returns>
+		public async Task<TaxRatesResponse> CreateTaxRatesAsync(TaxRatesCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/taxes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2507,6 +2513,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TaxRatesResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

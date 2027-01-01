@@ -585,6 +585,7 @@ namespace MyNS
 		/// CreateFundsConfirmationConsents funds-confirmation-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
+		/// <returns>Funds Confirmation Consent Created</returns>
 		public async Task CreateFundsConfirmationConsentsAsync(OBFundsConfirmationConsent1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "funds-confirmation-consents";
@@ -663,6 +664,7 @@ namespace MyNS
 		/// CreateFundsConfirmations funds-confirmations
 		/// </summary>
 		/// <param name="requestBody">Default</param>
+		/// <returns>Funds Confirmation Created</returns>
 		public async Task CreateFundsConfirmationsAsync(OBFundsConfirmation1 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "funds-confirmations";

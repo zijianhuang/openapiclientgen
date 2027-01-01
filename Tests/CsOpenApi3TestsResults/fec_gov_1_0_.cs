@@ -15357,7 +15357,7 @@ namespace MyNS
 		/// <param name="primary_category_id">
 		///Audit category ID (table PK)
 		///</param>
-		public async Task Audit_caseGetByMax_election_cycleAndQAndSub_category_idAndCycleAndSort_null_onlyAndAudit_case_idAndSort_hide_nullAndCandidate_idAndQqAndPer_pageAndSortAndMin_election_cycleAndAudit_idAndCommittee_designationAndApi_keyAndCommittee_typeAndSort_nulls_lastAndPageAndCommittee_idAndPrimary_category_idAsync(
+		public async Task<AuditCasePage> Audit_caseGetByMax_election_cycleAndQAndSub_category_idAndCycleAndSort_null_onlyAndAudit_case_idAndSort_hide_nullAndCandidate_idAndQqAndPer_pageAndSortAndMin_election_cycleAndAudit_idAndCommittee_designationAndApi_keyAndCommittee_typeAndSort_nulls_lastAndPageAndCommittee_idAndPrimary_category_idAsync(
 					int max_election_cycle, 
 					string[] q, 
 					string sub_category_id, 
@@ -15391,6 +15391,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AuditCasePage>(jsonReader);
 			}
 			finally
 			{
@@ -15433,7 +15437,7 @@ namespace MyNS
 		///    - Loans
 		///    - Referred Findings Not Listed
 		///</param>
-		public async Task Audit_categoryGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndPrimary_category_idAndSortAndPrimary_category_nameAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] primary_category_id, string sort, string[] primary_category_name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AuditCategoryPage> Audit_categoryGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndPrimary_category_idAndSortAndPrimary_category_nameAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] primary_category_id, string sort, string[] primary_category_name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "audit-category/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", primary_category_id.Select(z => $"primary_category_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&"+string.Join("&", primary_category_name.Select(z => $"primary_category_name={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15446,6 +15450,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AuditCategoryPage>(jsonReader);
 			}
 			finally
 			{
@@ -15488,7 +15496,7 @@ namespace MyNS
 		///    - Loans
 		///    - Referred Findings Not Listed
 		///</param>
-		public async Task Audit_primary_categoryGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndPrimary_category_idAndSortAndPrimary_category_nameAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] primary_category_id, string sort, string[] primary_category_name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AuditPrimaryCategoryPage> Audit_primary_categoryGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndPrimary_category_idAndSortAndPrimary_category_nameAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] primary_category_id, string sort, string[] primary_category_name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "audit-primary-category/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", primary_category_id.Select(z => $"primary_category_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&"+string.Join("&", primary_category_name.Select(z => $"primary_category_name={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15501,6 +15509,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AuditPrimaryCategoryPage>(jsonReader);
 			}
 			finally
 			{
@@ -15548,7 +15560,7 @@ namespace MyNS
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
 		/// <param name="event_id">An unique ID for an event. Useful for downloading a single event to your calendar. This ID is not a permanent, persistent ID.</param>
-		public async Task Calendar_datesGetByCalendar_category_idAndApi_keyAndDescriptionAndSort_nulls_lastAndSort_null_onlyAndPageAndMax_end_dateAndSummaryAndMin_end_dateAndSort_hide_nullAndMin_start_dateAndMax_start_dateAndPer_pageAndSortAndEvent_idAsync(
+		public async Task<CalendarDatePage> Calendar_datesGetByCalendar_category_idAndApi_keyAndDescriptionAndSort_nulls_lastAndSort_null_onlyAndPageAndMax_end_dateAndSummaryAndMin_end_dateAndSort_hide_nullAndMin_start_dateAndMax_start_dateAndPer_pageAndSortAndEvent_idAsync(
 					int[] calendar_category_id, 
 					string api_key, 
 					string[] description, 
@@ -15577,6 +15589,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CalendarDatePage>(jsonReader);
 			}
 			finally
 			{
@@ -15634,7 +15650,7 @@ namespace MyNS
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
 		/// <param name="event_id">An unique ID for an event. Useful for downloading a single event to your calendar. This ID is not a permanent, persistent ID.</param>
-		public async Task Calendar_datesExportGetByCalendar_category_idAndApi_keyAndDescriptionAndSort_nulls_lastAndSort_null_onlyAndPageAndMax_end_dateAndSummaryAndMin_end_dateAndSort_hide_nullAndMin_start_dateAndPer_pageAndMax_start_dateAndRendererAndSortAndEvent_idAsync(
+		public async Task<CalendarDatePage> Calendar_datesExportGetByCalendar_category_idAndApi_keyAndDescriptionAndSort_nulls_lastAndSort_null_onlyAndPageAndMax_end_dateAndSummaryAndMin_end_dateAndSort_hide_nullAndMin_start_dateAndPer_pageAndMax_start_dateAndRendererAndSortAndEvent_idAsync(
 					int[] calendar_category_id, 
 					string api_key, 
 					string[] description, 
@@ -15664,6 +15680,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CalendarDatePage>(jsonReader);
 			}
 			finally
 			{
@@ -15723,7 +15743,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idGetByIncumbent_challengeAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndPageAndStateAndYearAsync(
+		public async Task<CandidateDetailPage> Candidate_candidate_idGetByIncumbent_challengeAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndPageAndStateAndYearAsync(
 					string[] incumbent_challenge, 
 					int[] cycle, 
 					bool sort_null_only, 
@@ -15757,6 +15777,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateDetailPage>(jsonReader);
 			}
 			finally
 			{
@@ -15840,7 +15864,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idCommitteesGetByApi_keyAndCommittee_typeAndCycleAndSort_null_onlyAndPageAndYearAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndFiling_frequencyAndOrganization_typeAndDesignationAndSortAsync(string api_key, string[] committee_type, int[] cycle, bool sort_null_only, int page, int[] year, bool sort_nulls_last, bool sort_hide_null, int per_page, string[] filing_frequency, string[] organization_type, string[] designation, string sort, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeDetailPage> Candidate_candidate_idCommitteesGetByApi_keyAndCommittee_typeAndCycleAndSort_null_onlyAndPageAndYearAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndFiling_frequencyAndOrganization_typeAndDesignationAndSortAsync(string api_key, string[] committee_type, int[] cycle, bool sort_null_only, int page, int[] year, bool sort_nulls_last, bool sort_hide_null, int per_page, string[] filing_frequency, string[] organization_type, string[] designation, string sort, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidate/"+ (candidate_id==null? "" : System.Uri.EscapeDataString(candidate_id))+"/committees/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", committee_type.Select(z => $"committee_type={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", year.Select(z => $"year={z}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", filing_frequency.Select(z => $"filing_frequency={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", organization_type.Select(z => $"organization_type={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", designation.Select(z => $"designation={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15853,6 +15877,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeDetailPage>(jsonReader);
 			}
 			finally
 			{
@@ -15896,7 +15924,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idCommitteesHistoryGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeHistoryProfilePage> Candidate_candidate_idCommitteesHistoryGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidate/"+ (candidate_id==null? "" : System.Uri.EscapeDataString(candidate_id))+"/committees/history/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", designation.Select(z => $"designation={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15909,6 +15937,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeHistoryProfilePage>(jsonReader);
 			}
 			finally
 			{
@@ -15957,7 +15989,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idCommitteesHistory_cycleGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, int cycle, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeHistoryProfilePage> Candidate_candidate_idCommitteesHistory_cycleGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, int cycle, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidate/"+ (candidate_id==null? "" : System.Uri.EscapeDataString(candidate_id))+"/committees/history/"+cycle+"/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", designation.Select(z => $"designation={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15970,6 +16002,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeHistoryProfilePage>(jsonReader);
 			}
 			finally
 			{
@@ -16189,7 +16225,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idFilingsGetByIs_amendedAndMin_receipt_dateAndForm_categoryAndRequest_typeAndPrimary_general_indicatorAndCycleAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndOfficeAndSortAndQ_filerAndDistrictAndApi_keyAndFiler_typeAndMost_recentAndReport_typeAndCommittee_typeAndPartyAndForm_typeAndSort_nulls_lastAndPageAndStateAndReport_yearAndAmendment_indicatorAndDocument_typeAndBeginning_image_numberAsync(
+		public async Task<FilingsPage> Candidate_candidate_idFilingsGetByIs_amendedAndMin_receipt_dateAndForm_categoryAndRequest_typeAndPrimary_general_indicatorAndCycleAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndOfficeAndSortAndQ_filerAndDistrictAndApi_keyAndFiler_typeAndMost_recentAndReport_typeAndCommittee_typeAndPartyAndForm_typeAndSort_nulls_lastAndPageAndStateAndReport_yearAndAmendment_indicatorAndDocument_typeAndBeginning_image_numberAsync(
 					bool is_amended, 
 					System.DateOnly min_receipt_date, 
 					string[] form_category, 
@@ -16233,6 +16269,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<FilingsPage>(jsonReader);
 			}
 			finally
 			{
@@ -16273,7 +16313,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idHistoryGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CandidateHistoryPage> Candidate_candidate_idHistoryGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidate/"+ (candidate_id==null? "" : System.Uri.EscapeDataString(candidate_id))+"/history/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&election_full="+election_full+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16286,6 +16326,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateHistoryPage>(jsonReader);
 			}
 			finally
 			{
@@ -16335,7 +16379,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idHistory_cycleGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, int cycle, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CandidateHistoryPage> Candidate_candidate_idHistory_cycleGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, int cycle, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidate/"+ (candidate_id==null? "" : System.Uri.EscapeDataString(candidate_id))+"/history/"+cycle+"/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&election_full="+election_full+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16348,6 +16392,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateHistoryPage>(jsonReader);
 			}
 			finally
 			{
@@ -16396,7 +16444,7 @@ namespace MyNS
 		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
 		///The rest is sequence.
 		///</param>
-		public async Task Candidate_candidate_idTotalsGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string sort, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeTotalsPage> Candidate_candidate_idTotalsGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string sort, string candidate_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidate/"+ (candidate_id==null? "" : System.Uri.EscapeDataString(candidate_id))+"/totals/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16409,6 +16457,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeTotalsPage>(jsonReader);
 			}
 			finally
 			{
@@ -16480,7 +16532,7 @@ namespace MyNS
 		/// <param name="page">For paginating through results, starting at page 1</param>
 		/// <param name="state">US state or territory where a candidate runs for office</param>
 		/// <param name="year">Retrieve records pertaining to a particular election year. The list of election years is based on a candidate filing a statement of candidacy (F2) for that year.</param>
-		public async Task CandidatesGetByIncumbent_challengeAndMin_first_file_dateAndQAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndCandidate_idAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndMax_first_file_dateAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndIs_active_candidateAndPageAndStateAndYearAsync(
+		public async Task<CandidatePage> CandidatesGetByIncumbent_challengeAndMin_first_file_dateAndQAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndCandidate_idAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndMax_first_file_dateAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndIs_active_candidateAndPageAndStateAndYearAsync(
 					string[] incumbent_challenge, 
 					System.DateOnly min_first_file_date, 
 					string[] q, 
@@ -16518,6 +16570,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -16592,7 +16648,7 @@ namespace MyNS
 		/// <param name="page">For paginating through results, starting at page 1</param>
 		/// <param name="state">US state or territory where a candidate runs for office</param>
 		/// <param name="year">Retrieve records pertaining to a particular election year. The list of election years is based on a candidate filing a statement of candidacy (F2) for that year.</param>
-		public async Task CandidatesSearchGetByIncumbent_challengeAndMin_first_file_dateAndQAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndCandidate_idAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndMax_first_file_dateAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndIs_active_candidateAndPageAndStateAndYearAsync(
+		public async Task<CandidatePage> CandidatesSearchGetByIncumbent_challengeAndMin_first_file_dateAndQAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndCandidate_idAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndMax_first_file_dateAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndIs_active_candidateAndPageAndStateAndYearAsync(
 					string[] incumbent_challenge, 
 					System.DateOnly min_first_file_date, 
 					string[] q, 
@@ -16630,6 +16686,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -16694,7 +16754,7 @@ namespace MyNS
 		/// <param name="state">State of candidate</param>
 		/// <param name="min_cash_on_hand_end_period">Minimum cash on hand</param>
 		/// <param name="min_receipts">Minimum aggregated receipts</param>
-		public async Task CandidatesTotalsGetByMax_disbursementsAndQAndCycleAndSort_null_onlyAndMax_cash_on_hand_end_periodAndMax_debts_owed_by_committeeAndMin_disbursementsAndFederal_funds_flagAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndOfficeAndSortAndDistrictAndApi_keyAndElection_fullAndMin_debts_owed_by_committeeAndMax_receiptsAndHas_raised_fundsAndPartyAndSort_nulls_lastAndIs_active_candidateAndPageAndStateAndMin_cash_on_hand_end_periodAndMin_receiptsAsync(
+		public async Task<CandidateHistoryTotalPage> CandidatesTotalsGetByMax_disbursementsAndQAndCycleAndSort_null_onlyAndMax_cash_on_hand_end_periodAndMax_debts_owed_by_committeeAndMin_disbursementsAndFederal_funds_flagAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndOfficeAndSortAndDistrictAndApi_keyAndElection_fullAndMin_debts_owed_by_committeeAndMax_receiptsAndHas_raised_fundsAndPartyAndSort_nulls_lastAndIs_active_candidateAndPageAndStateAndMin_cash_on_hand_end_periodAndMin_receiptsAsync(
 					string max_disbursements, 
 					string[] q, 
 					int[] cycle, 
@@ -16735,6 +16795,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateHistoryTotalPage>(jsonReader);
 			}
 			finally
 			{
@@ -16794,7 +16858,7 @@ namespace MyNS
 		///        - office-state-district grouped by election year, by office, by state, by district
 		///        - office-party grouped by election year, by office, by party
 		///</param>
-		public async Task CandidatesTotalsAggregatesGetByMax_election_cycleAndSort_null_onlyAndSort_hide_nullAndPer_pageAndElection_yearAndOfficeAndSortAndMin_election_cycleAndDistrictAndApi_keyAndElection_fullAndPartyAndIs_active_candidateAndPageAndStateAndSort_nulls_lastAndAggregate_byAsync(
+		public async Task<CandidateTotalAggregatePage> CandidatesTotalsAggregatesGetByMax_election_cycleAndSort_null_onlyAndSort_hide_nullAndPer_pageAndElection_yearAndOfficeAndSortAndMin_election_cycleAndDistrictAndApi_keyAndElection_fullAndPartyAndIs_active_candidateAndPageAndStateAndSort_nulls_lastAndAggregate_byAsync(
 					int max_election_cycle, 
 					bool sort_null_only, 
 					bool sort_hide_null, 
@@ -16825,6 +16889,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateTotalAggregatePage>(jsonReader);
 			}
 			finally
 			{
@@ -16873,7 +16941,7 @@ namespace MyNS
 		///two-year blocks. The cycle begins with an odd year and is named for its
 		///ending, even year.
 		///</param>
-		public async Task CandidatesTotalsBy_officeGetByApi_keyAndMax_election_cycleAndElection_fullAndIs_active_candidateAndPageAndSort_null_onlyAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortAndMin_election_cycleAsync(string api_key, int max_election_cycle, bool election_full, bool is_active_candidate, int page, bool sort_null_only, bool sort_nulls_last, int[] election_year, bool sort_hide_null, int per_page, CandidatesTotalsBy_officeGetByApi_keyAndMax_election_cycleAndElection_fullAndIs_active_candidateAndPageAndSort_null_onlyAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortAndMin_election_cycleOffice office, string sort, int min_election_cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TotalByOfficePage> CandidatesTotalsBy_officeGetByApi_keyAndMax_election_cycleAndElection_fullAndIs_active_candidateAndPageAndSort_null_onlyAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortAndMin_election_cycleAsync(string api_key, int max_election_cycle, bool election_full, bool is_active_candidate, int page, bool sort_null_only, bool sort_nulls_last, int[] election_year, bool sort_hide_null, int per_page, CandidatesTotalsBy_officeGetByApi_keyAndMax_election_cycleAndElection_fullAndIs_active_candidateAndPageAndSort_null_onlyAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortAndMin_election_cycleOffice office, string sort, int min_election_cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidates/totals/by_office/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&max_election_cycle="+max_election_cycle+"&election_full="+election_full+"&is_active_candidate="+is_active_candidate+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_nulls_last="+sort_nulls_last+"&"+string.Join("&", election_year.Select(z => $"election_year={z}"))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&office=" + office+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&min_election_cycle="+min_election_cycle;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16886,6 +16954,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<TotalByOfficePage>(jsonReader);
 			}
 			finally
 			{
@@ -16920,7 +16992,7 @@ namespace MyNS
 		/// <param name="office">Federal office candidate runs for: H, S or P</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task CandidatesTotalsBy_officeBy_partyGetByApi_keyAndElection_fullAndSort_null_onlyAndPageAndIs_active_candidateAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortAsync(string api_key, bool election_full, bool sort_null_only, int page, bool is_active_candidate, bool sort_nulls_last, int[] election_year, bool sort_hide_null, int per_page, CandidatesTotalsBy_officeBy_partyGetByApi_keyAndElection_fullAndSort_null_onlyAndPageAndIs_active_candidateAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TotalByOfficeByPartyPage> CandidatesTotalsBy_officeBy_partyGetByApi_keyAndElection_fullAndSort_null_onlyAndPageAndIs_active_candidateAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortAsync(string api_key, bool election_full, bool sort_null_only, int page, bool is_active_candidate, bool sort_nulls_last, int[] election_year, bool sort_hide_null, int per_page, CandidatesTotalsBy_officeBy_partyGetByApi_keyAndElection_fullAndSort_null_onlyAndPageAndIs_active_candidateAndSort_nulls_lastAndElection_yearAndSort_hide_nullAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "candidates/totals/by_office/by_party/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&sort_null_only="+sort_null_only+"&page="+page+"&is_active_candidate="+is_active_candidate+"&sort_nulls_last="+sort_nulls_last+"&"+string.Join("&", election_year.Select(z => $"election_year={z}"))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&office=" + office+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16933,6 +17005,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<TotalByOfficeByPartyPage>(jsonReader);
 			}
 			finally
 			{
@@ -17009,7 +17085,7 @@ namespace MyNS
 		/// <param name="committee_id">
 		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
 		///</param>
-		public async Task Committee_committee_idGetByApi_keyAndCommittee_typeAndCycleAndSort_null_onlyAndPageAndYearAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndFiling_frequencyAndOrganization_typeAndDesignationAndSortAsync(string api_key, string[] committee_type, int[] cycle, bool sort_null_only, int page, int[] year, bool sort_nulls_last, bool sort_hide_null, int per_page, string[] filing_frequency, string[] organization_type, string[] designation, string sort, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeDetailPage> Committee_committee_idGetByApi_keyAndCommittee_typeAndCycleAndSort_null_onlyAndPageAndYearAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndFiling_frequencyAndOrganization_typeAndDesignationAndSortAsync(string api_key, string[] committee_type, int[] cycle, bool sort_null_only, int page, int[] year, bool sort_nulls_last, bool sort_hide_null, int per_page, string[] filing_frequency, string[] organization_type, string[] designation, string sort, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "committee/"+ (committee_id==null? "" : System.Uri.EscapeDataString(committee_id))+"/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", committee_type.Select(z => $"committee_type={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", year.Select(z => $"year={z}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", filing_frequency.Select(z => $"filing_frequency={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", organization_type.Select(z => $"organization_type={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", designation.Select(z => $"designation={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17022,6 +17098,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeDetailPage>(jsonReader);
 			}
 			finally
 			{
@@ -17074,7 +17154,7 @@ namespace MyNS
 		/// <param name="committee_id">
 		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
 		///</param>
-		public async Task Committee_committee_idCandidatesGetByIncumbent_challengeAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndPageAndStateAndYearAsync(
+		public async Task<CandidateDetailPage> Committee_committee_idCandidatesGetByIncumbent_challengeAndCycleAndSort_null_onlyAndFederal_funds_flagAndSort_hide_nullAndNameAndPer_pageAndElection_yearAndOfficeAndSortAndCandidate_statusAndDistrictAndApi_keyAndHas_raised_fundsAndPartyAndSort_nulls_lastAndPageAndStateAndYearAsync(
 					string[] incumbent_challenge, 
 					int[] cycle, 
 					bool sort_null_only, 
@@ -17108,6 +17188,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateDetailPage>(jsonReader);
 			}
 			finally
 			{
@@ -17141,7 +17225,7 @@ namespace MyNS
 		/// <param name="committee_id">
 		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
 		///</param>
-		public async Task Committee_committee_idCandidatesHistoryGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CandidateHistoryPage> Committee_committee_idCandidatesHistoryGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "committee/"+ (committee_id==null? "" : System.Uri.EscapeDataString(committee_id))+"/candidates/history/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&election_full="+election_full+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17154,6 +17238,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateHistoryPage>(jsonReader);
 			}
 			finally
 			{
@@ -17196,7 +17284,7 @@ namespace MyNS
 		///the entire four years of a presidential term or six years of a senatorial term,
 		///you will need the `election_full` flag.
 		///</param>
-		public async Task Committee_committee_idCandidatesHistory_cycleGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string committee_id, int cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CandidateHistoryPage> Committee_committee_idCandidatesHistory_cycleGetByPageAndApi_keyAndSort_hide_nullAndElection_fullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, bool election_full, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string committee_id, int cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "committee/"+ (committee_id==null? "" : System.Uri.EscapeDataString(committee_id))+"/candidates/history/"+cycle+"/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&election_full="+election_full+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17209,6 +17297,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateHistoryPage>(jsonReader);
 			}
 			finally
 			{
@@ -17421,7 +17513,7 @@ namespace MyNS
 		/// <param name="committee_id">
 		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
 		///</param>
-		public async Task Committee_committee_idFilingsGetByIs_amendedAndMin_receipt_dateAndForm_categoryAndRequest_typeAndPrimary_general_indicatorAndCycleAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndOfficeAndSortAndQ_filerAndDistrictAndApi_keyAndFiler_typeAndMost_recentAndReport_typeAndCommittee_typeAndPartyAndForm_typeAndSort_nulls_lastAndPageAndStateAndReport_yearAndAmendment_indicatorAndDocument_typeAndBeginning_image_numberAsync(
+		public async Task<FilingsPage> Committee_committee_idFilingsGetByIs_amendedAndMin_receipt_dateAndForm_categoryAndRequest_typeAndPrimary_general_indicatorAndCycleAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndOfficeAndSortAndQ_filerAndDistrictAndApi_keyAndFiler_typeAndMost_recentAndReport_typeAndCommittee_typeAndPartyAndForm_typeAndSort_nulls_lastAndPageAndStateAndReport_yearAndAmendment_indicatorAndDocument_typeAndBeginning_image_numberAsync(
 					bool is_amended, 
 					System.DateOnly min_receipt_date, 
 					string[] form_category, 
@@ -17465,6 +17557,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<FilingsPage>(jsonReader);
 			}
 			finally
 			{
@@ -17501,7 +17597,7 @@ namespace MyNS
 		/// <param name="committee_id">
 		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
 		///</param>
-		public async Task Committee_committee_idHistoryGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeHistoryProfilePage> Committee_committee_idHistoryGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "committee/"+ (committee_id==null? "" : System.Uri.EscapeDataString(committee_id))+"/history/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", designation.Select(z => $"designation={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17514,6 +17610,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeHistoryProfilePage>(jsonReader);
 			}
 			finally
 			{
@@ -17555,7 +17655,7 @@ namespace MyNS
 		///date but before expiration date in Form 1s) The cycle begins with
 		///an odd year and is named for its ending, even year.
 		///</param>
-		public async Task Committee_committee_idHistory_cycleGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, string committee_id, int cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeHistoryProfilePage> Committee_committee_idHistory_cycleGetByApi_keyAndElection_fullAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndDesignationAndSortAsync(string api_key, bool election_full, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, string[] designation, string sort, string committee_id, int cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "committee/"+ (committee_id==null? "" : System.Uri.EscapeDataString(committee_id))+"/history/"+cycle+"/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", designation.Select(z => $"designation={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17568,6 +17668,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeHistoryProfilePage>(jsonReader);
 			}
 			finally
 			{
@@ -17735,7 +17839,7 @@ namespace MyNS
 		/// <param name="committee_id">
 		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
 		///</param>
-		public async Task Committee_committee_idReportsGetByMin_party_coordinated_expendituresAndIs_amendedAndMax_party_coordinated_expendituresAndMax_cash_on_hand_end_period_amountAndMax_disbursements_amountAndMax_debts_owed_expendituresAndMin_receipts_amountAndCycleAndSort_null_onlyAndMin_debts_owed_amountAndSort_hide_nullAndCandidate_idAndMin_independent_expendituresAndPer_pageAndSortAndApi_keyAndMax_receipts_amountAndReport_typeAndMax_total_contributionsAndSort_nulls_lastAndPageAndYearAndMax_independent_expendituresAndTypeAndMin_cash_on_hand_end_period_amountAndMin_disbursements_amountAndMin_total_contributionsAndBeginning_image_numberAsync(
+		public async Task<CommitteeReportsPage> Committee_committee_idReportsGetByMin_party_coordinated_expendituresAndIs_amendedAndMax_party_coordinated_expendituresAndMax_cash_on_hand_end_period_amountAndMax_disbursements_amountAndMax_debts_owed_expendituresAndMin_receipts_amountAndCycleAndSort_null_onlyAndMin_debts_owed_amountAndSort_hide_nullAndCandidate_idAndMin_independent_expendituresAndPer_pageAndSortAndApi_keyAndMax_receipts_amountAndReport_typeAndMax_total_contributionsAndSort_nulls_lastAndPageAndYearAndMax_independent_expendituresAndTypeAndMin_cash_on_hand_end_period_amountAndMin_disbursements_amountAndMin_total_contributionsAndBeginning_image_numberAsync(
 					string min_party_coordinated_expenditures, 
 					bool is_amended, 
 					string max_party_coordinated_expenditures, 
@@ -17778,6 +17882,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeReportsPage>(jsonReader);
 			}
 			finally
 			{
@@ -17817,7 +17925,7 @@ namespace MyNS
 		/// <param name="committee_id">
 		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
 		///</param>
-		public async Task Committee_committee_idTotalsGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_nulls_lastAndSortAndCycleAndSort_null_onlyAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_nulls_last, string sort, int[] cycle, bool sort_null_only, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeTotalsPage> Committee_committee_idTotalsGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_nulls_lastAndSortAndCycleAndSort_null_onlyAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_nulls_last, string sort, int[] cycle, bool sort_null_only, string committee_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "committee/"+ (committee_id==null? "" : System.Uri.EscapeDataString(committee_id))+"/totals/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort_nulls_last="+sort_nulls_last+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17830,6 +17938,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeTotalsPage>(jsonReader);
 			}
 			finally
 			{
@@ -17930,7 +18042,7 @@ namespace MyNS
 		///        - V cooperative
 		///        - W corporation without capital stock
 		///</param>
-		public async Task CommitteesGetByTreasurer_nameAndQAndMin_first_file_dateAndCycleAndSponsor_candidate_idAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndFiling_frequencyAndSortAndMax_first_file_dateAndMin_first_f1_dateAndApi_keyAndMin_last_f1_dateAndCommittee_typeAndPartyAndSort_nulls_lastAndPageAndYearAndCommittee_idAndStateAndMax_last_f1_dateAndMax_first_f1_dateAndDesignationAndOrganization_typeAsync(
+		public async Task<CommitteePage> CommitteesGetByTreasurer_nameAndQAndMin_first_file_dateAndCycleAndSponsor_candidate_idAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndFiling_frequencyAndSortAndMax_first_file_dateAndMin_first_f1_dateAndApi_keyAndMin_last_f1_dateAndCommittee_typeAndPartyAndSort_nulls_lastAndPageAndYearAndCommittee_idAndStateAndMax_last_f1_dateAndMax_first_f1_dateAndDesignationAndOrganization_typeAsync(
 					string[] treasurer_name, 
 					string[] q, 
 					System.DateOnly min_first_file_date, 
@@ -17970,6 +18082,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteePage>(jsonReader);
 			}
 			finally
 			{
@@ -18017,7 +18133,7 @@ namespace MyNS
 		///</param>
 		/// <param name="max_date">Maximum date</param>
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
-		public async Task Communication_costsGetByMin_dateAndSupport_oppose_indicatorAndMax_image_numberAndMin_image_numberAndSort_null_onlyAndSort_hide_nullAndMin_amountAndPer_pageAndCandidate_idAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
+		public async Task<CommunicationCostPage> Communication_costsGetByMin_dateAndSupport_oppose_indicatorAndMax_image_numberAndMin_image_numberAndSort_null_onlyAndSort_hide_nullAndMin_amountAndPer_pageAndCandidate_idAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
 					System.DateOnly min_date, 
 					string[] support_oppose_indicator, 
 					string max_image_number, 
@@ -18049,6 +18165,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommunicationCostPage>(jsonReader);
 			}
 			finally
 			{
@@ -18089,7 +18209,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortSupport_oppose_indicator support_oppose_indicator, int[] cycle, bool sort_null_only, int page, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommunicationCostByCandidatePage> Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortSupport_oppose_indicator support_oppose_indicator, int[] cycle, bool sort_null_only, int page, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "communication_costs/aggregates/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&support_oppose_indicator=" + support_oppose_indicator+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18102,6 +18222,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommunicationCostByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -18144,7 +18268,7 @@ namespace MyNS
 		/// <param name="office">Federal office candidate runs for: H, S or P</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortAsync(string district, string api_key, Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortSupport_oppose_indicator support_oppose, bool election_full, int[] cycle, bool sort_null_only, int page, string state, bool sort_nulls_last, bool sort_hide_null, string[] candidate_id, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommunicationCostByCandidatePage> Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortAsync(string district, string api_key, Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortSupport_oppose_indicator support_oppose, bool election_full, int[] cycle, bool sort_null_only, int page, string state, bool sort_nulls_last, bool sort_hide_null, string[] candidate_id, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "communication_costs/by_candidate/?district=" + (district==null? "" : System.Uri.EscapeDataString(district))+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&support_oppose=" + support_oppose+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&office=" + office+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18157,6 +18281,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommunicationCostByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -18197,7 +18325,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task Communication_costsTotalsBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CCTotalsByCandidatePage> Communication_costsTotalsBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "communication_costs/totals/by_candidate/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18210,6 +18338,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CCTotalsByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -18244,7 +18376,7 @@ namespace MyNS
 		/// <param name="q_filer">
 		///Keyword search for filer name or ID
 		///</param>
-		public async Task EfileFilingsGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<EFilingsPage> EfileFilingsGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "efile/filings/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&min_receipt_date="+min_receipt_date+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&max_receipt_date="+max_receipt_date+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", file_number.Select(z => $"file_number={z}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&"+string.Join("&", q_filer.Select(z => $"q_filer={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18257,6 +18389,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<EFilingsPage>(jsonReader);
 			}
 			finally
 			{
@@ -18303,7 +18439,7 @@ namespace MyNS
 		/// <param name="q_filer">
 		///Keyword search for filer name or ID
 		///</param>
-		public async Task EfileReportsHouse_senateGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseF3FilingPage> EfileReportsHouse_senateGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "efile/reports/house-senate/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&min_receipt_date="+min_receipt_date+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&max_receipt_date="+max_receipt_date+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", file_number.Select(z => $"file_number={z}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&"+string.Join("&", q_filer.Select(z => $"q_filer={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18316,6 +18452,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<BaseF3FilingPage>(jsonReader);
 			}
 			finally
 			{
@@ -18362,7 +18502,7 @@ namespace MyNS
 		/// <param name="q_filer">
 		///Keyword search for filer name or ID
 		///</param>
-		public async Task EfileReportsPac_partyGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseF3XFilingPage> EfileReportsPac_partyGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "efile/reports/pac-party/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&min_receipt_date="+min_receipt_date+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&max_receipt_date="+max_receipt_date+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", file_number.Select(z => $"file_number={z}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&"+string.Join("&", q_filer.Select(z => $"q_filer={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18375,6 +18515,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<BaseF3XFilingPage>(jsonReader);
 			}
 			finally
 			{
@@ -18421,7 +18565,7 @@ namespace MyNS
 		/// <param name="q_filer">
 		///Keyword search for filer name or ID
 		///</param>
-		public async Task EfileReportsPresidentialGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseF3PFilingPage> EfileReportsPresidentialGetByApi_keyAndMin_receipt_dateAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndFile_numberAndPer_pageAndSortAndQ_filerAsync(string api_key, System.DateOnly min_receipt_date, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, System.DateOnly max_receipt_date, bool sort_hide_null, int[] file_number, int per_page, string sort, string[] q_filer, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "efile/reports/presidential/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&min_receipt_date="+min_receipt_date+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&max_receipt_date="+max_receipt_date+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", file_number.Select(z => $"file_number={z}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&"+string.Join("&", q_filer.Select(z => $"q_filer={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18434,6 +18578,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<BaseF3PFilingPage>(jsonReader);
 			}
 			finally
 			{
@@ -18497,7 +18645,7 @@ namespace MyNS
 		/// <param name="min_primary_general_date">
 		///The minimum date of primary or general election.(MM/DD/YYYY or YYYY-MM-DD)
 		///</param>
-		public async Task Election_datesGetByElection_stateAndMax_election_dateAndElection_districtAndMin_update_dateAndSort_null_onlyAndSort_hide_nullAndMax_create_dateAndPer_pageAndElection_yearAndSortAndMin_create_dateAndApi_keyAndElection_partyAndOffice_soughtAndSort_nulls_lastAndPageAndMax_update_dateAndElection_type_idAndMax_primary_general_dateAndMin_election_dateAndMin_primary_general_dateAsync(
+		public async Task<Election_datesGetByElection_stateAndMax_election_dateAndElection_districtAndMin_update_dateAndSort_null_onlyAndSort_hide_nullAndMax_create_dateAndPer_pageAndElection_yearAndSortAndMin_create_dateAndApi_keyAndElection_partyAndOffice_soughtAndSort_nulls_lastAndPageAndMax_update_dateAndElection_type_idAndMax_primary_general_dateAndMin_election_dateAndMin_primary_general_dateReturn> Election_datesGetByElection_stateAndMax_election_dateAndElection_districtAndMin_update_dateAndSort_null_onlyAndSort_hide_nullAndMax_create_dateAndPer_pageAndElection_yearAndSortAndMin_create_dateAndApi_keyAndElection_partyAndOffice_soughtAndSort_nulls_lastAndPageAndMax_update_dateAndElection_type_idAndMax_primary_general_dateAndMin_election_dateAndMin_primary_general_dateAsync(
 					string[] election_state, 
 					System.DateOnly max_election_date, 
 					string[] election_district, 
@@ -18532,6 +18680,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Election_datesGetByElection_stateAndMax_election_dateAndElection_districtAndMin_update_dateAndSort_null_onlyAndSort_hide_nullAndMax_create_dateAndPer_pageAndElection_yearAndSortAndMin_create_dateAndApi_keyAndElection_partyAndOffice_soughtAndSort_nulls_lastAndPageAndMax_update_dateAndElection_type_idAndMax_primary_general_dateAndMin_election_dateAndMin_primary_general_dateReturn>(jsonReader);
 			}
 			finally
 			{
@@ -18585,7 +18737,7 @@ namespace MyNS
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task ElectioneeringGetByMin_dateAndApi_keyAndDescriptionAndSort_null_onlyAndPageAndCommittee_idAndReport_yearAndLast_indexAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amountAndMax_dateAndMax_amountAndSortAsync(
+		public async Task<ElectioneeringPage> ElectioneeringGetByMin_dateAndApi_keyAndDescriptionAndSort_null_onlyAndPageAndCommittee_idAndReport_yearAndLast_indexAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amountAndMax_dateAndMax_amountAndSortAsync(
 					System.DateOnly min_date, 
 					string api_key, 
 					string description, 
@@ -18615,6 +18767,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ElectioneeringPage>(jsonReader);
 			}
 			finally
 			{
@@ -18654,7 +18810,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task ElectioneeringAggregatesGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ElectioneeringByCandidatePage> ElectioneeringAggregatesGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "electioneering/aggregates/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18667,6 +18823,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ElectioneeringByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -18708,7 +18868,7 @@ namespace MyNS
 		/// <param name="office">Federal office candidate runs for: H, S or P</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task ElectioneeringBy_candidateGetByDistrictAndApi_keyAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortAsync(string district, string api_key, bool election_full, int[] cycle, bool sort_null_only, int page, string state, bool sort_nulls_last, bool sort_hide_null, string[] candidate_id, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ElectioneeringByCandidatePage> ElectioneeringBy_candidateGetByDistrictAndApi_keyAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortAsync(string district, string api_key, bool election_full, int[] cycle, bool sort_null_only, int page, string state, bool sort_nulls_last, bool sort_hide_null, string[] candidate_id, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "electioneering/by_candidate/?district=" + (district==null? "" : System.Uri.EscapeDataString(district))+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&office=" + office+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18721,6 +18881,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ElectioneeringByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -18762,7 +18926,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task ElectioneeringTotalsBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ECTotalsByCandidatePage> ElectioneeringTotalsBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "electioneering/totals/by_candidate/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18775,6 +18939,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ECTotalsByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -18824,7 +18992,7 @@ namespace MyNS
 		/// <param name="office">Federal office candidate runs for: H, S or P</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task ElectionsGetByDistrictAndApi_keyAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndOfficeAndSortAsync(string district, string api_key, bool election_full, int cycle, bool sort_null_only, int page, string state, bool sort_nulls_last, bool sort_hide_null, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ElectionPage> ElectionsGetByDistrictAndApi_keyAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndOfficeAndSortAsync(string district, string api_key, bool election_full, int cycle, bool sort_null_only, int page, string state, bool sort_nulls_last, bool sort_hide_null, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "elections/?district=" + (district==null? "" : System.Uri.EscapeDataString(district))+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&cycle="+cycle+"&sort_null_only="+sort_null_only+"&page="+page+"&state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&office=" + office+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18837,6 +19005,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ElectionPage>(jsonReader);
 			}
 			finally
 			{
@@ -18873,7 +19045,7 @@ namespace MyNS
 		/// <param name="sort">
 		///Provide a field to sort by. Use `-` for descending order. ex: `-case_no`
 		///</param>
-		public async Task ElectionsSearchGetByZipAndDistrictAndApi_keyAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndStateAndSort_hide_nullAndPer_pageAndOfficeAndSortAsync(int[] zip, string[] district, string api_key, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, string[] state, bool sort_hide_null, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice[] office, string[] sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ElectionsListPage> ElectionsSearchGetByZipAndDistrictAndApi_keyAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndStateAndSort_hide_nullAndPer_pageAndOfficeAndSortAsync(int[] zip, string[] district, string api_key, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, string[] state, bool sort_hide_null, int per_page, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice[] office, string[] sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "elections/search/?"+string.Join("&", zip.Select(z => $"zip={z}"))+"&"+string.Join("&", district.Select(z => $"district={System.Uri.EscapeDataString(z.ToString())}"))+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", state.Select(z => $"state={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", office.Select(z => $"office={z}"))+"&"+string.Join("&", sort.Select(z => $"sort={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18886,6 +19058,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ElectionsListPage>(jsonReader);
 			}
 			finally
 			{
@@ -18916,7 +19092,7 @@ namespace MyNS
 		///the entire four years of a presidential term or six years of a senatorial term,
 		///you will need the `election_full` flag.
 		///</param>
-		public async Task ElectionsSummaryGetByStateAndDistrictAndApi_keyAndElection_fullAndOfficeAndCycleAsync(string state, string district, string api_key, bool election_full, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, int cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ElectionSummary> ElectionsSummaryGetByStateAndDistrictAndApi_keyAndElection_fullAndOfficeAndCycleAsync(string state, string district, string api_key, bool election_full, Communication_costsBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortOffice office, int cycle, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "elections/summary/?state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&district=" + (district==null? "" : System.Uri.EscapeDataString(district))+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&office=" + office+"&cycle="+cycle;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18929,6 +19105,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ElectionSummary>(jsonReader);
 			}
 			finally
 			{
@@ -19151,7 +19331,7 @@ namespace MyNS
 		///Unique identifier for the electronic or paper report. This number is used to construct
 		///PDF URLs to the original document.
 		///</param>
-		public async Task FilingsGetByIs_amendedAndMin_receipt_dateAndForm_categoryAndRequest_typeAndPrimary_general_indicatorAndCycleAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndCandidate_idAndFile_numberAndPer_pageAndOfficeAndSortAndQ_filerAndDistrictAndApi_keyAndFiler_typeAndMost_recentAndReport_typeAndCommittee_typeAndPartyAndForm_typeAndSort_nulls_lastAndPageAndStateAndReport_yearAndCommittee_idAndAmendment_indicatorAndDocument_typeAndBeginning_image_numberAsync(
+		public async Task<FilingsPage> FilingsGetByIs_amendedAndMin_receipt_dateAndForm_categoryAndRequest_typeAndPrimary_general_indicatorAndCycleAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndCandidate_idAndFile_numberAndPer_pageAndOfficeAndSortAndQ_filerAndDistrictAndApi_keyAndFiler_typeAndMost_recentAndReport_typeAndCommittee_typeAndPartyAndForm_typeAndSort_nulls_lastAndPageAndStateAndReport_yearAndCommittee_idAndAmendment_indicatorAndDocument_typeAndBeginning_image_numberAsync(
 					bool is_amended, 
 					System.DateOnly min_receipt_date, 
 					string[] form_category, 
@@ -19196,6 +19376,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<FilingsPage>(jsonReader);
 			}
 			finally
 			{
@@ -19351,7 +19535,8 @@ namespace MyNS
 		/// <param name="af_name">
 		///Admin fine committee name
 		///</param>
-		public async Task LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameAsync(
+		/// <returns>Legal search results</returns>
+		public async Task<LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturn> LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameAsync(
 					string[] case_statutory_citation, 
 					System.DateOnly af_min_rtb_date, 
 					string af_report_year, 
@@ -19408,6 +19593,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturn>(jsonReader);
 			}
 			finally
 			{
@@ -19427,7 +19616,7 @@ namespace MyNS
 		///API key for https://api.data.gov. Get one at https://api.data.gov/signup.
 		///</param>
 		/// <param name="q">Name (candidate or committee) to search for</param>
-		public async Task NamesAudit_candidatesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AuditCandidateSearchList> NamesAudit_candidatesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "names/audit_candidates/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", q.Select(z => $"q={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19440,6 +19629,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AuditCandidateSearchList>(jsonReader);
 			}
 			finally
 			{
@@ -19459,7 +19652,7 @@ namespace MyNS
 		///API key for https://api.data.gov. Get one at https://api.data.gov/signup.
 		///</param>
 		/// <param name="q">Name (candidate or committee) to search for</param>
-		public async Task NamesAudit_committeesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AuditCommitteeSearchList> NamesAudit_committeesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "names/audit_committees/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", q.Select(z => $"q={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19472,6 +19665,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AuditCommitteeSearchList>(jsonReader);
 			}
 			finally
 			{
@@ -19491,7 +19688,7 @@ namespace MyNS
 		///API key for https://api.data.gov. Get one at https://api.data.gov/signup.
 		///</param>
 		/// <param name="q">Name (candidate or committee) to search for</param>
-		public async Task NamesCandidatesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CandidateSearchList> NamesCandidatesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "names/candidates/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", q.Select(z => $"q={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19504,6 +19701,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CandidateSearchList>(jsonReader);
 			}
 			finally
 			{
@@ -19523,7 +19724,7 @@ namespace MyNS
 		///API key for https://api.data.gov. Get one at https://api.data.gov/signup.
 		///</param>
 		/// <param name="q">Name (candidate or committee) to search for</param>
-		public async Task NamesCommitteesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CommitteeSearchList> NamesCommitteesGetByApi_keyAndQAsync(string api_key, string[] q, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "names/committees/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", q.Select(z => $"q={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19536,6 +19737,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeSearchList>(jsonReader);
 			}
 			finally
 			{
@@ -19679,7 +19884,7 @@ namespace MyNS
 		/// <param name="min_coverage_end_date">
 		///Ending date of the reporting period after this date(MM/DD/YYYY or YYYY-MM-DD)
 		///</param>
-		public async Task Operations_logGetByMin_receipt_dateAndCandidate_committee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndMax_transaction_data_complete_dateAndPer_pageAndSortAndApi_keyAndReport_typeAndMin_transaction_data_complete_dateAndForm_typeAndSort_nulls_lastAndMax_coverage_end_dateAndPageAndReport_yearAndStatus_numAndAmendment_indicatorAndBeginning_image_numberAndMin_coverage_end_dateAsync(
+		public async Task<OperationsLogPage> Operations_logGetByMin_receipt_dateAndCandidate_committee_idAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndMax_transaction_data_complete_dateAndPer_pageAndSortAndApi_keyAndReport_typeAndMin_transaction_data_complete_dateAndForm_typeAndSort_nulls_lastAndMax_coverage_end_dateAndPageAndReport_yearAndStatus_numAndAmendment_indicatorAndBeginning_image_numberAndMin_coverage_end_dateAsync(
 					System.DateOnly min_receipt_date, 
 					string[] candidate_committee_id, 
 					bool sort_null_only, 
@@ -19713,6 +19918,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<OperationsLogPage>(jsonReader);
 			}
 			finally
 			{
@@ -19740,7 +19949,7 @@ namespace MyNS
 		/// <param name="contributor_state">State of contributor</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task PresidentialContributionsBy_candidateGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndElection_yearAndContributor_stateAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, int[] election_year, string[] contributor_state, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PresidentialByCandidatePage> PresidentialContributionsBy_candidateGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndPer_pageAndElection_yearAndContributor_stateAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, int per_page, int[] election_year, string[] contributor_state, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "presidential/contributions/by_candidate/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", election_year.Select(z => $"election_year={z}"))+"&"+string.Join("&", contributor_state.Select(z => $"contributor_state={System.Uri.EscapeDataString(z.ToString())}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19753,6 +19962,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<PresidentialByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -19803,7 +20016,7 @@ namespace MyNS
 		/// <param name="election_year">Year of election</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task PresidentialContributionsBy_sizeGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSizeAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, int[] size, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PresidentialBySizePage> PresidentialContributionsBy_sizeGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSizeAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, int[] size, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "presidential/contributions/by_size/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&"+string.Join("&", size.Select(z => $"size={z}"))+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&"+string.Join("&", election_year.Select(z => $"election_year={z}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19816,6 +20029,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<PresidentialBySizePage>(jsonReader);
 			}
 			finally
 			{
@@ -19855,7 +20072,7 @@ namespace MyNS
 		/// <param name="election_year">Year of election</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task PresidentialContributionsBy_stateGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PresidentialByStatePage> PresidentialContributionsBy_stateGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "presidential/contributions/by_state/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&"+string.Join("&", election_year.Select(z => $"election_year={z}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19868,6 +20085,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<PresidentialByStatePage>(jsonReader);
 			}
 			finally
 			{
@@ -19907,7 +20128,7 @@ namespace MyNS
 		/// <param name="election_year">Year of election</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task PresidentialCoverage_end_dateGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PresidentialCoveragePage> PresidentialCoverage_end_dateGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "presidential/coverage_end_date/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&"+string.Join("&", election_year.Select(z => $"election_year={z}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19920,6 +20141,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<PresidentialCoveragePage>(jsonReader);
 			}
 			finally
 			{
@@ -19959,7 +20184,7 @@ namespace MyNS
 		/// <param name="election_year">Year of election</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task PresidentialFinancial_summaryGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PresidentialSummaryPage> PresidentialFinancial_summaryGetByApi_keyAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndElection_yearAndSortAsync(string api_key, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, int[] election_year, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "presidential/financial_summary/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&"+string.Join("&", election_year.Select(z => $"election_year={z}"))+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19972,6 +20197,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<PresidentialSummaryPage>(jsonReader);
 			}
 			finally
 			{
@@ -20013,7 +20242,7 @@ namespace MyNS
 		///</param>
 		/// <param name="max_assignment_update_date">Filter results for assignment updates made before this date</param>
 		/// <param name="analyst_short_id">Short ID of RAD analyst</param>
-		public async Task Rad_analystGetByApi_keyAndMin_assignment_update_dateAndTelephone_extAndAnalyst_idAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndNameAndPer_pageAndEmailAndTitleAndSortAndMax_assignment_update_dateAndAnalyst_short_idAsync(
+		public async Task<RadAnalystPage> Rad_analystGetByApi_keyAndMin_assignment_update_dateAndTelephone_extAndAnalyst_idAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndNameAndPer_pageAndEmailAndTitleAndSortAndMax_assignment_update_dateAndAnalyst_short_idAsync(
 					string api_key, 
 					System.DateOnly min_assignment_update_date, 
 					int[] telephone_ext, 
@@ -20043,6 +20272,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<RadAnalystPage>(jsonReader);
 			}
 			finally
 			{
@@ -20141,7 +20374,7 @@ namespace MyNS
 		/// <param name="min_create_date">
 		///The minimum date this record was added to the system.(MM/DD/YYYY or YYYY-MM-DD)
 		///</param>
-		public async Task Reporting_datesGetByApi_keyAndMin_update_dateAndReport_typeAndMin_due_dateAndSort_null_onlyAndPageAndMax_due_dateAndReport_yearAndSort_nulls_lastAndMax_create_dateAndMax_update_dateAndPer_pageAndSort_hide_nullAndSortAndMin_create_dateAsync(
+		public async Task<Reporting_datesGetByApi_keyAndMin_update_dateAndReport_typeAndMin_due_dateAndSort_null_onlyAndPageAndMax_due_dateAndReport_yearAndSort_nulls_lastAndMax_create_dateAndMax_update_dateAndPer_pageAndSort_hide_nullAndSortAndMin_create_dateReturn> Reporting_datesGetByApi_keyAndMin_update_dateAndReport_typeAndMin_due_dateAndSort_null_onlyAndPageAndMax_due_dateAndReport_yearAndSort_nulls_lastAndMax_create_dateAndMax_update_dateAndPer_pageAndSort_hide_nullAndSortAndMin_create_dateAsync(
 					string api_key, 
 					System.DateOnly min_update_date, 
 					string[] report_type, 
@@ -20170,6 +20403,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Reporting_datesGetByApi_keyAndMin_update_dateAndReport_typeAndMin_due_dateAndSort_null_onlyAndPageAndMax_due_dateAndReport_yearAndSort_nulls_lastAndMax_create_dateAndMax_update_dateAndPer_pageAndSort_hide_nullAndSortAndMin_create_dateReturn>(jsonReader);
 			}
 			finally
 			{
@@ -20364,7 +20601,7 @@ namespace MyNS
 		///Report is either new or is the most-recently filed amendment
 		///</param>
 		/// <param name="entity_type">Committee groupings based on FEC filing form.                 Choose one of: `presidential`, `pac-party`, `house-senate`, or `ie-only`</param>
-		public async Task Reports_entity_typeGetByMax_party_coordinated_expendituresAndMax_debts_owed_expendituresAndMin_receipts_amountAndMin_debts_owed_amountAndMax_receipt_dateAndSort_hide_nullAndCandidate_idAndSortAndQ_spenderAndMax_receipts_amountAndFiler_typeAndReport_typeAndMax_total_contributionsAndSort_nulls_lastAndMax_independent_expendituresAndMin_total_contributionsAndMin_party_coordinated_expendituresAndBeginning_image_numberAndMin_receipt_dateAndIs_amendedAndMax_disbursements_amountAndMax_cash_on_hand_end_period_amountAndAmendment_indicatorAndCycleAndSort_null_onlyAndMin_independent_expendituresAndPer_pageAndQ_filerAndApi_keyAndCommittee_typeAndPageAndYearAndCommittee_idAndMin_cash_on_hand_end_period_amountAndMin_disbursements_amountAndMost_recentAsync(
+		public async Task<CommitteeReportsPage> Reports_entity_typeGetByMax_party_coordinated_expendituresAndMax_debts_owed_expendituresAndMin_receipts_amountAndMin_debts_owed_amountAndMax_receipt_dateAndSort_hide_nullAndCandidate_idAndSortAndQ_spenderAndMax_receipts_amountAndFiler_typeAndReport_typeAndMax_total_contributionsAndSort_nulls_lastAndMax_independent_expendituresAndMin_total_contributionsAndMin_party_coordinated_expendituresAndBeginning_image_numberAndMin_receipt_dateAndIs_amendedAndMax_disbursements_amountAndMax_cash_on_hand_end_period_amountAndAmendment_indicatorAndCycleAndSort_null_onlyAndMin_independent_expendituresAndPer_pageAndQ_filerAndApi_keyAndCommittee_typeAndPageAndYearAndCommittee_idAndMin_cash_on_hand_end_period_amountAndMin_disbursements_amountAndMost_recentAsync(
 					string max_party_coordinated_expenditures, 
 					string max_debts_owed_expenditures, 
 					string min_receipts_amount, 
@@ -20415,6 +20652,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeReportsPage>(jsonReader);
 			}
 			finally
 			{
@@ -20545,7 +20786,7 @@ namespace MyNS
 		///</param>
 		/// <param name="max_date">Maximum date</param>
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
-		public async Task SchedulesSchedule_aGetByIs_individualAndMin_dateAndMax_image_numberAndMin_image_numberAndContributor_typeAndContributor_idAndRecipient_committee_org_typeAndContributor_employerAndSort_null_onlyAndLast_indexAndContributor_nameAndMin_amountAndSort_hide_nullAndRecipient_committee_designationAndMax_load_dateAndRecipient_committee_typeAndSortAndLast_contribution_receipt_dateAndLast_contribution_receipt_amountAndLine_numberAndContributor_stateAndPer_pageAndApi_keyAndTwo_year_transaction_periodAndContributor_zipAndMin_load_dateAndContributor_occupationAndContributor_cityAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
+		public async Task<ScheduleAPage> SchedulesSchedule_aGetByIs_individualAndMin_dateAndMax_image_numberAndMin_image_numberAndContributor_typeAndContributor_idAndRecipient_committee_org_typeAndContributor_employerAndSort_null_onlyAndLast_indexAndContributor_nameAndMin_amountAndSort_hide_nullAndRecipient_committee_designationAndMax_load_dateAndRecipient_committee_typeAndSortAndLast_contribution_receipt_dateAndLast_contribution_receipt_amountAndLine_numberAndContributor_stateAndPer_pageAndApi_keyAndTwo_year_transaction_periodAndContributor_zipAndMin_load_dateAndContributor_occupationAndContributor_cityAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
 					bool is_individual, 
 					System.DateOnly min_date, 
 					string max_image_number, 
@@ -20591,6 +20832,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAPage>(jsonReader);
 			}
 			finally
 			{
@@ -20623,7 +20868,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_employerGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndSort_hide_nullAndEmployerAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, bool sort_hide_null, string[] employer, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleAByEmployerPage> SchedulesSchedule_aBy_employerGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndSort_hide_nullAndEmployerAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, bool sort_hide_null, string[] employer, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_employer/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", employer.Select(z => $"employer={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20636,6 +20881,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAByEmployerPage>(jsonReader);
 			}
 			finally
 			{
@@ -20668,7 +20917,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_occupationGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndOccupationAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, string[] occupation, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleAByOccupationPage> SchedulesSchedule_aBy_occupationGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndOccupationAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, string[] occupation, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_occupation/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&"+string.Join("&", occupation.Select(z => $"occupation={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20681,6 +20930,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAByOccupationPage>(jsonReader);
 			}
 			finally
 			{
@@ -20733,7 +20986,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_sizeGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndSizeAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, int[] size, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleABySizePage> SchedulesSchedule_aBy_sizeGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndSizeAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, int[] size, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_size/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&"+string.Join("&", size.Select(z => $"size={z}"))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20746,6 +20999,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleABySizePage>(jsonReader);
 			}
 			finally
 			{
@@ -20786,7 +21043,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_sizeBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleABySizeCandidatePage> SchedulesSchedule_aBy_sizeBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_size/by_candidate/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20799,6 +21056,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleABySizeCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -20832,7 +21093,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_stateGetByApi_keyAndHide_nullAndCycleAndSort_null_onlyAndPageAndStateAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, bool hide_null, int[] cycle, bool sort_null_only, int page, string[] state, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleAByStatePage> SchedulesSchedule_aBy_stateGetByApi_keyAndHide_nullAndCycleAndSort_null_onlyAndPageAndStateAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, bool hide_null, int[] cycle, bool sort_null_only, int page, string[] state, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_state/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&hide_null="+hide_null+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", state.Select(z => $"state={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20845,6 +21106,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAByStatePage>(jsonReader);
 			}
 			finally
 			{
@@ -20885,7 +21150,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_stateBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleAByStateCandidatePage> SchedulesSchedule_aBy_stateBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_state/by_candidate/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20898,6 +21163,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAByStateCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -20939,7 +21208,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_stateBy_candidateTotalsGetByApi_keyAndElection_fullAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleAByStateCandidatePage> SchedulesSchedule_aBy_stateBy_candidateTotalsGetByApi_keyAndElection_fullAndCycleAndSort_null_onlyAndSort_nulls_lastAndPageAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_null_only, bool sort_nulls_last, int page, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_state/by_candidate/totals/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20952,6 +21221,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAByStateCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -21002,7 +21275,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_stateTotalsGetByApi_keyAndCommittee_typeAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, string[] committee_type, int[] cycle, bool sort_null_only, int page, string[] state, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleAByStateRecipientTotalsPage> SchedulesSchedule_aBy_stateTotalsGetByApi_keyAndCommittee_typeAndCycleAndSort_null_onlyAndPageAndStateAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, string[] committee_type, int[] cycle, bool sort_null_only, int page, string[] state, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_state/totals/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", committee_type.Select(z => $"committee_type={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", state.Select(z => $"state={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21015,6 +21288,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAByStateRecipientTotalsPage>(jsonReader);
 			}
 			finally
 			{
@@ -21048,7 +21325,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_aBy_zipGetByZipAndApi_keyAndCycleAndSort_null_onlyAndPageAndStateAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string[] zip, string api_key, int[] cycle, bool sort_null_only, int page, string[] state, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleAByZipPage> SchedulesSchedule_aBy_zipGetByZipAndApi_keyAndCycleAndSort_null_onlyAndPageAndStateAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string[] zip, string api_key, int[] cycle, bool sort_null_only, int page, string[] state, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_a/by_zip/?"+string.Join("&", zip.Select(z => $"zip={System.Uri.EscapeDataString(z.ToString())}"))+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", state.Select(z => $"state={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21061,6 +21338,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAByZipPage>(jsonReader);
 			}
 			finally
 			{
@@ -21102,7 +21383,7 @@ namespace MyNS
 		///</param>
 		/// <param name="max_date">Maximum date</param>
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
-		public async Task SchedulesSchedule_aEfileGetByMin_dateAndMax_image_numberAndContributor_employerAndMin_image_numberAndSort_null_onlyAndSort_hide_nullAndContributor_nameAndMin_amountAndPer_pageAndContributor_stateAndSortAndLine_numberAndApi_keyAndContributor_occupationAndContributor_cityAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
+		public async Task<ScheduleAEfilePage> SchedulesSchedule_aEfileGetByMin_dateAndMax_image_numberAndContributor_employerAndMin_image_numberAndSort_null_onlyAndSort_hide_nullAndContributor_nameAndMin_amountAndPer_pageAndContributor_stateAndSortAndLine_numberAndApi_keyAndContributor_occupationAndContributor_cityAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
 					System.DateOnly min_date, 
 					string max_image_number, 
 					string[] contributor_employer, 
@@ -21137,6 +21418,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAEfilePage>(jsonReader);
 			}
 			finally
 			{
@@ -21267,7 +21552,7 @@ namespace MyNS
 		///</param>
 		/// <param name="max_date">Maximum date</param>
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
-		public async Task SchedulesSchedule_a_sub_idGetByIs_individualAndMin_dateAndMax_image_numberAndMin_image_numberAndContributor_typeAndContributor_idAndRecipient_committee_org_typeAndContributor_employerAndSort_null_onlyAndLast_indexAndContributor_nameAndMin_amountAndSort_hide_nullAndRecipient_committee_designationAndMax_load_dateAndRecipient_committee_typeAndSortAndLast_contribution_receipt_dateAndLast_contribution_receipt_amountAndLine_numberAndContributor_stateAndPer_pageAndApi_keyAndTwo_year_transaction_periodAndContributor_zipAndMin_load_dateAndContributor_occupationAndContributor_cityAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
+		public async Task<ScheduleAPage> SchedulesSchedule_a_sub_idGetByIs_individualAndMin_dateAndMax_image_numberAndMin_image_numberAndContributor_typeAndContributor_idAndRecipient_committee_org_typeAndContributor_employerAndSort_null_onlyAndLast_indexAndContributor_nameAndMin_amountAndSort_hide_nullAndRecipient_committee_designationAndMax_load_dateAndRecipient_committee_typeAndSortAndLast_contribution_receipt_dateAndLast_contribution_receipt_amountAndLine_numberAndContributor_stateAndPer_pageAndApi_keyAndTwo_year_transaction_periodAndContributor_zipAndMin_load_dateAndContributor_occupationAndContributor_cityAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
 					bool is_individual, 
 					System.DateOnly min_date, 
 					string max_image_number, 
@@ -21314,6 +21599,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleAPage>(jsonReader);
 			}
 			finally
 			{
@@ -21435,7 +21724,7 @@ namespace MyNS
 		/// <param name="recipient_name">Name of the entity receiving the disbursement</param>
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
 		/// <param name="recipient_state">State of recipient</param>
-		public async Task SchedulesSchedule_bGetByMin_dateAndSpender_committee_designationAndRecipient_committee_idAndLast_disbursement_dateAndMax_image_numberAndDisbursement_descriptionAndDisbursement_purpose_categoryAndMin_image_numberAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLine_numberAndSortAndRecipient_cityAndSpender_committee_typeAndLast_disbursement_amountAndSpender_committee_org_typeAndApi_keyAndTwo_year_transaction_periodAndCommittee_idAndImage_numberAndMax_dateAndRecipient_nameAndMax_amountAndRecipient_stateAsync(
+		public async Task<ScheduleBPage> SchedulesSchedule_bGetByMin_dateAndSpender_committee_designationAndRecipient_committee_idAndLast_disbursement_dateAndMax_image_numberAndDisbursement_descriptionAndDisbursement_purpose_categoryAndMin_image_numberAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLine_numberAndSortAndRecipient_cityAndSpender_committee_typeAndLast_disbursement_amountAndSpender_committee_org_typeAndApi_keyAndTwo_year_transaction_periodAndCommittee_idAndImage_numberAndMax_dateAndRecipient_nameAndMax_amountAndRecipient_stateAsync(
 					System.DateOnly min_date, 
 					string[] spender_committee_designation, 
 					string[] recipient_committee_id, 
@@ -21476,6 +21765,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleBPage>(jsonReader);
 			}
 			finally
 			{
@@ -21511,7 +21804,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_bBy_purposeGetByApi_keyAndPurposeAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, string[] purpose, int[] cycle, bool sort_null_only, int page, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleBByPurposePage> SchedulesSchedule_bBy_purposeGetByApi_keyAndPurposeAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, string[] purpose, int[] cycle, bool sort_null_only, int page, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_b/by_purpose/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", purpose.Select(z => $"purpose={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21524,6 +21817,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleBByPurposePage>(jsonReader);
 			}
 			finally
 			{
@@ -21557,7 +21854,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_bBy_recipientGetByApi_keyAndRecipient_nameAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, string[] recipient_name, int[] cycle, bool sort_null_only, int page, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleBByRecipientPage> SchedulesSchedule_bBy_recipientGetByApi_keyAndRecipient_nameAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, string[] recipient_name, int[] cycle, bool sort_null_only, int page, string[] committee_id, bool sort_nulls_last, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_b/by_recipient/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", recipient_name.Select(z => $"recipient_name={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_null_only="+sort_null_only+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_nulls_last="+sort_nulls_last+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21570,6 +21867,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleBByRecipientPage>(jsonReader);
 			}
 			finally
 			{
@@ -21603,7 +21904,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_bBy_recipient_idGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndRecipient_idAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, string[] recipient_id, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ScheduleBByRecipientIDPage> SchedulesSchedule_bBy_recipient_idGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndRecipient_idAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, string[] recipient_id, bool sort_hide_null, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_b/by_recipient_id/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&"+string.Join("&", recipient_id.Select(z => $"recipient_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21616,6 +21917,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleBByRecipientIDPage>(jsonReader);
 			}
 			finally
 			{
@@ -21652,7 +21957,7 @@ namespace MyNS
 		///</param>
 		/// <param name="recipient_city">City of recipient</param>
 		/// <param name="recipient_state">State of recipient</param>
-		public async Task SchedulesSchedule_bEfileGetByMin_dateAndApi_keyAndDisbursement_descriptionAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndImage_numberAndSort_hide_nullAndMax_dateAndPer_pageAndMin_amountAndMax_amountAndSortAndRecipient_cityAndRecipient_stateAsync(
+		public async Task<ScheduleBEfilePage> SchedulesSchedule_bEfileGetByMin_dateAndApi_keyAndDisbursement_descriptionAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndImage_numberAndSort_hide_nullAndMax_dateAndPer_pageAndMin_amountAndMax_amountAndSortAndRecipient_cityAndRecipient_stateAsync(
 					System.DateOnly min_date, 
 					string api_key, 
 					string[] disbursement_description, 
@@ -21682,6 +21987,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleBEfilePage>(jsonReader);
 			}
 			finally
 			{
@@ -21803,7 +22112,7 @@ namespace MyNS
 		/// <param name="recipient_name">Name of the entity receiving the disbursement</param>
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
 		/// <param name="recipient_state">State of recipient</param>
-		public async Task SchedulesSchedule_b_sub_idGetByMin_dateAndSpender_committee_designationAndRecipient_committee_idAndLast_disbursement_dateAndMax_image_numberAndDisbursement_descriptionAndDisbursement_purpose_categoryAndMin_image_numberAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLine_numberAndSortAndRecipient_cityAndSpender_committee_typeAndLast_disbursement_amountAndSpender_committee_org_typeAndApi_keyAndTwo_year_transaction_periodAndCommittee_idAndImage_numberAndMax_dateAndRecipient_nameAndMax_amountAndRecipient_stateAsync(
+		public async Task<ScheduleBPage> SchedulesSchedule_b_sub_idGetByMin_dateAndSpender_committee_designationAndRecipient_committee_idAndLast_disbursement_dateAndMax_image_numberAndDisbursement_descriptionAndDisbursement_purpose_categoryAndMin_image_numberAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLine_numberAndSortAndRecipient_cityAndSpender_committee_typeAndLast_disbursement_amountAndSpender_committee_org_typeAndApi_keyAndTwo_year_transaction_periodAndCommittee_idAndImage_numberAndMax_dateAndRecipient_nameAndMax_amountAndRecipient_stateAsync(
 					System.DateOnly min_date, 
 					string[] spender_committee_designation, 
 					string[] recipient_committee_id, 
@@ -21845,6 +22154,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleBPage>(jsonReader);
 			}
 			finally
 			{
@@ -21905,7 +22218,7 @@ namespace MyNS
 		/// <param name="max_amount">
 		///Filter for all amounts less than a value.
 		///</param>
-		public async Task SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountAsync(
+		public async Task<SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountReturn> SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountAsync(
 					int min_payment_to_date, 
 					string max_image_number, 
 					string min_image_number, 
@@ -21940,6 +22253,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountReturn>(jsonReader);
 			}
 			finally
 			{
@@ -21966,7 +22283,7 @@ namespace MyNS
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
 		/// <param name="sort_nulls_last">Toggle that sorts null values last</param>
-		public async Task SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string sub_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturn> SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string sub_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_c/"+ (sub_id==null? "" : System.Uri.EscapeDataString(sub_id))+"/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21979,6 +22296,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturn>(jsonReader);
 			}
 			finally
 			{
@@ -22025,7 +22346,7 @@ namespace MyNS
 		///An unique identifier for each page where the electronic or paper filing is reported.
 		///</param>
 		/// <param name="max_date">Maximum load date</param>
-		public async Task SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningAsync(
+		public async Task<SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningReturn> SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningAsync(
 					float max_payment_period, 
 					System.DateOnly min_date, 
 					string max_image_number, 
@@ -22063,6 +22384,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningReturn>(jsonReader);
 			}
 			finally
 			{
@@ -22089,7 +22414,7 @@ namespace MyNS
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
 		/// <param name="sort_nulls_last">Toggle that sorts null values last</param>
-		public async Task SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string sub_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturn> SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, string sub_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_d/"+ (sub_id==null? "" : System.Uri.EscapeDataString(sub_id))+"/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22102,6 +22427,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturn>(jsonReader);
 			}
 			finally
 			{
@@ -22260,7 +22589,7 @@ namespace MyNS
 		///The report associated with the transaction is either new or is the most-recently filed amendment. Undetermined version (`null`) is always included.
 		///</param>
 		/// <param name="candidate_office">Federal office candidate runs for: H, S or P</param>
-		public async Task SchedulesSchedule_eGetByLast_expenditure_dateAndMax_image_numberAndIs_noticeAndPayee_nameAndMin_amountAndCandidate_idAndSort_hide_nullAndLast_office_total_ytdAndSortAndMin_filing_dateAndQ_spenderAndMin_dissemination_dateAndCandidate_office_stateAndSort_nulls_lastAndLast_expenditure_amountAndImage_numberAndMax_dateAndMax_dissemination_dateAndMin_dateAndFiling_formAndSupport_oppose_indicatorAndMin_image_numberAndCycleAndMax_filing_dateAndSort_null_onlyAndLast_support_oppose_indicatorAndLast_indexAndPer_pageAndCandidate_office_districtAndLine_numberAndApi_keyAndCommittee_idAndCandidate_partyAndMax_amountAndMost_recentAndCandidate_officeAsync(
+		public async Task<ScheduleEPage> SchedulesSchedule_eGetByLast_expenditure_dateAndMax_image_numberAndIs_noticeAndPayee_nameAndMin_amountAndCandidate_idAndSort_hide_nullAndLast_office_total_ytdAndSortAndMin_filing_dateAndQ_spenderAndMin_dissemination_dateAndCandidate_office_stateAndSort_nulls_lastAndLast_expenditure_amountAndImage_numberAndMax_dateAndMax_dissemination_dateAndMin_dateAndFiling_formAndSupport_oppose_indicatorAndMin_image_numberAndCycleAndMax_filing_dateAndSort_null_onlyAndLast_support_oppose_indicatorAndLast_indexAndPer_pageAndCandidate_office_districtAndLine_numberAndApi_keyAndCommittee_idAndCandidate_partyAndMax_amountAndMost_recentAndCandidate_officeAsync(
 					System.DateOnly last_expenditure_date, 
 					string max_image_number, 
 					bool[] is_notice, 
@@ -22310,6 +22639,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleEPage>(jsonReader);
 			}
 			finally
 			{
@@ -22358,7 +22691,7 @@ namespace MyNS
 		/// <param name="office">Federal office candidate runs for: H, S or P</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_eBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortAsync(
+		public async Task<ScheduleEByCandidatePage> SchedulesSchedule_eBy_candidateGetByDistrictAndApi_keyAndSupport_opposeAndElection_fullAndCycleAndSort_null_onlyAndPageAndStateAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndOfficeAndSortAsync(
 					string district, 
 					string api_key, 
 					Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortSupport_oppose_indicator support_oppose, 
@@ -22387,6 +22720,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleEByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -22470,7 +22807,7 @@ namespace MyNS
 		///The report associated with the transaction is either new or is the most-recently filed amendment. Undetermined version (`null`) is always included.
 		///</param>
 		/// <param name="candidate_office">Federal office candidate runs for: H, S or P</param>
-		public async Task SchedulesSchedule_eEfileGetByMax_expenditure_amountAndSupport_oppose_indicatorAndMin_expenditure_dateAndFiling_formAndMax_expenditure_dateAndMax_filed_dateAndIs_noticeAndSort_null_onlyAndSort_hide_nullAndPayee_nameAndCandidate_idAndPer_pageAndCandidate_office_districtAndSortAndApi_keyAndMin_expenditure_amountAndSpender_nameAndMin_dissemination_dateAndCandidate_office_stateAndSort_nulls_lastAndPageAndCommittee_idAndCandidate_searchAndImage_numberAndCandidate_partyAndMin_filed_dateAndMax_dissemination_dateAndMost_recentAndCandidate_officeAsync(
+		public async Task<ScheduleEEfilePage> SchedulesSchedule_eEfileGetByMax_expenditure_amountAndSupport_oppose_indicatorAndMin_expenditure_dateAndFiling_formAndMax_expenditure_dateAndMax_filed_dateAndIs_noticeAndSort_null_onlyAndSort_hide_nullAndPayee_nameAndCandidate_idAndPer_pageAndCandidate_office_districtAndSortAndApi_keyAndMin_expenditure_amountAndSpender_nameAndMin_dissemination_dateAndCandidate_office_stateAndSort_nulls_lastAndPageAndCommittee_idAndCandidate_searchAndImage_numberAndCandidate_partyAndMin_filed_dateAndMax_dissemination_dateAndMost_recentAndCandidate_officeAsync(
 					int max_expenditure_amount, 
 					Communication_costsAggregatesGetByApi_keyAndSupport_oppose_indicatorAndCycleAndSort_null_onlyAndPageAndCommittee_idAndSort_nulls_lastAndSort_hide_nullAndCandidate_idAndPer_pageAndSortSupport_oppose_indicator[] support_oppose_indicator, 
 					System.DateOnly min_expenditure_date, 
@@ -22513,6 +22850,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<ScheduleEEfilePage>(jsonReader);
 			}
 			finally
 			{
@@ -22553,7 +22894,7 @@ namespace MyNS
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
-		public async Task SchedulesSchedule_eTotalsBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<IETotalsByCandidatePage> SchedulesSchedule_eTotalsBy_candidateGetByApi_keyAndElection_fullAndCycleAndSort_nulls_lastAndPageAndSort_null_onlyAndSort_hide_nullAndCandidate_idAndPer_pageAndSortAsync(string api_key, bool election_full, int[] cycle, bool sort_nulls_last, int page, bool sort_null_only, bool sort_hide_null, string[] candidate_id, int per_page, string sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_e/totals/by_candidate/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&election_full="+election_full+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&sort_null_only="+sort_null_only+"&sort_hide_null="+sort_hide_null+"&"+string.Join("&", candidate_id.Select(z => $"candidate_id={System.Uri.EscapeDataString(z.ToString())}"))+"&per_page="+per_page+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22566,6 +22907,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<IETotalsByCandidatePage>(jsonReader);
 			}
 			finally
 			{
@@ -22621,7 +22966,7 @@ namespace MyNS
 		///</param>
 		/// <param name="max_date">Maximum date</param>
 		/// <param name="max_amount">Filter for all amounts less than a value.</param>
-		public async Task SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
+		public async Task<SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountReturn> SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountAsync(
 					System.DateOnly min_date, 
 					string max_image_number, 
 					int[] cycle, 
@@ -22654,6 +22999,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountReturn>(jsonReader);
 			}
 			finally
 			{
@@ -22676,7 +23025,7 @@ namespace MyNS
 		///API key for https://api.data.gov. Get one at https://api.data.gov/signup.
 		///</param>
 		/// <param name="per_page">The number of results returned per page. Defaults to 20.</param>
-		public async Task SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageAsync(int page, string api_key, int per_page, string sub_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageReturn> SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageAsync(int page, string api_key, int per_page, string sub_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedules/schedule_f/"+ (sub_id==null? "" : System.Uri.EscapeDataString(sub_id))+"/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&per_page="+per_page;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22689,6 +23038,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageReturn>(jsonReader);
 			}
 			finally
 			{
@@ -22719,7 +23072,7 @@ namespace MyNS
 		/// <param name="sort">Provide a field to sort by. Use `-` for descending order.
 		///</param>
 		/// <param name="sort_nulls_last">Toggle that sorts null values last</param>
-		public async Task State_election_officeGetByPageAndStateAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string state, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<StateElectionOfficeInfoPage> State_election_officeGetByPageAndStateAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastAsync(int page, string state, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, bool sort_nulls_last, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "state-election-office/?page="+page+"&state=" + (state==null? "" : System.Uri.EscapeDataString(state))+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22732,6 +23085,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<StateElectionOfficeInfoPage>(jsonReader);
 			}
 			finally
 			{
@@ -22762,7 +23119,7 @@ namespace MyNS
 		///for its ending, even year.
 		///</param>
 		/// <param name="sort_nulls_last">Toggle that sorts null values last</param>
-		public async Task TotalsBy_entityGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndCycleAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, int cycle, bool sort_nulls_last, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<EntityReceiptDisbursementTotalsPage> TotalsBy_entityGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndCycleAndSort_nulls_lastAsync(int page, string api_key, bool sort_hide_null, int per_page, bool sort_null_only, string sort, int cycle, bool sort_nulls_last, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "totals/by_entity/?page="+page+"&api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&sort_null_only="+sort_null_only+"&sort=" + (sort==null? "" : System.Uri.EscapeDataString(sort))+"&cycle="+cycle+"&sort_nulls_last="+sort_nulls_last;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22775,6 +23132,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<EntityReceiptDisbursementTotalsPage>(jsonReader);
 			}
 			finally
 			{
@@ -22810,7 +23171,7 @@ namespace MyNS
 		/// <param name="sort">
 		///Provide a field to sort by. Use `-` for descending order. ex: `-case_no`
 		///</param>
-		public async Task TotalsInaugural_committeesBy_contributorGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndContributor_nameAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, string[] contributor_name, bool sort_hide_null, int per_page, string[] sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<InauguralDonationsPage> TotalsInaugural_committeesBy_contributorGetByApi_keyAndCycleAndSort_nulls_lastAndPageAndCommittee_idAndSort_null_onlyAndContributor_nameAndSort_hide_nullAndPer_pageAndSortAsync(string api_key, int[] cycle, bool sort_nulls_last, int page, string[] committee_id, bool sort_null_only, string[] contributor_name, bool sort_hide_null, int per_page, string[] sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "totals/inaugural_committees/by_contributor/?api_key=" + (api_key==null? "" : System.Uri.EscapeDataString(api_key))+"&"+string.Join("&", cycle.Select(z => $"cycle={z}"))+"&sort_nulls_last="+sort_nulls_last+"&page="+page+"&"+string.Join("&", committee_id.Select(z => $"committee_id={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_null_only="+sort_null_only+"&"+string.Join("&", contributor_name.Select(z => $"contributor_name={System.Uri.EscapeDataString(z.ToString())}"))+"&sort_hide_null="+sort_hide_null+"&per_page="+per_page+"&"+string.Join("&", sort.Select(z => $"sort={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22823,6 +23184,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<InauguralDonationsPage>(jsonReader);
 			}
 			finally
 			{
@@ -22937,7 +23302,7 @@ namespace MyNS
 		///Filter for all amounts greater than a value.
 		///</param>
 		/// <param name="entity_type">Committee groupings based on FEC filing form.                 Choose one of: `presidential`, `pac`, `party`, `pac-party`,                 `house-senate`, or `ie-only`</param>
-		public async Task Totals_entity_typeGetByTreasurer_nameAndMax_disbursementsAndCommittee_stateAndCycleAndSort_null_onlyAndSponsor_candidate_idAndMin_disbursementsAndMin_last_cash_on_hand_end_periodAndMax_last_cash_on_hand_end_periodAndSort_hide_nullAndPer_pageAndFiling_frequencyAndSortAndMax_last_debts_owed_by_committeeAndMin_first_f1_dateAndCommittee_designationAndApi_keyAndMax_receiptsAndCommittee_typeAndSort_nulls_lastAndPageAndCommittee_idAndMin_last_debts_owed_by_committeeAndMax_first_f1_dateAndOrganization_typeAndMin_receiptsAsync(
+		public async Task<CommitteeTotalsPage> Totals_entity_typeGetByTreasurer_nameAndMax_disbursementsAndCommittee_stateAndCycleAndSort_null_onlyAndSponsor_candidate_idAndMin_disbursementsAndMin_last_cash_on_hand_end_periodAndMax_last_cash_on_hand_end_periodAndSort_hide_nullAndPer_pageAndFiling_frequencyAndSortAndMax_last_debts_owed_by_committeeAndMin_first_f1_dateAndCommittee_designationAndApi_keyAndMax_receiptsAndCommittee_typeAndSort_nulls_lastAndPageAndCommittee_idAndMin_last_debts_owed_by_committeeAndMax_first_f1_dateAndOrganization_typeAndMin_receiptsAsync(
 					string[] treasurer_name, 
 					string max_disbursements, 
 					string[] committee_state, 
@@ -22978,6 +23343,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommitteeTotalsPage>(jsonReader);
 			}
 			finally
 			{
@@ -23119,6 +23488,16 @@ namespace MyNS
 		president = 2,
 	}
 	
+	public class Election_datesGetByElection_stateAndMax_election_dateAndElection_districtAndMin_update_dateAndSort_null_onlyAndSort_hide_nullAndMax_create_dateAndPer_pageAndElection_yearAndSortAndMin_create_dateAndApi_keyAndElection_partyAndOffice_soughtAndSort_nulls_lastAndPageAndMax_update_dateAndElection_type_idAndMax_primary_general_dateAndMin_election_dateAndMin_primary_general_dateReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public ElectionDate[] Results { get; set; }
+	}
+	
 	public enum FilingsGetByIs_amendedAndMin_receipt_dateAndForm_categoryAndRequest_typeAndPrimary_general_indicatorAndCycleAndSort_null_onlyAndMax_receipt_dateAndSort_hide_nullAndCandidate_idAndFile_numberAndPer_pageAndOfficeAndSortAndQ_filerAndDistrictAndApi_keyAndFiler_typeAndMost_recentAndReport_typeAndCommittee_typeAndPartyAndForm_typeAndSort_nulls_lastAndPageAndStateAndReport_yearAndCommittee_idAndAmendment_indicatorAndDocument_typeAndBeginning_image_numberFiler_type
 	{
 		
@@ -23161,6 +23540,636 @@ namespace MyNS
 		statutes = 5,
 	}
 	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="admin_fines")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_fines[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_fines { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="adrs")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrs[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrs { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="advisory_opinions")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinions[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="murs")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMurs[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMurs { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="regulations")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnRegulations[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnRegulations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="statutes")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnStatutes[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnStatutes { get; set; }
+		
+		/// <summary>
+		/// Total number of Admin Fines matching the search criteria
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="total_admin_fines")]
+		public System.Nullable<System.Int32> Total_admin_fines { get; set; }
+		
+		/// <summary>
+		/// Total number of ADRs matching the search criteria
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="total_adrs")]
+		public System.Nullable<System.Int32> Total_adrs { get; set; }
+		
+		/// <summary>
+		/// Total number of Advisory Opinions matching the search criteria
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="total_advisory_opinions")]
+		public System.Nullable<System.Int32> Total_advisory_opinions { get; set; }
+		
+		/// <summary>
+		/// Total number of legal documents matching the search criteria
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="total_all")]
+		public System.Nullable<System.Int32> Total_all { get; set; }
+		
+		/// <summary>
+		/// Total number of MURs matching the search criteria
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="total_murs")]
+		public System.Nullable<System.Int32> Total_murs { get; set; }
+		
+		/// <summary>
+		/// Total number of Regulations matching the search criteria
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="total_regulations")]
+		public System.Nullable<System.Int32> Total_regulations { get; set; }
+		
+		/// <summary>
+		/// Total number of Statutes matching the search criteria
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="total_statutes")]
+		public System.Nullable<System.Int32> Total_statutes { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_fines
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="challenge_outcome")]
+		public string Challenge_outcome { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="challenge_receipt_date")]
+		public System.Nullable<System.DateOnly> Challenge_receipt_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="check_amount")]
+		public System.Nullable<System.Double> Check_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="commission_votes")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_finesCommission_votes[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_finesCommission_votes { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee_id")]
+		public string Committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="doc_id")]
+		public string Doc_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_highlights")]
+		public string Document_highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="documents")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_finesDocuments[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_finesDocuments { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="final_determination_amount")]
+		public System.Nullable<System.Double> Final_determination_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="final_determination_date")]
+		public System.Nullable<System.DateOnly> Final_determination_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="highlights")]
+		public string[] Highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="petition_court_decision_date")]
+		public System.Nullable<System.DateOnly> Petition_court_decision_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="petition_court_filing_date")]
+		public System.Nullable<System.DateOnly> Petition_court_filing_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="reason_to_believe_action_date")]
+		public System.Nullable<System.DateOnly> Reason_to_believe_action_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="reason_to_believe_fine_amount")]
+		public System.Nullable<System.Double> Reason_to_believe_fine_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="report_type")]
+		public string Report_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="report_year")]
+		public string Report_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="treasury_referral_amount")]
+		public System.Nullable<System.Double> Treasury_referral_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="treasury_referral_date")]
+		public System.Nullable<System.DateOnly> Treasury_referral_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_finesCommission_votes
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public string Action { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="vote_date")]
+		public System.Nullable<System.DateOnly> Vote_date { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdmin_finesDocuments
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="category")]
+		public string Category { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_date")]
+		public System.Nullable<System.DateOnly> Document_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_id")]
+		public System.Nullable<System.Int32> Document_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="length")]
+		public System.Nullable<System.Int32> Length { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrs
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="close_date")]
+		public System.Nullable<System.DateOnly> Close_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="commission_votes")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsCommission_votes[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsCommission_votes { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="dispositions")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDispositions[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDispositions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="doc_id")]
+		public string Doc_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_highlights")]
+		public string Document_highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="documents")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDocuments[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDocuments { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_cycles")]
+		public System.Nullable<System.Int32> Election_cycles { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="highlights")]
+		public string[] Highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="open_date")]
+		public System.Nullable<System.DateOnly> Open_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="participants")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsParticipants[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsParticipants { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="respondents")]
+		public string[] Respondents { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="subjects")]
+		public string[] Subjects { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsCommission_votes
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public string Action { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="vote_date")]
+		public System.Nullable<System.DateOnly> Vote_date { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDispositions
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="citations")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDispositionsCitations[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDispositionsCitations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="disposition")]
+		public string Disposition { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="penalty")]
+		public System.Nullable<System.Double> Penalty { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="respondent")]
+		public string Respondent { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDispositionsCitations
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="text")]
+		public string Text { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsDocuments
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="category")]
+		public string Category { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_date")]
+		public System.Nullable<System.DateOnly> Document_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_id")]
+		public System.Nullable<System.Int32> Document_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="length")]
+		public System.Nullable<System.Int32> Length { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdrsParticipants
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="citations")]
+		public string Citations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="role")]
+		public string Role { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinions
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="ao_citations")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsAo_citations[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsAo_citations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="aos_cited_by")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsAos_cited_by[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsAos_cited_by { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="commenter_names")]
+		public string[] Commenter_names { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_highlights")]
+		public string Document_highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="documents")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsDocuments[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsDocuments { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entities")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsEntities[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsEntities { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="highlights")]
+		public string[] Highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="is_pending")]
+		public System.Nullable<System.Boolean> Is_pending { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="issue_date")]
+		public System.Nullable<System.DateOnly> Issue_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="regulatory_citations")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsRegulatory_citations[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsRegulatory_citations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="representative_names")]
+		public string[] Representative_names { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="request_date")]
+		public System.Nullable<System.DateOnly> Request_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="requestor_names")]
+		public string[] Requestor_names { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="requestor_types")]
+		public string[] Requestor_types { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="statutory_citations")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsStatutory_citations[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsStatutory_citations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="summary")]
+		public string Summary { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsAo_citations
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsAos_cited_by
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsDocuments
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="category")]
+		public string Category { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="date")]
+		public System.Nullable<System.DateOnly> Date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_id")]
+		public System.Nullable<System.Int32> Document_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsEntities
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="role")]
+		public string Role { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsRegulatory_citations
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="part")]
+		public System.Nullable<System.Int32> Part { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="section")]
+		public System.Nullable<System.Int32> Section { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public System.Nullable<System.Int32> Title { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnAdvisory_opinionsStatutory_citations
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="section")]
+		public string Section { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public System.Nullable<System.Int32> Title { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMurs
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="close_date")]
+		public System.Nullable<System.DateOnly> Close_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="commission_votes")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursCommission_votes[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursCommission_votes { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="dispositions")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDispositions[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDispositions { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="doc_id")]
+		public string Doc_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_highlights")]
+		public string Document_highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="documents")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDocuments[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDocuments { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_cycles")]
+		public System.Nullable<System.Int32> Election_cycles { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="highlights")]
+		public string[] Highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="mur_type")]
+		public System.Nullable<LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursMur_type> Mur_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="open_date")]
+		public System.Nullable<System.DateOnly> Open_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="participants")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursParticipants[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursParticipants { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="respondents")]
+		public string[] Respondents { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="subjects")]
+		public string[] Subjects { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursCommission_votes
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action")]
+		public string Action { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="vote_date")]
+		public System.Nullable<System.DateOnly> Vote_date { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDispositions
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="citations")]
+		public LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDispositionsCitations[] LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDispositionsCitations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="disposition")]
+		public string Disposition { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="penalty")]
+		public System.Nullable<System.Double> Penalty { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="respondent")]
+		public string Respondent { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDispositionsCitations
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="text")]
+		public string Text { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursDocuments
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="category")]
+		public string Category { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_date")]
+		public System.Nullable<System.DateOnly> Document_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_id")]
+		public System.Nullable<System.Int32> Document_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="length")]
+		public System.Nullable<System.Int32> Length { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursMur_type
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="current")]
+		current = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="archived")]
+		archived = 1,
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnMursParticipants
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="citations")]
+		public string Citations { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="role")]
+		public string Role { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnRegulations
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="doc_id")]
+		public string Doc_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_highlights")]
+		public string Document_highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="highlights")]
+		public string[] Highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class LegalSearchGetByCase_statutory_citationAndAf_min_rtb_dateAndAf_report_yearAndQAndFrom_hitAndAo_requestor_typeAndCase_max_close_dateAndAo_is_pendingAndAf_fd_fine_amountAndCase_min_open_dateAndAo_min_issue_dateAndSortAndAo_citation_require_allAndCase_doc_category_idAndAo_statusAndAf_max_rtb_dateAndAf_rtb_fine_amountAndCase_respondentsAndAo_entity_nameAndAo_requestorAndAo_categoryAndAo_regulatory_citationAndCase_regulatory_citationAndCase_citation_require_allAndCase_dispositionsAndAo_nameAndAf_max_fd_dateAndAo_max_request_dateAndMur_typeAndHits_returnedAndCase_election_cyclesAndCase_min_close_dateAndAo_max_issue_dateAndAf_committee_idAndAf_min_fd_dateAndCase_max_open_dateAndApi_keyAndAo_min_request_dateAndAo_noAndTypeAndCase_noAndAo_statutory_citationAndAf_nameReturnStatutes
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="chapter")]
+		public string Chapter { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="doc_id")]
+		public string Doc_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="document_highlights")]
+		public string Document_highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="highlights")]
+		public string[] Highlights { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="no")]
+		public string No { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class Reporting_datesGetByApi_keyAndMin_update_dateAndReport_typeAndMin_due_dateAndSort_null_onlyAndPageAndMax_due_dateAndReport_yearAndSort_nulls_lastAndMax_create_dateAndMax_update_dateAndPer_pageAndSort_hide_nullAndSortAndMin_create_dateReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public ReportDate[] Results { get; set; }
+	}
+	
 	public enum Reports_entity_typeGetByMax_party_coordinated_expendituresAndMax_debts_owed_expendituresAndMin_receipts_amountAndMin_debts_owed_amountAndMax_receipt_dateAndSort_hide_nullAndCandidate_idAndSortAndQ_spenderAndMax_receipts_amountAndFiler_typeAndReport_typeAndMax_total_contributionsAndSort_nulls_lastAndMax_independent_expendituresAndMin_total_contributionsAndMin_party_coordinated_expendituresAndBeginning_image_numberAndMin_receipt_dateAndIs_amendedAndMax_disbursements_amountAndMax_cash_on_hand_end_period_amountAndAmendment_indicatorAndCycleAndSort_null_onlyAndMin_independent_expendituresAndPer_pageAndQ_filerAndApi_keyAndCommittee_typeAndPageAndYearAndCommittee_idAndMin_cash_on_hand_end_period_amountAndMin_disbursements_amountAndMost_recentFiler_type
 	{
 		
@@ -23187,6 +24196,1096 @@ namespace MyNS
 		ieMinusonly = 3,
 	}
 	
+	public class SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountReturnResults[] SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountReturnResults { get; set; }
+	}
+	
+	public class SchedulesSchedule_cGetByMin_payment_to_dateAndMax_image_numberAndMin_image_numberAndMax_incurred_dateAndSort_null_onlyAndLast_indexAndSort_hide_nullAndMin_amountAndPer_pageAndLoan_source_nameAndLine_numberAndSortAndMax_payment_to_dateAndCandidate_nameAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMin_incurred_dateAndMax_amountReturnResults
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code")]
+		public string Action_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code_full")]
+		public string Action_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_first_name")]
+		public string Candidate_first_name { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each candidate registered with the FEC.
+		///If a person runs for several offices, that person will have separate candidate IDs for each office.
+		///First character indicates office - [P]residential, [H]ouse, [S]enate].
+		///Second character is the last digit of the two-year period the ID was created.
+		///Third and fourth is the candidate state. Presidential IDs don't have state.
+		///Fifth and sixth is the district when the candidate first ran. This does not change if the
+		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
+		///The rest is sequence.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_id")]
+		public string Candidate_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_last_name")]
+		public string Candidate_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_middle_name")]
+		public string Candidate_middle_name { get; set; }
+		
+		/// <summary>
+		/// Name of candidate running for office
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_name")]
+		public string Candidate_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office")]
+		public string Candidate_office { get; set; }
+		
+		/// <summary>
+		/// Two-digit US House distirict of the office the candidate is running for. Presidential, Senate and House at-large candidates will have District 00.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_district")]
+		public string Candidate_office_district { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_full")]
+		public string Candidate_office_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state")]
+		public string Candidate_office_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state_full")]
+		public string Candidate_office_state_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_prefix")]
+		public string Candidate_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_suffix")]
+		public string Candidate_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee")]
+		public CommitteeHistory Committee { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_id")]
+		public string Committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="cycle")]
+		public System.Nullable<System.Int32> Cycle { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="due_date_terms")]
+		public string Due_date_terms { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_type")]
+		public string Election_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_type_full")]
+		public string Election_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type")]
+		public string Entity_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type_full")]
+		public string Entity_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="fec_committee_id")]
+		public string Fec_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="fec_election_type_full")]
+		public string Fec_election_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="fec_election_type_year")]
+		public string Fec_election_type_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="file_number")]
+		public System.Nullable<System.Int32> File_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="filing_form")]
+		public string Filing_form { get; set; }
+		
+		/// <summary>
+		/// 
+		///An unique identifier for each page where the electronic or paper filing is reported.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="image_number")]
+		public string Image_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="incurred_date")]
+		public System.Nullable<System.DateOnly> Incurred_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="interest_rate_terms")]
+		public string Interest_rate_terms { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="line_number")]
+		public string Line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="link_id")]
+		public System.Nullable<System.Int32> Link_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="load_date")]
+		public System.Nullable<System.DateTimeOffset> Load_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_balance")]
+		public System.Nullable<System.Single> Loan_balance { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_city")]
+		public string Loan_source_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_first_name")]
+		public string Loan_source_first_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_last_name")]
+		public string Loan_source_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_middle_name")]
+		public string Loan_source_middle_name { get; set; }
+		
+		/// <summary>
+		/// Source of the loan (i.e., bank loan, brokerage account, credit card, home equity line of credit,               other line of credit, or personal funds of the candidate
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="loan_source_name")]
+		public string Loan_source_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_prefix")]
+		public string Loan_source_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_state")]
+		public string Loan_source_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_street_1")]
+		public string Loan_source_street_1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_street_2")]
+		public string Loan_source_street_2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_suffix")]
+		public string Loan_source_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_zip")]
+		public System.Nullable<System.Int32> Loan_source_zip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_code")]
+		public string Memo_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_text")]
+		public string Memo_text { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_loan_amount")]
+		public System.Nullable<System.Single> Original_loan_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_sub_id")]
+		public System.Nullable<System.Int32> Original_sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payment_to_date")]
+		public System.Nullable<System.Single> Payment_to_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_url")]
+		public string Pdf_url { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="personally_funded")]
+		public string Personally_funded { get; set; }
+		
+		/// <summary>
+		/// Name of report where the underlying data comes from:
+		///    - 10D Pre-Election
+		///    - 10G Pre-General
+		///    - 10P Pre-Primary
+		///    - 10R Pre-Run-Off
+		///    - 10S Pre-Special
+		///    - 12C Pre-Convention
+		///    - 12G Pre-General
+		///    - 12P Pre-Primary
+		///    - 12R Pre-Run-Off
+		///    - 12S Pre-Special
+		///    - 30D Post-Election
+		///    - 30G Post-General
+		///    - 30P Post-Primary
+		///    - 30R Post-Run-Off
+		///    - 30S Post-Special
+		///    - 60D Post-Convention
+		///    - M1  January Monthly
+		///    - M10 October Monthly
+		///    - M11 November Monthly
+		///    - M12 December Monthly
+		///    - M2  February Monthly
+		///    - M3  March Monthly
+		///    - M4  April Monthly
+		///    - M5  May Monthly
+		///    - M6  June Monthly
+		///    - M7  July Monthly
+		///    - M8  August Monthly
+		///    - M9  September Monthly
+		///    - MY  Mid-Year Report
+		///    - Q1  April Quarterly
+		///    - Q2  July Quarterly
+		///    - Q3  October Quarterly
+		///    - TER Termination Report
+		///    - YE  Year-End
+		///    - ADJ COMP ADJUST AMEND
+		///    - CA  COMPREHENSIVE AMEND
+		///    - 90S Post Inaugural Supplement
+		///    - 90D Post Inaugural
+		///    - 48  48 Hour Notification
+		///    - 24  24 Hour Notification
+		///    - M7S July Monthly/Semi-Annual
+		///    - MSA Monthly Semi-Annual (MY)
+		///    - MYS Monthly Year End/Semi-Annual
+		///    - Q2S July Quarterly/Semi-Annual
+		///    - QSA Quarterly Semi-Annual (MY)
+		///    - QYS Quarterly Year End/Semi-Annual
+		///    - QYE Quarterly Semi-Annual (YE)
+		///    - QMS Quarterly Mid-Year/ Semi-Annual
+		///    - MSY Monthly Semi-Annual (YE)
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_type")]
+		public string Report_type { get; set; }
+		
+		/// <summary>
+		/// 
+		///Forms with coverage date - 
+		///    year from the coverage ending date.
+		///Forms without coverage date - 
+		///    year from the receipt date.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_year")]
+		public System.Nullable<System.Int32> Report_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_a_line_number")]
+		public System.Nullable<System.Int32> Schedule_a_line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type")]
+		public string Schedule_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type_full")]
+		public string Schedule_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="secured_ind")]
+		public string Secured_ind { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sub_id")]
+		public string Sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="transaction_id")]
+		public string Transaction_id { get; set; }
+	}
+	
+	public class SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturnResults[] SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturnResults { get; set; }
+	}
+	
+	public class SchedulesSchedule_c_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturnResults
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code")]
+		public string Action_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code_full")]
+		public string Action_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_first_name")]
+		public string Candidate_first_name { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each candidate registered with the FEC.
+		///If a person runs for several offices, that person will have separate candidate IDs for each office.
+		///First character indicates office - [P]residential, [H]ouse, [S]enate].
+		///Second character is the last digit of the two-year period the ID was created.
+		///Third and fourth is the candidate state. Presidential IDs don't have state.
+		///Fifth and sixth is the district when the candidate first ran. This does not change if the
+		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
+		///The rest is sequence.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_id")]
+		public string Candidate_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_last_name")]
+		public string Candidate_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_middle_name")]
+		public string Candidate_middle_name { get; set; }
+		
+		/// <summary>
+		/// Name of candidate running for office
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_name")]
+		public string Candidate_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office")]
+		public string Candidate_office { get; set; }
+		
+		/// <summary>
+		/// Two-digit US House distirict of the office the candidate is running for. Presidential, Senate and House at-large candidates will have District 00.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_district")]
+		public string Candidate_office_district { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_full")]
+		public string Candidate_office_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state")]
+		public string Candidate_office_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state_full")]
+		public string Candidate_office_state_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_prefix")]
+		public string Candidate_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_suffix")]
+		public string Candidate_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee")]
+		public CommitteeHistory Committee { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_id")]
+		public string Committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="cycle")]
+		public System.Nullable<System.Int32> Cycle { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="due_date_terms")]
+		public string Due_date_terms { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_type")]
+		public string Election_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_type_full")]
+		public string Election_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type")]
+		public string Entity_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type_full")]
+		public string Entity_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="fec_committee_id")]
+		public string Fec_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="fec_election_type_full")]
+		public string Fec_election_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="fec_election_type_year")]
+		public string Fec_election_type_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="file_number")]
+		public System.Nullable<System.Int32> File_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="filing_form")]
+		public string Filing_form { get; set; }
+		
+		/// <summary>
+		/// 
+		///An unique identifier for each page where the electronic or paper filing is reported.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="image_number")]
+		public string Image_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="incurred_date")]
+		public System.Nullable<System.DateOnly> Incurred_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="interest_rate_terms")]
+		public string Interest_rate_terms { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="line_number")]
+		public string Line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="link_id")]
+		public System.Nullable<System.Int32> Link_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="load_date")]
+		public System.Nullable<System.DateTimeOffset> Load_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_balance")]
+		public System.Nullable<System.Single> Loan_balance { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_city")]
+		public string Loan_source_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_first_name")]
+		public string Loan_source_first_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_last_name")]
+		public string Loan_source_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_middle_name")]
+		public string Loan_source_middle_name { get; set; }
+		
+		/// <summary>
+		/// Source of the loan (i.e., bank loan, brokerage account, credit card, home equity line of credit,               other line of credit, or personal funds of the candidate
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="loan_source_name")]
+		public string Loan_source_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_prefix")]
+		public string Loan_source_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_state")]
+		public string Loan_source_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_street_1")]
+		public string Loan_source_street_1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_street_2")]
+		public string Loan_source_street_2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_suffix")]
+		public string Loan_source_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="loan_source_zip")]
+		public System.Nullable<System.Int32> Loan_source_zip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_code")]
+		public string Memo_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_text")]
+		public string Memo_text { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_loan_amount")]
+		public System.Nullable<System.Single> Original_loan_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_sub_id")]
+		public System.Nullable<System.Int32> Original_sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payment_to_date")]
+		public System.Nullable<System.Single> Payment_to_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_url")]
+		public string Pdf_url { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="personally_funded")]
+		public string Personally_funded { get; set; }
+		
+		/// <summary>
+		/// Name of report where the underlying data comes from:
+		///    - 10D Pre-Election
+		///    - 10G Pre-General
+		///    - 10P Pre-Primary
+		///    - 10R Pre-Run-Off
+		///    - 10S Pre-Special
+		///    - 12C Pre-Convention
+		///    - 12G Pre-General
+		///    - 12P Pre-Primary
+		///    - 12R Pre-Run-Off
+		///    - 12S Pre-Special
+		///    - 30D Post-Election
+		///    - 30G Post-General
+		///    - 30P Post-Primary
+		///    - 30R Post-Run-Off
+		///    - 30S Post-Special
+		///    - 60D Post-Convention
+		///    - M1  January Monthly
+		///    - M10 October Monthly
+		///    - M11 November Monthly
+		///    - M12 December Monthly
+		///    - M2  February Monthly
+		///    - M3  March Monthly
+		///    - M4  April Monthly
+		///    - M5  May Monthly
+		///    - M6  June Monthly
+		///    - M7  July Monthly
+		///    - M8  August Monthly
+		///    - M9  September Monthly
+		///    - MY  Mid-Year Report
+		///    - Q1  April Quarterly
+		///    - Q2  July Quarterly
+		///    - Q3  October Quarterly
+		///    - TER Termination Report
+		///    - YE  Year-End
+		///    - ADJ COMP ADJUST AMEND
+		///    - CA  COMPREHENSIVE AMEND
+		///    - 90S Post Inaugural Supplement
+		///    - 90D Post Inaugural
+		///    - 48  48 Hour Notification
+		///    - 24  24 Hour Notification
+		///    - M7S July Monthly/Semi-Annual
+		///    - MSA Monthly Semi-Annual (MY)
+		///    - MYS Monthly Year End/Semi-Annual
+		///    - Q2S July Quarterly/Semi-Annual
+		///    - QSA Quarterly Semi-Annual (MY)
+		///    - QYS Quarterly Year End/Semi-Annual
+		///    - QYE Quarterly Semi-Annual (YE)
+		///    - QMS Quarterly Mid-Year/ Semi-Annual
+		///    - MSY Monthly Semi-Annual (YE)
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_type")]
+		public string Report_type { get; set; }
+		
+		/// <summary>
+		/// 
+		///Forms with coverage date - 
+		///    year from the coverage ending date.
+		///Forms without coverage date - 
+		///    year from the receipt date.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_year")]
+		public System.Nullable<System.Int32> Report_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_a_line_number")]
+		public System.Nullable<System.Int32> Schedule_a_line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type")]
+		public string Schedule_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type_full")]
+		public string Schedule_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="secured_ind")]
+		public string Secured_ind { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sub_id")]
+		public string Sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="transaction_id")]
+		public string Transaction_id { get; set; }
+	}
+	
+	public class SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningReturnResults[] SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningReturnResults { get; set; }
+	}
+	
+	public class SchedulesSchedule_dGetByMax_payment_periodAndMin_dateAndMax_image_numberAndMax_amount_outstanding_closeAndMin_image_numberAndSort_null_onlyAndMin_payment_periodAndMin_amount_incurredAndCreditor_debtor_nameAndSort_hide_nullAndCandidate_idAndPer_pageAndMin_amount_outstanding_beginningAndSortAndMin_amount_outstanding_closeAndApi_keyAndNature_of_debtAndMax_amount_incurredAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amount_outstanding_beginningReturnResults
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code")]
+		public string Action_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code_full")]
+		public string Action_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="amount_incurred_period")]
+		public System.Nullable<System.Single> Amount_incurred_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_first_name")]
+		public string Candidate_first_name { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each candidate registered with the FEC.
+		///If a person runs for several offices, that person will have separate candidate IDs for each office.
+		///First character indicates office - [P]residential, [H]ouse, [S]enate].
+		///Second character is the last digit of the two-year period the ID was created.
+		///Third and fourth is the candidate state. Presidential IDs don't have state.
+		///Fifth and sixth is the district when the candidate first ran. This does not change if the
+		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
+		///The rest is sequence.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_id")]
+		public string Candidate_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_last_name")]
+		public string Candidate_last_name { get; set; }
+		
+		/// <summary>
+		/// Name of candidate running for office
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_name")]
+		public string Candidate_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office")]
+		public string Candidate_office { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_district")]
+		public string Candidate_office_district { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state")]
+		public string Candidate_office_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state_full")]
+		public string Candidate_office_state_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee")]
+		public CommitteeHistory Committee { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_id")]
+		public string Committee_id { get; set; }
+		
+		/// <summary>
+		/// The name of the committee. If a committee changes its name,     the most recent name will be shown. Committee names are not unique. Use committee_id     for looking up records.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_name")]
+		public string Committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_city")]
+		public string Conduit_committee_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_id")]
+		public string Conduit_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_name")]
+		public string Conduit_committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_state")]
+		public string Conduit_committee_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street1")]
+		public string Conduit_committee_street1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street2")]
+		public string Conduit_committee_street2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_zip")]
+		public System.Nullable<System.Int32> Conduit_committee_zip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_city")]
+		public string Creditor_debtor_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_first_name")]
+		public string Creditor_debtor_first_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_id")]
+		public string Creditor_debtor_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_last_name")]
+		public string Creditor_debtor_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_middle_name")]
+		public string Creditor_debtor_middle_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_name")]
+		public string Creditor_debtor_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_prefix")]
+		public string Creditor_debtor_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_state")]
+		public string Creditor_debtor_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_street1")]
+		public string Creditor_debtor_street1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_street2")]
+		public string Creditor_debtor_street2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_suffix")]
+		public string Creditor_debtor_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_cycle")]
+		public System.Nullable<System.Int32> Election_cycle { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type")]
+		public string Entity_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="file_number")]
+		public System.Nullable<System.Int32> File_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="filing_form")]
+		public string Filing_form { get; set; }
+		
+		/// <summary>
+		/// 
+		///An unique identifier for each page where the electronic or paper filing is reported.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="image_number")]
+		public string Image_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="line_number")]
+		public string Line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="link_id")]
+		public System.Nullable<System.Int32> Link_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="load_date")]
+		public System.Nullable<System.DateOnly> Load_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="nature_of_debt")]
+		public string Nature_of_debt { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_sub_id")]
+		public System.Nullable<System.Int32> Original_sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="outstanding_balance_beginning_of_period")]
+		public System.Nullable<System.Single> Outstanding_balance_beginning_of_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="outstanding_balance_close_of_period")]
+		public System.Nullable<System.Single> Outstanding_balance_close_of_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payment_period")]
+		public System.Nullable<System.Single> Payment_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_url")]
+		public string Pdf_url { get; set; }
+		
+		/// <summary>
+		/// Name of report where the underlying data comes from:
+		///    - 10D Pre-Election
+		///    - 10G Pre-General
+		///    - 10P Pre-Primary
+		///    - 10R Pre-Run-Off
+		///    - 10S Pre-Special
+		///    - 12C Pre-Convention
+		///    - 12G Pre-General
+		///    - 12P Pre-Primary
+		///    - 12R Pre-Run-Off
+		///    - 12S Pre-Special
+		///    - 30D Post-Election
+		///    - 30G Post-General
+		///    - 30P Post-Primary
+		///    - 30R Post-Run-Off
+		///    - 30S Post-Special
+		///    - 60D Post-Convention
+		///    - M1  January Monthly
+		///    - M10 October Monthly
+		///    - M11 November Monthly
+		///    - M12 December Monthly
+		///    - M2  February Monthly
+		///    - M3  March Monthly
+		///    - M4  April Monthly
+		///    - M5  May Monthly
+		///    - M6  June Monthly
+		///    - M7  July Monthly
+		///    - M8  August Monthly
+		///    - M9  September Monthly
+		///    - MY  Mid-Year Report
+		///    - Q1  April Quarterly
+		///    - Q2  July Quarterly
+		///    - Q3  October Quarterly
+		///    - TER Termination Report
+		///    - YE  Year-End
+		///    - ADJ COMP ADJUST AMEND
+		///    - CA  COMPREHENSIVE AMEND
+		///    - 90S Post Inaugural Supplement
+		///    - 90D Post Inaugural
+		///    - 48  48 Hour Notification
+		///    - 24  24 Hour Notification
+		///    - M7S July Monthly/Semi-Annual
+		///    - MSA Monthly Semi-Annual (MY)
+		///    - MYS Monthly Year End/Semi-Annual
+		///    - Q2S July Quarterly/Semi-Annual
+		///    - QSA Quarterly Semi-Annual (MY)
+		///    - QYS Quarterly Year End/Semi-Annual
+		///    - QYE Quarterly Semi-Annual (YE)
+		///    - QMS Quarterly Mid-Year/ Semi-Annual
+		///    - MSY Monthly Semi-Annual (YE)
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_type")]
+		public string Report_type { get; set; }
+		
+		/// <summary>
+		/// 
+		///Forms with coverage date - 
+		///    year from the coverage ending date.
+		///Forms without coverage date - 
+		///    year from the receipt date.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_year")]
+		public System.Nullable<System.Int32> Report_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type")]
+		public string Schedule_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type_full")]
+		public string Schedule_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sub_id")]
+		public string Sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="transaction_id")]
+		public string Transaction_id { get; set; }
+	}
+	
+	public class SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturnResults[] SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturnResults { get; set; }
+	}
+	
+	public class SchedulesSchedule_d_sub_idGetByPageAndApi_keyAndSort_hide_nullAndPer_pageAndSort_null_onlyAndSortAndSort_nulls_lastReturnResults
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code")]
+		public string Action_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code_full")]
+		public string Action_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="amount_incurred_period")]
+		public System.Nullable<System.Single> Amount_incurred_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_first_name")]
+		public string Candidate_first_name { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each candidate registered with the FEC.
+		///If a person runs for several offices, that person will have separate candidate IDs for each office.
+		///First character indicates office - [P]residential, [H]ouse, [S]enate].
+		///Second character is the last digit of the two-year period the ID was created.
+		///Third and fourth is the candidate state. Presidential IDs don't have state.
+		///Fifth and sixth is the district when the candidate first ran. This does not change if the
+		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
+		///The rest is sequence.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_id")]
+		public string Candidate_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_last_name")]
+		public string Candidate_last_name { get; set; }
+		
+		/// <summary>
+		/// Name of candidate running for office
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_name")]
+		public string Candidate_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office")]
+		public string Candidate_office { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_district")]
+		public string Candidate_office_district { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state")]
+		public string Candidate_office_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state_full")]
+		public string Candidate_office_state_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee")]
+		public CommitteeHistory Committee { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_id")]
+		public string Committee_id { get; set; }
+		
+		/// <summary>
+		/// The name of the committee. If a committee changes its name,     the most recent name will be shown. Committee names are not unique. Use committee_id     for looking up records.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_name")]
+		public string Committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_city")]
+		public string Conduit_committee_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_id")]
+		public string Conduit_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_name")]
+		public string Conduit_committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_state")]
+		public string Conduit_committee_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street1")]
+		public string Conduit_committee_street1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street2")]
+		public string Conduit_committee_street2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_zip")]
+		public System.Nullable<System.Int32> Conduit_committee_zip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_city")]
+		public string Creditor_debtor_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_first_name")]
+		public string Creditor_debtor_first_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_id")]
+		public string Creditor_debtor_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_last_name")]
+		public string Creditor_debtor_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_middle_name")]
+		public string Creditor_debtor_middle_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_name")]
+		public string Creditor_debtor_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_prefix")]
+		public string Creditor_debtor_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_state")]
+		public string Creditor_debtor_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_street1")]
+		public string Creditor_debtor_street1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_street2")]
+		public string Creditor_debtor_street2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="creditor_debtor_suffix")]
+		public string Creditor_debtor_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_cycle")]
+		public System.Nullable<System.Int32> Election_cycle { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type")]
+		public string Entity_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="file_number")]
+		public System.Nullable<System.Int32> File_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="filing_form")]
+		public string Filing_form { get; set; }
+		
+		/// <summary>
+		/// 
+		///An unique identifier for each page where the electronic or paper filing is reported.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="image_number")]
+		public string Image_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="line_number")]
+		public string Line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="link_id")]
+		public System.Nullable<System.Int32> Link_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="load_date")]
+		public System.Nullable<System.DateOnly> Load_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="nature_of_debt")]
+		public string Nature_of_debt { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_sub_id")]
+		public System.Nullable<System.Int32> Original_sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="outstanding_balance_beginning_of_period")]
+		public System.Nullable<System.Single> Outstanding_balance_beginning_of_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="outstanding_balance_close_of_period")]
+		public System.Nullable<System.Single> Outstanding_balance_close_of_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payment_period")]
+		public System.Nullable<System.Single> Payment_period { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_url")]
+		public string Pdf_url { get; set; }
+		
+		/// <summary>
+		/// Name of report where the underlying data comes from:
+		///    - 10D Pre-Election
+		///    - 10G Pre-General
+		///    - 10P Pre-Primary
+		///    - 10R Pre-Run-Off
+		///    - 10S Pre-Special
+		///    - 12C Pre-Convention
+		///    - 12G Pre-General
+		///    - 12P Pre-Primary
+		///    - 12R Pre-Run-Off
+		///    - 12S Pre-Special
+		///    - 30D Post-Election
+		///    - 30G Post-General
+		///    - 30P Post-Primary
+		///    - 30R Post-Run-Off
+		///    - 30S Post-Special
+		///    - 60D Post-Convention
+		///    - M1  January Monthly
+		///    - M10 October Monthly
+		///    - M11 November Monthly
+		///    - M12 December Monthly
+		///    - M2  February Monthly
+		///    - M3  March Monthly
+		///    - M4  April Monthly
+		///    - M5  May Monthly
+		///    - M6  June Monthly
+		///    - M7  July Monthly
+		///    - M8  August Monthly
+		///    - M9  September Monthly
+		///    - MY  Mid-Year Report
+		///    - Q1  April Quarterly
+		///    - Q2  July Quarterly
+		///    - Q3  October Quarterly
+		///    - TER Termination Report
+		///    - YE  Year-End
+		///    - ADJ COMP ADJUST AMEND
+		///    - CA  COMPREHENSIVE AMEND
+		///    - 90S Post Inaugural Supplement
+		///    - 90D Post Inaugural
+		///    - 48  48 Hour Notification
+		///    - 24  24 Hour Notification
+		///    - M7S July Monthly/Semi-Annual
+		///    - MSA Monthly Semi-Annual (MY)
+		///    - MYS Monthly Year End/Semi-Annual
+		///    - Q2S July Quarterly/Semi-Annual
+		///    - QSA Quarterly Semi-Annual (MY)
+		///    - QYS Quarterly Year End/Semi-Annual
+		///    - QYE Quarterly Semi-Annual (YE)
+		///    - QMS Quarterly Mid-Year/ Semi-Annual
+		///    - MSY Monthly Semi-Annual (YE)
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_type")]
+		public string Report_type { get; set; }
+		
+		/// <summary>
+		/// 
+		///Forms with coverage date - 
+		///    year from the coverage ending date.
+		///Forms without coverage date - 
+		///    year from the receipt date.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_year")]
+		public System.Nullable<System.Int32> Report_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type")]
+		public string Schedule_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type_full")]
+		public string Schedule_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sub_id")]
+		public string Sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="transaction_id")]
+		public string Transaction_id { get; set; }
+	}
+	
 	public enum SchedulesSchedule_eEfileGetByMax_expenditure_amountAndSupport_oppose_indicatorAndMin_expenditure_dateAndFiling_formAndMax_expenditure_dateAndMax_filed_dateAndIs_noticeAndSort_null_onlyAndSort_hide_nullAndPayee_nameAndCandidate_idAndPer_pageAndCandidate_office_districtAndSortAndApi_keyAndMin_expenditure_amountAndSpender_nameAndMin_dissemination_dateAndCandidate_office_stateAndSort_nulls_lastAndPageAndCommittee_idAndCandidate_searchAndImage_numberAndCandidate_partyAndMin_filed_dateAndMax_dissemination_dateAndMost_recentAndCandidate_officeCandidate_office
 	{
 		
@@ -23201,6 +25300,596 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="P")]
 		P = 3,
+	}
+	
+	public class SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountReturnResults[] SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountReturnResults { get; set; }
+	}
+	
+	public class SchedulesSchedule_fGetByMin_dateAndMax_image_numberAndCycleAndMin_image_numberAndSort_null_onlyAndPayee_nameAndMin_amountAndPer_pageAndCandidate_idAndSort_hide_nullAndLine_numberAndSortAndApi_keyAndSort_nulls_lastAndPageAndCommittee_idAndImage_numberAndMax_dateAndMax_amountReturnResults
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code")]
+		public string Action_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code_full")]
+		public string Action_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="aggregate_general_election_expenditure")]
+		public string Aggregate_general_election_expenditure { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="back_reference_schedule_name")]
+		public string Back_reference_schedule_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="back_reference_transaction_id")]
+		public string Back_reference_transaction_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_first_name")]
+		public string Candidate_first_name { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each candidate registered with the FEC.
+		///If a person runs for several offices, that person will have separate candidate IDs for each office.
+		///First character indicates office - [P]residential, [H]ouse, [S]enate].
+		///Second character is the last digit of the two-year period the ID was created.
+		///Third and fourth is the candidate state. Presidential IDs don't have state.
+		///Fifth and sixth is the district when the candidate first ran. This does not change if the
+		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
+		///The rest is sequence.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_id")]
+		public string Candidate_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_last_name")]
+		public string Candidate_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_middle_name")]
+		public string Candidate_middle_name { get; set; }
+		
+		/// <summary>
+		/// Name of candidate running for office
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_name")]
+		public string Candidate_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office")]
+		public string Candidate_office { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_district")]
+		public string Candidate_office_district { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_full")]
+		public string Candidate_office_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state")]
+		public string Candidate_office_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state_full")]
+		public string Candidate_office_state_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_prefix")]
+		public string Candidate_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_suffix")]
+		public string Candidate_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="catolog_code")]
+		public string Catolog_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="catolog_code_full")]
+		public string Catolog_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee")]
+		public CommitteeHistory Committee { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee_designated_coordinated_expenditure_indicator")]
+		public string Committee_designated_coordinated_expenditure_indicator { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_id")]
+		public string Committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee_name")]
+		public string Committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_city")]
+		public string Conduit_committee_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_id")]
+		public string Conduit_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_name")]
+		public string Conduit_committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_state")]
+		public string Conduit_committee_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street1")]
+		public string Conduit_committee_street1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street2")]
+		public string Conduit_committee_street2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_zip")]
+		public System.Nullable<System.Int32> Conduit_committee_zip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="designated_committee_id")]
+		public string Designated_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="designated_committee_name")]
+		public string Designated_committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_cycle")]
+		public System.Nullable<System.Int32> Election_cycle { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type")]
+		public string Entity_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type_desc")]
+		public string Entity_type_desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_amount")]
+		public System.Nullable<System.Int32> Expenditure_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_date")]
+		public System.Nullable<System.DateTimeOffset> Expenditure_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_purpose_full")]
+		public string Expenditure_purpose_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_type")]
+		public string Expenditure_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_type_full")]
+		public string Expenditure_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="file_number")]
+		public System.Nullable<System.Int32> File_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="filing_form")]
+		public string Filing_form { get; set; }
+		
+		/// <summary>
+		/// 
+		///An unique identifier for each page where the electronic or paper filing is reported.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="image_number")]
+		public string Image_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="line_number")]
+		public string Line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="link_id")]
+		public System.Nullable<System.Int32> Link_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="load_date")]
+		public System.Nullable<System.DateTimeOffset> Load_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_code")]
+		public string Memo_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_code_full")]
+		public string Memo_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_text")]
+		public string Memo_text { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_sub_id")]
+		public System.Nullable<System.Int32> Original_sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_first_name")]
+		public string Payee_first_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_last_name")]
+		public string Payee_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_middle_name")]
+		public string Payee_middle_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_name")]
+		public string Payee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_url")]
+		public string Pdf_url { get; set; }
+		
+		/// <summary>
+		/// Name of report where the underlying data comes from:
+		///    - 10D Pre-Election
+		///    - 10G Pre-General
+		///    - 10P Pre-Primary
+		///    - 10R Pre-Run-Off
+		///    - 10S Pre-Special
+		///    - 12C Pre-Convention
+		///    - 12G Pre-General
+		///    - 12P Pre-Primary
+		///    - 12R Pre-Run-Off
+		///    - 12S Pre-Special
+		///    - 30D Post-Election
+		///    - 30G Post-General
+		///    - 30P Post-Primary
+		///    - 30R Post-Run-Off
+		///    - 30S Post-Special
+		///    - 60D Post-Convention
+		///    - M1  January Monthly
+		///    - M10 October Monthly
+		///    - M11 November Monthly
+		///    - M12 December Monthly
+		///    - M2  February Monthly
+		///    - M3  March Monthly
+		///    - M4  April Monthly
+		///    - M5  May Monthly
+		///    - M6  June Monthly
+		///    - M7  July Monthly
+		///    - M8  August Monthly
+		///    - M9  September Monthly
+		///    - MY  Mid-Year Report
+		///    - Q1  April Quarterly
+		///    - Q2  July Quarterly
+		///    - Q3  October Quarterly
+		///    - TER Termination Report
+		///    - YE  Year-End
+		///    - ADJ COMP ADJUST AMEND
+		///    - CA  COMPREHENSIVE AMEND
+		///    - 90S Post Inaugural Supplement
+		///    - 90D Post Inaugural
+		///    - 48  48 Hour Notification
+		///    - 24  24 Hour Notification
+		///    - M7S July Monthly/Semi-Annual
+		///    - MSA Monthly Semi-Annual (MY)
+		///    - MYS Monthly Year End/Semi-Annual
+		///    - Q2S July Quarterly/Semi-Annual
+		///    - QSA Quarterly Semi-Annual (MY)
+		///    - QYS Quarterly Year End/Semi-Annual
+		///    - QYE Quarterly Semi-Annual (YE)
+		///    - QMS Quarterly Mid-Year/ Semi-Annual
+		///    - MSY Monthly Semi-Annual (YE)
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_type")]
+		public string Report_type { get; set; }
+		
+		/// <summary>
+		/// 
+		///Forms with coverage date - 
+		///    year from the coverage ending date.
+		///Forms without coverage date - 
+		///    year from the receipt date.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_year")]
+		public System.Nullable<System.Int32> Report_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type")]
+		public string Schedule_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type_full")]
+		public string Schedule_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sub_id")]
+		public string Sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="subordinate_committee")]
+		public CommitteeHistory Subordinate_committee { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="subordinate_committee_id")]
+		public string Subordinate_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="transaction_id")]
+		public string Transaction_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="unlimited_spending_flag")]
+		public string Unlimited_spending_flag { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="unlimited_spending_flag_full")]
+		public string Unlimited_spending_flag_full { get; set; }
+	}
+	
+	public class SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="pagination")]
+		public OffsetInfo Pagination { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="results")]
+		public SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageReturnResults[] SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageReturnResults { get; set; }
+	}
+	
+	public class SchedulesSchedule_f_sub_idGetByPageAndApi_keyAndPer_pageReturnResults
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code")]
+		public string Action_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="action_code_full")]
+		public string Action_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="aggregate_general_election_expenditure")]
+		public string Aggregate_general_election_expenditure { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="back_reference_schedule_name")]
+		public string Back_reference_schedule_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="back_reference_transaction_id")]
+		public string Back_reference_transaction_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_first_name")]
+		public string Candidate_first_name { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each candidate registered with the FEC.
+		///If a person runs for several offices, that person will have separate candidate IDs for each office.
+		///First character indicates office - [P]residential, [H]ouse, [S]enate].
+		///Second character is the last digit of the two-year period the ID was created.
+		///Third and fourth is the candidate state. Presidential IDs don't have state.
+		///Fifth and sixth is the district when the candidate first ran. This does not change if the
+		///candidate/member's district changes during re-districting. Presidential IDs don't have districts.
+		///The rest is sequence.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_id")]
+		public string Candidate_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_last_name")]
+		public string Candidate_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_middle_name")]
+		public string Candidate_middle_name { get; set; }
+		
+		/// <summary>
+		/// Name of candidate running for office
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="candidate_name")]
+		public string Candidate_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office")]
+		public string Candidate_office { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_district")]
+		public string Candidate_office_district { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_full")]
+		public string Candidate_office_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state")]
+		public string Candidate_office_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_office_state_full")]
+		public string Candidate_office_state_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_prefix")]
+		public string Candidate_prefix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="candidate_suffix")]
+		public string Candidate_suffix { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="catolog_code")]
+		public string Catolog_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="catolog_code_full")]
+		public string Catolog_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee")]
+		public CommitteeHistory Committee { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee_designated_coordinated_expenditure_indicator")]
+		public string Committee_designated_coordinated_expenditure_indicator { get; set; }
+		
+		/// <summary>
+		/// 
+		///A unique identifier assigned to each committee or filer registered with the FEC. In general committee id's begin with the letter C which is followed by eight digits.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="committee_id")]
+		public string Committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="committee_name")]
+		public string Committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_city")]
+		public string Conduit_committee_city { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_id")]
+		public string Conduit_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_name")]
+		public string Conduit_committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_state")]
+		public string Conduit_committee_state { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street1")]
+		public string Conduit_committee_street1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_street2")]
+		public string Conduit_committee_street2 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="conduit_committee_zip")]
+		public System.Nullable<System.Int32> Conduit_committee_zip { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="designated_committee_id")]
+		public string Designated_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="designated_committee_name")]
+		public string Designated_committee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="election_cycle")]
+		public System.Nullable<System.Int32> Election_cycle { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type")]
+		public string Entity_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="entity_type_desc")]
+		public string Entity_type_desc { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_amount")]
+		public System.Nullable<System.Int32> Expenditure_amount { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_date")]
+		public System.Nullable<System.DateTimeOffset> Expenditure_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_purpose_full")]
+		public string Expenditure_purpose_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_type")]
+		public string Expenditure_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="expenditure_type_full")]
+		public string Expenditure_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="file_number")]
+		public System.Nullable<System.Int32> File_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="filing_form")]
+		public string Filing_form { get; set; }
+		
+		/// <summary>
+		/// 
+		///An unique identifier for each page where the electronic or paper filing is reported.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="image_number")]
+		public string Image_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="line_number")]
+		public string Line_number { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="link_id")]
+		public System.Nullable<System.Int32> Link_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="load_date")]
+		public System.Nullable<System.DateTimeOffset> Load_date { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_code")]
+		public string Memo_code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_code_full")]
+		public string Memo_code_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="memo_text")]
+		public string Memo_text { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="original_sub_id")]
+		public System.Nullable<System.Int32> Original_sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_first_name")]
+		public string Payee_first_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_last_name")]
+		public string Payee_last_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_middle_name")]
+		public string Payee_middle_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="payee_name")]
+		public string Payee_name { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="pdf_url")]
+		public string Pdf_url { get; set; }
+		
+		/// <summary>
+		/// Name of report where the underlying data comes from:
+		///    - 10D Pre-Election
+		///    - 10G Pre-General
+		///    - 10P Pre-Primary
+		///    - 10R Pre-Run-Off
+		///    - 10S Pre-Special
+		///    - 12C Pre-Convention
+		///    - 12G Pre-General
+		///    - 12P Pre-Primary
+		///    - 12R Pre-Run-Off
+		///    - 12S Pre-Special
+		///    - 30D Post-Election
+		///    - 30G Post-General
+		///    - 30P Post-Primary
+		///    - 30R Post-Run-Off
+		///    - 30S Post-Special
+		///    - 60D Post-Convention
+		///    - M1  January Monthly
+		///    - M10 October Monthly
+		///    - M11 November Monthly
+		///    - M12 December Monthly
+		///    - M2  February Monthly
+		///    - M3  March Monthly
+		///    - M4  April Monthly
+		///    - M5  May Monthly
+		///    - M6  June Monthly
+		///    - M7  July Monthly
+		///    - M8  August Monthly
+		///    - M9  September Monthly
+		///    - MY  Mid-Year Report
+		///    - Q1  April Quarterly
+		///    - Q2  July Quarterly
+		///    - Q3  October Quarterly
+		///    - TER Termination Report
+		///    - YE  Year-End
+		///    - ADJ COMP ADJUST AMEND
+		///    - CA  COMPREHENSIVE AMEND
+		///    - 90S Post Inaugural Supplement
+		///    - 90D Post Inaugural
+		///    - 48  48 Hour Notification
+		///    - 24  24 Hour Notification
+		///    - M7S July Monthly/Semi-Annual
+		///    - MSA Monthly Semi-Annual (MY)
+		///    - MYS Monthly Year End/Semi-Annual
+		///    - Q2S July Quarterly/Semi-Annual
+		///    - QSA Quarterly Semi-Annual (MY)
+		///    - QYS Quarterly Year End/Semi-Annual
+		///    - QYE Quarterly Semi-Annual (YE)
+		///    - QMS Quarterly Mid-Year/ Semi-Annual
+		///    - MSY Monthly Semi-Annual (YE)
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_type")]
+		public string Report_type { get; set; }
+		
+		/// <summary>
+		/// 
+		///Forms with coverage date - 
+		///    year from the coverage ending date.
+		///Forms without coverage date - 
+		///    year from the receipt date.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="report_year")]
+		public System.Nullable<System.Int32> Report_year { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type")]
+		public string Schedule_type { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="schedule_type_full")]
+		public string Schedule_type_full { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sub_id")]
+		public string Sub_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="subordinate_committee")]
+		public CommitteeHistory Subordinate_committee { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="subordinate_committee_id")]
+		public string Subordinate_committee_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="transaction_id")]
+		public string Transaction_id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="unlimited_spending_flag")]
+		public string Unlimited_spending_flag { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="unlimited_spending_flag_full")]
+		public string Unlimited_spending_flag_full { get; set; }
 	}
 	
 	public enum Totals_entity_typeGetByTreasurer_nameAndMax_disbursementsAndCommittee_stateAndCycleAndSort_null_onlyAndSponsor_candidate_idAndMin_disbursementsAndMin_last_cash_on_hand_end_periodAndMax_last_cash_on_hand_end_periodAndSort_hide_nullAndPer_pageAndFiling_frequencyAndSortAndMax_last_debts_owed_by_committeeAndMin_first_f1_dateAndCommittee_designationAndApi_keyAndMax_receiptsAndCommittee_typeAndSort_nulls_lastAndPageAndCommittee_idAndMin_last_debts_owed_by_committeeAndMax_first_f1_dateAndOrganization_typeAndMin_receiptsEntity_type

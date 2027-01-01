@@ -819,7 +819,8 @@ namespace MyNS
 		/// CreateFileAssociation Files/{FileId}/Associations
 		/// </summary>
 		/// <param name="FileId">File id for single object</param>
-		public async Task CreateFileAssociationAsync(string FileId, Association requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful request</returns>
+		public async Task<Association> CreateFileAssociationAsync(string FileId, Association requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Files/"+ (FileId==null? "" : System.Uri.EscapeDataString(FileId))+"/Associations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -834,6 +835,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Association>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

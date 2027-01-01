@@ -4014,7 +4014,8 @@ namespace MyNS
 		/// CreateCampaign ad_campaign
 		/// </summary>
 		/// <param name="requestBody">This type defines the fields for the create campaign request.</param>
-		public async Task CreateCampaignAsync(CreateCampaignRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<string> CreateCampaignAsync(CreateCampaignRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ad_campaign";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4029,6 +4030,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4186,7 +4189,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="campaign_id">A unique eBay-assigned ID for an ad campaign that is generated when a campaign is created.<br /><br /><span class="tablenote"><b>Note:</b> You can retrieve the campaign IDs for a specified seller using the <a href="/api-docs/sell/marketing/resources/campaign/methods/getCampaigns">getCampaigns</a> method.</span></param>
 		/// <param name="requestBody">This request object defines the fields used in the <b>createAdByListingId</b> request.</param>
-		public async Task CreateAdByListingIdAsync(string campaign_id, CreateAdRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<string> CreateAdByListingIdAsync(string campaign_id, CreateAdRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ad_campaign/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/ad";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4201,6 +4205,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4329,7 +4335,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="campaign_id">A unique eBay-assigned ID for an ad campaign that is generated when a campaign is created.<br /><br /><span class="tablenote"><b>Note:</b> You can retrieve the campaign IDs for a specified seller using the <a href="/api-docs/sell/marketing/resources/campaign/methods/getCampaigns">getCampaigns</a> method.</span></param>
 		/// <param name="requestBody">This type defines the fields for the <b>createAdGroup</b> request.</param>
-		public async Task CreateAdGroupAsync(string campaign_id, CreateAdGroupRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<string> CreateAdGroupAsync(string campaign_id, CreateAdGroupRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ad_campaign/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/ad_group";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4344,6 +4351,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4789,7 +4798,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="campaign_id">A unique eBay-assigned ID for an ad campaign that is generated when a campaign is created. This ID is the campaign ID of the campaign being cloned.<br /><br /><span class="tablenote"><b>Note:</b> You can retrieve the campaign IDs for a specified seller using the <a href="/api-docs/sell/marketing/resources/campaign/methods/getCampaigns">getCampaigns</a> method.</span></param>
 		/// <param name="requestBody">This type defines the fields for a clone campaign request.</param>
-		public async Task CloneCampaignAsync(string campaign_id, CloneCampaignRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<string> CloneCampaignAsync(string campaign_id, CloneCampaignRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ad_campaign/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/clone";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4804,6 +4814,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4817,7 +4829,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="campaign_id">A unique eBay-assigned ID for an ad campaign that is generated when a campaign is created.<br /><br /><span class="tablenote"><b>Note:</b> You can retrieve the campaign IDs for a specified seller using the <a href="/api-docs/sell/marketing/resources/campaign/methods/getCampaigns">getCampaigns</a> method.</span></param>
 		/// <param name="requestBody">This request object defines the fields used in the <b>createAdsByInventoryReference</b> request.</param>
-		public async Task CreateAdsByInventoryReferenceAsync(string campaign_id, CreateAdsByInventoryReferenceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<AdReferences> CreateAdsByInventoryReferenceAsync(string campaign_id, CreateAdsByInventoryReferenceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ad_campaign/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/create_ads_by_inventory_reference";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4832,6 +4845,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AdReferences>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4958,7 +4973,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="campaign_id">A unique eBay-assigned ID for an ad campaign that is generated when a campaign is created.<br /><br /><span class="tablenote"><b>Note:</b> You can retrieve the campaign IDs for a specified seller using the <a href="/api-docs/sell/marketing/resources/campaign/methods/getCampaigns">getCampaigns</a> method.</span></param>
 		/// <param name="requestBody">A type that defines the fields for the request to create a keyword.</param>
-		public async Task CreateKeywordAsync(string campaign_id, CreateKeywordRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<string> CreateKeywordAsync(string campaign_id, CreateKeywordRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ad_campaign/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/keyword";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4973,6 +4989,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5449,7 +5467,8 @@ namespace MyNS
 		/// CreateItemPriceMarkdownPromotion item_price_markdown
 		/// </summary>
 		/// <param name="requestBody">This type defines the fields that describe an item price markdown promotion.</param>
-		public async Task CreateItemPriceMarkdownPromotionAsync(ItemPriceMarkdown requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<string> CreateItemPriceMarkdownPromotionAsync(ItemPriceMarkdown requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "item_price_markdown";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5464,6 +5483,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5560,7 +5581,8 @@ namespace MyNS
 		/// CreateItemPromotion item_promotion
 		/// </summary>
 		/// <param name="requestBody">This type defines the fields that describe an item promotion.</param>
-		public async Task CreateItemPromotionAsync(ItemPromotion requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<BaseResponse> CreateItemPromotionAsync(ItemPromotion requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "item_promotion";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5575,6 +5597,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BaseResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5703,7 +5727,8 @@ namespace MyNS
 		/// CreateNegativeKeyword negative_keyword
 		/// </summary>
 		/// <param name="requestBody">A type that defines the fields for the request to create a negative keyword.</param>
-		public async Task CreateNegativeKeywordAsync(CreateNegativeKeywordRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<string> CreateNegativeKeywordAsync(CreateNegativeKeywordRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "negative_keyword";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5718,6 +5743,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -1356,7 +1356,7 @@ namespace MyNS
 		/// <param name="deviceType">Optional, the device type performing the command.</param>
 		/// <param name="requestBody">The text to report</param>
 		/// <returns>200 for success</returns>
-		public async Task Api_ReportTextAsync(string uniqueUserId, Api_ReportTextDeviceType deviceType, string companyId, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProblemDetails> Api_ReportTextAsync(string uniqueUserId, Api_ReportTextDeviceType deviceType, string companyId, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2.1/companies/"+ (companyId==null? "" : System.Uri.EscapeDataString(companyId))+"/users/"+ (uniqueUserId==null? "" : System.Uri.EscapeDataString(uniqueUserId))+"/text&deviceType="+deviceType;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1371,6 +1371,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProblemDetails>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

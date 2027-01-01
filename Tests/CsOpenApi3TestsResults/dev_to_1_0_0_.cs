@@ -1039,6 +1039,7 @@ namespace MyNS
 		/// "Articles" are all the posts that users create on DEV that typically show up in the feed. They can be a blog post, a discussion question, a help thread etc. but is referred to as article within the code.
 		/// ApiArticlesPost api/articles
 		/// </summary>
+		/// <returns>An Article</returns>
 		public async Task ApiArticlesPostAsync(Article requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/articles";

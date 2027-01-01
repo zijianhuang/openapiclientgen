@@ -889,7 +889,7 @@ namespace MyNS
 		/// Key,Value pairs to be passed to the Azure ML Batch Execution Service endpoint. Keys must match the names of web service parameters defined in the published Azure ML web service. Values will be passed in the GlobalParameters property of the Azure ML batch execution request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="globalParameters")]
-		public System.Collections.Generic.Dictionary<string, object> GlobalParameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> GlobalParameters { get; set; }
 		
 		/// <summary>
 		/// Key,Value pairs, mapping the names of Azure ML endpoint's Web Service Inputs to AzureMLWebServiceFile objects specifying the input Blob locations.. This information will be passed in the WebServiceInputs property of the Azure ML batch execution request.
@@ -1565,7 +1565,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -1599,7 +1599,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -2034,7 +2034,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -2060,7 +2060,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -2106,7 +2106,7 @@ namespace MyNS
 		/// User defined property bag. There is no restriction on the keys or values that can be used. The user specified custom activity has the full responsibility to consume and interpret the content defined.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extendedProperties")]
-		public System.Collections.Generic.Dictionary<string, object> ExtendedProperties { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> ExtendedProperties { get; set; }
 		
 		/// <summary>
 		/// Folder path for resource files Type: string (or Expression with resultType string).
@@ -2212,7 +2212,7 @@ namespace MyNS
 		/// Parameters for U-SQL job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Determines which jobs out of all that are queued should be selected to run first. The lower the number, the higher the priority. Default value is 1000. Type: integer (or Expression with resultType integer), minimum: 1.
@@ -2270,7 +2270,7 @@ namespace MyNS
 		/// Base parameters to be used for each run of this job.If the notebook takes a parameter that is not specified, the default value from the notebook will be used.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="baseParameters")]
-		public System.Collections.Generic.Dictionary<string, object> BaseParameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> BaseParameters { get; set; }
 		
 		/// <summary>
 		/// A list of libraries to be installed on the cluster that will execute the job.
@@ -2854,7 +2854,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Pipeline reference type.
@@ -3823,7 +3823,7 @@ namespace MyNS
 		/// Allows user to specify defines for Hive job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -3869,7 +3869,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -3929,7 +3929,7 @@ namespace MyNS
 		/// Allows user to specify defines for the MapReduce job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -3971,7 +3971,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -4023,7 +4023,7 @@ namespace MyNS
 		/// Allows user to specify defines for Pig job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -4057,7 +4057,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -4143,7 +4143,7 @@ namespace MyNS
 		/// Spark configuration property.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sparkConfig")]
-		public System.Collections.Generic.Dictionary<string, object> SparkConfig { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> SparkConfig { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -4197,7 +4197,7 @@ namespace MyNS
 		/// Allows user to specify defines for streaming job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -4265,7 +4265,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -5174,7 +5174,7 @@ namespace MyNS
 		/// Dimensions emitted by Pipeline.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runDimensions")]
-		public System.Collections.Generic.Dictionary<string, object> RunDimensions { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> RunDimensions { get; set; }
 		
 		/// <summary>
 		/// Definition of variable for a Pipeline.
@@ -6837,7 +6837,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -6863,7 +6863,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.

@@ -159,7 +159,7 @@ namespace MyNS
 		public string Model { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="modelMap")]
-		public System.Collections.Generic.Dictionary<string, object> ModelMap { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> ModelMap { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="reference")]
 		public System.Nullable<System.Boolean> Reference { get; set; }

@@ -15889,7 +15889,8 @@ namespace MyNS
 		/// AppInfoLocalizations_create_instance v1/appInfoLocalizations
 		/// </summary>
 		/// <param name="requestBody">AppInfoLocalization representation</param>
-		public async Task AppInfoLocalizations_create_instanceAsync(AppInfoLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppInfoLocalization</returns>
+		public async Task<AppInfoLocalizationResponse> AppInfoLocalizations_create_instanceAsync(AppInfoLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appInfoLocalizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15904,6 +15905,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppInfoLocalizationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16280,7 +16283,8 @@ namespace MyNS
 		/// AppPreOrders_create_instance v1/appPreOrders
 		/// </summary>
 		/// <param name="requestBody">AppPreOrder representation</param>
-		public async Task AppPreOrders_create_instanceAsync(AppPreOrderCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppPreOrder</returns>
+		public async Task<AppPreOrderResponse> AppPreOrders_create_instanceAsync(AppPreOrderCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appPreOrders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16295,6 +16299,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppPreOrderResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16386,7 +16392,8 @@ namespace MyNS
 		/// AppPreviewSets_create_instance v1/appPreviewSets
 		/// </summary>
 		/// <param name="requestBody">AppPreviewSet representation</param>
-		public async Task AppPreviewSets_create_instanceAsync(AppPreviewSetCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppPreviewSet</returns>
+		public async Task<AppPreviewSetResponse> AppPreviewSets_create_instanceAsync(AppPreviewSetCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appPreviewSets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16401,6 +16408,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppPreviewSetResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16554,7 +16563,8 @@ namespace MyNS
 		/// AppPreviews_create_instance v1/appPreviews
 		/// </summary>
 		/// <param name="requestBody">AppPreview representation</param>
-		public async Task AppPreviews_create_instanceAsync(AppPreviewCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppPreview</returns>
+		public async Task<AppPreviewResponse> AppPreviews_create_instanceAsync(AppPreviewCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appPreviews";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16569,6 +16579,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppPreviewResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16876,7 +16888,8 @@ namespace MyNS
 		/// AppScreenshotSets_create_instance v1/appScreenshotSets
 		/// </summary>
 		/// <param name="requestBody">AppScreenshotSet representation</param>
-		public async Task AppScreenshotSets_create_instanceAsync(AppScreenshotSetCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppScreenshotSet</returns>
+		public async Task<AppScreenshotSetResponse> AppScreenshotSets_create_instanceAsync(AppScreenshotSetCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appScreenshotSets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16891,6 +16904,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppScreenshotSetResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17044,7 +17059,8 @@ namespace MyNS
 		/// AppScreenshots_create_instance v1/appScreenshots
 		/// </summary>
 		/// <param name="requestBody">AppScreenshot representation</param>
-		public async Task AppScreenshots_create_instanceAsync(AppScreenshotCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppScreenshot</returns>
+		public async Task<AppScreenshotResponse> AppScreenshots_create_instanceAsync(AppScreenshotCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appScreenshots";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17059,6 +17075,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppScreenshotResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17150,7 +17168,8 @@ namespace MyNS
 		/// AppStoreReviewAttachments_create_instance v1/appStoreReviewAttachments
 		/// </summary>
 		/// <param name="requestBody">AppStoreReviewAttachment representation</param>
-		public async Task AppStoreReviewAttachments_create_instanceAsync(AppStoreReviewAttachmentCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppStoreReviewAttachment</returns>
+		public async Task<AppStoreReviewAttachmentResponse> AppStoreReviewAttachments_create_instanceAsync(AppStoreReviewAttachmentCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appStoreReviewAttachments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17165,6 +17184,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppStoreReviewAttachmentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17256,7 +17277,8 @@ namespace MyNS
 		/// AppStoreReviewDetails_create_instance v1/appStoreReviewDetails
 		/// </summary>
 		/// <param name="requestBody">AppStoreReviewDetail representation</param>
-		public async Task AppStoreReviewDetails_create_instanceAsync(AppStoreReviewDetailCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppStoreReviewDetail</returns>
+		public async Task<AppStoreReviewDetailResponse> AppStoreReviewDetails_create_instanceAsync(AppStoreReviewDetailCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appStoreReviewDetails";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17271,6 +17293,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppStoreReviewDetailResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17375,7 +17399,8 @@ namespace MyNS
 		/// AppStoreVersionLocalizations_create_instance v1/appStoreVersionLocalizations
 		/// </summary>
 		/// <param name="requestBody">AppStoreVersionLocalization representation</param>
-		public async Task AppStoreVersionLocalizations_create_instanceAsync(AppStoreVersionLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppStoreVersionLocalization</returns>
+		public async Task<AppStoreVersionLocalizationResponse> AppStoreVersionLocalizations_create_instanceAsync(AppStoreVersionLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appStoreVersionLocalizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17390,6 +17415,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppStoreVersionLocalizationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17557,7 +17584,8 @@ namespace MyNS
 		/// AppStoreVersionPhasedReleases_create_instance v1/appStoreVersionPhasedReleases
 		/// </summary>
 		/// <param name="requestBody">AppStoreVersionPhasedRelease representation</param>
-		public async Task AppStoreVersionPhasedReleases_create_instanceAsync(AppStoreVersionPhasedReleaseCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppStoreVersionPhasedRelease</returns>
+		public async Task<AppStoreVersionPhasedReleaseResponse> AppStoreVersionPhasedReleases_create_instanceAsync(AppStoreVersionPhasedReleaseCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appStoreVersionPhasedReleases";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17572,6 +17600,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppStoreVersionPhasedReleaseResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17635,7 +17665,8 @@ namespace MyNS
 		/// AppStoreVersionSubmissions_create_instance v1/appStoreVersionSubmissions
 		/// </summary>
 		/// <param name="requestBody">AppStoreVersionSubmission representation</param>
-		public async Task AppStoreVersionSubmissions_create_instanceAsync(AppStoreVersionSubmissionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppStoreVersionSubmission</returns>
+		public async Task<AppStoreVersionSubmissionResponse> AppStoreVersionSubmissions_create_instanceAsync(AppStoreVersionSubmissionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appStoreVersionSubmissions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17650,6 +17681,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppStoreVersionSubmissionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17684,7 +17717,8 @@ namespace MyNS
 		/// AppStoreVersions_create_instance v1/appStoreVersions
 		/// </summary>
 		/// <param name="requestBody">AppStoreVersion representation</param>
-		public async Task AppStoreVersions_create_instanceAsync(AppStoreVersionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single AppStoreVersion</returns>
+		public async Task<AppStoreVersionResponse> AppStoreVersions_create_instanceAsync(AppStoreVersionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appStoreVersions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17699,6 +17733,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppStoreVersionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18874,7 +18910,8 @@ namespace MyNS
 		/// BetaAppLocalizations_create_instance v1/betaAppLocalizations
 		/// </summary>
 		/// <param name="requestBody">BetaAppLocalization representation</param>
-		public async Task BetaAppLocalizations_create_instanceAsync(BetaAppLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BetaAppLocalization</returns>
+		public async Task<BetaAppLocalizationResponse> BetaAppLocalizations_create_instanceAsync(BetaAppLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/betaAppLocalizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18889,6 +18926,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BetaAppLocalizationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19160,7 +19199,8 @@ namespace MyNS
 		/// BetaAppReviewSubmissions_create_instance v1/betaAppReviewSubmissions
 		/// </summary>
 		/// <param name="requestBody">BetaAppReviewSubmission representation</param>
-		public async Task BetaAppReviewSubmissions_create_instanceAsync(BetaAppReviewSubmissionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BetaAppReviewSubmission</returns>
+		public async Task<BetaAppReviewSubmissionResponse> BetaAppReviewSubmissions_create_instanceAsync(BetaAppReviewSubmissionCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/betaAppReviewSubmissions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19175,6 +19215,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BetaAppReviewSubmissionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19276,7 +19318,8 @@ namespace MyNS
 		/// BetaBuildLocalizations_create_instance v1/betaBuildLocalizations
 		/// </summary>
 		/// <param name="requestBody">BetaBuildLocalization representation</param>
-		public async Task BetaBuildLocalizations_create_instanceAsync(BetaBuildLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BetaBuildLocalization</returns>
+		public async Task<BetaBuildLocalizationResponse> BetaBuildLocalizations_create_instanceAsync(BetaBuildLocalizationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/betaBuildLocalizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19291,6 +19334,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BetaBuildLocalizationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19477,7 +19522,8 @@ namespace MyNS
 		/// BetaGroups_create_instance v1/betaGroups
 		/// </summary>
 		/// <param name="requestBody">BetaGroup representation</param>
-		public async Task BetaGroups_create_instanceAsync(BetaGroupCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BetaGroup</returns>
+		public async Task<BetaGroupResponse> BetaGroups_create_instanceAsync(BetaGroupCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/betaGroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19492,6 +19538,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BetaGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19953,7 +20001,8 @@ namespace MyNS
 		/// BetaTesterInvitations_create_instance v1/betaTesterInvitations
 		/// </summary>
 		/// <param name="requestBody">BetaTesterInvitation representation</param>
-		public async Task BetaTesterInvitations_create_instanceAsync(BetaTesterInvitationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BetaTesterInvitation</returns>
+		public async Task<BetaTesterInvitationResponse> BetaTesterInvitations_create_instanceAsync(BetaTesterInvitationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/betaTesterInvitations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19968,6 +20017,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BetaTesterInvitationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20048,7 +20099,8 @@ namespace MyNS
 		/// BetaTesters_create_instance v1/betaTesters
 		/// </summary>
 		/// <param name="requestBody">BetaTester representation</param>
-		public async Task BetaTesters_create_instanceAsync(BetaTesterCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BetaTester</returns>
+		public async Task<BetaTesterResponse> BetaTesters_create_instanceAsync(BetaTesterCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/betaTesters";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20063,6 +20115,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BetaTesterResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20554,7 +20608,8 @@ namespace MyNS
 		/// BuildBetaNotifications_create_instance v1/buildBetaNotifications
 		/// </summary>
 		/// <param name="requestBody">BuildBetaNotification representation</param>
-		public async Task BuildBetaNotifications_create_instanceAsync(BuildBetaNotificationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BuildBetaNotification</returns>
+		public async Task<BuildBetaNotificationResponse> BuildBetaNotifications_create_instanceAsync(BuildBetaNotificationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/buildBetaNotifications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20569,6 +20624,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BuildBetaNotificationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21260,7 +21317,8 @@ namespace MyNS
 		/// BundleIdCapabilities_create_instance v1/bundleIdCapabilities
 		/// </summary>
 		/// <param name="requestBody">BundleIdCapability representation</param>
-		public async Task BundleIdCapabilities_create_instanceAsync(BundleIdCapabilityCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BundleIdCapability</returns>
+		public async Task<BundleIdCapabilityResponse> BundleIdCapabilities_create_instanceAsync(BundleIdCapabilityCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bundleIdCapabilities";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21275,6 +21333,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BundleIdCapabilityResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21384,7 +21444,8 @@ namespace MyNS
 		/// BundleIds_create_instance v1/bundleIds
 		/// </summary>
 		/// <param name="requestBody">BundleId representation</param>
-		public async Task BundleIds_create_instanceAsync(BundleIdCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single BundleId</returns>
+		public async Task<BundleIdResponse> BundleIds_create_instanceAsync(BundleIdCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bundleIds";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21399,6 +21460,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BundleIdResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21621,7 +21684,8 @@ namespace MyNS
 		/// Certificates_create_instance v1/certificates
 		/// </summary>
 		/// <param name="requestBody">Certificate representation</param>
-		public async Task Certificates_create_instanceAsync(CertificateCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single Certificate</returns>
+		public async Task<CertificateResponse> Certificates_create_instanceAsync(CertificateCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/certificates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21636,6 +21700,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CertificateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21733,7 +21799,8 @@ namespace MyNS
 		/// Devices_create_instance v1/devices
 		/// </summary>
 		/// <param name="requestBody">Device representation</param>
-		public async Task Devices_create_instanceAsync(DeviceCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single Device</returns>
+		public async Task<DeviceResponse> Devices_create_instanceAsync(DeviceCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/devices";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21748,6 +21815,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeviceResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21844,7 +21913,8 @@ namespace MyNS
 		/// EndUserLicenseAgreements_create_instance v1/endUserLicenseAgreements
 		/// </summary>
 		/// <param name="requestBody">EndUserLicenseAgreement representation</param>
-		public async Task EndUserLicenseAgreements_create_instanceAsync(EndUserLicenseAgreementCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single EndUserLicenseAgreement</returns>
+		public async Task<EndUserLicenseAgreementResponse> EndUserLicenseAgreements_create_instanceAsync(EndUserLicenseAgreementCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/endUserLicenseAgreements";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21859,6 +21929,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EndUserLicenseAgreementResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22153,7 +22225,8 @@ namespace MyNS
 		/// IdfaDeclarations_create_instance v1/idfaDeclarations
 		/// </summary>
 		/// <param name="requestBody">IdfaDeclaration representation</param>
-		public async Task IdfaDeclarations_create_instanceAsync(IdfaDeclarationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single IdfaDeclaration</returns>
+		public async Task<IdfaDeclarationResponse> IdfaDeclarations_create_instanceAsync(IdfaDeclarationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/idfaDeclarations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22168,6 +22241,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IdfaDeclarationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22440,7 +22515,8 @@ namespace MyNS
 		/// Profiles_create_instance v1/profiles
 		/// </summary>
 		/// <param name="requestBody">Profile representation</param>
-		public async Task Profiles_create_instanceAsync(ProfileCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single Profile</returns>
+		public async Task<ProfileResponse> Profiles_create_instanceAsync(ProfileCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/profiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22455,6 +22531,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ProfileResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22613,7 +22691,8 @@ namespace MyNS
 		/// RoutingAppCoverages_create_instance v1/routingAppCoverages
 		/// </summary>
 		/// <param name="requestBody">RoutingAppCoverage representation</param>
-		public async Task RoutingAppCoverages_create_instanceAsync(RoutingAppCoverageCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single RoutingAppCoverage</returns>
+		public async Task<RoutingAppCoverageResponse> RoutingAppCoverages_create_instanceAsync(RoutingAppCoverageCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/routingAppCoverages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22628,6 +22707,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoutingAppCoverageResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -22818,7 +22899,8 @@ namespace MyNS
 		/// UserInvitations_create_instance v1/userInvitations
 		/// </summary>
 		/// <param name="requestBody">UserInvitation representation</param>
-		public async Task UserInvitations_create_instanceAsync(UserInvitationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Single UserInvitation</returns>
+		public async Task<UserInvitationResponse> UserInvitations_create_instanceAsync(UserInvitationCreateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/userInvitations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22833,6 +22915,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserInvitationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

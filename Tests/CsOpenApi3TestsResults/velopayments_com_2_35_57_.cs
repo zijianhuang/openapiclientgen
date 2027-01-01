@@ -9801,6 +9801,7 @@ namespace MyNS
 		/// V1PayorLinksPost v1/payorLinks
 		/// </summary>
 		/// <param name="requestBody">Request to create a payor link</param>
+		/// <returns>HTTP Creeated</returns>
 		public async Task V1PayorLinksPostAsync(CreatePayorLinkRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/payorLinks";
@@ -9870,6 +9871,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="payorId">The Payor Id</param>
 		/// <param name="requestBody">Details of application to create</param>
+		/// <returns>Success</returns>
 		public async Task V1Payors_payorIdApplicationsPostAsync(string payorId, PayorCreateApplicationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/payors/"+ (payorId==null? "" : System.Uri.EscapeDataString(payorId))+"/applications";
@@ -10148,6 +10150,7 @@ namespace MyNS
 		/// Create Webhook
 		/// V1WebhooksPost v1/webhooks
 		/// </summary>
+		/// <returns>Webhook Created</returns>
 		public async Task V1WebhooksPostAsync(CreateWebhookRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/webhooks";
@@ -11186,7 +11189,8 @@ namespace MyNS
 		/// V3PayeesPost v3/payees
 		/// </summary>
 		/// <param name="requestBody">Post payees to create.</param>
-		public async Task V3PayeesPostAsync(CreatePayeesRequestV3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>HTTP Created. Body created only on CSV requests</returns>
+		public async Task<CreatePayeesCSVResponseV3> V3PayeesPostAsync(CreatePayeesRequestV3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/payees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11204,6 +11208,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CreatePayeesCSVResponseV3>(jsonReader);
 			}
 			finally
 			{
@@ -12248,7 +12256,8 @@ namespace MyNS
 		/// V4PayeesPost v4/payees
 		/// </summary>
 		/// <param name="requestBody">Post payees to create.</param>
-		public async Task V4PayeesPostAsync(CreatePayeesRequestV4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>HTTP Created. Body created only on CSV requests</returns>
+		public async Task<CreatePayeesCSVResponseV4> V4PayeesPostAsync(CreatePayeesRequestV4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v4/payees";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12266,6 +12275,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CreatePayeesCSVResponseV4>(jsonReader);
 			}
 			finally
 			{

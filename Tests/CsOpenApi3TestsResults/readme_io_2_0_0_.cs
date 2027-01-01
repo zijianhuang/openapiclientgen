@@ -410,6 +410,7 @@ namespace MyNS
 		/// CreateChangelog changelogs
 		/// </summary>
 		/// <param name="requestBody">Changelog object</param>
+		/// <returns>The changelog has successfully been created</returns>
 		public async Task CreateChangelogAsync(Changelog requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "changelogs";
@@ -554,6 +555,7 @@ namespace MyNS
 		/// CreateCustomPage custompages
 		/// </summary>
 		/// <param name="requestBody">CustomPage object</param>
+		/// <returns>The custom page has successfully been created</returns>
 		public async Task CreateCustomPageAsync(CustomPage requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "custompages";
@@ -665,6 +667,7 @@ namespace MyNS
 		/// CreateDoc docs
 		/// </summary>
 		/// <param name="requestBody">Doc object</param>
+		/// <returns>The doc has successfully been created</returns>
 		public async Task CreateDocAsync(Doc requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "docs";

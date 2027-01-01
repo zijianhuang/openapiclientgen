@@ -1821,7 +1821,8 @@ namespace MyNS
 		/// CreateCall 
 		/// </summary>
 		/// <param name="requestBody">Call Details</param>
-		public async Task CreateCallAsync(CreateCallRequestNcco requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CreateCallResponse> CreateCallAsync(CreateCallRequestNcco requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1836,6 +1837,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCallResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

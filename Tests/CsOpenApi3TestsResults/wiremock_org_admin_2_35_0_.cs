@@ -17,382 +17,6 @@ namespace MyNS
 	using Fonlow.Net.Http;
 	
 	
-	[System.Runtime.Serialization.DataContract(Namespace="")]
-	[System.SerializableAttribute()]
-	public class RequestPattern
-	{
-		
-		/// <summary>
-		/// Pre-emptive basic auth credentials to match against
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="basicAuthCredentials")]
-		public RequestPatternBasicAuthCredentials BasicAuthCredentials { get; set; }
-		
-		/// <summary>
-		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
-		
-		/// <summary>
-		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
-		
-		/// <summary>
-		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
-		
-		/// <summary>
-		/// The HTTP request method e.g. GET
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="method")]
-		public string Method { get; set; }
-		
-		/// <summary>
-		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
-		
-		/// <summary>
-		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
-		
-		/// <summary>
-		/// The path to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="urlPath")]
-		public string UrlPath { get; set; }
-		
-		/// <summary>
-		/// The path regex to match against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="urlPathPattern")]
-		public string UrlPathPattern { get; set; }
-		
-		/// <summary>
-		/// The path and query regex to match against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="urlPattern")]
-		public string UrlPattern { get; set; }
-	}
-	
-	public class RequestPatternBasicAuthCredentials
-	{
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="password")]
-		public string Password { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="")]
-	[System.SerializableAttribute()]
-	public class StubMapping
-	{
-		
-		/// <summary>
-		/// This stub mapping's unique identifier
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="id")]
-		public string Id { get; set; }
-		
-		/// <summary>
-		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
-		
-		/// <summary>
-		/// The stub mapping's name
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// The new state for the scenario to be updated to after this stub is served.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="newScenarioState")]
-		public string NewScenarioState { get; set; }
-		
-		/// <summary>
-		/// Indicates that the stub mapping should be persisted immediately on create/update/delete and survive resets to default.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="persistent")]
-		public System.Nullable<System.Boolean> Persistent { get; set; }
-		
-		/// <summary>
-		/// A map of the names of post serve action extensions to trigger and their parameters.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
-		
-		/// <summary>
-		/// This stub mapping's priority relative to others. 1 is highest.
-		/// Minimum: 1
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="priority")]
-		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
-		public System.Nullable<System.Int32> Priority { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="request")]
-		public StubMappingRequest Request { get; set; }
-		
-		/// <summary>
-		/// The required state of the scenario in order for this stub to be matched.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="requiredScenarioState")]
-		public string RequiredScenarioState { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="response")]
-		public StubMappingResponse Response { get; set; }
-		
-		/// <summary>
-		/// The name of the scenario that this stub mapping is part of
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="scenarioName")]
-		public string ScenarioName { get; set; }
-		
-		/// <summary>
-		/// Alias for the id
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="uuid")]
-		public string Uuid { get; set; }
-	}
-	
-	public class StubMappingRequest
-	{
-		
-		/// <summary>
-		/// Pre-emptive basic auth credentials to match against
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="basicAuthCredentials")]
-		public StubMappingRequestBasicAuthCredentials BasicAuthCredentials { get; set; }
-		
-		/// <summary>
-		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
-		
-		/// <summary>
-		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
-		
-		/// <summary>
-		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
-		
-		/// <summary>
-		/// The HTTP request method e.g. GET
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="method")]
-		public string Method { get; set; }
-		
-		/// <summary>
-		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
-		
-		/// <summary>
-		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
-		
-		/// <summary>
-		/// The path to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="urlPath")]
-		public string UrlPath { get; set; }
-		
-		/// <summary>
-		/// The path regex to match against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="urlPathPattern")]
-		public string UrlPathPattern { get; set; }
-		
-		/// <summary>
-		/// The path and query regex to match against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="urlPattern")]
-		public string UrlPattern { get; set; }
-	}
-	
-	public class StubMappingRequestBasicAuthCredentials
-	{
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="password")]
-		public string Password { get; set; }
-		
-		/// <summary>
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
-	}
-	
-	public class StubMappingResponse
-	{
-		
-		/// <summary>
-		/// Extra request headers to send when proxying to another host.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
-		
-		/// <summary>
-		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="base64Body")]
-		public string Base64Body { get; set; }
-		
-		/// <summary>
-		/// The response body as a string. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="body")]
-		public string Body { get; set; }
-		
-		/// <summary>
-		/// The path to the file containing the response body, relative to the configured file root. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="bodyFileName")]
-		public string BodyFileName { get; set; }
-		
-		/// <summary>
-		/// The delay distribution. Valid property configuration is either median/sigma/type or lower/type/upper.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="delayDistribution")]
-		public StubMappingResponseDelayDistribution DelayDistribution { get; set; }
-		
-		/// <summary>
-		/// The fault to apply (instead of a full, valid response).
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public System.Nullable<StubMappingResponseFault> Fault { get; set; }
-		
-		/// <summary>
-		/// Number of milliseconds to delay be before sending the response.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="fixedDelayMilliseconds")]
-		public System.Nullable<System.Int32> FixedDelayMilliseconds { get; set; }
-		
-		/// <summary>
-		/// Read-only flag indicating false if this was the default, unmatched response. Not present otherwise.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="fromConfiguredStub")]
-		public System.Nullable<System.Boolean> FromConfiguredStub { get; set; }
-		
-		/// <summary>
-		/// Map of response headers to send
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
-		
-		/// <summary>
-		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
-		
-		/// <summary>
-		/// The base URL of the target to proxy matching requests to.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="proxyBaseUrl")]
-		public string ProxyBaseUrl { get; set; }
-		
-		/// <summary>
-		/// The HTTP status code to be returned
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="status")]
-		public System.Nullable<System.Int32> Status { get; set; }
-		
-		/// <summary>
-		/// The HTTP status message to be returned
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="statusMessage")]
-		public string StatusMessage { get; set; }
-		
-		/// <summary>
-		/// Parameters to apply to response transformers.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
-		
-		/// <summary>
-		/// List of names of transformers to apply to this response.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="transformers")]
-		public string[] Transformers { get; set; }
-	}
-	
-	public class StubMappingResponseDelayDistribution
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="median")]
-		public System.Nullable<System.Int32> Median { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="sigma")]
-		public System.Nullable<System.Double> Sigma { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="type")]
-		public System.Nullable<StubMappingResponseDelayDistributionType> Type { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="")]
-	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-	[System.SerializableAttribute()]
-	public enum StubMappingResponseDelayDistributionType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="lognormal")]
-		lognormal = 0,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="")]
-	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-	[System.SerializableAttribute()]
-	public enum StubMappingResponseFault
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="CONNECTION_RESET_BY_PEER")]
-		CONNECTION_RESET_BY_PEER = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="EMPTY_RESPONSE")]
-		EMPTY_RESPONSE = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="MALFORMED_RESPONSE_CHUNK")]
-		MALFORMED_RESPONSE_CHUNK = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="RANDOM_DATA_THEN_CLOSE")]
-		RANDOM_DATA_THEN_CLOSE = 3,
-	}
-	
 	public partial class Misc
 	{
 		
@@ -472,7 +96,8 @@ namespace MyNS
 		/// Create a new stub mapping
 		/// __adminMappingsPost __admin/mappings
 		/// </summary>
-		public async Task @__adminMappingsPostAsync(@__adminMappingsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The stub mapping</returns>
+		public async Task<@__adminMappingsPostReturn> @__adminMappingsPostAsync(@__adminMappingsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "__admin/mappings";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -490,6 +115,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<@__adminMappingsPostReturn>(jsonReader);
 			}
 			finally
 			{
@@ -1529,7 +1158,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public System.Nullable<__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault> Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -1596,7 +1225,36 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public System.Nullable<__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType> Type { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="lognormal")]
+		lognormal = 0,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="")]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+	[System.SerializableAttribute()]
+	public enum @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="CONNECTION_RESET_BY_PEER")]
+		CONNECTION_RESET_BY_PEER = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="EMPTY_RESPONSE")]
+		EMPTY_RESPONSE = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="MALFORMED_RESPONSE_CHUNK")]
+		MALFORMED_RESPONSE_CHUNK = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="RANDOM_DATA_THEN_CLOSE")]
+		RANDOM_DATA_THEN_CLOSE = 3,
 	}
 	
 	public class @__adminMappingsGetByLimitAndOffsetReturnMeta
@@ -1801,7 +1459,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -1868,7 +1526,268 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
+	}
+	
+	public class @__adminMappingsPostReturn
+	{
+		
+		/// <summary>
+		/// This stub mapping's unique identifier
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="metadata")]
+		public string Metadata { get; set; }
+		
+		/// <summary>
+		/// The stub mapping's name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The new state for the scenario to be updated to after this stub is served.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="newScenarioState")]
+		public string NewScenarioState { get; set; }
+		
+		/// <summary>
+		/// Indicates that the stub mapping should be persisted immediately on create/update/delete and survive resets to default.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="persistent")]
+		public System.Nullable<System.Boolean> Persistent { get; set; }
+		
+		/// <summary>
+		/// A map of the names of post serve action extensions to trigger and their parameters.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
+		public string PostServeActions { get; set; }
+		
+		/// <summary>
+		/// This stub mapping's priority relative to others. 1 is highest.
+		/// Minimum: 1
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="priority")]
+		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
+		public System.Nullable<System.Int32> Priority { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="request")]
+		public @__adminMappingsPostReturnRequest Request { get; set; }
+		
+		/// <summary>
+		/// The required state of the scenario in order for this stub to be matched.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="requiredScenarioState")]
+		public string RequiredScenarioState { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="response")]
+		public @__adminMappingsPostReturnResponse Response { get; set; }
+		
+		/// <summary>
+		/// The name of the scenario that this stub mapping is part of
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="scenarioName")]
+		public string ScenarioName { get; set; }
+		
+		/// <summary>
+		/// Alias for the id
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="uuid")]
+		public string Uuid { get; set; }
+	}
+	
+	public class @__adminMappingsPostReturnRequest
+	{
+		
+		/// <summary>
+		/// Pre-emptive basic auth credentials to match against
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="basicAuthCredentials")]
+		public @__adminMappingsPostReturnRequestBasicAuthCredentials BasicAuthCredentials { get; set; }
+		
+		/// <summary>
+		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
+		public string[] BodyPatterns { get; set; }
+		
+		/// <summary>
+		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cookies")]
+		public string Cookies { get; set; }
+		
+		/// <summary>
+		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="headers")]
+		public string Headers { get; set; }
+		
+		/// <summary>
+		/// The HTTP request method e.g. GET
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="method")]
+		public string Method { get; set; }
+		
+		/// <summary>
+		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
+		public string QueryParameters { get; set; }
+		
+		/// <summary>
+		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+		
+		/// <summary>
+		/// The path to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="urlPath")]
+		public string UrlPath { get; set; }
+		
+		/// <summary>
+		/// The path regex to match against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="urlPathPattern")]
+		public string UrlPathPattern { get; set; }
+		
+		/// <summary>
+		/// The path and query regex to match against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="urlPattern")]
+		public string UrlPattern { get; set; }
+	}
+	
+	public class @__adminMappingsPostReturnRequestBasicAuthCredentials
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="password")]
+		public string Password { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="username")]
+		public string Username { get; set; }
+	}
+	
+	public class @__adminMappingsPostReturnResponse
+	{
+		
+		/// <summary>
+		/// Extra request headers to send when proxying to another host.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
+		public string AdditionalProxyRequestHeaders { get; set; }
+		
+		/// <summary>
+		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="base64Body")]
+		public string Base64Body { get; set; }
+		
+		/// <summary>
+		/// The response body as a string. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="body")]
+		public string Body { get; set; }
+		
+		/// <summary>
+		/// The path to the file containing the response body, relative to the configured file root. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bodyFileName")]
+		public string BodyFileName { get; set; }
+		
+		/// <summary>
+		/// The delay distribution. Valid property configuration is either median/sigma/type or lower/type/upper.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="delayDistribution")]
+		public @__adminMappingsPostReturnResponseDelayDistribution DelayDistribution { get; set; }
+		
+		/// <summary>
+		/// The fault to apply (instead of a full, valid response).
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="fault")]
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
+		
+		/// <summary>
+		/// Number of milliseconds to delay be before sending the response.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="fixedDelayMilliseconds")]
+		public System.Nullable<System.Int32> FixedDelayMilliseconds { get; set; }
+		
+		/// <summary>
+		/// Read-only flag indicating false if this was the default, unmatched response. Not present otherwise.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="fromConfiguredStub")]
+		public System.Nullable<System.Boolean> FromConfiguredStub { get; set; }
+		
+		/// <summary>
+		/// Map of response headers to send
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="headers")]
+		public string Headers { get; set; }
+		
+		/// <summary>
+		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
+		public string JsonBody { get; set; }
+		
+		/// <summary>
+		/// The base URL of the target to proxy matching requests to.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="proxyBaseUrl")]
+		public string ProxyBaseUrl { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code to be returned
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public System.Nullable<System.Int32> Status { get; set; }
+		
+		/// <summary>
+		/// The HTTP status message to be returned
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="statusMessage")]
+		public string StatusMessage { get; set; }
+		
+		/// <summary>
+		/// Parameters to apply to response transformers.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
+		public string TransformerParameters { get; set; }
+		
+		/// <summary>
+		/// List of names of transformers to apply to this response.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="transformers")]
+		public string[] Transformers { get; set; }
+	}
+	
+	public class @__adminMappingsPostReturnResponseDelayDistribution
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="median")]
+		public System.Nullable<System.Int32> Median { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="sigma")]
+		public System.Nullable<System.Double> Sigma { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 	
 	public class @__adminMappingsFind_by_metadataPostPostBody
@@ -2086,7 +2005,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -2153,7 +2072,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 	
 	public class @__adminMappingsFind_by_metadataPostReturnMeta
@@ -2372,7 +2291,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -2439,7 +2358,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 	
 	public class @__adminMappings_stubMappingIdPutPutBody
@@ -2633,7 +2552,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -2700,7 +2619,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 	
 	public class @__adminMappings_stubMappingIdPutReturn
@@ -2894,7 +2813,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -2961,7 +2880,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 	
 	public class @__adminNear_missesRequestPostPostBody
@@ -3381,7 +3300,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -3448,7 +3367,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 	
 	public class @__adminRecordingsSnapshotPostReturnMeta
@@ -3757,7 +3676,7 @@ namespace MyNS
 		/// The fault to apply (instead of a full, valid response).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fault")]
-		public StubMappingResponseFault Fault { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseFault Fault { get; set; }
 		
 		/// <summary>
 		/// Number of milliseconds to delay be before sending the response.
@@ -3824,7 +3743,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 	
 	public class @__adminRecordingsStopPostReturnMeta
@@ -4195,7 +4114,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Sigma { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public StubMappingResponseDelayDistributionType Type { get; set; }
+		public @__adminMappingsGetByLimitAndOffsetReturnMappingsResponseDelayDistributionType Type { get; set; }
 	}
 }
 

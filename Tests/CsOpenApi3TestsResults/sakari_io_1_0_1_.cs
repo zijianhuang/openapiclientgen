@@ -916,7 +916,8 @@ namespace MyNS
 		/// Campaigns_create v1/accounts/{accountId}/campaigns
 		/// </summary>
 		/// <param name="accountId">Account to apply operations to</param>
-		public async Task Campaigns_createAsync(string accountId, CampaignRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<CampaignResponse> Campaigns_createAsync(string accountId, CampaignRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/accounts/"+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/campaigns";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -931,6 +932,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CampaignResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1066,7 +1069,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="accountId">Account to apply operations to</param>
 		/// <param name="mergeStrategy">Determines how existing contacts with matching mobile numbers are treated</param>
-		public async Task Contacts_createAsync(string accountId, Contacts_createMergeStrategy mergeStrategy, ContactRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<ContactsResponse> Contacts_createAsync(string accountId, Contacts_createMergeStrategy mergeStrategy, ContactRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/accounts/"+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/contacts&mergeStrategy=" + mergeStrategy;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1081,6 +1085,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ContactsResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1396,7 +1402,8 @@ namespace MyNS
 		/// Templates_create v1/accounts/{accountId}/templates
 		/// </summary>
 		/// <param name="accountId">Account to apply operations to</param>
-		public async Task Templates_createAsync(string accountId, TemplateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>successful operation</returns>
+		public async Task<TemplatesResponse> Templates_createAsync(string accountId, TemplateRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/accounts/"+ (accountId==null? "" : System.Uri.EscapeDataString(accountId))+"/templates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1411,6 +1418,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TemplatesResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -471,7 +471,7 @@ namespace MyNS
 		/// Sample input data for the web service's global parameters
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="globalParameters")]
-		public System.Collections.Generic.Dictionary<string, object> GlobalParameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> GlobalParameters { get; set; }
 		
 		/// <summary>
 		/// Sample input data for the web service's input(s) given as an input name to sample input values matrix map.
@@ -976,10 +976,10 @@ namespace MyNS
 		/// The type of the entity described in swagger. Always 'object'.
 		/// Required
 		/// </summary>
-		[System.ComponentModel.DefaultValue("object")]
+		[System.ComponentModel.DefaultValue(object)]
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; } = "object";
+		public string Type { get; set; } = object;
 	}
 	
 	/// <summary>
@@ -1017,10 +1017,10 @@ namespace MyNS
 		/// The type of the entity described in swagger.
 		/// Required
 		/// </summary>
-		[System.ComponentModel.DefaultValue("object")]
+		[System.ComponentModel.DefaultValue(object)]
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; } = "object";
+		public string Type { get; set; } = object;
 	}
 	
 	/// <summary>

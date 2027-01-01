@@ -1065,7 +1065,9 @@ namespace MyNS
 		/// 
 		/// CreateTrialNumbers free-trial-numbers
 		/// </summary>
-		public async Task CreateTrialNumbersAsync(Trial_numbers requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A 201 OK response means your request has been successful. Your registered Free Trial Number(s) will be returned in the response.
+		///</returns>
+		public async Task<FreeTrialNumbers> CreateTrialNumbersAsync(Trial_numbers requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "free-trial-numbers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1080,6 +1082,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FreeTrialNumbers>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1178,7 +1182,9 @@ namespace MyNS
 		/// 
 		/// SendMessages messages
 		/// </summary>
-		public async Task SendMessagesAsync(MessagePost requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A 201 Created response means your message has sent.
+		///</returns>
+		public async Task<MessageSent> SendMessagesAsync(MessagePost requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "messages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1193,6 +1199,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MessageSent>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1211,7 +1219,9 @@ namespace MyNS
 		/// Min length: 36
 		/// Max length: 36
 		// </param>
-		public async Task DeleteMessageByIdAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected
+		///</returns>
+		public async Task<Errors> DeleteMessageByIdAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1224,6 +1234,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Errors>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1279,7 +1291,9 @@ namespace MyNS
 		/// Min length: 36
 		/// Max length: 36
 		// </param>
-		public async Task UpdateMessageTagsAsync(string messageId, MessageTags requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected
+		///</returns>
+		public async Task<Errors> UpdateMessageTagsAsync(string messageId, MessageTags requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1294,6 +1308,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Errors>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1378,7 +1394,9 @@ namespace MyNS
 		/// 
 		/// MessagesReport reports/messages
 		/// </summary>
-		public async Task MessagesReportAsync(MessagesReportPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A 201 Created response means the call has been successful. Your report is in the queue to be generated.
+		///</returns>
+		public async Task<MessagesReportReturn> MessagesReportAsync(MessagesReportPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reports/messages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1393,6 +1411,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MessagesReportReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1486,7 +1506,9 @@ namespace MyNS
 		/// 
 		/// AssignNumber virtual-numbers
 		/// </summary>
-		public async Task AssignNumberAsync(NumberPost requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A 201 Created response means a Virtual Number has been assigned to your account. You can find this 10-digit number in the response body.
+		///</returns>
+		public async Task<Virtual_number> AssignNumberAsync(NumberPost requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "virtual-numbers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1501,6 +1523,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Virtual_number>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1519,7 +1543,9 @@ namespace MyNS
 		/// Min length: 10
 		/// Max length: 10
 		// </param>
-		public async Task DeleteNumberAsync(string virtual_number, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Unexpected
+		///</returns>
+		public async Task<Errors> DeleteNumberAsync(string virtual_number, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "virtual-numbers/{virtual_number}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1532,6 +1558,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Errors>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1783,6 +1811,36 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="startDate")]
 		[System.ComponentModel.DataAnnotations.Length(10, 10)]
 		public System.DateOnly StartDate { get; set; }
+	}
+	
+	public class MessagesReportReturn
+	{
+		
+		/// <summary>
+		/// If you provided a reportCallbackUrl in your request, it will be returned here.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reportCallbackUrl")]
+		public string ReportCallbackUrl { get; set; }
+		
+		/// <summary>
+		/// When your report is ready for download, you can use this UUID to fetch it with the GET /reports/{reportId} endpoint.
+		///
+		/// Min length: 36
+		/// Max length: 36
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reportId")]
+		[System.ComponentModel.DataAnnotations.Length(36, 36)]
+		public string ReportId { get; set; }
+		
+		/// <summary>
+		/// The status of the report. It will be either: 
+		///      * **queued** – the report is in the queue for generation. 
+		///      * **completed** – the report is ready for download. 
+		///      * **failed** – the report failed to generate. Please try again.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reportStatus")]
+		public string ReportStatus { get; set; }
 	}
 	
 	public class GetReportReturn

@@ -2452,6 +2452,7 @@ namespace MyNS
 		/// Request-Code
 		/// RequestCode account
 		/// </summary>
+		/// <returns>Created: the account already exists. You are already registered, so you do not need to do anything else.</returns>
 		public async Task RequestCodeAsync(Request_Code_Request_Body requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account";

@@ -1992,7 +1992,8 @@ namespace MyNS
 		/// Sends the user an email with a temporary secret key for password reset. When the user clicks the confirmation link he is redirected back to your app password reset URL with the secret key and email address values attached to the URL query string. Use the query string params to submit a request to the [PUT /account/recovery](/docs/client/account#accountUpdateRecovery) endpoint to complete the process. The verification link sent to the user's email address is valid for 1 hour.
 		/// AccountCreateRecovery account/recovery
 		/// </summary>
-		public async Task AccountCreateRecoveryAsync(AccountCreateRecoveryPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Token</returns>
+		public async Task<Token> AccountCreateRecoveryAsync(AccountCreateRecoveryPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/recovery";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2007,6 +2008,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Token>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2162,7 +2165,8 @@ namespace MyNS
 		/// 
 		/// AccountCreateVerification account/verification
 		/// </summary>
-		public async Task AccountCreateVerificationAsync(AccountCreateVerificationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Token</returns>
+		public async Task<Token> AccountCreateVerificationAsync(AccountCreateVerificationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/verification";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2177,6 +2181,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Token>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2461,7 +2467,8 @@ namespace MyNS
 		/// Create a new Collection.
 		/// DatabaseCreateCollection database/collections
 		/// </summary>
-		public async Task DatabaseCreateCollectionAsync(DatabaseCreateCollectionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Collection</returns>
+		public async Task<Collection> DatabaseCreateCollectionAsync(DatabaseCreateCollectionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "database/collections";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2476,6 +2483,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Collection>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2611,7 +2620,8 @@ namespace MyNS
 		/// DatabaseCreateDocument database/collections/{collectionId}/documents
 		/// </summary>
 		/// <param name="collectionId">Collection unique ID. You can create a new collection with validation rules using the Database service [server integration](/docs/server/database#createCollection).</param>
-		public async Task DatabaseCreateDocumentAsync(string collectionId, DatabaseCreateDocumentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Document</returns>
+		public async Task<Document> DatabaseCreateDocumentAsync(string collectionId, DatabaseCreateDocumentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "database/collections/"+ (collectionId==null? "" : System.Uri.EscapeDataString(collectionId))+"/documents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2626,6 +2636,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Document>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2759,7 +2771,8 @@ namespace MyNS
 		/// Create a new function. You can pass a list of [permissions](/docs/permissions) to allow different project users or team with access to execute the function using the client API.
 		/// FunctionsCreate functions
 		/// </summary>
-		public async Task FunctionsCreateAsync(FunctionsCreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Function</returns>
+		public async Task<Function> FunctionsCreateAsync(FunctionsCreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "functions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2774,6 +2787,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Function>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2906,7 +2921,8 @@ namespace MyNS
 		/// FunctionsCreateExecution functions/{functionId}/executions
 		/// </summary>
 		/// <param name="functionId">Function unique ID.</param>
-		public async Task FunctionsCreateExecutionAsync(string functionId, FunctionsCreateExecutionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Execution</returns>
+		public async Task<Execution> FunctionsCreateExecutionAsync(string functionId, FunctionsCreateExecutionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "functions/"+ (functionId==null? "" : System.Uri.EscapeDataString(functionId))+"/executions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2921,6 +2937,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Execution>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3823,7 +3841,8 @@ namespace MyNS
 		/// Create a new team. The user who creates the team will automatically be assigned as the owner of the team. The team owner can invite new members, who will be able add new owners and update or delete the team from your project.
 		/// TeamsCreate teams
 		/// </summary>
-		public async Task TeamsCreateAsync(TeamsCreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Team</returns>
+		public async Task<Team> TeamsCreateAsync(TeamsCreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "teams";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3838,6 +3857,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Team>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3974,7 +3995,8 @@ namespace MyNS
 		/// TeamsCreateMembership teams/{teamId}/memberships
 		/// </summary>
 		/// <param name="teamId">Team unique ID.</param>
-		public async Task TeamsCreateMembershipAsync(string teamId, TeamsCreateMembershipPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Membership</returns>
+		public async Task<Membership> TeamsCreateMembershipAsync(string teamId, TeamsCreateMembershipPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "teams/"+ (teamId==null? "" : System.Uri.EscapeDataString(teamId))+"/memberships";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3989,6 +4011,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Membership>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4123,7 +4147,8 @@ namespace MyNS
 		/// Create a new user.
 		/// UsersCreate users
 		/// </summary>
-		public async Task UsersCreateAsync(UsersCreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>User</returns>
+		public async Task<User> UsersCreateAsync(UsersCreatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4138,6 +4163,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<User>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

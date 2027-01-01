@@ -1420,6 +1420,7 @@ namespace MyNS
 		/// Post_SlashmarketingSlashv3Slashmarketing_eventsSlasheventsSlashdelete_archiveBatch marketing/v3/marketing-events/events/delete
 		/// </summary>
 		/// <param name="requestBody">The details of the marketing events to delete</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlashmarketingSlashv3Slashmarketing_eventsSlasheventsSlashdelete_archiveBatchAsync(BatchInputMarketingEventExternalUniqueIdentifier requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "marketing/v3/marketing-events/events/delete";
@@ -1509,6 +1510,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="externalEventId">The id of the marketing event to delete</param>
 		/// <param name="externalAccountId">The account id associated with the marketing event</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Delete_SlashmarketingSlashv3Slashmarketing_eventsSlasheventsSlashexternalEventId_archiveAsync(string externalEventId, string externalAccountId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "marketing/v3/marketing-events/events/"+ (externalEventId==null? "" : System.Uri.EscapeDataString(externalEventId))+"&externalAccountId=" + (externalAccountId==null? "" : System.Uri.EscapeDataString(externalAccountId));
@@ -1686,6 +1688,7 @@ namespace MyNS
 		/// <param name="subscriberState">The new subscriber state for the HubSpot contacts and the specified marketing event</param>
 		/// <param name="externalAccountId">The account id associated with the marketing event</param>
 		/// <param name="requestBody">The details of the contacts to subscribe to the event</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlashmarketingSlashv3Slashmarketing_eventsSlasheventsSlashexternalEventIdSlashsubscriberStateSlashemail_upsert_doEmailUpsertByIdAsync(string externalEventId, string subscriberState, string externalAccountId, BatchInputMarketingEventEmailSubscriber requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "marketing/v3/marketing-events/events/"+ (externalEventId==null? "" : System.Uri.EscapeDataString(externalEventId))+"/"+ (subscriberState==null? "" : System.Uri.EscapeDataString(subscriberState))+"/email-upsert&externalAccountId=" + (externalAccountId==null? "" : System.Uri.EscapeDataString(externalAccountId));
@@ -1717,6 +1720,7 @@ namespace MyNS
 		/// <param name="subscriberState">The new subscriber state for the HubSpot contacts and the specified marketing event</param>
 		/// <param name="externalAccountId">The account id associated with the marketing event</param>
 		/// <param name="requestBody">The details of the contacts to subscribe to the event</param>
+		/// <returns>An error occurred.</returns>
 		public async Task Post_SlashmarketingSlashv3Slashmarketing_eventsSlasheventsSlashexternalEventIdSlashsubscriberStateSlashupsert_doUpsertByIdAsync(string externalEventId, string subscriberState, string externalAccountId, BatchInputMarketingEventSubscriber requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "marketing/v3/marketing-events/events/"+ (externalEventId==null? "" : System.Uri.EscapeDataString(externalEventId))+"/"+ (subscriberState==null? "" : System.Uri.EscapeDataString(subscriberState))+"/upsert&externalAccountId=" + (externalAccountId==null? "" : System.Uri.EscapeDataString(externalAccountId));

@@ -4747,7 +4747,8 @@ namespace MyNS
 		/// Private_article_create account/articles
 		/// </summary>
 		/// <param name="requestBody">Article description</param>
-		public async Task Private_article_createAsync(ArticleCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<LocationWarnings> Private_article_createAsync(ArticleCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/articles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4762,6 +4763,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LocationWarnings>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5355,7 +5358,8 @@ namespace MyNS
 		/// Initiate a new file upload within the article. Either use the link property to point to an existing file that resides elsewhere and will not be uploaded to Figshare or use the other 3 parameters (md5, name, size).
 		/// Private_article_upload_initiate account/articles/{article_id}/files
 		/// </summary>
-		public async Task Private_article_upload_initiateAsync(FileCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Location> Private_article_upload_initiateAsync(FileCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/articles/{article_id}/files";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5370,6 +5374,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Location>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5483,7 +5489,8 @@ namespace MyNS
 		/// Create new private link for this article
 		/// Private_article_private_link_create account/articles/{article_id}/private_links
 		/// </summary>
-		public async Task Private_article_private_link_createAsync(PrivateLinkCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<PrivateLinkResponse> Private_article_private_link_createAsync(PrivateLinkCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/articles/{article_id}/private_links";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5498,6 +5505,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PrivateLinkResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5566,7 +5575,8 @@ namespace MyNS
 		/// <param name="article_id">Article unique identifier
 		/// Minimum: 1
 		// </param>
-		public async Task Private_article_publishAsync(long article_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Location> Private_article_publishAsync(long article_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/articles/"+article_id+"/publish";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5574,6 +5584,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Location>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5870,7 +5882,8 @@ namespace MyNS
 		/// Private_collection_create account/collections
 		/// </summary>
 		/// <param name="requestBody">Collection description</param>
-		public async Task Private_collection_createAsync(CollectionCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<LocationWarnings> Private_collection_createAsync(CollectionCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/collections";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5885,6 +5898,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LocationWarnings>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6054,7 +6069,8 @@ namespace MyNS
 		/// Private_collection_articles_add account/collections/{collection_id}/articles
 		/// </summary>
 		/// <param name="requestBody">Articles list</param>
-		public async Task Private_collection_articles_addAsync(ArticlesCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Reset Content</returns>
+		public async Task<Location> Private_collection_articles_addAsync(ArticlesCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/collections/{collection_id}/articles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6069,6 +6085,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Location>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6169,7 +6187,8 @@ namespace MyNS
 		/// Private_collection_authors_add account/collections/{collection_id}/authors
 		/// </summary>
 		/// <param name="requestBody">List of authors</param>
-		public async Task Private_collection_authors_addAsync(AuthorsCreator2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Reset Content</returns>
+		public async Task<Location> Private_collection_authors_addAsync(AuthorsCreator2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/collections/{collection_id}/authors";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6184,6 +6203,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Location>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6284,7 +6305,8 @@ namespace MyNS
 		/// Private_collection_categories_add account/collections/{collection_id}/categories
 		/// </summary>
 		/// <param name="requestBody">Categories list</param>
-		public async Task Private_collection_categories_addAsync(CategoriesCreator2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Reset Content</returns>
+		public async Task<Location> Private_collection_categories_addAsync(CategoriesCreator2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/collections/{collection_id}/categories";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6299,6 +6321,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Location>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6398,7 +6422,8 @@ namespace MyNS
 		/// Create new private link
 		/// Private_collection_private_link_create account/collections/{collection_id}/private_links
 		/// </summary>
-		public async Task Private_collection_private_link_createAsync(CollectionPrivateLinkCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<PrivateLinkResponse> Private_collection_private_link_createAsync(CollectionPrivateLinkCreator requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/collections/{collection_id}/private_links";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6413,6 +6438,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PrivateLinkResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6480,7 +6507,8 @@ namespace MyNS
 		/// <param name="collection_id">Collection Unique identifier
 		/// Minimum: 1
 		// </param>
-		public async Task Private_collection_publishAsync(long collection_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Location> Private_collection_publishAsync(long collection_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/collections/"+collection_id+"/publish";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6488,6 +6516,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Location>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6699,6 +6729,7 @@ namespace MyNS
 		/// Private_institution_accounts_create account/institution/accounts
 		/// </summary>
 		/// <param name="requestBody">Account description</param>
+		/// <returns>Created</returns>
 		public async Task Private_institution_accounts_createAsync(AccountCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/institution/accounts";
@@ -7147,6 +7178,7 @@ namespace MyNS
 		/// Private_institution_account_group_roles_create account/institution/roles/{account_id}
 		/// </summary>
 		/// <param name="requestBody">Account description</param>
+		/// <returns>Created</returns>
 		public async Task Private_institution_account_group_roles_createAsync(AccountGroupRolesCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/institution/roles/{account_id}";
@@ -7315,7 +7347,8 @@ namespace MyNS
 		/// Private_project_create account/projects
 		/// </summary>
 		/// <param name="requestBody">Project  description</param>
-		public async Task Private_project_createAsync(ProjectCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CreateProjectResponse> Private_project_createAsync(ProjectCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/projects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7330,6 +7363,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateProjectResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7488,7 +7523,8 @@ namespace MyNS
 		/// Private_project_articles_create account/projects/{project_id}/articles
 		/// </summary>
 		/// <param name="requestBody">Article description</param>
-		public async Task Private_project_articles_createAsync(ArticleProjectCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<LocationWarnings> Private_project_articles_createAsync(ArticleProjectCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/projects/{project_id}/articles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7503,6 +7539,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LocationWarnings>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7668,7 +7706,8 @@ namespace MyNS
 		/// Private_project_collaborators_invite account/projects/{project_id}/collaborators
 		/// </summary>
 		/// <param name="requestBody">viewer or collaborator role. User user_id or email of user</param>
-		public async Task Private_project_collaborators_inviteAsync(ProjectCollaboratorInvite requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<ResponseMessage> Private_project_collaborators_inviteAsync(ProjectCollaboratorInvite requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/projects/{project_id}/collaborators";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7683,6 +7722,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResponseMessage>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7794,7 +7835,8 @@ namespace MyNS
 		/// Private_project_notes_create account/projects/{project_id}/notes
 		/// </summary>
 		/// <param name="requestBody">Note message</param>
-		public async Task Private_project_notes_createAsync(ProjectNoteCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Location> Private_project_notes_createAsync(ProjectNoteCreate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/projects/{project_id}/notes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7809,6 +7851,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Location>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

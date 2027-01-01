@@ -432,7 +432,7 @@ namespace MyNS
 		/// 
 		/// PostApplicationCharge appstore/v1/application_charges.json
 		/// </summary>
-		public async Task PostApplicationChargeAsync(PostApplicationChargePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PostApplicationChargeReturn> PostApplicationChargeAsync(PostApplicationChargePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "appstore/v1/application_charges.json";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -447,6 +447,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostApplicationChargeReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -496,7 +498,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="recurringApplicationChargeId">課金契約ID</param>
 		/// <param name="requestBody">従量課金データ</param>
-		public async Task CreateUsageChargeAsync(string recurringApplicationChargeId, CreateUsageChargePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CreateUsageChargeReturn> CreateUsageChargeAsync(string recurringApplicationChargeId, CreateUsageChargePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "appstore/v1/recurring_application_charges/"+ (recurringApplicationChargeId==null? "" : System.Uri.EscapeDataString(recurringApplicationChargeId))+"/usage_charges.json";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -511,6 +513,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateUsageChargeReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -686,7 +690,7 @@ namespace MyNS
 		/// CreateInlineScriptTag v1/inline_script_tags.json
 		/// </summary>
 		/// <param name="requestBody">作成するインラインスクリプトタグの情報</param>
-		public async Task CreateInlineScriptTagAsync(CreateInlineScriptTagPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CreateInlineScriptTagReturn> CreateInlineScriptTagAsync(CreateInlineScriptTagPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/inline_script_tags.json";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -701,6 +705,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateInlineScriptTagReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -945,6 +951,41 @@ namespace MyNS
 		public string Application_charge_source_id { get; set; }
 	}
 	
+	public class PostApplicationChargeReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="application_charge")]
+		public PostApplicationChargeReturnApplication_charge Application_charge { get; set; }
+	}
+	
+	public class PostApplicationChargeReturnApplication_charge
+	{
+		
+		/// <summary>
+		/// 課金ID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// 作成日時
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="make_date")]
+		public System.Nullable<System.Int32> Make_date { get; set; }
+		
+		/// <summary>
+		/// ポイント請求額(税抜)
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="point")]
+		public System.Nullable<System.Int32> Point { get; set; }
+		
+		/// <summary>
+		/// 更新日時
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="update_date")]
+		public System.Nullable<System.Int32> Update_date { get; set; }
+	}
+	
 	public class DeleteInstallationReturn
 	{
 		
@@ -1022,6 +1063,47 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="point")]
 		public int Point { get; set; }
+	}
+	
+	public class CreateUsageChargeReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="usage_charge")]
+		public CreateUsageChargeReturnUsage_charge Usage_charge { get; set; }
+	}
+	
+	public class CreateUsageChargeReturnUsage_charge
+	{
+		
+		/// <summary>
+		/// 従量課金発生理由
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="description")]
+		public string Description { get; set; }
+		
+		/// <summary>
+		/// 従量課金ID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// 作成日時
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="make_date")]
+		public System.Nullable<System.Int32> Make_date { get; set; }
+		
+		/// <summary>
+		/// ポイント請求額(税抜)
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="point")]
+		public System.Nullable<System.Int32> Point { get; set; }
+		
+		/// <summary>
+		/// 更新日時
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="update_date")]
+		public System.Nullable<System.Int32> Update_date { get; set; }
 	}
 	
 	public class GetShopScriptTagsReturn
@@ -1374,6 +1456,73 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trigger_event")]
 		public InlineScriptTagTrigger_event Trigger_event { get; set; }
+	}
+	
+	public class CreateInlineScriptTagReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="inline_script_tag")]
+		public CreateInlineScriptTagReturnInline_script_tag Inline_script_tag { get; set; }
+	}
+	
+	public class CreateInlineScriptTagReturnInline_script_tag
+	{
+		
+		/// <summary>
+		/// アカウントID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="account_id")]
+		public string Account_id { get; set; }
+		
+		/// <summary>
+		/// インラインスクリプトを出力するページ。
+		///
+		///- `all`: カートの途中のページと注文完了ページの両方
+		///- `thanks_page`: 注文完了ページ
+		///- `cart`: カートの途中のページ
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="display_scope")]
+		public InlineScriptTagDisplay_scope Display_scope { get; set; }
+		
+		/// <summary>
+		/// インラインスクリプトタグID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// 作成日時
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="make_date")]
+		public System.Nullable<System.Int32> Make_date { get; set; }
+		
+		/// <summary>
+		/// アプリID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="oauth_application_id")]
+		public System.Nullable<System.Int32> Oauth_application_id { get; set; }
+		
+		/// <summary>
+		/// インラインスクリプト
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="script")]
+		public string Script { get; set; }
+		
+		/// <summary>
+		/// インラインスクリプトを実行するタイミング。
+		///
+		///- `object_builded`: JSオブジェクトの作成が完了した時
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="trigger_event")]
+		public InlineScriptTagTrigger_event Trigger_event { get; set; }
+		
+		/// <summary>
+		/// 更新日時
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="update_date")]
+		public System.Nullable<System.Int32> Update_date { get; set; }
 	}
 	
 	public class GetInlineScriptTagReturn

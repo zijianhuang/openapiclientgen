@@ -2709,6 +2709,7 @@ namespace MyNS
 		/// PlaylistsPost playlists
 		/// </summary>
 		/// <param name="requestBody">Create Playlist request</param>
+		/// <returns>Success</returns>
 		public async Task PlaylistsPostAsync(CreateUpdatePlaylistRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "playlists";
@@ -2912,6 +2913,7 @@ namespace MyNS
 		/// RepostsPlaylists_playlist_idPost reposts/playlists/{playlist_id}
 		/// </summary>
 		/// <param name="playlist_id">SoundCloud playlist id</param>
+		/// <returns>Created</returns>
 		public async Task RepostsPlaylists_playlist_idPostAsync(int playlist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reposts/playlists/"+playlist_id;
@@ -2958,6 +2960,7 @@ namespace MyNS
 		/// RepostsTracks_track_idPost reposts/tracks/{track_id}
 		/// </summary>
 		/// <param name="track_id">SoundCloud Track id</param>
+		/// <returns>Created</returns>
 		public async Task RepostsTracks_track_idPostAsync(int track_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reposts/tracks/"+track_id;

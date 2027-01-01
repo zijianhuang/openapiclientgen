@@ -48800,7 +48800,7 @@ namespace MyNS
 		/// FdxNotifications fdx/notifications
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task FdxNotificationsAsync(FDXNotification requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PlaidError> FdxNotificationsAsync(FDXNotification requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "fdx/notifications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -48815,6 +48815,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PlaidError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

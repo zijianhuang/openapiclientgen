@@ -2397,7 +2397,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 128
 		// </param>
-		public async Task AddResourcePermissionsAsync(string ResourceId, AddResourcePermissionsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<AddResourcePermissionsResponse> AddResourcePermissionsAsync(string ResourceId, AddResourcePermissionsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/resources/"+ (ResourceId==null? "" : System.Uri.EscapeDataString(ResourceId))+"/permissions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2412,6 +2413,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddResourcePermissionsResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2504,7 +2507,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 128
 		// </param>
-		public async Task CreateCommentAsync(string DocumentId, string VersionId, CreateCommentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateCommentResponse> CreateCommentAsync(string DocumentId, string VersionId, CreateCommentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/documents/"+ (DocumentId==null? "" : System.Uri.EscapeDataString(DocumentId))+"/versions/"+ (VersionId==null? "" : System.Uri.EscapeDataString(VersionId))+"/comment";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2519,6 +2523,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCommentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2606,7 +2612,8 @@ namespace MyNS
 		/// Creates a folder with the specified name and parent folder.
 		/// CreateFolder api/v1/folders
 		/// </summary>
-		public async Task CreateFolderAsync(CreateFolderPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateFolderResponse> CreateFolderAsync(CreateFolderPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/folders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2621,6 +2628,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateFolderResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2774,7 +2783,8 @@ namespace MyNS
 		/// Creates a user in a Simple AD or Microsoft AD directory. The status of a newly created user is "ACTIVE". New users can access Amazon WorkDocs.
 		/// CreateUser api/v1/users
 		/// </summary>
-		public async Task CreateUserAsync(CreateUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateUserResponse> CreateUserAsync(CreateUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2789,6 +2799,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateUserResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3661,7 +3673,8 @@ namespace MyNS
 		/// <p>Creates a new document object and version object.</p> <p>The client specifies the parent folder ID and name of the document to upload. The ID is optionally specified when creating a new version of an existing document. This is the first step to upload a document. Next, upload the document to the URL returned from the call, and then call <a>UpdateDocumentVersion</a>.</p> <p>To cancel the document upload, call <a>AbortDocumentVersionUpload</a>.</p>
 		/// InitiateDocumentVersionUpload api/v1/documents
 		/// </summary>
-		public async Task InitiateDocumentVersionUploadAsync(InitiateDocumentVersionUploadPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<InitiateDocumentVersionUploadResponse> InitiateDocumentVersionUploadAsync(InitiateDocumentVersionUploadPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/documents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3676,6 +3689,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<InitiateDocumentVersionUploadResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

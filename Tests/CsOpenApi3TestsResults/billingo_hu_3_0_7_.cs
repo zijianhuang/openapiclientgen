@@ -3653,7 +3653,8 @@ namespace MyNS
 		/// CreateBankAccount bank-accounts
 		/// </summary>
 		/// <param name="requestBody">BankAccount object that you would like to store.</param>
-		public async Task CreateBankAccountAsync(BankAccount requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>BankAccount created successfully.</returns>
+		public async Task<BankAccount> CreateBankAccountAsync(BankAccount requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "bank-accounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3668,6 +3669,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BankAccount>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3865,7 +3868,8 @@ namespace MyNS
 		/// CreateDocument documents
 		/// </summary>
 		/// <param name="requestBody">DocumentInsert object that you would like to store.</param>
-		public async Task CreateDocumentAsync(DocumentInsert requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Document created successfully.</returns>
+		public async Task<Document> CreateDocumentAsync(DocumentInsert requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "documents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3880,6 +3884,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Document>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3943,7 +3949,8 @@ namespace MyNS
 		/// Create a new document from proforma. Returns a document object if the create is succeded.
 		/// CreateDocumentFromProforma documents/{id}/create-from-proforma
 		/// </summary>
-		public async Task CreateDocumentFromProformaAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Document created successfully.</returns>
+		public async Task<Document> CreateDocumentFromProformaAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "documents/"+id+"/create-from-proforma";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3951,6 +3958,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Document>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4223,7 +4232,8 @@ namespace MyNS
 		/// CreatePartner partners
 		/// </summary>
 		/// <param name="requestBody">PartnerUpsert object that you would like to store.</param>
-		public async Task CreatePartnerAsync(PartnerUpsert requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Partner created successfully.</returns>
+		public async Task<Partner> CreatePartnerAsync(PartnerUpsert requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "partners";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4238,6 +4248,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Partner>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4366,7 +4378,8 @@ namespace MyNS
 		/// CreateProduct products
 		/// </summary>
 		/// <param name="requestBody">Product object that you would like to store.</param>
-		public async Task CreateProductAsync(Product requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Product created successfully.</returns>
+		public async Task<Product> CreateProductAsync(Product requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "products";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4381,6 +4394,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Product>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

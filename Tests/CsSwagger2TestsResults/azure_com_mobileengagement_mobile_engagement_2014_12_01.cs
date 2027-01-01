@@ -789,7 +789,7 @@ namespace MyNS
 		/// Poll specific statistics.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="answers")]
-		public System.Collections.Generic.Dictionary<string, object> Answers { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Answers { get; set; }
 		
 		/// <summary>
 		/// Number of times the campaign’s content view was actioned (Not present in case of a notification-only announcement or a native-push).

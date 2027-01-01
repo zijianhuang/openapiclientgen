@@ -2407,7 +2407,8 @@ namespace MyNS
 		/// Creates a media pipeline.
 		/// CreateMediaCapturePipeline sdk-media-capture-pipelines
 		/// </summary>
-		public async Task CreateMediaCapturePipelineAsync(CreateMediaCapturePipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMediaCapturePipelineResponse> CreateMediaCapturePipelineAsync(CreateMediaCapturePipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sdk-media-capture-pipelines";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2422,6 +2423,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMediaCapturePipelineResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2469,7 +2472,8 @@ namespace MyNS
 		/// Creates a media concatenation pipeline.
 		/// CreateMediaConcatenationPipeline sdk-media-concatenation-pipelines
 		/// </summary>
-		public async Task CreateMediaConcatenationPipelineAsync(CreateMediaConcatenationPipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMediaConcatenationPipelineResponse> CreateMediaConcatenationPipelineAsync(CreateMediaConcatenationPipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sdk-media-concatenation-pipelines";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2484,6 +2488,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMediaConcatenationPipelineResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2495,7 +2501,8 @@ namespace MyNS
 		/// Creates a media insights pipeline.
 		/// CreateMediaInsightsPipeline media-insights-pipelines
 		/// </summary>
-		public async Task CreateMediaInsightsPipelineAsync(CreateMediaInsightsPipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMediaInsightsPipelineResponse> CreateMediaInsightsPipelineAsync(CreateMediaInsightsPipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "media-insights-pipelines";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2510,6 +2517,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMediaInsightsPipelineResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2521,7 +2530,8 @@ namespace MyNS
 		/// A structure that contains the static configurations for a media insights pipeline.
 		/// CreateMediaInsightsPipelineConfiguration media-insights-pipeline-configurations
 		/// </summary>
-		public async Task CreateMediaInsightsPipelineConfigurationAsync(CreateMediaInsightsPipelineConfigurationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMediaInsightsPipelineConfigurationResponse> CreateMediaInsightsPipelineConfigurationAsync(CreateMediaInsightsPipelineConfigurationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "media-insights-pipeline-configurations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2536,6 +2546,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMediaInsightsPipelineConfigurationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2583,7 +2595,8 @@ namespace MyNS
 		/// Creates a media live connector pipeline in an Amazon Chime SDK meeting.
 		/// CreateMediaLiveConnectorPipeline sdk-media-live-connector-pipelines
 		/// </summary>
-		public async Task CreateMediaLiveConnectorPipelineAsync(CreateMediaLiveConnectorPipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateMediaLiveConnectorPipelineResponse> CreateMediaLiveConnectorPipelineAsync(CreateMediaLiveConnectorPipelinePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sdk-media-live-connector-pipelines";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2598,6 +2611,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMediaLiveConnectorPipelineResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

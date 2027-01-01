@@ -12915,7 +12915,8 @@ namespace MyNS
 		/// CreateDomesticPaymentConsents domestic-payment-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateDomesticPaymentConsentsAsync(OBWriteDomesticConsent4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Domestic Payment Consents Created</returns>
+		public async Task<OBWriteDomesticConsentResponse5> CreateDomesticPaymentConsentsAsync(OBWriteDomesticConsent4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domestic-payment-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12930,6 +12931,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteDomesticConsentResponse5>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12998,7 +13001,8 @@ namespace MyNS
 		/// CreateDomesticPayments domestic-payments
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateDomesticPaymentsAsync(OBWriteDomestic2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Domestic Payments Created</returns>
+		public async Task<OBWriteDomesticResponse5> CreateDomesticPaymentsAsync(OBWriteDomestic2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domestic-payments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13013,6 +13017,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteDomesticResponse5>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13081,7 +13087,8 @@ namespace MyNS
 		/// CreateDomesticScheduledPaymentConsents domestic-scheduled-payment-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateDomesticScheduledPaymentConsentsAsync(OBWriteDomesticScheduledConsent4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Domestic Scheduled Payment Consents Created</returns>
+		public async Task<OBWriteDomesticScheduledConsentResponse5> CreateDomesticScheduledPaymentConsentsAsync(OBWriteDomesticScheduledConsent4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domestic-scheduled-payment-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13096,6 +13103,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteDomesticScheduledConsentResponse5>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13136,7 +13145,8 @@ namespace MyNS
 		/// CreateDomesticScheduledPayments domestic-scheduled-payments
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateDomesticScheduledPaymentsAsync(OBWriteDomesticScheduled2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Domestic Scheduled Payments Created</returns>
+		public async Task<OBWriteDomesticScheduledResponse5> CreateDomesticScheduledPaymentsAsync(OBWriteDomesticScheduled2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domestic-scheduled-payments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13151,6 +13161,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteDomesticScheduledResponse5>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13219,7 +13231,8 @@ namespace MyNS
 		/// CreateDomesticStandingOrderConsents domestic-standing-order-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateDomesticStandingOrderConsentsAsync(OBWriteDomesticStandingOrderConsent5 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Domestic Standing Order Consents Created</returns>
+		public async Task<OBWriteDomesticStandingOrderConsentResponse6> CreateDomesticStandingOrderConsentsAsync(OBWriteDomesticStandingOrderConsent5 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domestic-standing-order-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13234,6 +13247,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteDomesticStandingOrderConsentResponse6>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13274,7 +13289,8 @@ namespace MyNS
 		/// CreateDomesticStandingOrders domestic-standing-orders
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateDomesticStandingOrdersAsync(OBWriteDomesticStandingOrder3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Domestic Standing Orders Created</returns>
+		public async Task<OBWriteDomesticStandingOrderResponse6> CreateDomesticStandingOrdersAsync(OBWriteDomesticStandingOrder3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "domestic-standing-orders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13289,6 +13305,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteDomesticStandingOrderResponse6>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13357,7 +13375,8 @@ namespace MyNS
 		/// CreateFilePaymentConsents file-payment-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateFilePaymentConsentsAsync(OBWriteFileConsent3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>File Payment Consents Created</returns>
+		public async Task<OBWriteFileConsentResponse4> CreateFilePaymentConsentsAsync(OBWriteFileConsent3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-payment-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13372,6 +13391,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteFileConsentResponse4>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13469,7 +13490,8 @@ namespace MyNS
 		/// CreateFilePayments file-payments
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateFilePaymentsAsync(OBWriteFile2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>File Payments Created</returns>
+		public async Task<OBWriteFileResponse3> CreateFilePaymentsAsync(OBWriteFile2 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-payments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13484,6 +13506,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteFileResponse3>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13580,7 +13604,8 @@ namespace MyNS
 		/// CreateInternationalPaymentConsents international-payment-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateInternationalPaymentConsentsAsync(OBWriteInternationalConsent5 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>International Payment Consents Created</returns>
+		public async Task<OBWriteInternationalConsentResponse6> CreateInternationalPaymentConsentsAsync(OBWriteInternationalConsent5 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "international-payment-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13595,6 +13620,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteInternationalConsentResponse6>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13663,7 +13690,8 @@ namespace MyNS
 		/// CreateInternationalPayments international-payments
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateInternationalPaymentsAsync(OBWriteInternational3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>International Payments Created</returns>
+		public async Task<OBWriteInternationalResponse5> CreateInternationalPaymentsAsync(OBWriteInternational3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "international-payments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13678,6 +13706,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteInternationalResponse5>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13746,7 +13776,8 @@ namespace MyNS
 		/// CreateInternationalScheduledPaymentConsents international-scheduled-payment-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateInternationalScheduledPaymentConsentsAsync(OBWriteInternationalScheduledConsent5 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>International Scheduled Payment Consents Created</returns>
+		public async Task<OBWriteInternationalScheduledConsentResponse6> CreateInternationalScheduledPaymentConsentsAsync(OBWriteInternationalScheduledConsent5 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "international-scheduled-payment-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13761,6 +13792,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteInternationalScheduledConsentResponse6>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13829,7 +13862,8 @@ namespace MyNS
 		/// CreateInternationalScheduledPayments international-scheduled-payments
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateInternationalScheduledPaymentsAsync(OBWriteInternationalScheduled3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>International Scheduled Payments Created</returns>
+		public async Task<OBWriteInternationalScheduledResponse6> CreateInternationalScheduledPaymentsAsync(OBWriteInternationalScheduled3 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "international-scheduled-payments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13844,6 +13878,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteInternationalScheduledResponse6>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13912,7 +13948,8 @@ namespace MyNS
 		/// CreateInternationalStandingOrderConsents international-standing-order-consents
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateInternationalStandingOrderConsentsAsync(OBWriteInternationalStandingOrderConsent6 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>International Standing Order Consents Created</returns>
+		public async Task<OBWriteInternationalStandingOrderConsentResponse7> CreateInternationalStandingOrderConsentsAsync(OBWriteInternationalStandingOrderConsent6 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "international-standing-order-consents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13927,6 +13964,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteInternationalStandingOrderConsentResponse7>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13967,7 +14006,8 @@ namespace MyNS
 		/// CreateInternationalStandingOrders international-standing-orders
 		/// </summary>
 		/// <param name="requestBody">Default</param>
-		public async Task CreateInternationalStandingOrdersAsync(OBWriteInternationalStandingOrder4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>International Standing Orders Created</returns>
+		public async Task<OBWriteInternationalStandingOrderResponse7> CreateInternationalStandingOrdersAsync(OBWriteInternationalStandingOrder4 requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "international-standing-orders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13982,6 +14022,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OBWriteInternationalStandingOrderResponse7>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

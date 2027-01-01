@@ -67,7 +67,8 @@ namespace MyNS
 		/// Endpoint used to create or update an account.
 		/// UpsertAccount accounts/upsert
 		/// </summary>
-		public async Task UpsertAccountAsync(UpsertAccountPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Account will be created</returns>
+		public async Task<UpsertAccountReturn> UpsertAccountAsync(UpsertAccountPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounts/upsert";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -82,6 +83,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UpsertAccountReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -94,7 +97,8 @@ namespace MyNS
 		/// You can add up to 100 users to an account.
 		/// AddUserToAccount accounts/users/add
 		/// </summary>
-		public async Task AddUserToAccountAsync(AddUserToAccountPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Object was created</returns>
+		public async Task<AddUserToAccountReturn> AddUserToAccountAsync(AddUserToAccountPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounts/users/add";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -109,6 +113,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AddUserToAccountReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -181,7 +187,8 @@ namespace MyNS
 		/// This endpoint is moved to [Track](#operation/trackEvent).
 		/// TrackJourneyEvent events
 		/// </summary>
-		public async Task TrackJourneyEventAsync(TrackJourneyEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Object was created</returns>
+		public async Task<TrackJourneyEventReturn> TrackJourneyEventAsync(TrackJourneyEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "events";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -196,6 +203,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TrackJourneyEventReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -226,7 +235,8 @@ namespace MyNS
 		/// You should call this endpoint after the user succesfully logged in (so that you know the user's ID). Use the value of the cookie as device ID.
 		/// Link link
 		/// </summary>
-		public async Task LinkAsync(LinkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Object was created</returns>
+		public async Task<LinkReturn> LinkAsync(LinkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "link";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -241,6 +251,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LinkReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -365,7 +377,8 @@ namespace MyNS
 		/// Endpoint used to track an event for a user or an account.
 		/// TrackEvent track
 		/// </summary>
-		public async Task TrackEventAsync(TrackEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Object was created</returns>
+		public async Task<TrackEventReturn> TrackEventAsync(TrackEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "track";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -380,6 +393,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TrackEventReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -446,7 +461,8 @@ namespace MyNS
 		/// Endpoint to create or update a user.
 		/// UpsertUser users/upsert
 		/// </summary>
-		public async Task UpsertUserAsync(UpsertUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>User will be created</returns>
+		public async Task<UpsertUserReturn> UpsertUserAsync(UpsertUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/upsert";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -461,6 +477,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UpsertUserReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -531,6 +549,35 @@ namespace MyNS
 		public string Domain { get; set; }
 	}
 	
+	public class UpsertAccountReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public UpsertAccountReturnMeta Meta { get; set; }
+	}
+	
+	public class UpsertAccountReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requestId")]
+		public string RequestId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public double Status { get; set; }
+	}
+	
 	public class AddUserToAccountPostBody
 	{
 		
@@ -592,6 +639,35 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userId")]
 		public string UserId { get; set; }
+	}
+	
+	public class AddUserToAccountReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public AddUserToAccountReturnMeta Meta { get; set; }
+	}
+	
+	public class AddUserToAccountReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requestId")]
+		public string RequestId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public double Status { get; set; }
 	}
 	
 	public class RemoveUserFromAccountPostBody
@@ -765,6 +841,35 @@ namespace MyNS
 		public string UserId { get; set; }
 	}
 	
+	public class TrackJourneyEventReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public TrackJourneyEventReturnMeta Meta { get; set; }
+	}
+	
+	public class TrackJourneyEventReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requestId")]
+		public string RequestId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public double Status { get; set; }
+	}
+	
 	public class LinkPostBody
 	{
 		
@@ -798,6 +903,35 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userId")]
 		public string UserId { get; set; }
+	}
+	
+	public class LinkReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public LinkReturnMeta Meta { get; set; }
+	}
+	
+	public class LinkReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requestId")]
+		public string RequestId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public double Status { get; set; }
 	}
 	
 	public class GetAccountPropertiesReturn
@@ -995,6 +1129,35 @@ namespace MyNS
 		public string UserId { get; set; }
 	}
 	
+	public class TrackEventReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public TrackEventReturnMeta Meta { get; set; }
+	}
+	
+	public class TrackEventReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requestId")]
+		public string RequestId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public double Status { get; set; }
+	}
+	
 	public class GetTrackingSnippetReturn
 	{
 		
@@ -1056,6 +1219,35 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userId")]
 		public string UserId { get; set; }
+	}
+	
+	public class UpsertUserReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="meta")]
+		public UpsertUserReturnMeta Meta { get; set; }
+	}
+	
+	public class UpsertUserReturnMeta
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="requestId")]
+		public string RequestId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public double Status { get; set; }
 	}
 	
 	public class GetValidityReturn

@@ -5002,7 +5002,8 @@ namespace MyNS
 		/// V3BoardsPost v3/boards
 		/// </summary>
 		/// <param name="requestBody">Specify a name and description of the board to create (name is required).</param>
-		public async Task V3BoardsPostAsync(BoardInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<BoardCreated> V3BoardsPostAsync(BoardInfo requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/boards";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5020,6 +5021,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<BoardCreated>(jsonReader);
 			}
 			finally
 			{
@@ -5148,7 +5153,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="board_id">Specify the board to add assets to.</param>
 		/// <param name="requestBody">List assets to add to the board.</param>
-		public async Task V3Boards_board_idAssetsPutAsync(string board_id, BoardAsset[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<AddBoardAssetsResult> V3Boards_board_idAssetsPutAsync(string board_id, BoardAsset[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/boards/"+ (board_id==null? "" : System.Uri.EscapeDataString(board_id))+"/assets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5166,6 +5172,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<AddBoardAssetsResult>(jsonReader);
 			}
 			finally
 			{
@@ -5206,6 +5216,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="board_id">Specify the board to add an asset to.</param>
 		/// <param name="asset_id">Specify the asset to add to the board. If it is already in the board's asset collection, no action is taken.</param>
+		/// <returns>Created</returns>
 		public async Task V3Boards_board_idAssets_asset_idPutAsync(string board_id, string asset_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/boards/"+ (board_id==null? "" : System.Uri.EscapeDataString(board_id))+"/assets/"+ (asset_id==null? "" : System.Uri.EscapeDataString(asset_id));
@@ -5257,7 +5268,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="board_id">Specify the board to add a comment to.</param>
 		/// <param name="requestBody">Comment to be added to the board.</param>
-		public async Task V3Boards_board_idCommentsPostAsync(string board_id, CommentRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<CommentCreated> V3Boards_board_idCommentsPostAsync(string board_id, CommentRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/boards/"+ (board_id==null? "" : System.Uri.EscapeDataString(board_id))+"/comments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5275,6 +5287,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<CommentCreated>(jsonReader);
 			}
 			finally
 			{
@@ -7760,7 +7776,8 @@ namespace MyNS
 		/// <param name="requestBody">Specifies up to 1000 sets of asset Id, usage count, and date of use to submit usages for. 
 		///            Note that all asset Ids specified must be valid or the operation will fail causing no usages to be recorded. 
 		///            All dates must be on or before this date and the format should be ISO 8601 (ex: YYYY-MM-DD), time is not needed.</param>
-		public async Task V3Usage_batches_idPutAsync(string id, Report_usage_batch_request requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success - All usages reported were successfully recorded.</returns>
+		public async Task<Report_usage_batch_response> V3Usage_batches_idPutAsync(string id, Report_usage_batch_request requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/usage-batches/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7778,6 +7795,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Report_usage_batch_response>(jsonReader);
 			}
 			finally
 			{

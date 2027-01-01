@@ -2373,7 +2373,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="budget_id">The id of the budget ("last-used" can be used to specify the last used budget and "default" can be used if default budget selection is enabled (see: https://api.ynab.com/#oauth-default-budget)</param>
 		/// <param name="requestBody">The account to create.</param>
-		public async Task CreateAccountAsync(string budget_id, PostAccountWrapper requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The account was successfully created</returns>
+		public async Task<AccountResponse> CreateAccountAsync(string budget_id, PostAccountWrapper requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "budgets/"+ (budget_id==null? "" : System.Uri.EscapeDataString(budget_id))+"/accounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2388,6 +2389,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AccountResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3015,7 +3018,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="budget_id">The id of the budget. "last-used" can be used to specify the last used budget and "default" can be used if default budget selection is enabled (see: https://api.ynab.com/#oauth-default-budget).</param>
 		/// <param name="requestBody">The transaction or transactions to create.  To create a single transaction you can specify a value for the `transaction` object and to create multiple transactions you can specify an array of `transactions`.  It is expected that you will only provide a value for one of these objects.</param>
-		public async Task CreateTransactionAsync(string budget_id, PostTransactionsWrapper requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The transaction or transactions were successfully created</returns>
+		public async Task<SaveTransactionsResponse> CreateTransactionAsync(string budget_id, PostTransactionsWrapper requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "budgets/"+ (budget_id==null? "" : System.Uri.EscapeDataString(budget_id))+"/transactions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3030,6 +3034,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SaveTransactionsResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3044,7 +3050,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="budget_id">The id of the budget. "last-used" can be used to specify the last used budget and "default" can be used if default budget selection is enabled (see: https://api.ynab.com/#oauth-default-budget).</param>
 		/// <param name="requestBody">The list of transactions to create</param>
-		public async Task BulkCreateTransactionsAsync(string budget_id, BulkTransactions requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The bulk request was processed successfully</returns>
+		public async Task<BulkResponse> BulkCreateTransactionsAsync(string budget_id, BulkTransactions requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "budgets/"+ (budget_id==null? "" : System.Uri.EscapeDataString(budget_id))+"/transactions/bulk";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3059,6 +3066,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BulkResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

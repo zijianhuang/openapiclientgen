@@ -194,7 +194,8 @@ namespace MyNS
 		/// Post_orders orders
 		/// </summary>
 		/// <param name="requestBody">The order to create</param>
-		public async Task Post_ordersAsync(Post_ordersPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Order Created</returns>
+		public async Task<Post_ordersReturn> Post_ordersAsync(Post_ordersPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "orders";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -209,6 +210,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Post_ordersReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -383,7 +386,8 @@ namespace MyNS
 		/// Put_returns returns
 		/// </summary>
 		/// <param name="requestBody">RMA</param>
-		public async Task Put_returnsAsync(Put_returnsPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>RMA Created</returns>
+		public async Task<Put_returnsReturn> Put_returnsAsync(Put_returnsPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "returns";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -398,6 +402,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Put_returnsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1138,6 +1144,405 @@ namespace MyNS
 		public System.Nullable<System.Int32> Id { get; set; }
 	}
 	
+	public class Post_ordersReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="currentStatus")]
+		public Post_ordersReturnCurrentStatus CurrentStatus { get; set; }
+		
+		/// <summary>
+		/// DateTime order departed an FDC warehouse
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="departDate")]
+		public System.Nullable<System.DateTimeOffset> DepartDate { get; set; }
+		
+		/// <summary>
+		/// DateTime order was dispatched for fulfillment by FDC
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="dispatchDate")]
+		public System.Nullable<System.DateTimeOffset> DispatchDate { get; set; }
+		
+		/// <summary>
+		/// FDC ID for this order
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="merchant")]
+		public Post_ordersReturnMerchant Merchant { get; set; }
+		
+		/// <summary>
+		/// Merchant provided ID
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="merchantOrderId")]
+		public string MerchantOrderId { get; set; }
+		
+		/// <summary>
+		/// Requested ship method
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="merchantShippingMethod")]
+		public string MerchantShippingMethod { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="originalConsignee")]
+		public Post_ordersReturnOriginalConsignee OriginalConsignee { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="parentOrder")]
+		public Post_ordersReturnParentOrder ParentOrder { get; set; }
+		
+		/// <summary>
+		/// Merchant provided PO#
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="purchaseOrderNum")]
+		public string PurchaseOrderNum { get; set; }
+		
+		/// <summary>
+		/// DateTime order was recorded by FDC
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="recordedOn")]
+		public System.DateTimeOffset RecordedOn { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="trackingNumbers")]
+		public Post_ordersReturnTrackingNumbers[] Post_ordersReturnTrackingNumbers { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="validatedConsignee")]
+		public OriginalConsignee ValidatedConsignee { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="warehouse")]
+		public Post_ordersReturnWarehouse Warehouse { get; set; }
+	}
+	
+	public class Post_ordersReturnCurrentStatus
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="createdBy")]
+		public UpdatedBy CreatedBy { get; set; }
+		
+		/// <summary>
+		/// DateTime of Status Event
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="date")]
+		public System.Nullable<System.DateTimeOffset> Date { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Explanation for status
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reason")]
+		public string Reason { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public Post_ordersReturnCurrentStatusStatus Status { get; set; }
+	}
+	
+	public class Post_ordersReturnCurrentStatusStatus
+	{
+		
+		/// <summary>
+		/// Responsibility for resolving this issue
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="actionRequiredBy")]
+		public Post_ordersReturnCurrentStatusStatusActionRequiredBy ActionRequiredBy { get; set; }
+		
+		/// <summary>
+		/// Code, see [status codes](#section/Getting-Started/Status-Codes)
+		/// Required
+		/// Pattern: ^\d{6}$
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^\d{6}$")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// Pattern: ^\d{2}$
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detailCode")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^\d{2}$")]
+		public string DetailCode { get; set; }
+		
+		/// <summary>
+		/// Depricated, use code instead
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// Depricated, does this status event close the order
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="isClosed")]
+		public System.Nullable<System.Boolean> IsClosed { get; set; }
+		
+		/// <summary>
+		/// Depricated, use stage/state instead
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Depricated
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reason")]
+		public string Reason { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="stage")]
+		public Post_ordersReturnCurrentStatusStatusStage Stage { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="state")]
+		public Post_ordersReturnCurrentStatusStatusState State { get; set; }
+	}
+	
+	public class Post_ordersReturnCurrentStatusStatusActionRequiredBy
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// Human readable description of responsible party to resolve the issue
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class Post_ordersReturnCurrentStatusStatusStage
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class Post_ordersReturnCurrentStatusStatusState
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class Post_ordersReturnMerchant
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		/// <summary>
+		/// Merchant Company Name
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class Post_ordersReturnOriginalConsignee
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="address1")]
+		public string Address1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="address2")]
+		public string Address2 { get; set; }
+		
+		/// <summary>
+		/// City
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="addressLocality")]
+		public string AddressLocality { get; set; }
+		
+		/// <summary>
+		/// Province / State
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="addressRegion")]
+		public string AddressRegion { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="companyName")]
+		public string CompanyName { get; set; }
+		
+		/// <summary>
+		/// Ideally provide the two character ISO code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="country")]
+		public string Country { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="email")]
+		public string Email { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="firstName")]
+		public string FirstName { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="iso")]
+		public Post_ordersReturnOriginalConsigneeIso Iso { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="lastName")]
+		public string LastName { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="phone")]
+		public string Phone { get; set; }
+		
+		/// <summary>
+		/// Postal Code / Zip
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="postalCode")]
+		public string PostalCode { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updatedAt")]
+		public System.Nullable<System.DateTimeOffset> UpdatedAt { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updatedBy")]
+		public UpdatedBy UpdatedBy { get; set; }
+	}
+	
+	public class Post_ordersReturnOriginalConsigneeIso
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// Two character ISO code
+		/// Pattern: [A-Z]{2}
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="iso2")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"[A-Z]{2}")]
+		public string Iso2 { get; set; }
+		
+		/// <summary>
+		/// Country Name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class Post_ordersReturnParentOrder
+	{
+		
+		/// <summary>
+		/// Reference to parent `id` if order was grouped
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+	}
+	
+	public class Post_ordersReturnTrackingNumbers
+	{
+		
+		/// <summary>
+		/// The computer readable alternative to the human readable
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="barcodeScanValue")]
+		public string BarcodeScanValue { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="carrier")]
+		public Post_ordersReturnTrackingNumbersCarrier Carrier { get; set; }
+		
+		/// <summary>
+		/// The human readable tracking number recipients (consignee) expect
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class Post_ordersReturnTrackingNumbersCarrier
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+	}
+	
+	public class Post_ordersReturnWarehouse
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+	}
+	
 	public class Put_orders_id_shipPutBody
 	{
 		
@@ -1455,6 +1860,160 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="sku")]
 		public string Sku { get; set; }
+	}
+	
+	public class Put_returnsReturn
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="items")]
+		public Put_returnsReturnItems[] Put_returnsReturnItems { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="merchantOrderId")]
+		public string MerchantOrderId { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="recipient")]
+		public Put_returnsReturnRecipient Recipient { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="rmaNumber")]
+		public string RmaNumber { get; set; }
+	}
+	
+	public class Put_returnsReturnItems
+	{
+		
+		/// <summary>
+		/// Required
+		/// Minimum: 1
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="quantityExpected")]
+		[System.ComponentModel.DataAnnotations.Range(1, System.Int32.MaxValue)]
+		public int QuantityExpected { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="sku")]
+		public string Sku { get; set; }
+	}
+	
+	public class Put_returnsReturnRecipient
+	{
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="address1")]
+		public string Address1 { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="address2")]
+		public string Address2 { get; set; }
+		
+		/// <summary>
+		/// City
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="addressLocality")]
+		public string AddressLocality { get; set; }
+		
+		/// <summary>
+		/// Province / State
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="addressRegion")]
+		public string AddressRegion { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="companyName")]
+		public string CompanyName { get; set; }
+		
+		/// <summary>
+		/// Ideally provide the two character ISO code
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="country")]
+		public string Country { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="email")]
+		public string Email { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="firstName")]
+		public string FirstName { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public int Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="iso")]
+		public Put_returnsReturnRecipientIso Iso { get; set; }
+		
+		/// <summary>
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="lastName")]
+		public string LastName { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="phone")]
+		public string Phone { get; set; }
+		
+		/// <summary>
+		/// Postal Code / Zip
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="postalCode")]
+		public string PostalCode { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updatedAt")]
+		public System.Nullable<System.DateTimeOffset> UpdatedAt { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="updatedBy")]
+		public UpdatedBy UpdatedBy { get; set; }
+	}
+	
+	public class Put_returnsReturnRecipientIso
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// Two character ISO code
+		/// Pattern: [A-Z]{2}
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="iso2")]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"[A-Z]{2}")]
+		public string Iso2 { get; set; }
+		
+		/// <summary>
+		/// Country Name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
 	}
 	
 	public class Get_trackReturn

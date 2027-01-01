@@ -1289,7 +1289,8 @@ namespace MyNS
 		/// Creates an application. In AppConfig, an application is simply an organizational construct like a folder. This organizational construct has a relationship with some unit of executable code. For example, you could create an application called MyMobileApp to organize and manage configuration data for a mobile application installed by your users.
 		/// CreateApplication applications
 		/// </summary>
-		public async Task CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Application> CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1304,6 +1305,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Application>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1353,7 +1356,8 @@ namespace MyNS
 		/// CreateConfigurationProfile applications/{ApplicationId}/configurationprofiles
 		/// </summary>
 		/// <param name="ApplicationId">The application ID.</param>
-		public async Task CreateConfigurationProfileAsync(string ApplicationId, CreateConfigurationProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ConfigurationProfile> CreateConfigurationProfileAsync(string ApplicationId, CreateConfigurationProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications/"+ (ApplicationId==null? "" : System.Uri.EscapeDataString(ApplicationId))+"/configurationprofiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1368,6 +1372,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ConfigurationProfile>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1418,7 +1424,8 @@ namespace MyNS
 		/// Creates a deployment strategy that defines important criteria for rolling out your configuration to the designated targets. A deployment strategy includes the overall duration required, a percentage of targets to receive the deployment during each interval, an algorithm that defines how percentage grows, and bake time.
 		/// CreateDeploymentStrategy deploymentstrategies
 		/// </summary>
-		public async Task CreateDeploymentStrategyAsync(CreateDeploymentStrategyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<DeploymentStrategy> CreateDeploymentStrategyAsync(CreateDeploymentStrategyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "deploymentstrategies";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1433,6 +1440,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeploymentStrategy>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1482,7 +1491,8 @@ namespace MyNS
 		/// CreateEnvironment applications/{ApplicationId}/environments
 		/// </summary>
 		/// <param name="ApplicationId">The application ID.</param>
-		public async Task CreateEnvironmentAsync(string ApplicationId, CreateEnvironmentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Environment> CreateEnvironmentAsync(string ApplicationId, CreateEnvironmentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications/"+ (ApplicationId==null? "" : System.Uri.EscapeDataString(ApplicationId))+"/environments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1497,6 +1507,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Environment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1546,7 +1558,8 @@ namespace MyNS
 		/// <p>Creates an AppConfig extension. An extension augments your ability to inject logic or behavior at different points during the AppConfig workflow of creating or deploying a configuration.</p> <p>You can create your own extensions or use the Amazon Web Services authored extensions provided by AppConfig. For most use cases, to create your own extension, you must create an Lambda function to perform any computation and processing defined in the extension. For more information about extensions, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Working with AppConfig extensions</a> in the <i>AppConfig User Guide</i>.</p>
 		/// CreateExtension extensions
 		/// </summary>
-		public async Task CreateExtensionAsync(CreateExtensionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Extension> CreateExtensionAsync(CreateExtensionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "extensions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1561,6 +1574,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Extension>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1613,7 +1628,8 @@ namespace MyNS
 		/// When you create an extension or configure an Amazon Web Services authored extension, you associate the extension with an AppConfig application, environment, or configuration profile. For example, you can choose to run the <code>AppConfig deployment events to Amazon SNS</code> Amazon Web Services authored extension and receive notifications on an Amazon SNS topic anytime a configuration deployment is started for a specific application. Defining which extension to associate with an AppConfig resource is called an <i>extension association</i>. An extension association is a specified relationship between an extension and an AppConfig resource, such as an application or a configuration profile. For more information about extensions and associations, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Working with AppConfig extensions</a> in the <i>AppConfig User Guide</i>.
 		/// CreateExtensionAssociation extensionassociations
 		/// </summary>
-		public async Task CreateExtensionAssociationAsync(CreateExtensionAssociationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<ExtensionAssociation> CreateExtensionAssociationAsync(CreateExtensionAssociationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "extensionassociations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1628,6 +1644,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExtensionAssociation>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1687,7 +1705,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ApplicationId">The application ID.</param>
 		/// <param name="ConfigurationProfileId">The configuration profile ID.</param>
-		public async Task CreateHostedConfigurationVersionAsync(string ApplicationId, string ConfigurationProfileId, CreateHostedConfigurationVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<HostedConfigurationVersion> CreateHostedConfigurationVersionAsync(string ApplicationId, string ConfigurationProfileId, CreateHostedConfigurationVersionPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications/"+ (ApplicationId==null? "" : System.Uri.EscapeDataString(ApplicationId))+"/configurationprofiles/"+ (ConfigurationProfileId==null? "" : System.Uri.EscapeDataString(ConfigurationProfileId))+"/hostedconfigurationversions#Content-Type";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1702,6 +1721,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<HostedConfigurationVersion>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2430,7 +2451,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="ApplicationId">The application ID.</param>
 		/// <param name="EnvironmentId">The environment ID.</param>
-		public async Task StartDeploymentAsync(string ApplicationId, string EnvironmentId, StartDeploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<Deployment> StartDeploymentAsync(string ApplicationId, string EnvironmentId, StartDeploymentPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "applications/"+ (ApplicationId==null? "" : System.Uri.EscapeDataString(ApplicationId))+"/environments/"+ (EnvironmentId==null? "" : System.Uri.EscapeDataString(EnvironmentId))+"/deployments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2445,6 +2467,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Deployment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

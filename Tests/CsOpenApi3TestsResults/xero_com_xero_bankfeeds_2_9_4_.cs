@@ -2190,7 +2190,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="page">Page number which specifies the set of records to retrieve. By default the number of the records per set is 10. Example - https://api.xero.com/bankfeeds.xro/1.0/FeedConnections?page=1 to get the second set of the records. When page value is not a number or a negative number, by default, the first set of records is returned.</param>
 		/// <param name="pageSize">Page size which specifies how many records per page will be returned (default 10). Example - https://api.xero.com/bankfeeds.xro/1.0/FeedConnections?pageSize=100 to specify page size of 100.</param>
-		public async Task GetFeedConnectionsAsync(int page, int pageSize, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>search results matching criteria returned with pagination and items array</returns>
+		public async Task<FeedConnections> GetFeedConnectionsAsync(int page, int pageSize, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "FeedConnections?page="+page+"&pageSize="+pageSize;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2203,6 +2204,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FeedConnections>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2216,7 +2219,8 @@ namespace MyNS
 		/// CreateFeedConnections FeedConnections
 		/// </summary>
 		/// <param name="requestBody">Feed Connection(s) array object in the body</param>
-		public async Task CreateFeedConnectionsAsync(FeedConnections requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>success new feed connection(s)response</returns>
+		public async Task<FeedConnections> CreateFeedConnectionsAsync(FeedConnections requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "FeedConnections";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2231,6 +2235,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FeedConnections>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

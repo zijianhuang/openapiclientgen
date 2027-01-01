@@ -1318,7 +1318,8 @@ namespace MyNS
 		/// Create a new piece.
 		/// ApiV2PiecesPost api/v2/pieces
 		/// </summary>
-		public async Task ApiV2PiecesPostAsync(Piece requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The created piece with fields populated.</returns>
+		public async Task<Piece> ApiV2PiecesPostAsync(Piece requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/pieces";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1336,6 +1337,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<Piece>(jsonReader);
 			}
 			finally
 			{
@@ -1621,7 +1626,8 @@ namespace MyNS
 		/// Creates a new spot insertion.
 		/// ApiV2SpotinsertionsPost api/v2/spotinsertions
 		/// </summary>
-		public async Task ApiV2SpotinsertionsPostAsync(SpotInsertion requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The created spot insertion with fields populated.</returns>
+		public async Task<SpotInsertion> ApiV2SpotinsertionsPostAsync(SpotInsertion requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v2/spotinsertions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1639,6 +1645,10 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<SpotInsertion>(jsonReader);
 			}
 			finally
 			{

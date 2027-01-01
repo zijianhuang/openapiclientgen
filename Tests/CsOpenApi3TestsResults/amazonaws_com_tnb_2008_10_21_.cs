@@ -2157,7 +2157,8 @@ namespace MyNS
 		/// <p>Creates a function package.</p> <p>A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network. For more information, see <a href="https://docs.aws.amazon.com/tnb/latest/ug/function-packages.html">Function packages</a> in the <i>Amazon Web Services Telco Network Builder User Guide</i>. </p> <p>Creating a function package is the first step for creating a network in AWS TNB. This request creates an empty container with an ID. The next step is to upload the actual CSAR zip file into that empty container. To upload function package content, see <a href="https://docs.aws.amazon.com/tnb/latest/APIReference/API_PutSolFunctionPackageContent.html">PutSolFunctionPackageContent</a>.</p>
 		/// CreateSolFunctionPackage sol/vnfpkgm/v1/vnf_packages
 		/// </summary>
-		public async Task CreateSolFunctionPackageAsync(CreateSolFunctionPackagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSolFunctionPackageOutput> CreateSolFunctionPackageAsync(CreateSolFunctionPackagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sol/vnfpkgm/v1/vnf_packages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2172,6 +2173,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSolFunctionPackageOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2217,7 +2220,8 @@ namespace MyNS
 		/// <p>Creates a network instance.</p> <p>A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed. Creating a network instance is the third step after creating a network package. For more information about network instances, <a href="https://docs.aws.amazon.com/tnb/latest/ug/network-instances.html">Network instances</a> in the <i>Amazon Web Services Telco Network Builder User Guide</i>.</p> <p>Once you create a network instance, you can instantiate it. To instantiate a network, see <a href="https://docs.aws.amazon.com/tnb/latest/APIReference/API_InstantiateSolNetworkInstance.html">InstantiateSolNetworkInstance</a>.</p>
 		/// CreateSolNetworkInstance sol/nslcm/v1/ns_instances
 		/// </summary>
-		public async Task CreateSolNetworkInstanceAsync(CreateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSolNetworkInstanceOutput> CreateSolNetworkInstanceAsync(CreateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sol/nslcm/v1/ns_instances";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2232,6 +2236,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSolNetworkInstanceOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2277,7 +2283,8 @@ namespace MyNS
 		/// <p>Creates a network package.</p> <p>A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on. For more information, see <a href="https://docs.aws.amazon.com/tnb/latest/ug/network-instances.html">Network instances</a> in the <i>Amazon Web Services Telco Network Builder User Guide</i>. </p> <p>A network package consists of a network service descriptor (NSD) file (required) and any additional files (optional), such as scripts specific to your needs. For example, if you have multiple function packages in your network package, you can use the NSD to define which network functions should run in certain VPCs, subnets, or EKS clusters.</p> <p>This request creates an empty network package container with an ID. Once you create a network package, you can upload the network package content using <a href="https://docs.aws.amazon.com/tnb/latest/APIReference/API_PutSolNetworkPackageContent.html">PutSolNetworkPackageContent</a>.</p>
 		/// CreateSolNetworkPackage sol/nsd/v1/ns_descriptors
 		/// </summary>
-		public async Task CreateSolNetworkPackageAsync(CreateSolNetworkPackagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateSolNetworkPackageOutput> CreateSolNetworkPackageAsync(CreateSolNetworkPackagePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sol/nsd/v1/ns_descriptors";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2292,6 +2299,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSolNetworkPackageOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2726,7 +2735,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="dry_run">A check for whether you have the required permissions for the action without actually making the request and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</param>
 		/// <param name="nsInstanceId">ID of the network instance.</param>
-		public async Task InstantiateSolNetworkInstanceAsync(bool dry_run, string nsInstanceId, InstantiateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<InstantiateSolNetworkInstanceOutput> InstantiateSolNetworkInstanceAsync(bool dry_run, string nsInstanceId, InstantiateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sol/nslcm/v1/ns_instances/"+ (nsInstanceId==null? "" : System.Uri.EscapeDataString(nsInstanceId))+"/instantiate?dry_run="+dry_run;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2741,6 +2751,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<InstantiateSolNetworkInstanceOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2936,7 +2948,8 @@ namespace MyNS
 		/// TerminateSolNetworkInstance sol/nslcm/v1/ns_instances/{nsInstanceId}/terminate
 		/// </summary>
 		/// <param name="nsInstanceId">ID of the network instance.</param>
-		public async Task TerminateSolNetworkInstanceAsync(string nsInstanceId, TerminateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<TerminateSolNetworkInstanceOutput> TerminateSolNetworkInstanceAsync(string nsInstanceId, TerminateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sol/nslcm/v1/ns_instances/"+ (nsInstanceId==null? "" : System.Uri.EscapeDataString(nsInstanceId))+"/terminate";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2951,6 +2964,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TerminateSolNetworkInstanceOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2995,7 +3010,8 @@ namespace MyNS
 		/// UpdateSolNetworkInstance sol/nslcm/v1/ns_instances/{nsInstanceId}/update
 		/// </summary>
 		/// <param name="nsInstanceId">ID of the network instance.</param>
-		public async Task UpdateSolNetworkInstanceAsync(string nsInstanceId, UpdateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<UpdateSolNetworkInstanceOutput> UpdateSolNetworkInstanceAsync(string nsInstanceId, UpdateSolNetworkInstancePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "sol/nslcm/v1/ns_instances/"+ (nsInstanceId==null? "" : System.Uri.EscapeDataString(nsInstanceId))+"/update";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3010,6 +3026,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UpdateSolNetworkInstanceOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

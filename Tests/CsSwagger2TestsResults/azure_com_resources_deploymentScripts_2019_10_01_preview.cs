@@ -274,7 +274,7 @@ namespace MyNS
 		/// List of script outputs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="outputs")]
-		public System.Collections.Generic.Dictionary<string, object> Outputs { get; set; }
+		public System.Collections.Generic.Dictionary<string, string> Outputs { get; set; }
 		
 		/// <summary>
 		/// State of the script execution. This only appears in the response.

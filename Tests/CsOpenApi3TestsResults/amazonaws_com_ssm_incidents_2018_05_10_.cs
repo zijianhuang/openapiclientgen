@@ -1911,7 +1911,8 @@ namespace MyNS
 		/// A replication set replicates and encrypts your data to the provided Regions with the provided KMS key.
 		/// CreateReplicationSet createReplicationSet
 		/// </summary>
-		public async Task CreateReplicationSetAsync(CreateReplicationSetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateReplicationSetOutput> CreateReplicationSetAsync(CreateReplicationSetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "createReplicationSet";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1926,6 +1927,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateReplicationSetOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1937,7 +1940,8 @@ namespace MyNS
 		/// Creates a response plan that automates the initial response to incidents. A response plan engages contacts, starts chat channel collaboration, and initiates runbooks at the beginning of an incident.
 		/// CreateResponsePlan createResponsePlan
 		/// </summary>
-		public async Task CreateResponsePlanAsync(CreateResponsePlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateResponsePlanOutput> CreateResponsePlanAsync(CreateResponsePlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "createResponsePlan";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1952,6 +1956,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateResponsePlanOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1963,7 +1969,8 @@ namespace MyNS
 		/// Creates a custom timeline event on the incident details page of an incident record. Incident Manager automatically creates timeline events that mark key moments during an incident. You can create custom timeline events to mark important events that Incident Manager can detect automatically.
 		/// CreateTimelineEvent createTimelineEvent
 		/// </summary>
-		public async Task CreateTimelineEventAsync(CreateTimelineEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Success</returns>
+		public async Task<CreateTimelineEventOutput> CreateTimelineEventAsync(CreateTimelineEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "createTimelineEvent";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1978,6 +1985,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateTimelineEventOutput>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

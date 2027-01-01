@@ -9504,7 +9504,8 @@ namespace MyNS
 		/// BillsAdd accounting/bills
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task BillsAddAsync(bool raw, Bill requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Bill created</returns>
+		public async Task<CreateBillResponse> BillsAddAsync(bool raw, Bill requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/bills?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9519,6 +9520,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateBillResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9691,7 +9694,8 @@ namespace MyNS
 		/// CreditNotesAdd accounting/credit-notes
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task CreditNotesAddAsync(bool raw, CreditNote requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Credit Note created</returns>
+		public async Task<CreateCreditNoteResponse> CreditNotesAddAsync(bool raw, CreditNote requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/credit-notes?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9706,6 +9710,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCreditNoteResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9849,7 +9855,8 @@ namespace MyNS
 		/// CustomersAdd accounting/customers
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task CustomersAddAsync(bool raw, Customer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Customers</returns>
+		public async Task<CreateCustomerResponse> CustomersAddAsync(bool raw, Customer requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/customers?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9864,6 +9871,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateCustomerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10007,7 +10016,8 @@ namespace MyNS
 		/// InvoiceItemsAdd accounting/invoice-items
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task InvoiceItemsAddAsync(bool raw, InvoiceItem requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>InvoiceItems</returns>
+		public async Task<CreateInvoiceItemResponse> InvoiceItemsAddAsync(bool raw, InvoiceItem requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/invoice-items?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10022,6 +10032,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateInvoiceItemResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10165,7 +10177,8 @@ namespace MyNS
 		/// InvoicesAdd accounting/invoices
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task InvoicesAddAsync(bool raw, Invoice requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Invoice created</returns>
+		public async Task<CreateInvoiceResponse> InvoicesAddAsync(bool raw, Invoice requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/invoices?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10180,6 +10193,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateInvoiceResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10322,7 +10337,8 @@ namespace MyNS
 		/// JournalEntriesAdd accounting/journal-entries
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task JournalEntriesAddAsync(bool raw, JournalEntry requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>JournalEntries</returns>
+		public async Task<CreateJournalEntryResponse> JournalEntriesAddAsync(bool raw, JournalEntry requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/journal-entries?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10337,6 +10353,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateJournalEntryResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10479,7 +10497,8 @@ namespace MyNS
 		/// LedgerAccountsAdd accounting/ledger-accounts
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task LedgerAccountsAddAsync(bool raw, LedgerAccount requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>LedgerAccount created</returns>
+		public async Task<CreateLedgerAccountResponse> LedgerAccountsAddAsync(bool raw, LedgerAccount requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/ledger-accounts?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10494,6 +10513,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateLedgerAccountResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10637,7 +10658,8 @@ namespace MyNS
 		/// PaymentsAdd accounting/payments
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task PaymentsAddAsync(bool raw, Payment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Payment created</returns>
+		public async Task<CreatePaymentResponse> PaymentsAddAsync(bool raw, Payment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/payments?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10652,6 +10674,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatePaymentResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10825,7 +10849,8 @@ namespace MyNS
 		/// PurchaseOrdersAdd accounting/purchase-orders
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task PurchaseOrdersAddAsync(bool raw, PurchaseOrder requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>PurchaseOrders</returns>
+		public async Task<CreatePurchaseOrderResponse> PurchaseOrdersAddAsync(bool raw, PurchaseOrder requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/purchase-orders?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10840,6 +10865,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreatePurchaseOrderResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10982,7 +11009,8 @@ namespace MyNS
 		/// SuppliersAdd accounting/suppliers
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task SuppliersAddAsync(bool raw, Supplier requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Supplier created</returns>
+		public async Task<CreateSupplierResponse> SuppliersAddAsync(bool raw, Supplier requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/suppliers?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10997,6 +11025,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSupplierResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11141,7 +11171,8 @@ namespace MyNS
 		/// TaxRatesAdd accounting/tax-rates
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task TaxRatesAddAsync(bool raw, TaxRate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>TaxRate created</returns>
+		public async Task<CreateTaxRateResponse> TaxRatesAddAsync(bool raw, TaxRate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounting/tax-rates?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11156,6 +11187,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateTaxRateResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

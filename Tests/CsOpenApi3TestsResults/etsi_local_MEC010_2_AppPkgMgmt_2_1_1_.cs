@@ -1578,7 +1578,8 @@ namespace MyNS
 		/// App_packagesPOST app_packages
 		/// </summary>
 		/// <param name="requestBody">Resource to be created</param>
-		public async Task App_packagesPOSTAsync(CreateAppPkg requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful response for resource creation</returns>
+		public async Task<AppPkgInfo[]> App_packagesPOSTAsync(CreateAppPkg requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app_packages";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1593,6 +1594,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppPkgInfo[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1836,7 +1839,8 @@ namespace MyNS
 		/// SubscriptionsPOST subscriptions
 		/// </summary>
 		/// <param name="requestBody">The input parameters of subscribe operation to notifications</param>
-		public async Task SubscriptionsPOSTAsync(AppPkgSubscription requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful response for created subscription</returns>
+		public async Task<AppPkgSubscriptionInfo> SubscriptionsPOSTAsync(AppPkgSubscription requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "subscriptions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1851,6 +1855,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppPkgSubscriptionInfo>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
