@@ -290,7 +290,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Subscription credentials that uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="providerName">The support plan type. For now the only valid type is "canonical".</param>
 		/// <param name="planTypeName">The Canonical support plan type.</param>
-		public async Task SupportPlanTypes_DeleteAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_DeletePlanTypeName planTypeName)
+		/// <returns>BadRequest</returns>
+		public async Task<ErrorDefinition> SupportPlanTypes_DeleteAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_DeletePlanTypeName planTypeName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Addons/supportProviders/"+ (providerName==null? "" : System.Uri.EscapeDataString(providerName))+"/supportPlanTypes/"+planTypeName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -298,6 +299,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

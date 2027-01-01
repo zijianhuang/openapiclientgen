@@ -2765,7 +2765,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateActivitiesTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateActivitiesTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/activities&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2775,6 +2777,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2791,7 +2795,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateCrashesTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateCrashesTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/crashes&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2801,6 +2807,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2817,7 +2825,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateErrorsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateErrorsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/errors&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2827,6 +2837,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2843,7 +2855,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateEventsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateEventsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/events&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2853,6 +2867,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2869,7 +2885,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateFeedbackTaskByCampaignAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, FeedbackByCampaignParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateFeedbackTaskByCampaignAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, FeedbackByCampaignParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/feedbackByCampaign&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2879,6 +2897,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2895,7 +2915,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateFeedbackTaskByDateRangeAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, FeedbackByDateRangeParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateFeedbackTaskByDateRangeAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, FeedbackByDateRangeParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/feedbackByDate&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2905,6 +2927,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2921,7 +2945,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateJobsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateJobsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/jobs&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2931,6 +2957,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2947,7 +2975,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateSessionsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateSessionsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, DateRangeExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/sessions&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2957,6 +2987,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2973,7 +3005,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateTagsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, ExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateTagsTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, ExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/tags&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2983,6 +3017,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2999,7 +3035,9 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ExportTasks_CreateTokensTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, ExportTaskParameter requestBody)
+		/// <returns>* `4xx`: Bad request.
+		///* `5xx`: Server error.</returns>
+		public async Task<ApiError> ExportTasks_CreateTokensTaskAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, ExportTaskParameter requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/exportTasks/tokens&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3009,6 +3047,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

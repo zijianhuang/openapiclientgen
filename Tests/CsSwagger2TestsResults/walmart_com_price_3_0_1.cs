@@ -46,6 +46,7 @@ namespace MyNS
 		/// <param name="includeDetails">Includes details of each entity in the feed. Do not set this parameter to true.</param>
 		/// <param name="offset">The object response to start with, where 0 is the first entity that can be requested. It can only be used when includeDetails is set to true.</param>
 		/// <param name="limit">The number of entities to be returned. It cannot be more than 50 entities. Only used when includeDetails is set to true.</param>
+		/// <returns>successful operation</returns>
 		public async Task GetFeedsStatusAsync(string feedId, string includeDetails, string offset, string limit)
 		{
 			var requestUri = "v3/feeds/"+ (feedId==null? "" : System.Uri.EscapeDataString(feedId))+"&includeDetails=" + (includeDetails==null? "" : System.Uri.EscapeDataString(includeDetails))+"&offset=" + (offset==null? "" : System.Uri.EscapeDataString(offset))+"&limit=" + (limit==null? "" : System.Uri.EscapeDataString(limit));

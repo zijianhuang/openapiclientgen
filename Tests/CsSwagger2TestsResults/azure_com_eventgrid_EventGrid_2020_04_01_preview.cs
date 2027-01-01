@@ -1981,6 +1981,13 @@ namespace MyNS
 		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
 		/// <param name="domainName">Name of the domain.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>*** Error Responses: ***
+		///
+		/// * 400 Bad Request.
+		///
+		/// * 404 Not Found.
+		///
+		/// * 500 Internal Server Error.</returns>
 		public async Task Domains_DeleteAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
@@ -2179,6 +2186,13 @@ namespace MyNS
 		/// <param name="domainName">Name of the domain.</param>
 		/// <param name="domainTopicName">Name of the domain topic.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>*** Error Responses: ***
+		///
+		/// * 400 Bad Request.
+		///
+		/// * 404 Not Found.
+		///
+		/// * 500 Internal Server Error.</returns>
 		public async Task DomainTopics_DeleteAsync(string subscriptionId, string resourceGroupName, string domainName, string domainTopicName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/topics/"+ (domainTopicName==null? "" : System.Uri.EscapeDataString(domainTopicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
@@ -2433,6 +2447,13 @@ namespace MyNS
 		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
 		/// <param name="topicName">Name of the topic.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>*** Error Responses: ***
+		///
+		/// * 400 Bad Request.
+		///
+		/// * 404 Not Found.
+		///
+		/// * 500 Internal Server Error.</returns>
 		public async Task Topics_DeleteAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/topics/"+ (topicName==null? "" : System.Uri.EscapeDataString(topicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));

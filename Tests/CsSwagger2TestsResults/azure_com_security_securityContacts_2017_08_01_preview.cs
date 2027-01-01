@@ -151,7 +151,8 @@ namespace MyNS
 		/// <param name="api_version">API version for the operation</param>
 		/// <param name="subscriptionId">Azure subscription ID</param>
 		/// <param name="securityContactName">Name of the security contact object</param>
-		public async Task SecurityContacts_DeleteAsync(string api_version, string subscriptionId, string securityContactName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<SecurityContacts_DeleteReturn> SecurityContacts_DeleteAsync(string api_version, string subscriptionId, string securityContactName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -159,6 +160,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SecurityContacts_DeleteReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -246,6 +249,32 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
+	}
+	
+	public class SecurityContacts_DeleteReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public SecurityContacts_DeleteReturnError Error { get; set; }
+	}
+	
+	public class SecurityContacts_DeleteReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
 	}
 }
 

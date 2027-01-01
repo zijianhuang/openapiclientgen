@@ -2786,7 +2786,8 @@ namespace MyNS
 		/// <param name="resourceGroupName">The name of the resource group</param>
 		/// <param name="dedicatedCloudNodeName">dedicated cloud node name</param>
 		/// <param name="api_version">Client API version.</param>
-		public async Task DedicatedCloudNodes_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudNodeName, string api_version)
+		/// <returns>General Error</returns>
+		public async Task<CSRPError> DedicatedCloudNodes_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudNodeName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/"+ (dedicatedCloudNodeName==null? "" : System.Uri.EscapeDataString(dedicatedCloudNodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2794,6 +2795,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CSRPError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2926,7 +2929,8 @@ namespace MyNS
 		/// <param name="resourceGroupName">The name of the resource group</param>
 		/// <param name="dedicatedCloudServiceName">dedicated cloud service name</param>
 		/// <param name="api_version">Client API version.</param>
-		public async Task DedicatedCloudServices_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudServiceName, string api_version)
+		/// <returns>General Error</returns>
+		public async Task<CSRPError> DedicatedCloudServices_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudServiceName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/"+ (dedicatedCloudServiceName==null? "" : System.Uri.EscapeDataString(dedicatedCloudServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2934,6 +2938,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CSRPError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3066,7 +3072,8 @@ namespace MyNS
 		/// <param name="resourceGroupName">The name of the resource group</param>
 		/// <param name="virtualMachineName">virtual machine name</param>
 		/// <param name="api_version">Client API version.</param>
-		public async Task VirtualMachines_DeleteAsync(string subscriptionId, string resourceGroupName, string virtualMachineName, string api_version)
+		/// <returns>General Error</returns>
+		public async Task<CSRPError> VirtualMachines_DeleteAsync(string subscriptionId, string resourceGroupName, string virtualMachineName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/virtualMachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3074,6 +3081,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CSRPError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

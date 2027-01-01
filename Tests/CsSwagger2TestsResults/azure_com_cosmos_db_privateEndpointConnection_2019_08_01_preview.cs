@@ -200,7 +200,8 @@ namespace MyNS
 		/// Max length: 50
 		// </param>
 		/// <param name="privateEndpointConnectionName">The name of the private endpoint connection.</param>
-		public async Task PrivateEndpointConnections_DeleteAsync(string subscriptionId, string resourceGroupName, string api_version, string accountName, string privateEndpointConnectionName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ErrorResponse> PrivateEndpointConnections_DeleteAsync(string subscriptionId, string resourceGroupName, string api_version, string accountName, string privateEndpointConnectionName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/privateEndpointConnections/"+ (privateEndpointConnectionName==null? "" : System.Uri.EscapeDataString(privateEndpointConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -208,6 +209,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

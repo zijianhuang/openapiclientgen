@@ -1908,7 +1908,8 @@ namespace MyNS
 		/// <param name="forceDelete">Specify <code>true</code> to force the deletion even if the App Service Environment contains resources. The default is <code>false</code>.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task AppServiceEnvironments_DeleteAsync(string resourceGroupName, string name, bool forceDelete, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceEnvironments_DeleteReturn> AppServiceEnvironments_DeleteAsync(string resourceGroupName, string name, bool forceDelete, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&forceDelete="+forceDelete+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1916,6 +1917,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceEnvironments_DeleteReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2522,7 +2525,8 @@ namespace MyNS
 		/// <param name="name">Name of the App Service Environment.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task AppServiceEnvironments_RebootAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceEnvironments_RebootReturn> AppServiceEnvironments_RebootAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/reboot&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2530,6 +2534,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceEnvironments_RebootReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2944,6 +2950,69 @@ namespace MyNS
 		}
 	}
 	
+	public class AppServiceEnvironments_DeleteReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceEnvironments_DeleteReturnError Error { get; set; }
+	}
+	
+	public class AppServiceEnvironments_DeleteReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceEnvironments_DeleteReturnErrorDetails[] AppServiceEnvironments_DeleteReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceEnvironments_DeleteReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
 	public class AppServiceEnvironments_ChangeVnetPostBody
 	{
 		
@@ -3174,6 +3243,69 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		Created = 4,
+	}
+	
+	public class AppServiceEnvironments_RebootReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceEnvironments_RebootReturnError Error { get; set; }
+	}
+	
+	public class AppServiceEnvironments_RebootReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceEnvironments_RebootReturnErrorDetails[] AppServiceEnvironments_RebootReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceEnvironments_RebootReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
 	}
 	
 	public class AppServiceEnvironments_ResumeReturn

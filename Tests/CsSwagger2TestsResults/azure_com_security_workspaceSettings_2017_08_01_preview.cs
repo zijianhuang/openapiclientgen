@@ -128,7 +128,8 @@ namespace MyNS
 		/// <param name="api_version">API version for the operation</param>
 		/// <param name="subscriptionId">Azure subscription ID</param>
 		/// <param name="workspaceSettingName">Name of the security setting</param>
-		public async Task WorkspaceSettings_DeleteAsync(string api_version, string subscriptionId, string workspaceSettingName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<WorkspaceSettings_DeleteReturn> WorkspaceSettings_DeleteAsync(string api_version, string subscriptionId, string workspaceSettingName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -136,6 +137,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WorkspaceSettings_DeleteReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -223,6 +226,32 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
+	}
+	
+	public class WorkspaceSettings_DeleteReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public WorkspaceSettings_DeleteReturnError Error { get; set; }
+	}
+	
+	public class WorkspaceSettings_DeleteReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
 	}
 }
 

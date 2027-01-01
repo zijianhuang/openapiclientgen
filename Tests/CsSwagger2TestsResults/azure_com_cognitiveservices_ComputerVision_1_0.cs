@@ -968,7 +968,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="detectHandwriting">If 'true' is specified, handwriting recognition is performed. If this parameter is set to 'false' or is not specified, printed text recognition is performed.</param>
 		/// <param name="requestBody">A JSON document with a URL pointing to the image that is to be analyzed.</param>
-		public async Task RecognizeTextAsync(bool detectHandwriting, RecognizeTextPostBody requestBody)
+		/// <returns>Error response.</returns>
+		public async Task<ComputerVisionError> RecognizeTextAsync(bool detectHandwriting, RecognizeTextPostBody requestBody)
 		{
 			var requestUri = "recognizeText?detectHandwriting="+detectHandwriting;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -978,6 +979,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ComputerVisionError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

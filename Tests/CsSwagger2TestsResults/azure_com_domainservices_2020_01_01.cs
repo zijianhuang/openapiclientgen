@@ -659,7 +659,8 @@ namespace MyNS
 		/// Max length: 90
 		// </param>
 		/// <param name="domainServiceName">The name of the domain service.</param>
-		public async Task DomainServices_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string domainServiceName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> DomainServices_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string domainServiceName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AAD/domainServices/"+ (domainServiceName==null? "" : System.Uri.EscapeDataString(domainServiceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -667,6 +668,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

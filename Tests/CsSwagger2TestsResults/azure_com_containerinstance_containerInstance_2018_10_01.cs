@@ -1880,7 +1880,8 @@ namespace MyNS
 		/// <param name="api_version">Client API version</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="containerGroupName">The name of the container group.</param>
-		public async Task ContainerGroups_RestartAsync(string subscriptionId, string api_version, string resourceGroupName, string containerGroupName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> ContainerGroups_RestartAsync(string subscriptionId, string api_version, string resourceGroupName, string containerGroupName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerInstance/containerGroups/"+ (containerGroupName==null? "" : System.Uri.EscapeDataString(containerGroupName))+"/restart&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1888,6 +1889,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1904,7 +1907,8 @@ namespace MyNS
 		/// <param name="api_version">Client API version</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="containerGroupName">The name of the container group.</param>
-		public async Task ContainerGroups_StartAsync(string subscriptionId, string api_version, string resourceGroupName, string containerGroupName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> ContainerGroups_StartAsync(string subscriptionId, string api_version, string resourceGroupName, string containerGroupName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerInstance/containerGroups/"+ (containerGroupName==null? "" : System.Uri.EscapeDataString(containerGroupName))+"/start&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1912,6 +1916,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1928,7 +1934,8 @@ namespace MyNS
 		/// <param name="api_version">Client API version</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="containerGroupName">The name of the container group.</param>
-		public async Task ContainerGroups_StopAsync(string subscriptionId, string api_version, string resourceGroupName, string containerGroupName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> ContainerGroups_StopAsync(string subscriptionId, string api_version, string resourceGroupName, string containerGroupName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerInstance/containerGroups/"+ (containerGroupName==null? "" : System.Uri.EscapeDataString(containerGroupName))+"/stop&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1936,6 +1943,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

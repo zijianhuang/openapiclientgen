@@ -365,7 +365,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Azure subscription ID</param>
 		/// <param name="ascLocation">The location where ASC stores the data of the subscription. can be retrieved from Get locations</param>
 		/// <param name="alertName">Name of the alert object</param>
-		public async Task Alerts_UpdateSubscriptionLevelAlertStateToDismissAsync(string api_version, string subscriptionId, string ascLocation, string alertName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<Alerts_UpdateSubscriptionLevelAlertStateToDismissReturn> Alerts_UpdateSubscriptionLevelAlertStateToDismissAsync(string api_version, string subscriptionId, string ascLocation, string alertName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/locations/"+ (ascLocation==null? "" : System.Uri.EscapeDataString(ascLocation))+"/alerts/"+ (alertName==null? "" : System.Uri.EscapeDataString(alertName))+"/dismiss?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -373,6 +374,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Alerts_UpdateSubscriptionLevelAlertStateToDismissReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -388,7 +391,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Azure subscription ID</param>
 		/// <param name="ascLocation">The location where ASC stores the data of the subscription. can be retrieved from Get locations</param>
 		/// <param name="alertName">Name of the alert object</param>
-		public async Task Alerts_UpdateSubscriptionLevelAlertStateToReactivateAsync(string api_version, string subscriptionId, string ascLocation, string alertName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<Alerts_UpdateSubscriptionLevelAlertStateToReactivateReturn> Alerts_UpdateSubscriptionLevelAlertStateToReactivateAsync(string api_version, string subscriptionId, string ascLocation, string alertName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/locations/"+ (ascLocation==null? "" : System.Uri.EscapeDataString(ascLocation))+"/alerts/"+ (alertName==null? "" : System.Uri.EscapeDataString(alertName))+"/reactivate?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -396,6 +400,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Alerts_UpdateSubscriptionLevelAlertStateToReactivateReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -508,7 +514,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 90
 		// </param>
-		public async Task Alerts_UpdateResourceGroupLevelAlertStateToDismissAsync(string api_version, string subscriptionId, string ascLocation, string alertName, string resourceGroupName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<Alerts_UpdateResourceGroupLevelAlertStateToDismissReturn> Alerts_UpdateResourceGroupLevelAlertStateToDismissAsync(string api_version, string subscriptionId, string ascLocation, string alertName, string resourceGroupName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Security/locations/"+ (ascLocation==null? "" : System.Uri.EscapeDataString(ascLocation))+"/alerts/"+ (alertName==null? "" : System.Uri.EscapeDataString(alertName))+"/dismiss?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -516,6 +523,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Alerts_UpdateResourceGroupLevelAlertStateToDismissReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -535,7 +544,8 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 90
 		// </param>
-		public async Task Alerts_UpdateResourceGroupLevelAlertStateToReactivateAsync(string api_version, string subscriptionId, string ascLocation, string alertName, string resourceGroupName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<Alerts_UpdateResourceGroupLevelAlertStateToReactivateReturn> Alerts_UpdateResourceGroupLevelAlertStateToReactivateAsync(string api_version, string subscriptionId, string ascLocation, string alertName, string resourceGroupName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Security/locations/"+ (ascLocation==null? "" : System.Uri.EscapeDataString(ascLocation))+"/alerts/"+ (alertName==null? "" : System.Uri.EscapeDataString(alertName))+"/reactivate?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -543,12 +553,118 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Alerts_UpdateResourceGroupLevelAlertStateToReactivateReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
 				responseMessage.Dispose();
 			}
 		}
+	}
+	
+	public class Alerts_UpdateSubscriptionLevelAlertStateToDismissReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Alerts_UpdateSubscriptionLevelAlertStateToDismissReturnError Error { get; set; }
+	}
+	
+	public class Alerts_UpdateSubscriptionLevelAlertStateToDismissReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Alerts_UpdateSubscriptionLevelAlertStateToReactivateReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Alerts_UpdateSubscriptionLevelAlertStateToReactivateReturnError Error { get; set; }
+	}
+	
+	public class Alerts_UpdateSubscriptionLevelAlertStateToReactivateReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Alerts_UpdateResourceGroupLevelAlertStateToDismissReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Alerts_UpdateResourceGroupLevelAlertStateToDismissReturnError Error { get; set; }
+	}
+	
+	public class Alerts_UpdateResourceGroupLevelAlertStateToDismissReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Alerts_UpdateResourceGroupLevelAlertStateToReactivateReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Alerts_UpdateResourceGroupLevelAlertStateToReactivateReturnError Error { get; set; }
+	}
+	
+	public class Alerts_UpdateResourceGroupLevelAlertStateToReactivateReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
 	}
 }
 

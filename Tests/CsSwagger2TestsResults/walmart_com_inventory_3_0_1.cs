@@ -43,6 +43,7 @@ namespace MyNS
 		/// Version_2GetBySku v2/inventory
 		/// </summary>
 		/// <param name="sku">The SKU (seller-provided product identifier) of the item whose inventory we are retrieving</param>
+		/// <returns>successful operation</returns>
 		public async Task Version_2GetBySkuAsync(string sku)
 		{
 			var requestUri = "v2/inventory?sku=" + (sku==null? "" : System.Uri.EscapeDataString(sku));
@@ -65,6 +66,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="sku">The SKU (seller-provided product identifier) of the item whose inventory we are retrieving</param>
 		/// <param name="shipNode">Ship Node</param>
+		/// <returns>successful operation</returns>
 		public async Task Version_3GetBySkuAndShipNodeAsync(string sku, string shipNode)
 		{
 			var requestUri = "v3/inventory?sku=" + (sku==null? "" : System.Uri.EscapeDataString(sku))+"&shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode));

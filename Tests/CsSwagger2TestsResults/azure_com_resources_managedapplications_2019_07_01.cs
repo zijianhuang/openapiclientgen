@@ -1774,7 +1774,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Applications_DeleteAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ErrorResponse> Applications_DeleteAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1782,6 +1783,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1905,7 +1908,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Applications_RefreshPermissionsAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ErrorResponse> Applications_RefreshPermissionsAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"/refreshPermissions&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1913,6 +1917,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2074,7 +2080,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="applicationId">The fully qualified ID of the managed application, including the managed application name and the managed application resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/Microsoft.Solutions/applications/{application-name}</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Applications_DeleteByIdAsync(string applicationId, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ErrorResponse> Applications_DeleteByIdAsync(string applicationId, string api_version)
 		{
 			var requestUri = ""+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2082,6 +2089,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

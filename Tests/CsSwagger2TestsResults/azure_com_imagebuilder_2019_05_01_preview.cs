@@ -1158,7 +1158,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription Id forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="imageTemplateName">The name of the image Template</param>
-		public async Task VirtualMachineImageTemplates_RunAsync(string api_version, string subscriptionId, string resourceGroupName, string imageTemplateName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ApiError> VirtualMachineImageTemplates_RunAsync(string api_version, string subscriptionId, string resourceGroupName, string imageTemplateName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VirtualMachineImages/imageTemplates/"+ (imageTemplateName==null? "" : System.Uri.EscapeDataString(imageTemplateName))+"/run?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1166,6 +1167,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApiError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -3394,7 +3394,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API version to be used with the HTTP request.</param>
 		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		public async Task BatchAccount_SynchronizeAutoStorageKeysAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> BatchAccount_SynchronizeAutoStorageKeysAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/syncAutoStorageKeys&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3402,6 +3403,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

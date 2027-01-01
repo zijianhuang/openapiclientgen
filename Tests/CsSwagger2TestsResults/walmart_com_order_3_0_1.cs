@@ -52,6 +52,7 @@ namespace MyNS
 		/// <param name="fromExpectedShipDate">Limit orders to those that have order lines with an expected ship date after this date.</param>
 		/// <param name="toExpectedShipDate">Limit orders to those that have order lines with an expected ship date before this date. </param>
 		/// <param name="limit">The number of orders to be returned. Do not set this parameter to over 200 orders.</param>
+		/// <returns>successful operation</returns>
 		public async Task GetAllOrdersAsync(string shipNode, string sku, string customerOrderId, string purchaseOrderId, string status, string createdStartDate, string createdEndDate, string fromExpectedShipDate, string toExpectedShipDate, int limit)
 		{
 			var requestUri = "v3/orders?shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode))+"&sku=" + (sku==null? "" : System.Uri.EscapeDataString(sku))+"&customerOrderId=" + (customerOrderId==null? "" : System.Uri.EscapeDataString(customerOrderId))+"&purchaseOrderId=" + (purchaseOrderId==null? "" : System.Uri.EscapeDataString(purchaseOrderId))+"&status=" + (status==null? "" : System.Uri.EscapeDataString(status))+"&createdStartDate=" + (createdStartDate==null? "" : System.Uri.EscapeDataString(createdStartDate))+"&createdEndDate=" + (createdEndDate==null? "" : System.Uri.EscapeDataString(createdEndDate))+"&fromExpectedShipDate=" + (fromExpectedShipDate==null? "" : System.Uri.EscapeDataString(fromExpectedShipDate))+"&toExpectedShipDate=" + (toExpectedShipDate==null? "" : System.Uri.EscapeDataString(toExpectedShipDate))+"&limit="+limit;
@@ -75,6 +76,7 @@ namespace MyNS
 		/// <param name="shipNode">Ship Node</param>
 		/// <param name="createdStartDate">Limit orders to those created after this date or a timestamp.</param>
 		/// <param name="limit">The number of orders to be returned. Do not set this parameter to over 200 orders.</param>
+		/// <returns>successful operation</returns>
 		public async Task GetReleasedOrdersAsync(string shipNode, string createdStartDate, int limit)
 		{
 			var requestUri = "v3/orders/released?shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode))+"&createdStartDate=" + (createdStartDate==null? "" : System.Uri.EscapeDataString(createdStartDate))+"&limit="+limit;
@@ -96,6 +98,7 @@ namespace MyNS
 		/// GetNextCursorReleasedOrders v3/orders/released{nextCursor}
 		/// </summary>
 		/// <param name="nextCursor">Used for pagination when there are more than 200 orders to retrieve. The nextCursor value of the returned response includes a link to another GET call to retrieve the next page. Copy the link and paste it in the next call.</param>
+		/// <returns>successful operation</returns>
 		public async Task GetNextCursorReleasedOrdersAsync(string nextCursor)
 		{
 			var requestUri = "v3/orders/released"+ (nextCursor==null? "" : System.Uri.EscapeDataString(nextCursor));
@@ -118,6 +121,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="purchaseOrderId">Purchase Order ID</param>
 		/// <param name="shipNode">Ship Node</param>
+		/// <returns>successful operation</returns>
 		public async Task GetOrderByPurchaseOrderIdAsync(string purchaseOrderId, string shipNode)
 		{
 			var requestUri = "v3/orders/"+ (purchaseOrderId==null? "" : System.Uri.EscapeDataString(purchaseOrderId))+"&shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode));
@@ -140,6 +144,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="purchaseOrderId">Purchase Order ID</param>
 		/// <param name="shipNode">Ship Node</param>
+		/// <returns>successful operation</returns>
 		public async Task AcknowledgeOrdersAsync(string purchaseOrderId, string shipNode)
 		{
 			var requestUri = "v3/orders/"+ (purchaseOrderId==null? "" : System.Uri.EscapeDataString(purchaseOrderId))+"/acknowledge&shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode));
@@ -163,6 +168,7 @@ namespace MyNS
 		/// <param name="purchaseOrderId">Purchase Order ID</param>
 		/// <param name="shipNode">Ship Node</param>
 		/// <param name="requestBody">Request body</param>
+		/// <returns>successful operation</returns>
 		public async Task CancelOrderAsync(string purchaseOrderId, string shipNode, string requestBody)
 		{
 			var requestUri = "v3/orders/"+ (purchaseOrderId==null? "" : System.Uri.EscapeDataString(purchaseOrderId))+"/cancel&shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode));
@@ -188,6 +194,7 @@ namespace MyNS
 		/// <param name="purchaseOrderId">Purchase Order ID</param>
 		/// <param name="shipNode">Ship Node</param>
 		/// <param name="requestBody">Request body</param>
+		/// <returns>successful operation</returns>
 		public async Task RefundOrderAsync(string purchaseOrderId, string shipNode, string requestBody)
 		{
 			var requestUri = "v3/orders/"+ (purchaseOrderId==null? "" : System.Uri.EscapeDataString(purchaseOrderId))+"/refund&shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode));
@@ -213,6 +220,7 @@ namespace MyNS
 		/// <param name="purchaseOrderId">Purchase Order ID</param>
 		/// <param name="shipNode">Ship Node</param>
 		/// <param name="requestBody">Request body</param>
+		/// <returns>successful operation</returns>
 		public async Task ShippingOrderAsync(string purchaseOrderId, string shipNode, string requestBody)
 		{
 			var requestUri = "v3/orders/"+ (purchaseOrderId==null? "" : System.Uri.EscapeDataString(purchaseOrderId))+"/shipping&shipNode=" + (shipNode==null? "" : System.Uri.EscapeDataString(shipNode));
@@ -236,6 +244,7 @@ namespace MyNS
 		/// GetAllOrdersNext v3/orders{nextCursor}
 		/// </summary>
 		/// <param name="nextCursor">Used for pagination when there are more than 200 orders to retrieve. The nextCursor value of the returned response includes a link to another GET call to retrieve the next page. Copy the link and paste it in the next call.</param>
+		/// <returns>successful operation</returns>
 		public async Task GetAllOrdersNextAsync(string nextCursor)
 		{
 			var requestUri = "v3/orders"+ (nextCursor==null? "" : System.Uri.EscapeDataString(nextCursor));

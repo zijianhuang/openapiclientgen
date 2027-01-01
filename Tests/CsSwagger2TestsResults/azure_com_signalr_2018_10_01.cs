@@ -1074,7 +1074,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Gets subscription Id which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="resourceName">The name of the SignalR resource.</param>
-		public async Task SignalR_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
+		/// <returns>An unexpected error occurred during the operation.</returns>
+		public async Task<ErrorResponse> SignalR_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SignalRService/signalR/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1082,6 +1083,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1181,7 +1184,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Gets subscription Id which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="resourceName">The name of the SignalR resource.</param>
-		public async Task SignalR_RestartAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
+		/// <returns>An unexpected error occurred during the operation.</returns>
+		public async Task<ErrorResponse> SignalR_RestartAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SignalRService/signalR/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/restart?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1189,6 +1193,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -1883,7 +1883,8 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_DeleteAtManagementGroupScopeAsync(string groupId, string deploymentName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_DeleteAtManagementGroupScopeAsync(string groupId, string deploymentName, string api_version)
 		{
 			var requestUri = "providers/Microsoft.Management/managementGroups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1891,6 +1892,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1978,7 +1981,8 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_CancelAtManagementGroupScopeAsync(string groupId, string deploymentName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_CancelAtManagementGroupScopeAsync(string groupId, string deploymentName, string api_version)
 		{
 			var requestUri = "providers/Microsoft.Management/managementGroups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"/cancel&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1986,6 +1990,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2183,7 +2189,8 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_DeleteAtTenantScopeAsync(string deploymentName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_DeleteAtTenantScopeAsync(string deploymentName, string api_version)
 		{
 			var requestUri = "providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2191,6 +2198,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2266,7 +2275,8 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_CancelAtTenantScopeAsync(string deploymentName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_CancelAtTenantScopeAsync(string deploymentName, string api_version)
 		{
 			var requestUri = "providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"/cancel&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2274,6 +2284,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2505,7 +2517,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Deployments_DeleteAtSubscriptionScopeAsync(string deploymentName, string api_version, string subscriptionId)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_DeleteAtSubscriptionScopeAsync(string deploymentName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2513,6 +2526,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2591,7 +2606,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Deployments_CancelAtSubscriptionScopeAsync(string deploymentName, string api_version, string subscriptionId)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_CancelAtSubscriptionScopeAsync(string deploymentName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"/cancel&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2599,6 +2615,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2873,7 +2891,8 @@ namespace MyNS
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
 		/// <param name="requestBody">Parameters for moving resources.</param>
-		public async Task Resources_MoveResourcesAsync(string sourceResourceGroupName, string api_version, string subscriptionId, ResourcesMoveInfo requestBody)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Resources_MoveResourcesAsync(string sourceResourceGroupName, string api_version, string subscriptionId, ResourcesMoveInfo requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (sourceResourceGroupName==null? "" : System.Uri.EscapeDataString(sourceResourceGroupName))+"/moveResources&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2883,6 +2902,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2902,7 +2923,8 @@ namespace MyNS
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
 		/// <param name="requestBody">Parameters for moving resources.</param>
-		public async Task Resources_ValidateMoveResourcesAsync(string sourceResourceGroupName, string api_version, string subscriptionId, ResourcesMoveInfo requestBody)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Resources_ValidateMoveResourcesAsync(string sourceResourceGroupName, string api_version, string subscriptionId, ResourcesMoveInfo requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (sourceResourceGroupName==null? "" : System.Uri.EscapeDataString(sourceResourceGroupName))+"/validateMoveResources&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2912,6 +2934,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3209,7 +3233,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Deployments_DeleteAsync(string resourceGroupName, string deploymentName, string api_version, string subscriptionId)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_DeleteAsync(string resourceGroupName, string deploymentName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3217,6 +3242,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3307,7 +3334,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Deployments_CancelAsync(string resourceGroupName, string deploymentName, string api_version, string subscriptionId)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_CancelAsync(string resourceGroupName, string deploymentName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"/cancel&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3315,6 +3343,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3847,7 +3877,8 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_DeleteAtScopeAsync(string scope, string deploymentName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_DeleteAtScopeAsync(string scope, string deploymentName, string api_version)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3855,6 +3886,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3933,7 +3966,8 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_CancelAtScopeAsync(string scope, string deploymentName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Deployments_CancelAtScopeAsync(string scope, string deploymentName, string api_version)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"/cancel&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3941,6 +3975,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

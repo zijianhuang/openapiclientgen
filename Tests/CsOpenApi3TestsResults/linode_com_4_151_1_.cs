@@ -512,26 +512,6 @@ namespace MyNS
 	public class BackupDisks
 	{
 		
-		[System.Runtime.Serialization.DataMember(Name="filesystem")]
-		public Disk Filesystem { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="label")]
-		public string Label { get; set; }
-		
-		[System.Runtime.Serialization.DataMember(Name="size")]
-		public System.Nullable<System.Int32> Size { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Disk
-	{
-		
-		/// <summary>
-		/// When this Disk was created.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="created")]
-		public System.Nullable<System.DateTimeOffset> Created { get; set; }
-		
 		/// <summary>
 		/// The Disk filesystem can be one of:
 		///
@@ -543,47 +523,17 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="filesystem")]
-		public System.Nullable<DiskFilesystem> Filesystem { get; set; }
+		public System.Nullable<BackupDisksFilesystem> Filesystem { get; set; }
 		
-		/// <summary>
-		/// This Disk's ID which must be provided for all operations impacting this Disk.
-		///
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="id")]
-		public System.Nullable<System.Int32> Id { get; set; }
-		
-		/// <summary>
-		/// The Disk's label is for display purposes only.
-		///
-		/// Min length: 1
-		/// Max length: 48
-		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		[System.ComponentModel.DataAnnotations.Length(1, 48)]
 		public string Label { get; set; }
 		
-		/// <summary>
-		/// The size of the Disk in MB.
-		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="size")]
 		public System.Nullable<System.Int32> Size { get; set; }
-		
-		/// <summary>
-		/// A brief description of this Disk's current state. This field may change without direct action from you, as a result of operations performed to the Disk or the Linode containing the Disk.
-		///
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="status")]
-		public System.Nullable<DiskStatus> Status { get; set; }
-		
-		/// <summary>
-		/// When this Disk was last updated.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="updated")]
-		public System.Nullable<System.DateTimeOffset> Updated { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum DiskFilesystem
+	public enum BackupDisksFilesystem
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -600,20 +550,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		initrd = 4,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum DiskStatus
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		ready = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="not ready")]
-		not_ready = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		deleting = 2,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1117,16 +1053,25 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public Database Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The number of Linode Instance nodes deployed to the Managed Database.
+		///
+		///Choosing 3 nodes creates a high availability cluster consisting of 1 primary node and 2 replica nodes.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(Cluster_size._1)]
 		[System.Runtime.Serialization.DataMember(Name="cluster_size")]
-		public Database Cluster_size { get; set; }
+		public Cluster_size Cluster_size { get; set; } = Cluster_size._1;
 		
 		/// <summary>
 		/// The type of data compression for this Database.
@@ -1140,16 +1085,16 @@ namespace MyNS
 		public System.Nullable<DatabaseMongoDBCompression_type> Compression_type { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// When this Managed Database was created.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="created")]
-		public Database Created { get; set; }
+		public System.Nullable<System.DateTimeOffset> Created { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// Whether the Managed Databases is encrypted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encrypted")]
-		public Database Encrypted { get; set; }
+		public System.Nullable<System.Boolean> Encrypted { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine type.
@@ -1164,16 +1109,19 @@ namespace MyNS
 		public DatabaseMongoDBHosts Hosts { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A unique ID that can be used to identify and reference the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="id")]
-		public Database Id { get; set; }
+		public System.Nullable<System.Int32> Id { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A unique, user-defined string referring to the Managed Database.
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public Database Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
 		/// An array of peer addresses for this Database.
@@ -1189,10 +1137,10 @@ namespace MyNS
 		public System.Nullable<System.Int32> Port { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The [Region](/docs/api/regions/) ID for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public Database Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
 		/// Label for configuring a MongoDB [replica set](https://www.mongodb.com/docs/manual/replication/). Choose the same label on multiple Databases to include them in the same replica set.
@@ -1215,10 +1163,10 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ssl_connection { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The operating status of the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public Database Status { get; set; }
+		public DatabaseStatus Status { get; set; }
 		
 		/// <summary>
 		/// The type of storage engine for this Database.
@@ -1230,22 +1178,22 @@ namespace MyNS
 		public System.Nullable<DatabaseMongoDBStorage_engine> Storage_engine { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The Linode Instance type used by the Managed Database for its nodes.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public Database Type { get; set; }
+		public string Type { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// When this Managed Database was last updated.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updated")]
-		public Database Updated { get; set; }
+		public System.Nullable<System.DateTimeOffset> Updated { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// Configuration settings for automated patch update maintenance for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updates")]
-		public Database Updates { get; set; }
+		public Updates Updates { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine version.
@@ -1308,28 +1256,43 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public DatabaseMongoDB Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// The number of Linode Instance nodes deployed to the Managed Database.
+		///
+		///Choosing 3 nodes creates a high availability cluster consisting of 1 primary node and 2 replica nodes.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(Cluster_size._1)]
 		[System.Runtime.Serialization.DataMember(Name="cluster_size")]
-		public DatabaseMongoDB Cluster_size { get; set; }
+		public Cluster_size Cluster_size { get; set; } = Cluster_size._1;
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// The type of data compression for this Database.
+		///
+		///Snappy has a lower comparative compression ratio and resource consumption rate.
+		///
+		///Zlip has a higher comparative compression ratio and resource consumption rate.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(DatabaseMongoDBCompression_type.none)]
 		[System.Runtime.Serialization.DataMember(Name="compression_type")]
-		public DatabaseMongoDB Compression_type { get; set; }
+		public DatabaseMongoDBCompression_type Compression_type { get; set; } = DatabaseMongoDBCompression_type.none;
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// Whether the Managed Databases is encrypted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encrypted")]
-		public DatabaseMongoDB Encrypted { get; set; }
+		public System.Nullable<System.Boolean> Encrypted { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine in engine/version format.
@@ -1340,46 +1303,61 @@ namespace MyNS
 		public string Engine { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// A unique, user-defined string referring to the Managed Database.
 		/// Required
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public DatabaseMongoDB Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// The [Region](/docs/api/regions/) ID for the Managed Database.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public DatabaseMongoDB Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// Label for configuring a MongoDB [replica set](https://www.mongodb.com/docs/manual/replication/). Choose the same label on multiple Databases to include them in the same replica set.
+		///
+		///If `null`, the Database is not included in any replica set.
+		///
+		/// Max length: 64
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="replica_set")]
-		public DatabaseMongoDB Replica_set { get; set; }
+		[System.ComponentModel.DataAnnotations.MaxLength(64)]
+		public string Replica_set { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// Whether to require SSL credentials to establish a connection to the Managed Database.
+		///
+		///Use the **Managed MongoDB Database Credentials View** ([GET /databases/mongodb/instances/{instanceId}/credentials](/docs/api/databases/#managed-mongodb-database-credentials-view)) command for access information.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ssl_connection")]
-		public DatabaseMongoDB Ssl_connection { get; set; }
+		public System.Nullable<System.Boolean> Ssl_connection { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// The type of storage engine for this Database.
+		///
+		///**Note:** MMAPV1 is not available for MongoDB versions 4.0 and above.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(DatabaseMongoDBStorage_engine.wiredtiger)]
 		[System.Runtime.Serialization.DataMember(Name="storage_engine")]
-		public DatabaseMongoDB Storage_engine { get; set; }
+		public DatabaseMongoDBStorage_engine Storage_engine { get; set; } = DatabaseMongoDBStorage_engine.wiredtiger;
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// The Linode Instance type used by the Managed Database for its nodes.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public DatabaseMongoDB Type { get; set; }
+		public string Type { get; set; }
 	}
 	
 	/// <summary>
@@ -1390,28 +1368,37 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public Database Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The number of Linode Instance nodes deployed to the Managed Database.
+		///
+		///Choosing 3 nodes creates a high availability cluster consisting of 1 primary node and 2 replica nodes.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(Cluster_size._1)]
 		[System.Runtime.Serialization.DataMember(Name="cluster_size")]
-		public Database Cluster_size { get; set; }
+		public Cluster_size Cluster_size { get; set; } = Cluster_size._1;
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// When this Managed Database was created.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="created")]
-		public Database Created { get; set; }
+		public System.Nullable<System.DateTimeOffset> Created { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// Whether the Managed Databases is encrypted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encrypted")]
-		public Database Encrypted { get; set; }
+		public System.Nullable<System.Boolean> Encrypted { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine type.
@@ -1420,22 +1407,25 @@ namespace MyNS
 		public string Engine { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The primary and secondary hosts for the Managed Database. These are assigned after provisioning is complete.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hosts")]
-		public Database Hosts { get; set; }
+		public Hosts Hosts { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A unique ID that can be used to identify and reference the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="id")]
-		public Database Id { get; set; }
+		public System.Nullable<System.Int32> Id { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A unique, user-defined string referring to the Managed Database.
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public Database Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
 		/// The access port for this Managed Database.
@@ -1444,10 +1434,10 @@ namespace MyNS
 		public System.Nullable<System.Int32> Port { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The [Region](/docs/api/regions/) ID for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public Database Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
 		/// The replication method used for the Managed Database.
@@ -1472,28 +1462,28 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ssl_connection { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The operating status of the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public Database Status { get; set; }
+		public DatabaseStatus Status { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The Linode Instance type used by the Managed Database for its nodes.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public Database Type { get; set; }
+		public string Type { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// When this Managed Database was last updated.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updated")]
-		public Database Updated { get; set; }
+		public System.Nullable<System.DateTimeOffset> Updated { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// Configuration settings for automated patch update maintenance for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updates")]
-		public Database Updates { get; set; }
+		public Updates Updates { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine version.
@@ -1524,22 +1514,31 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public DatabaseMySQL Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// The number of Linode Instance nodes deployed to the Managed Database.
+		///
+		///Choosing 3 nodes creates a high availability cluster consisting of 1 primary node and 2 replica nodes.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(Cluster_size._1)]
 		[System.Runtime.Serialization.DataMember(Name="cluster_size")]
-		public DatabaseMySQL Cluster_size { get; set; }
+		public Cluster_size Cluster_size { get; set; } = Cluster_size._1;
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// Whether the Managed Databases is encrypted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encrypted")]
-		public DatabaseMySQL Encrypted { get; set; }
+		public System.Nullable<System.Boolean> Encrypted { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine in engine/version format.
@@ -1550,40 +1549,53 @@ namespace MyNS
 		public string Engine { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// A unique, user-defined string referring to the Managed Database.
 		/// Required
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public DatabaseMySQL Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// The [Region](/docs/api/regions/) ID for the Managed Database.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public DatabaseMySQL Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// The replication method used for the Managed Database.
+		///
+		///Defaults to `none` for a single cluster and `semi_synch` for a high availability cluster.
+		///
+		///Must be `none` for a single node cluster.
+		///
+		///Must be `asynch` or `semi_synch` for a high availability cluster.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="replication_type")]
-		public DatabaseMySQL Replication_type { get; set; }
+		public DatabaseMySQLReplication_type Replication_type { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// Whether to require SSL credentials to establish a connection to the Managed Database.
+		///
+		///Use the **Managed MySQL Database Credentials View** ([GET /databases/mysql/instances/{instanceId}/credentials](/docs/api/databases/#managed-mysql-database-credentials-view)) command for access information.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ssl_connection")]
-		public DatabaseMySQL Ssl_connection { get; set; }
+		public System.Nullable<System.Boolean> Ssl_connection { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// The Linode Instance type used by the Managed Database for its nodes.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public DatabaseMySQL Type { get; set; }
+		public string Type { get; set; }
 	}
 	
 	/// <summary>
@@ -1594,28 +1606,37 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public Database Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The number of Linode Instance nodes deployed to the Managed Database.
+		///
+		///Choosing 3 nodes creates a high availability cluster consisting of 1 primary node and 2 replica nodes.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(Cluster_size._1)]
 		[System.Runtime.Serialization.DataMember(Name="cluster_size")]
-		public Database Cluster_size { get; set; }
+		public Cluster_size Cluster_size { get; set; } = Cluster_size._1;
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// When this Managed Database was created.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="created")]
-		public Database Created { get; set; }
+		public System.Nullable<System.DateTimeOffset> Created { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// Whether the Managed Databases is encrypted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encrypted")]
-		public Database Encrypted { get; set; }
+		public System.Nullable<System.Boolean> Encrypted { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine type.
@@ -1630,16 +1651,19 @@ namespace MyNS
 		public DatabasePostgreSQLHosts Hosts { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A unique ID that can be used to identify and reference the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="id")]
-		public Database Id { get; set; }
+		public System.Nullable<System.Int32> Id { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// A unique, user-defined string referring to the Managed Database.
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public Database Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
 		/// The access port for this Managed Database.
@@ -1648,10 +1672,10 @@ namespace MyNS
 		public System.Nullable<System.Int32> Port { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The [Region](/docs/api/regions/) ID for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public Database Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
 		/// The synchronization level of the replicating server.
@@ -1687,28 +1711,28 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ssl_connection { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The operating status of the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public Database Status { get; set; }
+		public DatabaseStatus Status { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// The Linode Instance type used by the Managed Database for its nodes.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public Database Type { get; set; }
+		public string Type { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// When this Managed Database was last updated.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updated")]
-		public Database Updated { get; set; }
+		public System.Nullable<System.DateTimeOffset> Updated { get; set; }
 		
 		/// <summary>
-		/// A general Managed Database instance object containing properties that are identical for all database types.
+		/// Configuration settings for automated patch update maintenance for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updates")]
-		public Database Updates { get; set; }
+		public Updates Updates { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine version.
@@ -1766,22 +1790,31 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public DatabasePostgreSQL Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// The number of Linode Instance nodes deployed to the Managed Database.
+		///
+		///Choosing 3 nodes creates a high availability cluster consisting of 1 primary node and 2 replica nodes.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(Cluster_size._1)]
 		[System.Runtime.Serialization.DataMember(Name="cluster_size")]
-		public DatabasePostgreSQL Cluster_size { get; set; }
+		public Cluster_size Cluster_size { get; set; } = Cluster_size._1;
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// Whether the Managed Databases is encrypted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encrypted")]
-		public DatabasePostgreSQL Encrypted { get; set; }
+		public System.Nullable<System.Boolean> Encrypted { get; set; }
 		
 		/// <summary>
 		/// The Managed Database engine in engine/version format.
@@ -1792,46 +1825,65 @@ namespace MyNS
 		public string Engine { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// A unique, user-defined string referring to the Managed Database.
 		/// Required
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public DatabasePostgreSQL Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// The [Region](/docs/api/regions/) ID for the Managed Database.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public DatabasePostgreSQL Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// The synchronization level of the replicating server.
+		///
+		///Must be `local` or `off` for the `asynch` replication type.
+		///
+		///Must be `on`, `remote_write`, or `remote_apply` for the `semi_synch` replication type.
+		///
 		/// </summary>
+		[System.ComponentModel.DefaultValue(DatabasePostgreSQLReplication_commit_type.local)]
 		[System.Runtime.Serialization.DataMember(Name="replication_commit_type")]
-		public DatabasePostgreSQL Replication_commit_type { get; set; }
+		public DatabasePostgreSQLReplication_commit_type Replication_commit_type { get; set; } = DatabasePostgreSQLReplication_commit_type.local;
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// The replication method used for the Managed Database.
+		///
+		///Defaults to `none` for a single cluster and `semi_synch` for a high availability cluster.
+		///
+		///Must be `none` for a single node cluster.
+		///
+		///Must be `asynch` or `semi_synch` for a high availability cluster.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="replication_type")]
-		public DatabasePostgreSQL Replication_type { get; set; }
+		public DatabaseMySQLReplication_type Replication_type { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// Whether to require SSL credentials to establish a connection to the Managed Database.
+		///
+		///Use the **Managed PostgreSQL Database Credentials View** ([GET /databases/postgresql/instances/{instanceId}/credentials](/docs/api/databases/#managed-postgresql-database-credentials-view)) command for access information.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ssl_connection")]
-		public DatabasePostgreSQL Ssl_connection { get; set; }
+		public System.Nullable<System.Boolean> Ssl_connection { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// The Linode Instance type used by the Managed Database for its nodes.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public DatabasePostgreSQL Type { get; set; }
+		public string Type { get; set; }
 	}
 	
 	/// <summary>
@@ -2067,6 +2119,80 @@ namespace MyNS
 		public Device Sdh { get; set; }
 	}
 	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class Disk
+	{
+		
+		/// <summary>
+		/// When this Disk was created.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="created")]
+		public System.Nullable<System.DateTimeOffset> Created { get; set; }
+		
+		/// <summary>
+		/// The Disk filesystem can be one of:
+		///
+		///  * raw - No filesystem, just a raw binary stream.
+		///  * swap - Linux swap area.
+		///  * ext3 - The ext3 journaling filesystem for Linux.
+		///  * ext4 - The ext4 journaling filesystem for Linux.
+		///  * initrd - initrd (uncompressed initrd, ext2, max 32 MB).
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="filesystem")]
+		public BackupDisksFilesystem Filesystem { get; set; }
+		
+		/// <summary>
+		/// This Disk's ID which must be provided for all operations impacting this Disk.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public System.Nullable<System.Int32> Id { get; set; }
+		
+		/// <summary>
+		/// The Disk's label is for display purposes only.
+		///
+		/// Min length: 1
+		/// Max length: 48
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="label")]
+		[System.ComponentModel.DataAnnotations.Length(1, 48)]
+		public string Label { get; set; }
+		
+		/// <summary>
+		/// The size of the Disk in MB.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="size")]
+		public System.Nullable<System.Int32> Size { get; set; }
+		
+		/// <summary>
+		/// A brief description of this Disk's current state. This field may change without direct action from you, as a result of operations performed to the Disk or the Linode containing the Disk.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public System.Nullable<DiskStatus> Status { get; set; }
+		
+		/// <summary>
+		/// When this Disk was last updated.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="updated")]
+		public System.Nullable<System.DateTimeOffset> Updated { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum DiskStatus
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		ready = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="not ready")]
+		not_ready = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		deleting = 2,
+	}
+	
 	/// <summary>
 	/// Disk object request.
 	/// </summary>
@@ -2089,8 +2215,18 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="authorized_users")]
 		public string[] Authorized_users { get; set; }
 		
+		/// <summary>
+		/// The Disk filesystem can be one of:
+		///
+		///  * raw - No filesystem, just a raw binary stream.
+		///  * swap - Linux swap area.
+		///  * ext3 - The ext3 journaling filesystem for Linux.
+		///  * ext4 - The ext4 journaling filesystem for Linux.
+		///  * initrd - initrd (uncompressed initrd, ext2, max 32 MB).
+		///
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="filesystem")]
-		public Disk Filesystem { get; set; }
+		public BackupDisksFilesystem Filesystem { get; set; }
 		
 		/// <summary>
 		/// An Image ID to deploy the Linode Disk from.
@@ -2105,8 +2241,15 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="image")]
 		public string Image { get; set; }
 		
+		/// <summary>
+		/// The Disk's label is for display purposes only.
+		///
+		/// Min length: 1
+		/// Max length: 48
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public Disk Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(1, 48)]
+		public string Label { get; set; }
 		
 		/// <summary>
 		/// This sets the root user's password on a newly-created Linode Disk when deploying from an Image.
@@ -3740,7 +3883,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="account_access")]
-		public GrantPermissions Account_access { get; set; }
+		public System.Nullable<GrantsResponseGlobalAccount_access> Account_access { get; set; }
 		
 		/// <summary>
 		/// if true, this User may add Managed Databases.
@@ -3807,6 +3950,17 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="longview_subscription")]
 		public System.Nullable<System.Boolean> Longview_subscription { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum GrantsResponseGlobalAccount_access
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		read_only = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		read_write = 1,
 	}
 	
 	/// <summary>
@@ -4923,11 +5077,13 @@ namespace MyNS
 		public LKENodePoolRequestBodyAutoscaler Autoscaler { get; set; }
 		
 		/// <summary>
-		/// The set of Node Pools which are members of the Kubernetes cluster. Node Pools consist of a Linode type, the number of Linodes to deploy of that type, and additional status information.
-		///
+		/// The number of nodes in the Node Pool.
+		/// Minimum: 1
+		/// Maximum: 100
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="count")]
-		public LKENodePool Count { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(1, 100)]
+		public System.Nullable<System.Int32> Count { get; set; }
 		
 		/// <summary>
 		/// **Note**: This field should be omitted except for special use cases. The disks specified here are
@@ -4944,21 +5100,20 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="disks")]
-		public LKENodePool[] Disks { get; set; }
+		public Items[] Disks { get; set; }
 		
 		/// <summary>
-		/// The set of Node Pools which are members of the Kubernetes cluster. Node Pools consist of a Linode type, the number of Linodes to deploy of that type, and additional status information.
+		/// An array of tags applied to this object. Tags are for organizational purposes only.
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public LKENodePool Tags { get; set; }
+		public string[] Tags { get; set; }
 		
 		/// <summary>
-		/// The set of Node Pools which are members of the Kubernetes cluster. Node Pools consist of a Linode type, the number of Linodes to deploy of that type, and additional status information.
-		///
+		/// The Linode Type for all of the nodes in the Node Pool.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public LKENodePool Type { get; set; }
+		public string Type { get; set; }
 	}
 	
 	public class LKENodePoolRequestBodyAutoscaler
@@ -5054,7 +5209,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="image")]
-		public DiskRequest Image { get; set; }
+		public string Image { get; set; }
 		
 		/// <summary>
 		/// This Linode's IPv4 Addresses. Each Linode is assigned a single public IPv4 address
@@ -5669,16 +5824,19 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// Disk object request.
+		/// A list of public SSH keys that will be automatically appended
+		///to the root user's `~/.ssh/authorized_keys` file when deploying from an Image.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authorized_keys")]
-		public DiskRequest Authorized_keys { get; set; }
+		public string[] Authorized_keys { get; set; }
 		
 		/// <summary>
-		/// Disk object request.
+		/// A list of usernames. If the usernames have associated SSH keys, the keys will be appended to the root users `~/.ssh/authorized_keys` file automatically when deploying from an Image.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authorized_users")]
-		public DiskRequest Authorized_users { get; set; }
+		public string[] Authorized_users { get; set; }
 		
 		/// <summary>
 		/// This field defaults to `true` if the Linode is created with an Image or from a Backup.
@@ -5689,28 +5847,56 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Booted { get; set; }
 		
 		/// <summary>
-		/// Disk object request.
+		/// An Image ID to deploy the Linode Disk from.
+		///
+		///Access the Images List ([GET /images](/docs/api/images/#images-list)) endpoint with authentication to view
+		///all available Images. Official Linode Images start with `linode/`, while your Account's Images start with `private/`. Creating
+		///a disk from a Private Image requires `read_only` or `read_write` permissions for that Image. Access the User's
+		///Grant Update ([PUT /account/users/{username}/grants](/docs/api/account/#users-grants-update)) endpoint to
+		///adjust permissions for an Account Image.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="image")]
-		public DiskRequest Image { get; set; }
+		public string Image { get; set; }
 		
 		/// <summary>
-		/// Disk object request.
+		/// This sets the root user's password on a newly-created Linode Disk when deploying from an Image.
+		///
+		///* **Required** when creating a Linode Disk from an Image, including when using a StackScript.
+		///
+		///* Must meet a password strength score requirement that is calculated internally by the API.
+		///If the strength requirement is not met, you will receive a `Password does not meet strength requirement` error.
+		///
+		/// Min length: 7
+		/// Max length: 128
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="root_pass")]
-		public DiskRequest Root_pass { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(7, 128)]
+		public string Root_pass { get; set; }
 		
 		/// <summary>
-		/// Disk object request.
+		/// This field is required only if the StackScript being deployed requires input data from the User for successful completion. See [User Defined Fields (UDFs)](/docs/guides/writing-scripts-for-use-with-linode-stackscripts-a-tutorial/#user-defined-fields-udfs) for more details.
+		///
+		///This field is required to be valid JSON.
+		///
+		///Total length cannot exceed 65,535 characters.
+		///
+		/// Max length: 65535
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stackscript_data")]
-		public DiskRequest Stackscript_data { get; set; }
+		[System.ComponentModel.DataAnnotations.MaxLength(65535)]
+		public Stackscript_data Stackscript_data { get; set; }
 		
 		/// <summary>
-		/// Disk object request.
+		/// A StackScript ID that will cause the referenced StackScript to be run during
+		///deployment of this Linode. A compatible `image` is required to use a
+		///StackScript. To get a list of available StackScript and their permitted Images
+		///see [/stackscripts](/docs/api/stackscripts/#stackscripts-list).
+		///This field cannot be used when deploying from a Backup or a Private Image.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stackscript_id")]
-		public DiskRequest Stackscript_id { get; set; }
+		public System.Nullable<System.Int32> Stackscript_id { get; set; }
 	}
 	
 	/// <summary>
@@ -8612,22 +8798,26 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// Single security question and response object.
+		/// The ID representing the security question.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="id")]
-		public SecurityQuestion Id { get; set; }
+		public System.Nullable<System.Int32> Id { get; set; }
 		
 		/// <summary>
-		/// Single security question and response object.
+		/// The security question.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="question")]
-		public SecurityQuestion Question { get; set; }
+		public string Question { get; set; }
 		
 		/// <summary>
-		/// Single security question and response object.
+		/// The security question response.
+		///
+		/// Min length: 3
+		/// Max length: 17
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="response")]
-		public SecurityQuestion Response { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 17)]
+		public string Response { get; set; }
 	}
 	
 	/// <summary>
@@ -8645,22 +8835,26 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// Single security question and response object.
+		/// The ID representing the security question.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="question_id")]
-		public SecurityQuestion Question_id { get; set; }
+		public System.Nullable<System.Int32> Question_id { get; set; }
 		
 		/// <summary>
-		/// Single security question and response object.
+		/// The security question response.
+		///
+		/// Min length: 3
+		/// Max length: 17
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="response")]
-		public SecurityQuestion Response { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 17)]
+		public string Response { get; set; }
 		
 		/// <summary>
-		/// Single security question and response object.
+		/// The security question.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="security_question")]
-		public SecurityQuestion Security_question { get; set; }
+		public string Security_question { get; set; }
 	}
 	
 	/// <summary>
@@ -9555,10 +9749,10 @@ namespace MyNS
 		public string Linode_label { get; set; }
 		
 		/// <summary>
-		/// An area where Linode services are available.
+		/// The unique ID of this Region.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public Region Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
 		/// The Volume's size, in GiB.
@@ -10472,7 +10666,7 @@ namespace MyNS
 		/// GetClientThumbnail account/oauth-clients/{clientId}/thumbnail
 		/// </summary>
 		/// <returns>The client's thumbnail.</returns>
-		public async Task GetClientThumbnailAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetClientThumbnailReturn> GetClientThumbnailAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/oauth-clients/{clientId}/thumbnail";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -10485,6 +10679,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GetClientThumbnailReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17880,7 +18076,7 @@ namespace MyNS
 		/// GetFirewallRules networking/firewalls/{firewallId}/rules
 		/// </summary>
 		/// <returns>The requested Firewall Rules.</returns>
-		public async Task<Firewall> GetFirewallRulesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Rules> GetFirewallRulesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networking/firewalls/{firewallId}/rules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17894,7 +18090,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Firewall>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Rules>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17912,7 +18108,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">The Firewall Rules information to update.</param>
 		/// <returns>Firewall Rules updated successfully.</returns>
-		public async Task<Firewall> UpdateFirewallRulesAsync(Firewall requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Rules> UpdateFirewallRulesAsync(Rules requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networking/firewalls/{firewallId}/rules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -17928,7 +18124,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Firewall>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<Rules>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21484,13 +21680,13 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// An object representing an Entity Transfer.
+		/// A collection of the entities to include in this transfer request, separated by type.
 		///
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="entities")]
-		public EntityTransfer Entities { get; set; }
+		public Entities Entities { get; set; }
 	}
 	
 	public class GetEventsReturn
@@ -21500,25 +21696,22 @@ namespace MyNS
 		public Event[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetInvoicesReturn
@@ -21528,25 +21721,22 @@ namespace MyNS
 		public Invoice[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetInvoiceItemsReturn
@@ -21556,25 +21746,22 @@ namespace MyNS
 		public InvoiceItem[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetAccountLoginsReturn
@@ -21584,25 +21771,22 @@ namespace MyNS
 		public Login[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetMaintenanceReturn
@@ -21612,25 +21796,22 @@ namespace MyNS
 		public Maintenance[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetNotificationsReturn
@@ -21640,25 +21821,22 @@ namespace MyNS
 		public Notification[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetClientsReturn
@@ -21668,25 +21846,29 @@ namespace MyNS
 		public OAuthClient[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
+	}
+	
+	public class GetClientThumbnailReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public ErrorObject[] Errors { get; set; }
 	}
 	
 	public class GetPaymentMethodsReturn
@@ -21696,25 +21878,22 @@ namespace MyNS
 		public PaymentMethod[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CreatePaymentMethodPostBody
@@ -21731,12 +21910,13 @@ namespace MyNS
 		public CreditCard Data { get; set; }
 		
 		/// <summary>
-		/// Payment Method Response Object.
+		/// Whether this Payment Method is the default method for automatically processing service charges.
+		///
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="is_default")]
-		public PaymentMethod Is_default { get; set; }
+		public bool Is_default { get; set; }
 		
 		/// <summary>
 		/// The type of Payment Method.
@@ -21766,25 +21946,22 @@ namespace MyNS
 		public Payment[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CreatePayPalPaymentReturn
@@ -21828,38 +22005,35 @@ namespace MyNS
 		public ServiceTransfer[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CreateServiceTransferPostBody
 	{
 		
 		/// <summary>
-		/// An object representing a Service Transfer.
+		/// A collection of the services to include in this transfer request, separated by type.
 		///
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="entities")]
-		public ServiceTransfer Entities { get; set; }
+		public Entities Entities { get; set; }
 	}
 	
 	public class GetUsersReturn
@@ -21869,91 +22043,112 @@ namespace MyNS
 		public User[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class PutDatabasesMongoDBInstancePutBody
 	{
 		
 		/// <summary>
-		/// Managed MongoDB Database request object.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public DatabaseMongoDBRequest Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Database request object.
+		/// A unique, user-defined string referring to the Managed Database.
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public DatabaseMongoDBRequest Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
-		/// Managed MongoDB Databases object.
+		/// Configuration settings for automated patch update maintenance for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updates")]
-		public DatabaseMongoDB Updates { get; set; }
+		public Updates Updates { get; set; }
 	}
 	
 	public class PutDatabasesMySQLInstancePutBody
 	{
 		
 		/// <summary>
-		/// Managed MySQL Database request object.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public DatabaseMySQLRequest Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Database request object.
+		/// A unique, user-defined string referring to the Managed Database.
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public DatabaseMySQLRequest Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
-		/// Managed MySQL Databases object.
+		/// Configuration settings for automated patch update maintenance for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updates")]
-		public DatabaseMySQL Updates { get; set; }
+		public Updates Updates { get; set; }
 	}
 	
 	public class PutDatabasesPostgreSQLInstancePutBody
 	{
 		
 		/// <summary>
-		/// Managed PostgreSQL Database request object.
+		/// A list of IP addresses that can access the Managed Database. Each item can be a single IP address or a range in CIDR format.
+		///
+		///By default, this is an empty array (`[]`), which blocks all connections (both public and private) to the Managed Database.
+		///
+		///If `0.0.0.0/0` is a value in this list, then all IP addresses can access the Managed Database.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allow_list")]
-		public DatabasePostgreSQLRequest Allow_list { get; set; }
+		public string[] Allow_list { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Database request object.
+		/// A unique, user-defined string referring to the Managed Database.
+		/// Min length: 3
+		/// Max length: 32
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public DatabasePostgreSQLRequest Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
-		/// Managed PostgreSQL Databases object.
+		/// Configuration settings for automated patch update maintenance for the Managed Database.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updates")]
-		public DatabasePostgreSQL Updates { get; set; }
+		public Updates Updates { get; set; }
 	}
 	
 	public class GetDomainsReturn
@@ -21963,25 +22158,22 @@ namespace MyNS
 		public Domain[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CloneDomainPostBody
@@ -22009,92 +22201,155 @@ namespace MyNS
 		public DomainRecord[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class UpdateDomainRecordPutBody
 	{
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The name of this Record. For requests, this property's actual usage and whether it is required depends
+		///on the type of record this represents:
 		///
+		///`A` and `AAAA`: The hostname or FQDN of the Record.
+		///
+		///`NS`: The subdomain, if any, to use with the Domain of the Record. Wildcard NS records (`*`) are not supported.
+		///
+		///`MX`: The mail subdomain. For example, `sub` for the address `user@sub.example.com` under the `example.com`
+		///Domain. Must be an empty string (`""`) for a Null MX Record.
+		///
+		///`CNAME`: The hostname. Must be unique. Required.
+		///
+		///`TXT`: The hostname.
+		///
+		///`SRV`: Unused. Use the `service` property to set the service name for this record.
+		///
+		///`CAA`: The subdomain. Omit or enter an empty string (`""`) to apply to the entire Domain.
+		///
+		///`PTR`: See our guide on how to [Configure Your Linode for Reverse DNS
+		///(rDNS)](/docs/guides/configure-rdns/).
+		///
+		/// Min length: 1
+		/// Max length: 100
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="name")]
-		public DomainRecord Name { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(1, 100)]
+		public string Name { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The port this Record points to. Only valid and required for SRV record requests.
 		///
+		/// Minimum: 0
+		/// Maximum: 65535
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public DomainRecord Port { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(0, 65535)]
+		public System.Nullable<System.Int32> Port { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The priority of the target host for this Record. Lower values are preferred. Only valid for
+		///MX and SRV record requests. Required for SRV record requests.
 		///
+		///Defaults to `0` for MX record requests. Must be `0` for Null MX records.
+		///
+		/// Minimum: 0
+		/// Maximum: 255
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="priority")]
-		public DomainRecord Priority { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(0, 255)]
+		public System.Nullable<System.Int32> Priority { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The protocol this Record's service communicates with. An underscore (`_`) is prepended automatically to the submitted value for this property. Only valid for SRV record requests.
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public DomainRecord Protocol { get; set; }
+		public string Protocol { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The name of the service. An underscore (`_`) is prepended and a period (`.`) is appended automatically to the submitted value for this property. Only valid and required for SRV record requests.
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="service")]
-		public DomainRecord Service { get; set; }
+		public string Service { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The tag portion of a CAA record. Only valid and required for CAA record requests.
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tag")]
-		public DomainRecord Tag { get; set; }
+		public Tag Tag { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The target for this Record. For requests, this property's actual usage and whether it is required depends
+		///on the type of record this represents:
 		///
+		///`A` and `AAAA`: The IP address. Use `[remote_addr]` to submit the IPv4 address of the request. Required.
+		///
+		///`NS`: The name server. Must be a valid domain. Required.
+		///
+		///`MX`: The mail server. Must be a valid domain unless creating a Null MX Record. To create a
+		///[Null MX Record](https://datatracker.ietf.org/doc/html/rfc7505), first
+		///[remove](/docs/api/domains/#domain-record-delete) any additional MX records, create an MX record with empty strings
+		///(`""`) for the `target` and `name`. If a Domain has a Null MX record, new MX records cannot be created. Required.
+		///
+		///`CNAME`: The alias. Must be a valid domain. Required.
+		///
+		///`TXT`: The value. Required.
+		///
+		///`SRV`: The target domain or subdomain. If a subdomain is entered, it is automatically used with the Domain.
+		///To configure for a different domain, enter a valid FQDN. For example, the value `www` with a Domain for
+		///`example.com` results in a target set to `www.example.com`, whereas the value `sample.com` results in a
+		///target set to `sample.com`. Required.
+		///
+		///`CAA`: The value. For `issue` or `issuewild` tags, the domain of your certificate issuer. For the `iodef`
+		///tag, a contact or submission URL (domain, http, https, or mailto). Requirements depend on the tag for this record:
+		///  * `issue`: The domain of your certificate issuer. Must be a valid domain.
+		///  * `issuewild`: The domain of your wildcard certificate issuer. Must be a valid domain and must not start with an asterisk (`*`).
+		///  * `iodef`: Must be either (1) a valid domain, (2) a valid domain prepended with `http://` or `https://`, or (3) a valid email address prepended with `mailto:`.
+		///
+		///`PTR`: Required. See our guide on how to [Configure Your Linode for Reverse DNS
+		///(rDNS)](/docs/guides/configure-rdns/).
+		///
+		///With the exception of A, AAAA, and CAA records, this field accepts a trailing period.
+		///
+		/// Max length: 65535
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="target")]
-		public DomainRecord Target { get; set; }
+		[System.ComponentModel.DataAnnotations.MaxLength(65535)]
+		public string Target { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// "Time to Live" - the amount of time in seconds that this Domain's records may be cached by resolvers or other domain servers. Valid values are 300, 3600, 7200, 14400, 28800, 57600, 86400, 172800, 345600, 604800, 1209600, and 2419200 - any other value will be rounded to the nearest valid value.
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ttl_sec")]
-		public DomainRecord Ttl_sec { get; set; }
+		public System.Nullable<System.Int32> Ttl_sec { get; set; }
 		
 		/// <summary>
-		/// A single record on a Domain.
+		/// The relative weight of this Record used in the case of identical priority. Higher values are preferred. Only valid and required for SRV record requests.
 		///
+		/// Minimum: 0
+		/// Maximum: 65535
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="weight")]
-		public DomainRecord Weight { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(0, 65535)]
+		public System.Nullable<System.Int32> Weight { get; set; }
 	}
 	
 	public class GetImagesReturn
@@ -22104,25 +22359,22 @@ namespace MyNS
 		public Image[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class ImagesPostPostBody
@@ -22175,25 +22427,22 @@ namespace MyNS
 		public Linode[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetBackupsReturn
@@ -22377,25 +22626,22 @@ namespace MyNS
 		public LinodeConfig[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLinodeDisksReturn
@@ -22405,25 +22651,22 @@ namespace MyNS
 		public Disk[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLinodeFirewallsReturn
@@ -22433,25 +22676,22 @@ namespace MyNS
 		public Firewall[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class UpdateLinodeIPPutBody
@@ -22485,25 +22725,22 @@ namespace MyNS
 		public NodeBalancer[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class RescueLinodeInstancePostBody
@@ -22539,25 +22776,22 @@ namespace MyNS
 		public Volume[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetKernelsReturn
@@ -22567,25 +22801,22 @@ namespace MyNS
 		public Kernel[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetStackScriptsReturn
@@ -22595,25 +22826,22 @@ namespace MyNS
 		public StackScript[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLinodeTypesReturn
@@ -22623,25 +22851,22 @@ namespace MyNS
 		public LinodeType[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLKEClustersReturn
@@ -22651,25 +22876,22 @@ namespace MyNS
 		public LKECluster[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CreateLKEClusterPostBody
@@ -22683,20 +22905,38 @@ namespace MyNS
 		public CreateLKEClusterPostBodyControl_plane Control_plane { get; set; }
 		
 		/// <summary>
-		/// A Kubernetes cluster.
+		/// The desired Kubernetes version for this Kubernetes cluster in the format of &lt;major&gt;.&lt;minor&gt;, and the latest supported patch version will be deployed.
+		///
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="k8s_version")]
-		public LKECluster K8s_version { get; set; }
+		public string K8s_version { get; set; }
 		
 		/// <summary>
-		/// A Kubernetes cluster.
+		/// This Kubernetes cluster's unique label for display purposes only.
+		///Labels have the following constraints:
+		///
+		///  * UTF-8 characters will be returned by the API using escape
+		///    sequences of their Unicode code points. For example, the
+		///    Japanese character *か* is 3 bytes in UTF-8 (`0xE382AB`). Its
+		///    Unicode code point is 2 bytes (`0x30AB`). APIv4 supports this
+		///    character and the API will return it as the escape sequence
+		///    using six 1 byte characters which represent 2 bytes of Unicode
+		///    code point (`"\u30ab"`).
+		///  * 4 byte UTF-8 characters are not supported.
+		///  * If the label is entirely composed of UTF-8 characters, the API
+		///    response will return the code points using up to 193 1 byte
+		///    characters.
+		///
 		/// Required
+		/// Min length: 1
+		/// Max length: 32
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public LKECluster Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(1, 32)]
+		public string Label { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -22706,18 +22946,19 @@ namespace MyNS
 		public LKENodePoolRequestBody[] Node_pools { get; set; }
 		
 		/// <summary>
-		/// A Kubernetes cluster.
+		/// This Kubernetes cluster's location.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="region")]
-		public LKECluster Region { get; set; }
+		public string Region { get; set; }
 		
 		/// <summary>
-		/// A Kubernetes cluster.
+		/// An array of tags applied to the Kubernetes cluster. Tags are for organizational purposes only.
+		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public LKECluster Tags { get; set; }
+		public string[] Tags { get; set; }
 	}
 	
 	public class CreateLKEClusterPostBodyControl_plane
@@ -22738,25 +22979,22 @@ namespace MyNS
 		public GetLKEClusterAPIEndpointsReturnData[] GetLKEClusterAPIEndpointsReturnData { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLKEClusterAPIEndpointsReturnData
@@ -22827,25 +23065,22 @@ namespace MyNS
 		public LKENodePool[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLKEVersionsReturn
@@ -22855,25 +23090,22 @@ namespace MyNS
 		public LKEVersion[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLongviewClientsReturn
@@ -22883,25 +23115,22 @@ namespace MyNS
 		public LongviewClient[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetLongviewSubscriptionsReturn
@@ -22911,25 +23140,22 @@ namespace MyNS
 		public LongviewSubscription[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetManagedContactsReturn
@@ -22939,25 +23165,22 @@ namespace MyNS
 		public ManagedContact[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetManagedCredentialsReturn
@@ -22967,25 +23190,22 @@ namespace MyNS
 		public ManagedCredential[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class ViewManagedSSHKeyReturn
@@ -23006,25 +23226,22 @@ namespace MyNS
 		public ManagedIssue[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetManagedLinodeSettingsReturn
@@ -23034,25 +23251,22 @@ namespace MyNS
 		public ManagedLinodeSettings[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetManagedServicesReturn
@@ -23062,25 +23276,22 @@ namespace MyNS
 		public ManagedService[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetManagedStatsReturn
@@ -23097,36 +23308,46 @@ namespace MyNS
 		public Firewall[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class UpdateFirewallPutBody
 	{
 		
 		/// <summary>
-		/// A resource that controls incoming and outgoing network traffic to a Linode service. Only one Firewall can be attached to a Linode at any given time. [Create a Firewall Device](/docs/api/networking/#firewall-create) to assign a Firewall to a Linode service. Currently, Firewalls can only be assigned to Linode instances.
+		/// The Firewall's label, for display purposes only.
 		///
+		///Firewall labels have the following constraints:
+		///
+		///  * Must begin and end with an alphanumeric character.
+		///  * May only consist of alphanumeric characters, dashes (`-`), underscores (`_`) or periods (`.`).
+		///  * Cannot have two dashes (`--`), underscores (`__`) or periods (`..`) in a row.
+		///  * Must be between 3 and 32 characters.
+		///  * Must be unique.
+		///
+		/// Min length: 3
+		/// Max length: 32
+		/// Pattern: ^[a-zA-Z]((?!--|__|..)[a-zA-Z0-9-_.])+$
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public Firewall Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(3, 32)]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^[a-zA-Z]((?!--|__|..)[a-zA-Z0-9-_.])+$")]
+		public string Label { get; set; }
 		
 		/// <summary>
 		/// The status to be applied to this Firewall.
@@ -23139,11 +23360,11 @@ namespace MyNS
 		public System.Nullable<UpdateFirewallPutBodyStatus> Status { get; set; }
 		
 		/// <summary>
-		/// A resource that controls incoming and outgoing network traffic to a Linode service. Only one Firewall can be attached to a Linode at any given time. [Create a Firewall Device](/docs/api/networking/#firewall-create) to assign a Firewall to a Linode service. Currently, Firewalls can only be assigned to Linode instances.
+		/// An array of tags applied to this object. Tags are for organizational purposes only.
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public Firewall Tags { get; set; }
+		public string[] Tags { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -23164,25 +23385,22 @@ namespace MyNS
 		public FirewallDevices[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetIPsReturn
@@ -23192,25 +23410,22 @@ namespace MyNS
 		public IPAddress[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class UpdateIPPutBody
@@ -23233,25 +23448,22 @@ namespace MyNS
 		public IPv6Pool[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetIPv6RangesReturn
@@ -23261,25 +23473,22 @@ namespace MyNS
 		public IPv6Range[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class PostIPv6RangeReturn
@@ -23307,25 +23516,22 @@ namespace MyNS
 		public Vlans[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetNodeBalancersReturn
@@ -23335,25 +23541,22 @@ namespace MyNS
 		public NodeBalancer[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetNodeBalancerConfigsReturn
@@ -23363,25 +23566,22 @@ namespace MyNS
 		public NodeBalancerConfig[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetNodeBalancerConfigNodesReturn
@@ -23391,25 +23591,22 @@ namespace MyNS
 		public NodeBalancerNode[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetObjectStorageBucketsReturn
@@ -23419,25 +23616,22 @@ namespace MyNS
 		public ObjectStorageBucket[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CreateObjectStorageBucketPostBody
@@ -23502,25 +23696,22 @@ namespace MyNS
 		public ObjectStorageBucket[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class ViewObjectStorageBucketACLReturn
@@ -23606,25 +23797,22 @@ namespace MyNS
 		public ObjectStorageCluster[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetObjectStorageKeysReturn
@@ -23634,25 +23822,22 @@ namespace MyNS
 		public ObjectStorageKey[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class UpdateObjectStorageKeyPutBody
@@ -23672,25 +23857,22 @@ namespace MyNS
 		public AuthorizedApp[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetDevicesReturn
@@ -23700,25 +23882,22 @@ namespace MyNS
 		public TrustedDevice[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetProfileLoginsReturn
@@ -23728,25 +23907,22 @@ namespace MyNS
 		public Login[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class PostProfilePhoneNumberPostBody
@@ -23788,36 +23964,36 @@ namespace MyNS
 		public SSHKey[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class UpdateSSHKeyPutBody
 	{
 		
 		/// <summary>
-		/// A credential object for authenticating a User's secure shell connection to a Linode.
+		/// A label for the SSH Key.
 		///
+		/// Min length: 0
+		/// Max length: 64
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public SSHKey Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(0, 64)]
+		public string Label { get; set; }
 	}
 	
 	public class GetPersonalAccessTokensReturn
@@ -23827,25 +24003,22 @@ namespace MyNS
 		public PersonalAccessToken[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetRegionsReturn
@@ -23855,25 +24028,22 @@ namespace MyNS
 		public Region[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetTicketsReturn
@@ -23883,25 +24053,22 @@ namespace MyNS
 		public SupportTicket[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetTicketRepliesReturn
@@ -23911,25 +24078,22 @@ namespace MyNS
 		public SupportTicketReply[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class GetTagsReturn
@@ -23939,25 +24103,22 @@ namespace MyNS
 		public Tag[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CreateTagPostBody
@@ -24011,25 +24172,22 @@ namespace MyNS
 		public Volume[] Data { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The current [page](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="page")]
-		public PaginationEnvelope Page { get; set; }
+		public System.Nullable<System.Int32> Page { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of [pages](/docs/api/#pagination).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pages")]
-		public PaginationEnvelope Pages { get; set; }
+		public System.Nullable<System.Int32> Pages { get; set; }
 		
 		/// <summary>
-		/// An envelope for paginated response. When accessing a collection through a GET endpoint, the results are wrapped in this envelope which includes metadata about those results. Results are presented within a `data` array. See [Pagination](/docs/api/#pagination) for more information.
-		///
+		/// The total number of results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public PaginationEnvelope Results { get; set; }
+		public System.Nullable<System.Int32> Results { get; set; }
 	}
 	
 	public class CreateVolumePostBody
@@ -24120,26 +24278,33 @@ namespace MyNS
 	{
 		
 		/// <summary>
-		/// A Block Storage Volume associated with your Account.
+		/// The Volume's label is for display purposes only.
 		///
 		/// Required
+		/// Min length: 1
+		/// Max length: 32
+		/// Pattern: ^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="label")]
-		public Volume Label { get; set; }
+		[System.ComponentModel.DataAnnotations.Length(1, 32)]
+		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"^[a-zA-Z]((?!--|__)[a-zA-Z0-9-_])+$")]
+		public string Label { get; set; }
 	}
 	
 	public class ResizeVolumePostBody
 	{
 		
 		/// <summary>
-		/// A Block Storage Volume associated with your Account.
+		/// The Volume's size, in GiB.
 		///
 		/// Required
+		/// Maximum: 10240
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="size")]
-		public Volume Size { get; set; }
+		[System.ComponentModel.DataAnnotations.Range(System.Int32.MinValue, 10240)]
+		public int Size { get; set; }
 	}
 }
 

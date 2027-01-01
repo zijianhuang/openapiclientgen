@@ -870,6 +870,7 @@ namespace MyNS
 		/// GetError utils/errors/{errorcode}
 		/// </summary>
 		/// <param name="errorcode">The code of the error you would like returned</param>
+		/// <returns>Error</returns>
 		public async Task GetErrorAsync(string errorcode)
 		{
 			var requestUri = "utils/errors/"+ (errorcode==null? "" : System.Uri.EscapeDataString(errorcode));

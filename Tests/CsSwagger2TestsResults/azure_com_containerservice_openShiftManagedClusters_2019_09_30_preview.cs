@@ -734,7 +734,8 @@ namespace MyNS
 		/// Min length: 1
 		// </param>
 		/// <param name="resourceName">The name of the OpenShift managed cluster resource.</param>
-		public async Task OpenShiftManagedClusters_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> OpenShiftManagedClusters_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerService/openShiftManagedClusters/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -742,6 +743,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

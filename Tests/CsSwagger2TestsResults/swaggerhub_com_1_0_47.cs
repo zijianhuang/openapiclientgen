@@ -450,6 +450,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="owner">API owner (user or organization, case-sensitive)</param>
 		/// <param name="api">API name (case-sensitive)</param>
+		/// <returns>Successfully deleted a collaboration</returns>
 		public async Task DeleteCollaborationAsync(string owner, string api)
 		{
 			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/.collaboration";
@@ -495,6 +496,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="owner">API owner (user or organization, case-sensitive)</param>
 		/// <param name="api">API name (case-sensitive)</param>
+		/// <returns>Successfully updated API collaboration</returns>
 		public async Task UpdateCollaborationAsync(string owner, string api, Collaboration requestBody)
 		{
 			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/.collaboration";

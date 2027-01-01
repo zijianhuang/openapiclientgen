@@ -46,6 +46,7 @@ namespace MyNS
 		/// <param name="includeDetails">Includes the status details for each item in the feed. Do not set this parameter to true as discrepancies may appear between the header and the item details (the item details may be incorrect). Instead, use the Get a feedItems status.</param>
 		/// <param name="offset">The object response to start with, where 0 is the first entity that can be requested. It can only be used when includeDetails is set to true.</param>
 		/// <param name="limit">The number of items to be returned. Cannot be more than 50 items. Use it only when the includeDetails is set to true.</param>
+		/// <returns>successful operation</returns>
 		public async Task V2getFeedItemStatusAsync(string feedId, string includeDetails, string offset, string limit)
 		{
 			var requestUri = "v2/feeds?feedId=" + (feedId==null? "" : System.Uri.EscapeDataString(feedId))+"&includeDetails=" + (includeDetails==null? "" : System.Uri.EscapeDataString(includeDetails))+"&offset=" + (offset==null? "" : System.Uri.EscapeDataString(offset))+"&limit=" + (limit==null? "" : System.Uri.EscapeDataString(limit));
@@ -70,6 +71,7 @@ namespace MyNS
 		/// <param name="includeDetails">Includes details of each entity in the feed. Do not set this parameter to true.</param>
 		/// <param name="offset">The object response to start with, where 0 is the first entity that can be requested. It can only be used when includeDetails is set to true.</param>
 		/// <param name="limit">The number of entities to be returned. It cannot be more than 50 entities. Use it only when the includeDetails is set to true.</param>
+		/// <returns>successful operation</returns>
 		public async Task V2getAllItemsStatusAsync(string feedId, string includeDetails, string offset, string limit)
 		{
 			var requestUri = "v2/feeds/"+ (feedId==null? "" : System.Uri.EscapeDataString(feedId))+"&includeDetails=" + (includeDetails==null? "" : System.Uri.EscapeDataString(includeDetails))+"&offset=" + (offset==null? "" : System.Uri.EscapeDataString(offset))+"&limit=" + (limit==null? "" : System.Uri.EscapeDataString(limit));
@@ -94,6 +96,7 @@ namespace MyNS
 		/// <param name="includeDetails">Includes the status details for each item in the feed. Do not set this parameter to true as discrepancies may appear between the header and the item details (the item details may be incorrect). Instead, use the Get a feedItems status.</param>
 		/// <param name="offset">The object response to start with, where 0 is the first entity that can be requested. It can only be used when includeDetails is set to true.</param>
 		/// <param name="limit">The number of items to be returned. Cannot be more than 50 items. Use it only when the includeDetails is set to true.</param>
+		/// <returns>successful operation</returns>
 		public async Task V3getFeedItemStatusAsync(string feedId, string includeDetails, string offset, string limit)
 		{
 			var requestUri = "v3/feeds?feedId=" + (feedId==null? "" : System.Uri.EscapeDataString(feedId))+"&includeDetails=" + (includeDetails==null? "" : System.Uri.EscapeDataString(includeDetails))+"&offset=" + (offset==null? "" : System.Uri.EscapeDataString(offset))+"&limit=" + (limit==null? "" : System.Uri.EscapeDataString(limit));
@@ -118,6 +121,7 @@ namespace MyNS
 		/// <param name="includeDetails">Includes details of each entity in the feed. Do not set this parameter to true.</param>
 		/// <param name="offset">The object response to start with, where 0 is the first entity that can be requested. It can only be used when includeDetails is set to true.</param>
 		/// <param name="limit">The number of entities to be returned. It cannot be more than 50 entities. Use it only when the includeDetails is set to true.</param>
+		/// <returns>successful operation</returns>
 		public async Task V3getAllItemsStatusAsync(string feedId, string includeDetails, string offset, string limit)
 		{
 			var requestUri = "v3/feeds/"+ (feedId==null? "" : System.Uri.EscapeDataString(feedId))+"&includeDetails=" + (includeDetails==null? "" : System.Uri.EscapeDataString(includeDetails))+"&offset=" + (offset==null? "" : System.Uri.EscapeDataString(offset))+"&limit=" + (limit==null? "" : System.Uri.EscapeDataString(limit));

@@ -181,7 +181,8 @@ namespace MyNS
 		/// <param name="ascLocation">The location where ASC stores the data of the subscription. can be retrieved from Get locations</param>
 		/// <param name="taskName">Name of the task object, will be a GUID</param>
 		/// <param name="taskUpdateActionType">Type of the action to do on the task</param>
-		public async Task Tasks_UpdateSubscriptionLevelTaskStateAsync(string api_version, string subscriptionId, string ascLocation, string taskName, Tasks_UpdateSubscriptionLevelTaskStateTaskUpdateActionType taskUpdateActionType)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<Tasks_UpdateSubscriptionLevelTaskStateReturn> Tasks_UpdateSubscriptionLevelTaskStateAsync(string api_version, string subscriptionId, string ascLocation, string taskName, Tasks_UpdateSubscriptionLevelTaskStateTaskUpdateActionType taskUpdateActionType)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/locations/"+ (ascLocation==null? "" : System.Uri.EscapeDataString(ascLocation))+"/tasks/"+ (taskName==null? "" : System.Uri.EscapeDataString(taskName))+"/"+taskUpdateActionType+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -189,6 +190,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Tasks_UpdateSubscriptionLevelTaskStateReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -294,7 +297,8 @@ namespace MyNS
 		/// <param name="ascLocation">The location where ASC stores the data of the subscription. can be retrieved from Get locations</param>
 		/// <param name="taskName">Name of the task object, will be a GUID</param>
 		/// <param name="taskUpdateActionType">Type of the action to do on the task</param>
-		public async Task Tasks_UpdateResourceGroupLevelTaskStateAsync(string api_version, string subscriptionId, string resourceGroupName, string ascLocation, string taskName, Tasks_UpdateSubscriptionLevelTaskStateTaskUpdateActionType taskUpdateActionType)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<Tasks_UpdateResourceGroupLevelTaskStateReturn> Tasks_UpdateResourceGroupLevelTaskStateAsync(string api_version, string subscriptionId, string resourceGroupName, string ascLocation, string taskName, Tasks_UpdateSubscriptionLevelTaskStateTaskUpdateActionType taskUpdateActionType)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Security/locations/"+ (ascLocation==null? "" : System.Uri.EscapeDataString(ascLocation))+"/tasks/"+ (taskName==null? "" : System.Uri.EscapeDataString(taskName))+"/"+taskUpdateActionType+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -302,6 +306,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Tasks_UpdateResourceGroupLevelTaskStateReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -327,6 +333,58 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		Close = 4,
+	}
+	
+	public class Tasks_UpdateSubscriptionLevelTaskStateReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Tasks_UpdateSubscriptionLevelTaskStateReturnError Error { get; set; }
+	}
+	
+	public class Tasks_UpdateSubscriptionLevelTaskStateReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+	}
+	
+	public class Tasks_UpdateResourceGroupLevelTaskStateReturn
+	{
+		
+		/// <summary>
+		/// Error details.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Tasks_UpdateResourceGroupLevelTaskStateReturnError Error { get; set; }
+	}
+	
+	public class Tasks_UpdateResourceGroupLevelTaskStateReturnError
+	{
+		
+		/// <summary>
+		/// An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// A message describing the error, intended to be suitable for display in a user interface.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
 	}
 }
 

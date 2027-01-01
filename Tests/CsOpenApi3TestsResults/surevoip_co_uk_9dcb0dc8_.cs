@@ -235,6 +235,7 @@ namespace MyNS
 		/// Create charges for invoices
 		/// ChargesPost charges
 		/// </summary>
+		/// <returns>Created,</returns>
 		public async Task ChargesPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "charges";

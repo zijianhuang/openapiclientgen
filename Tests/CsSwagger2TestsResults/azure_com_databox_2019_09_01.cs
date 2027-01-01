@@ -2785,7 +2785,8 @@ namespace MyNS
 		/// Max length: 24
 		// </param>
 		/// <param name="api_version">The API Version</param>
-		public async Task Jobs_DeleteAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version)
+		/// <returns>Error response describing reason for operation failure.</returns>
+		public async Task<CloudError> Jobs_DeleteAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBox/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2793,6 +2794,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2938,7 +2941,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">The API Version</param>
 		/// <param name="requestBody">Reason for cancellation.</param>
-		public async Task Jobs_CancelAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version, CancellationReason requestBody)
+		/// <returns>Error response describing reason for operation failure.</returns>
+		public async Task<CloudError> Jobs_CancelAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version, CancellationReason requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBox/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"/cancel&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2948,6 +2952,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

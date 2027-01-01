@@ -331,7 +331,8 @@ namespace MyNS
 		/// BatchReadFile read/core/asyncBatchAnalyze
 		/// </summary>
 		/// <param name="requestBody">A JSON document with a URL pointing to the image that is to be analyzed.</param>
-		public async Task BatchReadFileAsync(ImageUrl requestBody)
+		/// <returns>Error response.</returns>
+		public async Task<ComputerVisionError> BatchReadFileAsync(ImageUrl requestBody)
 		{
 			var requestUri = "read/core/asyncBatchAnalyze";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -341,6 +342,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ComputerVisionError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -377,7 +380,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="mode">Type of text to recognize.</param>
 		/// <param name="requestBody">A JSON document with a URL pointing to the image that is to be analyzed.</param>
-		public async Task RecognizeTextAsync(RecognizeTextMode mode, ImageUrl requestBody)
+		/// <returns>Error response.</returns>
+		public async Task<ComputerVisionError> RecognizeTextAsync(RecognizeTextMode mode, ImageUrl requestBody)
 		{
 			var requestUri = "recognizeText?mode=" + mode;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -387,6 +391,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ComputerVisionError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

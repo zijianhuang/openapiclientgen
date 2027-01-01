@@ -18,506 +18,6 @@ namespace MyNS
 	using Fonlow.Net.Http;
 	
 	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterface
-	{
-		
-		/// <summary>
-		/// The next hop for any traffic that isn't going to a directly connected subnet or over a static route.         This IP address must exist in a subnet with a routed interface. Required if this is the first IPv4 interface.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="defaultGateway")]
-		public string DefaultGateway { get; set; }
-		
-		/// <summary>
-		/// The IP address this switch will use for layer 3 routing on this VLAN or subnet. This cannot be the same         as the switch's management IP.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="interfaceIp")]
-		public string InterfaceIp { get; set; }
-		
-		/// <summary>
-		/// The IPv6 settings of the interface.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="ipv6")]
-		public CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceIpv6 Ipv6 { get; set; }
-		
-		/// <summary>
-		/// Enable multicast support if, multicast routing between VLANs is required. Options are:         'disabled', 'enabled' or 'IGMP snooping querier'. Default is 'disabled'.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="multicastRouting")]
-		public System.Nullable<CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceMulticastRouting> MulticastRouting { get; set; }
-		
-		/// <summary>
-		/// A friendly name or description for the interface or VLAN.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// The OSPF routing settings of the interface.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="ospfSettings")]
-		public CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceOspfSettings OspfSettings { get; set; }
-		
-		/// <summary>
-		/// The OSPFv3 routing settings of the interface.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="ospfV3")]
-		public CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceOspfV3 OspfV3 { get; set; }
-		
-		/// <summary>
-		/// The network that this routed interface is on, in CIDR notation (ex. 10.1.1.0/24).
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="subnet")]
-		public string Subnet { get; set; }
-		
-		/// <summary>
-		/// The VLAN this routed interface is on. VLAN must be between 1 and 4094.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="vlanId")]
-		public System.Nullable<System.Int32> VlanId { get; set; }
-	}
-	
-	public class CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceIpv6
-	{
-		
-		/// <summary>
-		/// The IPv6 address of the interface. Required if assignmentMode is 'static'. Must not be included if           assignmentMode is 'eui-64'.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="address")]
-		public string Address { get; set; }
-		
-		/// <summary>
-		/// The IPv6 assignment mode for the interface. Can be either 'eui-64' or 'static'.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="assignmentMode")]
-		public string AssignmentMode { get; set; }
-		
-		/// <summary>
-		/// The IPv6 default gateway of the interface. Required if prefix is defined and this is the first           interface with IPv6 configured for the switch.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="gateway")]
-		public string Gateway { get; set; }
-		
-		/// <summary>
-		/// The IPv6 prefix of the interface. Required if IPv6 object is included.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="prefix")]
-		public string Prefix { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceMulticastRouting
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="IGMP snooping querier")]
-		IGMP_snooping_querier = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		disabled = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		enabled = 2,
-	}
-	
-	public class CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceOspfSettings
-	{
-		
-		/// <summary>
-		/// The OSPF area to which this interface should belong. Can be either 'disabled' or the identifier of an           existing OSPF area. Defaults to 'disabled'.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="area")]
-		public string Area { get; set; }
-		
-		/// <summary>
-		/// The path cost for this interface. Defaults to 1, but can be increased up to 65535           to give lower priority.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="cost")]
-		public System.Nullable<System.Int32> Cost { get; set; }
-		
-		/// <summary>
-		/// When enabled, OSPF will not run on the interface, but the subnet will still be advertised.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="isPassiveEnabled")]
-		public System.Nullable<System.Boolean> IsPassiveEnabled { get; set; }
-	}
-	
-	public class CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterfaceOspfV3
-	{
-		
-		/// <summary>
-		/// The OSPFv3 area to which this interface should belong. Can be either 'disabled' or the identifier of an           existing OSPFv3 area. Defaults to 'disabled'.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="area")]
-		public string Area { get; set; }
-		
-		/// <summary>
-		/// The path cost for this interface. Defaults to 1, but can be increased up to 65535           to give lower priority.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="cost")]
-		public System.Nullable<System.Int32> Cost { get; set; }
-		
-		/// <summary>
-		/// When enabled, OSPFv3 will not run on the interface, but the subnet will still be advertised.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="isPassiveEnabled")]
-		public System.Nullable<System.Boolean> IsPassiveEnabled { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateDeviceSwitchRoutingStaticRouteCreatedeviceswitchroutingstaticroute
-	{
-		
-		/// <summary>
-		/// Option to advertise static route via OSPF
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="advertiseViaOspfEnabled")]
-		public System.Nullable<System.Boolean> AdvertiseViaOspfEnabled { get; set; }
-		
-		/// <summary>
-		/// Name or description for layer 3 static route
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// IP address of the next hop device to which the device sends its traffic for the subnet
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="nextHopIp")]
-		public string NextHopIp { get; set; }
-		
-		/// <summary>
-		/// Option to prefer static route over OSPF routes
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="preferOverOspfRoutesEnabled")]
-		public System.Nullable<System.Boolean> PreferOverOspfRoutesEnabled { get; set; }
-		
-		/// <summary>
-		/// The subnet which is routed via this static route and should be specified in CIDR notation (ex. 1.2.3.0/24)
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="subnet")]
-		public string Subnet { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroup
-	{
-		
-		/// <summary>
-		/// The devices and Switch Stacks assigned to the Group
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="assignedDevices")]
-		public CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevices AssignedDevices { get; set; }
-		
-		/// <summary>
-		/// Description of the Staged Upgrade Group. Length must be 1 to 255 characters
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="description")]
-		public string Description { get; set; }
-		
-		/// <summary>
-		/// Boolean indicating the default Group. Any device that does not have a group explicitly assigned will upgrade with this group
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="isDefault")]
-		public bool IsDefault { get; set; }
-		
-		/// <summary>
-		/// Name of the Staged Upgrade Group. Length must be 1 to 255 characters
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-	}
-	
-	public class CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevices
-	{
-		
-		/// <summary>
-		/// Data Array of Devices containing the name and serial
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="devices")]
-		public CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevicesDevices[] CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevicesDevices { get; set; }
-		
-		/// <summary>
-		/// Data Array of Switch Stacks containing the name and id
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="switchStacks")]
-		public CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevicesSwitchStacks[] CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevicesSwitchStacks { get; set; }
-	}
-	
-	public class CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevicesDevices
-	{
-		
-		/// <summary>
-		/// Name of the device
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// Serial of the device
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="serial")]
-		public string Serial { get; set; }
-	}
-	
-	public class CreateNetworkFirmwareUpgradesStagedGroupCreatenetworkfirmwareupgradesstagedgroupAssignedDevicesSwitchStacks
-	{
-		
-		/// <summary>
-		/// ID of the Switch Stack
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="id")]
-		public string Id { get; set; }
-		
-		/// <summary>
-		/// Name of the Switch Stack
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateNetworkSmTargetGroupCreatenetworksmtargetgroup
-	{
-		
-		/// <summary>
-		/// The name of this target group
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// The scope and tag options of the target group. Comma separated values beginning with one of withAny, withAll, withoutAny, withoutAll, all, none, followed by tags. Default to none if empty.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="scope")]
-		public string Scope { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpdateDeviceSwitchRoutingStaticRouteUpdatedeviceswitchroutingstaticroute
-	{
-		
-		/// <summary>
-		/// Option to advertise static route via OSPF
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="advertiseViaOspfEnabled")]
-		public System.Nullable<System.Boolean> AdvertiseViaOspfEnabled { get; set; }
-		
-		/// <summary>
-		/// Name or description for layer 3 static route
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// IP address of the next hop device to which the device sends its traffic for the subnet
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="nextHopIp")]
-		public string NextHopIp { get; set; }
-		
-		/// <summary>
-		/// Option to prefer static route over OSPF routes
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="preferOverOspfRoutesEnabled")]
-		public System.Nullable<System.Boolean> PreferOverOspfRoutesEnabled { get; set; }
-		
-		/// <summary>
-		/// The subnet which is routed via this static route and should be specified in CIDR notation (ex. 1.2.3.0/24)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="subnet")]
-		public string Subnet { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrules
-	{
-		
-		/// <summary>
-		/// An ordered array of the firewall rules (not including the default rule)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="rules")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRules[] UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRules { get; set; }
-	}
-	
-	public class UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRules
-	{
-		
-		/// <summary>
-		/// Description of the rule (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="comment")]
-		public string Comment { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of destination IP address(es) (in IP or CIDR notation), fully-qualified domain names (FQDN) or 'any'
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="destCidr")]
-		public string DestCidr { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of destination port(s) (integer in the range 1-65535), or 'any'
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="destPort")]
-		public string DestPort { get; set; }
-		
-		/// <summary>
-		/// 'allow' or 'deny' traffic specified by this rule
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
-		
-		/// <summary>
-		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol Protocol { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of source IP address(es) (in IP or CIDR notation), or 'any' (note: FQDN not supported for source addresses)
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="srcCidr")]
-		public string SrcCidr { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of source port(s) (integer in the range 1-65535), or 'any'
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="srcPort")]
-		public string SrcPort { get; set; }
-		
-		/// <summary>
-		/// Log this rule to syslog (true or false, boolean value) - only applicable if a syslog has been configured (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="syslogEnabled")]
-		public System.Nullable<System.Boolean> SyslogEnabled { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		allow = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		deny = 1,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		any = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		icmp = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		icmp6 = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		tcp = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		udp = 4,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrules
-	{
-		
-		/// <summary>
-		/// An ordered array of the firewall rules (not including the default rule)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="rules")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRules[] UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRules { get; set; }
-		
-		/// <summary>
-		/// Log the special default rule (boolean value - enable only if you've configured a syslog server) (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="syslogDefaultRule")]
-		public System.Nullable<System.Boolean> SyslogDefaultRule { get; set; }
-	}
-	
-	public class UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRules
-	{
-		
-		/// <summary>
-		/// Description of the rule (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="comment")]
-		public string Comment { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of destination IP address(es) (in IP or CIDR notation), fully-qualified domain names (FQDN) or 'any'
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="destCidr")]
-		public string DestCidr { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of destination port(s) (integer in the range 1-65535), or 'any'
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="destPort")]
-		public string DestPort { get; set; }
-		
-		/// <summary>
-		/// 'allow' or 'deny' traffic specified by this rule
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
-		
-		/// <summary>
-		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol Protocol { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of source IP address(es) (in IP or CIDR notation), or 'any' (note: FQDN not supported for source addresses)
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="srcCidr")]
-		public string SrcCidr { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of source port(s) (integer in the range 1-65535), or 'any'
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="srcPort")]
-		public string SrcPort { get; set; }
-		
-		/// <summary>
-		/// Log this rule to syslog (true or false, boolean value) - only applicable if a syslog has been configured (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="syslogEnabled")]
-		public System.Nullable<System.Boolean> SyslogEnabled { get; set; }
-	}
-	
 	public partial class Misc
 	{
 		
@@ -798,7 +298,8 @@ namespace MyNS
 		/// Generate a new vMX authentication token
 		/// CreateDeviceApplianceVmxAuthenticationToken devices/{serial}/appliance/vmx/authenticationToken
 		/// </summary>
-		public async Task CreateDeviceApplianceVmxAuthenticationTokenAsync(string serial, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateDeviceApplianceVmxAuthenticationTokenReturn> CreateDeviceApplianceVmxAuthenticationTokenAsync(string serial, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "devices/"+ (serial==null? "" : System.Uri.EscapeDataString(serial))+"/appliance/vmx/authenticationToken";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -806,6 +307,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDeviceApplianceVmxAuthenticationTokenReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1573,7 +1076,8 @@ namespace MyNS
 		/// Enqueue a job to ping a target host from the device
 		/// CreateDeviceLiveToolsPing devices/{serial}/liveTools/ping
 		/// </summary>
-		public async Task CreateDeviceLiveToolsPingAsync(string serial, CreateDeviceLiveToolsPingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateDeviceLiveToolsPingReturn> CreateDeviceLiveToolsPingAsync(string serial, CreateDeviceLiveToolsPingPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "devices/"+ (serial==null? "" : System.Uri.EscapeDataString(serial))+"/liveTools/ping";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1588,6 +1092,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDeviceLiveToolsPingReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1628,7 +1134,8 @@ namespace MyNS
 		/// Enqueue a job to check connectivity status to the device
 		/// CreateDeviceLiveToolsPingDevice devices/{serial}/liveTools/pingDevice
 		/// </summary>
-		public async Task CreateDeviceLiveToolsPingDeviceAsync(string serial, CreateDeviceLiveToolsPingDevicePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateDeviceLiveToolsPingDeviceReturn> CreateDeviceLiveToolsPingDeviceAsync(string serial, CreateDeviceLiveToolsPingDevicePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "devices/"+ (serial==null? "" : System.Uri.EscapeDataString(serial))+"/liveTools/pingDevice";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1643,6 +1150,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDeviceLiveToolsPingDeviceReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2085,7 +1594,8 @@ namespace MyNS
 		/// Create a layer 3 interface for a switch
 		/// CreateDeviceSwitchRoutingInterface devices/{serial}/switch/routing/interfaces
 		/// </summary>
-		public async Task CreateDeviceSwitchRoutingInterfaceAsync(string serial, CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterface requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateDeviceSwitchRoutingInterfaceReturn> CreateDeviceSwitchRoutingInterfaceAsync(string serial, CreateDeviceSwitchRoutingInterfaceCreatedeviceswitchroutinginterface requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "devices/"+ (serial==null? "" : System.Uri.EscapeDataString(serial))+"/switch/routing/interfaces";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2100,6 +1610,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDeviceSwitchRoutingInterfaceReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2281,7 +1793,8 @@ namespace MyNS
 		/// Create a layer 3 static route for a switch
 		/// CreateDeviceSwitchRoutingStaticRoute devices/{serial}/switch/routing/staticRoutes
 		/// </summary>
-		public async Task CreateDeviceSwitchRoutingStaticRouteAsync(string serial, CreateDeviceSwitchRoutingStaticRouteCreatedeviceswitchroutingstaticroute requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateDeviceSwitchRoutingStaticRouteAsync(string serial, CreateDeviceSwitchRoutingStaticRouteCreatedeviceswitchroutingstaticroute requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "devices/"+ (serial==null? "" : System.Uri.EscapeDataString(serial))+"/switch/routing/staticRoutes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2296,6 +1809,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3765,7 +3280,8 @@ namespace MyNS
 		/// Add a static delegated prefix from a network
 		/// CreateNetworkAppliancePrefixesDelegatedStatic networks/{networkId}/appliance/prefixes/delegated/statics
 		/// </summary>
-		public async Task CreateNetworkAppliancePrefixesDelegatedStaticAsync(string networkId, CreateNetworkAppliancePrefixesDelegatedStaticPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkAppliancePrefixesDelegatedStaticAsync(string networkId, CreateNetworkAppliancePrefixesDelegatedStaticPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/appliance/prefixes/delegated/statics";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3780,6 +3296,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4256,7 +3774,8 @@ namespace MyNS
 		/// Add a static route for an MX or teleworker network
 		/// CreateNetworkApplianceStaticRoute networks/{networkId}/appliance/staticRoutes
 		/// </summary>
-		public async Task CreateNetworkApplianceStaticRouteAsync(string networkId, CreateNetworkApplianceStaticRoutePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkApplianceStaticRouteAsync(string networkId, CreateNetworkApplianceStaticRoutePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/appliance/staticRoutes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4271,6 +3790,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4452,7 +3973,8 @@ namespace MyNS
 		/// Add a custom performance class for an MX network
 		/// CreateNetworkApplianceTrafficShapingCustomPerformanceClass networks/{networkId}/appliance/trafficShaping/customPerformanceClasses
 		/// </summary>
-		public async Task CreateNetworkApplianceTrafficShapingCustomPerformanceClassAsync(string networkId, CreateNetworkApplianceTrafficShapingCustomPerformanceClassPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkApplianceTrafficShapingCustomPerformanceClassAsync(string networkId, CreateNetworkApplianceTrafficShapingCustomPerformanceClassPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/appliance/trafficShaping/customPerformanceClasses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4467,6 +3989,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4796,7 +4320,8 @@ namespace MyNS
 		/// Add a VLAN
 		/// CreateNetworkApplianceVlan networks/{networkId}/appliance/vlans
 		/// </summary>
-		public async Task CreateNetworkApplianceVlanAsync(string networkId, CreateNetworkApplianceVlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkApplianceVlanReturn> CreateNetworkApplianceVlanAsync(string networkId, CreateNetworkApplianceVlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/appliance/vlans";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4811,6 +4336,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkApplianceVlanReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5957,7 +5484,8 @@ namespace MyNS
 		/// Provisions a client with a name and policy. Clients can be provisioned before they associate to the network.
 		/// ProvisionNetworkClients networks/{networkId}/clients/provision
 		/// </summary>
-		public async Task ProvisionNetworkClientsAsync(string networkId, ProvisionNetworkClientsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> ProvisionNetworkClientsAsync(string networkId, ProvisionNetworkClientsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/clients/provision";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5972,6 +5500,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6878,7 +6408,8 @@ namespace MyNS
 		/// Upload a floor plan
 		/// CreateNetworkFloorPlan networks/{networkId}/floorPlans
 		/// </summary>
-		public async Task CreateNetworkFloorPlanAsync(string networkId, CreateNetworkFloorPlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkFloorPlanAsync(string networkId, CreateNetworkFloorPlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/floorPlans";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6893,6 +6424,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7016,7 +6549,8 @@ namespace MyNS
 		/// Create a group policy
 		/// CreateNetworkGroupPolicy networks/{networkId}/groupPolicies
 		/// </summary>
-		public async Task CreateNetworkGroupPolicyAsync(string networkId, CreateNetworkGroupPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkGroupPolicyAsync(string networkId, CreateNetworkGroupPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/groupPolicies";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7031,6 +6565,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7214,7 +6750,8 @@ namespace MyNS
 		/// Authorize a user configured with Meraki Authentication for a network (currently supports 802.1X, splash guest, and client VPN users, and currently, organizations have a 50,000 user cap)
 		/// CreateNetworkMerakiAuthUser networks/{networkId}/merakiAuthUsers
 		/// </summary>
-		public async Task CreateNetworkMerakiAuthUserAsync(string networkId, CreateNetworkMerakiAuthUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkMerakiAuthUserReturn> CreateNetworkMerakiAuthUserAsync(string networkId, CreateNetworkMerakiAuthUserPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/merakiAuthUsers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7229,6 +6766,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkMerakiAuthUserReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7352,7 +6891,8 @@ namespace MyNS
 		/// Add an MQTT broker
 		/// CreateNetworkMqttBroker networks/{networkId}/mqttBrokers
 		/// </summary>
-		public async Task CreateNetworkMqttBrokerAsync(string networkId, CreateNetworkMqttBrokerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkMqttBrokerAsync(string networkId, CreateNetworkMqttBrokerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/mqttBrokers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7367,6 +6907,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7635,7 +7177,8 @@ namespace MyNS
 		/// ```
 		/// CreateNetworkPiiRequest networks/{networkId}/pii/requests
 		/// </summary>
-		public async Task CreateNetworkPiiRequestAsync(string networkId, CreateNetworkPiiRequestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkPiiRequestAsync(string networkId, CreateNetworkPiiRequestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/pii/requests";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7650,6 +7193,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8127,7 +7672,8 @@ namespace MyNS
 		/// Bypass activation lock attempt
 		/// CreateNetworkSmBypassActivationLockAttempt networks/{networkId}/sm/bypassActivationLockAttempts
 		/// </summary>
-		public async Task CreateNetworkSmBypassActivationLockAttemptAsync(string networkId, CreateNetworkSmBypassActivationLockAttemptPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSmBypassActivationLockAttemptAsync(string networkId, CreateNetworkSmBypassActivationLockAttemptPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/sm/bypassActivationLockAttempts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -8142,6 +7688,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8853,7 +8401,8 @@ namespace MyNS
 		/// Add a target group
 		/// CreateNetworkSmTargetGroup networks/{networkId}/sm/targetGroups
 		/// </summary>
-		public async Task CreateNetworkSmTargetGroupAsync(string networkId, CreateNetworkSmTargetGroupCreatenetworksmtargetgroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSmTargetGroupAsync(string networkId, CreateNetworkSmTargetGroupCreatenetworksmtargetgroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/sm/targetGroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -8868,6 +8417,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9337,7 +8888,8 @@ namespace MyNS
 		/// Create an access policy for a switch network. If you would like to enable Meraki Authentication, set radiusServers to empty array.
 		/// CreateNetworkSwitchAccessPolicy networks/{networkId}/switch/accessPolicies
 		/// </summary>
-		public async Task CreateNetworkSwitchAccessPolicyAsync(string networkId, CreateNetworkSwitchAccessPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkSwitchAccessPolicyReturn> CreateNetworkSwitchAccessPolicyAsync(string networkId, CreateNetworkSwitchAccessPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/accessPolicies";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9352,6 +8904,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkSwitchAccessPolicyReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9627,7 +9181,8 @@ namespace MyNS
 		/// Add a server to be trusted by Dynamic ARP Inspection on this network
 		/// CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServer networks/{networkId}/switch/dhcpServerPolicy/arpInspection/trustedServers
 		/// </summary>
-		public async Task CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerAsync(string networkId, CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerReturn> CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerAsync(string networkId, CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/dhcpServerPolicy/arpInspection/trustedServers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9642,6 +9197,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9826,7 +9383,8 @@ namespace MyNS
 		/// Create a link aggregation group
 		/// CreateNetworkSwitchLinkAggregation networks/{networkId}/switch/linkAggregations
 		/// </summary>
-		public async Task CreateNetworkSwitchLinkAggregationAsync(string networkId, CreateNetworkSwitchLinkAggregationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchLinkAggregationAsync(string networkId, CreateNetworkSwitchLinkAggregationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/linkAggregations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -9841,6 +9399,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9994,7 +9554,8 @@ namespace MyNS
 		/// Add a switch port schedule
 		/// CreateNetworkSwitchPortSchedule networks/{networkId}/switch/portSchedules
 		/// </summary>
-		public async Task CreateNetworkSwitchPortScheduleAsync(string networkId, CreateNetworkSwitchPortSchedulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchPortScheduleAsync(string networkId, CreateNetworkSwitchPortSchedulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/portSchedules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10009,6 +9570,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10104,7 +9667,8 @@ namespace MyNS
 		/// Add a quality of service rule
 		/// CreateNetworkSwitchQosRule networks/{networkId}/switch/qosRules
 		/// </summary>
-		public async Task CreateNetworkSwitchQosRuleAsync(string networkId, CreateNetworkSwitchQosRulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchQosRuleAsync(string networkId, CreateNetworkSwitchQosRulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/qosRules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10119,6 +9683,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10358,7 +9924,8 @@ namespace MyNS
 		/// Create a multicast rendezvous point
 		/// CreateNetworkSwitchRoutingMulticastRendezvousPoint networks/{networkId}/switch/routing/multicast/rendezvousPoints
 		/// </summary>
-		public async Task CreateNetworkSwitchRoutingMulticastRendezvousPointAsync(string networkId, CreateNetworkSwitchRoutingMulticastRendezvousPointPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchRoutingMulticastRendezvousPointAsync(string networkId, CreateNetworkSwitchRoutingMulticastRendezvousPointPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/routing/multicast/rendezvousPoints";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10373,6 +9940,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10612,7 +10181,8 @@ namespace MyNS
 		/// Create a stack
 		/// CreateNetworkSwitchStack networks/{networkId}/switch/stacks
 		/// </summary>
-		public async Task CreateNetworkSwitchStackAsync(string networkId, CreateNetworkSwitchStackPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchStackAsync(string networkId, CreateNetworkSwitchStackPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/stacks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10627,6 +10197,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10780,7 +10352,8 @@ namespace MyNS
 		/// Create a layer 3 interface for a switch stack
 		/// CreateNetworkSwitchStackRoutingInterface networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces
 		/// </summary>
-		public async Task CreateNetworkSwitchStackRoutingInterfaceAsync(string networkId, string switchStackId, CreateNetworkSwitchStackRoutingInterfacePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchStackRoutingInterfaceAsync(string networkId, string switchStackId, CreateNetworkSwitchStackRoutingInterfacePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/stacks/"+ (switchStackId==null? "" : System.Uri.EscapeDataString(switchStackId))+"/routing/interfaces";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10795,6 +10368,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10976,7 +10551,8 @@ namespace MyNS
 		/// Create a layer 3 static route for a switch stack
 		/// CreateNetworkSwitchStackRoutingStaticRoute networks/{networkId}/switch/stacks/{switchStackId}/routing/staticRoutes
 		/// </summary>
-		public async Task CreateNetworkSwitchStackRoutingStaticRouteAsync(string networkId, string switchStackId, CreateDeviceSwitchRoutingStaticRouteCreatedeviceswitchroutingstaticroute requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchStackRoutingStaticRouteAsync(string networkId, string switchStackId, CreateDeviceSwitchRoutingStaticRouteCreatedeviceswitchroutingstaticroute requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/stacks/"+ (switchStackId==null? "" : System.Uri.EscapeDataString(switchStackId))+"/routing/staticRoutes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -10991,6 +10567,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11491,7 +11069,8 @@ namespace MyNS
 		/// Add an HTTP server to a network
 		/// CreateNetworkWebhooksHttpServer networks/{networkId}/webhooks/httpServers
 		/// </summary>
-		public async Task CreateNetworkWebhooksHttpServerAsync(string networkId, CreateNetworkWebhooksHttpServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkWebhooksHttpServerReturn> CreateNetworkWebhooksHttpServerAsync(string networkId, CreateNetworkWebhooksHttpServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/webhooks/httpServers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11506,6 +11085,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkWebhooksHttpServerReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11629,7 +11210,8 @@ namespace MyNS
 		/// Create a webhook payload template for a network
 		/// CreateNetworkWebhooksPayloadTemplate networks/{networkId}/webhooks/payloadTemplates
 		/// </summary>
-		public async Task CreateNetworkWebhooksPayloadTemplateAsync(string networkId, CreateNetworkWebhooksPayloadTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkWebhooksPayloadTemplateReturn> CreateNetworkWebhooksPayloadTemplateAsync(string networkId, CreateNetworkWebhooksPayloadTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/webhooks/payloadTemplates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11644,6 +11226,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkWebhooksPayloadTemplateReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11739,7 +11323,8 @@ namespace MyNS
 		/// Send a test webhook for a network
 		/// CreateNetworkWebhooksWebhookTest networks/{networkId}/webhooks/webhookTests
 		/// </summary>
-		public async Task CreateNetworkWebhooksWebhookTestAsync(string networkId, CreateNetworkWebhooksWebhookTestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkWebhooksWebhookTestReturn> CreateNetworkWebhooksWebhookTestAsync(string networkId, CreateNetworkWebhooksWebhookTestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/webhooks/webhookTests";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11754,6 +11339,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkWebhooksWebhookTestReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -12602,7 +12189,8 @@ namespace MyNS
 		/// Creates new RF profile for this network
 		/// CreateNetworkWirelessRfProfile networks/{networkId}/wireless/rfProfiles
 		/// </summary>
-		public async Task CreateNetworkWirelessRfProfileAsync(string networkId, CreateNetworkWirelessRfProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateNetworkWirelessRfProfileReturn> CreateNetworkWirelessRfProfileAsync(string networkId, CreateNetworkWirelessRfProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/wireless/rfProfiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -12617,6 +12205,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateNetworkWirelessRfProfileReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13270,7 +12860,8 @@ namespace MyNS
 		/// Create an Identity PSK
 		/// CreateNetworkWirelessSsidIdentityPsk networks/{networkId}/wireless/ssids/{number}/identityPsks
 		/// </summary>
-		public async Task CreateNetworkWirelessSsidIdentityPskAsync(string networkId, string number, CreateNetworkWirelessSsidIdentityPskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkWirelessSsidIdentityPskAsync(string networkId, string number, CreateNetworkWirelessSsidIdentityPskPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/wireless/ssids/"+ (number==null? "" : System.Uri.EscapeDataString(number))+"/identityPsks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13285,6 +12876,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13678,7 +13271,8 @@ namespace MyNS
 		/// Create a new organization
 		/// CreateOrganization organizations
 		/// </summary>
-		public async Task CreateOrganizationAsync(CreateOrganizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateOrganizationReturn> CreateOrganizationAsync(CreateOrganizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13693,6 +13287,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrganizationReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -13817,7 +13413,8 @@ namespace MyNS
 		/// Create an action batch
 		/// CreateOrganizationActionBatch organizations/{organizationId}/actionBatches
 		/// </summary>
-		public async Task CreateOrganizationActionBatchAsync(string organizationId, CreateOrganizationActionBatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateOrganizationActionBatchReturn> CreateOrganizationActionBatchAsync(string organizationId, CreateOrganizationActionBatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/actionBatches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -13832,6 +13429,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrganizationActionBatchReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14096,7 +13695,8 @@ namespace MyNS
 		/// Creates a new adaptive policy group
 		/// CreateOrganizationAdaptivePolicyGroup organizations/{organizationId}/adaptivePolicy/groups
 		/// </summary>
-		public async Task CreateOrganizationAdaptivePolicyGroupAsync(string organizationId, CreateOrganizationAdaptivePolicyGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationAdaptivePolicyGroupAsync(string organizationId, CreateOrganizationAdaptivePolicyGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/adaptivePolicy/groups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14111,6 +13711,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14262,7 +13864,8 @@ namespace MyNS
 		/// Add an Adaptive Policy
 		/// CreateOrganizationAdaptivePolicyPolicy organizations/{organizationId}/adaptivePolicy/policies
 		/// </summary>
-		public async Task CreateOrganizationAdaptivePolicyPolicyAsync(string organizationId, CreateOrganizationAdaptivePolicyPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationAdaptivePolicyPolicyAsync(string organizationId, CreateOrganizationAdaptivePolicyPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/adaptivePolicy/policies";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14277,6 +13880,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14458,7 +14063,8 @@ namespace MyNS
 		/// Create a new dashboard administrator
 		/// CreateOrganizationAdmin organizations/{organizationId}/admins
 		/// </summary>
-		public async Task CreateOrganizationAdminAsync(string organizationId, CreateOrganizationAdminPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationAdminAsync(string organizationId, CreateOrganizationAdminPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/admins";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14473,6 +14079,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14568,7 +14176,8 @@ namespace MyNS
 		/// Create an organization-wide alert configuration
 		/// CreateOrganizationAlertsProfile organizations/{organizationId}/alerts/profiles
 		/// </summary>
-		public async Task CreateOrganizationAlertsProfileAsync(string organizationId, CreateOrganizationAlertsProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationAlertsProfileAsync(string organizationId, CreateOrganizationAlertsProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/alerts/profiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -14583,6 +14192,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15114,7 +14725,8 @@ namespace MyNS
 		/// Add a new branding policy to an organization
 		/// CreateOrganizationBrandingPolicy organizations/{organizationId}/brandingPolicies
 		/// </summary>
-		public async Task CreateOrganizationBrandingPolicyAsync(string organizationId, CreateOrganizationBrandingPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateOrganizationBrandingPolicyReturn> CreateOrganizationBrandingPolicyAsync(string organizationId, CreateOrganizationBrandingPolicyPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/brandingPolicies";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15129,6 +14741,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrganizationBrandingPolicyReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15310,7 +14924,8 @@ namespace MyNS
 		/// Create custom analytics artifact. Returns an artifact upload URL with expiry time. Upload the artifact file with a put request to the returned upload URL before its expiry.
 		/// CreateOrganizationCameraCustomAnalyticsArtifact organizations/{organizationId}/camera/customAnalytics/artifacts
 		/// </summary>
-		public async Task CreateOrganizationCameraCustomAnalyticsArtifactAsync(string organizationId, CreateOrganizationCameraCustomAnalyticsArtifactPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationCameraCustomAnalyticsArtifactAsync(string organizationId, CreateOrganizationCameraCustomAnalyticsArtifactPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/camera/customAnalytics/artifacts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15325,6 +14940,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15608,7 +15225,8 @@ namespace MyNS
 		/// Create a new organization by cloning the addressed organization
 		/// CloneOrganization organizations/{organizationId}/clone
 		/// </summary>
-		public async Task CloneOrganizationAsync(string organizationId, CloneOrganizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CloneOrganizationReturn> CloneOrganizationAsync(string organizationId, CloneOrganizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/clone";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15623,6 +15241,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloneOrganizationReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15663,7 +15283,8 @@ namespace MyNS
 		/// Create a new configuration template
 		/// CreateOrganizationConfigTemplate organizations/{organizationId}/configTemplates
 		/// </summary>
-		public async Task CreateOrganizationConfigTemplateAsync(string organizationId, CreateOrganizationConfigTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationConfigTemplateAsync(string organizationId, CreateOrganizationConfigTemplatePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/configTemplates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -15678,6 +15299,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16487,7 +16110,8 @@ namespace MyNS
 		/// Add a media server to be monitored for this organization. Only valid for organizations with Meraki Insight.
 		/// CreateOrganizationInsightMonitoredMediaServer organizations/{organizationId}/insight/monitoredMediaServers
 		/// </summary>
-		public async Task CreateOrganizationInsightMonitoredMediaServerAsync(string organizationId, CreateOrganizationInsightMonitoredMediaServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationInsightMonitoredMediaServerAsync(string organizationId, CreateOrganizationInsightMonitoredMediaServerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/insight/monitoredMediaServers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16502,6 +16126,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16752,7 +16378,8 @@ namespace MyNS
 		/// Commits the import operation to complete the onboarding of a device into Dashboard for monitoring.
 		/// CreateOrganizationInventoryOnboardingCloudMonitoringImport organizations/{organizationId}/inventory/onboarding/cloudMonitoring/imports
 		/// </summary>
-		public async Task CreateOrganizationInventoryOnboardingCloudMonitoringImportAsync(string organizationId, CreateOrganizationInventoryOnboardingCloudMonitoringImportPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateOrganizationInventoryOnboardingCloudMonitoringImportReturn[]> CreateOrganizationInventoryOnboardingCloudMonitoringImportAsync(string organizationId, CreateOrganizationInventoryOnboardingCloudMonitoringImportPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/inventory/onboarding/cloudMonitoring/imports";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16767,6 +16394,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrganizationInventoryOnboardingCloudMonitoringImportReturn[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -16808,7 +16437,8 @@ namespace MyNS
 		/// Initiates or updates an import session. An import ID will be generated and used when you are ready to commit the import.
 		/// CreateOrganizationInventoryOnboardingCloudMonitoringPrepare organizations/{organizationId}/inventory/onboarding/cloudMonitoring/prepare
 		/// </summary>
-		public async Task CreateOrganizationInventoryOnboardingCloudMonitoringPrepareAsync(string organizationId, CreateOrganizationInventoryOnboardingCloudMonitoringPreparePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturn[]> CreateOrganizationInventoryOnboardingCloudMonitoringPrepareAsync(string organizationId, CreateOrganizationInventoryOnboardingCloudMonitoringPreparePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/inventory/onboarding/cloudMonitoring/prepare";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16823,6 +16453,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturn[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17261,7 +16893,8 @@ namespace MyNS
 		/// Create a network
 		/// CreateOrganizationNetwork organizations/{organizationId}/networks
 		/// </summary>
-		public async Task CreateOrganizationNetworkAsync(string organizationId, CreateOrganizationNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateOrganizationNetworkReturn> CreateOrganizationNetworkAsync(string organizationId, CreateOrganizationNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/networks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17276,6 +16909,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrganizationNetworkReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17377,7 +17012,8 @@ namespace MyNS
 		/// Creates a new Policy Object.
 		/// CreateOrganizationPolicyObject organizations/{organizationId}/policyObjects
 		/// </summary>
-		public async Task CreateOrganizationPolicyObjectAsync(string organizationId, CreateOrganizationPolicyObjectPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationPolicyObjectAsync(string organizationId, CreateOrganizationPolicyObjectPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/policyObjects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17392,6 +17028,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17435,7 +17073,8 @@ namespace MyNS
 		/// Creates a new Policy Object Group.
 		/// CreateOrganizationPolicyObjectsGroup organizations/{organizationId}/policyObjects/groups
 		/// </summary>
-		public async Task CreateOrganizationPolicyObjectsGroupAsync(string organizationId, CreateOrganizationPolicyObjectsGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationPolicyObjectsGroupAsync(string organizationId, CreateOrganizationPolicyObjectsGroupPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/policyObjects/groups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17450,6 +17089,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17714,7 +17355,8 @@ namespace MyNS
 		/// Create a SAML IdP for your organization.
 		/// CreateOrganizationSamlIdp organizations/{organizationId}/saml/idps
 		/// </summary>
-		public async Task CreateOrganizationSamlIdpAsync(string organizationId, CreateOrganizationSamlIdpPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<CreateOrganizationSamlIdpReturn[]> CreateOrganizationSamlIdpAsync(string organizationId, CreateOrganizationSamlIdpPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/saml/idps";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17729,6 +17371,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateOrganizationSamlIdpReturn[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17852,7 +17496,8 @@ namespace MyNS
 		/// Create a SAML role
 		/// CreateOrganizationSamlRole organizations/{organizationId}/samlRoles
 		/// </summary>
-		public async Task CreateOrganizationSamlRoleAsync(string organizationId, CreateOrganizationSamlRolePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationSamlRoleAsync(string organizationId, CreateOrganizationSamlRolePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/samlRoles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17867,6 +17512,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19998,6 +19645,22 @@ namespace MyNS
 		public System.Nullable<System.Int32> VlanId { get; set; }
 	}
 	
+	public class CreateDeviceApplianceVmxAuthenticationTokenReturn
+	{
+		
+		/// <summary>
+		/// The expiration time for the token, in ISO 8601 format
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="expiresAt")]
+		public string ExpiresAt { get; set; }
+		
+		/// <summary>
+		/// The newly generated authentication token for the vMX instance
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="token")]
+		public string Token { get; set; }
+	}
+	
 	public class BlinkDeviceLedsPostBody
 	{
 		
@@ -20545,6 +20208,56 @@ namespace MyNS
 		public string Target { get; set; }
 	}
 	
+	public class CreateDeviceLiveToolsPingReturn
+	{
+		
+		/// <summary>
+		/// Id to check the status of your ping request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="pingId")]
+		public string PingId { get; set; }
+		
+		/// <summary>
+		/// Ping request parameters
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="request")]
+		public CreateDeviceLiveToolsPingReturnRequest Request { get; set; }
+		
+		/// <summary>
+		/// Status of the ping request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+		
+		/// <summary>
+		/// GET this url to check the status of your ping request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class CreateDeviceLiveToolsPingReturnRequest
+	{
+		
+		/// <summary>
+		/// Number of pings to send
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="count")]
+		public System.Nullable<System.Int32> Count { get; set; }
+		
+		/// <summary>
+		/// Device serial number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="serial")]
+		public string Serial { get; set; }
+		
+		/// <summary>
+		/// IP address or FQDN to ping
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
 	public class GetDeviceLiveToolsPingReturn
 	{
 		
@@ -20697,6 +20410,56 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="count")]
 		public System.Nullable<System.Int32> Count { get; set; }
+	}
+	
+	public class CreateDeviceLiveToolsPingDeviceReturn
+	{
+		
+		/// <summary>
+		/// Id to check the status of your ping request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="pingId")]
+		public string PingId { get; set; }
+		
+		/// <summary>
+		/// Ping request parameters
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="request")]
+		public CreateDeviceLiveToolsPingDeviceReturnRequest Request { get; set; }
+		
+		/// <summary>
+		/// Status of the ping request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+		
+		/// <summary>
+		/// GET this url to check the status of your ping request.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class CreateDeviceLiveToolsPingDeviceReturnRequest
+	{
+		
+		/// <summary>
+		/// Number of pings to send
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="count")]
+		public System.Nullable<System.Int32> Count { get; set; }
+		
+		/// <summary>
+		/// Device serial number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="serial")]
+		public string Serial { get; set; }
+		
+		/// <summary>
+		/// IP address or FQDN to ping
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
 	}
 	
 	public class GetDeviceLiveToolsPingDeviceReturn
@@ -22567,6 +22330,142 @@ namespace MyNS
 	}
 	
 	public class GetDeviceSwitchRoutingInterfacesReturnOspfV3
+	{
+		
+		/// <summary>
+		/// Area id
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="area")]
+		public string Area { get; set; }
+		
+		/// <summary>
+		/// OSPF Cost
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cost")]
+		public System.Nullable<System.Int32> Cost { get; set; }
+		
+		/// <summary>
+		/// Disable sending Hello packets on this interface's IPv6 area
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="isPassiveEnabled")]
+		public System.Nullable<System.Boolean> IsPassiveEnabled { get; set; }
+	}
+	
+	public class CreateDeviceSwitchRoutingInterfaceReturn
+	{
+		
+		/// <summary>
+		/// IPv4 default gateway
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="defaultGateway")]
+		public string DefaultGateway { get; set; }
+		
+		/// <summary>
+		/// The id
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="interfaceId")]
+		public string InterfaceId { get; set; }
+		
+		/// <summary>
+		/// IPv4 address
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="interfaceIp")]
+		public string InterfaceIp { get; set; }
+		
+		/// <summary>
+		/// IPv6 addressing
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ipv6")]
+		public CreateDeviceSwitchRoutingInterfaceReturnIpv6 Ipv6 { get; set; }
+		
+		/// <summary>
+		/// Multicast routing status
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="multicastRouting")]
+		public string MulticastRouting { get; set; }
+		
+		/// <summary>
+		/// The name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// IPv4 OSPF Settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ospfSettings")]
+		public CreateDeviceSwitchRoutingInterfaceReturnOspfSettings OspfSettings { get; set; }
+		
+		/// <summary>
+		/// IPv6 OSPF Settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ospfV3")]
+		public CreateDeviceSwitchRoutingInterfaceReturnOspfV3 OspfV3 { get; set; }
+		
+		/// <summary>
+		/// IPv4 subnet
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="subnet")]
+		public string Subnet { get; set; }
+		
+		/// <summary>
+		/// VLAN id
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="vlanId")]
+		public System.Nullable<System.Int32> VlanId { get; set; }
+	}
+	
+	public class CreateDeviceSwitchRoutingInterfaceReturnIpv6
+	{
+		
+		/// <summary>
+		/// IPv6 address
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="address")]
+		public string Address { get; set; }
+		
+		/// <summary>
+		/// Assignment mode
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="assignmentMode")]
+		public string AssignmentMode { get; set; }
+		
+		/// <summary>
+		/// IPv6 gateway
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="gateway")]
+		public string Gateway { get; set; }
+		
+		/// <summary>
+		/// IPv6 subnet
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="prefix")]
+		public string Prefix { get; set; }
+	}
+	
+	public class CreateDeviceSwitchRoutingInterfaceReturnOspfSettings
+	{
+		
+		/// <summary>
+		/// Area id
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="area")]
+		public string Area { get; set; }
+		
+		/// <summary>
+		/// OSPF Cost
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cost")]
+		public System.Nullable<System.Int32> Cost { get; set; }
+		
+		/// <summary>
+		/// Disable sending Hello packets on this interface's IPv4 area
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="isPassiveEnabled")]
+		public System.Nullable<System.Boolean> IsPassiveEnabled { get; set; }
+	}
+	
+	public class CreateDeviceSwitchRoutingInterfaceReturnOspfV3
 	{
 		
 		/// <summary>
@@ -26457,7 +26356,7 @@ namespace MyNS
 		/// Protocol of 'custom' type traffic filter. Must be one of: 'tcp', 'udp', 'icmp', 'icmp6' or 'any'
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol Protocol { get; set; }
+		public System.Nullable<GetNetworkApplianceTrafficShapingUplinkSelectionReturnVpnTrafficUplinkPreferencesTrafficFiltersValueProtocol> Protocol { get; set; }
 		
 		/// <summary>
 		/// Source of 'custom' type traffic filter
@@ -26504,6 +26403,26 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vlan")]
 		public System.Nullable<System.Int32> Vlan { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum GetNetworkApplianceTrafficShapingUplinkSelectionReturnVpnTrafficUplinkPreferencesTrafficFiltersValueProtocol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		any = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		icmp = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		icmp6 = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		tcp = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		udp = 4,
 	}
 	
 	public class GetNetworkApplianceTrafficShapingUplinkSelectionReturnVpnTrafficUplinkPreferencesTrafficFiltersValueSource
@@ -26832,7 +26751,7 @@ namespace MyNS
 		/// Protocol of this custom type traffic filter. Must be one of: 'tcp', 'udp', 'icmp', 'icmp6' or 'any'
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol Protocol { get; set; }
+		public GetNetworkApplianceTrafficShapingUplinkSelectionReturnVpnTrafficUplinkPreferencesTrafficFiltersValueProtocol Protocol { get; set; }
 		
 		/// <summary>
 		/// Source of this custom type traffic filter
@@ -27182,7 +27101,7 @@ namespace MyNS
 		/// Protocol of 'custom' type traffic filter. Must be one of: 'tcp', 'udp', 'icmp', 'icmp6' or 'any'
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol Protocol { get; set; }
+		public GetNetworkApplianceTrafficShapingUplinkSelectionReturnVpnTrafficUplinkPreferencesTrafficFiltersValueProtocol Protocol { get; set; }
 		
 		/// <summary>
 		/// Source of 'custom' type traffic filter
@@ -27811,6 +27730,147 @@ namespace MyNS
 	}
 	
 	public class CreateNetworkApplianceVlanPostBodyMandatoryDhcp
+	{
+		
+		/// <summary>
+		/// Enable Mandatory DHCP on VLAN.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public System.Nullable<System.Boolean> Enabled { get; set; }
+	}
+	
+	public class CreateNetworkApplianceVlanReturn
+	{
+		
+		/// <summary>
+		/// The local IP of the appliance on the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="applianceIp")]
+		public string ApplianceIp { get; set; }
+		
+		/// <summary>
+		/// CIDR of the pool of subnets. Applicable only for template network. Each network bound to the template will automatically pick a subnet from this pool to build its own VLAN.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cidr")]
+		public string Cidr { get; set; }
+		
+		/// <summary>
+		/// The id of the desired group policy to apply to the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="groupPolicyId")]
+		public string GroupPolicyId { get; set; }
+		
+		/// <summary>
+		/// The VLAN ID of the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// The interface ID of the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="interfaceId")]
+		public string InterfaceId { get; set; }
+		
+		/// <summary>
+		/// IPv6 configuration on the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ipv6")]
+		public CreateNetworkApplianceVlanReturnIpv6 Ipv6 { get; set; }
+		
+		/// <summary>
+		/// Mandatory DHCP will enforce that clients connecting to this VLAN must use the IP address assigned by the DHCP server. Clients who use a static IP address won't be able to associate. Only available on firmware versions 17.0 and above
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="mandatoryDhcp")]
+		public CreateNetworkApplianceVlanReturnMandatoryDhcp MandatoryDhcp { get; set; }
+		
+		/// <summary>
+		/// Mask used for the subnet of all bound to the template networks. Applicable only for template network.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="mask")]
+		public System.Nullable<System.Int32> Mask { get; set; }
+		
+		/// <summary>
+		/// The name of the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The subnet of the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="subnet")]
+		public string Subnet { get; set; }
+		
+		/// <summary>
+		/// Type of subnetting of the VLAN. Applicable only for template network.
+		/// </summary>
+		[System.ComponentModel.DefaultValue(GetNetworkApplianceVlansReturnTemplateVlanType.same)]
+		[System.Runtime.Serialization.DataMember(Name="templateVlanType")]
+		public GetNetworkApplianceVlansReturnTemplateVlanType TemplateVlanType { get; set; } = GetNetworkApplianceVlansReturnTemplateVlanType.same;
+	}
+	
+	public class CreateNetworkApplianceVlanReturnIpv6
+	{
+		
+		/// <summary>
+		/// Enable IPv6 on VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public System.Nullable<System.Boolean> Enabled { get; set; }
+		
+		/// <summary>
+		/// Prefix assignments on the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="prefixAssignments")]
+		public CreateNetworkApplianceVlanReturnIpv6PrefixAssignments[] CreateNetworkApplianceVlanReturnIpv6PrefixAssignments { get; set; }
+	}
+	
+	public class CreateNetworkApplianceVlanReturnIpv6PrefixAssignments
+	{
+		
+		/// <summary>
+		/// Auto assign a /64 prefix from the origin to the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="autonomous")]
+		public System.Nullable<System.Boolean> Autonomous { get; set; }
+		
+		/// <summary>
+		/// The origin of the prefix
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="origin")]
+		public CreateNetworkApplianceVlanReturnIpv6PrefixAssignmentsOrigin Origin { get; set; }
+		
+		/// <summary>
+		/// Manual configuration of the IPv6 Appliance IP
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="staticApplianceIp6")]
+		public string StaticApplianceIp6 { get; set; }
+		
+		/// <summary>
+		/// Manual configuration of a /64 prefix on the VLAN
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="staticPrefix")]
+		public string StaticPrefix { get; set; }
+	}
+	
+	public class CreateNetworkApplianceVlanReturnIpv6PrefixAssignmentsOrigin
+	{
+		
+		/// <summary>
+		/// Interfaces associated with the prefix
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="interfaces")]
+		public string[] Interfaces { get; set; }
+		
+		/// <summary>
+		/// Type of the origin
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public CreateNetworkAppliancePrefixesDelegatedStaticPostBodyOriginType Type { get; set; }
+	}
+	
+	public class CreateNetworkApplianceVlanReturnMandatoryDhcp
 	{
 		
 		/// <summary>
@@ -39589,6 +39649,86 @@ namespace MyNS
 		public System.Nullable<System.Int32> SsidNumber { get; set; }
 	}
 	
+	public class CreateNetworkMerakiAuthUserReturn
+	{
+		
+		/// <summary>
+		/// Authorization type for user.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="accountType")]
+		public string AccountType { get; set; }
+		
+		/// <summary>
+		/// User authorization info
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="authorizations")]
+		public CreateNetworkMerakiAuthUserReturnAuthorizations[] CreateNetworkMerakiAuthUserReturnAuthorizations { get; set; }
+		
+		/// <summary>
+		/// Creation time of the user
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="createdAt")]
+		public System.Nullable<System.DateTimeOffset> CreatedAt { get; set; }
+		
+		/// <summary>
+		/// Email address of the user
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="email")]
+		public string Email { get; set; }
+		
+		/// <summary>
+		/// Meraki auth user id
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Whether or not the user is a Dashboard administrator
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="isAdmin")]
+		public System.Nullable<System.Boolean> IsAdmin { get; set; }
+		
+		/// <summary>
+		/// Name of the user
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class CreateNetworkMerakiAuthUserReturnAuthorizations
+	{
+		
+		/// <summary>
+		/// User is authorized by the account email address
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="authorizedByEmail")]
+		public string AuthorizedByEmail { get; set; }
+		
+		/// <summary>
+		/// User is authorized by the account name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="authorizedByName")]
+		public string AuthorizedByName { get; set; }
+		
+		/// <summary>
+		/// Authorized zone of the user
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="authorizedZone")]
+		public string AuthorizedZone { get; set; }
+		
+		/// <summary>
+		/// Authorization expiration time
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="expiresAt")]
+		public System.Nullable<System.DateTimeOffset> ExpiresAt { get; set; }
+		
+		/// <summary>
+		/// SSID number
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ssidNumber")]
+		public System.Nullable<System.Int32> SsidNumber { get; set; }
+	}
+	
 	public class GetNetworkMerakiAuthUserReturn
 	{
 		
@@ -44400,7 +44540,7 @@ namespace MyNS
 		/// 'allow' or 'deny' traffic specified by this rule
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
+		public System.Nullable<GetNetworkSwitchAccessControlListsReturnRulesPolicy> Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol
@@ -44439,6 +44579,17 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		ipv6 = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum GetNetworkSwitchAccessControlListsReturnRulesPolicy
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		allow = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		deny = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -44502,7 +44653,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
+		public GetNetworkSwitchAccessControlListsReturnRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', or 'any').
@@ -44574,7 +44725,7 @@ namespace MyNS
 		/// 'allow' or 'deny' traffic specified by this rule
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
+		public GetNetworkSwitchAccessControlListsReturnRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol
@@ -45094,6 +45245,229 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secret")]
 		public string Secret { get; set; }
+	}
+	
+	public class CreateNetworkSwitchAccessPolicyReturn
+	{
+		
+		/// <summary>
+		/// Access Type of the policy. Automatically 'Hybrid authentication' when hostMode is 'Multi-Domain'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="accessPolicyType")]
+		public System.Nullable<CreateNetworkSwitchAccessPolicyReturnAccessPolicyType> AccessPolicyType { get; set; }
+		
+		/// <summary>
+		/// 802.1x Settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="dot1x")]
+		public CreateNetworkSwitchAccessPolicyReturnDot1x Dot1x { get; set; }
+		
+		/// <summary>
+		/// If enabled, Meraki devices will periodically send access-request messages to these RADIUS servers
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="guestPortBouncing")]
+		public System.Nullable<System.Boolean> GuestPortBouncing { get; set; }
+		
+		/// <summary>
+		/// ID for the guest VLAN allow unauthorized devices access to limited network resources
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="guestVlanId")]
+		public System.Nullable<System.Int32> GuestVlanId { get; set; }
+		
+		/// <summary>
+		/// Choose the Host Mode for the access policy.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="hostMode")]
+		public System.Nullable<CreateNetworkSwitchAccessPolicyReturnHostMode> HostMode { get; set; }
+		
+		/// <summary>
+		/// Enabling this option will make switches execute 802.1X and MAC-bypass authentication simultaneously so that clients authenticate faster. Only required when accessPolicyType is 'Hybrid Authentication.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="increaseAccessSpeed")]
+		public System.Nullable<System.Boolean> IncreaseAccessSpeed { get; set; }
+		
+		/// <summary>
+		/// Name of the access policy
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Object for RADIUS Settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="radius")]
+		public CreateNetworkSwitchAccessPolicyReturnRadius Radius { get; set; }
+		
+		/// <summary>
+		/// Enable to send start, interim-update and stop messages to a configured RADIUS accounting server for tracking connected clients
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="radiusAccountingEnabled")]
+		public System.Nullable<System.Boolean> RadiusAccountingEnabled { get; set; }
+		
+		/// <summary>
+		/// List of RADIUS accounting servers to require connecting devices to authenticate against before granting network access
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="radiusAccountingServers")]
+		public CreateNetworkSwitchAccessPolicyReturnRadiusAccountingServers[] CreateNetworkSwitchAccessPolicyReturnRadiusAccountingServers { get; set; }
+		
+		/// <summary>
+		/// Change of authentication for RADIUS re-authentication and disconnection
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="radiusCoaSupportEnabled")]
+		public System.Nullable<System.Boolean> RadiusCoaSupportEnabled { get; set; }
+		
+		/// <summary>
+		/// Acceptable values are `""` for None, or `"11"` for Group Policies ACL
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="radiusGroupAttribute")]
+		public string RadiusGroupAttribute { get; set; }
+		
+		/// <summary>
+		/// List of RADIUS servers to require connecting devices to authenticate against before granting network access
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="radiusServers")]
+		public CreateNetworkSwitchAccessPolicyReturnRadiusServers[] CreateNetworkSwitchAccessPolicyReturnRadiusServers { get; set; }
+		
+		/// <summary>
+		/// If enabled, Meraki devices will periodically send access-request messages to these RADIUS servers
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="radiusTestingEnabled")]
+		public System.Nullable<System.Boolean> RadiusTestingEnabled { get; set; }
+		
+		/// <summary>
+		/// Enable to restrict access for clients to a response_objectific set of IP addresses or hostnames prior to authentication
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="urlRedirectWalledGardenEnabled")]
+		public System.Nullable<System.Boolean> UrlRedirectWalledGardenEnabled { get; set; }
+		
+		/// <summary>
+		/// IP address ranges, in CIDR notation, to restrict access for clients to a specific set of IP addresses or hostnames prior to authentication
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="urlRedirectWalledGardenRanges")]
+		public string[] UrlRedirectWalledGardenRanges { get; set; }
+		
+		/// <summary>
+		/// CDP/LLDP capable voice clients will be able to use this VLAN. Automatically true when hostMode is 'Multi-Domain'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="voiceVlanClients")]
+		public System.Nullable<System.Boolean> VoiceVlanClients { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkSwitchAccessPolicyReturnAccessPolicyType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="802.1x")]
+		_802_1x = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="Hybrid authentication")]
+		Hybrid_authentication = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="MAC authentication bypass")]
+		MAC_authentication_bypass = 2,
+	}
+	
+	public class CreateNetworkSwitchAccessPolicyReturnDot1x
+	{
+		
+		/// <summary>
+		/// Supports either 'both' or 'inbound'. Set to 'inbound' to allow unauthorized egress on the switchport. Set to 'both' to control both traffic directions with authorization. Defaults to 'both'
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="controlDirection")]
+		public GetNetworkSwitchAccessPoliciesReturnDot1xControlDirection ControlDirection { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkSwitchAccessPolicyReturnHostMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="Multi-Auth")]
+		MultiMinusAuth = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="Multi-Domain")]
+		MultiMinusDomain = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="Multi-Host")]
+		MultiMinusHost = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="Single-Host")]
+		SingleMinusHost = 3,
+	}
+	
+	public class CreateNetworkSwitchAccessPolicyReturnRadius
+	{
+		
+		/// <summary>
+		/// Critical auth settings for when authentication is rejected by the RADIUS server
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="criticalAuth")]
+		public CreateNetworkSwitchAccessPolicyReturnRadiusCriticalAuth CriticalAuth { get; set; }
+		
+		/// <summary>
+		/// VLAN that clients will be placed on when RADIUS authentication fails. Will be null if hostMode is Multi-Auth
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="failedAuthVlanId")]
+		public System.Nullable<System.Int32> FailedAuthVlanId { get; set; }
+		
+		/// <summary>
+		/// Re-authentication period in seconds. Will be null if hostMode is Multi-Auth
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reAuthenticationInterval")]
+		public System.Nullable<System.Int32> ReAuthenticationInterval { get; set; }
+	}
+	
+	public class CreateNetworkSwitchAccessPolicyReturnRadiusCriticalAuth
+	{
+		
+		/// <summary>
+		/// VLAN that clients who use data will be placed on when RADIUS authentication fails. Will be null if hostMode is Multi-Auth
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="dataVlanId")]
+		public System.Nullable<System.Int32> DataVlanId { get; set; }
+		
+		/// <summary>
+		/// Enable to suspend port bounce when RADIUS servers are unreachable
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="suspendPortBounce")]
+		public System.Nullable<System.Boolean> SuspendPortBounce { get; set; }
+		
+		/// <summary>
+		/// VLAN that clients who use voice will be placed on when RADIUS authentication fails. Will be null if hostMode is Multi-Auth
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="voiceVlanId")]
+		public System.Nullable<System.Int32> VoiceVlanId { get; set; }
+	}
+	
+	public class CreateNetworkSwitchAccessPolicyReturnRadiusAccountingServers
+	{
+		
+		/// <summary>
+		/// Public IP address of the RADIUS accounting server
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="host")]
+		public string Host { get; set; }
+		
+		/// <summary>
+		/// UDP port that the RADIUS Accounting server listens on for access requests
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="port")]
+		public System.Nullable<System.Int32> Port { get; set; }
+	}
+	
+	public class CreateNetworkSwitchAccessPolicyReturnRadiusServers
+	{
+		
+		/// <summary>
+		/// Public IP address of the RADIUS server
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="host")]
+		public string Host { get; set; }
+		
+		/// <summary>
+		/// UDP port that the RADIUS server listens on for access requests
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="port")]
+		public System.Nullable<System.Int32> Port { get; set; }
 	}
 	
 	public class GetNetworkSwitchAccessPolicyReturn
@@ -46518,6 +46892,44 @@ namespace MyNS
 		
 		/// <summary>
 		/// The IPv4 address of the trusted server being added
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="address")]
+		public string Address { get; set; }
+	}
+	
+	public class CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerReturn
+	{
+		
+		/// <summary>
+		/// IPv4 attributes of the trusted server.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ipv4")]
+		public CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerReturnIpv4 Ipv4 { get; set; }
+		
+		/// <summary>
+		/// Mac address of the trusted server.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="mac")]
+		public string Mac { get; set; }
+		
+		/// <summary>
+		/// ID of the trusted server.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="trustedServerId")]
+		public string TrustedServerId { get; set; }
+		
+		/// <summary>
+		/// Vlan ID of the trusted server.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="vlan")]
+		public System.Nullable<System.Int32> Vlan { get; set; }
+	}
+	
+	public class CreateNetworkSwitchDhcpServerPolicyArpInspectionTrustedServerReturnIpv4
+	{
+		
+		/// <summary>
+		/// IPv4 address of the trusted server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="address")]
 		public string Address { get; set; }
@@ -48756,6 +49168,56 @@ namespace MyNS
 		public string PayloadTemplateId { get; set; }
 	}
 	
+	public class CreateNetworkWebhooksHttpServerReturn
+	{
+		
+		/// <summary>
+		/// A Base64 encoded ID.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// A name for easy reference to the HTTP server
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// A Meraki network ID.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="networkId")]
+		public string NetworkId { get; set; }
+		
+		/// <summary>
+		/// The payload template to use when posting data to the HTTP server.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="payloadTemplate")]
+		public CreateNetworkWebhooksHttpServerReturnPayloadTemplate PayloadTemplate { get; set; }
+		
+		/// <summary>
+		/// The URL of the HTTP server.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class CreateNetworkWebhooksHttpServerReturnPayloadTemplate
+	{
+		
+		/// <summary>
+		/// The name of the payload template.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The ID of the payload template.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="payloadTemplateId")]
+		public string PayloadTemplateId { get; set; }
+	}
+	
 	public class GetNetworkWebhooksHttpServerReturn
 	{
 		
@@ -48990,6 +49452,56 @@ namespace MyNS
 		public string Template { get; set; }
 	}
 	
+	public class CreateNetworkWebhooksPayloadTemplateReturn
+	{
+		
+		/// <summary>
+		/// The body of the payload template, in liquid template
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="body")]
+		public string Body { get; set; }
+		
+		/// <summary>
+		/// The payload template headers, will be rendered as a key-value pair in the webhook.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="headers")]
+		public CreateNetworkWebhooksPayloadTemplateReturnHeaders[] CreateNetworkWebhooksPayloadTemplateReturnHeaders { get; set; }
+		
+		/// <summary>
+		/// The name of the payload template
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Webhook payload template Id
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="payloadTemplateId")]
+		public string PayloadTemplateId { get; set; }
+		
+		/// <summary>
+		/// The type of the payload template
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class CreateNetworkWebhooksPayloadTemplateReturnHeaders
+	{
+		
+		/// <summary>
+		/// The name of the header attribute
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The value returned in the header attribute, in liquid template
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="template")]
+		public string Template { get; set; }
+	}
+	
 	public class GetNetworkWebhooksPayloadTemplateReturn
 	{
 		
@@ -49178,7 +49690,7 @@ namespace MyNS
 		public string Url { get; set; }
 	}
 	
-	public class GetNetworkWebhooksWebhookTestReturn
+	public class CreateNetworkWebhooksWebhookTestReturn
 	{
 		
 		/// <summary>
@@ -49191,7 +49703,7 @@ namespace MyNS
 		/// Current status of the webhook delivery
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public System.Nullable<GetNetworkWebhooksWebhookTestReturnStatus> Status { get; set; }
+		public System.Nullable<CreateNetworkWebhooksWebhookTestReturnStatus> Status { get; set; }
 		
 		/// <summary>
 		/// URL where the webhook was delivered
@@ -49201,7 +49713,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum GetNetworkWebhooksWebhookTestReturnStatus
+	public enum CreateNetworkWebhooksWebhookTestReturnStatus
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -49218,6 +49730,28 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		retrying = 4,
+	}
+	
+	public class GetNetworkWebhooksWebhookTestReturn
+	{
+		
+		/// <summary>
+		/// Webhook delivery identifier
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Current status of the webhook delivery
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CreateNetworkWebhooksWebhookTestReturnStatus Status { get; set; }
+		
+		/// <summary>
+		/// URL where the webhook was delivered
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
 	}
 	
 	public class UpdateNetworkWirelessAlternateManagementInterfacePutBody
@@ -50806,6 +51340,906 @@ namespace MyNS
 	}
 	
 	public class CreateNetworkWirelessRfProfilePostBodyTwoFourGhzSettings
+	{
+		
+		/// <summary>
+		/// Determines whether ax radio on 2.4Ghz band is on or off. Can be either true or false. If false, we highly recommend disabling band steering. Defaults to true.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="axEnabled")]
+		public System.Nullable<System.Boolean> AxEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets max power (dBm) of 2.4Ghz band. Can be integer between 2 and 30. Defaults to 30.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="maxPower")]
+		public System.Nullable<System.Int32> MaxPower { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of 2.4Ghz band. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'. Defaults to 11.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Single> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Sets min power (dBm) of 2.4Ghz band. Can be integer between 2 and 30. Defaults to 5.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minPower")]
+		public System.Nullable<System.Int32> MinPower { get; set; }
+		
+		/// <summary>
+		/// The RX-SOP level controls the sensitivity of the radio. It is strongly recommended to use RX-SOP only after consulting a wireless expert. RX-SOP can be configured in the range of -65 to -95 (dBm). A value of null will reset this to the default.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="rxsop")]
+		public System.Nullable<System.Int32> Rxsop { get; set; }
+		
+		/// <summary>
+		/// Sets valid auto channels for 2.4Ghz band. Can be one of '1', '6' or '11'. Defaults to [1, 6, 11].
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="validAutoChannels")]
+		public int[] ValidAutoChannels { get; set; }
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturn
+	{
+		
+		/// <summary>
+		/// Settings that will be enabled if selectionType is set to 'ap'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="apBandSettings")]
+		public CreateNetworkWirelessRfProfileReturnApBandSettings ApBandSettings { get; set; }
+		
+		/// <summary>
+		/// Band selection can be set to either 'ssid' or 'ap'. This param is required on creation.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSelectionType")]
+		public string BandSelectionType { get; set; }
+		
+		/// <summary>
+		/// Steers client to best available access point. Can be either true or false. Defaults to true.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="clientBalancingEnabled")]
+		public System.Nullable<System.Boolean> ClientBalancingEnabled { get; set; }
+		
+		/// <summary>
+		/// Settings related to 5Ghz band
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="fiveGhzSettings")]
+		public CreateNetworkWirelessRfProfileReturnFiveGhzSettings FiveGhzSettings { get; set; }
+		
+		/// <summary>
+		/// The name of the new profile. Must be unique.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Minimum bitrate can be set to either 'band' or 'ssid'. Defaults to band.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrateType")]
+		public string MinBitrateType { get; set; }
+		
+		/// <summary>
+		/// The name of the new profile. Must be unique. This param is required on creation.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The network ID of the RF Profile
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="networkId")]
+		public string NetworkId { get; set; }
+		
+		/// <summary>
+		/// Per-SSID radio settings by number.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="perSsidSettings")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings PerSsidSettings { get; set; }
+		
+		/// <summary>
+		/// Settings related to radio transmission.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="transmission")]
+		public CreateNetworkWirelessRfProfileReturnTransmission Transmission { get; set; }
+		
+		/// <summary>
+		/// Settings related to 2.4Ghz band
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="twoFourGhzSettings")]
+		public CreateNetworkWirelessRfProfileReturnTwoFourGhzSettings TwoFourGhzSettings { get; set; }
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnApBandSettings
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'. Defaults to dual.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public string BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band. Can be either true or false. Defaults to true.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnFiveGhzSettings
+	{
+		
+		/// <summary>
+		/// Sets channel width (MHz) for 5Ghz band. Can be one of 'auto', '20', '40' or '80'. Defaults to auto.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="channelWidth")]
+		public string ChannelWidth { get; set; }
+		
+		/// <summary>
+		/// Sets max power (dBm) of 5Ghz band. Can be integer between 2 and 30. Defaults to 30.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="maxPower")]
+		public System.Nullable<System.Int32> MaxPower { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of 5Ghz band. Can be one of '6', '9', '12', '18', '24', '36', '48' or '54'. Defaults to 12.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Sets min power (dBm) of 5Ghz band. Can be integer between 2 and 30. Defaults to 8.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minPower")]
+		public System.Nullable<System.Int32> MinPower { get; set; }
+		
+		/// <summary>
+		/// The RX-SOP level controls the sensitivity of the radio. It is strongly recommended to use RX-SOP only after consulting a wireless expert. RX-SOP can be configured in the range of -65 to -95 (dBm). A value of null will reset this to the default.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="rxsop")]
+		public System.Nullable<System.Int32> Rxsop { get; set; }
+		
+		/// <summary>
+		/// Sets valid auto channels for 5Ghz band. Can be one of '36', '40', '44', '48', '52', '56', '60', '64', '100', '104', '108', '112', '116', '120', '124', '128', '132', '136', '140', '144', '149', '153', '157', '161' or '165'.Defaults to [36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 149, 153, 157, 161, 165].
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="validAutoChannels")]
+		public int[] ValidAutoChannels { get; set; }
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings
+	{
+		
+		/// <summary>
+		/// Settings for SSID 0
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="0")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_0 _0 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 1
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="1")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_1 _1 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 2
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="2")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_2 _2 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 3
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="3")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_3 _3 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 4
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="4")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_4 _4 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 5
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="5")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_5 _5 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 6
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="6")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_6 _6 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 7
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="7")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_7 _7 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 8
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="8")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_8 _8 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 9
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="9")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_9 _9 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 10
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="10")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_10 _10 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 11
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="11")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_11 _11 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 12
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="12")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_12 _12 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 13
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="13")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_13 _13 { get; set; }
+		
+		/// <summary>
+		/// Settings for SSID 14
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="14")]
+		public CreateNetworkWirelessRfProfileReturnPerSsidSettings_14 _14 { get; set; }
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_0
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_0BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_0BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_1
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_1BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_1BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_2
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_2BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_2BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_3
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_3BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_3BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_4
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_4BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_4BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_5
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_5BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_5BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_6
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_6BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_6BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_7
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_7BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_7BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_8
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_8BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_8BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_9
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_9BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_9BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_10
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_10BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_10BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_11
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_11BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_11BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_12
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_12BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_12BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_13
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_13BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_13BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnPerSsidSettings_14
+	{
+		
+		/// <summary>
+		/// Choice between 'dual', '2.4ghz' or '5ghz'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandOperationMode")]
+		public System.Nullable<CreateNetworkWirelessRfProfileReturnPerSsidSettings_14BandOperationMode> BandOperationMode { get; set; }
+		
+		/// <summary>
+		/// Steers client to most open band between 2.4 GHz and 5 GHz. Can be either true or false.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="bandSteeringEnabled")]
+		public System.Nullable<System.Boolean> BandSteeringEnabled { get; set; }
+		
+		/// <summary>
+		/// Sets min bitrate (Mbps) of this SSID. Can be one of '1', '2', '5.5', '6', '9', '11', '12', '18', '24', '36', '48' or '54'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minBitrate")]
+		public System.Nullable<System.Int32> MinBitrate { get; set; }
+		
+		/// <summary>
+		/// Name of SSID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateNetworkWirelessRfProfileReturnPerSsidSettings_14BandOperationMode
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2.4ghz")]
+		_2_4ghz = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="5ghz")]
+		_5ghz = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dual = 2,
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnTransmission
+	{
+		
+		/// <summary>
+		/// Toggle for radio transmission. When false, radios will not transmit at all.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public System.Nullable<System.Boolean> Enabled { get; set; }
+	}
+	
+	public class CreateNetworkWirelessRfProfileReturnTwoFourGhzSettings
 	{
 		
 		/// <summary>
@@ -54039,7 +55473,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
+		public GetNetworkSwitchAccessControlListsReturnRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
@@ -54047,7 +55481,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol Protocol { get; set; }
+		public GetNetworkApplianceTrafficShapingUplinkSelectionReturnVpnTrafficUplinkPreferencesTrafficFiltersValueProtocol Protocol { get; set; }
 	}
 	
 	public class UpdateNetworkWirelessSsidFirewallL7FirewallRulesPutBody
@@ -56045,6 +57479,132 @@ namespace MyNS
 		public string Value { get; set; }
 	}
 	
+	public class CreateOrganizationReturn
+	{
+		
+		/// <summary>
+		/// API related settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="api")]
+		public CreateOrganizationReturnApi Api { get; set; }
+		
+		/// <summary>
+		/// Data for this organization
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cloud")]
+		public CreateOrganizationReturnCloud Cloud { get; set; }
+		
+		/// <summary>
+		/// Organization ID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Licensing related settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="licensing")]
+		public CreateOrganizationReturnLicensing Licensing { get; set; }
+		
+		/// <summary>
+		/// Information about the organization's management system
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="management")]
+		public CreateOrganizationReturnManagement Management { get; set; }
+		
+		/// <summary>
+		/// Organization name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Organization URL
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class CreateOrganizationReturnApi
+	{
+		
+		/// <summary>
+		/// Enable API access
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public System.Nullable<System.Boolean> Enabled { get; set; }
+	}
+	
+	public class CreateOrganizationReturnCloud
+	{
+		
+		/// <summary>
+		/// Region info
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="region")]
+		public CreateOrganizationReturnCloudRegion Region { get; set; }
+	}
+	
+	public class CreateOrganizationReturnCloudRegion
+	{
+		
+		/// <summary>
+		/// Name of region
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class CreateOrganizationReturnLicensing
+	{
+		
+		/// <summary>
+		/// Organization licensing model. Can be 'co-term', 'per-device', or 'subscription'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="model")]
+		public System.Nullable<CreateOrganizationReturnLicensingModel> Model { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationReturnLicensingModel
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="co-term")]
+		coMinusterm = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="per-device")]
+		perMinusdevice = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		subscription = 2,
+	}
+	
+	public class CreateOrganizationReturnManagement
+	{
+		
+		/// <summary>
+		/// Details related to organization management, possibly empty
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public CreateOrganizationReturnManagementDetails[] CreateOrganizationReturnManagementDetails { get; set; }
+	}
+	
+	public class CreateOrganizationReturnManagementDetails
+	{
+		
+		/// <summary>
+		/// Name of management data
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Value of management data
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
 	public class GetOrganizationReturn
 	{
 		
@@ -56418,6 +57978,114 @@ namespace MyNS
 		public string Resource { get; set; }
 	}
 	
+	public class CreateOrganizationActionBatchReturn
+	{
+		
+		/// <summary>
+		/// A set of changes made as part of this action (<a href='https://developer.cisco.com/meraki/api/#/rest/guides/action-batches/'>more details</a>)
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="actions")]
+		public CreateOrganizationActionBatchReturnActions[] CreateOrganizationActionBatchReturnActions { get; set; }
+		
+		/// <summary>
+		/// Flag describing whether the action should be previewed before executing or not
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="confirmed")]
+		public System.Nullable<System.Boolean> Confirmed { get; set; }
+		
+		/// <summary>
+		/// ID of the action batch. Can be used to check the status of the action batch at /organizations/{organizationId}/actionBatches/{actionBatchId}
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// ID of the organization this action batch belongs to
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="organizationId")]
+		public string OrganizationId { get; set; }
+		
+		/// <summary>
+		/// Status of action batch
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public CreateOrganizationActionBatchReturnStatus Status { get; set; }
+		
+		/// <summary>
+		/// Flag describing whether actions should run synchronously or asynchronously
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="synchronous")]
+		public System.Nullable<System.Boolean> Synchronous { get; set; }
+	}
+	
+	public class CreateOrganizationActionBatchReturnActions
+	{
+		
+		/// <summary>
+		/// The operation to be used by this action
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="operation")]
+		public string Operation { get; set; }
+		
+		/// <summary>
+		/// Unique identifier for the resource to be acted on
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="resource")]
+		public string Resource { get; set; }
+	}
+	
+	public class CreateOrganizationActionBatchReturnStatus
+	{
+		
+		/// <summary>
+		/// Flag describing whether all actions in the action batch have completed
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="completed")]
+		public System.Nullable<System.Boolean> Completed { get; set; }
+		
+		/// <summary>
+		/// Resources created as a result of this action batch
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="createdResources")]
+		public CreateOrganizationActionBatchReturnStatusCreatedResources[] CreateOrganizationActionBatchReturnStatusCreatedResources { get; set; }
+		
+		/// <summary>
+		/// List of errors encountered when running actions in the action batch
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="errors")]
+		public string[] Errors { get; set; }
+		
+		/// <summary>
+		/// Flag describing whether any actions in the action batch failed
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="failed")]
+		public System.Nullable<System.Boolean> Failed { get; set; }
+	}
+	
+	public class CreateOrganizationActionBatchReturnStatusCreatedResources
+	{
+		
+		/// <summary>
+		/// ID of the created resource
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// URI, not including base, of the created resource
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="uri")]
+		public string Uri { get; set; }
+	}
+	
 	public class GetOrganizationActionBatchReturn
 	{
 		
@@ -56592,7 +58260,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
+		public GetNetworkSwitchAccessControlListsReturnRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', 'icmp' or 'any').
@@ -56669,7 +58337,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
+		public GetNetworkSwitchAccessControlListsReturnRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', 'icmp' or 'any').
@@ -58233,7 +59901,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesPolicy Policy { get; set; }
+		public GetNetworkSwitchAccessControlListsReturnRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
@@ -58241,7 +59909,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallCellularFirewallRulesUpdatenetworkappliancefirewallcellularfirewallrulesRulesProtocol Protocol { get; set; }
+		public GetNetworkApplianceTrafficShapingUplinkSelectionReturnVpnTrafficUplinkPreferencesTrafficFiltersValueProtocol Protocol { get; set; }
 		
 		/// <summary>
 		/// Comma-separated list of source IP address(es) (in IP or CIDR notation), or 'any' (FQDN not supported)
@@ -59076,6 +60744,423 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public enum CreateOrganizationBrandingPolicyPostBodyHelpSettingsUniversalSearchKnowledgeBaseSearch
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	public class CreateOrganizationBrandingPolicyReturn
+	{
+		
+		/// <summary>
+		/// Settings for describing which kinds of admins this policy applies to.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="adminSettings")]
+		public CreateOrganizationBrandingPolicyReturnAdminSettings AdminSettings { get; set; }
+		
+		/// <summary>
+		/// Properties describing the custom logo attached to the branding policy.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="customLogo")]
+		public CreateOrganizationBrandingPolicyReturnCustomLogo CustomLogo { get; set; }
+		
+		/// <summary>
+		/// Boolean indicating whether this policy is enabled.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public System.Nullable<System.Boolean> Enabled { get; set; }
+		
+		/// <summary>
+		///       Settings for describing the modifications to various Help page features. Each property in this object accepts one of
+		///      'default or inherit' (do not modify functionality), 'hide' (remove the section from Dashboard), or 'show' (always show
+		///      the section on Dashboard). Some properties in this object also accept custom HTML used to replace the section on
+		///      Dashboard; see the documentation for each property to see the allowed values.
+		/// Each property defaults to 'default or inherit' when not provided.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="helpSettings")]
+		public CreateOrganizationBrandingPolicyReturnHelpSettings HelpSettings { get; set; }
+		
+		/// <summary>
+		/// Name of the Dashboard branding policy.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class CreateOrganizationBrandingPolicyReturnAdminSettings
+	{
+		
+		/// <summary>
+		/// Which kinds of admins this policy applies to. Can be one of 'All organization admins', 'All enterprise admins', 'All network admins', 'All admins of networks...', 'All admins of networks tagged...', 'Specific admins...', 'All admins' or 'All SAML admins'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="appliesTo")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnAdminSettingsAppliesTo> AppliesTo { get; set; }
+		
+		/// <summary>
+		///       If 'appliesTo' is set to one of 'Specific admins...', 'All admins of networks...' or 'All admins of networks tagged...', then you must specify this 'values' property to provide the set of
+		///      entities to apply the branding policy to. For 'Specific admins...', specify an array of admin IDs. For 'All admins of
+		///      networks...', specify an array of network IDs and/or configuration template IDs. For 'All admins of networks tagged...',
+		///      specify an array of tag names.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="values")]
+		public string[] Values { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnAdminSettingsAppliesTo
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="All SAML admins")]
+		All_SAML_admins = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="All admins")]
+		All_admins = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="All admins of networks tagged...")]
+		All_admins_of_networks_tagged___ = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="All admins of networks...")]
+		All_admins_of_networks___ = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="All enterprise admins")]
+		All_enterprise_admins = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="All network admins")]
+		All_network_admins = 5,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="All organization admins")]
+		All_organization_admins = 6,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="Specific admins...")]
+		Specific_admins___ = 7,
+	}
+	
+	public class CreateOrganizationBrandingPolicyReturnCustomLogo
+	{
+		
+		/// <summary>
+		/// Whether or not there is a custom logo enabled.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public System.Nullable<System.Boolean> Enabled { get; set; }
+		
+		/// <summary>
+		/// Properties of the image.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="image")]
+		public CreateOrganizationBrandingPolicyReturnCustomLogoImage Image { get; set; }
+	}
+	
+	public class CreateOrganizationBrandingPolicyReturnCustomLogoImage
+	{
+		
+		/// <summary>
+		/// Preview of the image
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="preview")]
+		public CreateOrganizationBrandingPolicyReturnCustomLogoImagePreview Preview { get; set; }
+	}
+	
+	public class CreateOrganizationBrandingPolicyReturnCustomLogoImagePreview
+	{
+		
+		/// <summary>
+		/// Timestamp of the preview image
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="expiresAt")]
+		public System.Nullable<System.DateTimeOffset> ExpiresAt { get; set; }
+		
+		/// <summary>
+		/// Url of the preview image
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class CreateOrganizationBrandingPolicyReturnHelpSettings
+	{
+		
+		/// <summary>
+		///       The 'Help -> API docs' subtab where a detailed description of the Dashboard API is listed. Can be one of
+		///      'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="apiDocsSubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsApiDocsSubtab> ApiDocsSubtab { get; set; }
+		
+		/// <summary>
+		///       The 'Help -> Cases' Dashboard subtab on which Cisco Meraki support cases for this organization can be managed. Can be one
+		///      of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="casesSubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsCasesSubtab> CasesSubtab { get; set; }
+		
+		/// <summary>
+		///       The 'Product Manuals' section of the 'Help -> Get Help' subtab. Can be one of 'default or inherit', 'hide', 'show', or a replacement custom HTML string.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="ciscoMerakiProductDocumentation")]
+		public string CiscoMerakiProductDocumentation { get; set; }
+		
+		/// <summary>
+		///       The 'Help -> Community' subtab which provides a link to Meraki Community. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="communitySubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsCommunitySubtab> CommunitySubtab { get; set; }
+		
+		/// <summary>
+		///       The 'Help -> Data protection requests' Dashboard subtab on which requests to delete, restrict, or export end-user data can
+		///      be audited. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="dataProtectionRequestsSubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsDataProtectionRequestsSubtab> DataProtectionRequestsSubtab { get; set; }
+		
+		/// <summary>
+		///       The 'Help -> Firewall info' subtab where necessary upstream firewall rules for communication to the Cisco Meraki cloud are
+		///      listed. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="firewallInfoSubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsFirewallInfoSubtab> FirewallInfoSubtab { get; set; }
+		
+		/// <summary>
+		///       The 'Help -> Get Help' subtab on which Cisco Meraki KB, Product Manuals, and Support/Case Information are displayed. Note
+		///      that if this subtab is hidden, branding customizations for the KB on 'Get help', Cisco Meraki product documentation,
+		///      and support contact info will not be visible. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="getHelpSubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsGetHelpSubtab> GetHelpSubtab { get; set; }
+		
+		/// <summary>
+		///       The KB search box which appears on the Help page. Can be one of 'default or inherit', 'hide', 'show', or a replacement custom HTML string.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="getHelpSubtabKnowledgeBaseSearch")]
+		public string GetHelpSubtabKnowledgeBaseSearch { get; set; }
+		
+		/// <summary>
+		///       The 'Help -> Replacement info' subtab where important information regarding device replacements is detailed. Can be one of
+		///      'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="hardwareReplacementsSubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsHardwareReplacementsSubtab> HardwareReplacementsSubtab { get; set; }
+		
+		/// <summary>
+		///       The Help tab, under which all support information resides. If this tab is hidden, no other 'Help' branding
+		///      customizations will be visible. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="helpTab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsHelpTab> HelpTab { get; set; }
+		
+		/// <summary>
+		///       The 'Help Widget' is a support widget which provides access to live chat, documentation links, Sales contact info,
+		///      and other contact avenues to reach Meraki Support. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="helpWidget")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsHelpWidget> HelpWidget { get; set; }
+		
+		/// <summary>
+		///       The 'Help -> New features' subtab where new Dashboard features are detailed. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="newFeaturesSubtab")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsNewFeaturesSubtab> NewFeaturesSubtab { get; set; }
+		
+		/// <summary>
+		///       The 'SM Forums' subtab which links to community-based support for Cisco Meraki Systems Manager. Only configurable for
+		///      organizations that contain Systems Manager networks. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="smForums")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsSmForums> SmForums { get; set; }
+		
+		/// <summary>
+		///       The 'Contact Meraki Support' section of the 'Help -> Get Help' subtab. Can be one of 'default or inherit', 'hide', 'show', or a replacement custom HTML string.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="supportContactInfo")]
+		public string SupportContactInfo { get; set; }
+		
+		/// <summary>
+		///       The universal search box always visible on Dashboard will, by default, present results from the Meraki KB. This configures
+		///      whether these Meraki KB results should be returned. Can be one of 'default or inherit', 'hide' or 'show'.
+		///
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="universalSearchKnowledgeBaseSearch")]
+		public System.Nullable<CreateOrganizationBrandingPolicyReturnHelpSettingsUniversalSearchKnowledgeBaseSearch> UniversalSearchKnowledgeBaseSearch { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsApiDocsSubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsCasesSubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsCommunitySubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsDataProtectionRequestsSubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsFirewallInfoSubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsGetHelpSubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsHardwareReplacementsSubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsHelpTab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsHelpWidget
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsNewFeaturesSubtab
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsSmForums
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
+		default_or_inherit = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hide = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		show = 2,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CreateOrganizationBrandingPolicyReturnHelpSettingsUniversalSearchKnowledgeBaseSearch
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="default or inherit")]
@@ -60679,6 +62764,132 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
+	}
+	
+	public class CloneOrganizationReturn
+	{
+		
+		/// <summary>
+		/// API related settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="api")]
+		public CloneOrganizationReturnApi Api { get; set; }
+		
+		/// <summary>
+		/// Data for this organization
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cloud")]
+		public CloneOrganizationReturnCloud Cloud { get; set; }
+		
+		/// <summary>
+		/// Organization ID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Licensing related settings
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="licensing")]
+		public CloneOrganizationReturnLicensing Licensing { get; set; }
+		
+		/// <summary>
+		/// Information about the organization's management system
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="management")]
+		public CloneOrganizationReturnManagement Management { get; set; }
+		
+		/// <summary>
+		/// Organization name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Organization URL
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
+	public class CloneOrganizationReturnApi
+	{
+		
+		/// <summary>
+		/// Enable API access
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enabled")]
+		public System.Nullable<System.Boolean> Enabled { get; set; }
+	}
+	
+	public class CloneOrganizationReturnCloud
+	{
+		
+		/// <summary>
+		/// Region info
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="region")]
+		public CloneOrganizationReturnCloudRegion Region { get; set; }
+	}
+	
+	public class CloneOrganizationReturnCloudRegion
+	{
+		
+		/// <summary>
+		/// Name of region
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class CloneOrganizationReturnLicensing
+	{
+		
+		/// <summary>
+		/// Organization licensing model. Can be 'co-term', 'per-device', or 'subscription'.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="model")]
+		public System.Nullable<CloneOrganizationReturnLicensingModel> Model { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum CloneOrganizationReturnLicensingModel
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="co-term")]
+		coMinusterm = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="per-device")]
+		perMinusdevice = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		subscription = 2,
+	}
+	
+	public class CloneOrganizationReturnManagement
+	{
+		
+		/// <summary>
+		/// Details related to organization management, possibly empty
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public CloneOrganizationReturnManagementDetails[] CloneOrganizationReturnManagementDetails { get; set; }
+	}
+	
+	public class CloneOrganizationReturnManagementDetails
+	{
+		
+		/// <summary>
+		/// Name of management data
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Value of management data
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
 	}
 	
 	public class CreateOrganizationConfigTemplatePostBody
@@ -63074,6 +65285,28 @@ namespace MyNS
 		public string Udi { get; set; }
 	}
 	
+	public class CreateOrganizationInventoryOnboardingCloudMonitoringImportReturn
+	{
+		
+		/// <summary>
+		/// Unique id associated with the import of the device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="importId")]
+		public string ImportId { get; set; }
+		
+		/// <summary>
+		/// Response method
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Cloud monitor import status
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+	}
+	
 	public enum GetOrganizationInventoryOnboardingCloudMonitoringNetworksDeviceType
 	{
 		
@@ -63278,6 +65511,141 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
+	}
+	
+	public class CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturn
+	{
+		
+		/// <summary>
+		/// Params used in order to connect to the device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="configParams")]
+		public CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParams ConfigParams { get; set; }
+		
+		/// <summary>
+		/// Import ID from the Import operation
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="deviceId")]
+		public string DeviceId { get; set; }
+		
+		/// <summary>
+		/// Message related to whether or not the device was found and can be imported.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// The import status of the device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public string Status { get; set; }
+		
+		/// <summary>
+		/// Device UDI certificate
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="udi")]
+		public string Udi { get; set; }
+	}
+	
+	public class CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParams
+	{
+		
+		/// <summary>
+		/// Static IP Address used to connect to the device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="cloudStaticIp")]
+		public string CloudStaticIp { get; set; }
+		
+		/// <summary>
+		/// Configuration options used to connect to the device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="tunnel")]
+		public CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsTunnel Tunnel { get; set; }
+		
+		/// <summary>
+		/// User credentials used to connect to the device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="user")]
+		public CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsUser User { get; set; }
+	}
+	
+	public class CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsTunnel
+	{
+		
+		/// <summary>
+		/// SSH tunnel URL used to connect to the device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="host")]
+		public string Host { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="mode")]
+		public string Mode { get; set; }
+		
+		/// <summary>
+		/// The name of the tunnel we are attempting to connect to
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// The port used for the ssh tunnel.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="port")]
+		public string Port { get; set; }
+		
+		/// <summary>
+		/// Root certificate information
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="rootCertificate")]
+		public CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsTunnelRootCertificate RootCertificate { get; set; }
+	}
+	
+	public class CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsTunnelRootCertificate
+	{
+		
+		/// <summary>
+		/// Public certificate value
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="content")]
+		public string Content { get; set; }
+		
+		/// <summary>
+		/// The name of the server protected by the certificate
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	public class CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsUser
+	{
+		
+		/// <summary>
+		/// The public key for the registered user
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="publicKey")]
+		public string PublicKey { get; set; }
+		
+		/// <summary>
+		/// Stores the user secret hash
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="secret")]
+		public CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsUserSecret Secret { get; set; }
+		
+		/// <summary>
+		/// The username added to Catalyst device
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="username")]
+		public string Username { get; set; }
+	}
+	
+	public class CreateOrganizationInventoryOnboardingCloudMonitoringPrepareReturnConfigParamsUserSecret
+	{
+		
+		/// <summary>
+		/// The hashed secret
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="hash")]
+		public string Hash { get; set; }
 	}
 	
 	public class ReleaseFromOrganizationInventoryPostBody
@@ -64946,6 +67314,70 @@ namespace MyNS
 		public string TimeZone { get; set; }
 	}
 	
+	public class CreateOrganizationNetworkReturn
+	{
+		
+		/// <summary>
+		/// Enrollment string for the network
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="enrollmentString")]
+		public string EnrollmentString { get; set; }
+		
+		/// <summary>
+		/// Network ID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// If the network is bound to a config template
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="isBoundToConfigTemplate")]
+		public System.Nullable<System.Boolean> IsBoundToConfigTemplate { get; set; }
+		
+		/// <summary>
+		/// Network name
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Notes for the network
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="notes")]
+		public string Notes { get; set; }
+		
+		/// <summary>
+		/// Organization ID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="organizationId")]
+		public string OrganizationId { get; set; }
+		
+		/// <summary>
+		/// List of the product types that the network supports
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="productTypes")]
+		public string[] ProductTypes { get; set; }
+		
+		/// <summary>
+		/// Network tags
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="tags")]
+		public string[] Tags { get; set; }
+		
+		/// <summary>
+		/// Timezone of the network
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="timeZone")]
+		public string TimeZone { get; set; }
+		
+		/// <summary>
+		/// URL to the network Dashboard UI
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="url")]
+		public string Url { get; set; }
+	}
+	
 	public class CombineOrganizationNetworksPostBody
 	{
 		
@@ -65256,6 +67688,34 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="x509certSha1Fingerprint")]
+		public string X509certSha1Fingerprint { get; set; }
+	}
+	
+	public class CreateOrganizationSamlIdpReturn
+	{
+		
+		/// <summary>
+		/// URL that is consuming SAML Identity Provider (IdP)
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="consumerUrl")]
+		public string ConsumerUrl { get; set; }
+		
+		/// <summary>
+		/// ID associated with the SAML Identity Provider (IdP)
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="idpId")]
+		public string IdpId { get; set; }
+		
+		/// <summary>
+		/// Dashboard will redirect users to this URL when they sign out.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="sloLogoutUrl")]
+		public string SloLogoutUrl { get; set; }
+		
+		/// <summary>
+		/// Fingerprint (SHA1) of the SAML certificate provided by your Identity Provider (IdP). This will be used for encryption / validation.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="x509certSha1Fingerprint")]
 		public string X509certSha1Fingerprint { get; set; }
 	}

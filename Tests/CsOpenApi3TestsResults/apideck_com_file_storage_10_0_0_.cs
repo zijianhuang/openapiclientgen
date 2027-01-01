@@ -520,7 +520,7 @@ namespace MyNS
 	/// When custom mappings are configured on the resource, the result is included here.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomMappings
+	public class CustomMappings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2941,7 +2941,8 @@ namespace MyNS
 		/// DriveGroupsAdd file-storage/drive-groups
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task DriveGroupsAddAsync(bool raw, DriveGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>DriveGroups</returns>
+		public async Task<CreateDriveGroupResponse> DriveGroupsAddAsync(bool raw, DriveGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/drive-groups?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2956,6 +2957,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDriveGroupResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3098,7 +3101,8 @@ namespace MyNS
 		/// DrivesAdd file-storage/drives
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task DrivesAddAsync(bool raw, Drive requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Drives</returns>
+		public async Task<CreateDriveResponse> DrivesAddAsync(bool raw, Drive requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/drives?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3113,6 +3117,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateDriveResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3445,7 +3451,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
 		/// <param name="fields">The 'fields' parameter allows API users to specify the fields they want to include in the API response. If this parameter is not present, the API will return all available fields. If this parameter is present, only the fields specified in the comma-separated string will be included in the response. Nested properties can also be requested by using a dot notation. <br /><br />Example: `fields=name,email,addresses.city`<br /><br />In the example above, the response will only include the fields "name", "email" and "addresses.city". If any other fields are available, they will be excluded.</param>
-		public async Task FoldersAddAsync(bool raw, string fields, CreateFolderRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Folders</returns>
+		public async Task<CreateFolderResponse> FoldersAddAsync(bool raw, string fields, CreateFolderRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/folders?raw="+raw+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3460,6 +3467,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateFolderResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3635,7 +3644,8 @@ namespace MyNS
 		/// SharedLinksAdd file-storage/shared-links
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task SharedLinksAddAsync(bool raw, SharedLink requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Shared Links</returns>
+		public async Task<CreateSharedLinkResponse> SharedLinksAddAsync(bool raw, SharedLink requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/shared-links?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3650,6 +3660,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateSharedLinkResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3756,7 +3768,8 @@ namespace MyNS
 		/// UploadSessionsAdd file-storage/upload-sessions
 		/// </summary>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task UploadSessionsAddAsync(bool raw, CreateUploadSessionRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>UploadSessions</returns>
+		public async Task<CreateUploadSessionResponse> UploadSessionsAddAsync(bool raw, CreateUploadSessionRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/upload-sessions?raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3771,6 +3784,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateUploadSessionResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3846,7 +3861,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">ID of the record you are acting upon.</param>
 		/// <param name="raw">Include raw response. Mostly used for debugging purposes</param>
-		public async Task UploadSessionsFinishAsync(string id, bool raw, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>File</returns>
+		public async Task<GetFileResponse> UploadSessionsFinishAsync(string id, bool raw, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-storage/upload-sessions/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/finish&raw="+raw;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3861,6 +3877,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GetFileResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

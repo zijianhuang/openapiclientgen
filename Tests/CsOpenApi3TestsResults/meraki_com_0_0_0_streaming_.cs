@@ -18,131 +18,6 @@ namespace MyNS
 	using Fonlow.Net.Http;
 	
 	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateNetworkSmTargetGroupCreatenetworksmtargetgroup
-	{
-		
-		/// <summary>
-		/// The name of this target group
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// The scope and tag options of the target group. Comma separated values beginning with one of withAny, withAll, withoutAny, withoutAll, all, none, followed by tags. Default to none if empty.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="scope")]
-		public string Scope { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrules
-	{
-		
-		/// <summary>
-		/// An ordered array of the firewall rules (not including the default rule)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="rules")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRules[] UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRules { get; set; }
-		
-		/// <summary>
-		/// Log the special default rule (boolean value - enable only if you've configured a syslog server) (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="syslogDefaultRule")]
-		public System.Nullable<System.Boolean> SyslogDefaultRule { get; set; }
-	}
-	
-	public class UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRules
-	{
-		
-		/// <summary>
-		/// Description of the rule (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="comment")]
-		public string Comment { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of destination IP address(es) (in IP or CIDR notation), fully-qualified domain names (FQDN) or 'any'
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="destCidr")]
-		public string DestCidr { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of destination port(s) (integer in the range 1-65535), or 'any'
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="destPort")]
-		public string DestPort { get; set; }
-		
-		/// <summary>
-		/// 'allow' or 'deny' traffic specified by this rule
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesPolicy Policy { get; set; }
-		
-		/// <summary>
-		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesProtocol Protocol { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of source IP address(es) (in IP or CIDR notation), or 'any' (note: FQDN not supported for source addresses)
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="srcCidr")]
-		public string SrcCidr { get; set; }
-		
-		/// <summary>
-		/// Comma-separated list of source port(s) (integer in the range 1-65535), or 'any'
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="srcPort")]
-		public string SrcPort { get; set; }
-		
-		/// <summary>
-		/// Log this rule to syslog (true or false, boolean value) - only applicable if a syslog has been configured (optional)
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="syslogEnabled")]
-		public System.Nullable<System.Boolean> SyslogEnabled { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesPolicy
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		allow = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		deny = 1,
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesProtocol
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		any = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		icmp = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		icmp6 = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		tcp = 3,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		udp = 4,
-	}
-	
 	public partial class Misc
 	{
 		
@@ -1521,7 +1396,8 @@ namespace MyNS
 		/// Provisions a client with a name and policy. Clients can be provisioned before they associate to the network.
 		/// ProvisionNetworkClients networks/{networkId}/clients/provision
 		/// </summary>
-		public async Task ProvisionNetworkClientsAsync(string networkId, ProvisionNetworkClientsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> ProvisionNetworkClientsAsync(string networkId, ProvisionNetworkClientsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/clients/provision";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1536,6 +1412,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2599,7 +2477,8 @@ namespace MyNS
 		/// Upload a floor plan
 		/// CreateNetworkFloorPlan networks/{networkId}/floorPlans
 		/// </summary>
-		public async Task CreateNetworkFloorPlanAsync(string networkId, CreateNetworkFloorPlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkFloorPlanAsync(string networkId, CreateNetworkFloorPlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/floorPlans";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2614,6 +2493,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3141,7 +3022,8 @@ namespace MyNS
 		/// ```
 		/// CreateNetworkPiiRequest networks/{networkId}/pii/requests
 		/// </summary>
-		public async Task CreateNetworkPiiRequestAsync(string networkId, CreateNetworkPiiRequestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkPiiRequestAsync(string networkId, CreateNetworkPiiRequestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/pii/requests";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3156,6 +3038,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3579,7 +3463,8 @@ namespace MyNS
 		/// Bypass activation lock attempt
 		/// CreateNetworkSmBypassActivationLockAttempt networks/{networkId}/sm/bypassActivationLockAttempts
 		/// </summary>
-		public async Task CreateNetworkSmBypassActivationLockAttemptAsync(string networkId, CreateNetworkSmBypassActivationLockAttemptPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSmBypassActivationLockAttemptAsync(string networkId, CreateNetworkSmBypassActivationLockAttemptPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/sm/bypassActivationLockAttempts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3594,6 +3479,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3869,7 +3756,8 @@ namespace MyNS
 		/// Add a target group
 		/// CreateNetworkSmTargetGroup networks/{networkId}/sm/targetGroups
 		/// </summary>
-		public async Task CreateNetworkSmTargetGroupAsync(string networkId, CreateNetworkSmTargetGroupCreatenetworksmtargetgroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSmTargetGroupAsync(string networkId, CreateNetworkSmTargetGroupCreatenetworksmtargetgroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/sm/targetGroups";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3884,6 +3772,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4604,7 +4494,8 @@ namespace MyNS
 		/// Add a static route for an MX or teleworker network
 		/// CreateNetworkStaticRoute networks/{networkId}/staticRoutes
 		/// </summary>
-		public async Task CreateNetworkStaticRouteAsync(string networkId, CreateNetworkStaticRoutePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkStaticRouteAsync(string networkId, CreateNetworkStaticRoutePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/staticRoutes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4619,6 +4510,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4765,7 +4658,8 @@ namespace MyNS
 		/// Create a link aggregation group
 		/// CreateNetworkSwitchLinkAggregation networks/{networkId}/switch/linkAggregations
 		/// </summary>
-		public async Task CreateNetworkSwitchLinkAggregationAsync(string networkId, CreateNetworkSwitchLinkAggregationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchLinkAggregationAsync(string networkId, CreateNetworkSwitchLinkAggregationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/linkAggregations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4780,6 +4674,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4875,7 +4771,8 @@ namespace MyNS
 		/// Add a switch port schedule
 		/// CreateNetworkSwitchPortSchedule networks/{networkId}/switch/portSchedules
 		/// </summary>
-		public async Task CreateNetworkSwitchPortScheduleAsync(string networkId, CreateNetworkSwitchPortSchedulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchPortScheduleAsync(string networkId, CreateNetworkSwitchPortSchedulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/portSchedules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4890,6 +4787,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5129,7 +5028,8 @@ namespace MyNS
 		/// Add a quality of service rule
 		/// CreateNetworkSwitchSettingsQosRule networks/{networkId}/switch/settings/qosRules
 		/// </summary>
-		public async Task CreateNetworkSwitchSettingsQosRuleAsync(string networkId, CreateNetworkSwitchSettingsQosRulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkSwitchSettingsQosRuleAsync(string networkId, CreateNetworkSwitchSettingsQosRulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/switch/settings/qosRules";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5144,6 +5044,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5579,7 +5481,8 @@ namespace MyNS
 		/// Add a VLAN
 		/// CreateNetworkVlan networks/{networkId}/vlans
 		/// </summary>
-		public async Task CreateNetworkVlanAsync(string networkId, CreateNetworkVlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkVlanAsync(string networkId, CreateNetworkVlanPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/vlans";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5594,6 +5497,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5834,7 +5739,8 @@ namespace MyNS
 		/// Creates new RF profile for this network
 		/// CreateNetworkWirelessRfProfile networks/{networkId}/wireless/rfProfiles
 		/// </summary>
-		public async Task CreateNetworkWirelessRfProfileAsync(string networkId, CreateNetworkWirelessRfProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateNetworkWirelessRfProfileAsync(string networkId, CreateNetworkWirelessRfProfilePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "networks/"+ (networkId==null? "" : System.Uri.EscapeDataString(networkId))+"/wireless/rfProfiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5849,6 +5755,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6241,7 +6149,8 @@ namespace MyNS
 		/// Create an action batch
 		/// CreateOrganizationActionBatch organizations/{organizationId}/actionBatches
 		/// </summary>
-		public async Task CreateOrganizationActionBatchAsync(string organizationId, CreateOrganizationActionBatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationActionBatchAsync(string organizationId, CreateOrganizationActionBatchPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/actionBatches";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6256,6 +6165,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6351,7 +6262,8 @@ namespace MyNS
 		/// Create a new dashboard administrator
 		/// CreateOrganizationAdmin organizations/{organizationId}/admins
 		/// </summary>
-		public async Task CreateOrganizationAdminAsync(string organizationId, CreateOrganizationAdminPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationAdminAsync(string organizationId, CreateOrganizationAdminPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/admins";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6366,6 +6278,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6533,7 +6447,8 @@ namespace MyNS
 		/// Create a new organization by cloning the addressed organization
 		/// CloneOrganization organizations/{organizationId}/clone
 		/// </summary>
-		public async Task CloneOrganizationAsync(string organizationId, CloneOrganizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CloneOrganizationAsync(string organizationId, CloneOrganizationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/clone";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6548,6 +6463,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6975,7 +6892,8 @@ namespace MyNS
 		/// Create a network
 		/// CreateOrganizationNetwork organizations/{organizationId}/networks
 		/// </summary>
-		public async Task CreateOrganizationNetworkAsync(string organizationId, CreateOrganizationNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationNetworkAsync(string organizationId, CreateOrganizationNetworkPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/networks";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6990,6 +6908,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7088,7 +7008,8 @@ namespace MyNS
 		/// Create a SAML role
 		/// CreateOrganizationSamlRole organizations/{organizationId}/samlRoles
 		/// </summary>
-		public async Task CreateOrganizationSamlRoleAsync(string organizationId, CreateOrganizationSamlRolePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Successful operation</returns>
+		public async Task<string> CreateOrganizationSamlRoleAsync(string organizationId, CreateOrganizationSamlRolePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organizations/"+ (organizationId==null? "" : System.Uri.EscapeDataString(organizationId))+"/samlRoles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7103,6 +7024,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9088,7 +9011,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesPolicy Policy { get; set; }
+		public UpdateNetworkCellularFirewallRulesPutBodyRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
@@ -9096,7 +9019,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesProtocol Protocol { get; set; }
+		public UpdateNetworkCellularFirewallRulesPutBodyRulesProtocol Protocol { get; set; }
 		
 		/// <summary>
 		/// Comma-separated list of source IP address(es) (in IP or CIDR notation), or 'any' (note: FQDN not supported for source addresses)
@@ -9117,6 +9040,37 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="syslogEnabled")]
 		public System.Nullable<System.Boolean> SyslogEnabled { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum UpdateNetworkCellularFirewallRulesPutBodyRulesPolicy
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		allow = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		deny = 1,
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum UpdateNetworkCellularFirewallRulesPutBodyRulesProtocol
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		any = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		icmp = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		icmp6 = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		tcp = 3,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		udp = 4,
 	}
 	
 	public class GetNetworkClientsReturn
@@ -12018,7 +11972,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesPolicy Policy { get; set; }
+		public UpdateNetworkCellularFirewallRulesPutBodyRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
@@ -12026,7 +11980,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesProtocol Protocol { get; set; }
+		public UpdateNetworkCellularFirewallRulesPutBodyRulesProtocol Protocol { get; set; }
 	}
 	
 	public class UpdateNetworkSsidSplashSettingsPutBody
@@ -14685,7 +14639,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesPolicy Policy { get; set; }
+		public UpdateNetworkCellularFirewallRulesPutBodyRulesPolicy Policy { get; set; }
 		
 		/// <summary>
 		/// The type of protocol (must be 'tcp', 'udp', 'icmp', 'icmp6' or 'any')
@@ -14693,7 +14647,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="protocol")]
-		public UpdateNetworkApplianceFirewallInboundFirewallRulesUpdatenetworkappliancefirewallinboundfirewallrulesRulesProtocol Protocol { get; set; }
+		public UpdateNetworkCellularFirewallRulesPutBodyRulesProtocol Protocol { get; set; }
 		
 		/// <summary>
 		/// Comma-separated list of source IP address(es) (in IP or CIDR notation), or 'any' (FQDN not supported)

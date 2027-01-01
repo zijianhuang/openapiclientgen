@@ -4389,7 +4389,8 @@ namespace MyNS
 		/// <param name="thumbprint">The thumbprint of the certificate to be deleted.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Certificate_DeleteAsync(string thumbprintAlgorithm, string thumbprint, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> Certificate_DeleteAsync(string thumbprintAlgorithm, string thumbprint, int timeout, string api_version)
 		{
 			var requestUri = "certificates(thumbprintAlgorithm="+ (thumbprintAlgorithm==null? "" : System.Uri.EscapeDataString(thumbprintAlgorithm))+",thumbprint="+ (thumbprint==null? "" : System.Uri.EscapeDataString(thumbprint))+")&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4397,6 +4398,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4440,7 +4443,8 @@ namespace MyNS
 		/// <param name="thumbprint">The thumbprint of the certificate being deleted.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Certificate_CancelDeletionAsync(string thumbprintAlgorithm, string thumbprint, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> Certificate_CancelDeletionAsync(string thumbprintAlgorithm, string thumbprint, int timeout, string api_version)
 		{
 			var requestUri = "certificates(thumbprintAlgorithm="+ (thumbprintAlgorithm==null? "" : System.Uri.EscapeDataString(thumbprintAlgorithm))+",thumbprint="+ (thumbprint==null? "" : System.Uri.EscapeDataString(thumbprint))+")/canceldelete&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4448,6 +4452,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4494,7 +4500,8 @@ namespace MyNS
 		/// <param name="jobId">The ID of the job to delete.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Job_DeleteAsync(string jobId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> Job_DeleteAsync(string jobId, int timeout, string api_version)
 		{
 			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4502,6 +4509,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4544,7 +4553,8 @@ namespace MyNS
 		/// <param name="jobId">The ID of the job to enable.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Job_EnableAsync(string jobId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> Job_EnableAsync(string jobId, int timeout, string api_version)
 		{
 			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"/enable&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4552,6 +4562,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4772,7 +4784,8 @@ namespace MyNS
 		/// <param name="taskId">The ID of the task to reactivate.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Task_ReactivateAsync(string jobId, string taskId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> Task_ReactivateAsync(string jobId, string taskId, int timeout, string api_version)
 		{
 			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"/tasks/"+ (taskId==null? "" : System.Uri.EscapeDataString(taskId))+"/reactivate&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4780,6 +4793,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4824,7 +4839,8 @@ namespace MyNS
 		/// <param name="taskId">The ID of the task to terminate.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Task_TerminateAsync(string jobId, string taskId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> Task_TerminateAsync(string jobId, string taskId, int timeout, string api_version)
 		{
 			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"/tasks/"+ (taskId==null? "" : System.Uri.EscapeDataString(taskId))+"/terminate&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4832,6 +4848,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4878,7 +4896,8 @@ namespace MyNS
 		/// <param name="jobScheduleId">The ID of the job schedule to delete.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task JobSchedule_DeleteAsync(string jobScheduleId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> JobSchedule_DeleteAsync(string jobScheduleId, int timeout, string api_version)
 		{
 			var requestUri = "jobschedules/"+ (jobScheduleId==null? "" : System.Uri.EscapeDataString(jobScheduleId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4886,6 +4905,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4928,7 +4949,8 @@ namespace MyNS
 		/// <param name="jobScheduleId">The ID of the job schedule to disable.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task JobSchedule_DisableAsync(string jobScheduleId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> JobSchedule_DisableAsync(string jobScheduleId, int timeout, string api_version)
 		{
 			var requestUri = "jobschedules/"+ (jobScheduleId==null? "" : System.Uri.EscapeDataString(jobScheduleId))+"/disable&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4936,6 +4958,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4950,7 +4974,8 @@ namespace MyNS
 		/// <param name="jobScheduleId">The ID of the job schedule to enable.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task JobSchedule_EnableAsync(string jobScheduleId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> JobSchedule_EnableAsync(string jobScheduleId, int timeout, string api_version)
 		{
 			var requestUri = "jobschedules/"+ (jobScheduleId==null? "" : System.Uri.EscapeDataString(jobScheduleId))+"/enable&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4958,6 +4983,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5004,7 +5031,8 @@ namespace MyNS
 		/// <param name="jobScheduleId">The ID of the job schedule to terminates.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task JobSchedule_TerminateAsync(string jobScheduleId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> JobSchedule_TerminateAsync(string jobScheduleId, int timeout, string api_version)
 		{
 			var requestUri = "jobschedules/"+ (jobScheduleId==null? "" : System.Uri.EscapeDataString(jobScheduleId))+"/terminate&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5012,6 +5040,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5137,7 +5167,8 @@ namespace MyNS
 		/// <param name="poolId">The ID of the pool to delete.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Pool_DeleteAsync(string poolId, int timeout, string api_version)
+		/// <returns>The error from the Batch service.</returns>
+		public async Task<BatchError> Pool_DeleteAsync(string poolId, int timeout, string api_version)
 		{
 			var requestUri = "pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5145,6 +5176,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5457,7 +5490,8 @@ namespace MyNS
 		/// <param name="poolId">The ID of the pool whose resizing you want to stop.</param>
 		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
 		/// <param name="api_version">Client API Version.</param>
-		public async Task Pool_StopResizeAsync(string poolId, int timeout, string api_version)
+		/// <returns>The error from the Batch service. If you call this API on a pool which is not in the resizing state, the request fails with HTTP status code 409.</returns>
+		public async Task<BatchError> Pool_StopResizeAsync(string poolId, int timeout, string api_version)
 		{
 			var requestUri = "pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"/stopresize&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5465,6 +5499,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

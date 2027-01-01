@@ -388,7 +388,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Information for a certificate order.</param>
-		public async Task AppServiceCertificateOrders_ValidatePurchaseInformationAsync(string subscriptionId, string api_version, AppServiceCertificateOrder requestBody)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceCertificateOrders_ValidatePurchaseInformationReturn> AppServiceCertificateOrders_ValidatePurchaseInformationAsync(string subscriptionId, string api_version, AppServiceCertificateOrder requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.CertificateRegistration/validateCertificateRegistrationInformation&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -398,6 +399,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateOrders_ValidatePurchaseInformationReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -729,7 +732,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Parameters for the reissue.</param>
-		public async Task AppServiceCertificateOrders_ReissueAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, ReissueCertificateOrderRequest requestBody)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceCertificateOrders_ReissueReturn> AppServiceCertificateOrders_ReissueAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, ReissueCertificateOrderRequest requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/reissue&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -739,6 +743,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateOrders_ReissueReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -759,7 +765,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Renew parameters</param>
-		public async Task AppServiceCertificateOrders_RenewAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, RenewCertificateOrderRequest requestBody)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceCertificateOrders_RenewReturn> AppServiceCertificateOrders_RenewAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, RenewCertificateOrderRequest requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/renew&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -769,6 +776,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateOrders_RenewReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -788,7 +797,8 @@ namespace MyNS
 		/// <param name="certificateOrderName">Name of the certificate order.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task AppServiceCertificateOrders_ResendEmailAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceCertificateOrders_ResendEmailReturn> AppServiceCertificateOrders_ResendEmailAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/resendEmail&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -796,6 +806,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateOrders_ResendEmailReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -816,7 +828,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Email address</param>
-		public async Task AppServiceCertificateOrders_ResendRequestEmailsAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, AppServiceCertificateOrders_ResendRequestEmailsPostBody requestBody)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceCertificateOrders_ResendRequestEmailsReturn> AppServiceCertificateOrders_ResendRequestEmailsAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, AppServiceCertificateOrders_ResendRequestEmailsPostBody requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/resendRequestEmails&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -826,6 +839,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateOrders_ResendRequestEmailsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -878,7 +893,8 @@ namespace MyNS
 		/// <param name="certificateOrderName">Name of the certificate order.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task AppServiceCertificateOrders_VerifyDomainOwnershipAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServiceCertificateOrders_VerifyDomainOwnershipReturn> AppServiceCertificateOrders_VerifyDomainOwnershipAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/verifyDomainOwnership&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -886,6 +902,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateOrders_VerifyDomainOwnershipReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -954,6 +972,258 @@ namespace MyNS
 		}
 	}
 	
+	public class AppServiceCertificateOrders_ValidatePurchaseInformationReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceCertificateOrders_ValidatePurchaseInformationReturnError Error { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ValidatePurchaseInformationReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceCertificateOrders_ValidatePurchaseInformationReturnErrorDetails[] AppServiceCertificateOrders_ValidatePurchaseInformationReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ValidatePurchaseInformationReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ReissueReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceCertificateOrders_ReissueReturnError Error { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ReissueReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceCertificateOrders_ReissueReturnErrorDetails[] AppServiceCertificateOrders_ReissueReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ReissueReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_RenewReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceCertificateOrders_RenewReturnError Error { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_RenewReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceCertificateOrders_RenewReturnErrorDetails[] AppServiceCertificateOrders_RenewReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_RenewReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ResendEmailReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceCertificateOrders_ResendEmailReturnError Error { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ResendEmailReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceCertificateOrders_ResendEmailReturnErrorDetails[] AppServiceCertificateOrders_ResendEmailReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ResendEmailReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
 	public class AppServiceCertificateOrders_ResendRequestEmailsPostBody
 	{
 		
@@ -962,6 +1232,132 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ResendRequestEmailsReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceCertificateOrders_ResendRequestEmailsReturnError Error { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ResendRequestEmailsReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceCertificateOrders_ResendRequestEmailsReturnErrorDetails[] AppServiceCertificateOrders_ResendRequestEmailsReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_ResendRequestEmailsReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_VerifyDomainOwnershipReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServiceCertificateOrders_VerifyDomainOwnershipReturnError Error { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_VerifyDomainOwnershipReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServiceCertificateOrders_VerifyDomainOwnershipReturnErrorDetails[] AppServiceCertificateOrders_VerifyDomainOwnershipReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServiceCertificateOrders_VerifyDomainOwnershipReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
 	}
 }
 

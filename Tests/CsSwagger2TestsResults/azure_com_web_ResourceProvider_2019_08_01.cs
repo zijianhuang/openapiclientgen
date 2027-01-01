@@ -1608,7 +1608,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Object that represents the resource to move.</param>
-		public async Task MoveAsync(string resourceGroupName, string subscriptionId, string api_version, CsmMoveResourceEnvelope requestBody)
+		/// <returns>App Service error response.</returns>
+		public async Task<MoveReturn> MoveAsync(string resourceGroupName, string subscriptionId, string api_version, CsmMoveResourceEnvelope requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/moveResources&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1618,6 +1619,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MoveReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1669,7 +1672,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Object that represents the resource to move.</param>
-		public async Task ValidateMoveAsync(string resourceGroupName, string subscriptionId, string api_version, CsmMoveResourceEnvelope requestBody)
+		/// <returns>App Service error response.</returns>
+		public async Task<ValidateMoveReturn> ValidateMoveAsync(string resourceGroupName, string subscriptionId, string api_version, CsmMoveResourceEnvelope requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/validateMoveResources&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1679,6 +1683,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ValidateMoveReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1787,6 +1793,132 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
 		public object Properties { get; set; }
+	}
+	
+	public class MoveReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public MoveReturnError Error { get; set; }
+	}
+	
+	public class MoveReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public MoveReturnErrorDetails[] MoveReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class MoveReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class ValidateMoveReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public ValidateMoveReturnError Error { get; set; }
+	}
+	
+	public class ValidateMoveReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public ValidateMoveReturnErrorDetails[] ValidateMoveReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class ValidateMoveReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
 	}
 }
 

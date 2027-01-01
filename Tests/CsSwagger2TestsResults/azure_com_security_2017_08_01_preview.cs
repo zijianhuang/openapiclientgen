@@ -907,7 +907,8 @@ namespace MyNS
 		/// <param name="api_version">API version for the operation</param>
 		/// <param name="subscriptionId">Azure subscription ID</param>
 		/// <param name="securityContactName">Name of the security contact object</param>
-		public async Task SecurityContacts_DeleteAsync(SecurityContacts_DeleteApi_version api_version, string subscriptionId, string securityContactName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> SecurityContacts_DeleteAsync(SecurityContacts_DeleteApi_version api_version, string subscriptionId, string securityContactName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -915,6 +916,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1111,7 +1114,8 @@ namespace MyNS
 		/// <param name="api_version">API version for the operation</param>
 		/// <param name="subscriptionId">Azure subscription ID</param>
 		/// <param name="workspaceSettingName">Name of the security setting</param>
-		public async Task WorkspaceSettings_DeleteAsync(WorkspaceSettings_DeleteApi_version api_version, string subscriptionId, string workspaceSettingName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> WorkspaceSettings_DeleteAsync(WorkspaceSettings_DeleteApi_version api_version, string subscriptionId, string workspaceSettingName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1119,6 +1123,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

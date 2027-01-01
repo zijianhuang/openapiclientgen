@@ -1336,7 +1336,8 @@ namespace MyNS
 		/// <param name="clusterName">The name of the cluster resource.</param>
 		/// <param name="applicationTypeName">The name of the application type name resource.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
-		public async Task ApplicationTypes_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationTypeName, ApplicationTypes_DeleteApi_version api_version)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> ApplicationTypes_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationTypeName, ApplicationTypes_DeleteApi_version api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applicationTypes/"+ (applicationTypeName==null? "" : System.Uri.EscapeDataString(applicationTypeName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1344,6 +1345,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1449,7 +1452,8 @@ namespace MyNS
 		/// <param name="applicationTypeName">The name of the application type name resource.</param>
 		/// <param name="version">The application type version.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
-		public async Task ApplicationTypeVersions_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationTypeName, string version, ApplicationTypeVersions_DeleteApi_version api_version)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> ApplicationTypeVersions_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationTypeName, string version, ApplicationTypeVersions_DeleteApi_version api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applicationTypes/"+ (applicationTypeName==null? "" : System.Uri.EscapeDataString(applicationTypeName))+"/versions/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1457,6 +1461,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1505,7 +1511,8 @@ namespace MyNS
 		/// <param name="version">The application type version.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
 		/// <param name="requestBody">The application type version resource.</param>
-		public async Task ApplicationTypeVersions_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationTypeName, string version, ApplicationTypeVersions_CreateOrUpdateApi_version api_version, ApplicationTypeVersionResource requestBody)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> ApplicationTypeVersions_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationTypeName, string version, ApplicationTypeVersions_CreateOrUpdateApi_version api_version, ApplicationTypeVersionResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applicationTypes/"+ (applicationTypeName==null? "" : System.Uri.EscapeDataString(applicationTypeName))+"/versions/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1515,6 +1522,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1559,7 +1568,8 @@ namespace MyNS
 		/// <param name="clusterName">The name of the cluster resource.</param>
 		/// <param name="applicationName">The name of the application resource.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
-		public async Task Applications_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, Applications_DeleteApi_version api_version)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> Applications_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, Applications_DeleteApi_version api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1567,6 +1577,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1613,7 +1625,8 @@ namespace MyNS
 		/// <param name="applicationName">The name of the application resource.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
 		/// <param name="requestBody">The application resource for patch operations.</param>
-		public async Task Applications_UpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, Applications_UpdateApi_version api_version, ApplicationResourceUpdate requestBody)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> Applications_UpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, Applications_UpdateApi_version api_version, ApplicationResourceUpdate requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1623,6 +1636,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1641,7 +1656,8 @@ namespace MyNS
 		/// <param name="applicationName">The name of the application resource.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
 		/// <param name="requestBody">The application resource.</param>
-		public async Task Applications_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, Applications_CreateOrUpdateApi_version api_version, ApplicationResource requestBody)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> Applications_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, Applications_CreateOrUpdateApi_version api_version, ApplicationResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1651,6 +1667,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1697,7 +1715,8 @@ namespace MyNS
 		/// <param name="applicationName">The name of the application resource.</param>
 		/// <param name="serviceName">The name of the service resource in the format of {applicationName}~{serviceName}.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
-		public async Task Services_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, string serviceName, Services_DeleteApi_version api_version)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> Services_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, string serviceName, Services_DeleteApi_version api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"/services/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1705,6 +1724,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1753,7 +1774,8 @@ namespace MyNS
 		/// <param name="serviceName">The name of the service resource in the format of {applicationName}~{serviceName}.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
 		/// <param name="requestBody">The service resource for patch operations.</param>
-		public async Task Services_UpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, string serviceName, Services_UpdateApi_version api_version, ServiceResourceUpdate requestBody)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> Services_UpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, string serviceName, Services_UpdateApi_version api_version, ServiceResourceUpdate requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"/services/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1763,6 +1785,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1782,7 +1806,8 @@ namespace MyNS
 		/// <param name="serviceName">The name of the service resource in the format of {applicationName}~{serviceName}.</param>
 		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
 		/// <param name="requestBody">The service resource.</param>
-		public async Task Services_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, string serviceName, Services_CreateOrUpdateApi_version api_version, ServiceResource requestBody)
+		/// <returns>The detailed error response.</returns>
+		public async Task<ErrorModel> Services_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string clusterName, string applicationName, string serviceName, Services_CreateOrUpdateApi_version api_version, ServiceResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"/services/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1792,6 +1817,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

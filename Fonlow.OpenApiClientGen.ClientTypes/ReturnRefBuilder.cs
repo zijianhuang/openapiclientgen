@@ -40,6 +40,15 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 			}
 
+			if (op.Responses.TryGetValue("default", out IOpenApiResponse goodResponseDefault))
+			{
+				var r = HandleResponse(goodResponseDefault);
+				if (r != null)
+				{
+					return r;
+				}
+			}
+
 			return Tuple.Create<CodeTypeReference, bool>(null, false);
 		}
 

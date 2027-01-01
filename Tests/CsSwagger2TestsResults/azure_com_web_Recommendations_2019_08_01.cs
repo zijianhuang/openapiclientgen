@@ -121,7 +121,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task Recommendations_ResetAllFiltersAsync(string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<Recommendations_ResetAllFiltersReturn> Recommendations_ResetAllFiltersAsync(string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Web/recommendations/reset&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -129,6 +130,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Recommendations_ResetAllFiltersReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -236,7 +239,8 @@ namespace MyNS
 		/// <param name="environmentName">Name of the app.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task Recommendations_DisableAllForHostingEnvironmentAsync(string resourceGroupName, string environmentName, string hostingEnvironmentName, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<Recommendations_DisableAllForHostingEnvironmentReturn> Recommendations_DisableAllForHostingEnvironmentAsync(string resourceGroupName, string environmentName, string hostingEnvironmentName, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (hostingEnvironmentName==null? "" : System.Uri.EscapeDataString(hostingEnvironmentName))+"/recommendations/disable&environmentName=" + (environmentName==null? "" : System.Uri.EscapeDataString(environmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -244,6 +248,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Recommendations_DisableAllForHostingEnvironmentReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -263,7 +269,8 @@ namespace MyNS
 		/// <param name="environmentName">Name of the app.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task Recommendations_ResetAllFiltersForHostingEnvironmentAsync(string resourceGroupName, string environmentName, string hostingEnvironmentName, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<Recommendations_ResetAllFiltersForHostingEnvironmentReturn> Recommendations_ResetAllFiltersForHostingEnvironmentAsync(string resourceGroupName, string environmentName, string hostingEnvironmentName, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (hostingEnvironmentName==null? "" : System.Uri.EscapeDataString(hostingEnvironmentName))+"/recommendations/reset&environmentName=" + (environmentName==null? "" : System.Uri.EscapeDataString(environmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -271,6 +278,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Recommendations_ResetAllFiltersForHostingEnvironmentReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -416,7 +425,8 @@ namespace MyNS
 		/// <param name="siteName">Name of the app.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task Recommendations_DisableAllForWebAppAsync(string resourceGroupName, string siteName, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<Recommendations_DisableAllForWebAppReturn> Recommendations_DisableAllForWebAppAsync(string resourceGroupName, string siteName, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (siteName==null? "" : System.Uri.EscapeDataString(siteName))+"/recommendations/disable&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -424,6 +434,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Recommendations_DisableAllForWebAppReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -443,7 +455,8 @@ namespace MyNS
 		/// <param name="siteName">Name of the app.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task Recommendations_ResetAllFiltersForWebAppAsync(string resourceGroupName, string siteName, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<Recommendations_ResetAllFiltersForWebAppReturn> Recommendations_ResetAllFiltersForWebAppAsync(string resourceGroupName, string siteName, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (siteName==null? "" : System.Uri.EscapeDataString(siteName))+"/recommendations/reset&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -451,6 +464,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Recommendations_ResetAllFiltersForWebAppReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -519,6 +534,321 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
+	}
+	
+	public class Recommendations_ResetAllFiltersReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Recommendations_ResetAllFiltersReturnError Error { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public Recommendations_ResetAllFiltersReturnErrorDetails[] Recommendations_ResetAllFiltersReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_DisableAllForHostingEnvironmentReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Recommendations_DisableAllForHostingEnvironmentReturnError Error { get; set; }
+	}
+	
+	public class Recommendations_DisableAllForHostingEnvironmentReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public Recommendations_DisableAllForHostingEnvironmentReturnErrorDetails[] Recommendations_DisableAllForHostingEnvironmentReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_DisableAllForHostingEnvironmentReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersForHostingEnvironmentReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Recommendations_ResetAllFiltersForHostingEnvironmentReturnError Error { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersForHostingEnvironmentReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public Recommendations_ResetAllFiltersForHostingEnvironmentReturnErrorDetails[] Recommendations_ResetAllFiltersForHostingEnvironmentReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersForHostingEnvironmentReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_DisableAllForWebAppReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Recommendations_DisableAllForWebAppReturnError Error { get; set; }
+	}
+	
+	public class Recommendations_DisableAllForWebAppReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public Recommendations_DisableAllForWebAppReturnErrorDetails[] Recommendations_DisableAllForWebAppReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_DisableAllForWebAppReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersForWebAppReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public Recommendations_ResetAllFiltersForWebAppReturnError Error { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersForWebAppReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public Recommendations_ResetAllFiltersForWebAppReturnErrorDetails[] Recommendations_ResetAllFiltersForWebAppReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class Recommendations_ResetAllFiltersForWebAppReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
 	}
 }
 

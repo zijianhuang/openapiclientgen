@@ -92,7 +92,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				var stronglyTypedRequestBodies = ExtractRequestBodiesOfApplicationJson(components.RequestBodies);
 				foreach (var t in stronglyTypedRequestBodies)
 				{
-					if (!ComponentsSchemas.TryAdd(t.Key, t.Value))
+					if (ComponentsSchemas != null && !ComponentsSchemas.TryAdd(t.Key, t.Value))
 					{
 						Console.Error.WriteLine($"duplicated: {t.Key}");
 					}
@@ -151,7 +151,6 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <param name="refId"></param>
 		void AddTypeForRefIdIfNotExist(string refId)
 		{
-
 			if (ComponentsSchemas.TryGetValue(refId, out var schema))
 			{
 				AddTypeToCodeDom(refId, schema);

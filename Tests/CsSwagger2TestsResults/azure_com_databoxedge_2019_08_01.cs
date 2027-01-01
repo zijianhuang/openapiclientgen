@@ -4400,7 +4400,8 @@ namespace MyNS
 		/// <param name="resourceGroupName">The resource group name.</param>
 		/// <param name="api_version">The API version.</param>
 		/// <param name="requestBody">The security settings.</param>
-		public async Task Devices_CreateOrUpdateSecuritySettingsAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version, SecuritySettings requestBody)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Devices_CreateOrUpdateSecuritySettingsAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version, SecuritySettings requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/securitySettings/default/update&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4410,6 +4411,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4693,7 +4696,8 @@ namespace MyNS
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The resource group name.</param>
 		/// <param name="api_version">The API version.</param>
-		public async Task StorageAccounts_DeleteAsync(string deviceName, string storageAccountName, string subscriptionId, string resourceGroupName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> StorageAccounts_DeleteAsync(string deviceName, string storageAccountName, string subscriptionId, string resourceGroupName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4701,6 +4705,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4802,7 +4808,8 @@ namespace MyNS
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The resource group name.</param>
 		/// <param name="api_version">The API version.</param>
-		public async Task Containers_DeleteAsync(string deviceName, string storageAccountName, string containerName, string subscriptionId, string resourceGroupName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Containers_DeleteAsync(string deviceName, string storageAccountName, string containerName, string subscriptionId, string resourceGroupName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4810,6 +4817,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

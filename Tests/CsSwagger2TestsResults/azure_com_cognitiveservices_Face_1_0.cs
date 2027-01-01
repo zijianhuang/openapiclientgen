@@ -2359,7 +2359,8 @@ namespace MyNS
 		/// <param name="largeFaceListId">Id referencing a particular large face list.
 		/// Max length: 64
 		// </param>
-		public async Task LargeFaceList_TrainAsync(string largeFaceListId)
+		/// <returns>Error response.</returns>
+		public async Task<APIError> LargeFaceList_TrainAsync(string largeFaceListId)
 		{
 			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId))+"/train";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2367,6 +2368,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<APIError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2821,7 +2824,8 @@ namespace MyNS
 		/// <param name="largePersonGroupId">Id referencing a particular large person group.
 		/// Max length: 64
 		// </param>
-		public async Task LargePersonGroup_TrainAsync(string largePersonGroupId)
+		/// <returns>Error response.</returns>
+		public async Task<APIError> LargePersonGroup_TrainAsync(string largePersonGroupId)
 		{
 			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId))+"/train";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2829,6 +2833,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<APIError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3312,7 +3318,8 @@ namespace MyNS
 		/// <param name="personGroupId">Id referencing a particular person group.
 		/// Max length: 64
 		// </param>
-		public async Task PersonGroup_TrainAsync(string personGroupId)
+		/// <returns>Error response.</returns>
+		public async Task<APIError> PersonGroup_TrainAsync(string personGroupId)
 		{
 			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId))+"/train";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3320,6 +3327,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<APIError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3388,7 +3397,8 @@ namespace MyNS
 		/// Snapshot_Take snapshots
 		/// </summary>
 		/// <param name="requestBody">Request body for taking a snapshot.</param>
-		public async Task Snapshot_TakeAsync(TakeSnapshotRequest requestBody)
+		/// <returns>Error response.</returns>
+		public async Task<APIError> Snapshot_TakeAsync(TakeSnapshotRequest requestBody)
 		{
 			var requestUri = "snapshots";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3398,6 +3408,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<APIError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3487,7 +3499,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="snapshotId">Id referencing a particular snapshot.</param>
 		/// <param name="requestBody">Request body for applying a snapshot.</param>
-		public async Task Snapshot_ApplyAsync(string snapshotId, ApplySnapshotRequest requestBody)
+		/// <returns>Error response.</returns>
+		public async Task<APIError> Snapshot_ApplyAsync(string snapshotId, ApplySnapshotRequest requestBody)
 		{
 			var requestUri = "snapshots/"+ (snapshotId==null? "" : System.Uri.EscapeDataString(snapshotId))+"/apply";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3497,6 +3510,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<APIError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

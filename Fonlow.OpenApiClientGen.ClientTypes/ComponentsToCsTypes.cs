@@ -969,6 +969,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					return text;
 				}
 
+				var c =enumList.Count;
+
 				throw new CodeGenOperationException("Mixed up enum.");
 			}).ToArray();
 		}

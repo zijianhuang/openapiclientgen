@@ -542,7 +542,8 @@ namespace MyNS
 		/// <param name="softRestart">Specify <code>true</code> to perform a soft restart, applies the configuration settings and restarts the apps if necessary. The default is <code>false</code>, which always restarts and reprovisions the apps</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task AppServicePlans_RestartWebAppsAsync(string resourceGroupName, string name, bool softRestart, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServicePlans_RestartWebAppsReturn> AppServicePlans_RestartWebAppsAsync(string resourceGroupName, string name, bool softRestart, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/restartSites&softRestart="+softRestart+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -550,6 +551,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServicePlans_RestartWebAppsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -955,7 +958,8 @@ namespace MyNS
 		/// <param name="workerName">Name of worker machine, which typically starts with RD.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task AppServicePlans_RebootWorkerAsync(string resourceGroupName, string name, string workerName, string subscriptionId, string api_version)
+		/// <returns>App Service error response.</returns>
+		public async Task<AppServicePlans_RebootWorkerReturn> AppServicePlans_RebootWorkerAsync(string resourceGroupName, string name, string workerName, string subscriptionId, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/workers/"+ (workerName==null? "" : System.Uri.EscapeDataString(workerName))+"/reboot&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -963,6 +967,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServicePlans_RebootWorkerReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1747,6 +1753,69 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
+	public class AppServicePlans_RestartWebAppsReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServicePlans_RestartWebAppsReturnError Error { get; set; }
+	}
+	
+	public class AppServicePlans_RestartWebAppsReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServicePlans_RestartWebAppsReturnErrorDetails[] AppServicePlans_RestartWebAppsReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServicePlans_RestartWebAppsReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
 	public class AppServicePlans_ListWebAppsReturn
 	{
 		
@@ -2015,6 +2084,69 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
 		public object Properties { get; set; }
+	}
+	
+	public class AppServicePlans_RebootWorkerReturn
+	{
+		
+		/// <summary>
+		/// Error model.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="error")]
+		public AppServicePlans_RebootWorkerReturnError Error { get; set; }
+	}
+	
+	public class AppServicePlans_RebootWorkerReturnError
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="details")]
+		public AppServicePlans_RebootWorkerReturnErrorDetails[] AppServicePlans_RebootWorkerReturnErrorDetails { get; set; }
+		
+		/// <summary>
+		/// More information to debug error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="innererror")]
+		public string Innererror { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
+	}
+	
+	public class AppServicePlans_RebootWorkerReturnErrorDetails
+	{
+		
+		/// <summary>
+		/// Standardized string to programmatically identify the error.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
+		
+		/// <summary>
+		/// Detailed error description and debugging information.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="target")]
+		public string Target { get; set; }
 	}
 }
 

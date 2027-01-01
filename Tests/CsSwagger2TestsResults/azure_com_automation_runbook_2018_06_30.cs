@@ -1388,7 +1388,8 @@ namespace MyNS
 		/// <param name="automationAccountName">The name of the automation account.</param>
 		/// <param name="runbookName">The parameters supplied to the publish runbook operation.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task Runbook_PublishAsync(string subscriptionId, string resourceGroupName, string automationAccountName, string runbookName, string api_version)
+		/// <returns>Automation error response describing why the operation failed.</returns>
+		public async Task<Runbook_PublishReturn> Runbook_PublishAsync(string subscriptionId, string resourceGroupName, string automationAccountName, string runbookName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/runbooks/"+ (runbookName==null? "" : System.Uri.EscapeDataString(runbookName))+"/publish&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1396,12 +1397,30 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Runbook_PublishReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
 				responseMessage.Dispose();
 			}
 		}
+	}
+	
+	public class Runbook_PublishReturn
+	{
+		
+		/// <summary>
+		/// Error code
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="code")]
+		public string Code { get; set; }
+		
+		/// <summary>
+		/// Error message indicating why the operation failed.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="message")]
+		public string Message { get; set; }
 	}
 }
 

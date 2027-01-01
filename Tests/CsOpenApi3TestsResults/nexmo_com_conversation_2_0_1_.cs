@@ -100,7 +100,7 @@ namespace MyNS
 		public ChannelLeg_ids[] ChannelLeg_ids { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="to")]
-		public Channel To { get; set; }
+		public _0 To { get; set; }
 		
 		/// <summary>
 		/// Channel type
@@ -200,7 +200,7 @@ namespace MyNS
 	/// Event Body
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Event_body
+	public class Event_body : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -727,7 +727,8 @@ namespace MyNS
 		/// Create an event
 		/// CreateEvent conversations/{conversation_id}/events
 		/// </summary>
-		public async Task CreateEventAsync(CreateEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Create New Event Response Payload Object</returns>
+		public async Task<CreateEventReturn> CreateEventAsync(CreateEventPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "conversations/{conversation_id}/events";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -742,6 +743,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateEventReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -835,7 +838,8 @@ namespace MyNS
 		/// Create a member
 		/// CreateMember conversations/{conversation_id}/members
 		/// </summary>
-		public async Task CreateMemberAsync(CreateMemberPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Create or invite Member in invite state </returns>
+		public async Task<CreateMemberReturn> CreateMemberAsync(CreateMemberPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "conversations/{conversation_id}/members";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -850,6 +854,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreateMemberReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1481,6 +1487,28 @@ namespace MyNS
 		public string Type { get; set; }
 	}
 	
+	public class CreateEventReturn
+	{
+		
+		/// <summary>
+		/// A link towards a conversation event included in Conversation API
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="href")]
+		public string Href { get; set; }
+		
+		/// <summary>
+		/// Event id. This is a progressive integer
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// Time of event creation
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="timestamp")]
+		public string Timestamp { get; set; }
+	}
+	
 	public class GetMembersReturn
 	{
 		
@@ -1563,6 +1591,46 @@ namespace MyNS
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="user_id")]
+		public string User_id { get; set; }
+	}
+	
+	public class CreateMemberReturn
+	{
+		
+		/// <summary>
+		/// A user who joins a conversation as a member can have one channel per membership type. Channels can be `app`, `phone`, `sip`, `websocket`, or `vbc`
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="channel")]
+		public Channel Channel { get; set; }
+		
+		/// <summary>
+		/// A link towards a member included in Conversation API
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="href")]
+		public string Href { get; set; }
+		
+		/// <summary>
+		/// Member ID
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="initiator")]
+		public Initiator Initiator { get; set; }
+		
+		/// <summary>
+		/// The state that the member is in. Possible values are `invited`, `joined`, `left`, or `unknown`
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="state")]
+		public Event_retrievedState State { get; set; }
+		
+		[System.Runtime.Serialization.DataMember(Name="timestamp")]
+		public Timestamp_res_member Timestamp { get; set; }
+		
+		/// <summary>
+		/// User ID
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="user_id")]
 		public string User_id { get; set; }
 	}

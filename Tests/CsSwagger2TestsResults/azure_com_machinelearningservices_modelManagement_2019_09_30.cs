@@ -1925,7 +1925,8 @@ namespace MyNS
 		/// <param name="workspace">The name of the workspace.</param>
 		/// <param name="imageId">The Image Id.</param>
 		/// <param name="requestBody">The payload that is used to create the Profile.</param>
-		public async Task Profiles_CreateAsync(string subscriptionId, string resourceGroup, string workspace, string imageId, ProfileRequestBase requestBody)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ModelErrorResponse> Profiles_CreateAsync(string subscriptionId, string resourceGroup, string workspace, string imageId, ProfileRequestBase requestBody)
 		{
 			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/images/"+ (imageId==null? "" : System.Uri.EscapeDataString(imageId))+"/profiles";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1935,6 +1936,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ModelErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2197,7 +2200,8 @@ namespace MyNS
 		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
 		/// <param name="workspace">The name of the workspace.</param>
 		/// <param name="requestBody">The payload that is used to create the Service.</param>
-		public async Task Services_CreateAsync(string subscriptionId, string resourceGroup, string workspace, CreateServiceRequest requestBody)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ModelErrorResponse> Services_CreateAsync(string subscriptionId, string resourceGroup, string workspace, CreateServiceRequest requestBody)
 		{
 			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/services";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2207,6 +2211,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ModelErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

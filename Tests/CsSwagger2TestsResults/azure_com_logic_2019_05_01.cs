@@ -11144,7 +11144,8 @@ namespace MyNS
 		/// <param name="triggerName">The workflow trigger name.</param>
 		/// <param name="historyName">The workflow trigger history name. Corresponds to the run name for triggers that resulted in a run.</param>
 		/// <param name="api_version">The API version.</param>
-		public async Task WorkflowTriggerHistories_ResubmitAsync(string subscriptionId, string resourceGroupName, string workflowName, string triggerName, string historyName, string api_version)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<ErrorResponse> WorkflowTriggerHistories_ResubmitAsync(string subscriptionId, string resourceGroupName, string workflowName, string triggerName, string historyName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"/histories/"+ (historyName==null? "" : System.Uri.EscapeDataString(historyName))+"/resubmit&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11152,6 +11153,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11220,7 +11223,8 @@ namespace MyNS
 		/// <param name="workflowName">The workflow name.</param>
 		/// <param name="triggerName">The workflow trigger name.</param>
 		/// <param name="api_version">The API version.</param>
-		public async Task WorkflowTriggers_RunAsync(string subscriptionId, string resourceGroupName, string workflowName, string triggerName, string api_version)
+		/// <returns>All status codes are acceptable.</returns>
+		public async Task<Object> WorkflowTriggers_RunAsync(string subscriptionId, string resourceGroupName, string workflowName, string triggerName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"/run&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -11228,6 +11232,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11597,7 +11603,8 @@ namespace MyNS
 		/// <param name="integrationServiceEnvironmentName">The integration service environment name.</param>
 		/// <param name="apiName">The api name.</param>
 		/// <param name="api_version">The API version.</param>
-		public async Task IntegrationServiceEnvironmentManagedApis_DeleteAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string apiName, string api_version)
+		/// <returns>Logic error response describing why the operation failed.</returns>
+		public async Task<ErrorResponse> IntegrationServiceEnvironmentManagedApis_DeleteAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string apiName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"/managedApis/"+ (apiName==null? "" : System.Uri.EscapeDataString(apiName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -11605,6 +11612,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ErrorResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

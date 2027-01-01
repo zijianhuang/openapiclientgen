@@ -196,6 +196,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				return goodResponse201.Description;
 			}
 
+			if (op.Responses.TryGetValue("default", out IOpenApiResponse goodResponseDefault))
+			{
+				return goodResponseDefault.Description;
+			}
+
 			return null;
 		}
 

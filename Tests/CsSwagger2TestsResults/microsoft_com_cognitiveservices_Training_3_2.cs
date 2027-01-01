@@ -2234,6 +2234,7 @@ namespace MyNS
 		/// DeleteProject projects/{projectId}
 		/// </summary>
 		/// <param name="projectId">The project id.</param>
+		/// <returns>Error response</returns>
 		public async Task DeleteProjectAsync(string projectId)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId));
@@ -2329,7 +2330,8 @@ namespace MyNS
 		/// <param name="imageIds">Ids of the images to be deleted. Limited to 256 images per batch.</param>
 		/// <param name="allImages">Flag to specify delete all images, specify this flag or a list of images. Using this flag will return a 202 response to indicate the images are being deleted.</param>
 		/// <param name="allIterations">Removes these images from all iterations, not just the current workspace. Using this flag will return a 202 response to indicate the images are being deleted.</param>
-		public async Task DeleteImagesAsync(string projectId, string[] imageIds, bool allImages, bool allIterations)
+		/// <returns>Error response</returns>
+		public async Task<CustomVisionError> DeleteImagesAsync(string projectId, string[] imageIds, bool allImages, bool allIterations)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/images&"+string.Join("&", imageIds.Select(z => $"imageIds={System.Uri.EscapeDataString(z.ToString())}"))+"&allImages="+allImages+"&allIterations="+allIterations;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2337,6 +2339,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomVisionError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2431,6 +2435,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="projectId">The project id.</param>
 		/// <param name="regionIds">Regions to delete. Limited to 64.</param>
+		/// <returns>Error response</returns>
 		public async Task DeleteImageRegionsAsync(string projectId, string[] regionIds)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/images/regions&"+string.Join("&", regionIds.Select(z => $"regionIds={System.Uri.EscapeDataString(z.ToString())}"));
@@ -2599,6 +2604,7 @@ namespace MyNS
 		/// <param name="projectId">The project id.</param>
 		/// <param name="imageIds">Image ids. Limited to 64 images.</param>
 		/// <param name="tagIds">Tags to be deleted from the specified images. Limited to 20 tags.</param>
+		/// <returns>Error response</returns>
 		public async Task DeleteImageTagsAsync(string projectId, string[] imageIds, string[] tagIds)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/images/tags&"+string.Join("&", imageIds.Select(z => $"imageIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", tagIds.Select(z => $"tagIds={System.Uri.EscapeDataString(z.ToString())}"));
@@ -2779,6 +2785,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="projectId">The project id.</param>
 		/// <param name="iterationId">The iteration id.</param>
+		/// <returns>Error response</returns>
 		public async Task DeleteIterationAsync(string projectId, string iterationId)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/iterations/"+ (iterationId==null? "" : System.Uri.EscapeDataString(iterationId));
@@ -2990,6 +2997,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="projectId">The project id.</param>
 		/// <param name="iterationId">The iteration id.</param>
+		/// <returns>Error response</returns>
 		public async Task UnpublishIterationAsync(string projectId, string iterationId)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/iterations/"+ (iterationId==null? "" : System.Uri.EscapeDataString(iterationId))+"/publish";
@@ -3037,6 +3045,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="projectId">The project id.</param>
 		/// <param name="ids">The prediction ids. Limited to 64.</param>
+		/// <returns>Error response</returns>
 		public async Task DeletePredictionAsync(string projectId, string[] ids)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/predictions&"+string.Join("&", ids.Select(z => $"ids={System.Uri.EscapeDataString(z.ToString())}"));
@@ -3163,6 +3172,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="projectId">The project id.</param>
 		/// <param name="tagId">Id of the tag to be deleted.</param>
+		/// <returns>Error response</returns>
 		public async Task DeleteTagAsync(string projectId, string tagId)
 		{
 			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/tags/"+ (tagId==null? "" : System.Uri.EscapeDataString(tagId));

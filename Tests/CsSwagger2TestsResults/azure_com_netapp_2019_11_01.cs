@@ -1468,6 +1468,7 @@ namespace MyNS
 		// </param>
 		/// <param name="accountName">The name of the NetApp account</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>Error response describing why the operation failed.</returns>
 		public async Task Accounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
@@ -1625,6 +1626,7 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>Error response describing why the operation failed.</returns>
 		public async Task Pools_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
@@ -1802,6 +1804,7 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>Error response describing why the operation failed.</returns>
 		public async Task Volumes_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));

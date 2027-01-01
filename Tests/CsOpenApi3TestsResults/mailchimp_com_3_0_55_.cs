@@ -18,337 +18,6 @@ namespace MyNS
 	using Fonlow.Net.Http;
 	
 	
-	/// <summary>
-	/// Information about subscribers in an Automation email queue.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostAutomationsIdEmailsIdQueueBody
-	{
-		
-		/// <summary>
-		/// The list member's email address.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="email_address")]
-		public string Email_address { get; set; }
-	}
-	
-	/// <summary>
-	/// A folder used to organize campaigns.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostCampaignFoldersBody
-	{
-		
-		/// <summary>
-		/// Name to associate with the folder.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-	}
-	
-	/// <summary>
-	/// Information about a specific product variant.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostEcommerceStoresIdProductsIdVariantsBody
-	{
-		
-		/// <summary>
-		/// The backorders of a product variant.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="backorders")]
-		public string Backorders { get; set; }
-		
-		/// <summary>
-		/// A unique identifier for the product variant.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="id")]
-		public string Id { get; set; }
-		
-		/// <summary>
-		/// The image URL for a product variant.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="image_url")]
-		public string Image_url { get; set; }
-		
-		/// <summary>
-		/// The inventory quantity of a product variant.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="inventory_quantity")]
-		public System.Nullable<System.Int32> Inventory_quantity { get; set; }
-		
-		/// <summary>
-		/// The price of a product variant.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="price")]
-		public System.Nullable<System.Double> Price { get; set; }
-		
-		/// <summary>
-		/// The stock keeping unit (SKU) of a product variant.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="sku")]
-		public string Sku { get; set; }
-		
-		/// <summary>
-		/// The title of a product variant.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="title")]
-		public string Title { get; set; }
-		
-		/// <summary>
-		/// The URL for a product variant.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
-		
-		/// <summary>
-		/// The visibility of a product variant.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="visibility")]
-		public string Visibility { get; set; }
-	}
-	
-	/// <summary>
-	/// An individual folder listed in the File Manager.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostFileManagerFoldersBody
-	{
-		
-		/// <summary>
-		/// The name of the folder.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-	}
-	
-	/// <summary>
-	/// Interest categories organize interests, which are used to group subscribers based on their preferences. These correspond to Group Titles the application.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostListsIdInterestCategoriesBody
-	{
-		
-		/// <summary>
-		/// The order that the categories are displayed in the list. Lower numbers display first.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="display_order")]
-		public System.Nullable<System.Int32> Display_order { get; set; }
-		
-		/// <summary>
-		/// The text description of this category. This field appears on signup forms and is often phrased as a question.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="title")]
-		public string Title { get; set; }
-		
-		/// <summary>
-		/// Determines how this category’s interests appear on signup forms.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="type")]
-		public PostListsIdInterestCategoriesBodyType Type { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public enum PostListsIdInterestCategoriesBodyType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		checkboxes = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		dropdown = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		radio = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		hidden = 3,
-	}
-	
-	/// <summary>
-	/// Assign subscribers to interests to group them together. Interests are referred to as 'group names' in the Mailchimp application.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostListsIdInterestCategoriesIdInterestsBody
-	{
-		
-		/// <summary>
-		/// The display order for interests.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="display_order")]
-		public System.Nullable<System.Int32> Display_order { get; set; }
-		
-		/// <summary>
-		/// The name of the interest. This can be shown publicly on a subscription form.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-	}
-	
-	/// <summary>
-	/// A specific note for a specific member.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostListsIdMembersIdNotesBody
-	{
-		
-		/// <summary>
-		/// The content of the note. Note length is limited to 1,000 characters.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="note")]
-		public string Note { get; set; }
-	}
-	
-	/// <summary>
-	/// Configure a webhook for the given list.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostListsIdWebhooksBody
-	{
-		
-		/// <summary>
-		/// The events that can trigger the webhook and whether they are enabled.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="events")]
-		public PostListsIdWebhooksBodyEvents Events { get; set; }
-		
-		/// <summary>
-		/// The possible sources of any events that can trigger the webhook and whether they are enabled.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="sources")]
-		public PostListsIdWebhooksBodySources Sources { get; set; }
-		
-		/// <summary>
-		/// A valid URL for the Webhook.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
-	}
-	
-	public class PostListsIdWebhooksBodyEvents
-	{
-		
-		/// <summary>
-		/// Whether the webhook is triggered when a campaign is sent or cancelled.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="campaign")]
-		public System.Nullable<System.Boolean> Campaign { get; set; }
-		
-		/// <summary>
-		/// Whether the webhook is triggered when a subscriber's email address is cleaned from the list.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="cleaned")]
-		public System.Nullable<System.Boolean> Cleaned { get; set; }
-		
-		/// <summary>
-		/// Whether the webhook is triggered when a subscriber's profile is updated.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="profile")]
-		public System.Nullable<System.Boolean> Profile { get; set; }
-		
-		/// <summary>
-		/// Whether the webhook is triggered when a list subscriber is added.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="subscribe")]
-		public System.Nullable<System.Boolean> Subscribe { get; set; }
-		
-		/// <summary>
-		/// Whether the webhook is triggered when a list member unsubscribes.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="unsubscribe")]
-		public System.Nullable<System.Boolean> Unsubscribe { get; set; }
-		
-		/// <summary>
-		/// Whether the webhook is triggered when a subscriber's email address is changed.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="upemail")]
-		public System.Nullable<System.Boolean> Upemail { get; set; }
-	}
-	
-	public class PostListsIdWebhooksBodySources
-	{
-		
-		/// <summary>
-		/// Whether the webhook is triggered by admin-initiated actions in the web interface.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="admin")]
-		public System.Nullable<System.Boolean> Admin { get; set; }
-		
-		/// <summary>
-		/// Whether the webhook is triggered by actions initiated via the API.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="api")]
-		public System.Nullable<System.Boolean> Api { get; set; }
-		
-		/// <summary>
-		/// Whether the webhook is triggered by subscriber-initiated actions.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="user")]
-		public System.Nullable<System.Boolean> User { get; set; }
-	}
-	
-	/// <summary>
-	/// A folder used to organize templates.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostTemplateFoldersBody
-	{
-		
-		/// <summary>
-		/// The name of the folder.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-	}
-	
-	/// <summary>
-	/// Information about a specific template.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PostTemplatesBody
-	{
-		
-		/// <summary>
-		/// The id of the folder the template is currently in.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="folder_id")]
-		public string Folder_id { get; set; }
-		
-		/// <summary>
-		/// The raw HTML for the template. We  support the Mailchimp [Template Language](https://mailchimp.com/help/getting-started-with-mailchimps-template-language/) in any HTML code passed via the API.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="html")]
-		public string Html { get; set; }
-		
-		/// <summary>
-		/// The name of the template.
-		/// Required
-		/// </summary>
-		[System.ComponentModel.DataAnnotations.Required()]
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-	}
-	
 	public partial class Misc
 	{
 		
@@ -687,7 +356,8 @@ namespace MyNS
 		/// ArchiveAutomations automations/{workflow_id}/actions/archive
 		/// </summary>
 		/// <param name="workflow_id">The unique id for the Automation workflow.</param>
-		public async Task ArchiveAutomationsAsync(string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<ArchiveAutomationsReturn> ArchiveAutomationsAsync(string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automations/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/actions/archive";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -695,6 +365,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ArchiveAutomationsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -708,7 +380,8 @@ namespace MyNS
 		/// PostAutomationsIdActionsPauseAllEmails automations/{workflow_id}/actions/pause-all-emails
 		/// </summary>
 		/// <param name="workflow_id">The unique id for the Automation workflow.</param>
-		public async Task PostAutomationsIdActionsPauseAllEmailsAsync(string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostAutomationsIdActionsPauseAllEmailsReturn> PostAutomationsIdActionsPauseAllEmailsAsync(string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automations/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/actions/pause-all-emails";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -716,6 +389,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostAutomationsIdActionsPauseAllEmailsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -729,7 +404,8 @@ namespace MyNS
 		/// PostAutomationsIdActionsStartAllEmails automations/{workflow_id}/actions/start-all-emails
 		/// </summary>
 		/// <param name="workflow_id">The unique id for the Automation workflow.</param>
-		public async Task PostAutomationsIdActionsStartAllEmailsAsync(string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostAutomationsIdActionsStartAllEmailsReturn> PostAutomationsIdActionsStartAllEmailsAsync(string workflow_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automations/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/actions/start-all-emails";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -737,6 +413,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostAutomationsIdActionsStartAllEmailsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -779,7 +457,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="workflow_id">The unique id for the Automation workflow.</param>
 		/// <param name="workflow_email_id">The unique id for the Automation workflow email.</param>
-		public async Task DeleteAutomationsIdEmailsIdAsync(string workflow_id, string workflow_email_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteAutomationsIdEmailsIdReturn> DeleteAutomationsIdEmailsIdAsync(string workflow_id, string workflow_email_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automations/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/emails/"+ (workflow_email_id==null? "" : System.Uri.EscapeDataString(workflow_email_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -792,6 +471,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteAutomationsIdEmailsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -866,7 +547,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="workflow_id">The unique id for the Automation workflow.</param>
 		/// <param name="workflow_email_id">The unique id for the Automation workflow email.</param>
-		public async Task PostAutomationsIdEmailsIdActionsPauseAsync(string workflow_id, string workflow_email_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostAutomationsIdEmailsIdActionsPauseReturn> PostAutomationsIdEmailsIdActionsPauseAsync(string workflow_id, string workflow_email_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automations/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/emails/"+ (workflow_email_id==null? "" : System.Uri.EscapeDataString(workflow_email_id))+"/actions/pause";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -874,6 +556,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostAutomationsIdEmailsIdActionsPauseReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -888,7 +572,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="workflow_id">The unique id for the Automation workflow.</param>
 		/// <param name="workflow_email_id">The unique id for the Automation workflow email.</param>
-		public async Task PostAutomationsIdEmailsIdActionsStartAsync(string workflow_id, string workflow_email_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostAutomationsIdEmailsIdActionsStartReturn> PostAutomationsIdEmailsIdActionsStartAsync(string workflow_id, string workflow_email_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "automations/"+ (workflow_id==null? "" : System.Uri.EscapeDataString(workflow_id))+"/emails/"+ (workflow_email_id==null? "" : System.Uri.EscapeDataString(workflow_email_id))+"/actions/start";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -896,6 +581,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostAutomationsIdEmailsIdActionsStartReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1148,7 +835,8 @@ namespace MyNS
 		/// DeleteBatchWebhookId batch-webhooks/{batch_webhook_id}
 		/// </summary>
 		/// <param name="batch_webhook_id">The unique id for the batch webhook.</param>
-		public async Task DeleteBatchWebhookIdAsync(string batch_webhook_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteBatchWebhookIdReturn> DeleteBatchWebhookIdAsync(string batch_webhook_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "batch-webhooks/"+ (batch_webhook_id==null? "" : System.Uri.EscapeDataString(batch_webhook_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1161,6 +849,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteBatchWebhookIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1296,7 +986,8 @@ namespace MyNS
 		/// DeleteBatchesId batches/{batch_id}
 		/// </summary>
 		/// <param name="batch_id">The unique id for the batch operation.</param>
-		public async Task DeleteBatchesIdAsync(string batch_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteBatchesIdReturn> DeleteBatchesIdAsync(string batch_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "batches/"+ (batch_id==null? "" : System.Uri.EscapeDataString(batch_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1309,6 +1000,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteBatchesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1414,7 +1107,8 @@ namespace MyNS
 		/// DeleteCampaignFoldersId campaign-folders/{folder_id}
 		/// </summary>
 		/// <param name="folder_id">The unique id for the campaign folder.</param>
-		public async Task DeleteCampaignFoldersIdAsync(string folder_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteCampaignFoldersIdReturn> DeleteCampaignFoldersIdAsync(string folder_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaign-folders/"+ (folder_id==null? "" : System.Uri.EscapeDataString(folder_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1427,6 +1121,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteCampaignFoldersIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1589,7 +1285,8 @@ namespace MyNS
 		/// DeleteCampaignsId campaigns/{campaign_id}
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task DeleteCampaignsIdAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteCampaignsIdReturn> DeleteCampaignsIdAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1602,6 +1299,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteCampaignsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1675,7 +1374,8 @@ namespace MyNS
 		/// PostCampaignsIdActionsCancelSend campaigns/{campaign_id}/actions/cancel-send
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task PostCampaignsIdActionsCancelSendAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCampaignsIdActionsCancelSendReturn> PostCampaignsIdActionsCancelSendAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/actions/cancel-send";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1683,6 +1383,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCampaignsIdActionsCancelSendReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1719,7 +1421,8 @@ namespace MyNS
 		/// PostCampaignsIdActionsPause campaigns/{campaign_id}/actions/pause
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task PostCampaignsIdActionsPauseAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCampaignsIdActionsPauseReturn> PostCampaignsIdActionsPauseAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/actions/pause";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1727,6 +1430,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCampaignsIdActionsPauseReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1763,7 +1468,8 @@ namespace MyNS
 		/// PostCampaignsIdActionsResume campaigns/{campaign_id}/actions/resume
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task PostCampaignsIdActionsResumeAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCampaignsIdActionsResumeReturn> PostCampaignsIdActionsResumeAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/actions/resume";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1771,6 +1477,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCampaignsIdActionsResumeReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1784,7 +1492,8 @@ namespace MyNS
 		/// PostCampaignsIdActionsSchedule campaigns/{campaign_id}/actions/schedule
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task PostCampaignsIdActionsScheduleAsync(string campaign_id, PostCampaignsIdActionsSchedulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCampaignsIdActionsScheduleReturn> PostCampaignsIdActionsScheduleAsync(string campaign_id, PostCampaignsIdActionsSchedulePostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/actions/schedule";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1799,6 +1508,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCampaignsIdActionsScheduleReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1812,7 +1523,8 @@ namespace MyNS
 		/// PostCampaignsIdActionsSend campaigns/{campaign_id}/actions/send
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task PostCampaignsIdActionsSendAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCampaignsIdActionsSendReturn> PostCampaignsIdActionsSendAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/actions/send";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1820,6 +1532,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCampaignsIdActionsSendReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1833,7 +1547,8 @@ namespace MyNS
 		/// PostCampaignsIdActionsTest campaigns/{campaign_id}/actions/test
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task PostCampaignsIdActionsTestAsync(string campaign_id, PostCampaignsIdActionsTestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCampaignsIdActionsTestReturn> PostCampaignsIdActionsTestAsync(string campaign_id, PostCampaignsIdActionsTestPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/actions/test";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1848,6 +1563,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCampaignsIdActionsTestReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1861,7 +1578,8 @@ namespace MyNS
 		/// PostCampaignsIdActionsUnschedule campaigns/{campaign_id}/actions/unschedule
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
-		public async Task PostCampaignsIdActionsUnscheduleAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCampaignsIdActionsUnscheduleReturn> PostCampaignsIdActionsUnscheduleAsync(string campaign_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/actions/unschedule";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1869,6 +1587,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCampaignsIdActionsUnscheduleReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2003,7 +1723,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="campaign_id">The unique id for the campaign.</param>
 		/// <param name="feedback_id">The unique id for the feedback message.</param>
-		public async Task DeleteCampaignsIdFeedbackIdAsync(string campaign_id, string feedback_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteCampaignsIdFeedbackIdReturn> DeleteCampaignsIdFeedbackIdAsync(string campaign_id, string feedback_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "campaigns/"+ (campaign_id==null? "" : System.Uri.EscapeDataString(campaign_id))+"/feedback/"+ (feedback_id==null? "" : System.Uri.EscapeDataString(feedback_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2016,6 +1737,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteCampaignsIdFeedbackIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2183,7 +1906,8 @@ namespace MyNS
 		/// DeleteConnectedSitesId connected-sites/{connected_site_id}
 		/// </summary>
 		/// <param name="connected_site_id">The unique identifier for the site.</param>
-		public async Task DeleteConnectedSitesIdAsync(string connected_site_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteConnectedSitesIdReturn> DeleteConnectedSitesIdAsync(string connected_site_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "connected-sites/"+ (connected_site_id==null? "" : System.Uri.EscapeDataString(connected_site_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2196,6 +1920,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteConnectedSitesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2239,7 +1965,8 @@ namespace MyNS
 		/// PostConnectedSitesIdActionsVerifyScriptInstallation connected-sites/{connected_site_id}/actions/verify-script-installation
 		/// </summary>
 		/// <param name="connected_site_id">The unique identifier for the site.</param>
-		public async Task PostConnectedSitesIdActionsVerifyScriptInstallationAsync(string connected_site_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostConnectedSitesIdActionsVerifyScriptInstallationReturn> PostConnectedSitesIdActionsVerifyScriptInstallationAsync(string connected_site_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "connected-sites/"+ (connected_site_id==null? "" : System.Uri.EscapeDataString(connected_site_id))+"/actions/verify-script-installation";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2247,6 +1974,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostConnectedSitesIdActionsVerifyScriptInstallationReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2391,7 +2120,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="journey_id">The id for the Journey.</param>
 		/// <param name="step_id">The id for the Step.</param>
-		public async Task PostCustomerJourneysJourneysIdStepsIdActionsTriggerAsync(int journey_id, int step_id, PostCustomerJourneysJourneysIdStepsIdActionsTriggerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostCustomerJourneysJourneysIdStepsIdActionsTriggerReturn> PostCustomerJourneysJourneysIdStepsIdActionsTriggerAsync(int journey_id, int step_id, PostCustomerJourneysJourneysIdStepsIdActionsTriggerPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "customer-journeys/journeys/"+journey_id+"/steps/"+step_id+"/actions/trigger";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2406,6 +2136,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostCustomerJourneysJourneysIdStepsIdActionsTriggerReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2518,7 +2250,8 @@ namespace MyNS
 		/// DeleteEcommerceStoresId ecommerce/stores/{store_id}
 		/// </summary>
 		/// <param name="store_id">The store id.</param>
-		public async Task DeleteEcommerceStoresIdAsync(string store_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdReturn> DeleteEcommerceStoresIdAsync(string store_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2531,6 +2264,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2669,7 +2404,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="store_id">The store id.</param>
 		/// <param name="cart_id">The id for the cart.</param>
-		public async Task DeleteEcommerceStoresIdCartsIdAsync(string store_id, string cart_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdCartsIdReturn> DeleteEcommerceStoresIdCartsIdAsync(string store_id, string cart_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/carts/"+ (cart_id==null? "" : System.Uri.EscapeDataString(cart_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2682,6 +2418,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdCartsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2825,7 +2563,8 @@ namespace MyNS
 		/// <param name="store_id">The store id.</param>
 		/// <param name="cart_id">The id for the cart.</param>
 		/// <param name="line_id">The id for the line item of a cart.</param>
-		public async Task DeleteEcommerceStoresIdCartsLinesIdAsync(string store_id, string cart_id, string line_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdCartsLinesIdReturn> DeleteEcommerceStoresIdCartsLinesIdAsync(string store_id, string cart_id, string line_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/carts/"+ (cart_id==null? "" : System.Uri.EscapeDataString(cart_id))+"/lines/"+ (line_id==null? "" : System.Uri.EscapeDataString(line_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2838,6 +2577,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdCartsLinesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2981,7 +2722,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="store_id">The store id.</param>
 		/// <param name="customer_id">The id for the customer of a store.</param>
-		public async Task DeleteEcommerceStoresIdCustomersIdAsync(string store_id, string customer_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdCustomersIdReturn> DeleteEcommerceStoresIdCustomersIdAsync(string store_id, string customer_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/customers/"+ (customer_id==null? "" : System.Uri.EscapeDataString(customer_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -2994,6 +2736,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdCustomersIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3169,7 +2913,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="store_id">The store id.</param>
 		/// <param name="order_id">The id for the order in a store.</param>
-		public async Task DeleteEcommerceStoresIdOrdersIdAsync(string store_id, string order_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdOrdersIdReturn> DeleteEcommerceStoresIdOrdersIdAsync(string store_id, string order_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/orders/"+ (order_id==null? "" : System.Uri.EscapeDataString(order_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3182,6 +2927,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdOrdersIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3325,7 +3072,8 @@ namespace MyNS
 		/// <param name="store_id">The store id.</param>
 		/// <param name="order_id">The id for the order in a store.</param>
 		/// <param name="line_id">The id for the line item of an order.</param>
-		public async Task DeleteEcommerceStoresIdOrdersIdLinesIdAsync(string store_id, string order_id, string line_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdOrdersIdLinesIdReturn> DeleteEcommerceStoresIdOrdersIdLinesIdAsync(string store_id, string order_id, string line_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/orders/"+ (order_id==null? "" : System.Uri.EscapeDataString(order_id))+"/lines/"+ (line_id==null? "" : System.Uri.EscapeDataString(line_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3338,6 +3086,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdOrdersIdLinesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3480,7 +3230,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="store_id">The store id.</param>
 		/// <param name="product_id">The id for the product of a store.</param>
-		public async Task DeleteEcommerceStoresIdProductsIdAsync(string store_id, string product_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdProductsIdReturn> DeleteEcommerceStoresIdProductsIdAsync(string store_id, string product_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/products/"+ (product_id==null? "" : System.Uri.EscapeDataString(product_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3493,6 +3244,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdProductsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3636,7 +3389,8 @@ namespace MyNS
 		/// <param name="store_id">The store id.</param>
 		/// <param name="product_id">The id for the product of a store.</param>
 		/// <param name="image_id">The id for the product image.</param>
-		public async Task DeleteEcommerceStoresIdProductsIdImagesIdAsync(string store_id, string product_id, string image_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdProductsIdImagesIdReturn> DeleteEcommerceStoresIdProductsIdImagesIdAsync(string store_id, string product_id, string image_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/products/"+ (product_id==null? "" : System.Uri.EscapeDataString(product_id))+"/images/"+ (image_id==null? "" : System.Uri.EscapeDataString(image_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3649,6 +3403,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdProductsIdImagesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3794,7 +3550,8 @@ namespace MyNS
 		/// <param name="store_id">The store id.</param>
 		/// <param name="product_id">The id for the product of a store.</param>
 		/// <param name="variant_id">The id for the product variant.</param>
-		public async Task DeleteEcommerceStoresIdProductsIdVariantsIdAsync(string store_id, string product_id, string variant_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdProductsIdVariantsIdReturn> DeleteEcommerceStoresIdProductsIdVariantsIdAsync(string store_id, string product_id, string variant_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/products/"+ (product_id==null? "" : System.Uri.EscapeDataString(product_id))+"/variants/"+ (variant_id==null? "" : System.Uri.EscapeDataString(variant_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3807,6 +3564,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdProductsIdVariantsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3981,7 +3740,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="store_id">The store id.</param>
 		/// <param name="promo_rule_id">The id for the promo rule of a store.</param>
-		public async Task DeleteEcommerceStoresIdPromorulesIdAsync(string store_id, string promo_rule_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdPromorulesIdReturn> DeleteEcommerceStoresIdPromorulesIdAsync(string store_id, string promo_rule_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/promo-rules/"+ (promo_rule_id==null? "" : System.Uri.EscapeDataString(promo_rule_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3994,6 +3754,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdPromorulesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4137,7 +3899,8 @@ namespace MyNS
 		/// <param name="store_id">The store id.</param>
 		/// <param name="promo_rule_id">The id for the promo rule of a store.</param>
 		/// <param name="promo_code_id">The id for the promo code of a store.</param>
-		public async Task DeleteEcommerceStoresIdPromocodesIdAsync(string store_id, string promo_rule_id, string promo_code_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteEcommerceStoresIdPromocodesIdReturn> DeleteEcommerceStoresIdPromocodesIdAsync(string store_id, string promo_rule_id, string promo_code_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ecommerce/stores/"+ (store_id==null? "" : System.Uri.EscapeDataString(store_id))+"/promo-rules/"+ (promo_rule_id==null? "" : System.Uri.EscapeDataString(promo_rule_id))+"/promo-codes/"+ (promo_code_id==null? "" : System.Uri.EscapeDataString(promo_code_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4150,6 +3913,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteEcommerceStoresIdPromocodesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4362,7 +4127,8 @@ namespace MyNS
 		/// DeleteFileManagerFilesId file-manager/files/{file_id}
 		/// </summary>
 		/// <param name="file_id">The unique id for the File Manager file.</param>
-		public async Task DeleteFileManagerFilesIdAsync(string file_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteFileManagerFilesIdReturn> DeleteFileManagerFilesIdAsync(string file_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-manager/files/"+ (file_id==null? "" : System.Uri.EscapeDataString(file_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4375,6 +4141,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteFileManagerFilesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4513,7 +4281,8 @@ namespace MyNS
 		/// DeleteFileManagerFoldersId file-manager/folders/{folder_id}
 		/// </summary>
 		/// <param name="folder_id">The unique id for the File Manager folder.</param>
-		public async Task DeleteFileManagerFoldersIdAsync(string folder_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteFileManagerFoldersIdReturn> DeleteFileManagerFoldersIdAsync(string folder_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "file-manager/folders/"+ (folder_id==null? "" : System.Uri.EscapeDataString(folder_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4526,6 +4295,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteFileManagerFoldersIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4704,7 +4475,8 @@ namespace MyNS
 		/// DeleteLandingPageId landing-pages/{page_id}
 		/// </summary>
 		/// <param name="page_id">The unique id for the page.</param>
-		public async Task DeleteLandingPageIdAsync(string page_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteLandingPageIdReturn> DeleteLandingPageIdAsync(string page_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "landing-pages/"+ (page_id==null? "" : System.Uri.EscapeDataString(page_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4717,6 +4489,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteLandingPageIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4791,7 +4565,8 @@ namespace MyNS
 		/// PostLandingPageIdActionsPublish landing-pages/{page_id}/actions/publish
 		/// </summary>
 		/// <param name="page_id">The unique id for the page.</param>
-		public async Task PostLandingPageIdActionsPublishAsync(string page_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostLandingPageIdActionsPublishReturn> PostLandingPageIdActionsPublishAsync(string page_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "landing-pages/"+ (page_id==null? "" : System.Uri.EscapeDataString(page_id))+"/actions/publish";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4799,6 +4574,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostLandingPageIdActionsPublishReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4812,7 +4589,8 @@ namespace MyNS
 		/// PostLandingPageIdActionsUnpublish landing-pages/{page_id}/actions/unpublish
 		/// </summary>
 		/// <param name="page_id">The unique id for the page.</param>
-		public async Task PostLandingPageIdActionsUnpublishAsync(string page_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostLandingPageIdActionsUnpublishReturn> PostLandingPageIdActionsUnpublishAsync(string page_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "landing-pages/"+ (page_id==null? "" : System.Uri.EscapeDataString(page_id))+"/actions/unpublish";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4820,6 +4598,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostLandingPageIdActionsUnpublishReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4934,7 +4714,8 @@ namespace MyNS
 		/// DeleteListsId lists/{list_id}
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
-		public async Task DeleteListsIdAsync(string list_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdReturn> DeleteListsIdAsync(string list_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4947,6 +4728,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5319,7 +5102,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="interest_category_id">The unique ID for the interest category.</param>
-		public async Task DeleteListsIdInterestCategoriesIdAsync(string list_id, string interest_category_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdInterestCategoriesIdReturn> DeleteListsIdInterestCategoriesIdAsync(string list_id, string interest_category_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/interest-categories/"+ (interest_category_id==null? "" : System.Uri.EscapeDataString(interest_category_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5332,6 +5116,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdInterestCategoriesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5475,7 +5261,8 @@ namespace MyNS
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="interest_category_id">The unique ID for the interest category.</param>
 		/// <param name="interest_id">The specific interest or 'group name'.</param>
-		public async Task DeleteListsIdInterestCategoriesIdInterestsIdAsync(string list_id, string interest_category_id, string interest_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdInterestCategoriesIdInterestsIdReturn> DeleteListsIdInterestCategoriesIdInterestsIdAsync(string list_id, string interest_category_id, string interest_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/interest-categories/"+ (interest_category_id==null? "" : System.Uri.EscapeDataString(interest_category_id))+"/interests/"+ (interest_id==null? "" : System.Uri.EscapeDataString(interest_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5488,6 +5275,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdInterestCategoriesIdInterestsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5697,7 +5486,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="subscriber_hash">The MD5 hash of the lowercase version of the list member's email address. This endpoint also accepts a list member's email address or contact_id.</param>
-		public async Task DeleteListsIdMembersIdAsync(string list_id, string subscriber_hash, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdMembersIdReturn> DeleteListsIdMembersIdAsync(string list_id, string subscriber_hash, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/members/"+ (subscriber_hash==null? "" : System.Uri.EscapeDataString(subscriber_hash));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5710,6 +5500,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdMembersIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5819,7 +5611,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="subscriber_hash">The MD5 hash of the lowercase version of the list member's email address.</param>
-		public async Task PostListsIdMembersHashActionsDeletePermanentAsync(string list_id, string subscriber_hash, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostListsIdMembersHashActionsDeletePermanentReturn> PostListsIdMembersHashActionsDeletePermanentAsync(string list_id, string subscriber_hash, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/members/"+ (subscriber_hash==null? "" : System.Uri.EscapeDataString(subscriber_hash))+"/actions/delete-permanent";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5827,6 +5620,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostListsIdMembersHashActionsDeletePermanentReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5944,7 +5739,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="subscriber_hash">The MD5 hash of the lowercase version of the list member's email address. This endpoint also accepts a list member's email address or contact_id.</param>
-		public async Task PostListMemberEventsAsync(string list_id, string subscriber_hash, PostListMemberEventsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostListMemberEventsReturn> PostListMemberEventsAsync(string list_id, string subscriber_hash, PostListMemberEventsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/members/"+ (subscriber_hash==null? "" : System.Uri.EscapeDataString(subscriber_hash))+"/events";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5959,6 +5755,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostListMemberEventsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6073,7 +5871,8 @@ namespace MyNS
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="subscriber_hash">The MD5 hash of the lowercase version of the list member's email address. This endpoint also accepts a list member's email address or contact_id.</param>
 		/// <param name="note_id">The id for the note.</param>
-		public async Task DeleteListsIdMembersIdNotesIdAsync(string list_id, string subscriber_hash, string note_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdMembersIdNotesIdReturn> DeleteListsIdMembersIdNotesIdAsync(string list_id, string subscriber_hash, string note_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/members/"+ (subscriber_hash==null? "" : System.Uri.EscapeDataString(subscriber_hash))+"/notes/"+ (note_id==null? "" : System.Uri.EscapeDataString(note_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6086,6 +5885,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdMembersIdNotesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6199,7 +6000,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="subscriber_hash">The MD5 hash of the lowercase version of the list member's email address.</param>
-		public async Task PostListMemberTagsAsync(string list_id, string subscriber_hash, PostListMemberTagsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<PostListMemberTagsReturn> PostListMemberTagsAsync(string list_id, string subscriber_hash, PostListMemberTagsPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/members/"+ (subscriber_hash==null? "" : System.Uri.EscapeDataString(subscriber_hash))+"/tags";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6214,6 +6016,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostListMemberTagsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6294,7 +6098,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="merge_id">The id for the merge field.</param>
-		public async Task DeleteListsIdMergeFieldsIdAsync(string list_id, string merge_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdMergeFieldsIdReturn> DeleteListsIdMergeFieldsIdAsync(string list_id, string merge_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/merge-fields/"+ (merge_id==null? "" : System.Uri.EscapeDataString(merge_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6307,6 +6112,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdMergeFieldsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6455,7 +6262,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="segment_id">The unique id for the segment.</param>
-		public async Task DeleteListsIdSegmentsIdAsync(string list_id, string segment_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdSegmentsIdReturn> DeleteListsIdSegmentsIdAsync(string list_id, string segment_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/segments/"+ (segment_id==null? "" : System.Uri.EscapeDataString(segment_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6468,6 +6276,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdSegmentsIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6648,7 +6458,8 @@ namespace MyNS
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="segment_id">The unique id for the segment.</param>
 		/// <param name="subscriber_hash">The MD5 hash of the lowercase version of the list member's email address.</param>
-		public async Task DeleteListsIdSegmentsIdMembersIdAsync(string list_id, string segment_id, string subscriber_hash, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdSegmentsIdMembersIdReturn> DeleteListsIdSegmentsIdMembersIdAsync(string list_id, string segment_id, string subscriber_hash, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/segments/"+ (segment_id==null? "" : System.Uri.EscapeDataString(segment_id))+"/members/"+ (subscriber_hash==null? "" : System.Uri.EscapeDataString(subscriber_hash));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6661,6 +6472,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdSegmentsIdMembersIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6732,7 +6545,7 @@ namespace MyNS
 		/// GetListsIdSurveys lists/{list_id}/surveys
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
-		public async Task GetListsIdSurveysAsync(string list_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetListsIdSurveysReturn> GetListsIdSurveysAsync(string list_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/surveys";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6745,6 +6558,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GetListsIdSurveysReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6759,7 +6574,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="survey_id">The ID of the survey.</param>
-		public async Task GetListsIdSurveysIdAsync(string list_id, string survey_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetListsIdSurveysIdReturn> GetListsIdSurveysIdAsync(string list_id, string survey_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/surveys/"+ (survey_id==null? "" : System.Uri.EscapeDataString(survey_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6772,6 +6587,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GetListsIdSurveysIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6812,7 +6629,7 @@ namespace MyNS
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="survey_id">The ID of the survey.</param>
 		/// <returns>Survey Published</returns>
-		public async Task PostListsIdSurveysIdActionsPublishAsync(string list_id, string survey_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PostListsIdSurveysIdActionsPublishReturn> PostListsIdSurveysIdActionsPublishAsync(string list_id, string survey_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/surveys/"+ (survey_id==null? "" : System.Uri.EscapeDataString(survey_id))+"/actions/publish";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6820,6 +6637,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostListsIdSurveysIdActionsPublishReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6835,7 +6654,7 @@ namespace MyNS
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="survey_id">The ID of the survey.</param>
 		/// <returns>Survey Instance</returns>
-		public async Task PostListsIdSurveysIdActionsUnpublishAsync(string list_id, string survey_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PostListsIdSurveysIdActionsUnpublishReturn> PostListsIdSurveysIdActionsUnpublishAsync(string list_id, string survey_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/surveys/"+ (survey_id==null? "" : System.Uri.EscapeDataString(survey_id))+"/actions/unpublish";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6843,6 +6662,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PostListsIdSurveysIdActionsUnpublishReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6944,7 +6765,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="list_id">The unique ID for the list.</param>
 		/// <param name="webhook_id">The webhook's id.</param>
-		public async Task DeleteListsIdWebhooksIdAsync(string list_id, string webhook_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteListsIdWebhooksIdReturn> DeleteListsIdWebhooksIdAsync(string list_id, string webhook_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "lists/"+ (list_id==null? "" : System.Uri.EscapeDataString(list_id))+"/webhooks/"+ (webhook_id==null? "" : System.Uri.EscapeDataString(webhook_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6957,6 +6779,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteListsIdWebhooksIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8289,7 +8113,8 @@ namespace MyNS
 		/// DeleteTemplateFoldersId template-folders/{folder_id}
 		/// </summary>
 		/// <param name="folder_id">The unique id for the template folder.</param>
-		public async Task DeleteTemplateFoldersIdAsync(string folder_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteTemplateFoldersIdReturn> DeleteTemplateFoldersIdAsync(string folder_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "template-folders/"+ (folder_id==null? "" : System.Uri.EscapeDataString(folder_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -8302,6 +8127,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteTemplateFoldersIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8446,7 +8273,8 @@ namespace MyNS
 		/// DeleteTemplatesId templates/{template_id}
 		/// </summary>
 		/// <param name="template_id">The unique id for the template.</param>
-		public async Task DeleteTemplatesIdAsync(string template_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteTemplatesIdReturn> DeleteTemplatesIdAsync(string template_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates/"+ (template_id==null? "" : System.Uri.EscapeDataString(template_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -8459,6 +8287,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteTemplatesIdReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8620,7 +8450,8 @@ namespace MyNS
 		/// DeleteVerifiedDomain verified-domains/{domain_name}
 		/// </summary>
 		/// <param name="domain_name">The domain name.</param>
-		public async Task DeleteVerifiedDomainAsync(string domain_name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>An error generated by the Mailchimp API.</returns>
+		public async Task<DeleteVerifiedDomainReturn> DeleteVerifiedDomainAsync(string domain_name, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "verified-domains/"+ (domain_name==null? "" : System.Uri.EscapeDataString(domain_name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -8633,6 +8464,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteVerifiedDomainReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10978,6 +10811,138 @@ namespace MyNS
 		public GetAutomationsReturnAutomationsTrigger_settingsRuntimeHoursType Type { get; set; }
 	}
 	
+	public class ArchiveAutomationsReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class PostAutomationsIdActionsPauseAllEmailsReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class PostAutomationsIdActionsStartAllEmailsReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetAutomationsIdEmailsReturn
 	{
 		
@@ -11723,6 +11688,50 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public GetAutomationsReturnAutomationsTrigger_settingsRuntimeHoursType Type { get; set; }
+	}
+	
+	public class DeleteAutomationsIdEmailsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetAutomationsIdEmailsIdReturn
@@ -12945,6 +12954,94 @@ namespace MyNS
 		public GetAutomationsReturnAutomationsTrigger_settingsRuntimeHoursType Type { get; set; }
 	}
 	
+	public class PostAutomationsIdEmailsIdActionsPauseReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class PostAutomationsIdEmailsIdActionsStartReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetAutomationsIdEmailsIdQueueReturn
 	{
 		
@@ -13731,6 +13828,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteBatchWebhookIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetBatchWebhookReturn
 	{
 		
@@ -14201,6 +14342,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteBatchesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetBatchesIdReturn
 	{
 		
@@ -14471,6 +14656,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="targetSchema")]
 		public string TargetSchema { get; set; }
+	}
+	
+	public class DeleteCampaignFoldersIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetCampaignFoldersIdReturn
@@ -17096,6 +17325,50 @@ namespace MyNS
 		public System.Nullable<System.Int32> Subject_line { get; set; }
 	}
 	
+	public class DeleteCampaignsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetCampaignsIdReturn
 	{
 		
@@ -19311,6 +19584,50 @@ namespace MyNS
 		public System.Nullable<System.Int32> Subject_line { get; set; }
 	}
 	
+	public class PostCampaignsIdActionsCancelSendReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class PostCampaignsIdActionsCreateResendReturn
 	{
 		
@@ -20193,6 +20510,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subject_line")]
 		public System.Nullable<System.Int32> Subject_line { get; set; }
+	}
+	
+	public class PostCampaignsIdActionsPauseReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class PostCampaignsIdActionsReplicateReturn
@@ -21079,6 +21440,50 @@ namespace MyNS
 		public System.Nullable<System.Int32> Subject_line { get; set; }
 	}
 	
+	public class PostCampaignsIdActionsResumeReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class PostCampaignsIdActionsSchedulePostBody
 	{
 		
@@ -21123,6 +21528,94 @@ namespace MyNS
 		public int Batch_delay { get; set; }
 	}
 	
+	public class PostCampaignsIdActionsScheduleReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class PostCampaignsIdActionsSendReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class PostCampaignsIdActionsTestPostBody
 	{
 		
@@ -21152,6 +21645,94 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		plaintext = 1,
+	}
+	
+	public class PostCampaignsIdActionsTestReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class PostCampaignsIdActionsUnscheduleReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetCampaignsIdContentReturn
@@ -21853,6 +22434,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteCampaignsIdFeedbackIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetCampaignsIdFeedbackIdReturn
 	{
 		
@@ -22461,6 +23086,50 @@ namespace MyNS
 		public string Url { get; set; }
 	}
 	
+	public class DeleteConnectedSitesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetConnectedSitesIdReturn
 	{
 		
@@ -22561,6 +23230,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="url")]
 		public string Url { get; set; }
+	}
+	
+	public class PostConnectedSitesIdActionsVerifyScriptInstallationReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public enum GetConversationsHas_unread_messages
@@ -23183,6 +23896,50 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="email_address")]
 		public string Email_address { get; set; }
+	}
+	
+	public class PostCustomerJourneysJourneysIdStepsIdActionsTriggerReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetEcommerceOrdersReturn
@@ -24766,6 +25523,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="url")]
 		public string Url { get; set; }
+	}
+	
+	public class DeleteEcommerceStoresIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetEcommerceStoresIdReturn
@@ -26492,6 +27293,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteEcommerceStoresIdCartsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetEcommerceStoresIdCartsIdReturn
 	{
 		
@@ -27640,6 +28485,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteEcommerceStoresIdCartsLinesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetEcommerceStoresIdCartsIdLinesIdReturn
 	{
 		
@@ -28330,6 +29219,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="province_code")]
 		public string Province_code { get; set; }
+	}
+	
+	public class DeleteEcommerceStoresIdCustomersIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetEcommerceStoresIdCustomersIdReturn
@@ -30953,6 +31886,50 @@ namespace MyNS
 		public string Province_code { get; set; }
 	}
 	
+	public class DeleteEcommerceStoresIdOrdersIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetEcommerceStoresIdOrdersIdReturn
 	{
 		
@@ -33100,6 +34077,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteEcommerceStoresIdOrdersIdLinesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetEcommerceStoresIdOrdersIdLinesIdReturn
 	{
 		
@@ -34132,6 +35153,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteEcommerceStoresIdProductsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetEcommerceStoresIdProductsIdReturn
 	{
 		
@@ -35064,6 +36129,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteEcommerceStoresIdProductsIdImagesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetEcommerceStoresIdProductsIdImagesIdReturn
 	{
 		
@@ -35496,6 +36605,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="targetSchema")]
 		public string TargetSchema { get; set; }
+	}
+	
+	public class DeleteEcommerceStoresIdProductsIdVariantsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetEcommerceStoresIdProductsIdVariantsIdReturn
@@ -36289,6 +37442,50 @@ namespace MyNS
 		percentage = 1,
 	}
 	
+	public class DeleteEcommerceStoresIdPromorulesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetEcommerceStoresIdPromorulesIdReturn
 	{
 		
@@ -36890,6 +38087,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="targetSchema")]
 		public string TargetSchema { get; set; }
+	}
+	
+	public class DeleteEcommerceStoresIdPromocodesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetEcommerceStoresIdPromocodesIdReturn
@@ -37842,6 +39083,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteFileManagerFilesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetFileManagerFilesIdReturn
 	{
 		
@@ -38280,6 +39565,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="targetSchema")]
 		public string TargetSchema { get; set; }
+	}
+	
+	public class DeleteFileManagerFoldersIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetFileManagerFoldersIdReturn
@@ -39073,6 +40402,50 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Track_with_mailchimp { get; set; }
 	}
 	
+	public class DeleteLandingPageIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetLandingPageIdReturn
 	{
 		
@@ -39441,6 +40814,94 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Track_with_mailchimp { get; set; }
 	}
 	
+	public class PostLandingPageIdActionsPublishReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class PostLandingPageIdActionsUnpublishReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetLandingPageIdContentReturn
 	{
 		
@@ -39678,16 +41139,16 @@ namespace MyNS
 		/// <summary>
 		/// The email address to send [subscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_subscribe")]
-		public string Notify_on_subscribe { get; set; } = "false";
+		public string Notify_on_subscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The email address to send [unsubscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_unsubscribe")]
-		public string Notify_on_unsubscribe { get; set; } = "false";
+		public string Notify_on_unsubscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The [permission reminder](https://mailchimp.com/help/edit-the-permission-reminder/) for the list.
@@ -40013,16 +41474,16 @@ namespace MyNS
 		/// <summary>
 		/// The email address to send [subscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_subscribe")]
-		public string Notify_on_subscribe { get; set; } = "false";
+		public string Notify_on_subscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The email address to send [unsubscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_unsubscribe")]
-		public string Notify_on_unsubscribe { get; set; } = "false";
+		public string Notify_on_unsubscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The [permission reminder](https://mailchimp.com/help/edit-the-permission-reminder/) for the list.
@@ -40219,16 +41680,16 @@ namespace MyNS
 		/// <summary>
 		/// The email address to send [subscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_subscribe")]
-		public string Notify_on_subscribe { get; set; } = "false";
+		public string Notify_on_subscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The email address to send [unsubscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_unsubscribe")]
-		public string Notify_on_unsubscribe { get; set; } = "false";
+		public string Notify_on_unsubscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The [permission reminder](https://mailchimp.com/help/edit-the-permission-reminder/) for the list.
@@ -40493,6 +41954,50 @@ namespace MyNS
 		public System.Nullable<System.Int32> Unsubscribe_count_since_send { get; set; }
 	}
 	
+	public class DeleteListsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetListsIdReturn
 	{
 		
@@ -40577,16 +42082,16 @@ namespace MyNS
 		/// <summary>
 		/// The email address to send [subscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_subscribe")]
-		public string Notify_on_subscribe { get; set; } = "false";
+		public string Notify_on_subscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The email address to send [unsubscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_unsubscribe")]
-		public string Notify_on_unsubscribe { get; set; } = "false";
+		public string Notify_on_unsubscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The [permission reminder](https://mailchimp.com/help/edit-the-permission-reminder/) for the list.
@@ -40901,16 +42406,16 @@ namespace MyNS
 		/// <summary>
 		/// The email address to send [subscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_subscribe")]
-		public string Notify_on_subscribe { get; set; } = "false";
+		public string Notify_on_subscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The email address to send [unsubscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_unsubscribe")]
-		public string Notify_on_unsubscribe { get; set; } = "false";
+		public string Notify_on_unsubscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The [permission reminder](https://mailchimp.com/help/edit-the-permission-reminder/) for the list.
@@ -41111,16 +42616,16 @@ namespace MyNS
 		/// <summary>
 		/// The email address to send [subscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_subscribe")]
-		public string Notify_on_subscribe { get; set; } = "false";
+		public string Notify_on_subscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The email address to send [unsubscribe notifications](https://mailchimp.com/help/change-subscribe-and-unsubscribe-notifications/) to.
 		/// </summary>
-		[System.ComponentModel.DefaultValue("false")]
+		[System.ComponentModel.DefaultValue(false)]
 		[System.Runtime.Serialization.DataMember(Name="notify_on_unsubscribe")]
-		public string Notify_on_unsubscribe { get; set; } = "false";
+		public string Notify_on_unsubscribe { get; set; } = false;
 		
 		/// <summary>
 		/// The [permission reminder](https://mailchimp.com/help/edit-the-permission-reminder/) for the list.
@@ -43088,7 +44593,7 @@ namespace MyNS
 		/// Determines how this category’s interests appear on signup forms.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public PostListsIdInterestCategoriesBodyType Type { get; set; }
+		public System.Nullable<GetListsIdInterestCategoriesReturnCategoriesType> Type { get; set; }
 	}
 	
 	public class GetListsIdInterestCategoriesReturnCategories_links
@@ -43123,6 +44628,23 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="targetSchema")]
 		public string TargetSchema { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public enum GetListsIdInterestCategoriesReturnCategoriesType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		checkboxes = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		dropdown = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		radio = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		hidden = 3,
 	}
 	
 	public class PostListsIdInterestCategoriesReturn
@@ -43162,7 +44684,7 @@ namespace MyNS
 		/// Determines how this category’s interests appear on signup forms.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public PostListsIdInterestCategoriesBodyType Type { get; set; }
+		public GetListsIdInterestCategoriesReturnCategoriesType Type { get; set; }
 	}
 	
 	public class PostListsIdInterestCategoriesReturn_links
@@ -43197,6 +44719,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="targetSchema")]
 		public string TargetSchema { get; set; }
+	}
+	
+	public class DeleteListsIdInterestCategoriesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdInterestCategoriesIdReturn
@@ -43236,7 +44802,7 @@ namespace MyNS
 		/// Determines how this category’s interests appear on signup forms.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public PostListsIdInterestCategoriesBodyType Type { get; set; }
+		public GetListsIdInterestCategoriesReturnCategoriesType Type { get; set; }
 	}
 	
 	public class GetListsIdInterestCategoriesIdReturn_links
@@ -43310,7 +44876,7 @@ namespace MyNS
 		/// Determines how this category’s interests appear on signup forms.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public PostListsIdInterestCategoriesBodyType Type { get; set; }
+		public GetListsIdInterestCategoriesReturnCategoriesType Type { get; set; }
 	}
 	
 	public class PatchListsIdInterestCategoriesIdReturn_links
@@ -43573,6 +45139,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="targetSchema")]
 		public string TargetSchema { get; set; }
+	}
+	
+	public class DeleteListsIdInterestCategoriesIdInterestsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdInterestCategoriesIdInterestsIdReturn
@@ -44805,6 +46415,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
+	}
+	
+	public class DeleteListsIdMembersIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdMembersIdReturn
@@ -46184,6 +47838,50 @@ namespace MyNS
 		public string Name { get; set; }
 	}
 	
+	public class PostListsIdMembersHashActionsDeletePermanentReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetListsIdMembersIdActivityReturn
 	{
 		
@@ -46473,6 +48171,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
 		public System.Collections.Generic.Dictionary<string, string> Properties { get; set; }
+	}
+	
+	public class PostListMemberEventsReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdMembersIdGoalsReturn
@@ -46836,6 +48578,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteListsIdMembersIdNotesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetListsIdMembersIdNotesIdReturn
 	{
 		
@@ -47145,6 +48931,50 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		active = 1,
+	}
+	
+	public class PostListMemberTagsReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdMergeFieldsReturn
@@ -47629,6 +49459,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="size")]
 		public System.Nullable<System.Int32> Size { get; set; }
+	}
+	
+	public class DeleteListsIdMergeFieldsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdMergeFieldsIdReturn
@@ -48348,6 +50222,50 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		fuzzy = 2,
+	}
+	
+	public class DeleteListsIdSegmentsIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdSegmentsIdReturn
@@ -49864,6 +51782,50 @@ namespace MyNS
 		public System.Nullable<System.Double> Avg_open_rate { get; set; }
 	}
 	
+	public class DeleteListsIdSegmentsIdMembersIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetListsIdSignupFormsReturn
 	{
 		
@@ -50655,6 +52617,94 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
 		public string Value { get; set; }
+	}
+	
+	public class GetListsIdSurveysReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class GetListsIdSurveysIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class PostListsIdSurveysIdActionsCreateEmailReturn
@@ -51541,6 +53591,94 @@ namespace MyNS
 		public System.Nullable<System.Int32> Subject_line { get; set; }
 	}
 	
+	public class PostListsIdSurveysIdActionsPublishReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
+	public class PostListsIdSurveysIdActionsUnpublishReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class SearchTagsByNameReturn
 	{
 		
@@ -51905,6 +54043,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="user")]
 		public System.Nullable<System.Boolean> User { get; set; }
+	}
+	
+	public class DeleteListsIdWebhooksIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetListsIdWebhooksIdReturn
@@ -61271,6 +63453,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteTemplateFoldersIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetTemplateFoldersIdReturn
 	{
 		
@@ -61759,6 +63985,50 @@ namespace MyNS
 		public string TargetSchema { get; set; }
 	}
 	
+	public class DeleteTemplatesIdReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
+	}
+	
 	public class GetTemplatesIdReturn
 	{
 		
@@ -62171,6 +64441,50 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="verified")]
 		public System.Nullable<System.Boolean> Verified { get; set; }
+	}
+	
+	public class DeleteVerifiedDomainReturn
+	{
+		
+		/// <summary>
+		/// A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="detail")]
+		public string Detail { get; set; }
+		
+		/// <summary>
+		/// A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="instance")]
+		public string Instance { get; set; }
+		
+		/// <summary>
+		/// The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="status")]
+		public int Status { get; set; }
+		
+		/// <summary>
+		/// A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="title")]
+		public string Title { get; set; }
+		
+		/// <summary>
+		/// An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.
+		/// Required
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Required()]
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public string Type { get; set; }
 	}
 	
 	public class GetVerifiedDomainReturn

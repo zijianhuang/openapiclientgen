@@ -28,8 +28,11 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember()]
 		public Links _links { get; set; }
 		
+		/// <summary>
+		/// The ID allocated to your application by Nexmo.
+		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="id")]
-		public ApplicationBase Id { get; set; }
+		public string Id { get; set; }
 		
 		/// <summary>
 		/// The Nexmo product that you access with this application.
@@ -46,11 +49,12 @@ namespace MyNS
 		public Messages Messages { get; set; }
 		
 		/// <summary>
+		/// The name of your application
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="name")]
-		public ApplicationBase Name { get; set; }
+		public string Name { get; set; }
 		
 		/// <summary>
 		/// The Nexmo product that you access with this application.
@@ -73,23 +77,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="href")]
 		public string Href { get; set; }
-	}
-	
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ApplicationBase
-	{
-		
-		/// <summary>
-		/// The ID allocated to your application by Nexmo.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="id")]
-		public string Id { get; set; }
-		
-		/// <summary>
-		/// The name of your application
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
 	}
 	
 	/// <summary>
@@ -216,6 +203,23 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
+	public class ApplicationBase
+	{
+		
+		/// <summary>
+		/// The ID allocated to your application by Nexmo.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="id")]
+		public string Id { get; set; }
+		
+		/// <summary>
+		/// The name of your application
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
 	public class ApplicationCreated : Application
 	{
 		
@@ -232,7 +236,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public ApplicationsBase _embedded { get; set; }
+		public _embedded _embedded { get; set; }
 		
 		/// <summary>
 		/// A series of links between resources in this API in the following [HAL specification](http://stateless.co/hal_specification.html).
@@ -243,25 +247,28 @@ namespace MyNS
 		public Links _links { get; set; }
 		
 		/// <summary>
+		/// The number of items associated with your account.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="count")]
-		public ApplicationsBase Count { get; set; }
+		public int Count { get; set; }
 		
 		/// <summary>
+		/// The offset from the first page.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="page_index")]
-		public ApplicationsBase Page_index { get; set; }
+		public int Page_index { get; set; }
 		
 		/// <summary>
+		/// The number of items returned on each call to this endpoint. The default is 10 records.
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="page_size")]
-		public ApplicationsBase Page_size { get; set; }
+		public int Page_size { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -367,7 +374,8 @@ namespace MyNS
 		/// You use a `POST` request to create a new application.
 		/// CreateApplication 
 		/// </summary>
-		public async Task CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<ApplicationCreated> CreateApplicationAsync(CreateApplicationPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -382,6 +390,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApplicationCreated>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

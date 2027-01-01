@@ -1539,7 +1539,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="serviceName">The name of the Service resource.</param>
-		public async Task Services_DeleteAsync(Services_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName)
+		/// <returns>Error response describing why the operation failed.</returns>
+		public async Task<CloudError> Services_DeleteAsync(Services_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -1547,6 +1548,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudError>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
