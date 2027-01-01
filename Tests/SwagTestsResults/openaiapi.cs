@@ -25819,9 +25819,9 @@ namespace MyNS
 		/// <param name="metadata">Optional metadata filter. To filter, use the syntax `metadata[k]=v`. Alternatively, set `metadata=null` to indicate no metadata.
 		///</param>
 		/// <returns>OK</returns>
-		public async Task<ListPaginatedFineTuningJobsResponse> ListPaginatedFineTuningJobsAsync(string after, int limit, string metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ListPaginatedFineTuningJobsResponse> ListPaginatedFineTuningJobsAsync(string after, int limit, System.Collections.Generic.Dictionary<string, string> metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + (metadata==null? "" : System.Uri.EscapeDataString(metadata));
+			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + metadata;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -25853,9 +25853,9 @@ namespace MyNS
 		/// <param name="metadata">Optional metadata filter. To filter, use the syntax `metadata[k]=v`. Alternatively, set `metadata=null` to indicate no metadata.
 		///</param>
 		/// <returns>OK</returns>
-		public ListPaginatedFineTuningJobsResponse ListPaginatedFineTuningJobs(string after, int limit, string metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public ListPaginatedFineTuningJobsResponse ListPaginatedFineTuningJobs(string after, int limit, System.Collections.Generic.Dictionary<string, string> metadata, System.Threading.CancellationToken cancellationToken, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + (metadata==null? "" : System.Uri.EscapeDataString(metadata));
+			var requestUri = "fine_tuning/jobs?after=" + (after==null? "" : System.Uri.EscapeDataString(after))+"&limit="+limit+"&metadata=" + metadata;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

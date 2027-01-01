@@ -575,43 +575,43 @@ export namespace MyNS {
 
 	/** Model information */
 	export interface TestModel {
-		stringDict?: {[id: string]: string };
-		dateDict?: {[id: string]: Date };
-		intDict?: {[id: string]: number };
-		int32Dict?: {[id: string]: number };
-		int64Dict?: {[id: string]: string };
-		floatDict?: {[id: string]: number };
-		doubleDict?: {[id: string]: number };
-		numberDict?: {[id: string]: number };
-		tagDict?: {[id: string]: Tag };
-		objectDict?: {[id: string]: any };
+		stringDict?: { [id: string]: string };
+		dateDict?: { [id: string]: Date };
+		intDict?: { [id: string]: number };
+		int32Dict?: { [id: string]: number };
+		int64Dict?: { [id: string]: string };
+		floatDict?: { [id: string]: number };
+		doubleDict?: { [id: string]: number };
+		numberDict?: { [id: string]: number };
+		tagDict?: { [id: string]: Tag };
+		objectDict?: { [id: string]: string };
 	}
 
 	/** Model information */
 	export interface TestModelFormProperties {
-		stringDict: FormControl<{[id: string]: string } | null | undefined>,
-		dateDict: FormControl<{[id: string]: Date } | null | undefined>,
-		intDict: FormControl<{[id: string]: number } | null | undefined>,
-		int32Dict: FormControl<{[id: string]: number } | null | undefined>,
-		int64Dict: FormControl<{[id: string]: string } | null | undefined>,
-		floatDict: FormControl<{[id: string]: number } | null | undefined>,
-		doubleDict: FormControl<{[id: string]: number } | null | undefined>,
-		numberDict: FormControl<{[id: string]: number } | null | undefined>,
-		tagDict: FormControl<{[id: string]: Tag } | null | undefined>,
-		objectDict: FormControl<{[id: string]: any } | null | undefined>,
+		stringDict: FormControl<{ [id: string]: string } | null | undefined>,
+		dateDict: FormControl<{ [id: string]: Date } | null | undefined>,
+		intDict: FormControl<{ [id: string]: number } | null | undefined>,
+		int32Dict: FormControl<{ [id: string]: number } | null | undefined>,
+		int64Dict: FormControl<{ [id: string]: string } | null | undefined>,
+		floatDict: FormControl<{ [id: string]: number } | null | undefined>,
+		doubleDict: FormControl<{ [id: string]: number } | null | undefined>,
+		numberDict: FormControl<{ [id: string]: number } | null | undefined>,
+		tagDict: FormControl<{ [id: string]: Tag } | null | undefined>,
+		objectDict: FormControl<{ [id: string]: string } | null | undefined>,
 	}
 	export function CreateTestModelFormGroup() {
 		return new FormGroup<TestModelFormProperties>({
-			stringDict: new FormControl<{[id: string]: string } | null | undefined>(undefined),
-			dateDict: new FormControl<{[id: string]: Date } | null | undefined>(undefined),
-			intDict: new FormControl<{[id: string]: number } | null | undefined>(undefined),
-			int32Dict: new FormControl<{[id: string]: number } | null | undefined>(undefined),
-			int64Dict: new FormControl<{[id: string]: string } | null | undefined>(undefined),
-			floatDict: new FormControl<{[id: string]: number } | null | undefined>(undefined),
-			doubleDict: new FormControl<{[id: string]: number } | null | undefined>(undefined),
-			numberDict: new FormControl<{[id: string]: number } | null | undefined>(undefined),
-			tagDict: new FormControl<{[id: string]: Tag } | null | undefined>(undefined),
-			objectDict: new FormControl<{[id: string]: any } | null | undefined>(undefined),
+			stringDict: new FormControl<{ [id: string]: string } | null | undefined>(undefined),
+			dateDict: new FormControl<{ [id: string]: Date } | null | undefined>(undefined),
+			intDict: new FormControl<{ [id: string]: number } | null | undefined>(undefined),
+			int32Dict: new FormControl<{ [id: string]: number } | null | undefined>(undefined),
+			int64Dict: new FormControl<{ [id: string]: string } | null | undefined>(undefined),
+			floatDict: new FormControl<{ [id: string]: number } | null | undefined>(undefined),
+			doubleDict: new FormControl<{ [id: string]: number } | null | undefined>(undefined),
+			numberDict: new FormControl<{ [id: string]: number } | null | undefined>(undefined),
+			tagDict: new FormControl<{ [id: string]: Tag } | null | undefined>(undefined),
+			objectDict: new FormControl<{ [id: string]: string } | null | undefined>(undefined),
 		});
 
 	}

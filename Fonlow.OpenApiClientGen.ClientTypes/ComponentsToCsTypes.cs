@@ -166,7 +166,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 						}
 						else if (itemsType != default) // add type alias as something like "using Code_frequency_stat = int[];"
 						{
-							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(itemsType.ToString().ToLowerOrdinal(), items.Format);
+							var clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(itemsType.GetJsonSchemaTypeString().ToLowerOrdinal(), items.Format);
 							var typeNameX = TypeRefHelper.ArrayAsIEnumerableDerivedToType(clrType.Name, settings.ArrayAs);
 							TypeAliasDic.Add(refId, typeNameX);
 						}
@@ -204,7 +204,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if (type.HasValue && type != JsonSchemaType.Object)
 				{
-					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.ToString().ToLowerOrdinal(), null);
+					Type clrType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(type.GetJsonSchemaTypeString().ToLowerOrdinal(), null);
 					TypeAliasDic.Add(refId, clrType.FullName);
 					Trace.TraceInformation($"TypeAliasDic.Add({refId}, {clrType.FullName}) -- clrType: {clrType.FullName}");
 				}
@@ -379,6 +379,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType.GetJsonSchemaTypeString().ToLowerOrdinal());
 			bool isRequired = schema.Required != null && schema.Required.Contains(refId); //compare with the original key
 			string defaultValue = GetDefaultValue(propertySchema);
+
 			if (!string.IsNullOrEmpty(defaultValue) && settings.SpecialTokens != null) // for open ai and alike, with something like <|endoftext|>
 			{
 				if (settings.SpecialTokens.TryGetValue(defaultValue, out string found))
@@ -520,7 +521,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if ((primitivePropertyType & JsonSchemaType.Object) == JsonSchemaType.Object && propertySchema.AdditionalProperties != null) // for dictionary
 				{
-					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string));
+					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string)); //JSON object property names are always strings. OpenAPI's additionalProperties describes only the values of the map.
 					CodeTypeReference dicValueTypeRef;
 					IOpenApiSchema valueSchema = propertySchema.AdditionalProperties;
 					if (valueSchema.Properties is not { Count: > 0 } //not casual type

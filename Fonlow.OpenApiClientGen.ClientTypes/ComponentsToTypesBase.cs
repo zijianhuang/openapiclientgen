@@ -508,7 +508,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			}
 			else
 			{
-				if (schemaType == JsonSchemaType.Array) // for array
+				if ((schemaType & JsonSchemaType.Array) == JsonSchemaType.Array) // for array
 				{
 					var r = CreateArrayCodeTypeReference(propertySchema, containerName, propertyName, null, null);
 					return r.Item1;
@@ -530,7 +530,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 					return TypeRefHelper.TranslateToClientTypeReference(casualTypeName);
 				}
-				else if (schemaType == JsonSchemaType.Object && propertySchema.AdditionalProperties != null) // for dictionary
+				else if ((schemaType & JsonSchemaType.Object) == JsonSchemaType.Object && propertySchema.AdditionalProperties != null) // for dictionary in PropertySchemaToCodeTypeReference
 				{
 					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string));
 					CodeTypeReference dicValueTypeRef = PropertySchemaToCodeTypeReference(propertySchema.AdditionalProperties, containerName, propertyName);
