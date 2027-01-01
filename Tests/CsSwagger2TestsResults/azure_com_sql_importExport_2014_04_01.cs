@@ -568,7 +568,8 @@ namespace MyNS
 		/// <param name="databaseName">The name of the database to import into</param>
 		/// <param name="extensionName">The name of the operation to perform</param>
 		/// <param name="requestBody">The required parameters for importing a Bacpac into a database.</param>
-		public async Task Databases_CreateImportOperationAsync(string api_version, string subscriptionId, string resourceGroupName, string serverName, string databaseName, Databases_CreateImportOperationExtensionName extensionName, ImportExtensionRequest requestBody)
+		/// <returns>OK</returns>
+		public async Task<ImportExportResponse> Databases_CreateImportOperationAsync(string api_version, string subscriptionId, string resourceGroupName, string serverName, string databaseName, Databases_CreateImportOperationExtensionName extensionName, ImportExtensionRequest requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/extensions/"+extensionName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -578,6 +579,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ImportExportResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

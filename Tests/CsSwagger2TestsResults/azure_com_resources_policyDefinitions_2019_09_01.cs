@@ -390,7 +390,8 @@ namespace MyNS
 		/// <param name="api_version">The API version to use for the operation.</param>
 		/// <param name="managementGroupId">The ID of the management group.</param>
 		/// <param name="requestBody">The policy definition properties.</param>
-		public async Task PolicyDefinitions_CreateOrUpdateAtManagementGroupAsync(string policyDefinitionName, string api_version, string managementGroupId, PolicyDefinition requestBody)
+		/// <returns>Created - Returns information about the policy definition.</returns>
+		public async Task<PolicyDefinition> PolicyDefinitions_CreateOrUpdateAtManagementGroupAsync(string policyDefinitionName, string api_version, string managementGroupId, PolicyDefinition requestBody)
 		{
 			var requestUri = "providers/Microsoft.Management/managementgroups/"+ (managementGroupId==null? "" : System.Uri.EscapeDataString(managementGroupId))+"/providers/Microsoft.Authorization/policyDefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -400,6 +401,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PolicyDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -491,7 +494,8 @@ namespace MyNS
 		/// <param name="api_version">The API version to use for the operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
 		/// <param name="requestBody">The policy definition properties.</param>
-		public async Task PolicyDefinitions_CreateOrUpdateAsync(string policyDefinitionName, string api_version, string subscriptionId, PolicyDefinition requestBody)
+		/// <returns>Created - Returns information about the policy definition.</returns>
+		public async Task<PolicyDefinition> PolicyDefinitions_CreateOrUpdateAsync(string policyDefinitionName, string api_version, string subscriptionId, PolicyDefinition requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/policyDefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -501,6 +505,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PolicyDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

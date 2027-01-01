@@ -2545,7 +2545,8 @@ namespace MyNS
 		// </param>
 		/// <param name="api_version">API version.</param>
 		/// <param name="requestBody">Machine Group resource to create.</param>
-		public async Task MachineGroups_CreateAsync(string subscriptionId, string resourceGroupName, string workspaceName, string api_version, MachineGroup requestBody)
+		/// <returns>The operation completed successfully.</returns>
+		public async Task<MachineGroup> MachineGroups_CreateAsync(string subscriptionId, string resourceGroupName, string workspaceName, string api_version, MachineGroup requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.OperationalInsights/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/features/serviceMap/machineGroups&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2555,6 +2556,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MachineGroup>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

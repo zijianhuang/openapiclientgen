@@ -165,7 +165,8 @@ namespace MyNS
 		/// <param name="serverName">The name of the server.</param>
 		/// <param name="communicationLinkName">The name of the server communication link.</param>
 		/// <param name="requestBody">The required parameters for creating a server communication link.</param>
-		public async Task ServerCommunicationLinks_CreateOrUpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string serverName, string communicationLinkName, ServerCommunicationLink requestBody)
+		/// <returns>Created</returns>
+		public async Task<ServerCommunicationLink> ServerCommunicationLinks_CreateOrUpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string serverName, string communicationLinkName, ServerCommunicationLink requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/communicationLinks/"+ (communicationLinkName==null? "" : System.Uri.EscapeDataString(communicationLinkName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -175,6 +176,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ServerCommunicationLink>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

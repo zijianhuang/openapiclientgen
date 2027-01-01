@@ -365,7 +365,8 @@ namespace MyNS
 		/// </summary>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		public async Task TrafficManagerUserMetricsKeys_CreateOrUpdateAsync(string api_version, string subscriptionId)
+		/// <returns>A new subscription-level key has been created for Real User Metrics collection.</returns>
+		public async Task<TrafficManagerUserMetricsKeyModel> TrafficManagerUserMetricsKeys_CreateOrUpdateAsync(string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Network/trafficManagerUserMetricsKeys?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -373,6 +374,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TrafficManagerUserMetricsKeyModel>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

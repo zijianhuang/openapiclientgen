@@ -151,11 +151,12 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <param name="refId"></param>
 		void AddTypeForRefIdIfNotExist(string refId)
 		{
-			var schema = ComponentsSchemas[refId];
-			if (schema != null)
+
+			if (ComponentsSchemas.TryGetValue(refId, out var schema))
 			{
 				AddTypeToCodeDom(refId, schema);
 			}
+
 		}
 
 		/// <summary>
@@ -165,7 +166,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <returns></returns>
 		public IOpenApiSchema FindSchema(string key)
 		{
-			if (ComponentsSchemas.TryGetValue(key, out IOpenApiSchema v))
+			if (ComponentsSchemas != null && ComponentsSchemas.TryGetValue(key, out IOpenApiSchema v))
 			{
 				return v;
 			}

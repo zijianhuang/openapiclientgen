@@ -215,6 +215,7 @@ namespace MyNS
 		/// Create a filesystem rooted at the specified location. If the filesystem already exists, the operation fails.  This operation does not support conditional HTTP requests.
 		/// Filesystem_Create {filesystem}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Filesystem_CreateAsync()
 		{
 			var requestUri = "{filesystem}";
@@ -305,6 +306,7 @@ namespace MyNS
 		/// <param name="resource">Required only for Create File and Create Directory. The value must be "file" or "directory".</param>
 		/// <param name="continuation">Optional.  When renaming a directory, the number of paths that are renamed with each invocation is limited.  If the number of paths to be renamed exceeds this limit, a continuation token is returned in this response header.  When a continuation token is returned in the response, it must be specified in a subsequent invocation of the rename operation to continue renaming the directory.</param>
 		/// <param name="mode">Optional. Valid only when namespace is enabled. This parameter determines the behavior of the rename operation. The value must be "legacy" or "posix", and the default value will be "posix". </param>
+		/// <returns>The file or directory was created.</returns>
 		public async Task Path_CreateAsync(Path_CreateResource resource, string continuation, Path_CreateMode mode)
 		{
 			var requestUri = "{filesystem}/{path}?resource=" + resource+"&continuation=" + (continuation==null? "" : System.Uri.EscapeDataString(continuation))+"&mode=" + mode;

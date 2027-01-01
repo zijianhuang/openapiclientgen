@@ -338,7 +338,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">The parameters supplied to the create source control sync job operation.</param>
-		public async Task SourceControlSyncJob_CreateAsync(string resourceGroupName, string automationAccountName, string sourceControlName, string sourceControlSyncJobId, string subscriptionId, string api_version, SourceControlSyncJobCreateParameters requestBody)
+		/// <returns>Created</returns>
+		public async Task<SourceControlSyncJob> SourceControlSyncJob_CreateAsync(string resourceGroupName, string automationAccountName, string sourceControlName, string sourceControlSyncJobId, string subscriptionId, string api_version, SourceControlSyncJobCreateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/sourceControls/"+ (sourceControlName==null? "" : System.Uri.EscapeDataString(sourceControlName))+"/sourceControlSyncJobs/"+ (sourceControlSyncJobId==null? "" : System.Uri.EscapeDataString(sourceControlSyncJobId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -348,6 +349,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SourceControlSyncJob>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

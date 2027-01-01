@@ -10,11 +10,14 @@ namespace OpenApiDirTests
 	public partial class OpenApi3Tests
 	{
 		readonly IOpenApiDirTestHelper helper;
-		const string openDirName= "openapi-directory20240114";
+		const string openDirName = "openapi-directory20240114";
 		public OpenApi3Tests(ITestOutputHelper output)
 		{
 			helper = new CSharpTestHelperForOpenApiDir(output, "openapi.yaml", OpenApi3CodeGenSettings.Default,
-				(string expected, string s) => Assert.Equal(expected, s, ignoreAllWhiteSpace: true),
+				(string expected, string s) =>
+				{
+					Assert.Equal(expected, s, ignoreAllWhiteSpace: true);
+				},
 				(bool success) => Assert.True(success));
 		}
 

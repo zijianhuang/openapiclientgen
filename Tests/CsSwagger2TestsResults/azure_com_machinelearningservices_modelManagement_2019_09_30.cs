@@ -2333,7 +2333,8 @@ namespace MyNS
 		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
 		/// <param name="workspace">The name of the workspace.</param>
 		/// <param name="id">The Service Id.</param>
-		public async Task Services_GetServiceTokenAsync(string subscriptionId, string resourceGroup, string workspace, string id)
+		/// <returns>Success</returns>
+		public async Task<AuthToken> Services_GetServiceTokenAsync(string subscriptionId, string resourceGroup, string workspace, string id)
 		{
 			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/services/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/token";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2341,6 +2342,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AuthToken>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

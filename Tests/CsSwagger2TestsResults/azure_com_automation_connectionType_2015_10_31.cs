@@ -301,7 +301,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">The parameters supplied to the create or update connection type operation.</param>
-		public async Task ConnectionType_CreateOrUpdateAsync(string resourceGroupName, string automationAccountName, string connectionTypeName, string subscriptionId, string api_version, ConnectionTypeCreateOrUpdateParameters requestBody)
+		/// <returns>Created</returns>
+		public async Task<ConnectionType> ConnectionType_CreateOrUpdateAsync(string resourceGroupName, string automationAccountName, string connectionTypeName, string subscriptionId, string api_version, ConnectionTypeCreateOrUpdateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/connectionTypes/"+ (connectionTypeName==null? "" : System.Uri.EscapeDataString(connectionTypeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -311,6 +312,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ConnectionType>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

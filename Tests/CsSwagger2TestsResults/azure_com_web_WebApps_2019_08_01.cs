@@ -6238,7 +6238,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Details of MSDeploy operation</param>
-		public async Task WebApps_CreateMSDeployOperationAsync(string resourceGroupName, string name, string subscriptionId, string api_version, MSDeploy requestBody)
+		/// <returns>Deployment is scheduled.</returns>
+		public async Task<MSDeployStatus> WebApps_CreateMSDeployOperationAsync(string resourceGroupName, string name, string subscriptionId, string api_version, MSDeploy requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/extensions/MSDeploy&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6248,6 +6249,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MSDeployStatus>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6418,7 +6421,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Function details.</param>
-		public async Task WebApps_CreateFunctionAsync(string resourceGroupName, string name, string functionName, string subscriptionId, string api_version, FunctionEnvelope requestBody)
+		/// <returns>Function created.</returns>
+		public async Task<FunctionEnvelope> WebApps_CreateFunctionAsync(string resourceGroupName, string name, string functionName, string subscriptionId, string api_version, FunctionEnvelope requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6428,6 +6432,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FunctionEnvelope>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7258,7 +7264,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Details of MSDeploy operation</param>
-		public async Task WebApps_CreateInstanceMSDeployOperationAsync(string resourceGroupName, string name, string instanceId, string subscriptionId, string api_version, MSDeploy requestBody)
+		/// <returns>Deployment is scheduled.</returns>
+		public async Task<MSDeployStatus> WebApps_CreateInstanceMSDeployOperationAsync(string resourceGroupName, string name, string instanceId, string subscriptionId, string api_version, MSDeploy requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/instances/"+ (instanceId==null? "" : System.Uri.EscapeDataString(instanceId))+"/extensions/MSDeploy&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7268,6 +7275,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MSDeployStatus>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10906,7 +10915,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Details of MSDeploy operation</param>
-		public async Task WebApps_CreateMSDeployOperationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, MSDeploy requestBody)
+		/// <returns>Deployment is scheduled.</returns>
+		public async Task<MSDeployStatus> WebApps_CreateMSDeployOperationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, MSDeploy requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/extensions/MSDeploy&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -10916,6 +10926,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MSDeployStatus>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11092,7 +11104,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Function details.</param>
-		public async Task WebApps_CreateInstanceFunctionSlotAsync(string resourceGroupName, string name, string functionName, string slot, string subscriptionId, string api_version, FunctionEnvelope requestBody)
+		/// <returns>Function created.</returns>
+		public async Task<FunctionEnvelope> WebApps_CreateInstanceFunctionSlotAsync(string resourceGroupName, string name, string functionName, string slot, string subscriptionId, string api_version, FunctionEnvelope requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -11102,6 +11115,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<FunctionEnvelope>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11959,7 +11974,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Details of MSDeploy operation</param>
-		public async Task WebApps_CreateInstanceMSDeployOperationSlotAsync(string resourceGroupName, string name, string slot, string instanceId, string subscriptionId, string api_version, MSDeploy requestBody)
+		/// <returns>Deployment is scheduled.</returns>
+		public async Task<MSDeployStatus> WebApps_CreateInstanceMSDeployOperationSlotAsync(string resourceGroupName, string name, string slot, string instanceId, string subscriptionId, string api_version, MSDeploy requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/instances/"+ (instanceId==null? "" : System.Uri.EscapeDataString(instanceId))+"/extensions/MSDeploy&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -11969,6 +11985,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MSDeployStatus>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

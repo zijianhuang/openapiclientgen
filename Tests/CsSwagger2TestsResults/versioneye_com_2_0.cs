@@ -79,6 +79,7 @@ namespace MyNS
 		/// PostGithubHookProjectId github/hook/{project_id}
 		/// </summary>
 		/// <param name="project_id">Project ID</param>
+		/// <returns>github service hook</returns>
 		public async Task PostGithubHookProjectIdAsync(string project_id)
 		{
 			var requestUri = "github/hook/"+ (project_id==null? "" : System.Uri.EscapeDataString(project_id));
@@ -199,6 +200,7 @@ namespace MyNS
 		/// PostGithubRepoKey github/{repo_key}
 		/// </summary>
 		/// <param name="repo_key">encoded repo name</param>
+		/// <returns>imports project file from github</returns>
 		public async Task PostGithubRepoKeyAsync(string repo_key, PostGithubRepoKeyPostBody requestBody)
 		{
 			var requestUri = "github/"+ (repo_key==null? "" : System.Uri.EscapeDataString(repo_key));
@@ -388,6 +390,7 @@ namespace MyNS
 		/// 
 		/// PostOrganisationsOrgaNameInventoryDiff organisations/{orga_name}/inventory_diff
 		/// </summary>
+		/// <returns>Creates an inventory diff object</returns>
 		public async Task PostOrganisationsOrgaNameInventoryDiffAsync(int orga_name, PostOrganisationsOrgaNameInventoryDiffPostBody requestBody)
 		{
 			var requestUri = "organisations/"+orga_name+"/inventory_diff";
@@ -615,6 +618,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="lang">Programming language</param>
 		/// <param name="prod_key"> Package product key. </param>
+		/// <returns>follow your favorite software package</returns>
 		public async Task PostProductsLangProdKeyFollowAsync(string lang, string prod_key)
 		{
 			var requestUri = "products/"+ (lang==null? "" : System.Uri.EscapeDataString(lang))+"/"+ (prod_key==null? "" : System.Uri.EscapeDataString(prod_key))+"/follow";
@@ -706,6 +710,7 @@ namespace MyNS
 		/// <param name="lang"> programming language </param>
 		/// <param name="prod_key"> product key </param>
 		/// <param name="prod_version"> product version </param>
+		/// <returns>suggest a license for an artifact</returns>
 		public async Task PostProductsLangProdKeyProdVersionLicenseAsync(string lang, string prod_key, string prod_version, PostProductsLangProdKeyProdVersionLicensePostBody requestBody)
 		{
 			var requestUri = "products/"+ (lang==null? "" : System.Uri.EscapeDataString(lang))+"/"+ (prod_key==null? "" : System.Uri.EscapeDataString(prod_key))+"/"+ (prod_version==null? "" : System.Uri.EscapeDataString(prod_version))+"/license";
@@ -742,6 +747,7 @@ namespace MyNS
 		/// <param name="lang"> programming language </param>
 		/// <param name="prod_key"> product key </param>
 		/// <param name="prod_version"> product version </param>
+		/// <returns>upload scm changelogs to an artifact</returns>
 		public async Task PostProductsLangProdKeyProdVersionScmChangesAsync(string lang, string prod_key, string prod_version)
 		{
 			var requestUri = "products/"+ (lang==null? "" : System.Uri.EscapeDataString(lang))+"/"+ (prod_key==null? "" : System.Uri.EscapeDataString(prod_key))+"/"+ (prod_version==null? "" : System.Uri.EscapeDataString(prod_version))+"/scm_changes";
@@ -791,6 +797,7 @@ namespace MyNS
 		/// 
 		/// PostProjects projects
 		/// </summary>
+		/// <returns>upload project file and create a new project</returns>
 		public async Task PostProjectsAsync(PostProjectsPostBody requestBody)
 		{
 			var requestUri = "projects";
@@ -947,6 +954,7 @@ namespace MyNS
 		/// PostProjectsProjectKey projects/{project_key}
 		/// </summary>
 		/// <param name="project_key">Project ID</param>
+		/// <returns>update project with new file</returns>
 		public async Task PostProjectsProjectKeyAsync(string project_key, PostProjectsProjectKeyPostBody requestBody)
 		{
 			var requestUri = "projects/"+ (project_key==null? "" : System.Uri.EscapeDataString(project_key));
@@ -1152,6 +1160,7 @@ namespace MyNS
 		/// You need to append your api_key to request.
 		/// PostSessions sessions
 		/// </summary>
+		/// <returns>creates new sessions</returns>
 		public async Task PostSessionsAsync(PostSessionsPostBody requestBody)
 		{
 			var requestUri = "sessions";
@@ -1174,6 +1183,7 @@ namespace MyNS
 		/// You need to append your api_key to request.
 		/// PostSessionsLogin sessions/login
 		/// </summary>
+		/// <returns>creates new sessions</returns>
 		public async Task PostSessionsLoginAsync(PostSessionsLoginPostBody requestBody)
 		{
 			var requestUri = "sessions/login";

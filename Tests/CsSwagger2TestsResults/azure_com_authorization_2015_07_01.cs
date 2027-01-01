@@ -701,7 +701,8 @@ namespace MyNS
 		/// <param name="roleAssignmentId">The fully qualified ID of the role assignment, including the scope, resource name and resource type. Use the format, /{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}. Example: /subscriptions/{subId}/resourcegroups/{rgname}//providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">Parameters for the role assignment.</param>
-		public async Task RoleAssignments_CreateByIdAsync(string roleAssignmentId, string api_version, RoleAssignmentCreateParameters requestBody)
+		/// <returns>Created - Returns the role assignment.</returns>
+		public async Task<RoleAssignment> RoleAssignments_CreateByIdAsync(string roleAssignmentId, string api_version, RoleAssignmentCreateParameters requestBody)
 		{
 			var requestUri = ""+ (roleAssignmentId==null? "" : System.Uri.EscapeDataString(roleAssignmentId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -711,6 +712,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -801,7 +804,8 @@ namespace MyNS
 		/// <param name="roleAssignmentName">The name of the role assignment to create. It can be any valid GUID.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">Parameters for the role assignment.</param>
-		public async Task RoleAssignments_CreateAsync(string scope, string roleAssignmentName, string api_version, RoleAssignmentCreateParameters requestBody)
+		/// <returns>Created - Returns information about the role assignment.</returns>
+		public async Task<RoleAssignment> RoleAssignments_CreateAsync(string scope, string roleAssignmentName, string api_version, RoleAssignmentCreateParameters requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleAssignments/"+ (roleAssignmentName==null? "" : System.Uri.EscapeDataString(roleAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -811,6 +815,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -901,7 +907,8 @@ namespace MyNS
 		/// <param name="roleDefinitionId">The ID of the role definition.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">The values for the role definition.</param>
-		public async Task RoleDefinitions_CreateOrUpdateAsync(string scope, string roleDefinitionId, string api_version, RoleDefinition requestBody)
+		/// <returns>OK - Returns information about the role definition.</returns>
+		public async Task<RoleDefinition> RoleDefinitions_CreateOrUpdateAsync(string scope, string roleDefinitionId, string api_version, RoleDefinition requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleDefinitions/"+ (roleDefinitionId==null? "" : System.Uri.EscapeDataString(roleDefinitionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -911,6 +918,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -448,7 +448,8 @@ namespace MyNS
 		/// <param name="policyAssignmentId">The ID of the policy assignment to create. Use the format '{scope}/providers/Microsoft.Authorization/policyAssignments/{policyAssignmentName}'.</param>
 		/// <param name="api_version">The API version to use for the operation.</param>
 		/// <param name="requestBody">Parameters for policy assignment.</param>
-		public async Task PolicyAssignments_CreateByIdAsync(string policyAssignmentId, string api_version, PolicyAssignment requestBody)
+		/// <returns>Created - Returns information about the policy assignment.</returns>
+		public async Task<PolicyAssignment> PolicyAssignments_CreateByIdAsync(string policyAssignmentId, string api_version, PolicyAssignment requestBody)
 		{
 			var requestUri = ""+ (policyAssignmentId==null? "" : System.Uri.EscapeDataString(policyAssignmentId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -458,6 +459,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PolicyAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -526,7 +529,8 @@ namespace MyNS
 		/// <param name="policyAssignmentName">The name of the policy assignment.</param>
 		/// <param name="api_version">The API version to use for the operation.</param>
 		/// <param name="requestBody">Parameters for the policy assignment.</param>
-		public async Task PolicyAssignments_CreateAsync(string scope, string policyAssignmentName, string api_version, PolicyAssignment requestBody)
+		/// <returns>Created - Returns information about the new policy assignment.</returns>
+		public async Task<PolicyAssignment> PolicyAssignments_CreateAsync(string scope, string policyAssignmentName, string api_version, PolicyAssignment requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/policyAssignments/"+ (policyAssignmentName==null? "" : System.Uri.EscapeDataString(policyAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -536,6 +540,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PolicyAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

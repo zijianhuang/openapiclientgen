@@ -219,10 +219,13 @@ namespace Fonlow.OpenApiClientGen.CS
 
 			foreach (KeyValuePair<string, IOpenApiPathItem> p in paths)
 			{
-				foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
+				if (p.Value.Operations != null)
 				{
-					string name = nameComposer.GetContainerName(op.Value, p.Key);
-					names.Add(name);
+					foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
+					{
+						string name = nameComposer.GetContainerName(op.Value, p.Key);
+						names.Add(name);
+					}
 				}
 			}
 

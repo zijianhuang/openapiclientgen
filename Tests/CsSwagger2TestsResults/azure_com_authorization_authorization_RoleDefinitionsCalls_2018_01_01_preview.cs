@@ -336,7 +336,8 @@ namespace MyNS
 		/// <param name="roleDefinitionId">The ID of the role definition.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">The values for the role definition.</param>
-		public async Task RoleDefinitions_CreateOrUpdateAsync(string scope, string roleDefinitionId, string api_version, RoleDefinition requestBody)
+		/// <returns>OK - Returns information about the role definition.</returns>
+		public async Task<RoleDefinition> RoleDefinitions_CreateOrUpdateAsync(string scope, string roleDefinitionId, string api_version, RoleDefinition requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleDefinitions/"+ (roleDefinitionId==null? "" : System.Uri.EscapeDataString(roleDefinitionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -346,6 +347,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

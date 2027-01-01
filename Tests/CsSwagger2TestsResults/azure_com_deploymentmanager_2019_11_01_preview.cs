@@ -1219,7 +1219,8 @@ namespace MyNS
 		/// <param name="artifactSourceName">The name of the artifact source.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">Source object that defines the resource.</param>
-		public async Task ArtifactSources_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string artifactSourceName, string api_version, ArtifactSource requestBody)
+		/// <returns>Created</returns>
+		public async Task<ArtifactSource> ArtifactSources_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string artifactSourceName, string api_version, ArtifactSource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DeploymentManager/artifactSources/"+ (artifactSourceName==null? "" : System.Uri.EscapeDataString(artifactSourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1229,6 +1230,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ArtifactSource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1335,7 +1338,8 @@ namespace MyNS
 		/// <param name="rolloutName">The rollout name.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">Source rollout request object that defines the rollout.</param>
-		public async Task Rollouts_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string rolloutName, string api_version, RolloutRequest requestBody)
+		/// <returns>This is a long running operation. The operation returns a 201 if the request was successfully registered and basic validation is successful. The response includes an Azure-AsyncOperation header that contains the operation status URL. Clients are expected to poll the status URL for the status of the operation.</returns>
+		public async Task<RolloutRequest> Rollouts_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string rolloutName, string api_version, RolloutRequest requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DeploymentManager/rollouts/"+ (rolloutName==null? "" : System.Uri.EscapeDataString(rolloutName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1345,6 +1349,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RolloutRequest>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1503,7 +1509,8 @@ namespace MyNS
 		/// ServiceTopologies_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeploymentManager/serviceTopologies/{serviceTopologyName}
 		/// </summary>
 		/// <param name="requestBody">Source topology object defines the resource.</param>
-		public async Task ServiceTopologies_CreateOrUpdateAsync(ServiceTopologyResource requestBody)
+		/// <returns>OK</returns>
+		public async Task<ServiceTopologyResource> ServiceTopologies_CreateOrUpdateAsync(ServiceTopologyResource requestBody)
 		{
 			var requestUri = "subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeploymentManager/serviceTopologies/{serviceTopologyName}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1513,6 +1520,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ServiceTopologyResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1621,7 +1630,8 @@ namespace MyNS
 		/// <param name="serviceName">The name of the service resource.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">The service object</param>
-		public async Task Services_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string serviceTopologyName, string serviceName, string api_version, ServiceResource requestBody)
+		/// <returns>OK</returns>
+		public async Task<ServiceResource> Services_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string serviceTopologyName, string serviceName, string api_version, ServiceResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DeploymentManager/serviceTopologies/"+ (serviceTopologyName==null? "" : System.Uri.EscapeDataString(serviceTopologyName))+"/services/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1631,6 +1641,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ServiceResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1743,7 +1755,8 @@ namespace MyNS
 		/// <param name="serviceUnitName">The name of the service unit resource.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">The service unit resource object.</param>
-		public async Task ServiceUnits_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string serviceTopologyName, string serviceName, string serviceUnitName, string api_version, ServiceUnitResource requestBody)
+		/// <returns>This is a long running operation. The operation returns a 201 if the validation is complete. The response includes an Azure-AsyncOperation header that contains a status URL. Clients are expected to poll the status URL for the status of the operation.</returns>
+		public async Task<ServiceUnitResource> ServiceUnits_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string serviceTopologyName, string serviceName, string serviceUnitName, string api_version, ServiceUnitResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DeploymentManager/serviceTopologies/"+ (serviceTopologyName==null? "" : System.Uri.EscapeDataString(serviceTopologyName))+"/services/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/serviceUnits/"+ (serviceUnitName==null? "" : System.Uri.EscapeDataString(serviceUnitName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1753,6 +1766,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ServiceUnitResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1857,7 +1872,8 @@ namespace MyNS
 		/// <param name="stepName">The name of the deployment step.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">The step object.</param>
-		public async Task Steps_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string stepName, string api_version, StepResource requestBody)
+		/// <returns>OK</returns>
+		public async Task<StepResource> Steps_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string stepName, string api_version, StepResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DeploymentManager/steps/"+ (stepName==null? "" : System.Uri.EscapeDataString(stepName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1867,6 +1883,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<StepResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

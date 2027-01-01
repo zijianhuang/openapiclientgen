@@ -783,7 +783,8 @@ namespace MyNS
 		/// Evaluations_Create evaluations
 		/// </summary>
 		/// <param name="requestBody">The evaluation job definition.</param>
-		public async Task Evaluations_CreateAsync(EvaluationContract requestBody)
+		/// <returns>Success</returns>
+		public async Task<Evaluation> Evaluations_CreateAsync(EvaluationContract requestBody)
 		{
 			var requestUri = "evaluations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -793,6 +794,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Evaluation>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1011,7 +1014,8 @@ namespace MyNS
 		/// Rank rank
 		/// </summary>
 		/// <param name="requestBody">A Personalizer request.</param>
-		public async Task RankAsync(RankRequest requestBody)
+		/// <returns>Success</returns>
+		public async Task<RankResponse> RankAsync(RankRequest requestBody)
 		{
 			var requestUri = "rank";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1021,6 +1025,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RankResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -24,50 +24,68 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		{
 			if (op.Responses.TryGetValue("200", out IOpenApiResponse goodResponse))
 			{
-				CodeTypeReference codeTypeReference;
-
-				if (goodResponse.Content !=null && goodResponse.Content.TryGetValue("application/json", out IOpenApiMediaType content)) // application/json has better to be first.
+				var r = HandleResponse(goodResponse);
+				if (r != null)
 				{
-					if (content == null || content.Schema == null)
-					{
-						return Tuple.Create<CodeTypeReference, bool>(null, false);
-					}
-
-					try
-					{
-						codeTypeReference = com2CodeDom.PropertySchemaToCodeTypeReference(content.Schema, actionName, "Return");
-						Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(content.Schema.Type?.GetJsonSchemaTypeString().ToLowerOrdinal(), content.Schema.Format);
-						codeTypeReference.UserData[Fonlow.TypeScriptCodeDom.UserDataKeys.FieldTypeInfo] = new Fonlow.TypeScriptCodeDom.FieldTypeInfo
-						{
-							ClrType = simpleType, // client codes won't care about the other properties
-						};
-
-					}
-					catch (ArgumentException ex)
-					{
-						throw new CodeGenOperationException(ex.Message) { Pending = true };
-					}
-
-					return Tuple.Create(codeTypeReference, false);
+					return r;
 				}
+			}
 
-				if ( goodResponse.Content !=null &&  goodResponse.Content.TryGetValue("text/plain", out content))
+			if (op.Responses.TryGetValue("201", out IOpenApiResponse goodResponse201))
+			{
+				var r = HandleResponse(goodResponse201);
+				if (r != null)
 				{
-					if (content.Schema != null)
-					{
-						var schemaType = content.Schema.Type;
-						if (schemaType != null)
-						{
-							string schemaFormat = content.Schema.Format;
-							Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString().ToLowerOrdinal(), schemaFormat);
-							return Tuple.Create(new CodeTypeReference(type), type == typeOfString);
-						}
-					}
+					return r;
 				}
-
 			}
 
 			return Tuple.Create<CodeTypeReference, bool>(null, false);
+		}
+
+		Tuple<CodeTypeReference, bool> HandleResponse(IOpenApiResponse goodResponse){
+			CodeTypeReference codeTypeReference;
+
+			if (goodResponse.Content != null && goodResponse.Content.TryGetValue("application/json", out IOpenApiMediaType content)) // application/json has better to be first.
+			{
+				if (content == null || content.Schema == null)
+				{
+					return Tuple.Create<CodeTypeReference, bool>(null, false);
+				}
+
+				try
+				{
+					codeTypeReference = com2CodeDom.PropertySchemaToCodeTypeReference(content.Schema, actionName, "Return");
+					Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(content.Schema.Type?.GetJsonSchemaTypeString().ToLowerOrdinal(), content.Schema.Format);
+					codeTypeReference.UserData[Fonlow.TypeScriptCodeDom.UserDataKeys.FieldTypeInfo] = new Fonlow.TypeScriptCodeDom.FieldTypeInfo
+					{
+						ClrType = simpleType, // client codes won't care about the other properties
+					};
+
+				}
+				catch (ArgumentException ex)
+				{
+					throw new CodeGenOperationException(ex.Message) { Pending = true };
+				}
+
+				return Tuple.Create(codeTypeReference, false);
+			}
+
+			if (goodResponse.Content != null && goodResponse.Content.TryGetValue("text/plain", out content))
+			{
+				if (content.Schema != null)
+				{
+					var schemaType = content.Schema.Type;
+					if (schemaType != null)
+					{
+						string schemaFormat = content.Schema.Format;
+						Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString().ToLowerOrdinal(), schemaFormat);
+						return Tuple.Create(new CodeTypeReference(type), type == typeOfString);
+					}
+				}
+			}
+
+			return null;
 		}
 
 		static readonly Type typeOfString = typeof(string);

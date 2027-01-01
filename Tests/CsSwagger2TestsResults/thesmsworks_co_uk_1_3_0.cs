@@ -586,6 +586,7 @@ namespace MyNS
 		/// KeySecret auth/getApiKey
 		/// </summary>
 		/// <param name="customerid">Utility method. Please generate your API key by following the instructions on your account page at https://thesmsworks.co.uk/user/login</param>
+		/// <returns>Success</returns>
 		public async Task KeySecretAsync(string customerid)
 		{
 			var requestUri = "auth/getApiKey?customerid=" + (customerid==null? "" : System.Uri.EscapeDataString(customerid));
@@ -629,6 +630,7 @@ namespace MyNS
 		/// ScheduleBatch batch/schedule
 		/// </summary>
 		/// <param name="requestBody">Message properties</param>
+		/// <returns>Success</returns>
 		public async Task ScheduleBatchAsync(BatchMessage requestBody)
 		{
 			var requestUri = "batch/schedule";
@@ -651,6 +653,7 @@ namespace MyNS
 		/// SendBatch batch/send
 		/// </summary>
 		/// <param name="requestBody">Message properties</param>
+		/// <returns>Success</returns>
 		public async Task SendBatchAsync(BatchMessage requestBody)
 		{
 			var requestUri = "batch/send";
@@ -735,6 +738,7 @@ namespace MyNS
 		/// ScheduleMessage message/schedule
 		/// </summary>
 		/// <param name="requestBody">Message properties</param>
+		/// <returns>Success</returns>
 		public async Task ScheduleMessageAsync(Message requestBody)
 		{
 			var requestUri = "message/schedule";
@@ -757,6 +761,7 @@ namespace MyNS
 		/// SendMessage message/send
 		/// </summary>
 		/// <param name="requestBody">Message properties</param>
+		/// <returns>Success</returns>
 		public async Task SendMessageAsync(Message requestBody)
 		{
 			var requestUri = "message/send";

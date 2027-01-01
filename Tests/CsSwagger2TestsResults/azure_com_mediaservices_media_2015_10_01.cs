@@ -585,7 +585,8 @@ namespace MyNS
 		/// Max length: 24
 		// </param>
 		/// <param name="requestBody">Media Service properties needed for creation.</param>
-		public async Task MediaService_CreateAsync(string subscriptionId, string api_version, string resourceGroupName, string mediaServiceName, MediaService requestBody)
+		/// <returns>Success. Returns the new Media Services account.</returns>
+		public async Task<MediaService> MediaService_CreateAsync(string subscriptionId, string api_version, string resourceGroupName, string mediaServiceName, MediaService requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Media/mediaservices/"+ (mediaServiceName==null? "" : System.Uri.EscapeDataString(mediaServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -595,6 +596,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MediaService>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

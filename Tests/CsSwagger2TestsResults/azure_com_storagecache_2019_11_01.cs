@@ -1184,7 +1184,8 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="cacheName">Name of Cache.</param>
-		public async Task Caches_UpgradeFirmwareAsync(string resourceGroupName, string api_version, string subscriptionId, string cacheName)
+		/// <returns>Cache firmware is up to date.</returns>
+		public async Task<object> Caches_UpgradeFirmwareAsync(string resourceGroupName, string api_version, string subscriptionId, string cacheName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.StorageCache/caches/"+ (cacheName==null? "" : System.Uri.EscapeDataString(cacheName))+"/upgrade&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1192,6 +1193,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -370,7 +370,8 @@ namespace MyNS
 		/// <param name="roleId">The ID of the role assignment to create.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">Parameters for the role assignment.</param>
-		public async Task RoleAssignments_CreateByIdAsync(string roleId, string api_version, RoleAssignmentCreateParameters requestBody)
+		/// <returns>Created - Returns the role assignment.</returns>
+		public async Task<RoleAssignment> RoleAssignments_CreateByIdAsync(string roleId, string api_version, RoleAssignmentCreateParameters requestBody)
 		{
 			var requestUri = ""+ (roleId==null? "" : System.Uri.EscapeDataString(roleId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -380,6 +381,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -470,7 +473,8 @@ namespace MyNS
 		/// <param name="roleAssignmentName">The name of the role assignment to create. It can be any valid GUID.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">Parameters for the role assignment.</param>
-		public async Task RoleAssignments_CreateAsync(string scope, string roleAssignmentName, string api_version, RoleAssignmentCreateParameters requestBody)
+		/// <returns>Created - Returns information about the role assignment.</returns>
+		public async Task<RoleAssignment> RoleAssignments_CreateAsync(string scope, string roleAssignmentName, string api_version, RoleAssignmentCreateParameters requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleAssignments/"+ (roleAssignmentName==null? "" : System.Uri.EscapeDataString(roleAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -480,6 +484,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -2441,7 +2441,8 @@ namespace MyNS
 		/// Users_user_idPlaylistsPost users/{user_id}/playlists
 		/// </summary>
 		/// <param name="user_id">The user's Spotify user ID.</param>
-		public async Task Users_user_idPlaylistsPostAsync(string user_id, Users_user_idPlaylistsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Created</returns>
+		public async Task<Playlist> Users_user_idPlaylistsPostAsync(string user_id, Users_user_idPlaylistsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (user_id==null? "" : System.Uri.EscapeDataString(user_id))+"/playlists";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2456,6 +2457,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Playlist>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -547,7 +547,8 @@ namespace MyNS
 		/// <param name="jobName">The job name.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">The parameters supplied to the create job operation.</param>
-		public async Task Job_CreateAsync(string subscriptionId, string resourceGroupName, string automationAccountName, string jobName, string api_version, JobCreateParameters requestBody)
+		/// <returns>Created</returns>
+		public async Task<Job> Job_CreateAsync(string subscriptionId, string resourceGroupName, string automationAccountName, string jobName, string api_version, JobCreateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -557,6 +558,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Job>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

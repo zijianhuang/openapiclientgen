@@ -2356,7 +2356,8 @@ namespace MyNS
 		/// <param name="kind">Campaign kind.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">Parameters supplied to the Update Campaign operation.</param>
-		public async Task Campaigns_CreateAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, Campaigns_ListKind kind, string api_version, Campaign requestBody)
+		/// <returns>Success, campaign is returned.</returns>
+		public async Task<CampaignStateResult> Campaigns_CreateAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, Campaigns_ListKind kind, string api_version, Campaign requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/campaigns/"+kind+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2366,6 +2367,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CampaignStateResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3092,7 +3095,8 @@ namespace MyNS
 		/// <param name="appCollection">Application collection.</param>
 		/// <param name="appName">Application resource name.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		public async Task ImportTasks_CreateAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, ImportTask requestBody)
+		/// <returns>Success, import job is returned.</returns>
+		public async Task<ImportTaskResult> ImportTasks_CreateAsync(string subscriptionId, string resourceGroupName, string appCollection, string appName, string api_version, ImportTask requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MobileEngagement/appcollections/"+ (appCollection==null? "" : System.Uri.EscapeDataString(appCollection))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/devices/importTasks&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3102,6 +3106,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ImportTaskResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

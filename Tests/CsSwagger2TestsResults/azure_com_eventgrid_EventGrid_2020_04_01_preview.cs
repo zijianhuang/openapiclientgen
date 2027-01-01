@@ -2033,7 +2033,8 @@ namespace MyNS
 		/// <param name="domainName">Name of the domain.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="requestBody">Domain update information.</param>
-		public async Task Domains_UpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, DomainUpdateParameters requestBody)
+		/// <returns>Domain update request accepted.</returns>
+		public async Task<Domain> Domains_UpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, DomainUpdateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -2043,6 +2044,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Domain>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2060,7 +2063,8 @@ namespace MyNS
 		/// <param name="domainName">Name of the domain.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="requestBody">Domain information.</param>
-		public async Task Domains_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, Domain requestBody)
+		/// <returns>Created</returns>
+		public async Task<Domain> Domains_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, Domain requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2070,6 +2074,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Domain>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2226,7 +2232,8 @@ namespace MyNS
 		/// <param name="domainName">Name of the domain.</param>
 		/// <param name="domainTopicName">Name of the domain topic.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		public async Task DomainTopics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string domainTopicName, string api_version)
+		/// <returns>Created</returns>
+		public async Task<DomainTopic> DomainTopics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string domainTopicName, string api_version)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/topics/"+ (domainTopicName==null? "" : System.Uri.EscapeDataString(domainTopicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2234,6 +2241,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DomainTopic>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2476,7 +2485,8 @@ namespace MyNS
 		/// <param name="topicName">Name of the topic.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="requestBody">Topic update information.</param>
-		public async Task Topics_UpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, TopicUpdateParameters requestBody)
+		/// <returns>Topic update request accepted.</returns>
+		public async Task<Topic> Topics_UpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, TopicUpdateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/topics/"+ (topicName==null? "" : System.Uri.EscapeDataString(topicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -2486,6 +2496,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Topic>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2503,7 +2515,8 @@ namespace MyNS
 		/// <param name="topicName">Name of the topic.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="requestBody">Topic information.</param>
-		public async Task Topics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, Topic requestBody)
+		/// <returns>Created</returns>
+		public async Task<Topic> Topics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, Topic requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/topics/"+ (topicName==null? "" : System.Uri.EscapeDataString(topicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2513,6 +2526,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Topic>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2696,7 +2711,8 @@ namespace MyNS
 		/// <param name="eventSubscriptionName">Name of the event subscription to be updated.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="requestBody">Updated event subscription information.</param>
-		public async Task EventSubscriptions_UpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscriptionUpdateParameters requestBody)
+		/// <returns>EventSubscription update request accepted.</returns>
+		public async Task<EventSubscription> EventSubscriptions_UpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscriptionUpdateParameters requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.EventGrid/eventSubscriptions/"+ (eventSubscriptionName==null? "" : System.Uri.EscapeDataString(eventSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -2706,6 +2722,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EventSubscription>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2722,7 +2740,8 @@ namespace MyNS
 		/// <param name="eventSubscriptionName">Name of the event subscription. Event subscription names must be between 3 and 64 characters in length and should use alphanumeric letters only.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="requestBody">Event subscription properties containing the destination and filter information.</param>
-		public async Task EventSubscriptions_CreateOrUpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscription requestBody)
+		/// <returns>EventSubscription CreateOrUpdate request accepted.</returns>
+		public async Task<EventSubscription> EventSubscriptions_CreateOrUpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscription requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.EventGrid/eventSubscriptions/"+ (eventSubscriptionName==null? "" : System.Uri.EscapeDataString(eventSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2732,6 +2751,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EventSubscription>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

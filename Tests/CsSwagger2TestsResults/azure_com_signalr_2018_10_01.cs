@@ -1046,7 +1046,8 @@ namespace MyNS
 		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="resourceName">The name of the SignalR resource.</param>
 		/// <param name="requestBody">Parameter that describes the Regenerate Key Operation.</param>
-		public async Task SignalR_RegenerateKeyAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, RegenerateKeyParameters requestBody)
+		/// <returns>Created and an async operation is executing in background to make the new key to take effect. The response contains new keys and a Location header to query the async operation result.</returns>
+		public async Task<SignalRKeys> SignalR_RegenerateKeyAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, RegenerateKeyParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SignalRService/SignalR/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/regenerateKey?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1056,6 +1057,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SignalRKeys>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

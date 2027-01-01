@@ -191,6 +191,11 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				return goodResponse.Description;
 			}
 
+			if (op.Responses.TryGetValue("201", out IOpenApiResponse goodResponse201))
+			{
+				return goodResponse201.Description;
+			}
+
 			return null;
 		}
 

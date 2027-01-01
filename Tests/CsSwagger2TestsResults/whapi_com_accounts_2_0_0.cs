@@ -703,6 +703,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="oldPhoneNumber">Old phone number to replace</param>
 		/// <param name="requestBody">Phone Number to be set.</param>
+		/// <returns>Success - New Phone number Created</returns>
 		public async Task AccountPlusCardPhone_oldPhoneNumberPostAsync(string oldPhoneNumber, Phone requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/plusCard/phone/"+ (oldPhoneNumber==null? "" : System.Uri.EscapeDataString(oldPhoneNumber));
@@ -731,6 +732,7 @@ namespace MyNS
 		/// AccountPlusCardPinPost account/plusCard/pin
 		/// </summary>
 		/// <param name="requestBody">PIN to be set.</param>
+		/// <returns>Success - PIN Created</returns>
 		public async Task AccountPlusCardPinPostAsync(double requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/plusCard/pin";

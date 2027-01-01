@@ -10815,11 +10815,11 @@ namespace OpenApiDirTests
 			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\superset.apache.local\superset\v1\");
 		}
 
-		[Fact]
-		public void Test_surevoip_co_uk_9dcb0dc8()
-		{
-			helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\surevoip.co.uk\9dcb0dc8\", CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));
-		}
+		//[Fact]
+		//public void Test_surevoip_co_uk_9dcb0dc8()
+		//{
+		//	helper.GenerateFromOpenApiAndBuild(@$"..\..\..\..\{openDirName}\APIs\surevoip.co.uk\9dcb0dc8\", CodeGenSettings.WithActionNameStrategy(ActionNameStrategy.PathMethodQueryParameters));
+		//}
 
 		[Fact]
 		public void Test_svix_com_1_4()

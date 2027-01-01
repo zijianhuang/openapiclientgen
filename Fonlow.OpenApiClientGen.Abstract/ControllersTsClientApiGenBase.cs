@@ -127,25 +127,28 @@ namespace Fonlow.CodeDom.Web.Ts
 			foreach (KeyValuePair<string, IOpenApiPathItem> p in paths)
 			{
 				string relativePath = p.Key;
-				foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
+				if (p.Value.Operations != null)
 				{
-					ClientApiTsFunctionGenAbstract apiFunctionGen = apiFunctionGenFactory();
-					CodeMemberMethod apiFunction = apiFunctionGen.CreateApiFunction(settings, relativePath, op.Key, op.Value, componentsToTsTypes);
-					if (apiFunction == null)
+					foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
 					{
-						System.Diagnostics.Trace.TraceWarning($"Not to generate TS for {p.Key} {op.Key}.");
-						continue;
-					}
+						ClientApiTsFunctionGenAbstract apiFunctionGen = apiFunctionGenFactory();
+						CodeMemberMethod apiFunction = apiFunctionGen.CreateApiFunction(settings, relativePath, op.Key, op.Value, componentsToTsTypes);
+						if (apiFunction == null)
+						{
+							System.Diagnostics.Trace.TraceWarning($"Not to generate TS for {p.Key} {op.Key}.");
+							continue;
+						}
 
-					string containerClassName = nameComposer.GetContainerName(op.Value, p.Key);
-					CodeTypeDeclaration existingClass = LookupExistingClass(containerClassName);
-					if (settings.SortTypesMembersAndMethods)
-					{
-						existingClass.Members.InsertIntoSortedList(apiFunction);
-					}
-					else
-					{
-						existingClass.Members.Add(apiFunction);
+						string containerClassName = nameComposer.GetContainerName(op.Value, p.Key);
+						CodeTypeDeclaration existingClass = LookupExistingClass(containerClassName);
+						if (settings.SortTypesMembersAndMethods)
+						{
+							existingClass.Members.InsertIntoSortedList(apiFunction);
+						}
+						else
+						{
+							existingClass.Members.Add(apiFunction);
+						}
 					}
 				}
 			}
@@ -194,10 +197,13 @@ namespace Fonlow.CodeDom.Web.Ts
 
 			foreach (KeyValuePair<string, IOpenApiPathItem> p in paths)
 			{
-				foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
+				if (p.Value.Operations != null)
 				{
-					string name = nameComposer.GetContainerName(op.Value, p.Key);
-					names.Add(name);
+					foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
+					{
+						string name = nameComposer.GetContainerName(op.Value, p.Key);
+						names.Add(name);
+					}
 				}
 			}
 

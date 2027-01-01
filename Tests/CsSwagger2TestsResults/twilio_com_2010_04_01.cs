@@ -4793,6 +4793,7 @@ namespace MyNS
 		/// Adds a new phone number to your account. If a phone number is found for your request, Twilio will add it to your account and bill you for the first month's cost of the phone number.
 		/// Accounts_AccountSidIncomingPhoneNumbersLocal_mediaTypeExtensionPost Accounts/{AccountSid}/IncomingPhoneNumbers/Local{mediaTypeExtension}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Accounts_AccountSidIncomingPhoneNumbersLocal_mediaTypeExtensionPostAsync(string AccountSid, string mediaTypeExtension, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/IncomingPhoneNumbers/Local"+ (mediaTypeExtension==null? "" : System.Uri.EscapeDataString(mediaTypeExtension));
@@ -4837,6 +4838,7 @@ namespace MyNS
 		/// Adds a new phone number to your account. If a phone number is found for your request, Twilio will add it to your account and bill you for the first month's cost of the phone number.
 		/// Accounts_AccountSidIncomingPhoneNumbersMobile_mediaTypeExtensionPost Accounts/{AccountSid}/IncomingPhoneNumbers/Mobile{mediaTypeExtension}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Accounts_AccountSidIncomingPhoneNumbersMobile_mediaTypeExtensionPostAsync(string AccountSid, string mediaTypeExtension, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/IncomingPhoneNumbers/Mobile"+ (mediaTypeExtension==null? "" : System.Uri.EscapeDataString(mediaTypeExtension));
@@ -4881,6 +4883,7 @@ namespace MyNS
 		/// Adds a new phone number to your account. If a phone number is found for your request, Twilio will add it to your account and bill you for the first month's cost of the phone number.
 		/// Accounts_AccountSidIncomingPhoneNumbersTollFree_mediaTypeExtensionPost Accounts/{AccountSid}/IncomingPhoneNumbers/TollFree{mediaTypeExtension}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Accounts_AccountSidIncomingPhoneNumbersTollFree_mediaTypeExtensionPostAsync(string AccountSid, string mediaTypeExtension, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/IncomingPhoneNumbers/TollFree"+ (mediaTypeExtension==null? "" : System.Uri.EscapeDataString(mediaTypeExtension));
@@ -6267,6 +6270,7 @@ namespace MyNS
 		/// Map an IpAccessControlList to this domain.
 		/// Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_mediaTypeExtensionPost Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}/IpAccessControlListMappings{mediaTypeExtension}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_mediaTypeExtensionPostAsync(string AccountSid, string SipDomainSid, string mediaTypeExtension, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/Domains/"+ (SipDomainSid==null? "" : System.Uri.EscapeDataString(SipDomainSid))+"/IpAccessControlListMappings"+ (mediaTypeExtension==null? "" : System.Uri.EscapeDataString(mediaTypeExtension));
@@ -6659,6 +6663,7 @@ namespace MyNS
 		/// 
 		/// Accounts_AccountSidSIPIpAccessControlLists_mediaTypeExtensionPost Accounts/{AccountSid}/SIP/IpAccessControlLists{mediaTypeExtension}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Accounts_AccountSidSIPIpAccessControlLists_mediaTypeExtensionPostAsync(string AccountSid, string mediaTypeExtension, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/IpAccessControlLists"+ (mediaTypeExtension==null? "" : System.Uri.EscapeDataString(mediaTypeExtension));

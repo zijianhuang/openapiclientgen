@@ -564,7 +564,8 @@ namespace MyNS
 		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
 		/// <param name="assignmentName">Name of the blueprint assignment.</param>
 		/// <param name="requestBody">Blueprint assignment object to save.</param>
-		public async Task Assignments_CreateOrUpdateAsync(string api_version, string scope, string assignmentName, Assignment requestBody)
+		/// <returns>Created -- blueprint assignment saved.</returns>
+		public async Task<Assignment> Assignments_CreateOrUpdateAsync(string api_version, string scope, string assignmentName, Assignment requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprintAssignments/"+ (assignmentName==null? "" : System.Uri.EscapeDataString(assignmentName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -574,6 +575,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Assignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -235,6 +235,7 @@ namespace MyNS
 		/// Create a new account with an application key
 		/// AccountsPost accounts
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task AccountsPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounts";
@@ -274,6 +275,7 @@ namespace MyNS
 		/// Forget password with email
 		/// AccountsPasswordPost accounts/password
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task AccountsPasswordPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "accounts/password";
@@ -603,6 +605,7 @@ namespace MyNS
 		/// Add a promotional code
 		/// Promotional_codesPost promotional_codes
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task Promotional_codesPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "promotional_codes";
@@ -779,6 +782,7 @@ namespace MyNS
 		/// Create a ride
 		/// RidesPost rides?page={page}&per_page={per_page}
 		/// </summary>
+		/// <returns>Created</returns>
 		public async Task RidesPostAsync(string page, string per_page, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "rides?page="+ (page==null? "" : System.Uri.EscapeDataString(page))+"&per_page="+ (per_page==null? "" : System.Uri.EscapeDataString(per_page));

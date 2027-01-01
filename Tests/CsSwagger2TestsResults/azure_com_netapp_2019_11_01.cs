@@ -2339,7 +2339,8 @@ namespace MyNS
 		/// <param name="snapshotName">The name of the mount target</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="requestBody">Snapshot object supplied in the body of the operation.</param>
-		public async Task Snapshots_CreateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string snapshotName, string api_version, Snapshot requestBody)
+		/// <returns>Snapshot created</returns>
+		public async Task<Snapshot> Snapshots_CreateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string snapshotName, string api_version, Snapshot requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"/snapshots/"+ (snapshotName==null? "" : System.Uri.EscapeDataString(snapshotName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -2349,6 +2350,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Snapshot>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

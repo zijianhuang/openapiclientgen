@@ -119,6 +119,7 @@ namespace MyNS
 		/// CreateFolder folders
 		/// </summary>
 		/// <param name="requestBody">JSON</param>
+		/// <returns>Folder successfully created and available at the returned location with the returned ID</returns>
 		public async Task CreateFolderAsync(Folder_Request requestBody)
 		{
 			var requestUri = "folders";
@@ -328,6 +329,7 @@ namespace MyNS
 		/// CreateOrder orders
 		/// </summary>
 		/// <param name="requestBody">JSON</param>
+		/// <returns>Order successfully created and available at the returned location with the returned ID</returns>
 		public async Task CreateOrderAsync(Order_Request requestBody)
 		{
 			var requestUri = "orders";
@@ -561,6 +563,7 @@ namespace MyNS
 		/// CreateSource sources
 		/// </summary>
 		/// <param name="requestBody">JSON</param>
+		/// <returns>Source successfully created and available at the returned location with the returned ID</returns>
 		public async Task CreateSourceAsync(Source_Request requestBody)
 		{
 			var requestUri = "sources";

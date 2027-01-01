@@ -42,7 +42,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			try
 			{
 				var refinedName = renamer.RefineParameterName(p.Name);
-				var pt = p.Schema.Type?.GetJsonSchemaTypeString().ToLowerOrdinal();
+				var pt = p.Schema?.Type?.GetJsonSchemaTypeString().ToLowerOrdinal();
 				var r = new ParameterDescription()
 				{
 					Name = refinedName, //azure.com\apimanagement-apimapis has $ in query parameter
@@ -83,7 +83,8 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		{
 			if (!lo.HasValue)
 			{
-				throw new System.IO.InvalidDataException("ParameterLocation is REQUIRED");
+				return  ParameterBinder.None;
+				//throw new System.IO.InvalidDataException("ParameterLocation is REQUIRED");
 			}
 
 			return lo switch

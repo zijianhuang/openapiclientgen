@@ -493,7 +493,8 @@ namespace MyNS
 		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">The parameters supplied to the create compilation job operation.</param>
-		public async Task DscCompilationJob_CreateAsync(string resourceGroupName, string automationAccountName, string compilationJobName, string subscriptionId, string api_version, DscCompilationJobCreateParameters requestBody)
+		/// <returns>Created</returns>
+		public async Task<DscCompilationJob> DscCompilationJob_CreateAsync(string resourceGroupName, string automationAccountName, string compilationJobName, string subscriptionId, string api_version, DscCompilationJobCreateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/compilationjobs/"+ (compilationJobName==null? "" : System.Uri.EscapeDataString(compilationJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -503,6 +504,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DscCompilationJob>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

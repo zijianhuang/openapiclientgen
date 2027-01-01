@@ -1158,7 +1158,8 @@ namespace MyNS
 		/// Max length: 64
 		// </param>
 		/// <param name="requestBody">The IoTHub metadata.</param>
-		public async Task IoTHub_CreateOrUpdateAsync(string scope, string integrationResourceName, IntegrationResource requestBody)
+		/// <returns>This is an asynchronous operation. The body contains metadata about IoTHub and DigitalTwinsInstance Integration.</returns>
+		public async Task<IntegrationResource> IoTHub_CreateOrUpdateAsync(string scope, string integrationResourceName, IntegrationResource requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.DigitalTwins/integrationResources/"+ (integrationResourceName==null? "" : System.Uri.EscapeDataString(integrationResourceName));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1168,6 +1169,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IntegrationResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -854,7 +854,8 @@ namespace MyNS
 		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
 		/// <param name="blueprintName">Name of the blueprint definition.</param>
 		/// <param name="requestBody">Blueprint definition.</param>
-		public async Task Blueprints_CreateOrUpdateAsync(string api_version, string scope, string blueprintName, Blueprint requestBody)
+		/// <returns>Created -- blueprint definition saved.</returns>
+		public async Task<Blueprint> Blueprints_CreateOrUpdateAsync(string api_version, string scope, string blueprintName, Blueprint requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -864,6 +865,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Blueprint>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -957,7 +960,8 @@ namespace MyNS
 		/// <param name="blueprintName">Name of the blueprint definition.</param>
 		/// <param name="artifactName">Name of the blueprint artifact.</param>
 		/// <param name="requestBody">Blueprint artifact to create or update.</param>
-		public async Task Artifacts_CreateOrUpdateAsync(string api_version, string scope, string blueprintName, string artifactName, Artifact requestBody)
+		/// <returns>Created -- blueprint artifact created/updated.</returns>
+		public async Task<Artifact> Artifacts_CreateOrUpdateAsync(string api_version, string scope, string blueprintName, string artifactName, Artifact requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"/artifacts/"+ (artifactName==null? "" : System.Uri.EscapeDataString(artifactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -967,6 +971,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Artifact>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1060,7 +1066,8 @@ namespace MyNS
 		/// <param name="blueprintName">Name of the blueprint definition.</param>
 		/// <param name="versionId">Version of the published blueprint definition.</param>
 		/// <param name="requestBody">Published Blueprint to create or update.</param>
-		public async Task PublishedBlueprints_CreateAsync(string api_version, string scope, string blueprintName, string versionId, PublishedBlueprint requestBody)
+		/// <returns>Created -- blueprint definition published.</returns>
+		public async Task<PublishedBlueprint> PublishedBlueprints_CreateAsync(string api_version, string scope, string blueprintName, string versionId, PublishedBlueprint requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"/versions/"+ (versionId==null? "" : System.Uri.EscapeDataString(versionId))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1070,6 +1077,8 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PublishedBlueprint>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

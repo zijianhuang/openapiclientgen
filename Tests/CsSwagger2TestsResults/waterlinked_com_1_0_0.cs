@@ -1932,6 +1932,7 @@ namespace MyNS
 		/// ApiV1PoiPost api/v1/poi
 		/// </summary>
 		/// <param name="requestBody">A list of all POI</param>
+		/// <returns>Resource created</returns>
 		public async Task ApiV1PoiPostAsync(CreatePoiPayload requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/poi";
