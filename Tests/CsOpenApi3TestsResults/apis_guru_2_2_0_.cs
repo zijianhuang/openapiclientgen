@@ -66,7 +66,7 @@ namespace MyNS
 		/// Copy of `externalDocs` section from OpenAPI definition
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="externalDocs")]
-		public string ExternalDocs { get; set; }
+		public object ExternalDocs { get; set; }
 		
 		/// <summary>
 		/// Copy of `info` section from OpenAPI definition
@@ -74,7 +74,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="info")]
-		public string Info { get; set; }
+		public object Info { get; set; }
 		
 		/// <summary>
 		/// Link to the individual API entry for this API
@@ -121,7 +121,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class APIs : System.Collections.Generic.Dictionary<string, System.String>
+	public class APIs : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

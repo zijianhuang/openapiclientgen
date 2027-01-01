@@ -3104,7 +3104,7 @@ namespace MyNS
 		public string Context { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -3469,7 +3469,7 @@ namespace MyNS
 		/// <returns>Customers</returns>
 		public async Task<GetEcommerceCustomersResponse> CustomersAllAsync(bool raw, string cursor, int limit, EcommerceCustomersFilter filter, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "ecommerce/customers?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter=" + filter+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "ecommerce/customers?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter="+filter+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3537,7 +3537,7 @@ namespace MyNS
 		/// <returns>Orders</returns>
 		public async Task<GetEcommerceOrdersResponse> OrdersAllAsync(bool raw, string cursor, int limit, EcommerceOrdersFilter filter, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "ecommerce/orders?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter=" + filter+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "ecommerce/orders?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter="+filter+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3604,7 +3604,7 @@ namespace MyNS
 		/// <returns>Products</returns>
 		public async Task<GetProductsResponse> ProductsAllAsync(bool raw, string cursor, int limit, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "ecommerce/products?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "ecommerce/products?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

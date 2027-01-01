@@ -4121,7 +4121,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PlayerAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class PlayerAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

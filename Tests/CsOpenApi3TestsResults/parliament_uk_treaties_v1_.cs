@@ -512,7 +512,7 @@ namespace MyNS
 		/// Maximum: 2147483647
 		// </param>
 		/// <returns>A list of treaties</returns>
-		public async Task<TreatyResourceCollection> GetTreatiesAsync(string SearchText, string GovernmentOrganisationId, SeriesMembershipType Series, ParliamentaryProcess ParliamentaryProcess, string DebateScheduled, string MotionToNotRatify, string RecommendedNotRatify, BusinessItemHouseHouse House, int Skip, int Take, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TreatyResourceCollection> GetTreatiesAsync(string SearchText, int GovernmentOrganisationId, SeriesMembershipType Series, ParliamentaryProcess ParliamentaryProcess, bool DebateScheduled, bool MotionToNotRatify, bool RecommendedNotRatify, BusinessItemHouseHouse House, int Skip, int Take, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/Treaty?SearchText=" + (SearchText==null? "" : System.Uri.EscapeDataString(SearchText))+"&GovernmentOrganisationId="+GovernmentOrganisationId+"&Series=" + Series+"&ParliamentaryProcess=" + ParliamentaryProcess+"&DebateScheduled="+DebateScheduled+"&MotionToNotRatify="+MotionToNotRatify+"&RecommendedNotRatify="+RecommendedNotRatify+"&House=" + House+"&Skip="+Skip+"&Take="+Take;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);

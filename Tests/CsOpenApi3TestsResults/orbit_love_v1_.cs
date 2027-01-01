@@ -68,7 +68,7 @@ namespace MyNS
 		/// Key-value pairs to provide contextual metadata about an activity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 		
 		/// <summary>
 		/// A title for the activity; displayed in the timeline

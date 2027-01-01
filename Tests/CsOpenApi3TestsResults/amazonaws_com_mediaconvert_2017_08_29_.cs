@@ -587,17 +587,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class @__mapOfAudioSelectorGroup : System.Collections.Generic.Dictionary<string, System.String>
+	public class @__mapOfAudioSelectorGroup : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class @__mapOfAudioSelector : System.Collections.Generic.Dictionary<string, System.String>
+	public class @__mapOfAudioSelector : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class @__mapOfCaptionSelector : System.Collections.Generic.Dictionary<string, System.String>
+	public class @__mapOfCaptionSelector : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

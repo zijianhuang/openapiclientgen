@@ -27,7 +27,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="providers")]
-		public string Providers { get; set; }
+		public object Providers { get; set; }
 		
 		/// <summary>
 		/// Required

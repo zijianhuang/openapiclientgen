@@ -134,7 +134,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 					AddProperties(typeDeclaration, schema, currentTypeName, ns);
 				}
-				else if (type ==  JsonSchemaType.Array) // wrapper of array
+				else if (type == JsonSchemaType.Array) // wrapper of array
 				{
 					IOpenApiSchema items = schema.Items;
 					if (items is not OpenApiSchemaReference { Reference.Id: { } itemsRefId }) //Array type with casual schema
@@ -236,6 +236,10 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 		protected override void AddProperty(string refId, IOpenApiSchema propertySchema, CodeTypeDeclaration typeDeclaration, IOpenApiSchema schema, string currentTypeName, string ns)
 		{
+			if (refId == "objectDict")
+			{
+				Console.WriteLine("kk");
+			}
 			var isKeyNameValidTsPropertyName = NameFunc.IsKeyNameValidTsPropertyName(refId);
 			string propertyName = isKeyNameValidTsPropertyName ? refId : $"'{refId}'";
 			string refinedPropertyName = isKeyNameValidTsPropertyName ? refId : Renamer.RefinePropertyName(refId);
@@ -254,7 +258,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			var primitivePropertyType = propertySchema.Type;
 			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType.ToJsonSchemaTypeString().ToLowerOrdinal());
-			bool isRequired = schema.Required!= null && schema.Required.Contains(refId); //compare with the original key
+			bool isRequired = schema.Required != null && schema.Required.Contains(refId); //compare with the original key
 			CodeMemberField clientProperty;
 
 			if (primitivePropertyType == null)
@@ -303,7 +307,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 							arrayCodeTypeReference = new CodeTypeReference(aliasTypeName);
 							n = propertyName;
 						}
-						else if (propertySchema.Items?.OneOf.Count > 0)
+						else if (propertySchema.Items?.OneOf?.Count > 0)
 						{
 							arrayCodeTypeReference = new CodeTypeReference("System.Object[]");
 							n = propertyName;
@@ -346,7 +350,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					CodeTypeReference dicKeyTypeRef = TypeRefHelper.TranslateToClientTypeReference(typeof(string));
 					CodeTypeReference dicValueTypeRef;
 					if (propertySchema.AdditionalProperties.Properties?.Count == 0 //not casual type
-						&& propertySchema.AdditionalProperties is not OpenApiSchemaReference // not complex type
+						&& propertySchema.AdditionalProperties is not OpenApiSchemaReference // not complex type referenced.
 						&& propertySchema.AdditionalProperties.Items == null // not casual array type
 						&& (propertySchema.AdditionalProperties.Type == null || propertySchema.AdditionalProperties.Type == JsonSchemaType.Object))
 					{
@@ -532,7 +536,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 				if (memberSchema.Type == JsonSchemaType.Array && memberSchema.Items?.OneOf?.Count > 0)
 				{
-					var typeList = memberSchema.Items.OneOf.Select(d => d.GetRefId()).Where(d=>!string.IsNullOrEmpty(d));
+					var typeList = memberSchema.Items.OneOf.Select(d => d.GetRefId()).Where(d => !string.IsNullOrEmpty(d));
 					var typeListText = string.Join(", ", typeList);
 					ss.Add("Array member types: " + typeListText);
 				}

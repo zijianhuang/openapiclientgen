@@ -107,7 +107,7 @@ namespace MyNS
 		/// An empty set of properties
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 	
 	public class Locations_GetReturn
@@ -117,7 +117,7 @@ namespace MyNS
 		/// An empty set of properties
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 }
 

@@ -2305,7 +2305,7 @@ namespace MyNS
 		/// A list of messages that carry the error details. There is a common set of message types for APIs to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
@@ -2849,7 +2849,7 @@ namespace MyNS
 		/// All files used during config generation.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sourceFiles")]
-		public string[] SourceFiles { get; set; }
+		public object[] SourceFiles { get; set; }
 	}
 	
 	/// <summary>

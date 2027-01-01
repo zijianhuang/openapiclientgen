@@ -286,7 +286,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RdsDbClusterSnapshotAttributesMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class RdsDbClusterSnapshotAttributesMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -305,7 +305,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RdsDbSnapshotAttributesMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class RdsDbSnapshotAttributesMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -422,7 +422,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class S3AccessPointConfigurationsMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class S3AccessPointConfigurationsMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -492,7 +492,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FilterCriteriaMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class FilterCriteriaMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -575,7 +575,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConfigurationsMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ConfigurationsMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

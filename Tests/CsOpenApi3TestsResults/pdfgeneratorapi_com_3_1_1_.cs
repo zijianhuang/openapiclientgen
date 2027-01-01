@@ -256,10 +256,10 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="filterBy")]
-		public string[] FilterBy { get; set; }
+		public object[] FilterBy { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sortBy")]
-		public string[] SortBy { get; set; }
+		public object[] SortBy { get; set; }
 	}
 	
 	public class TemplateDefinitionEditor
@@ -921,7 +921,7 @@ namespace MyNS
 		/// <param name="language">Specify the editor UI language. Defaults to organization editor language.</param>
 		/// <param name="requestBody">Data used to generate the PDF. This can be JSON encoded string or a public URL to your JSON file.</param>
 		/// <returns>Returns an URL which you can use to redirect your user to the editor or use as iframe source</returns>
-		public async Task<GetEditorUrlReturn> GetEditorUrlAsync(int templateId, GetEditorUrlLanguage language, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetEditorUrlReturn> GetEditorUrlAsync(int templateId, GetEditorUrlLanguage language, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates/templateId/editor?templateId="+templateId+"&language=" + language;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

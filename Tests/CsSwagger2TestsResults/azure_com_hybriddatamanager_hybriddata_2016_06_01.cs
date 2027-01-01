@@ -371,7 +371,7 @@ namespace MyNS
 		/// A generic json used differently by each data source type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extendedProperties")]
-		public string ExtendedProperties { get; set; }
+		public object ExtendedProperties { get; set; }
 		
 		/// <summary>
 		/// Arm Id for the manager resource to which the data source is associated. This is optional.
@@ -739,7 +739,7 @@ namespace MyNS
 		/// A generic json used differently by each data service type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dataServiceInput")]
-		public string DataServiceInput { get; set; }
+		public object DataServiceInput { get; set; }
 		
 		/// <summary>
 		/// Data Sink Id associated to the job definition.
@@ -924,7 +924,7 @@ namespace MyNS
 		/// Job Stage Details
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jobStageDetails")]
-		public string JobStageDetails { get; set; }
+		public object JobStageDetails { get; set; }
 		
 		/// <summary>
 		/// Name of the job stage.
@@ -1226,7 +1226,7 @@ namespace MyNS
 		/// A generic json used differently by each data service type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dataServiceInput")]
-		public string DataServiceInput { get; set; }
+		public object DataServiceInput { get; set; }
 		
 		/// <summary>
 		/// Enum to detect if user confirmation is required. If not passed will default to NotRequired.

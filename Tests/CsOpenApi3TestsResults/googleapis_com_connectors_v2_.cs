@@ -707,7 +707,7 @@ namespace MyNS
 		/// In the case of successful invocation of the specified action, the results Struct contains values based on the response of the action invoked. 1. If the action execution produces any entities as a result, they are returned as an array of Structs with the 'key' being the field name and the 'value' being the value of that field in each result row. { 'results': [{'key': 'value'}, ...] }
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public string[] Results { get; set; }
+		public object[] Results { get; set; }
 	}
 	
 	/// <summary>
@@ -781,7 +781,7 @@ namespace MyNS
 		/// In the case of successful execution of the query the response contains results returned by the external system. For example, the result rows of the query are contained in the 'results' Struct list - "results": [ { "field1": "val1", "field2": "val2",.. },.. ] Each Struct row can contain fields any type of like nested Structs or lists.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public string[] Results { get; set; }
+		public object[] Results { get; set; }
 	}
 	
 	/// <summary>

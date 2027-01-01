@@ -529,7 +529,7 @@ namespace MyNS
 		/// The value of the report data.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value1 { get; set; }
+		public object Value1 { get; set; }
 	}
 	
 	/// <summary>

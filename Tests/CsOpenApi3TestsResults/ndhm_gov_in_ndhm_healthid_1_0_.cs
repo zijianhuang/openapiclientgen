@@ -401,7 +401,7 @@ namespace MyNS
 		public string Authority { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string Content { get; set; }
+		public object Content { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="defaultPort")]
 		public System.Nullable<System.Int32> DefaultPort { get; set; }
@@ -1334,7 +1334,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="body")]
-		public string Body { get; set; }
+		public object Body { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="statusCode")]
 		public System.Nullable<ResponseEntityStatusCode> StatusCode { get; set; }

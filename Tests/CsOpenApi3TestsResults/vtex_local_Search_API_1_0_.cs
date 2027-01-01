@@ -1875,7 +1875,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public string SpecificationFilters { get; set; }
+		public object SpecificationFilters { get; set; }
 		
 		/// <summary>
 		/// Summary of the facets.
@@ -2199,7 +2199,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public string SpecificationFilters { get; set; }
+		public object SpecificationFilters { get; set; }
 	}
 	
 	public class FacetscategoryReturnSummaryBrands
@@ -2355,7 +2355,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterHighlights")]
-		public string ClusterHighlights { get; set; }
+		public object ClusterHighlights { get; set; }
 		
 		/// <summary>
 		/// Description of the main information related to the product. A simple and easy to understand summary for the customer.
@@ -2403,7 +2403,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="productClusters")]
-		public string ProductClusters { get; set; }
+		public object ProductClusters { get; set; }
 		
 		/// <summary>
 		/// Product unique identifier.
@@ -2459,7 +2459,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="searchableClusters")]
-		public string SearchableClusters { get; set; }
+		public object SearchableClusters { get; set; }
 	}
 	
 	public class ProductSearchWhoBoughtAlsoBoughtReturnItems
@@ -3385,7 +3385,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterHighlights")]
-		public string ClusterHighlights { get; set; }
+		public object ClusterHighlights { get; set; }
 		
 		/// <summary>
 		/// Description of the main information related to the product. A simple and easy to understand summary for the customer.
@@ -3433,7 +3433,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="productClusters")]
-		public string ProductClusters { get; set; }
+		public object ProductClusters { get; set; }
 		
 		/// <summary>
 		/// Product unique identifier.
@@ -3489,7 +3489,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="searchableClusters")]
-		public string SearchableClusters { get; set; }
+		public object SearchableClusters { get; set; }
 	}
 	
 	public class ProductSearchWhoSawAlsoBoughtReturnItems
@@ -4415,7 +4415,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterHighlights")]
-		public string ClusterHighlights { get; set; }
+		public object ClusterHighlights { get; set; }
 		
 		/// <summary>
 		/// Description of the main information related to the product. A simple and easy to understand summary for the customer.
@@ -4463,7 +4463,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="productClusters")]
-		public string ProductClusters { get; set; }
+		public object ProductClusters { get; set; }
 		
 		/// <summary>
 		/// Product unique identifier.
@@ -4519,7 +4519,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="searchableClusters")]
-		public string SearchableClusters { get; set; }
+		public object SearchableClusters { get; set; }
 	}
 	
 	public class ProductSearchWhoSawAlsoSawReturnItems
@@ -5925,7 +5925,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterHighlights")]
-		public string ClusterHighlights { get; set; }
+		public object ClusterHighlights { get; set; }
 		
 		/// <summary>
 		/// Description of the main information related to the product. A simple and easy to understand summary for the customer.
@@ -5973,7 +5973,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="productClusters")]
-		public string ProductClusters { get; set; }
+		public object ProductClusters { get; set; }
 		
 		/// <summary>
 		/// Product unique identifier.
@@ -6029,7 +6029,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="searchableClusters")]
-		public string SearchableClusters { get; set; }
+		public object SearchableClusters { get; set; }
 	}
 	
 	public class ProductSearchFilteredandOrderedReturnItems
@@ -6955,7 +6955,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterHighlights")]
-		public string ClusterHighlights { get; set; }
+		public object ClusterHighlights { get; set; }
 		
 		/// <summary>
 		/// Description of the main information related to the product. A simple and easy to understand summary for the customer.
@@ -7003,7 +7003,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="productClusters")]
-		public string ProductClusters { get; set; }
+		public object ProductClusters { get; set; }
 		
 		/// <summary>
 		/// Product unique identifier.
@@ -7059,7 +7059,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="searchableClusters")]
-		public string SearchableClusters { get; set; }
+		public object SearchableClusters { get; set; }
 	}
 	
 	public class SearchbyproducturlReturnItems
@@ -7985,7 +7985,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterHighlights")]
-		public string ClusterHighlights { get; set; }
+		public object ClusterHighlights { get; set; }
 		
 		/// <summary>
 		/// Description of the main information related to the product. A simple and easy to understand summary for the customer.
@@ -8033,7 +8033,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="productClusters")]
-		public string ProductClusters { get; set; }
+		public object ProductClusters { get; set; }
 		
 		/// <summary>
 		/// Product unique identifier.
@@ -8089,7 +8089,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="searchableClusters")]
-		public string SearchableClusters { get; set; }
+		public object SearchableClusters { get; set; }
 	}
 	
 	public class ProductSearchReturnItems

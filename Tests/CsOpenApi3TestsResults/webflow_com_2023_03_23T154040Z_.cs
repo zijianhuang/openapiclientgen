@@ -544,7 +544,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="summary")]
-		public string Summary { get; set; }
+		public object Summary { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -608,10 +608,10 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="groundTruthSummary")]
-		public string GroundTruthSummary { get; set; }
+		public object GroundTruthSummary { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -804,7 +804,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="summary")]
-		public string Summary { get; set; }
+		public object Summary { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -868,10 +868,10 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="groundTruthSummary")]
-		public string GroundTruthSummary { get; set; }
+		public object GroundTruthSummary { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -983,14 +983,14 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="groundTruthSummary")]
-		public string GroundTruthSummary { get; set; }
+		public object GroundTruthSummary { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -1126,14 +1126,14 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="groundTruthSummary")]
-		public string GroundTruthSummary { get; set; }
+		public object GroundTruthSummary { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -1431,7 +1431,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1630,7 +1630,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1755,7 +1755,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="events")]
-		public string[] Events { get; set; }
+		public object[] Events { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1863,7 +1863,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="events")]
-		public string[] Events { get; set; }
+		public object[] Events { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1962,7 +1962,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2193,7 +2193,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2337,10 +2337,10 @@ namespace MyNS
 		public string ClientId { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="deploymentsAllowed")]
-		public string DeploymentsAllowed { get; set; }
+		public object DeploymentsAllowed { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="deploymentsCreated")]
-		public string DeploymentsCreated { get; set; }
+		public object DeploymentsCreated { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2516,7 +2516,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="monthlyUsageSummary")]
-		public string MonthlyUsageSummary { get; set; }
+		public object MonthlyUsageSummary { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2746,10 +2746,10 @@ namespace MyNS
 		public string ClientId { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="deploymentsAllowed")]
-		public string DeploymentsAllowed { get; set; }
+		public object DeploymentsAllowed { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="deploymentsCreated")]
-		public string DeploymentsCreated { get; set; }
+		public object DeploymentsCreated { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2925,7 +2925,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="monthlyUsageSummary")]
-		public string MonthlyUsageSummary { get; set; }
+		public object MonthlyUsageSummary { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3215,7 +3215,7 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -3255,7 +3255,7 @@ namespace MyNS
 		public PatchDocumentIdGroundTruth[] PatchDocumentIdGroundTruth { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -3311,7 +3311,7 @@ namespace MyNS
 		public System.Collections.Generic.Dictionary<string, object> FieldConfig { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -3440,7 +3440,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -3477,7 +3477,7 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -3509,7 +3509,7 @@ namespace MyNS
 		public PatchTransistionExecutionIdError Error { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		/// <summary>
 		/// Pattern: ^[0-9]{4}-?[0-9]{2}-?[0-9]{2}( |T)?[0-9]{2}:?[0-9]{2}:?[0-9]{2}(.[0-9]{1,6})?(Z|[+][0-9]{2}(:|)[0-9]{2})$
@@ -3557,7 +3557,7 @@ namespace MyNS
 		public string[] EnvironmentSecrets { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="inputJsonSchema")]
-		public string InputJsonSchema { get; set; }
+		public object InputJsonSchema { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -3567,7 +3567,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="outputJsonSchema")]
-		public string OutputJsonSchema { get; set; }
+		public object OutputJsonSchema { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
 		public PatchTransitionIdParameters Parameters { get; set; }
@@ -3661,7 +3661,7 @@ namespace MyNS
 		public string Avatar { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -3785,7 +3785,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3895,7 +3895,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3954,7 +3954,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="activeModels")]
-		public string ActiveModels { get; set; }
+		public object ActiveModels { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3978,10 +3978,10 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="fieldPredictions")]
-		public string FieldPredictions { get; set; }
+		public object FieldPredictions { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="gpuHours")]
-		public string GpuHours { get; set; }
+		public object GpuHours { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3993,10 +3993,10 @@ namespace MyNS
 		public int Latest { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="license")]
-		public string License { get; set; }
+		public object License { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="modelDeploymentUnits")]
-		public string ModelDeploymentUnits { get; set; }
+		public object ModelDeploymentUnits { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4068,7 +4068,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="activeModels")]
-		public string ActiveModels { get; set; }
+		public object ActiveModels { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4092,10 +4092,10 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="fieldPredictions")]
-		public string FieldPredictions { get; set; }
+		public object FieldPredictions { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="gpuHours")]
-		public string GpuHours { get; set; }
+		public object GpuHours { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4107,10 +4107,10 @@ namespace MyNS
 		public int Latest { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="license")]
-		public string License { get; set; }
+		public object License { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="modelDeploymentUnits")]
-		public string ModelDeploymentUnits { get; set; }
+		public object ModelDeploymentUnits { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4252,7 +4252,7 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -4316,7 +4316,7 @@ namespace MyNS
 		public PostDocumentsGroundTruth[] PostDocumentsGroundTruth { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -4401,7 +4401,7 @@ namespace MyNS
 		public System.Collections.Generic.Dictionary<string, object> FieldConfig { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -4580,7 +4580,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -4623,7 +4623,7 @@ namespace MyNS
 		public System.Nullable<PostTrainingsInstanceType> InstanceType { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -4684,7 +4684,7 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="inputJsonSchema")]
-		public string InputJsonSchema { get; set; }
+		public object InputJsonSchema { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -4694,7 +4694,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="outputJsonSchema")]
-		public string OutputJsonSchema { get; set; }
+		public object OutputJsonSchema { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
 		public PostTransitionsParameters Parameters { get; set; }
@@ -4825,7 +4825,7 @@ namespace MyNS
 		public string Email { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -4845,7 +4845,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -4927,7 +4927,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="definition")]
-		public string Definition { get; set; }
+		public object Definition { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="language")]
 		public System.Nullable<PostWorkflowsSpecificationLanguage> Language { get; set; }
@@ -5253,7 +5253,7 @@ namespace MyNS
 		public string Locale { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -5512,7 +5512,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="evaluation")]
-		public string Evaluation { get; set; }
+		public object Evaluation { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -5535,7 +5535,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -5724,7 +5724,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="evaluation")]
-		public string Evaluation { get; set; }
+		public object Evaluation { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -5747,7 +5747,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -5895,7 +5895,7 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="inputJsonSchema")]
-		public string InputJsonSchema { get; set; }
+		public object InputJsonSchema { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -5907,14 +5907,14 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="outputJsonSchema")]
-		public string OutputJsonSchema { get; set; }
+		public object OutputJsonSchema { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6005,7 +6005,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// Pattern: ^las:log:[a-f0-9]{32}$
@@ -6123,7 +6123,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// Pattern: ^las:log:[a-f0-9]{32}$
@@ -6213,7 +6213,7 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="inputJsonSchema")]
-		public string InputJsonSchema { get; set; }
+		public object InputJsonSchema { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6225,14 +6225,14 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="outputJsonSchema")]
-		public string OutputJsonSchema { get; set; }
+		public object OutputJsonSchema { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6328,7 +6328,7 @@ namespace MyNS
 		public string Email { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -6432,7 +6432,7 @@ namespace MyNS
 		public string Email { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Max length: 4096
@@ -6629,7 +6629,7 @@ namespace MyNS
 		public string EndTime { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="events")]
-		public string[] Events { get; set; }
+		public object[] Events { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6645,7 +6645,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// Pattern: ^las:log:[a-f0-9]{32}$
@@ -6659,7 +6659,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6682,7 +6682,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="transitionExecutions")]
-		public string TransitionExecutions { get; set; }
+		public object TransitionExecutions { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6782,7 +6782,7 @@ namespace MyNS
 		public string EndTime { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="events")]
-		public string[] Events { get; set; }
+		public object[] Events { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6798,7 +6798,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// Pattern: ^las:log:[a-f0-9]{32}$
@@ -6812,7 +6812,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -6835,7 +6835,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="transitionExecutions")]
-		public string TransitionExecutions { get; set; }
+		public object TransitionExecutions { get; set; }
 		
 		/// <summary>
 		/// Required

@@ -157,7 +157,7 @@ namespace MyNS
 		/// List of custom metadata that was added to the container. Labels serve a wide range of uses, such as adding notes to a container. Every label is a key/ value pair.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// The amount of container memory in Megabyte that was assigned to your container. The memory is counted towards the quota that is allocated for the space.

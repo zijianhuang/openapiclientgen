@@ -165,7 +165,7 @@ namespace MyNS
 		/// The policy rule.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="policyRule")]
-		public string PolicyRule { get; set; }
+		public object PolicyRule { get; set; }
 		
 		/// <summary>
 		/// The type of policy definition. Possible values are NotSpecified, BuiltIn, and Custom.

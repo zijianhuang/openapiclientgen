@@ -536,7 +536,7 @@ namespace MyNS
 	/// Specifies a condition that defines a property, operator, and one or more values to filter the results of a query for findings. The number of values depends on the property and operator specified by the condition. For information about defining filter conditions, see <a href="https://docs.aws.amazon.com/macie/latest/user/findings-filter-basics.html">Fundamentals of filtering findings</a> in the <i>Amazon Macie User Guide</i>.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Criterion : System.Collections.Generic.Dictionary<string, System.String>
+	public class Criterion : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -4343,7 +4343,7 @@ namespace MyNS
 	/// Specifies, as a map, one or more property-based conditions that filter the results of a query for information about S3 buckets.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BucketCriteria : System.Collections.Generic.Dictionary<string, System.String>
+	public class BucketCriteria : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

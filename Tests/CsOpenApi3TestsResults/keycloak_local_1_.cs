@@ -104,7 +104,7 @@ namespace MyNS
 		public string Nonce { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="otherClaims")]
-		public string OtherClaims { get; set; }
+		public object OtherClaims { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="phone_number")]
 		public string Phone_number { get; set; }
@@ -191,7 +191,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="claims")]
-		public string Claims { get; set; }
+		public object Claims { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rsid")]
 		public string Rsid { get; set; }
@@ -450,7 +450,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="helpText")]
 		public string HelpText { get; set; }
@@ -480,7 +480,7 @@ namespace MyNS
 		public string Alias { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -561,7 +561,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientRole")]
 		public System.Nullable<System.Boolean> ClientRole { get; set; }
@@ -591,7 +591,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="client")]
-		public string Client { get; set; }
+		public object Client { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="realm")]
 		public string[] Realm { get; set; }
@@ -603,7 +603,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="access")]
-		public string Access { get; set; }
+		public object Access { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="adminUrl")]
 		public string AdminUrl { get; set; }
@@ -612,10 +612,10 @@ namespace MyNS
 		public System.Nullable<System.Boolean> AlwaysDisplayInConsole { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="authenticationFlowBindingOverrides")]
-		public string AuthenticationFlowBindingOverrides { get; set; }
+		public object AuthenticationFlowBindingOverrides { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="authorizationServicesEnabled")]
 		public System.Nullable<System.Boolean> AuthorizationServicesEnabled { get; set; }
@@ -693,7 +693,7 @@ namespace MyNS
 		public string[] RedirectUris { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="registeredNodes")]
-		public string RegisteredNodes { get; set; }
+		public object RegisteredNodes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="registrationAccessToken")]
 		public string RegistrationAccessToken { get; set; }
@@ -772,7 +772,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="decisionStrategy")]
 		public ResourceServerRepresentationDecisionStrategy DecisionStrategy { get; set; }
@@ -830,7 +830,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="displayName")]
 		public string DisplayName { get; set; }
@@ -903,7 +903,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -948,7 +948,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="description")]
 		public string Description { get; set; }
@@ -1044,7 +1044,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="properties")]
 		public ConfigPropertyRepresentation[] Properties { get; set; }
@@ -1092,7 +1092,7 @@ namespace MyNS
 		public string ClientId { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="error")]
 		public string Error { get; set; }
@@ -1149,13 +1149,13 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="access")]
-		public string Access { get; set; }
+		public object Access { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientRoles")]
-		public string ClientRoles { get; set; }
+		public object ClientRoles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -1179,7 +1179,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -1206,7 +1206,7 @@ namespace MyNS
 		public string Alias { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="displayName")]
 		public string DisplayName { get; set; }
@@ -1266,7 +1266,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="active")]
-		public string Active { get; set; }
+		public object Active { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="keys")]
 		public KeysMetadataRepresentation_KeyMetadataRepresentation[] Keys { get; set; }
@@ -1314,7 +1314,7 @@ namespace MyNS
 		public string Resource { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="scopePermissions")]
-		public string ScopePermissions { get; set; }
+		public object ScopePermissions { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -1323,7 +1323,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="clientMappings")]
-		public string ClientMappings { get; set; }
+		public object ClientMappings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="realmMappings")]
 		public RoleRepresentation[] RealmMappings { get; set; }
@@ -1405,7 +1405,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="client")]
-		public string Client { get; set; }
+		public object Client { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="realm")]
 		public RoleRepresentation[] Realm { get; set; }
@@ -1417,16 +1417,16 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="access")]
-		public string Access { get; set; }
+		public object Access { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientConsents")]
 		public UserConsentRepresentation[] ClientConsents { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientRoles")]
-		public string ClientRoles { get; set; }
+		public object ClientRoles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="createdTimestamp")]
 		public System.Nullable<System.Int64> CreatedTimestamp { get; set; }
@@ -1549,7 +1549,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="operationalInfo")]
-		public string OperationalInfo { get; set; }
+		public object OperationalInfo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="order")]
 		public System.Nullable<System.Int32> Order { get; set; }
@@ -1618,7 +1618,7 @@ namespace MyNS
 		public string AdminTheme { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="authenticationFlows")]
 		public AuthenticationFlowRepresentation[] AuthenticationFlows { get; set; }
@@ -1630,7 +1630,7 @@ namespace MyNS
 		public string BrowserFlow { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="browserSecurityHeaders")]
-		public string BrowserSecurityHeaders { get; set; }
+		public object BrowserSecurityHeaders { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="bruteForceProtected")]
 		public System.Nullable<System.Boolean> BruteForceProtected { get; set; }
@@ -1639,7 +1639,7 @@ namespace MyNS
 		public string ClientAuthenticationFlow { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientScopeMappings")]
-		public string ClientScopeMappings { get; set; }
+		public object ClientScopeMappings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientScopes")]
 		public ClientScopeRepresentation[] ClientScopes { get; set; }
@@ -1831,7 +1831,7 @@ namespace MyNS
 		public ScopeMappingRepresentation[] ScopeMappings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="smtpServer")]
-		public string SmtpServer { get; set; }
+		public object SmtpServer { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sslRequired")]
 		public string SslRequired { get; set; }
@@ -1939,7 +1939,7 @@ namespace MyNS
 		public string Alias { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="defaultAction")]
 		public System.Nullable<System.Boolean> DefaultAction { get; set; }
@@ -1981,7 +1981,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="federationMapperType")]
 		public string FederationMapperType { get; set; }
@@ -2005,7 +2005,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> ChangedSyncPeriod { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="displayName")]
 		public string DisplayName { get; set; }
@@ -2032,22 +2032,22 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="builtinProtocolMappers")]
-		public string BuiltinProtocolMappers { get; set; }
+		public object BuiltinProtocolMappers { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientImporters")]
-		public string[] ClientImporters { get; set; }
+		public object[] ClientImporters { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="clientInstallations")]
-		public string ClientInstallations { get; set; }
+		public object ClientInstallations { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="componentTypes")]
-		public string ComponentTypes { get; set; }
+		public object ComponentTypes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="enums")]
-		public string Enums { get; set; }
+		public object Enums { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="identityProviders")]
-		public string[] IdentityProviders { get; set; }
+		public object[] IdentityProviders { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="memoryInfo")]
 		public MemoryInfoRepresentation MemoryInfo { get; set; }
@@ -2059,19 +2059,19 @@ namespace MyNS
 		public ProfileInfoRepresentation ProfileInfo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="protocolMapperTypes")]
-		public string ProtocolMapperTypes { get; set; }
+		public object ProtocolMapperTypes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="providers")]
-		public string Providers { get; set; }
+		public object Providers { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="socialProviders")]
-		public string[] SocialProviders { get; set; }
+		public object[] SocialProviders { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="systemInfo")]
 		public SystemInfoRepresentation SystemInfo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="themes")]
-		public string Themes { get; set; }
+		public object Themes { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -2143,7 +2143,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Internal { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="providers")]
-		public string Providers { get; set; }
+		public object Providers { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -2206,7 +2206,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="clients")]
-		public string Clients { get; set; }
+		public object Clients { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -2878,7 +2878,7 @@ namespace MyNS
 		/// _realmAuthenticationFlows_flowAliasCopyPost {realm}/authentication/flows/{flowAlias}/copy
 		/// </summary>
 		/// <param name="requestBody">JSON containing 'newName' attribute</param>
-		public async Task _realmAuthenticationFlows_flowAliasCopyPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task _realmAuthenticationFlows_flowAliasCopyPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{realm}/authentication/flows/{flowAlias}/copy";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2961,7 +2961,7 @@ namespace MyNS
 		/// _realmAuthenticationFlows_flowAliasExecutionsExecutionPost {realm}/authentication/flows/{flowAlias}/executions/execution
 		/// </summary>
 		/// <param name="requestBody">New execution JSON data containing 'provider' attribute</param>
-		public async Task _realmAuthenticationFlows_flowAliasExecutionsExecutionPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task _realmAuthenticationFlows_flowAliasExecutionsExecutionPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{realm}/authentication/flows/{flowAlias}/executions/execution";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2991,7 +2991,7 @@ namespace MyNS
 		/// _realmAuthenticationFlows_flowAliasExecutionsFlowPost {realm}/authentication/flows/{flowAlias}/executions/flow
 		/// </summary>
 		/// <param name="requestBody">New authentication flow / execution JSON data containing 'alias', 'type', 'provider', and 'description' attributes</param>
-		public async Task _realmAuthenticationFlows_flowAliasExecutionsFlowPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task _realmAuthenticationFlows_flowAliasExecutionsFlowPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{realm}/authentication/flows/{flowAlias}/executions/flow";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3171,7 +3171,7 @@ namespace MyNS
 		/// _realmAuthenticationRegister_required_actionPost {realm}/authentication/register-required-action
 		/// </summary>
 		/// <param name="requestBody">JSON containing 'providerId', and 'name' attributes.</param>
-		public async Task _realmAuthenticationRegister_required_actionPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task _realmAuthenticationRegister_required_actionPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{realm}/authentication/register-required-action";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4764,7 +4764,7 @@ namespace MyNS
 		/// Register a cluster node with the client   Manually register cluster node to this client - usually it’s not needed to call this directly as adapter should handle  by sending registration request to Keycloak
 		/// _realmClients_idNodesPost {realm}/clients/{id}/nodes
 		/// </summary>
-		public async Task _realmClients_idNodesPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task _realmClients_idNodesPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{realm}/clients/{id}/nodes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -8021,7 +8021,7 @@ namespace MyNS
 		/// <summary>
 		/// _realmTestSMTPConnectionPost {realm}/testSMTPConnection
 		/// </summary>
-		public async Task _realmTestSMTPConnectionPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task _realmTestSMTPConnectionPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{realm}/testSMTPConnection";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

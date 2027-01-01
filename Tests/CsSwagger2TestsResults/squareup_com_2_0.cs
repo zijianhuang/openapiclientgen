@@ -10004,7 +10004,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="timecard_id">The ID of the timecard to delete.</param>
 		/// <returns>Success</returns>
-		public async Task<string> DeleteTimecardAsync(string timecard_id)
+		public async Task<object> DeleteTimecardAsync(string timecard_id)
 		{
 			var requestUri = "v1/me/timecards/"+ (timecard_id==null? "" : System.Uri.EscapeDataString(timecard_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -10013,7 +10013,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

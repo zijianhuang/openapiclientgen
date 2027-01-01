@@ -440,7 +440,7 @@ namespace MyNS
 		public string Key { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
-		public string Message { get; set; }
+		public object Message { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public System.Nullable<AsyncOperationStatusStatus> Status { get; set; }
@@ -700,7 +700,7 @@ namespace MyNS
 		/// Custom data provided while creating a new project.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom")]
-		public string Custom { get; set; }
+		public object Custom { get; set; }
 		
 		/// <summary>
 		/// Unix epoch time
@@ -2377,7 +2377,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Review_in_manual_editor { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="scheme")]
-		public string Scheme { get; set; }
+		public object Scheme { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="search_score")]
 		public System.Nullable<System.Single> Search_score { get; set; }
@@ -3071,7 +3071,7 @@ namespace MyNS
 		/// Free-form meta data to attach to your instant translation request. This can be used in statistics and analytical dashboards.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="meta")]
-		public string Meta { get; set; }
+		public object Meta { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -6920,7 +6920,7 @@ namespace MyNS
 		/// GetFormats formats
 		/// </summary>
 		/// <returns>A list of supported formats</returns>
-		public async Task<string> GetFormatsAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetFormatsAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "formats";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6934,7 +6934,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

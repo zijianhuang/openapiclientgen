@@ -3600,7 +3600,7 @@ namespace MyNS
 		public OrderFulfillmentsPickup_details Pickup_details { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="shipment_details")]
-		public string Shipment_details { get; set; }
+		public object Shipment_details { get; set; }
 		
 		/// <summary>
 		/// The state of the fulfillment.
@@ -5684,7 +5684,7 @@ namespace MyNS
 		public string Context { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -7057,7 +7057,7 @@ namespace MyNS
 		/// <returns>Modifiers</returns>
 		public async Task<DeleteModifierResponse> ModifiersDeleteAsync(string id, bool raw, ModifierGroupFilter filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "pos/modifiers/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&raw="+raw+"&filter=" + filter;
+			var requestUri = "pos/modifiers/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&raw="+raw+"&filter="+filter;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
@@ -7089,7 +7089,7 @@ namespace MyNS
 		/// <returns>Modifiers</returns>
 		public async Task<GetModifierResponse> ModifiersOneAsync(string id, bool raw, ModifierGroupFilter filter, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "pos/modifiers/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&raw="+raw+"&filter=" + filter+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "pos/modifiers/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&raw="+raw+"&filter="+filter+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

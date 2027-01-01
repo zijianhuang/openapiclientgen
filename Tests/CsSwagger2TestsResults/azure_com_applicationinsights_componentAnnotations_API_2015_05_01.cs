@@ -58,9 +58,9 @@ namespace MyNS
 		/// <summary>
 		/// Related parent annotation if any
 		/// </summary>
-		[System.ComponentModel.DefaultValue(null)]
+		[System.ComponentModel.DefaultValue("null")]
 		[System.Runtime.Serialization.DataMember()]
-		public string RelatedAnnotation { get; set; } = null;
+		public string RelatedAnnotation { get; set; } = "null";
 	}
 	
 	/// <summary>

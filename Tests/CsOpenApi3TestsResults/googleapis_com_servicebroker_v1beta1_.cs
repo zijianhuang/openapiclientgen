@@ -168,7 +168,7 @@ namespace MyNS
 		/// An array of configuration for mounting volumes.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="volume_mounts")]
-		public string[] Volume_mounts { get; set; }
+		public object[] Volume_mounts { get; set; }
 	}
 	
 	/// <summary>
@@ -320,7 +320,7 @@ namespace MyNS
 		/// An array of configurations for mounting volumes.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="volume_mounts")]
-		public string[] Volume_mounts { get; set; }
+		public object[] Volume_mounts { get; set; }
 	}
 	
 	/// <summary>

@@ -1078,7 +1078,7 @@ namespace MyNS
 		/// Internal Categories.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="internalCategories")]
-		public string InternalCategories { get; set; }
+		public object InternalCategories { get; set; }
 		
 		/// <summary>
 		/// For an item to be eligible to the rule, it's markup should be in this Markup Range.
@@ -1090,7 +1090,7 @@ namespace MyNS
 		/// Stock statuses.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stockStatuses")]
-		public string StockStatuses { get; set; }
+		public object StockStatuses { get; set; }
 	}
 	
 	public class GetallpricetablesandrulesReturnRulesContextDateRange
@@ -1188,7 +1188,7 @@ namespace MyNS
 		/// Internal Categories.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="internalCategories")]
-		public string InternalCategories { get; set; }
+		public object InternalCategories { get; set; }
 		
 		/// <summary>
 		/// For an item to be eligible to the rule, it's markup should be in this Markup Range.
@@ -1200,7 +1200,7 @@ namespace MyNS
 		/// Stock statuses.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stockStatuses")]
-		public string StockStatuses { get; set; }
+		public object StockStatuses { get; set; }
 	}
 	
 	public class GetrulesforapricetableReturnRulesContextDateRange
@@ -1306,7 +1306,7 @@ namespace MyNS
 		/// Internal Categories.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="internalCategories")]
-		public string InternalCategories { get; set; }
+		public object InternalCategories { get; set; }
 		
 		/// <summary>
 		/// For an item to be eligible to the rule, it's markup should be in this Markup Range.
@@ -1320,7 +1320,7 @@ namespace MyNS
 		/// Stock statuses.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stockStatuses")]
-		public string StockStatuses { get; set; }
+		public object StockStatuses { get; set; }
 	}
 	
 	public class Price_TablesPutByPriceTableIdPutBodyRulesContextDateRange

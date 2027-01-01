@@ -306,7 +306,7 @@ namespace MyNS
 		/// If the data type is categorical, this provides the list of accepted categories.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enum")]
-		public string[] Enum { get; set; }
+		public object[] Enum { get; set; }
 		
 		/// <summary>
 		/// Additional format information for the data type.
@@ -471,7 +471,7 @@ namespace MyNS
 		/// Sample input data for the web service's global parameters
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="globalParameters")]
-		public System.Collections.Generic.Dictionary<string, string> GlobalParameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> GlobalParameters { get; set; }
 		
 		/// <summary>
 		/// Sample input data for the web service's input(s) given as an input name to sample input values matrix map.
@@ -561,7 +561,7 @@ namespace MyNS
 		/// The parameter value
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	/// <summary>
@@ -976,10 +976,10 @@ namespace MyNS
 		/// The type of the entity described in swagger. Always 'object'.
 		/// Required
 		/// </summary>
-		[System.ComponentModel.DefaultValue(object)]
+		[System.ComponentModel.DefaultValue("object")]
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; } = object;
+		public string Type { get; set; } = "object";
 	}
 	
 	/// <summary>
@@ -1017,10 +1017,10 @@ namespace MyNS
 		/// The type of the entity described in swagger.
 		/// Required
 		/// </summary>
-		[System.ComponentModel.DefaultValue(object)]
+		[System.ComponentModel.DefaultValue("object")]
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; } = object;
+		public string Type { get; set; } = "object";
 	}
 	
 	/// <summary>

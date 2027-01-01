@@ -135,13 +135,13 @@ namespace MyNS
 		/// Layout view of the blueprint definition for UI reference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="layout")]
-		public string Layout { get; set; }
+		public object Layout { get; set; }
 		
 		/// <summary>
 		/// Published versions of this blueprint definition.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="versions")]
-		public string Versions { get; set; }
+		public object Versions { get; set; }
 	}
 	
 	/// <summary>
@@ -312,7 +312,7 @@ namespace MyNS
 	/// A dictionary hold parameter name and its metadata.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterDefinitionCollection : System.Collections.Generic.Dictionary<string, System.String>
+	public class ParameterDefinitionCollection : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -386,7 +386,7 @@ namespace MyNS
 	/// A dictionary for parameters and their corresponding values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterValueCollection : System.Collections.Generic.Dictionary<string, System.String>
+	public class ParameterValueCollection : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -549,7 +549,7 @@ namespace MyNS
 	/// A dictionary which maps resource group placeholders to the resource groups which will be created.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceGroupDefinitionCollection : System.Collections.Generic.Dictionary<string, System.String>
+	public class ResourceGroupDefinitionCollection : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -580,7 +580,7 @@ namespace MyNS
 	/// A dictionary which maps resource group placeholders to the resource groups which will be created.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceGroupValueCollection : System.Collections.Generic.Dictionary<string, System.String>
+	public class ResourceGroupValueCollection : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -750,7 +750,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="template")]
-		public string Template { get; set; }
+		public object Template { get; set; }
 	}
 	
 	public partial class Misc

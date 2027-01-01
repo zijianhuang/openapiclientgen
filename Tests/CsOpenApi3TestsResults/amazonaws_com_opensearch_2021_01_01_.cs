@@ -1014,7 +1014,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LogPublishingOptions : System.Collections.Generic.Dictionary<string, System.String>
+	public class LogPublishingOptions : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2777,7 +2777,7 @@ namespace MyNS
 	/// <p> The role of a given instance and all applicable limits. The role performed by a given OpenSearch instance can be one of the following: </p> <ul> <li> <p> <b>data</b> - A data node.</p> </li> <li> <p> <b>master</b> - A dedicated master node.</p> </li> <li> <p> <b>ultra_warm</b> - An UltraWarm node.</p> </li> </ul>
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitsByRole : System.Collections.Generic.Dictionary<string, System.String>
+	public class LimitsByRole : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

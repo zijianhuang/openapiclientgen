@@ -89,9 +89,9 @@ namespace MyNS
 	public class Conflict
 	{
 		
-		[System.ComponentModel.DefaultValue(Conflict)]
+		[System.ComponentModel.DefaultValue("Conflict")]
 		[System.Runtime.Serialization.DataMember()]
-		public string Error { get; set; } = Conflict;
+		public string Error { get; set; } = "Conflict";
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -297,9 +297,9 @@ namespace MyNS
 	public class NotAuthorized
 	{
 		
-		[System.ComponentModel.DefaultValue(Not Authorized)]
+		[System.ComponentModel.DefaultValue("Not Authorized")]
 		[System.Runtime.Serialization.DataMember()]
-		public string Error { get; set; } = Not Authorized;
+		public string Error { get; set; } = "Not Authorized";
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -307,9 +307,9 @@ namespace MyNS
 	public class NotFound
 	{
 		
-		[System.ComponentModel.DefaultValue(Not Found)]
+		[System.ComponentModel.DefaultValue("Not Found")]
 		[System.Runtime.Serialization.DataMember()]
-		public string Error { get; set; } = Not Found;
+		public string Error { get; set; } = "Not Found";
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]

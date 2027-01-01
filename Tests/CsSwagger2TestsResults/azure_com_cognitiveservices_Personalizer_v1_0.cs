@@ -403,7 +403,7 @@ namespace MyNS
 		///unique UserIDs, or precise timestamps.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="contextFeatures")]
-		public string[] ContextFeatures { get; set; }
+		public object[] ContextFeatures { get; set; }
 		
 		/// <summary>
 		/// Send false if it is certain the rewardActionId in rank results will be shown to the user, therefore
@@ -446,7 +446,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="features")]
-		public string[] Features { get; set; }
+		public object[] Features { get; set; }
 		
 		/// <summary>
 		/// Id of the action.

@@ -3126,7 +3126,7 @@ namespace MyNS
 		/// Defines the resource configuration for the data model in your Amplify project.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resourceConfig")]
-		public string ResourceConfig { get; set; }
+		public object ResourceConfig { get; set; }
 		
 		/// <summary>
 		/// The name of the resource.

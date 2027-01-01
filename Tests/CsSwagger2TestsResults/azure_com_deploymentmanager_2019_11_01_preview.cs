@@ -282,7 +282,7 @@ namespace MyNS
 		/// The properties of the operation.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 	
 	/// <summary>

@@ -1212,7 +1212,7 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="coordinates")]
 		[System.ComponentModel.DataAnnotations.Length(2, 2)]
-		public string[] Coordinates { get; set; }
+		public double[] Coordinates { get; set; }
 		
 		/// <summary>
 		/// Describes the type of geometric data provided.

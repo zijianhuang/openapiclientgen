@@ -169,12 +169,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ModelPackageSummaries : System.Collections.Generic.Dictionary<string, System.String>
+	public class ModelPackageSummaries : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchDescribeModelPackageErrorMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class BatchDescribeModelPackageErrorMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3177,7 +3177,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FillingTransformations : System.Collections.Generic.Dictionary<string, System.String>
+	public class FillingTransformations : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -11672,12 +11672,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrialComponentParameters : System.Collections.Generic.Dictionary<string, System.String>
+	public class TrialComponentParameters : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TrialComponentArtifacts : System.Collections.Generic.Dictionary<string, System.String>
+	public class TrialComponentArtifacts : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

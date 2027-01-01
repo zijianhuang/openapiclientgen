@@ -1435,7 +1435,7 @@ namespace MyNS
 		/// a meta object containing non-standard meta-information about the error.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="meta")]
-		public string Meta { get; set; }
+		public object Meta { get; set; }
 		
 		/// <summary>
 		/// the HTTP status code applicable to this problem, expressed as a string value.

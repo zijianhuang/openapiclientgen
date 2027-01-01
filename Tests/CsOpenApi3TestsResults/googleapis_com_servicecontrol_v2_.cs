@@ -73,7 +73,7 @@ namespace MyNS
 		/// Supports extensions for advanced use cases, such as logs and metrics.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extensions")]
-		public string[] Extensions { get; set; }
+		public object[] Extensions { get; set; }
 		
 		/// <summary>
 		/// This message defines attributes for a node that handles a network request. The node can be either a service or an application that sends, forwards, or receives the request. Service peers should fill in `principal` and `labels` as appropriate.
@@ -836,7 +836,7 @@ namespace MyNS
 		/// A list of messages that carry the error details. There is a common set of message types for APIs to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.

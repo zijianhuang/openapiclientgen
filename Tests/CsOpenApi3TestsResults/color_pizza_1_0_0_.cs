@@ -56,7 +56,7 @@ namespace MyNS
 		public string SvgNamed { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="swatchImg")]
-		public string SwatchImg { get; set; }
+		public object SwatchImg { get; set; }
 	}
 	
 	public class ColorHsl

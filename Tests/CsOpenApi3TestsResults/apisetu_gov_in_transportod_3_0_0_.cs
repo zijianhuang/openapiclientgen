@@ -1665,31 +1665,31 @@ namespace MyNS
 		public string ChasisNo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="class")]
-		public string Class { get; set; }
+		public object Class { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="color")]
 		public string Color { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="cubicCapacity")]
-		public string CubicCapacity { get; set; }
+		public object CubicCapacity { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="cylinder")]
-		public string Cylinder { get; set; }
+		public object Cylinder { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="engineNo")]
 		public string EngineNo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="fitTill")]
-		public string FitTill { get; set; }
+		public object FitTill { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="fuelDesc")]
-		public string FuelDesc { get; set; }
+		public object FuelDesc { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="make")]
-		public string Make { get; set; }
+		public object Make { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="mfgDate")]
-		public string MfgDate { get; set; }
+		public object MfgDate { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -1713,7 +1713,7 @@ namespace MyNS
 		public string SleeperCapacity { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="standingCapacity")]
-		public string StandingCapacity { get; set; }
+		public object StandingCapacity { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -1723,7 +1723,7 @@ namespace MyNS
 		public string UnladenWeight { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="wheelbase")]
-		public string Wheelbase { get; set; }
+		public object Wheelbase { get; set; }
 	}
 	
 	public class VehicleRegistrationSchemaIssuedBy

@@ -303,7 +303,7 @@ namespace MyNS
 		/// A list of messages that carry the error details. There is a common set of message types for APIs to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
@@ -6121,7 +6121,7 @@ namespace MyNS
 		/// The list of webhook payload in WebhookResponse.payload, in the order of call sequence. If some webhook call fails or doesn't return any payload, an empty `Struct` would be used instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="webhookPayloads")]
-		public string[] WebhookPayloads { get; set; }
+		public object[] WebhookPayloads { get; set; }
 		
 		/// <summary>
 		/// The list of webhook call status in the order of call sequence.

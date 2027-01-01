@@ -509,9 +509,9 @@ namespace MyNS
 		/// <param name="page">Specify page number and page size for the query</param>
 		/// <param name="sort">Sorting to be applied to the query. For more info: https://jsonapi.org/format/#fetching-sorting</param>
 		/// <returns>successful</returns>
-		public async Task<Clips_response_object> GetClipsAsync(string filter, string page, GetClipsSort sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Clips_response_object> GetClipsAsync(object filter, object page, GetClipsSort sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "clips?filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&page=" + (page==null? "" : System.Uri.EscapeDataString(page))+"&sort=" + sort;
+			var requestUri = "clips?filter="+filter+"&page="+page+"&sort=" + sort;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -683,9 +683,9 @@ namespace MyNS
 		/// <param name="page">Specify page number and page size for the query</param>
 		/// <param name="sort">Sorting to be applied to the query. For more info: https://jsonapi.org/format/#fetching-sorting</param>
 		/// <returns>successful</returns>
-		public async Task<Medias_response_object> GetMediasAsync(string filter, string page, GetMediasSort sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Medias_response_object> GetMediasAsync(object filter, object page, GetMediasSort sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "medias?filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&page=" + (page==null? "" : System.Uri.EscapeDataString(page))+"&sort=" + sort;
+			var requestUri = "medias?filter="+filter+"&page="+page+"&sort=" + sort;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -829,9 +829,9 @@ namespace MyNS
 		///</param>
 		/// <param name="sort">Sorting to be applied to the query. For more info: https://jsonapi.org/format/#fetching-sorting</param>
 		/// <returns>successful</returns>
-		public async Task<Webhook_subscriptions_response_object> GetWebhookSubscriptionsAsync(string filter, GetWebhookSubscriptionsSort sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Webhook_subscriptions_response_object> GetWebhookSubscriptionsAsync(object filter, GetWebhookSubscriptionsSort sort, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "webhook_subscriptions?filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort=" + sort;
+			var requestUri = "webhook_subscriptions?filter="+filter+"&sort=" + sort;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

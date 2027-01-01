@@ -2102,7 +2102,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string Content { get; set; }
+		public object Content { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2178,7 +2178,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string Content { get; set; }
+		public object Content { get; set; }
 		
 		/// <summary>
 		/// An array of label IDs to be added as labels to the document.
@@ -2246,7 +2246,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string Content { get; set; }
+		public object Content { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="meta")]
 		public DocumentMeta Meta { get; set; }
@@ -5150,7 +5150,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="params")]
-		public string Params { get; set; }
+		public object Params { get; set; }
 		
 		/// <summary>
 		/// Query script to execute.
@@ -6997,7 +6997,7 @@ namespace MyNS
 		public TemplateElementMeta Meta { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="spec")]
-		public string Spec { get; set; }
+		public object Spec { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -15527,7 +15527,7 @@ namespace MyNS
 		public ExportTemplateReturnMeta Meta { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="spec")]
-		public string Spec { get; set; }
+		public object Spec { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

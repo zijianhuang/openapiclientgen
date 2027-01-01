@@ -41,7 +41,7 @@ namespace MyNS
 		/// Call_phone_number_authPost call_phone_number_auth
 		/// </summary>
 		/// <returns>success</returns>
-		public async Task Call_phone_number_authPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Call_phone_number_authPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "call_phone_number_auth";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -116,7 +116,7 @@ namespace MyNS
 		/// Complete_phone_number_authPost complete_phone_number_auth
 		/// </summary>
 		/// <returns>success</returns>
-		public async Task Complete_phone_number_authPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Complete_phone_number_authPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "complete_phone_number_auth";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -145,7 +145,7 @@ namespace MyNS
 		/// creates a channel
 		/// Create_channelPost create_channel
 		/// </summary>
-		public async Task Create_channelPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Create_channelPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "create_channel";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -174,7 +174,7 @@ namespace MyNS
 		/// follows a user
 		/// FollowPost follow
 		/// </summary>
-		public async Task FollowPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task FollowPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "follow";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -279,7 +279,7 @@ namespace MyNS
 		/// Get_clubPost get_club
 		/// </summary>
 		/// <returns>returns club object</returns>
-		public async Task Get_clubPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_clubPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_club";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -309,7 +309,7 @@ namespace MyNS
 		/// Get_clubs_for_topicPost get_clubs_for_topic
 		/// </summary>
 		/// <returns>returns list of clubs with pagination</returns>
-		public async Task Get_clubs_for_topicPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_clubs_for_topicPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_clubs_for_topic";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -338,7 +338,7 @@ namespace MyNS
 		/// is fetched when you tap Create Room
 		/// Get_create_channel_targetsPost get_create_channel_targets
 		/// </summary>
-		public async Task Get_create_channel_targetsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_create_channel_targetsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_create_channel_targets";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -393,7 +393,7 @@ namespace MyNS
 		/// Get_followingPost get_following
 		/// </summary>
 		/// <returns>returns list of users and clubs</returns>
-		public async Task Get_followingPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_followingPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_following";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -448,7 +448,7 @@ namespace MyNS
 		/// Get_online_friendsPost get_online_friends
 		/// </summary>
 		/// <returns>a list of online clubs and users.</returns>
-		public async Task Get_online_friendsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_online_friendsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_online_friends";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -478,7 +478,7 @@ namespace MyNS
 		/// Get_profilePost get_profile
 		/// </summary>
 		/// <returns>returns user profile info</returns>
-		public async Task Get_profilePostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_profilePostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_profile";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -553,7 +553,7 @@ namespace MyNS
 		/// Get_suggested_club_invitesPost get_suggested_club_invites
 		/// </summary>
 		/// <returns>returns list of suggested invites.</returns>
-		public async Task Get_suggested_club_invitesPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_suggested_club_invitesPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_suggested_club_invites";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -608,7 +608,7 @@ namespace MyNS
 		/// Get_suggested_follows_friends_onlyPost get_suggested_follows_friends_only
 		/// </summary>
 		/// <returns>returns list of users and clubs</returns>
-		public async Task Get_suggested_follows_friends_onlyPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_suggested_follows_friends_onlyPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_suggested_follows_friends_only";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -638,7 +638,7 @@ namespace MyNS
 		/// Get_suggested_follows_similarPost get_suggested_follows_similar
 		/// </summary>
 		/// <returns>Returns a list of users. Bios truncated to 80 chars.</returns>
-		public async Task Get_suggested_follows_similarPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_suggested_follows_similarPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_suggested_follows_similar";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -669,7 +669,7 @@ namespace MyNS
 		/// Get_suggested_invitesPost get_suggested_invites
 		/// </summary>
 		/// <returns>returns list of users that can be invited.</returns>
-		public async Task Get_suggested_invitesPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_suggested_invitesPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_suggested_invites";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -699,7 +699,7 @@ namespace MyNS
 		/// Get_suggested_speakersPost get_suggested_speakers
 		/// </summary>
 		/// <returns>Returns a list of actionable notifications.</returns>
-		public async Task Get_suggested_speakersPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_suggested_speakersPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_suggested_speakers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -729,7 +729,7 @@ namespace MyNS
 		/// Get_topicPost get_topic
 		/// </summary>
 		/// <returns>returns topic info</returns>
-		public async Task Get_topicPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Get_topicPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "get_topic";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -808,7 +808,7 @@ namespace MyNS
 		/// wave to another user on the waitlist to give them access
 		/// Invite_from_waitlistPost invite_from_waitlist
 		/// </summary>
-		public async Task Invite_from_waitlistPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Invite_from_waitlistPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "invite_from_waitlist";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -837,7 +837,7 @@ namespace MyNS
 		/// invite a user to the app, using one of your invites
 		/// Invite_to_appPost invite_to_app
 		/// </summary>
-		public async Task Invite_to_appPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Invite_to_appPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "invite_to_app";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -867,7 +867,7 @@ namespace MyNS
 		/// Join_channelPost join_channel
 		/// </summary>
 		/// <returns>stuff needed to actually join a channel</returns>
-		public async Task Join_channelPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Join_channelPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "join_channel";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -897,7 +897,7 @@ namespace MyNS
 		/// Leave_channelPost leave_channel
 		/// </summary>
 		/// <returns>left the channel</returns>
-		public async Task Leave_channelPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Leave_channelPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "leave_channel";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -927,7 +927,7 @@ namespace MyNS
 		/// MePost me
 		/// </summary>
 		/// <returns>the response</returns>
-		public async Task MePostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task MePostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -957,7 +957,7 @@ namespace MyNS
 		/// Record_action_trailsPost record_action_trails
 		/// </summary>
 		/// <returns>always empty</returns>
-		public async Task Record_action_trailsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Record_action_trailsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "record_action_trails";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -987,7 +987,7 @@ namespace MyNS
 		/// Refresh_tokenPost refresh_token
 		/// </summary>
 		/// <returns>returns new access and refresh token</returns>
-		public async Task Refresh_tokenPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Refresh_tokenPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "refresh_token";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1017,7 +1017,7 @@ namespace MyNS
 		/// Resend_phone_number_authPost resend_phone_number_auth
 		/// </summary>
 		/// <returns>success</returns>
-		public async Task Resend_phone_number_authPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Resend_phone_number_authPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "resend_phone_number_auth";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1047,7 +1047,7 @@ namespace MyNS
 		/// Search_clubsPost search_clubs
 		/// </summary>
 		/// <returns>Returns a list of clubs.</returns>
-		public async Task Search_clubsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Search_clubsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "search_clubs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1077,7 +1077,7 @@ namespace MyNS
 		/// Search_usersPost search_users
 		/// </summary>
 		/// <returns>Returns a list of users.</returns>
-		public async Task Search_usersPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Search_usersPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "search_users";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1107,7 +1107,7 @@ namespace MyNS
 		/// Start_phone_number_authPost start_phone_number_auth
 		/// </summary>
 		/// <returns>success</returns>
-		public async Task Start_phone_number_authPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Start_phone_number_authPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "start_phone_number_auth";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1136,7 +1136,7 @@ namespace MyNS
 		/// updates notification during signup.
 		/// Update_notificationsPost update_notifications
 		/// </summary>
-		public async Task Update_notificationsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Update_notificationsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "update_notifications";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1166,7 +1166,7 @@ namespace MyNS
 		/// Update_usernamePost update_username
 		/// </summary>
 		/// <returns>username successfully set</returns>
-		public async Task Update_usernamePostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Update_usernamePostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "update_username";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

@@ -364,7 +364,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="organization_prefs")]
-		public string Organization_prefs { get; set; }
+		public object Organization_prefs { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="parallelism")]
 		public System.Nullable<System.Int32> Parallelism { get; set; }
@@ -373,7 +373,7 @@ namespace MyNS
 		public string Plan { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="projects")]
-		public string Projects { get; set; }
+		public object Projects { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="pusher_id")]
 		public string Pusher_id { get; set; }
@@ -605,7 +605,7 @@ namespace MyNS
 		public Aws Aws { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="branches")]
-		public string Branches { get; set; }
+		public object Branches { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="campfire_notify_prefs")]
 		public string Campfire_notify_prefs { get; set; }

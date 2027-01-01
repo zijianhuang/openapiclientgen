@@ -36,7 +36,7 @@ namespace MyNS
 	/// Table names and the respective item attributes from the tables.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchGetResponseMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class BatchGetResponseMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -44,7 +44,7 @@ namespace MyNS
 	/// A map of the table name and corresponding items to get by primary key. While requesting items, each table name can be invoked only once per operation.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchGetRequestMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class BatchGetRequestMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -96,7 +96,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchWriteResponseMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class BatchWriteResponseMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -335,7 +335,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class AttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -419,7 +419,7 @@ namespace MyNS
 	/// Designates an attribute for a conditional modification. The <code>Expected</code> parameter allows you to provide an attribute name, and whether or not Amazon DynamoDB should check to see if the attribute has a particular value before modifying it.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExpectedAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ExpectedAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -614,7 +614,7 @@ namespace MyNS
 	/// A map of the attributes for the item, and must include the primary key values that define the item. Other attribute name-value pairs can be provided for the item.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PutItemInputAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class PutItemInputAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -805,7 +805,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FilterConditionMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class FilterConditionMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -867,7 +867,7 @@ namespace MyNS
 	/// Map of attribute name to the new value and action for the update. The attribute names specify the attributes to modify, and cannot contain any primary key attributes.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttributeUpdates : System.Collections.Generic.Dictionary<string, System.String>
+	public class AttributeUpdates : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

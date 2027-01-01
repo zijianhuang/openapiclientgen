@@ -76,7 +76,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="additional_results")]
-		public string[] Additional_results { get; set; }
+		public object[] Additional_results { get; set; }
 		
 		/// <summary>
 		/// A hint for the assistant on what to do next.
@@ -104,19 +104,19 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="input_params")]
-		public string Input_params { get; set; }
+		public object Input_params { get; set; }
 		
 		/// <summary>
 		/// A trimmed down result of the first item of the full results. Ideal for humans and language models!
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 		
 		/// <summary>
 		/// Human readable labels for some of the keys in the result.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result_field_labels")]
-		public string Result_field_labels { get; set; }
+		public object Result_field_labels { get; set; }
 		
 		/// <summary>
 		/// The URL to run the action or review the AI choices the AI made for input_params given instructions.
@@ -204,7 +204,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="params")]
-		public string Params { get; set; }
+		public object Params { get; set; }
 	}
 	
 	public partial class Misc

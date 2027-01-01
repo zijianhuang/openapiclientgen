@@ -327,7 +327,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ErrorByName : System.Collections.Generic.Dictionary<string, System.String>
+	public class ErrorByName : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1596,7 +1596,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CodeGenConfigurationNodes : System.Collections.Generic.Dictionary<string, System.String>
+	public class CodeGenConfigurationNodes : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -6731,7 +6731,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DataSourceMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class DataSourceMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -10442,7 +10442,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MetadataInfoMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class MetadataInfoMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

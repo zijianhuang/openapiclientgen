@@ -287,7 +287,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FeatureMetadataMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class FeatureMetadataMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

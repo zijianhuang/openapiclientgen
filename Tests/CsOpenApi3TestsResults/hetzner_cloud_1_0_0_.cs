@@ -5880,7 +5880,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Name of the Certificate
@@ -6339,7 +6339,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New Certificate name
@@ -7639,7 +7639,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Name of the Firewall
@@ -8253,7 +8253,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New Firewall name
@@ -9884,7 +9884,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
@@ -10450,7 +10450,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New unique name to set
@@ -12038,7 +12038,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Destination Image type to convert to
@@ -16241,7 +16241,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New Load Balancer name
@@ -19835,7 +19835,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Array of IDs of Load Balancers attached to this Network
@@ -20106,7 +20106,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Array of IDs of Load Balancers attached to this Network
@@ -20261,7 +20261,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Array of IDs of Load Balancers attached to this Network
@@ -20439,7 +20439,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Array of IDs of Load Balancers attached to this Network
@@ -21910,7 +21910,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Name of the PlacementGroup
@@ -22173,7 +22173,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New PlacementGroup name
@@ -23235,7 +23235,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -23957,7 +23957,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New unique name to set
@@ -26301,7 +26301,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// ID or name of Location to create Server in (must not be used together with datacenter)
@@ -28648,7 +28648,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New name to set
@@ -33338,7 +33338,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Name of the SSH key
@@ -33490,7 +33490,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// New name Name to set
@@ -33874,7 +33874,7 @@ namespace MyNS
 		/// User-defined labels (key-value pairs)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string Labels { get; set; }
+		public object Labels { get; set; }
 		
 		/// <summary>
 		/// Location to create the Volume in (can be omitted if Server is specified)

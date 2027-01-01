@@ -389,7 +389,7 @@ namespace MyNS
 		/// Additional descriptions for the operation.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public System.Collections.Generic.Dictionary<string, string> Properties { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Properties { get; set; }
 	}
 	
 	/// <summary>

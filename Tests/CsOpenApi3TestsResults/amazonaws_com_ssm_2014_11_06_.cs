@@ -1493,7 +1493,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OpsItemOperationalData : System.Collections.Generic.Dictionary<string, System.String>
+	public class OpsItemOperationalData : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1560,7 +1560,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MetadataMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class MetadataMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -4988,7 +4988,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MaintenanceWindowTaskParameters : System.Collections.Generic.Dictionary<string, System.String>
+	public class MaintenanceWindowTaskParameters : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -6629,7 +6629,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InventoryResultItemMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class InventoryResultItemMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -7482,7 +7482,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class OpsEntityItemMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class OpsEntityItemMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

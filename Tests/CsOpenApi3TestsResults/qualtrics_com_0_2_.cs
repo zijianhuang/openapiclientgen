@@ -105,7 +105,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="customHeaders")]
-		public string CustomHeaders { get; set; }
+		public object CustomHeaders { get; set; }
 		
 		/// <summary>
 		/// Required

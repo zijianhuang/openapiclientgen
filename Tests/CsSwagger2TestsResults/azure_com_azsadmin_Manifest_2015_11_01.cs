@@ -504,7 +504,7 @@ namespace MyNS
 		/// The metadata.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The unique identifier of the registration.
@@ -564,7 +564,7 @@ namespace MyNS
 		/// The resource tags.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resourceTags")]
-		public string ResourceTags { get; set; }
+		public object ResourceTags { get; set; }
 		
 		/// <summary>
 		/// List of the resource types.

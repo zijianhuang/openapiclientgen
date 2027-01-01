@@ -665,7 +665,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="consentManager")]
-		public string ConsentManager { get; set; }
+		public object ConsentManager { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -686,7 +686,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="hip")]
-		public string Hip { get; set; }
+		public object Hip { get; set; }
 		
 		/// <summary>
 		/// Required

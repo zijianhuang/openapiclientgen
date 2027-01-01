@@ -26,7 +26,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="catalog")]
-		public string Catalog { get; set; }
+		public object Catalog { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="updatedAt")]
 		public System.Nullable<System.Int64> UpdatedAt { get; set; }
@@ -1178,7 +1178,7 @@ namespace MyNS
 		/// The query parameters present in the redirect URL after a user granted consent e.g auth code
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParams")]
-		public string QueryParams { get; set; }
+		public object QueryParams { get; set; }
 		
 		/// <summary>
 		/// When completing OAuth flow to gain an access token, some API sometimes requires to verify that the app re-send the redirectUrl that was used when consent was given.
@@ -1213,7 +1213,7 @@ namespace MyNS
 		/// The query parameters present in the redirect URL after a user granted consent e.g auth code
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParams")]
-		public string QueryParams { get; set; }
+		public object QueryParams { get; set; }
 		
 		/// <summary>
 		/// When completing OAuth flow to gain an access token, some API sometimes requires to verify that the app re-send the redirectUrl that was used when consent was given.
@@ -4009,7 +4009,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="params")]
-		public string Params { get; set; }
+		public object Params { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -4021,7 +4021,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="params")]
-		public string Params { get; set; }
+		public object Params { get; set; }
 		
 		/// <summary>
 		/// Required

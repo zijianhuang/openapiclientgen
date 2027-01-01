@@ -276,7 +276,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Slots : System.Collections.Generic.Dictionary<string, System.String>
+	public class Slots : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -495,7 +495,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SlotHintsIntentMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SlotHintsIntentMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -636,7 +636,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SlotHintsSlotMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SlotHintsSlotMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

@@ -78,7 +78,7 @@ namespace MyNS
 		/// Resource tags.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 	}
 	
 	public class GatewayParametersProperties
@@ -428,7 +428,7 @@ namespace MyNS
 		/// Resource tags.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 	}
 	
 	public class NodeParametersProperties

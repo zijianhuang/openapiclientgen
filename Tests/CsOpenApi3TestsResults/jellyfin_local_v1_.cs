@@ -11783,7 +11783,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Instant playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetInstantMixFromAlbumAsync(string id, string userId, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetInstantMixFromAlbumAsync(string id, string userId, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Albums/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/InstantMix&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -11815,7 +11815,7 @@ namespace MyNS
 		/// <param name="limit">Optional. The maximum number of records to return.</param>
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.</param>
 		/// <returns>Similar items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetSimilarAlbumsAsync(string itemId, string[] excludeArtistIds, string userId, string limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSimilarAlbumsAsync(string itemId, string[] excludeArtistIds, string userId, int limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Albums/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Similar&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -11873,24 +11873,24 @@ namespace MyNS
 		/// <param name="enableTotalRecordCount">Total record count.</param>
 		/// <returns>Artists returned.</returns>
 		public async Task<BaseItemDtoQueryResult> GetArtistsAsync(
-					string minCommunityRating, 
-					string startIndex, 
-					string limit, 
+					double minCommunityRating, 
+					int startIndex, 
+					int limit, 
 					string searchTerm, 
 					string parentId, 
 					ItemFields[] fields, 
 					string[] excludeItemTypes, 
 					string[] includeItemTypes, 
 					ItemFilter[] filters, 
-					string isFavorite, 
+					bool isFavorite, 
 					string[] mediaTypes, 
 					string[] genres, 
 					string[] genreIds, 
 					string[] officialRatings, 
 					string[] tags, 
 					int[] years, 
-					string enableUserData, 
-					string imageTypeLimit, 
+					bool enableUserData, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string person, 
 					string[] personIds, 
@@ -11901,7 +11901,7 @@ namespace MyNS
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
 					string nameLessThan, 
-					string enableImages, 
+					bool enableImages, 
 					bool enableTotalRecordCount, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -11961,24 +11961,24 @@ namespace MyNS
 		/// <param name="enableTotalRecordCount">Total record count.</param>
 		/// <returns>Album artists returned.</returns>
 		public async Task<BaseItemDtoQueryResult> GetAlbumArtistsAsync(
-					string minCommunityRating, 
-					string startIndex, 
-					string limit, 
+					double minCommunityRating, 
+					int startIndex, 
+					int limit, 
 					string searchTerm, 
 					string parentId, 
 					ItemFields[] fields, 
 					string[] excludeItemTypes, 
 					string[] includeItemTypes, 
 					ItemFilter[] filters, 
-					string isFavorite, 
+					bool isFavorite, 
 					string[] mediaTypes, 
 					string[] genres, 
 					string[] genreIds, 
 					string[] officialRatings, 
 					string[] tags, 
 					int[] years, 
-					string enableUserData, 
-					string imageTypeLimit, 
+					bool enableUserData, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string person, 
 					string[] personIds, 
@@ -11989,7 +11989,7 @@ namespace MyNS
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
 					string nameLessThan, 
-					string enableImages, 
+					bool enableImages, 
 					bool enableTotalRecordCount, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -12026,7 +12026,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Instant playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetInstantMixFromArtistsAsync(string id, string userId, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetInstantMixFromArtistsAsync(string id, string userId, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Artists/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/InstantMix&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -12058,7 +12058,7 @@ namespace MyNS
 		/// <param name="limit">Optional. The maximum number of records to return.</param>
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.</param>
 		/// <returns>Similar items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetSimilarArtistsAsync(string itemId, string[] excludeArtistIds, string userId, string limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSimilarArtistsAsync(string itemId, string[] excludeArtistIds, string userId, int limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Artists/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Similar&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -12136,16 +12136,16 @@ namespace MyNS
 					ImageOptionType imageType, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					int imageIndex, 
@@ -12285,57 +12285,57 @@ namespace MyNS
 					string playlistId, 
 					int segmentId, 
 					string container, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string maxStreamingBitrate, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int maxStreamingBitrate, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/hls1/"+ (playlistId==null? "" : System.Uri.EscapeDataString(playlistId))+"/"+segmentId+"."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&maxStreamingBitrate="+maxStreamingBitrate+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/hls1/"+ (playlistId==null? "" : System.Uri.EscapeDataString(playlistId))+"/"+segmentId+"."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&maxStreamingBitrate="+maxStreamingBitrate+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -12409,57 +12409,57 @@ namespace MyNS
 		/// <returns>Audio stream returned.</returns>
 		public async Task GetVariantHlsAudioPlaylistAsync(
 					string itemId, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string maxStreamingBitrate, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int maxStreamingBitrate, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/main.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&maxStreamingBitrate="+maxStreamingBitrate+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/main.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&maxStreamingBitrate="+maxStreamingBitrate+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -12534,58 +12534,58 @@ namespace MyNS
 		/// <returns>Audio stream returned.</returns>
 		public async Task GetMasterHlsAudioPlaylistAsync(
 					string itemId, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string maxStreamingBitrate, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int maxStreamingBitrate, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					bool enableAdaptiveBitrateStreaming, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/master.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&maxStreamingBitrate="+maxStreamingBitrate+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions+"&enableAdaptiveBitrateStreaming="+enableAdaptiveBitrateStreaming;
+			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/master.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&maxStreamingBitrate="+maxStreamingBitrate+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions+"&enableAdaptiveBitrateStreaming="+enableAdaptiveBitrateStreaming;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -12660,56 +12660,56 @@ namespace MyNS
 		public async Task GetAudioStreamAsync(
 					string itemId, 
 					string container, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/stream&container=" + (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/stream&container=" + (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -12784,56 +12784,56 @@ namespace MyNS
 		public async Task GetAudioStreamByContainerAsync(
 					string itemId, 
 					string container, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/stream."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Audio/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/stream."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -12881,16 +12881,16 @@ namespace MyNS
 					string deviceId, 
 					string userId, 
 					string audioCodec, 
-					string maxAudioChannels, 
-					string transcodingAudioChannels, 
-					string maxStreamingBitrate, 
-					string audioBitRate, 
-					string startTimeTicks, 
+					int maxAudioChannels, 
+					int transcodingAudioChannels, 
+					int maxStreamingBitrate, 
+					int audioBitRate, 
+					long startTimeTicks, 
 					string transcodingContainer, 
 					string transcodingProtocol, 
-					string maxAudioSampleRate, 
-					string maxAudioBitDepth, 
-					string enableRemoteMedia, 
+					int maxAudioSampleRate, 
+					int maxAudioBitDepth, 
+					bool enableRemoteMedia, 
 					bool breakOnNonKeyFrames, 
 					bool enableRedirection, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -13131,7 +13131,7 @@ namespace MyNS
 		/// <param name="supportsMediaDeletion">Optional. Filter by channels that support media deletion.</param>
 		/// <param name="isFavorite">Optional. Filter by channels that are favorite.</param>
 		/// <returns>Channels returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetChannelsAsync(string userId, string startIndex, string limit, string supportsLatestItems, string supportsMediaDeletion, string isFavorite, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetChannelsAsync(string userId, int startIndex, int limit, bool supportsLatestItems, bool supportsMediaDeletion, bool isFavorite, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Channels?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&startIndex="+startIndex+"&limit="+limit+"&supportsLatestItems="+supportsLatestItems+"&supportsMediaDeletion="+supportsMediaDeletion+"&isFavorite="+isFavorite;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13191,7 +13191,7 @@ namespace MyNS
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output.</param>
 		/// <param name="channelIds">Optional. Specify one or more channel id's, comma delimited.</param>
 		/// <returns>Latest channel items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetLatestChannelItemsAsync(string userId, string startIndex, string limit, ItemFilter[] filters, ItemFields[] fields, string[] channelIds, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetLatestChannelItemsAsync(string userId, int startIndex, int limit, ItemFilter[] filters, ItemFields[] fields, string[] channelIds, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Channels/Items/Latest?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&startIndex="+startIndex+"&limit="+limit+"&"+string.Join("&", filters.Select(z => $"filters={z}"))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", channelIds.Select(z => $"channelIds={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13255,7 +13255,7 @@ namespace MyNS
 		/// <param name="sortBy">Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.</param>
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output.</param>
 		/// <returns>Channel items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetChannelItemsAsync(string channelId, string folderId, string userId, string startIndex, string limit, string sortOrder, ItemFilter[] filters, string sortBy, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetChannelItemsAsync(string channelId, string folderId, string userId, int startIndex, int limit, string sortOrder, ItemFilter[] filters, string sortBy, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Channels/"+ (channelId==null? "" : System.Uri.EscapeDataString(channelId))+"/Items&folderId=" + (folderId==null? "" : System.Uri.EscapeDataString(folderId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&startIndex="+startIndex+"&limit="+limit+"&sortOrder=" + (sortOrder==null? "" : System.Uri.EscapeDataString(sortOrder))+"&"+string.Join("&", filters.Select(z => $"filters={z}"))+"&sortBy=" + (sortBy==null? "" : System.Uri.EscapeDataString(sortBy))+"&"+string.Join("&", fields.Select(z => $"fields={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -13382,7 +13382,7 @@ namespace MyNS
 		/// <param name="supportsSync">Gets or sets a value indicating whether [supports synchronize].</param>
 		/// <param name="userId">Gets or sets the user identifier.</param>
 		/// <returns>Devices retrieved.</returns>
-		public async Task<DeviceInfoQueryResult> GetDevicesAsync(string supportsSync, string userId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<DeviceInfoQueryResult> GetDevicesAsync(bool supportsSync, string userId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Devices?supportsSync="+supportsSync+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -14353,21 +14353,21 @@ namespace MyNS
 		/// <param name="enableTotalRecordCount">Optional. Include total record count.</param>
 		/// <returns>Genres returned.</returns>
 		public async Task<BaseItemDtoQueryResult> GetGenresAsync(
-					string startIndex, 
-					string limit, 
+					int startIndex, 
+					int limit, 
 					string searchTerm, 
 					string parentId, 
 					ItemFields[] fields, 
 					string[] excludeItemTypes, 
 					string[] includeItemTypes, 
-					string isFavorite, 
-					string imageTypeLimit, 
+					bool isFavorite, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string userId, 
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
 					string nameLessThan, 
-					string enableImages, 
+					bool enableImages, 
 					bool enableTotalRecordCount, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -14447,19 +14447,19 @@ namespace MyNS
 					ImageOptionType imageType, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
-					string imageIndex, 
+					int imageIndex, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Genres/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/Images/"+imageType+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&format=" + format+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&percentPlayed="+percentPlayed+"&unplayedCount="+unplayedCount+"&width="+width+"&height="+height+"&quality="+quality+"&cropWhitespace="+cropWhitespace+"&addPlayedIndicator="+addPlayedIndicator+"&blur="+blur+"&backgroundColor=" + (backgroundColor==null? "" : System.Uri.EscapeDataString(backgroundColor))+"&foregroundLayer=" + (foregroundLayer==null? "" : System.Uri.EscapeDataString(foregroundLayer))+"&imageIndex="+imageIndex;
@@ -14508,16 +14508,16 @@ namespace MyNS
 					int imageIndex, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -14868,34 +14868,34 @@ namespace MyNS
 		public async Task<BaseItemDtoQueryResult> GetItemsAsync(
 					string userId, 
 					string maxOfficialRating, 
-					string hasThemeSong, 
-					string hasThemeVideo, 
-					string hasSubtitles, 
-					string hasSpecialFeature, 
-					string hasTrailer, 
+					bool hasThemeSong, 
+					bool hasThemeVideo, 
+					bool hasSubtitles, 
+					bool hasSpecialFeature, 
+					bool hasTrailer, 
 					string adjacentTo, 
-					string parentIndexNumber, 
-					string hasParentalRating, 
-					string isHd, 
-					string is4K, 
+					int parentIndexNumber, 
+					bool hasParentalRating, 
+					bool isHd, 
+					bool is4K, 
 					LocationType[] locationTypes, 
 					LocationType[] excludeLocationTypes, 
-					string isMissing, 
-					string isUnaired, 
-					string minCommunityRating, 
-					string minCriticRating, 
-					string minPremiereDate, 
-					string minDateLastSaved, 
-					string minDateLastSavedForUser, 
-					string maxPremiereDate, 
-					string hasOverview, 
-					string hasImdbId, 
-					string hasTmdbId, 
-					string hasTvdbId, 
+					bool isMissing, 
+					bool isUnaired, 
+					double minCommunityRating, 
+					double minCriticRating, 
+					System.DateTimeOffset minPremiereDate, 
+					System.DateTimeOffset minDateLastSaved, 
+					System.DateTimeOffset minDateLastSavedForUser, 
+					System.DateTimeOffset maxPremiereDate, 
+					bool hasOverview, 
+					bool hasImdbId, 
+					bool hasTmdbId, 
+					bool hasTvdbId, 
 					string[] excludeItemIds, 
-					string startIndex, 
-					string limit, 
-					string recursive, 
+					int startIndex, 
+					int limit, 
+					bool recursive, 
 					string searchTerm, 
 					string sortOrder, 
 					string parentId, 
@@ -14903,17 +14903,17 @@ namespace MyNS
 					string[] excludeItemTypes, 
 					string[] includeItemTypes, 
 					ItemFilter[] filters, 
-					string isFavorite, 
+					bool isFavorite, 
 					string[] mediaTypes, 
 					ImageType[] imageTypes, 
 					string sortBy, 
-					string isPlayed, 
+					bool isPlayed, 
 					string[] genres, 
 					string[] officialRatings, 
 					string[] tags, 
 					int[] years, 
-					string enableUserData, 
-					string imageTypeLimit, 
+					bool enableUserData, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string person, 
 					string[] personIds, 
@@ -14929,15 +14929,15 @@ namespace MyNS
 					string[] ids, 
 					VideoType[] videoTypes, 
 					string minOfficialRating, 
-					string isLocked, 
-					string isPlaceHolder, 
-					string hasOfficialRating, 
-					string collapseBoxSetItems, 
-					string minWidth, 
-					string minHeight, 
-					string maxWidth, 
-					string maxHeight, 
-					string is3D, 
+					bool isLocked, 
+					bool isPlaceHolder, 
+					bool hasOfficialRating, 
+					bool collapseBoxSetItems, 
+					int minWidth, 
+					int minHeight, 
+					int maxWidth, 
+					int maxHeight, 
+					bool is3D, 
 					SeriesStatus[] seriesStatus, 
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
@@ -14945,7 +14945,7 @@ namespace MyNS
 					string[] studioIds, 
 					string[] genreIds, 
 					bool enableTotalRecordCount, 
-					string enableImages, 
+					bool enableImages, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&maxOfficialRating=" + (maxOfficialRating==null? "" : System.Uri.EscapeDataString(maxOfficialRating))+"&hasThemeSong="+hasThemeSong+"&hasThemeVideo="+hasThemeVideo+"&hasSubtitles="+hasSubtitles+"&hasSpecialFeature="+hasSpecialFeature+"&hasTrailer="+hasTrailer+"&adjacentTo=" + (adjacentTo==null? "" : System.Uri.EscapeDataString(adjacentTo))+"&parentIndexNumber="+parentIndexNumber+"&hasParentalRating="+hasParentalRating+"&isHd="+isHd+"&is4K="+is4K+"&"+string.Join("&", locationTypes.Select(z => $"locationTypes={z}"))+"&"+string.Join("&", excludeLocationTypes.Select(z => $"excludeLocationTypes={z}"))+"&isMissing="+isMissing+"&isUnaired="+isUnaired+"&minCommunityRating="+minCommunityRating+"&minCriticRating="+minCriticRating+"&minPremiereDate=" + minPremiereDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&minDateLastSaved=" + minDateLastSaved.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&minDateLastSavedForUser=" + minDateLastSavedForUser.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&maxPremiereDate=" + maxPremiereDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&hasOverview="+hasOverview+"&hasImdbId="+hasImdbId+"&hasTmdbId="+hasTmdbId+"&hasTvdbId="+hasTvdbId+"&"+string.Join("&", excludeItemIds.Select(z => $"excludeItemIds={System.Uri.EscapeDataString(z.ToString())}"))+"&startIndex="+startIndex+"&limit="+limit+"&recursive="+recursive+"&searchTerm=" + (searchTerm==null? "" : System.Uri.EscapeDataString(searchTerm))+"&sortOrder=" + (sortOrder==null? "" : System.Uri.EscapeDataString(sortOrder))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", excludeItemTypes.Select(z => $"excludeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", includeItemTypes.Select(z => $"includeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", filters.Select(z => $"filters={z}"))+"&isFavorite="+isFavorite+"&"+string.Join("&", mediaTypes.Select(z => $"mediaTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", imageTypes.Select(z => $"imageTypes={z}"))+"&sortBy=" + (sortBy==null? "" : System.Uri.EscapeDataString(sortBy))+"&isPlayed="+isPlayed+"&"+string.Join("&", genres.Select(z => $"genres={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", officialRatings.Select(z => $"officialRatings={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", tags.Select(z => $"tags={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", years.Select(z => $"years={z}"))+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&person=" + (person==null? "" : System.Uri.EscapeDataString(person))+"&"+string.Join("&", personIds.Select(z => $"personIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", personTypes.Select(z => $"personTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", studios.Select(z => $"studios={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", artists.Select(z => $"artists={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", artistIds.Select(z => $"artistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albumArtistIds.Select(z => $"albumArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", contributingArtistIds.Select(z => $"contributingArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albums.Select(z => $"albums={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albumIds.Select(z => $"albumIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", ids.Select(z => $"ids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", videoTypes.Select(z => $"videoTypes={z}"))+"&minOfficialRating=" + (minOfficialRating==null? "" : System.Uri.EscapeDataString(minOfficialRating))+"&isLocked="+isLocked+"&isPlaceHolder="+isPlaceHolder+"&hasOfficialRating="+hasOfficialRating+"&collapseBoxSetItems="+collapseBoxSetItems+"&minWidth="+minWidth+"&minHeight="+minHeight+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&is3D="+is3D+"&"+string.Join("&", seriesStatus.Select(z => $"seriesStatus={z}"))+"&nameStartsWithOrGreater=" + (nameStartsWithOrGreater==null? "" : System.Uri.EscapeDataString(nameStartsWithOrGreater))+"&nameStartsWith=" + (nameStartsWith==null? "" : System.Uri.EscapeDataString(nameStartsWith))+"&nameLessThan=" + (nameLessThan==null? "" : System.Uri.EscapeDataString(nameLessThan))+"&"+string.Join("&", studioIds.Select(z => $"studioIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", genreIds.Select(z => $"genreIds={System.Uri.EscapeDataString(z.ToString())}"))+"&enableTotalRecordCount="+enableTotalRecordCount+"&enableImages="+enableImages;
@@ -14975,7 +14975,7 @@ namespace MyNS
 		/// <param name="userId">Optional. Get counts from a specific user's library.</param>
 		/// <param name="isFavorite">Optional. Get counts of favorite items.</param>
 		/// <returns>Item counts returned.</returns>
-		public async Task<ItemCounts> GetItemCountsAsync(string userId, string isFavorite, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ItemCounts> GetItemCountsAsync(string userId, bool isFavorite, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/Counts?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&isFavorite="+isFavorite;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15043,7 +15043,7 @@ namespace MyNS
 		/// <param name="isSeries">Optional. Is item series.</param>
 		/// <param name="recursive">Optional. Search recursive.</param>
 		/// <returns>Filters retrieved.</returns>
-		public async Task<QueryFilters> GetQueryFiltersAsync(string userId, string parentId, string[] includeItemTypes, string isAiring, string isMovie, string isSports, string isKids, string isNews, string isSeries, string recursive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<QueryFilters> GetQueryFiltersAsync(string userId, string parentId, string[] includeItemTypes, bool isAiring, bool isMovie, bool isSports, bool isKids, bool isNews, bool isSeries, bool recursive, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/Filters2?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&"+string.Join("&", includeItemTypes.Select(z => $"includeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&isAiring="+isAiring+"&isMovie="+isMovie+"&isSports="+isSports+"&isKids="+isKids+"&isNews="+isNews+"&isSeries="+isSeries+"&recursive="+recursive;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15404,7 +15404,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Instant playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetInstantMixFromItemAsync(string id, string userId, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetInstantMixFromItemAsync(string id, string userId, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/InstantMix&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -15671,7 +15671,7 @@ namespace MyNS
 		/// <param name="itemId">Item id.</param>
 		/// <param name="imageType">Image type.</param>
 		/// <param name="imageIndex">The image index.</param>
-		public async Task DeleteItemImageAsync(string itemId, ImageOptionType imageType, string imageIndex, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task DeleteItemImageAsync(string itemId, ImageOptionType imageType, int imageIndex, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Images/"+imageType+"&imageIndex="+imageIndex;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -15716,21 +15716,21 @@ namespace MyNS
 		public async Task GetItemImageAsync(
 					string itemId, 
 					ImageOptionType imageType, 
-					string maxWidth, 
-					string maxHeight, 
-					string width, 
-					string height, 
-					string quality, 
+					int maxWidth, 
+					int maxHeight, 
+					int width, 
+					int height, 
+					int quality, 
 					string tag, 
-					string cropWhitespace, 
+					bool cropWhitespace, 
 					ImageFormat format, 
-					string addPlayedIndicator, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string blur, 
+					bool addPlayedIndicator, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
-					string imageIndex, 
+					int imageIndex, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Images/"+imageType+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&width="+width+"&height="+height+"&quality="+quality+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&cropWhitespace="+cropWhitespace+"&format=" + format+"&addPlayedIndicator="+addPlayedIndicator+"&percentPlayed="+percentPlayed+"&unplayedCount="+unplayedCount+"&blur="+blur+"&backgroundColor=" + (backgroundColor==null? "" : System.Uri.EscapeDataString(backgroundColor))+"&foregroundLayer=" + (foregroundLayer==null? "" : System.Uri.EscapeDataString(foregroundLayer))+"&imageIndex="+imageIndex;
@@ -15825,18 +15825,18 @@ namespace MyNS
 					string itemId, 
 					ImageOptionType imageType, 
 					int imageIndex, 
-					string maxWidth, 
-					string maxHeight, 
-					string width, 
-					string height, 
-					string quality, 
+					int maxWidth, 
+					int maxHeight, 
+					int width, 
+					int height, 
+					int quality, 
 					string tag, 
-					string cropWhitespace, 
+					bool cropWhitespace, 
 					ImageFormat format, 
-					string addPlayedIndicator, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string blur, 
+					bool addPlayedIndicator, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -15931,16 +15931,16 @@ namespace MyNS
 					ImageOptionType imageType, 
 					int maxWidth, 
 					int maxHeight, 
-					string width, 
-					string height, 
-					string quality, 
+					int width, 
+					int height, 
+					int quality, 
 					string tag, 
-					string cropWhitespace, 
+					bool cropWhitespace, 
 					ImageFormat format, 
-					string addPlayedIndicator, 
+					bool addPlayedIndicator, 
 					double percentPlayed, 
 					int unplayedCount, 
-					string blur, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					int imageIndex, 
@@ -16046,19 +16046,19 @@ namespace MyNS
 		public async Task<PlaybackInfoResponse> GetPostedPlaybackInfoAsync(
 					string itemId, 
 					string userId, 
-					string maxStreamingBitrate, 
-					string startTimeTicks, 
-					string audioStreamIndex, 
-					string subtitleStreamIndex, 
-					string maxAudioChannels, 
+					int maxStreamingBitrate, 
+					long startTimeTicks, 
+					int audioStreamIndex, 
+					int subtitleStreamIndex, 
+					int maxAudioChannels, 
 					string mediaSourceId, 
 					string liveStreamId, 
-					string autoOpenLiveStream, 
-					string enableDirectPlay, 
-					string enableDirectStream, 
-					string enableTranscoding, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
+					bool autoOpenLiveStream, 
+					bool enableDirectPlay, 
+					bool enableDirectStream, 
+					bool enableTranscoding, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
 					PlaybackInfoDto requestBody, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -16119,7 +16119,7 @@ namespace MyNS
 		/// <param name="providerName">Optional. The image provider to use.</param>
 		/// <param name="includeAllLanguages">Optional. Include all languages.</param>
 		/// <returns>Remote Images returned.</returns>
-		public async Task<RemoteImageResult> GetRemoteImagesAsync(string itemId, ImageOptionType type, string startIndex, string limit, string providerName, bool includeAllLanguages, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<RemoteImageResult> GetRemoteImagesAsync(string itemId, ImageOptionType type, int startIndex, int limit, string providerName, bool includeAllLanguages, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/RemoteImages&type=" + type+"&startIndex="+startIndex+"&limit="+limit+"&providerName=" + (providerName==null? "" : System.Uri.EscapeDataString(providerName))+"&includeAllLanguages="+includeAllLanguages;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16199,7 +16199,7 @@ namespace MyNS
 		/// <param name="language">The language of the subtitles.</param>
 		/// <param name="isPerfectMatch">Optional. Only show subtitles which are a perfect match.</param>
 		/// <returns>Subtitles retrieved.</returns>
-		public async Task<RemoteSubtitleInfo[]> SearchRemoteSubtitlesAsync(string itemId, string language, string isPerfectMatch, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<RemoteSubtitleInfo[]> SearchRemoteSubtitlesAsync(string itemId, string language, bool isPerfectMatch, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/RemoteSearch/Subtitles/"+ (language==null? "" : System.Uri.EscapeDataString(language))+"&isPerfectMatch="+isPerfectMatch;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16252,7 +16252,7 @@ namespace MyNS
 		/// <param name="limit">Optional. The maximum number of records to return.</param>
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.</param>
 		/// <returns>Similar items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetSimilarItemsAsync(string itemId, string[] excludeArtistIds, string userId, string limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSimilarItemsAsync(string itemId, string[] excludeArtistIds, string userId, int limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Items/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Similar&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16426,7 +16426,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="isHidden">Optional. Filter by folders that are marked hidden, or not.</param>
 		/// <returns>Media folders returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetMediaFoldersAsync(string isHidden, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetMediaFoldersAsync(bool isHidden, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Library/MediaFolders?isHidden="+isHidden;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -16834,7 +16834,7 @@ namespace MyNS
 		/// <param name="enableDirectStream">Whether to enable direct stream. Default: true.</param>
 		/// <param name="requestBody">The open live stream dto.</param>
 		/// <returns>Media source opened.</returns>
-		public async Task<LiveStreamResponse> OpenLiveStreamAsync(string openToken, string userId, string playSessionId, string maxStreamingBitrate, string startTimeTicks, string audioStreamIndex, string subtitleStreamIndex, string maxAudioChannels, string itemId, string enableDirectPlay, string enableDirectStream, OpenLiveStreamDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<LiveStreamResponse> OpenLiveStreamAsync(string openToken, string userId, string playSessionId, int maxStreamingBitrate, long startTimeTicks, int audioStreamIndex, int subtitleStreamIndex, int maxAudioChannels, string itemId, bool enableDirectPlay, bool enableDirectStream, OpenLiveStreamDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "LiveStreams/Open?openToken=" + (openToken==null? "" : System.Uri.EscapeDataString(openToken))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&maxStreamingBitrate="+maxStreamingBitrate+"&startTimeTicks="+startTimeTicks+"&audioStreamIndex="+audioStreamIndex+"&subtitleStreamIndex="+subtitleStreamIndex+"&maxAudioChannels="+maxAudioChannels+"&itemId=" + (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"&enableDirectPlay="+enableDirectPlay+"&enableDirectStream="+enableDirectStream;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -16945,21 +16945,21 @@ namespace MyNS
 		public async Task<BaseItemDtoQueryResult> GetLiveTvChannelsAsync(
 					BaseItemDtoChannelType type, 
 					string userId, 
-					string startIndex, 
-					string isMovie, 
-					string isSeries, 
-					string isNews, 
-					string isKids, 
-					string isSports, 
-					string limit, 
-					string isFavorite, 
-					string isLiked, 
-					string isDisliked, 
-					string enableImages, 
-					string imageTypeLimit, 
+					int startIndex, 
+					bool isMovie, 
+					bool isSeries, 
+					bool isNews, 
+					bool isKids, 
+					bool isSports, 
+					int limit, 
+					bool isFavorite, 
+					bool isLiked, 
+					bool isDisliked, 
+					bool enableImages, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					ItemFields[] fields, 
-					string enableUserData, 
+					bool enableUserData, 
 					string[] sortBy, 
 					DisplayPreferencesDtoSortOrder sortOrder, 
 					bool enableFavoriteSorting, 
@@ -17300,27 +17300,27 @@ namespace MyNS
 		public async Task<BaseItemDtoQueryResult> GetLiveTvProgramsAsync(
 					string[] channelIds, 
 					string userId, 
-					string minStartDate, 
-					string hasAired, 
-					string isAiring, 
-					string maxStartDate, 
-					string minEndDate, 
-					string maxEndDate, 
-					string isMovie, 
-					string isSeries, 
-					string isNews, 
-					string isKids, 
-					string isSports, 
-					string startIndex, 
-					string limit, 
+					System.DateTimeOffset minStartDate, 
+					bool hasAired, 
+					bool isAiring, 
+					System.DateTimeOffset maxStartDate, 
+					System.DateTimeOffset minEndDate, 
+					System.DateTimeOffset maxEndDate, 
+					bool isMovie, 
+					bool isSeries, 
+					bool isNews, 
+					bool isKids, 
+					bool isSports, 
+					int startIndex, 
+					int limit, 
 					string sortBy, 
 					string sortOrder, 
 					string[] genres, 
 					string[] genreIds, 
-					string enableImages, 
-					string imageTypeLimit, 
+					bool enableImages, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
-					string enableUserData, 
+					bool enableUserData, 
 					string seriesTimerId, 
 					string librarySeriesId, 
 					ItemFields[] fields, 
@@ -17400,20 +17400,20 @@ namespace MyNS
 		/// <returns>Recommended epgs returned.</returns>
 		public async Task<BaseItemDtoQueryResult> GetRecommendedProgramsAsync(
 					string userId, 
-					string limit, 
-					string isAiring, 
-					string hasAired, 
-					string isSeries, 
-					string isMovie, 
-					string isNews, 
-					string isKids, 
-					string isSports, 
-					string enableImages, 
-					string imageTypeLimit, 
+					int limit, 
+					bool isAiring, 
+					bool hasAired, 
+					bool isSeries, 
+					bool isMovie, 
+					bool isNews, 
+					bool isKids, 
+					bool isSports, 
+					bool enableImages, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string[] genreIds, 
 					ItemFields[] fields, 
-					string enableUserData, 
+					bool enableUserData, 
 					bool enableTotalRecordCount, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -17493,22 +17493,22 @@ namespace MyNS
 		public async Task<BaseItemDtoQueryResult> GetRecordingsAsync(
 					string channelId, 
 					string userId, 
-					string startIndex, 
-					string limit, 
+					int startIndex, 
+					int limit, 
 					RecordingStatus status, 
-					string isInProgress, 
+					bool isInProgress, 
 					string seriesTimerId, 
-					string enableImages, 
-					string imageTypeLimit, 
+					bool enableImages, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					ItemFields[] fields, 
-					string enableUserData, 
-					string isMovie, 
-					string isSeries, 
-					string isKids, 
-					string isSports, 
-					string isNews, 
-					string isLibraryItem, 
+					bool enableUserData, 
+					bool isMovie, 
+					bool isSeries, 
+					bool isKids, 
+					bool isSports, 
+					bool isNews, 
+					bool isLibraryItem, 
 					bool enableTotalRecordCount, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -17632,7 +17632,7 @@ namespace MyNS
 		/// <param name="enableUserData">Optional. Include user data.</param>
 		/// <param name="enableTotalRecordCount">Optional. Return total record count.</param>
 		/// <returns>Live tv recordings returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetRecordingsSeriesAsync(string channelId, string userId, string groupId, string startIndex, string limit, RecordingStatus status, string isInProgress, string seriesTimerId, string enableImages, string imageTypeLimit, ImageType[] enableImageTypes, ItemFields[] fields, string enableUserData, bool enableTotalRecordCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetRecordingsSeriesAsync(string channelId, string userId, string groupId, int startIndex, int limit, RecordingStatus status, bool isInProgress, string seriesTimerId, bool enableImages, int imageTypeLimit, ImageType[] enableImageTypes, ItemFields[] fields, bool enableUserData, bool enableTotalRecordCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "LiveTv/Recordings/Series?channelId=" + (channelId==null? "" : System.Uri.EscapeDataString(channelId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&groupId=" + (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"&startIndex="+startIndex+"&limit="+limit+"&status=" + status+"&isInProgress="+isInProgress+"&seriesTimerId=" + (seriesTimerId==null? "" : System.Uri.EscapeDataString(seriesTimerId))+"&enableImages="+enableImages+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableUserData="+enableUserData+"&enableTotalRecordCount="+enableTotalRecordCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17854,7 +17854,7 @@ namespace MyNS
 		/// <param name="isActive">Optional. Filter by timers that are active.</param>
 		/// <param name="isScheduled">Optional. Filter by timers that are scheduled.</param>
 		/// <returns>Success</returns>
-		public async Task<TimerInfoDtoQueryResult> GetTimersAsync(string channelId, string seriesTimerId, string isActive, string isScheduled, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TimerInfoDtoQueryResult> GetTimersAsync(string channelId, string seriesTimerId, bool isActive, bool isScheduled, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "LiveTv/Timers?channelId=" + (channelId==null? "" : System.Uri.EscapeDataString(channelId))+"&seriesTimerId=" + (seriesTimerId==null? "" : System.Uri.EscapeDataString(seriesTimerId))+"&isActive="+isActive+"&isScheduled="+isScheduled;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18320,7 +18320,7 @@ namespace MyNS
 		/// <param name="limit">Optional. The maximum number of records to return.</param>
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.</param>
 		/// <returns>Similar items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetSimilarMoviesAsync(string itemId, string[] excludeArtistIds, string userId, string limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSimilarMoviesAsync(string itemId, string[] excludeArtistIds, string userId, int limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Movies/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Similar&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18364,21 +18364,21 @@ namespace MyNS
 		/// <param name="enableTotalRecordCount">Optional. Include total record count.</param>
 		/// <returns>Music genres returned.</returns>
 		public async Task<BaseItemDtoQueryResult> GetMusicGenresAsync(
-					string startIndex, 
-					string limit, 
+					int startIndex, 
+					int limit, 
 					string searchTerm, 
 					string parentId, 
 					ItemFields[] fields, 
 					string[] excludeItemTypes, 
 					string[] includeItemTypes, 
-					string isFavorite, 
-					string imageTypeLimit, 
+					bool isFavorite, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string userId, 
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
 					string nameLessThan, 
-					string enableImages, 
+					bool enableImages, 
 					bool enableTotalRecordCount, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -18444,7 +18444,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Instant playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetInstantMixFromMusicGenresAsync(string id, string userId, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetInstantMixFromMusicGenresAsync(string id, string userId, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "MusicGenres/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/InstantMix&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18493,19 +18493,19 @@ namespace MyNS
 					ImageOptionType imageType, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
-					string imageIndex, 
+					int imageIndex, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "MusicGenres/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/Images/"+imageType+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&format=" + format+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&percentPlayed="+percentPlayed+"&unplayedCount="+unplayedCount+"&width="+width+"&height="+height+"&quality="+quality+"&cropWhitespace="+cropWhitespace+"&addPlayedIndicator="+addPlayedIndicator+"&blur="+blur+"&backgroundColor=" + (backgroundColor==null? "" : System.Uri.EscapeDataString(backgroundColor))+"&foregroundLayer=" + (foregroundLayer==null? "" : System.Uri.EscapeDataString(foregroundLayer))+"&imageIndex="+imageIndex;
@@ -18554,16 +18554,16 @@ namespace MyNS
 					int imageIndex, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -18599,7 +18599,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Instant playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetInstantMixFromMusicGenreAsync(string name, string userId, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetInstantMixFromMusicGenreAsync(string name, string userId, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "MusicGenres/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/InstantMix&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18912,7 +18912,7 @@ namespace MyNS
 		/// <param name="userId">User id.</param>
 		/// <param name="enableImages">Optional, include image information in output.</param>
 		/// <returns>Persons returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetPersonsAsync(string limit, string searchTerm, ItemFields[] fields, ItemFilter[] filters, string isFavorite, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, string[] excludePersonTypes, string[] personTypes, string appearsInItemId, string userId, string enableImages, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetPersonsAsync(int limit, string searchTerm, ItemFields[] fields, ItemFilter[] filters, bool isFavorite, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, string[] excludePersonTypes, string[] personTypes, string appearsInItemId, string userId, bool enableImages, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Persons?limit="+limit+"&searchTerm=" + (searchTerm==null? "" : System.Uri.EscapeDataString(searchTerm))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", filters.Select(z => $"filters={z}"))+"&isFavorite="+isFavorite+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&"+string.Join("&", excludePersonTypes.Select(z => $"excludePersonTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", personTypes.Select(z => $"personTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&appearsInItemId=" + (appearsInItemId==null? "" : System.Uri.EscapeDataString(appearsInItemId))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&enableImages="+enableImages;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18990,19 +18990,19 @@ namespace MyNS
 					ImageOptionType imageType, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
-					string imageIndex, 
+					int imageIndex, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Persons/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/Images/"+imageType+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&format=" + format+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&percentPlayed="+percentPlayed+"&unplayedCount="+unplayedCount+"&width="+width+"&height="+height+"&quality="+quality+"&cropWhitespace="+cropWhitespace+"&addPlayedIndicator="+addPlayedIndicator+"&blur="+blur+"&backgroundColor=" + (backgroundColor==null? "" : System.Uri.EscapeDataString(backgroundColor))+"&foregroundLayer=" + (foregroundLayer==null? "" : System.Uri.EscapeDataString(foregroundLayer))+"&imageIndex="+imageIndex;
@@ -19051,16 +19051,16 @@ namespace MyNS
 					int imageIndex, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -19157,7 +19157,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Instant playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetInstantMixFromPlaylistAsync(string id, string userId, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetInstantMixFromPlaylistAsync(string id, string userId, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Playlists/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/InstantMix&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19219,7 +19219,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Original playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetPlaylistItemsAsync(string playlistId, string userId, string startIndex, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetPlaylistItemsAsync(string playlistId, string userId, int startIndex, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Playlists/"+ (playlistId==null? "" : System.Uri.EscapeDataString(playlistId))+"/Items&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&startIndex="+startIndex+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19781,7 +19781,7 @@ namespace MyNS
 		/// <param name="isHidden">Optional filter tasks that are hidden, or not.</param>
 		/// <param name="isEnabled">Optional filter tasks that are enabled, or not.</param>
 		/// <returns>Scheduled tasks retrieved.</returns>
-		public async Task<TaskInfo[]> GetTasksAsync(string isHidden, string isEnabled, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TaskInfo[]> GetTasksAsync(bool isHidden, bool isEnabled, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "ScheduledTasks?isHidden="+isHidden+"&isEnabled="+isEnabled;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19928,19 +19928,19 @@ namespace MyNS
 		/// <param name="includeArtists">Optional filter whether to include artists.</param>
 		/// <returns>Search hint returned.</returns>
 		public async Task<SearchHintResult> GetAsync(
-					string startIndex, 
-					string limit, 
+					int startIndex, 
+					int limit, 
 					string userId, 
 					string searchTerm, 
 					string[] includeItemTypes, 
 					string[] excludeItemTypes, 
 					string[] mediaTypes, 
 					string parentId, 
-					string isMovie, 
-					string isSeries, 
-					string isNews, 
-					string isKids, 
-					string isSports, 
+					bool isMovie, 
+					bool isSeries, 
+					bool isNews, 
+					bool isKids, 
+					bool isSports, 
 					bool includePeople, 
 					bool includeMedia, 
 					bool includeGenres, 
@@ -19976,7 +19976,7 @@ namespace MyNS
 		/// <param name="deviceId">Filter by device Id.</param>
 		/// <param name="activeWithinSeconds">Optional. Filter by sessions that were active in the last n seconds.</param>
 		/// <returns>List of sessions returned.</returns>
-		public async Task<SessionInfo[]> GetSessionsAsync(string controllableByUserId, string deviceId, string activeWithinSeconds, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SessionInfo[]> GetSessionsAsync(string controllableByUserId, string deviceId, int activeWithinSeconds, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Sessions?controllableByUserId=" + (controllableByUserId==null? "" : System.Uri.EscapeDataString(controllableByUserId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&activeWithinSeconds="+activeWithinSeconds;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20249,7 +20249,7 @@ namespace MyNS
 		/// <param name="text">The message test.</param>
 		/// <param name="header">The message header.</param>
 		/// <param name="timeoutMs">The message timeout. If omitted the user will have to confirm viewing the message.</param>
-		public async Task SendMessageCommandAsync(string sessionId, string text, string header, string timeoutMs, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task SendMessageCommandAsync(string sessionId, string text, string header, long timeoutMs, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Sessions/"+ (sessionId==null? "" : System.Uri.EscapeDataString(sessionId))+"/Message&text=" + (text==null? "" : System.Uri.EscapeDataString(text))+"&header=" + (header==null? "" : System.Uri.EscapeDataString(header))+"&timeoutMs="+timeoutMs;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20272,7 +20272,7 @@ namespace MyNS
 		/// <param name="playCommand">The type of play command to issue (PlayNow, PlayNext, PlayLast). Clients who have not yet implemented play next and play last may play now.</param>
 		/// <param name="itemIds">The ids of the items to play, comma delimited.</param>
 		/// <param name="startPositionTicks">The starting position of the first item.</param>
-		public async Task PlayAsync(string sessionId, PlayCommand playCommand, string[] itemIds, string startPositionTicks, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task PlayAsync(string sessionId, PlayCommand playCommand, string[] itemIds, long startPositionTicks, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Sessions/"+ (sessionId==null? "" : System.Uri.EscapeDataString(sessionId))+"/Playing&playCommand=" + playCommand+"&"+string.Join("&", itemIds.Select(z => $"itemIds={System.Uri.EscapeDataString(z.ToString())}"))+"&startPositionTicks="+startPositionTicks;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20295,7 +20295,7 @@ namespace MyNS
 		/// <param name="command">The MediaBrowser.Model.Session.PlaystateCommand.</param>
 		/// <param name="seekPositionTicks">The optional position ticks.</param>
 		/// <param name="controllingUserId">The optional controlling user id.</param>
-		public async Task SendPlaystateCommandAsync(string sessionId, PlaystateCommand command, string seekPositionTicks, string controllingUserId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task SendPlaystateCommandAsync(string sessionId, PlaystateCommand command, long seekPositionTicks, string controllingUserId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Sessions/"+ (sessionId==null? "" : System.Uri.EscapeDataString(sessionId))+"/Playing/"+command+"&seekPositionTicks="+seekPositionTicks+"&controllingUserId=" + (controllingUserId==null? "" : System.Uri.EscapeDataString(controllingUserId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20417,7 +20417,7 @@ namespace MyNS
 		/// <param name="enableUserData">Optional. Include user data.</param>
 		/// <param name="enableTotalRecordCount">Whether to enable the total records count. Defaults to true.</param>
 		/// <returns>Success</returns>
-		public async Task<BaseItemDtoQueryResult> GetNextUpAsync(string userId, string startIndex, string limit, ItemFields[] fields, string seriesId, string parentId, string enableImges, string imageTypeLimit, ImageType[] enableImageTypes, string enableUserData, bool enableTotalRecordCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetNextUpAsync(string userId, int startIndex, int limit, ItemFields[] fields, string seriesId, string parentId, bool enableImges, int imageTypeLimit, ImageType[] enableImageTypes, bool enableUserData, bool enableTotalRecordCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Shows/NextUp?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&startIndex="+startIndex+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&seriesId=" + (seriesId==null? "" : System.Uri.EscapeDataString(seriesId))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&enableImges="+enableImges+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&enableUserData="+enableUserData+"&enableTotalRecordCount="+enableTotalRecordCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20453,7 +20453,7 @@ namespace MyNS
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <param name="enableUserData">Optional. Include user data.</param>
 		/// <returns>Success</returns>
-		public async Task<BaseItemDtoQueryResult> GetUpcomingEpisodesAsync(string userId, string startIndex, string limit, ItemFields[] fields, string parentId, string enableImges, string imageTypeLimit, ImageType[] enableImageTypes, string enableUserData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetUpcomingEpisodesAsync(string userId, int startIndex, int limit, ItemFields[] fields, string parentId, bool enableImges, int imageTypeLimit, ImageType[] enableImageTypes, bool enableUserData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Shows/Upcoming?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&startIndex="+startIndex+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&enableImges="+enableImges+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&enableUserData="+enableUserData;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20485,7 +20485,7 @@ namespace MyNS
 		/// <param name="limit">Optional. The maximum number of records to return.</param>
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.</param>
 		/// <returns>Similar items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetSimilarShowsAsync(string itemId, string[] excludeArtistIds, string userId, string limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSimilarShowsAsync(string itemId, string[] excludeArtistIds, string userId, int limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Shows/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Similar&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20531,17 +20531,17 @@ namespace MyNS
 					string seriesId, 
 					string userId, 
 					ItemFields[] fields, 
-					string season, 
+					int season, 
 					string seasonId, 
-					string isMissing, 
+					bool isMissing, 
 					string adjacentTo, 
 					string startItemId, 
-					string startIndex, 
-					string limit, 
-					string enableImages, 
-					string imageTypeLimit, 
+					int startIndex, 
+					int limit, 
+					bool enableImages, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
-					string enableUserData, 
+					bool enableUserData, 
 					string sortBy, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -20580,7 +20580,7 @@ namespace MyNS
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <param name="enableUserData">Optional. Include user data.</param>
 		/// <returns>Success</returns>
-		public async Task<BaseItemDtoQueryResult> GetSeasonsAsync(string seriesId, string userId, ItemFields[] fields, string isSpecialSeason, string isMissing, string adjacentTo, string enableImages, string imageTypeLimit, ImageType[] enableImageTypes, string enableUserData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSeasonsAsync(string seriesId, string userId, ItemFields[] fields, bool isSpecialSeason, bool isMissing, string adjacentTo, bool enableImages, int imageTypeLimit, ImageType[] enableImageTypes, bool enableUserData, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Shows/"+ (seriesId==null? "" : System.Uri.EscapeDataString(seriesId))+"/Seasons&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&isSpecialSeason="+isSpecialSeason+"&isMissing="+isMissing+"&adjacentTo=" + (adjacentTo==null? "" : System.Uri.EscapeDataString(adjacentTo))+"&enableImages="+enableImages+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&enableUserData="+enableUserData;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20615,7 +20615,7 @@ namespace MyNS
 		/// <param name="imageTypeLimit">Optional. The max number of images to return, per image type.</param>
 		/// <param name="enableImageTypes">Optional. The image types to include in the output.</param>
 		/// <returns>Instant playlist returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetInstantMixFromSongAsync(string id, string userId, string limit, ItemFields[] fields, string enableImages, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetInstantMixFromSongAsync(string id, string userId, int limit, ItemFields[] fields, bool enableImages, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Songs/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/InstantMix&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&enableImages="+enableImages+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20841,22 +20841,22 @@ namespace MyNS
 		/// <param name="enableTotalRecordCount">Total record count.</param>
 		/// <returns>Studios returned.</returns>
 		public async Task<BaseItemDtoQueryResult> GetStudiosAsync(
-					string startIndex, 
-					string limit, 
+					int startIndex, 
+					int limit, 
 					string searchTerm, 
 					string parentId, 
 					ItemFields[] fields, 
 					string[] excludeItemTypes, 
 					string[] includeItemTypes, 
-					string isFavorite, 
-					string enableUserData, 
-					string imageTypeLimit, 
+					bool isFavorite, 
+					bool enableUserData, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string userId, 
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
 					string nameLessThan, 
-					string enableImages, 
+					bool enableImages, 
 					bool enableTotalRecordCount, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -20936,19 +20936,19 @@ namespace MyNS
 					ImageOptionType imageType, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
-					string imageIndex, 
+					int imageIndex, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Studios/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/Images/"+imageType+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&format=" + format+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&percentPlayed="+percentPlayed+"&unplayedCount="+unplayedCount+"&width="+width+"&height="+height+"&quality="+quality+"&cropWhitespace="+cropWhitespace+"&addPlayedIndicator="+addPlayedIndicator+"&blur="+blur+"&backgroundColor=" + (backgroundColor==null? "" : System.Uri.EscapeDataString(backgroundColor))+"&foregroundLayer=" + (foregroundLayer==null? "" : System.Uri.EscapeDataString(foregroundLayer))+"&imageIndex="+imageIndex;
@@ -20997,16 +20997,16 @@ namespace MyNS
 					int imageIndex, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -21573,7 +21573,7 @@ namespace MyNS
 		/// <param name="minDate">Optional. The minimum date. Format = ISO.</param>
 		/// <param name="hasUserId">Optional. Filter log entries if it has user id, or not.</param>
 		/// <returns>Activity log returned.</returns>
-		public async Task<ActivityLogEntryQueryResult> GetLogEntriesAsync(string startIndex, string limit, string minDate, string hasUserId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ActivityLogEntryQueryResult> GetLogEntriesAsync(int startIndex, int limit, System.DateTimeOffset minDate, bool hasUserId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "System/ActivityLog/Entries?startIndex="+startIndex+"&limit="+limit+"&minDate=" + minDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&hasUserId="+hasUserId;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22088,51 +22088,51 @@ namespace MyNS
 		public async Task<BaseItemDtoQueryResult> GetTrailersAsync(
 					string userId, 
 					string maxOfficialRating, 
-					string hasThemeSong, 
-					string hasThemeVideo, 
-					string hasSubtitles, 
-					string hasSpecialFeature, 
-					string hasTrailer, 
+					bool hasThemeSong, 
+					bool hasThemeVideo, 
+					bool hasSubtitles, 
+					bool hasSpecialFeature, 
+					bool hasTrailer, 
 					string adjacentTo, 
-					string parentIndexNumber, 
-					string hasParentalRating, 
-					string isHd, 
-					string is4K, 
+					int parentIndexNumber, 
+					bool hasParentalRating, 
+					bool isHd, 
+					bool is4K, 
 					LocationType[] locationTypes, 
 					LocationType[] excludeLocationTypes, 
-					string isMissing, 
-					string isUnaired, 
-					string minCommunityRating, 
-					string minCriticRating, 
-					string minPremiereDate, 
-					string minDateLastSaved, 
-					string minDateLastSavedForUser, 
-					string maxPremiereDate, 
-					string hasOverview, 
-					string hasImdbId, 
-					string hasTmdbId, 
-					string hasTvdbId, 
+					bool isMissing, 
+					bool isUnaired, 
+					double minCommunityRating, 
+					double minCriticRating, 
+					System.DateTimeOffset minPremiereDate, 
+					System.DateTimeOffset minDateLastSaved, 
+					System.DateTimeOffset minDateLastSavedForUser, 
+					System.DateTimeOffset maxPremiereDate, 
+					bool hasOverview, 
+					bool hasImdbId, 
+					bool hasTmdbId, 
+					bool hasTvdbId, 
 					string[] excludeItemIds, 
-					string startIndex, 
-					string limit, 
-					string recursive, 
+					int startIndex, 
+					int limit, 
+					bool recursive, 
 					string searchTerm, 
 					string sortOrder, 
 					string parentId, 
 					ItemFields[] fields, 
 					string[] excludeItemTypes, 
 					ItemFilter[] filters, 
-					string isFavorite, 
+					bool isFavorite, 
 					string[] mediaTypes, 
 					ImageType[] imageTypes, 
 					string sortBy, 
-					string isPlayed, 
+					bool isPlayed, 
 					string[] genres, 
 					string[] officialRatings, 
 					string[] tags, 
 					int[] years, 
-					string enableUserData, 
-					string imageTypeLimit, 
+					bool enableUserData, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string person, 
 					string[] personIds, 
@@ -22148,15 +22148,15 @@ namespace MyNS
 					string[] ids, 
 					VideoType[] videoTypes, 
 					string minOfficialRating, 
-					string isLocked, 
-					string isPlaceHolder, 
-					string hasOfficialRating, 
-					string collapseBoxSetItems, 
-					string minWidth, 
-					string minHeight, 
-					string maxWidth, 
-					string maxHeight, 
-					string is3D, 
+					bool isLocked, 
+					bool isPlaceHolder, 
+					bool hasOfficialRating, 
+					bool collapseBoxSetItems, 
+					int minWidth, 
+					int minHeight, 
+					int maxWidth, 
+					int maxHeight, 
+					bool is3D, 
 					SeriesStatus[] seriesStatus, 
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
@@ -22164,7 +22164,7 @@ namespace MyNS
 					string[] studioIds, 
 					string[] genreIds, 
 					bool enableTotalRecordCount, 
-					string enableImages, 
+					bool enableImages, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Trailers?userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&maxOfficialRating=" + (maxOfficialRating==null? "" : System.Uri.EscapeDataString(maxOfficialRating))+"&hasThemeSong="+hasThemeSong+"&hasThemeVideo="+hasThemeVideo+"&hasSubtitles="+hasSubtitles+"&hasSpecialFeature="+hasSpecialFeature+"&hasTrailer="+hasTrailer+"&adjacentTo=" + (adjacentTo==null? "" : System.Uri.EscapeDataString(adjacentTo))+"&parentIndexNumber="+parentIndexNumber+"&hasParentalRating="+hasParentalRating+"&isHd="+isHd+"&is4K="+is4K+"&"+string.Join("&", locationTypes.Select(z => $"locationTypes={z}"))+"&"+string.Join("&", excludeLocationTypes.Select(z => $"excludeLocationTypes={z}"))+"&isMissing="+isMissing+"&isUnaired="+isUnaired+"&minCommunityRating="+minCommunityRating+"&minCriticRating="+minCriticRating+"&minPremiereDate=" + minPremiereDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&minDateLastSaved=" + minDateLastSaved.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&minDateLastSavedForUser=" + minDateLastSavedForUser.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&maxPremiereDate=" + maxPremiereDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&hasOverview="+hasOverview+"&hasImdbId="+hasImdbId+"&hasTmdbId="+hasTmdbId+"&hasTvdbId="+hasTvdbId+"&"+string.Join("&", excludeItemIds.Select(z => $"excludeItemIds={System.Uri.EscapeDataString(z.ToString())}"))+"&startIndex="+startIndex+"&limit="+limit+"&recursive="+recursive+"&searchTerm=" + (searchTerm==null? "" : System.Uri.EscapeDataString(searchTerm))+"&sortOrder=" + (sortOrder==null? "" : System.Uri.EscapeDataString(sortOrder))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", excludeItemTypes.Select(z => $"excludeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", filters.Select(z => $"filters={z}"))+"&isFavorite="+isFavorite+"&"+string.Join("&", mediaTypes.Select(z => $"mediaTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", imageTypes.Select(z => $"imageTypes={z}"))+"&sortBy=" + (sortBy==null? "" : System.Uri.EscapeDataString(sortBy))+"&isPlayed="+isPlayed+"&"+string.Join("&", genres.Select(z => $"genres={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", officialRatings.Select(z => $"officialRatings={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", tags.Select(z => $"tags={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", years.Select(z => $"years={z}"))+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&person=" + (person==null? "" : System.Uri.EscapeDataString(person))+"&"+string.Join("&", personIds.Select(z => $"personIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", personTypes.Select(z => $"personTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", studios.Select(z => $"studios={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", artists.Select(z => $"artists={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", artistIds.Select(z => $"artistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albumArtistIds.Select(z => $"albumArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", contributingArtistIds.Select(z => $"contributingArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albums.Select(z => $"albums={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albumIds.Select(z => $"albumIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", ids.Select(z => $"ids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", videoTypes.Select(z => $"videoTypes={z}"))+"&minOfficialRating=" + (minOfficialRating==null? "" : System.Uri.EscapeDataString(minOfficialRating))+"&isLocked="+isLocked+"&isPlaceHolder="+isPlaceHolder+"&hasOfficialRating="+hasOfficialRating+"&collapseBoxSetItems="+collapseBoxSetItems+"&minWidth="+minWidth+"&minHeight="+minHeight+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&is3D="+is3D+"&"+string.Join("&", seriesStatus.Select(z => $"seriesStatus={z}"))+"&nameStartsWithOrGreater=" + (nameStartsWithOrGreater==null? "" : System.Uri.EscapeDataString(nameStartsWithOrGreater))+"&nameStartsWith=" + (nameStartsWith==null? "" : System.Uri.EscapeDataString(nameStartsWith))+"&nameLessThan=" + (nameLessThan==null? "" : System.Uri.EscapeDataString(nameLessThan))+"&"+string.Join("&", studioIds.Select(z => $"studioIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", genreIds.Select(z => $"genreIds={System.Uri.EscapeDataString(z.ToString())}"))+"&enableTotalRecordCount="+enableTotalRecordCount+"&enableImages="+enableImages;
@@ -22197,7 +22197,7 @@ namespace MyNS
 		/// <param name="limit">Optional. The maximum number of records to return.</param>
 		/// <param name="fields">Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.</param>
 		/// <returns>Similar items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetSimilarTrailersAsync(string itemId, string[] excludeArtistIds, string userId, string limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSimilarTrailersAsync(string itemId, string[] excludeArtistIds, string userId, int limit, ItemFields[] fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Trailers/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Similar&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&limit="+limit+"&"+string.Join("&", fields.Select(z => $"fields={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22226,7 +22226,7 @@ namespace MyNS
 		/// <param name="isHidden">Optional filter by IsHidden=true or false.</param>
 		/// <param name="isDisabled">Optional filter by IsDisabled=true or false.</param>
 		/// <returns>Users returned.</returns>
-		public async Task<UserDto[]> GetUsersAsync(string isHidden, string isDisabled, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserDto[]> GetUsersAsync(bool isHidden, bool isDisabled, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users?isHidden="+isHidden+"&isDisabled="+isDisabled;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -22702,7 +22702,7 @@ namespace MyNS
 		/// <param name="userId">User Id.</param>
 		/// <param name="imageType">(Unused) Image type.</param>
 		/// <param name="index">(Unused) Image index.</param>
-		public async Task DeleteUserImageAsync(string userId, ImageOptionType imageType, string index, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task DeleteUserImageAsync(string userId, ImageOptionType imageType, int index, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Images/"+imageType+"&index="+index;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -22749,19 +22749,19 @@ namespace MyNS
 					ImageOptionType imageType, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
-					string imageIndex, 
+					int imageIndex, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Images/"+imageType+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&format=" + format+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&percentPlayed="+percentPlayed+"&unplayedCount="+unplayedCount+"&width="+width+"&height="+height+"&quality="+quality+"&cropWhitespace="+cropWhitespace+"&addPlayedIndicator="+addPlayedIndicator+"&blur="+blur+"&backgroundColor=" + (backgroundColor==null? "" : System.Uri.EscapeDataString(backgroundColor))+"&foregroundLayer=" + (foregroundLayer==null? "" : System.Uri.EscapeDataString(foregroundLayer))+"&imageIndex="+imageIndex;
@@ -22789,7 +22789,7 @@ namespace MyNS
 		/// <param name="userId">User Id.</param>
 		/// <param name="imageType">(Unused) Image type.</param>
 		/// <param name="index">(Unused) Image index.</param>
-		public async Task PostUserImageAsync(string userId, ImageOptionType imageType, string index, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task PostUserImageAsync(string userId, ImageOptionType imageType, int index, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Images/"+imageType+"&index="+index;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -22832,16 +22832,16 @@ namespace MyNS
 					int imageIndex, 
 					string tag, 
 					ImageFormat format, 
-					string maxWidth, 
-					string maxHeight, 
-					string percentPlayed, 
-					string unplayedCount, 
-					string width, 
-					string height, 
-					string quality, 
-					string cropWhitespace, 
-					string addPlayedIndicator, 
-					string blur, 
+					int maxWidth, 
+					int maxHeight, 
+					double percentPlayed, 
+					int unplayedCount, 
+					int width, 
+					int height, 
+					int quality, 
+					bool cropWhitespace, 
+					bool addPlayedIndicator, 
+					int blur, 
 					string backgroundColor, 
 					string foregroundLayer, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
@@ -23001,34 +23001,34 @@ namespace MyNS
 		public async Task<BaseItemDtoQueryResult> GetItemsByUserIdAsync(
 					string userId, 
 					string maxOfficialRating, 
-					string hasThemeSong, 
-					string hasThemeVideo, 
-					string hasSubtitles, 
-					string hasSpecialFeature, 
-					string hasTrailer, 
+					bool hasThemeSong, 
+					bool hasThemeVideo, 
+					bool hasSubtitles, 
+					bool hasSpecialFeature, 
+					bool hasTrailer, 
 					string adjacentTo, 
-					string parentIndexNumber, 
-					string hasParentalRating, 
-					string isHd, 
-					string is4K, 
+					int parentIndexNumber, 
+					bool hasParentalRating, 
+					bool isHd, 
+					bool is4K, 
 					LocationType[] locationTypes, 
 					LocationType[] excludeLocationTypes, 
-					string isMissing, 
-					string isUnaired, 
-					string minCommunityRating, 
-					string minCriticRating, 
-					string minPremiereDate, 
-					string minDateLastSaved, 
-					string minDateLastSavedForUser, 
-					string maxPremiereDate, 
-					string hasOverview, 
-					string hasImdbId, 
-					string hasTmdbId, 
-					string hasTvdbId, 
+					bool isMissing, 
+					bool isUnaired, 
+					double minCommunityRating, 
+					double minCriticRating, 
+					System.DateTimeOffset minPremiereDate, 
+					System.DateTimeOffset minDateLastSaved, 
+					System.DateTimeOffset minDateLastSavedForUser, 
+					System.DateTimeOffset maxPremiereDate, 
+					bool hasOverview, 
+					bool hasImdbId, 
+					bool hasTmdbId, 
+					bool hasTvdbId, 
 					string[] excludeItemIds, 
-					string startIndex, 
-					string limit, 
-					string recursive, 
+					int startIndex, 
+					int limit, 
+					bool recursive, 
 					string searchTerm, 
 					string sortOrder, 
 					string parentId, 
@@ -23036,17 +23036,17 @@ namespace MyNS
 					string[] excludeItemTypes, 
 					string[] includeItemTypes, 
 					ItemFilter[] filters, 
-					string isFavorite, 
+					bool isFavorite, 
 					string[] mediaTypes, 
 					ImageType[] imageTypes, 
 					string sortBy, 
-					string isPlayed, 
+					bool isPlayed, 
 					string[] genres, 
 					string[] officialRatings, 
 					string[] tags, 
 					int[] years, 
-					string enableUserData, 
-					string imageTypeLimit, 
+					bool enableUserData, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string person, 
 					string[] personIds, 
@@ -23062,15 +23062,15 @@ namespace MyNS
 					string[] ids, 
 					VideoType[] videoTypes, 
 					string minOfficialRating, 
-					string isLocked, 
-					string isPlaceHolder, 
-					string hasOfficialRating, 
-					string collapseBoxSetItems, 
-					string minWidth, 
-					string minHeight, 
-					string maxWidth, 
-					string maxHeight, 
-					string is3D, 
+					bool isLocked, 
+					bool isPlaceHolder, 
+					bool hasOfficialRating, 
+					bool collapseBoxSetItems, 
+					int minWidth, 
+					int minHeight, 
+					int maxWidth, 
+					int maxHeight, 
+					bool is3D, 
 					SeriesStatus[] seriesStatus, 
 					string nameStartsWithOrGreater, 
 					string nameStartsWith, 
@@ -23078,7 +23078,7 @@ namespace MyNS
 					string[] studioIds, 
 					string[] genreIds, 
 					bool enableTotalRecordCount, 
-					string enableImages, 
+					bool enableImages, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Items&maxOfficialRating=" + (maxOfficialRating==null? "" : System.Uri.EscapeDataString(maxOfficialRating))+"&hasThemeSong="+hasThemeSong+"&hasThemeVideo="+hasThemeVideo+"&hasSubtitles="+hasSubtitles+"&hasSpecialFeature="+hasSpecialFeature+"&hasTrailer="+hasTrailer+"&adjacentTo=" + (adjacentTo==null? "" : System.Uri.EscapeDataString(adjacentTo))+"&parentIndexNumber="+parentIndexNumber+"&hasParentalRating="+hasParentalRating+"&isHd="+isHd+"&is4K="+is4K+"&"+string.Join("&", locationTypes.Select(z => $"locationTypes={z}"))+"&"+string.Join("&", excludeLocationTypes.Select(z => $"excludeLocationTypes={z}"))+"&isMissing="+isMissing+"&isUnaired="+isUnaired+"&minCommunityRating="+minCommunityRating+"&minCriticRating="+minCriticRating+"&minPremiereDate=" + minPremiereDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&minDateLastSaved=" + minDateLastSaved.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&minDateLastSavedForUser=" + minDateLastSavedForUser.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&maxPremiereDate=" + maxPremiereDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&hasOverview="+hasOverview+"&hasImdbId="+hasImdbId+"&hasTmdbId="+hasTmdbId+"&hasTvdbId="+hasTvdbId+"&"+string.Join("&", excludeItemIds.Select(z => $"excludeItemIds={System.Uri.EscapeDataString(z.ToString())}"))+"&startIndex="+startIndex+"&limit="+limit+"&recursive="+recursive+"&searchTerm=" + (searchTerm==null? "" : System.Uri.EscapeDataString(searchTerm))+"&sortOrder=" + (sortOrder==null? "" : System.Uri.EscapeDataString(sortOrder))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", excludeItemTypes.Select(z => $"excludeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", includeItemTypes.Select(z => $"includeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", filters.Select(z => $"filters={z}"))+"&isFavorite="+isFavorite+"&"+string.Join("&", mediaTypes.Select(z => $"mediaTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", imageTypes.Select(z => $"imageTypes={z}"))+"&sortBy=" + (sortBy==null? "" : System.Uri.EscapeDataString(sortBy))+"&isPlayed="+isPlayed+"&"+string.Join("&", genres.Select(z => $"genres={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", officialRatings.Select(z => $"officialRatings={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", tags.Select(z => $"tags={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", years.Select(z => $"years={z}"))+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&person=" + (person==null? "" : System.Uri.EscapeDataString(person))+"&"+string.Join("&", personIds.Select(z => $"personIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", personTypes.Select(z => $"personTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", studios.Select(z => $"studios={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", artists.Select(z => $"artists={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", excludeArtistIds.Select(z => $"excludeArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", artistIds.Select(z => $"artistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albumArtistIds.Select(z => $"albumArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", contributingArtistIds.Select(z => $"contributingArtistIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albums.Select(z => $"albums={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", albumIds.Select(z => $"albumIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", ids.Select(z => $"ids={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", videoTypes.Select(z => $"videoTypes={z}"))+"&minOfficialRating=" + (minOfficialRating==null? "" : System.Uri.EscapeDataString(minOfficialRating))+"&isLocked="+isLocked+"&isPlaceHolder="+isPlaceHolder+"&hasOfficialRating="+hasOfficialRating+"&collapseBoxSetItems="+collapseBoxSetItems+"&minWidth="+minWidth+"&minHeight="+minHeight+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&is3D="+is3D+"&"+string.Join("&", seriesStatus.Select(z => $"seriesStatus={z}"))+"&nameStartsWithOrGreater=" + (nameStartsWithOrGreater==null? "" : System.Uri.EscapeDataString(nameStartsWithOrGreater))+"&nameStartsWith=" + (nameStartsWith==null? "" : System.Uri.EscapeDataString(nameStartsWith))+"&nameLessThan=" + (nameLessThan==null? "" : System.Uri.EscapeDataString(nameLessThan))+"&"+string.Join("&", studioIds.Select(z => $"studioIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", genreIds.Select(z => $"genreIds={System.Uri.EscapeDataString(z.ToString())}"))+"&enableTotalRecordCount="+enableTotalRecordCount+"&enableImages="+enableImages;
@@ -23117,7 +23117,7 @@ namespace MyNS
 		/// <param name="limit">Return item limit.</param>
 		/// <param name="groupItems">Whether or not to group items into a parent container.</param>
 		/// <returns>Latest media returned.</returns>
-		public async Task<BaseItemDto[]> GetLatestMediaAsync(string userId, string parentId, ItemFields[] fields, string[] includeItemTypes, string isPlayed, string enableImages, string imageTypeLimit, ImageType[] enableImageTypes, string enableUserData, int limit, bool groupItems, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDto[]> GetLatestMediaAsync(string userId, string parentId, ItemFields[] fields, string[] includeItemTypes, bool isPlayed, bool enableImages, int imageTypeLimit, ImageType[] enableImageTypes, bool enableUserData, int limit, bool groupItems, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Items/Latest&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", includeItemTypes.Select(z => $"includeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&isPlayed="+isPlayed+"&enableImages="+enableImages+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&enableUserData="+enableUserData+"&limit="+limit+"&groupItems="+groupItems;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23158,7 +23158,7 @@ namespace MyNS
 		/// <param name="enableTotalRecordCount">Optional. Enable the total record count.</param>
 		/// <param name="enableImages">Optional. Include image information in output.</param>
 		/// <returns>Items returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetResumeItemsAsync(string userId, string startIndex, string limit, string searchTerm, string parentId, ItemFields[] fields, string[] mediaTypes, string enableUserData, string imageTypeLimit, ImageType[] enableImageTypes, string[] excludeItemTypes, string[] includeItemTypes, bool enableTotalRecordCount, string enableImages, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetResumeItemsAsync(string userId, int startIndex, int limit, string searchTerm, string parentId, ItemFields[] fields, string[] mediaTypes, bool enableUserData, int imageTypeLimit, ImageType[] enableImageTypes, string[] excludeItemTypes, string[] includeItemTypes, bool enableTotalRecordCount, bool enableImages, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Items/Resume&startIndex="+startIndex+"&limit="+limit+"&searchTerm=" + (searchTerm==null? "" : System.Uri.EscapeDataString(searchTerm))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", mediaTypes.Select(z => $"mediaTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&"+string.Join("&", excludeItemTypes.Select(z => $"excludeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", includeItemTypes.Select(z => $"includeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&enableTotalRecordCount="+enableTotalRecordCount+"&enableImages="+enableImages;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23332,7 +23332,7 @@ namespace MyNS
 		/// <param name="itemId">Item id.</param>
 		/// <param name="likes">Whether this M:Jellyfin.Api.Controllers.UserLibraryController.UpdateUserItemRating(System.Guid,System.Guid,System.Nullable{System.Boolean}) is likes.</param>
 		/// <returns>Item rating updated.</returns>
-		public async Task<UserItemDataDto> UpdateUserItemRatingAsync(string userId, string itemId, string likes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserItemDataDto> UpdateUserItemRatingAsync(string userId, string itemId, bool likes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Items/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Rating&likes="+likes;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23443,7 +23443,7 @@ namespace MyNS
 		/// <param name="itemId">Item id.</param>
 		/// <param name="datePlayed">Optional. The date the item was played.</param>
 		/// <returns>Item marked as played.</returns>
-		public async Task<UserItemDataDto> MarkPlayedItemAsync(string userId, string itemId, string datePlayed, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<UserItemDataDto> MarkPlayedItemAsync(string userId, string itemId, System.DateTimeOffset datePlayed, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/PlayedItems/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"&datePlayed=" + datePlayed.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23471,7 +23471,7 @@ namespace MyNS
 		/// <param name="positionTicks">Optional. The position, in ticks, where playback stopped. 1 tick = 10000 ms.</param>
 		/// <param name="liveStreamId">The live stream id.</param>
 		/// <param name="playSessionId">The play session id.</param>
-		public async Task OnPlaybackStoppedAsync(string userId, string itemId, string mediaSourceId, string nextMediaType, string positionTicks, string liveStreamId, string playSessionId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task OnPlaybackStoppedAsync(string userId, string itemId, string mediaSourceId, string nextMediaType, long positionTicks, string liveStreamId, string playSessionId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/PlayingItems/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&nextMediaType=" + (nextMediaType==null? "" : System.Uri.EscapeDataString(nextMediaType))+"&positionTicks="+positionTicks+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -23504,7 +23504,7 @@ namespace MyNS
 		/// <param name="liveStreamId">The live stream id.</param>
 		/// <param name="playSessionId">The play session id.</param>
 		/// <param name="canSeek">Indicates if the client can seek.</param>
-		public async Task OnPlaybackStartAsync(string userId, string itemId, string mediaSourceId, string audioStreamIndex, string subtitleStreamIndex, PlayerStateInfoPlayMethod playMethod, string liveStreamId, string playSessionId, bool canSeek, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task OnPlaybackStartAsync(string userId, string itemId, string mediaSourceId, int audioStreamIndex, int subtitleStreamIndex, PlayerStateInfoPlayMethod playMethod, string liveStreamId, string playSessionId, bool canSeek, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/PlayingItems/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&audioStreamIndex="+audioStreamIndex+"&subtitleStreamIndex="+subtitleStreamIndex+"&playMethod=" + playMethod+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&canSeek="+canSeek;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23536,7 +23536,7 @@ namespace MyNS
 		/// <param name="repeatMode">The repeat mode.</param>
 		/// <param name="isPaused">Indicates if the player is paused.</param>
 		/// <param name="isMuted">Indicates if the player is muted.</param>
-		public async Task OnPlaybackProgressAsync(string userId, string itemId, string mediaSourceId, string positionTicks, string audioStreamIndex, string subtitleStreamIndex, string volumeLevel, PlayerStateInfoPlayMethod playMethod, string liveStreamId, string playSessionId, PlayerStateInfoRepeatMode repeatMode, bool isPaused, bool isMuted, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task OnPlaybackProgressAsync(string userId, string itemId, string mediaSourceId, long positionTicks, int audioStreamIndex, int subtitleStreamIndex, int volumeLevel, PlayerStateInfoPlayMethod playMethod, string liveStreamId, string playSessionId, PlayerStateInfoRepeatMode repeatMode, bool isPaused, bool isMuted, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/PlayingItems/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/Progress&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&positionTicks="+positionTicks+"&audioStreamIndex="+audioStreamIndex+"&subtitleStreamIndex="+subtitleStreamIndex+"&volumeLevel="+volumeLevel+"&playMethod=" + playMethod+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&repeatMode=" + repeatMode+"&isPaused="+isPaused+"&isMuted="+isMuted;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -23590,7 +23590,7 @@ namespace MyNS
 		/// <param name="limit">Optional. The limit.</param>
 		/// <param name="enableTotalRecordCount">Whether to enable the total record count.</param>
 		/// <returns>Suggestions returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetSuggestionsAsync(string userId, string[] mediaType, string[] type, string startIndex, string limit, bool enableTotalRecordCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetSuggestionsAsync(string userId, string[] mediaType, string[] type, int startIndex, int limit, bool enableTotalRecordCount, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Suggestions&"+string.Join("&", mediaType.Select(z => $"mediaType={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", type.Select(z => $"type={System.Uri.EscapeDataString(z.ToString())}"))+"&startIndex="+startIndex+"&limit="+limit+"&enableTotalRecordCount="+enableTotalRecordCount;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23621,7 +23621,7 @@ namespace MyNS
 		/// <param name="presetViews">Preset views.</param>
 		/// <param name="includeHidden">Whether or not to include hidden content.</param>
 		/// <returns>User views returned.</returns>
-		public async Task<BaseItemDtoQueryResult> GetUserViewsAsync(string userId, string includeExternalContent, string[] presetViews, bool includeHidden, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BaseItemDtoQueryResult> GetUserViewsAsync(string userId, bool includeExternalContent, string[] presetViews, bool includeHidden, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Users/"+ (userId==null? "" : System.Uri.EscapeDataString(userId))+"/Views&includeExternalContent="+includeExternalContent+"&"+string.Join("&", presetViews.Select(z => $"presetViews={System.Uri.EscapeDataString(z.ToString())}"))+"&includeHidden="+includeHidden;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -23914,56 +23914,56 @@ namespace MyNS
 					string playlistId, 
 					int segmentId, 
 					string container, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/hls1/"+ (playlistId==null? "" : System.Uri.EscapeDataString(playlistId))+"/"+segmentId+"."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/hls1/"+ (playlistId==null? "" : System.Uri.EscapeDataString(playlistId))+"/"+segmentId+"."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -24041,59 +24041,59 @@ namespace MyNS
 		public async Task GetLiveHlsStreamAsync(
 					string itemId, 
 					string container, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
-					string maxWidth, 
-					string maxHeight, 
-					string enableSubtitlesInManifest, 
+					int maxWidth, 
+					int maxHeight, 
+					bool enableSubtitlesInManifest, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/live.m3u8&container=" + (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&enableSubtitlesInManifest="+enableSubtitlesInManifest;
+			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/live.m3u8&container=" + (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions+"&maxWidth="+maxWidth+"&maxHeight="+maxHeight+"&enableSubtitlesInManifest="+enableSubtitlesInManifest;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -24166,56 +24166,56 @@ namespace MyNS
 		/// <returns>Video stream returned.</returns>
 		public async Task GetVariantHlsVideoPlaylistAsync(
 					string itemId, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/main.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/main.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -24289,57 +24289,57 @@ namespace MyNS
 		/// <returns>Video stream returned.</returns>
 		public async Task GetMasterHlsVideoPlaylistAsync(
 					string itemId, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					bool enableAdaptiveBitrateStreaming, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/master.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions+"&enableAdaptiveBitrateStreaming="+enableAdaptiveBitrateStreaming;
+			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/master.m3u8&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions+"&enableAdaptiveBitrateStreaming="+enableAdaptiveBitrateStreaming;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -24414,56 +24414,56 @@ namespace MyNS
 		public async Task GetVideoStreamAsync(
 					string itemId, 
 					string container, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/stream&container=" + (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/stream&container=" + (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -24494,7 +24494,7 @@ namespace MyNS
 		/// <param name="addVttTimeMap">Optional. Whether to add a VTT time map.</param>
 		/// <param name="startPositionTicks">Optional. The start position of the subtitle in ticks.</param>
 		/// <returns>File returned.</returns>
-		public async Task GetSubtitleAsync(string itemId, string mediaSourceId, int index, string format, string endPositionTicks, bool copyTimestamps, bool addVttTimeMap, long startPositionTicks, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task GetSubtitleAsync(string itemId, string mediaSourceId, int index, string format, long endPositionTicks, bool copyTimestamps, bool addVttTimeMap, long startPositionTicks, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/"+ (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"/Subtitles/"+index+"/Stream."+ (format==null? "" : System.Uri.EscapeDataString(format))+"&endPositionTicks="+endPositionTicks+"&copyTimestamps="+copyTimestamps+"&addVttTimeMap="+addVttTimeMap+"&startPositionTicks="+startPositionTicks;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24556,7 +24556,7 @@ namespace MyNS
 		/// <param name="copyTimestamps">Optional. Whether to copy the timestamps.</param>
 		/// <param name="addVttTimeMap">Optional. Whether to add a VTT time map.</param>
 		/// <returns>File returned.</returns>
-		public async Task GetSubtitleWithTicksAsync(string itemId, string mediaSourceId, int index, long startPositionTicks, string format, string endPositionTicks, bool copyTimestamps, bool addVttTimeMap, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task GetSubtitleWithTicksAsync(string itemId, string mediaSourceId, int index, long startPositionTicks, string format, long endPositionTicks, bool copyTimestamps, bool addVttTimeMap, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/"+ (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"/Subtitles/"+index+"/"+startPositionTicks+"/Stream."+ (format==null? "" : System.Uri.EscapeDataString(format))+"&endPositionTicks="+endPositionTicks+"&copyTimestamps="+copyTimestamps+"&addVttTimeMap="+addVttTimeMap;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -24633,57 +24633,57 @@ namespace MyNS
 		public async Task GetVideoStreamByContainerAsync(
 					string itemId, 
 					string container, 
-					string _static, 
+					bool _static, 
 					string _params, 
 					string tag, 
 					string deviceProfileId, 
 					string playSessionId, 
 					string segmentContainer, 
-					string segmentLength, 
-					string minSegments, 
+					int segmentLength, 
+					int minSegments, 
 					string mediaSourceId, 
 					string deviceId, 
 					string audioCodec, 
-					string enableAutoStreamCopy, 
-					string allowVideoStreamCopy, 
-					string allowAudioStreamCopy, 
-					string breakOnNonKeyFrames, 
-					string audioSampleRate, 
-					string maxAudioBitDepth, 
-					string audioBitRate, 
-					string audioChannels, 
-					string maxAudioChannels, 
+					bool enableAutoStreamCopy, 
+					bool allowVideoStreamCopy, 
+					bool allowAudioStreamCopy, 
+					bool breakOnNonKeyFrames, 
+					int audioSampleRate, 
+					int maxAudioBitDepth, 
+					int audioBitRate, 
+					int audioChannels, 
+					int maxAudioChannels, 
 					string profile, 
 					string level, 
-					string framerate, 
-					string maxFramerate, 
-					string copyTimestamps, 
-					string startTimeTicks, 
-					string width, 
-					string height, 
-					string videoBitRate, 
-					string subtitleStreamIndex, 
+					float framerate, 
+					float maxFramerate, 
+					bool copyTimestamps, 
+					long startTimeTicks, 
+					int width, 
+					int height, 
+					int videoBitRate, 
+					int subtitleStreamIndex, 
 					MediaStreamDeliveryMethod subtitleMethod, 
-					string maxRefFrames, 
-					string maxVideoBitDepth, 
-					string requireAvc, 
-					string deInterlace, 
-					string requireNonAnamorphic, 
-					string transcodingMaxAudioChannels, 
-					string cpuCoreLimit, 
+					int maxRefFrames, 
+					int maxVideoBitDepth, 
+					bool requireAvc, 
+					bool deInterlace, 
+					bool requireNonAnamorphic, 
+					int transcodingMaxAudioChannels, 
+					int cpuCoreLimit, 
 					string liveStreamId, 
-					string enableMpegtsM2TsMode, 
+					bool enableMpegtsM2TsMode, 
 					string videoCodec, 
 					string subtitleCodec, 
 					string transcodeReasons, 
-					string audioStreamIndex, 
-					string videoStreamIndex, 
+					int audioStreamIndex, 
+					int videoStreamIndex, 
 					TranscodingProfileContext context, 
 					System.Collections.Generic.Dictionary<string, string> streamOptions, 
 					string stream, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/"+ (stream==null? "" : System.Uri.EscapeDataString(stream))+"."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions=" + streamOptions;
+			var requestUri = "Videos/"+ (itemId==null? "" : System.Uri.EscapeDataString(itemId))+"/"+ (stream==null? "" : System.Uri.EscapeDataString(stream))+"."+ (container==null? "" : System.Uri.EscapeDataString(container))+"&static="+_static+"&params=" + (_params==null? "" : System.Uri.EscapeDataString(_params))+"&tag=" + (tag==null? "" : System.Uri.EscapeDataString(tag))+"&deviceProfileId=" + (deviceProfileId==null? "" : System.Uri.EscapeDataString(deviceProfileId))+"&playSessionId=" + (playSessionId==null? "" : System.Uri.EscapeDataString(playSessionId))+"&segmentContainer=" + (segmentContainer==null? "" : System.Uri.EscapeDataString(segmentContainer))+"&segmentLength="+segmentLength+"&minSegments="+minSegments+"&mediaSourceId=" + (mediaSourceId==null? "" : System.Uri.EscapeDataString(mediaSourceId))+"&deviceId=" + (deviceId==null? "" : System.Uri.EscapeDataString(deviceId))+"&audioCodec=" + (audioCodec==null? "" : System.Uri.EscapeDataString(audioCodec))+"&enableAutoStreamCopy="+enableAutoStreamCopy+"&allowVideoStreamCopy="+allowVideoStreamCopy+"&allowAudioStreamCopy="+allowAudioStreamCopy+"&breakOnNonKeyFrames="+breakOnNonKeyFrames+"&audioSampleRate="+audioSampleRate+"&maxAudioBitDepth="+maxAudioBitDepth+"&audioBitRate="+audioBitRate+"&audioChannels="+audioChannels+"&maxAudioChannels="+maxAudioChannels+"&profile=" + (profile==null? "" : System.Uri.EscapeDataString(profile))+"&level=" + (level==null? "" : System.Uri.EscapeDataString(level))+"&framerate="+framerate+"&maxFramerate="+maxFramerate+"&copyTimestamps="+copyTimestamps+"&startTimeTicks="+startTimeTicks+"&width="+width+"&height="+height+"&videoBitRate="+videoBitRate+"&subtitleStreamIndex="+subtitleStreamIndex+"&subtitleMethod=" + subtitleMethod+"&maxRefFrames="+maxRefFrames+"&maxVideoBitDepth="+maxVideoBitDepth+"&requireAvc="+requireAvc+"&deInterlace="+deInterlace+"&requireNonAnamorphic="+requireNonAnamorphic+"&transcodingMaxAudioChannels="+transcodingMaxAudioChannels+"&cpuCoreLimit="+cpuCoreLimit+"&liveStreamId=" + (liveStreamId==null? "" : System.Uri.EscapeDataString(liveStreamId))+"&enableMpegtsM2TsMode="+enableMpegtsM2TsMode+"&videoCodec=" + (videoCodec==null? "" : System.Uri.EscapeDataString(videoCodec))+"&subtitleCodec=" + (subtitleCodec==null? "" : System.Uri.EscapeDataString(subtitleCodec))+"&transcodeReasons=" + (transcodeReasons==null? "" : System.Uri.EscapeDataString(transcodeReasons))+"&audioStreamIndex="+audioStreamIndex+"&videoStreamIndex="+videoStreamIndex+"&context=" + context+"&streamOptions="+streamOptions;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -24750,8 +24750,8 @@ namespace MyNS
 		/// <param name="enableImages">Optional. Include image information in output.</param>
 		/// <returns>Year query returned.</returns>
 		public async Task<BaseItemDtoQueryResult> GetYearsAsync(
-					string startIndex, 
-					string limit, 
+					int startIndex, 
+					int limit, 
 					string sortOrder, 
 					string parentId, 
 					ItemFields[] fields, 
@@ -24759,12 +24759,12 @@ namespace MyNS
 					string[] includeItemTypes, 
 					string[] mediaTypes, 
 					string sortBy, 
-					string enableUserData, 
-					string imageTypeLimit, 
+					bool enableUserData, 
+					int imageTypeLimit, 
 					ImageType[] enableImageTypes, 
 					string userId, 
 					bool recursive, 
-					string enableImages, 
+					bool enableImages, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Years?startIndex="+startIndex+"&limit="+limit+"&sortOrder=" + (sortOrder==null? "" : System.Uri.EscapeDataString(sortOrder))+"&parentId=" + (parentId==null? "" : System.Uri.EscapeDataString(parentId))+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&"+string.Join("&", excludeItemTypes.Select(z => $"excludeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", includeItemTypes.Select(z => $"includeItemTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", mediaTypes.Select(z => $"mediaTypes={System.Uri.EscapeDataString(z.ToString())}"))+"&sortBy=" + (sortBy==null? "" : System.Uri.EscapeDataString(sortBy))+"&enableUserData="+enableUserData+"&imageTypeLimit="+imageTypeLimit+"&"+string.Join("&", enableImageTypes.Select(z => $"enableImageTypes={z}"))+"&userId=" + (userId==null? "" : System.Uri.EscapeDataString(userId))+"&recursive="+recursive+"&enableImages="+enableImages;
@@ -24849,7 +24849,7 @@ namespace MyNS
 		/// <param name="enableInMainMenu">Whether to enable in the main menu.</param>
 		/// <param name="pageType">The Jellyfin.Api.Models.ConfigurationPageInfo.</param>
 		/// <returns>ConfigurationPages returned.</returns>
-		public async Task<ConfigurationPageInfo[]> GetConfigurationPagesAsync(string enableInMainMenu, ConfigurationPageInfoConfigurationPageType pageType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ConfigurationPageInfo[]> GetConfigurationPagesAsync(bool enableInMainMenu, ConfigurationPageInfoConfigurationPageType pageType, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "web/ConfigurationPages?enableInMainMenu="+enableInMainMenu+"&pageType=" + pageType;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);

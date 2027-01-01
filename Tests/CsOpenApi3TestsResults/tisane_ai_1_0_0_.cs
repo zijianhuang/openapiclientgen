@@ -299,7 +299,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Key { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Value { get; set; }
+		public object Value { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="definition")]
 		public string Definition { get; set; }

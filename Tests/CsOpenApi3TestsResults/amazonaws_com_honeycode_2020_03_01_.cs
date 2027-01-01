@@ -90,7 +90,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RowDataInput : System.Collections.Generic.Dictionary<string, System.String>
+	public class RowDataInput : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -209,7 +209,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpsertRowsResultMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class UpsertRowsResultMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -382,7 +382,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ImportColumnMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ImportColumnMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -529,7 +529,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResultSetMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ResultSetMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -948,7 +948,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VariableValueMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class VariableValueMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

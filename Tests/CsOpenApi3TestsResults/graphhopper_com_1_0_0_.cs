@@ -904,7 +904,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="features")]
-		public string Features { get; set; }
+		public object Features { get; set; }
 		
 		/// <summary>
 		/// The version of the GraphHopper server that provided this response. This is not related to the API version.
@@ -2099,7 +2099,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="coordinates")]
-		public string[] Coordinates { get; set; }
+		public object[] Coordinates { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
@@ -2395,7 +2395,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		/// <summary>
 		/// The total distance, in meters. To get this information for one 'leg' please read [this blog post](https://www.graphhopper.com/blog/2019/11/28/routing-api-using-path-details/).

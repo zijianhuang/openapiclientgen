@@ -45,7 +45,7 @@ namespace MyNS
 		/// <param name="updatedAfter">Updated After</param>
 		/// <param name="limit">Limit the the number of items to be returned per page. For example: 5.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> ListAssetsAsync(string updatedAfter, int limit, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListAssetsAsync(string updatedAfter, int limit, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "asset?updatedAfter=" + (updatedAfter==null? "" : System.Uri.EscapeDataString(updatedAfter))+"&limit="+limit+"&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -59,7 +59,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -74,7 +74,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="assetId">A asset ID filter for the schedule collection. This can be a reference to any type of asset i.e. movie, season, series or episode.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> GetAssetAsync(string assetId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetAssetAsync(string assetId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "asset/"+ (assetId==null? "" : System.Uri.EscapeDataString(assetId))+"&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -88,7 +88,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -103,7 +103,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="assetId">A asset ID filter for the schedule collection. This can be a reference to any type of asset i.e. movie, season, series or episode.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> GetAssetContributorsAsync(string assetId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetAssetContributorsAsync(string assetId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "asset/"+ (assetId==null? "" : System.Uri.EscapeDataString(assetId))+"/contributor&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -117,7 +117,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -130,7 +130,7 @@ namespace MyNS
 		/// Return a collection of Catalogues.
 		/// ListCatalogues catalogue
 		/// </summary>
-		public async Task<string> ListCataloguesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListCataloguesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "catalogue";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -144,7 +144,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -158,7 +158,7 @@ namespace MyNS
 		/// GetCatalogue catalogue/{catalogueId}
 		/// </summary>
 		/// <param name="catalogueId">The identifier for the selected catalogue.</param>
-		public async Task<string> GetCatalogueAsync(string catalogueId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetCatalogueAsync(string catalogueId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "catalogue/"+ (catalogueId==null? "" : System.Uri.EscapeDataString(catalogueId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -172,7 +172,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -192,7 +192,7 @@ namespace MyNS
 		/// <param name="updatedAfter">Retrieve items only that have been updated after this point.</param>
 		/// <param name="limit">Restrict number of returned items Min = 1, Max = 500.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> GetCatalogueAssetAsync(string catalogueId, string title, string start, string end, string updatedAfter, double limit, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetCatalogueAssetAsync(string catalogueId, string title, string start, string end, string updatedAfter, double limit, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "catalogue/"+ (catalogueId==null? "" : System.Uri.EscapeDataString(catalogueId))+"/asset&title=" + (title==null? "" : System.Uri.EscapeDataString(title))+"&start=" + (start==null? "" : System.Uri.EscapeDataString(start))+"&end=" + (end==null? "" : System.Uri.EscapeDataString(end))+"&updatedAfter=" + (updatedAfter==null? "" : System.Uri.EscapeDataString(updatedAfter))+"&limit="+limit+"&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -206,7 +206,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -221,7 +221,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="catalogueId">The identifier for the selected catalogue.</param>
 		/// <param name="assetId">The identifier for the selected catalogue asset.</param>
-		public async Task<string> GetCatalogueAssetDetailAsync(string catalogueId, string assetId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetCatalogueAssetDetailAsync(string catalogueId, string assetId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "catalogue/"+ (catalogueId==null? "" : System.Uri.EscapeDataString(catalogueId))+"/asset/"+ (assetId==null? "" : System.Uri.EscapeDataString(assetId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -235,7 +235,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -266,7 +266,7 @@ namespace MyNS
 		/// <param name="scheduleStart">The Start Date for the schedule.</param>
 		/// <param name="scheduleEnd">The End Date for the schedule.</param>
 		/// <param name="scheduleUpdatedSince">Schedule Updated Since</param>
-		public async Task<string> ListChannelsAsync(string platformId, string regionId, bool aliases, string date, string scheduleStart, string scheduleEnd, string scheduleUpdatedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListChannelsAsync(string platformId, string regionId, bool aliases, string date, string scheduleStart, string scheduleEnd, string scheduleUpdatedSince, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "channel?platformId=" + (platformId==null? "" : System.Uri.EscapeDataString(platformId))+"&regionId=" + (regionId==null? "" : System.Uri.EscapeDataString(regionId))+"&aliases="+aliases+"&date=" + (date==null? "" : System.Uri.EscapeDataString(date))+"&scheduleStart=" + (scheduleStart==null? "" : System.Uri.EscapeDataString(scheduleStart))+"&scheduleEnd=" + (scheduleEnd==null? "" : System.Uri.EscapeDataString(scheduleEnd))+"&scheduleUpdatedSince=" + (scheduleUpdatedSince==null? "" : System.Uri.EscapeDataString(scheduleUpdatedSince));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -280,7 +280,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -295,7 +295,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="channelId">The identifier for the selected channel.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> GetChannelAsync(string channelId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetChannelAsync(string channelId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "channel/"+ (channelId==null? "" : System.Uri.EscapeDataString(channelId))+"&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -309,7 +309,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -325,7 +325,7 @@ namespace MyNS
 		/// <param name="updatedAfter">Updated After</param>
 		/// <param name="limit">Limit the the number of items to be returned per page. For example: 5.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> ListContributorAsync(string updatedAfter, int limit, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListContributorAsync(string updatedAfter, int limit, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "contributor?updatedAfter=" + (updatedAfter==null? "" : System.Uri.EscapeDataString(updatedAfter))+"&limit="+limit+"&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -339,7 +339,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -354,7 +354,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="contributorId">Filter the schedule items by contributor ID</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> GetContributorAsync(string contributorId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetContributorAsync(string contributorId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "contributor/"+ (contributorId==null? "" : System.Uri.EscapeDataString(contributorId))+"&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -368,7 +368,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -385,7 +385,7 @@ namespace MyNS
 		/// <param name="date">Date of the collection of feature items.</param>
 		/// <param name="start">Start date for a range of features.</param>
 		/// <param name="end">End date for a range of features.</param>
-		public async Task<string> ListFeaturesAsync(string type, string date, string start, string end, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListFeaturesAsync(string type, string date, string start, string end, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "feature?type=" + (type==null? "" : System.Uri.EscapeDataString(type))+"&date=" + (date==null? "" : System.Uri.EscapeDataString(date))+"&start=" + (start==null? "" : System.Uri.EscapeDataString(start))+"&end=" + (end==null? "" : System.Uri.EscapeDataString(end));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -399,7 +399,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -412,7 +412,7 @@ namespace MyNS
 		/// Return a collection of Feature Types.
 		/// ListFeatureTypes feature-type
 		/// </summary>
-		public async Task<string> ListFeatureTypesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListFeatureTypesAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "feature-type";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -426,7 +426,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -440,7 +440,7 @@ namespace MyNS
 		/// GetFeature feature/{featureId}
 		/// </summary>
 		/// <param name="featureId">The identifier for the selected feature.</param>
-		public async Task<string> GetFeatureAsync(string featureId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetFeatureAsync(string featureId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "feature/"+ (featureId==null? "" : System.Uri.EscapeDataString(featureId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -454,7 +454,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -468,7 +468,7 @@ namespace MyNS
 		/// ListPlatforms platform
 		/// </summary>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> ListPlatformsAsync(bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListPlatformsAsync(bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "platform?aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -482,7 +482,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -496,7 +496,7 @@ namespace MyNS
 		/// GetPlatform platform/{platformId}
 		/// </summary>
 		/// <param name="platformId">The identifier for the selected platform.</param>
-		public async Task<string> GetPlatformAsync(string platformId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetPlatformAsync(string platformId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "platform/"+ (platformId==null? "" : System.Uri.EscapeDataString(platformId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -510,7 +510,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -525,7 +525,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="platformId">The identifier for the selected platform.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> ListPlatformRegionsAsync(string platformId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListPlatformRegionsAsync(string platformId, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "platform/"+ (platformId==null? "" : System.Uri.EscapeDataString(platformId))+"/region&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -539,7 +539,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -559,7 +559,7 @@ namespace MyNS
 		/// <param name="start">The Start Date for the schedule.</param>
 		/// <param name="end">The End Date for the schedule.</param>
 		/// <param name="aliases">Flag to display Legacy and Provider Ids.</param>
-		public async Task<string> ListScheduleAsync(string channelId, string start, string end, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ListScheduleAsync(string channelId, string start, string end, bool aliases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "schedule?channelId=" + (channelId==null? "" : System.Uri.EscapeDataString(channelId))+"&start=" + (start==null? "" : System.Uri.EscapeDataString(start))+"&end=" + (end==null? "" : System.Uri.EscapeDataString(end))+"&aliases="+aliases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -573,7 +573,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

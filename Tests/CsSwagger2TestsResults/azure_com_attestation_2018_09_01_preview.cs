@@ -88,7 +88,7 @@ namespace MyNS
 		/// MetadataConfiguration_Get .well-known/openid-configuration
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> MetadataConfiguration_GetAsync()
+		public async Task<object> MetadataConfiguration_GetAsync()
 		{
 			var requestUri = ".well-known/openid-configuration";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -97,7 +97,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -111,7 +111,7 @@ namespace MyNS
 		/// Certs_Get certs
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> Certs_GetAsync()
+		public async Task<object> Certs_GetAsync()
 		{
 			var requestUri = "certs";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -120,7 +120,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

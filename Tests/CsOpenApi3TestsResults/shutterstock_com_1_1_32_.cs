@@ -538,7 +538,7 @@ namespace MyNS
 		/// A list of items that produced the error
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="items")]
-		public string[] Items { get; set; }
+		public object[] Items { get; set; }
 		
 		/// <summary>
 		/// Specific details about this error
@@ -1742,7 +1742,7 @@ namespace MyNS
 		/// Returns information if search phrase has potentially been mistyped or another query would lead to better search results
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="spellcheck_info")]
-		public string Spellcheck_info { get; set; }
+		public object Spellcheck_info { get; set; }
 		
 		/// <summary>
 		/// Total count of all results across all pages
@@ -3241,7 +3241,7 @@ namespace MyNS
 		/// The metadata that was passed in the original licensing request
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Pricing information for revenue-sharing transactions

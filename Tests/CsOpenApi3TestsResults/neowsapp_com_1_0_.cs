@@ -331,7 +331,7 @@ namespace MyNS
 		/// Hypermedia links to collection
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="links")]
-		public string Links { get; set; }
+		public object Links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="near_earth_objects")]
 		public HashMap_string_List_NearEarthObject_ Near_earth_objects { get; set; }
@@ -418,7 +418,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="links")]
-		public string Links { get; set; }
+		public object Links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="page")]
 		public PageMetaData Page { get; set; }
@@ -464,7 +464,7 @@ namespace MyNS
 		public string Authority { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string Content { get; set; }
+		public object Content { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="defaultPort")]
 		public System.Nullable<System.Int32> DefaultPort { get; set; }

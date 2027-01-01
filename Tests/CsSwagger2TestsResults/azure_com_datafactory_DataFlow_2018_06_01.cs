@@ -29,7 +29,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the data flow.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// The description of the data flow.

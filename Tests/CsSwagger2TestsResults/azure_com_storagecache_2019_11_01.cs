@@ -101,7 +101,7 @@ namespace MyNS
 		/// ARM tags as name/value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 		
 		/// <summary>
 		/// Type of the Cache; Microsoft.StorageCache/Cache

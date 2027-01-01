@@ -25812,7 +25812,7 @@ namespace MyNS
 		/// AppsSlashcreate_from_manifest app-manifests/{code}/conversions
 		/// </summary>
 		/// <returns>Response</returns>
-		public async Task<Integration> AppsSlashcreate_from_manifestAsync(string code, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Integration> AppsSlashcreate_from_manifestAsync(string code, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app-manifests/"+ (code==null? "" : System.Uri.EscapeDataString(code))+"/conversions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29092,7 +29092,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="card_id">card_id parameter</param>
 		/// <returns>Response</returns>
-		public async Task<string> ProjectsSlashmove_cardAsync(int card_id, ProjectsSlashmove_cardPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ProjectsSlashmove_cardAsync(int card_id, ProjectsSlashmove_cardPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/columns/cards/"+card_id+"/moves";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29108,7 +29108,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -29266,7 +29266,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="column_id">column_id parameter</param>
 		/// <returns>Response</returns>
-		public async Task<string> ProjectsSlashmove_columnAsync(int column_id, ProjectsSlashmove_columnPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ProjectsSlashmove_columnAsync(int column_id, ProjectsSlashmove_columnPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "projects/columns/"+column_id+"/moves";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -29282,7 +29282,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -30973,7 +30973,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="check_suite_id">check_suite_id parameter</param>
 		/// <returns>Response</returns>
-		public async Task<string> ChecksSlashrerequest_suiteAsync(string owner, string repo, int check_suite_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ChecksSlashrerequest_suiteAsync(string owner, string repo, int check_suite_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "repos/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (repo==null? "" : System.Uri.EscapeDataString(repo))+"/check-suites/"+check_suite_id+"/rerequest";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -30982,7 +30982,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -40607,7 +40607,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="environment")]
-		public string Environment { get; set; }
+		public object Environment { get; set; }
 		
 		/// <summary>
 		/// The name of the hook.
@@ -40631,7 +40631,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="script_repository")]
-		public string Script_repository { get; set; }
+		public object Script_repository { get; set; }
 	}
 	
 	public class Enterprise_adminSlashupdate_pre_receive_hookPatchBody
@@ -40653,7 +40653,7 @@ namespace MyNS
 		/// The pre-receive environment where the script is executed.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="environment")]
-		public string Environment { get; set; }
+		public object Environment { get; set; }
 		
 		/// <summary>
 		/// The name of the hook.
@@ -40671,7 +40671,7 @@ namespace MyNS
 		/// The GitHub repository where the script is kept.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="script_repository")]
-		public string Script_repository { get; set; }
+		public object Script_repository { get; set; }
 	}
 	
 	public class Enterprise_adminSlashcreate_userPostBody
@@ -43275,7 +43275,7 @@ namespace MyNS
 		public string Environment { get; set; } = "production";
 		
 		[System.Runtime.Serialization.DataMember(Name="payload")]
-		public string Payload { get; set; }
+		public object Payload { get; set; }
 		
 		/// <summary>
 		/// Specifies if the given environment is one that end-users directly interact with. Default: `true` when `environment` is `production` and `false` otherwise.  

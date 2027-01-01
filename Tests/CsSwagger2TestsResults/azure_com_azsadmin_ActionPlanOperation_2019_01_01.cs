@@ -65,13 +65,13 @@ namespace MyNS
 		/// The action plan operation outputs in JToken format
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="outputs")]
-		public string Outputs { get; set; }
+		public object Outputs { get; set; }
 		
 		/// <summary>
 		/// The deployment parameters in JToken format
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// The provisioning state

@@ -123,7 +123,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			{"boolean", typeof(bool) },
 			{"string_date", typeof(DateOnly) },
 			{"string_date-time", typeof(DateTimeOffset) },
-//			{"object", typeof(object) },
+			{"object", typeof(object) },
 		};
 
 		static readonly Dictionary<string, string> basicTsTypeDic = new()
@@ -140,7 +140,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			{"boolean", "boolean" },
 			{"string_date", "Date" },
 			{"string_date-time", "Date" },
-//			{"object", "any" },
+			{"object", "any" },
 		};
 
 		static readonly string[] oafTypes = new string[] { "integer", "number", "string", "boolean" };

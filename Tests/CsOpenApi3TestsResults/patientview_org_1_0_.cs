@@ -1170,7 +1170,7 @@ namespace MyNS
 		public System.Nullable<System.Int64> Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="identifiers")]
-		public string[] Identifiers { get; set; }
+		public object[] Identifiers { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="lastLogin")]
 		public System.Nullable<System.DateTimeOffset> LastLogin { get; set; }
@@ -1279,7 +1279,7 @@ namespace MyNS
 		public string SecretWord { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="secretWordChoices")]
-		public string SecretWordChoices { get; set; }
+		public object SecretWordChoices { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="secretWordIndexes")]
 		public string[] SecretWordIndexes { get; set; }

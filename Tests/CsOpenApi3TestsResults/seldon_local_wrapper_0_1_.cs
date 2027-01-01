@@ -745,7 +745,7 @@ namespace MyNS
 		/// <returns>A successful response.</returns>
 		public async Task<SeldonMessage> AggregateAsync(SeldonMessageList body, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "aggregate?body=" + body;
+			var requestUri = "aggregate?body="+body;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -771,7 +771,7 @@ namespace MyNS
 		/// <returns>A successful response.</returns>
 		public async Task<SeldonMessage> TransformInput4Async(SeldonMessage json, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "predict?json=" + json;
+			var requestUri = "predict?json="+json;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -797,7 +797,7 @@ namespace MyNS
 		/// <returns>A successful response.</returns>
 		public async Task<SeldonMessage> Route2Async(SeldonMessage json, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "route?json=" + json;
+			var requestUri = "route?json="+json;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -823,7 +823,7 @@ namespace MyNS
 		/// <returns>A successful response.</returns>
 		public async Task<SeldonMessage> SendFeedback2Async(Feedback json, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "send-feedback?json=" + json;
+			var requestUri = "send-feedback?json="+json;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -849,7 +849,7 @@ namespace MyNS
 		/// <returns>A successful response.</returns>
 		public async Task<SeldonMessage> TransformInput2Async(SeldonMessage json, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "transform-input?json=" + json;
+			var requestUri = "transform-input?json="+json;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -875,7 +875,7 @@ namespace MyNS
 		/// <returns>A successful response.</returns>
 		public async Task<SeldonMessage> TransformOutput2Async(SeldonMessage json, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "transform-output?json=" + json;
+			var requestUri = "transform-output?json="+json;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

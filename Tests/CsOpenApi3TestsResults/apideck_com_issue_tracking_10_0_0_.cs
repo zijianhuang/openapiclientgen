@@ -2521,7 +2521,7 @@ namespace MyNS
 		public string Context { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -2834,7 +2834,7 @@ namespace MyNS
 		/// <returns>List Collections</returns>
 		public async Task<GetCollectionsResponse> CollectionsAllAsync(bool raw, string cursor, int limit, CollectionsSort sort, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "issue-tracking/collections?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&sort=" + sort+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "issue-tracking/collections?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&sort="+sort+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2902,7 +2902,7 @@ namespace MyNS
 		/// <returns>List Tags</returns>
 		public async Task<GetCollectionTagsResponse> CollectionTagsAllAsync(string collection_id, bool raw, string cursor, int limit, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tags&raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tags&raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2941,7 +2941,7 @@ namespace MyNS
 		/// <returns>List Tickets</returns>
 		public async Task<GetTicketsResponse> CollectionTicketsAllAsync(bool raw, string cursor, int limit, string collection_id, TicketsSort sort, IssuesFilter filter, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tickets?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&sort=" + sort+"&filter=" + filter+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tickets?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&sort="+sort+"&filter="+filter+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3108,7 +3108,7 @@ namespace MyNS
 		/// <returns>List Comments</returns>
 		public async Task<GetCommentsResponse> CollectionTicketCommentsAllAsync(bool raw, string cursor, int limit, string collection_id, string ticket_id, CommentsSort sort, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tickets/"+ (ticket_id==null? "" : System.Uri.EscapeDataString(ticket_id))+"/comments?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&sort=" + sort+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/tickets/"+ (ticket_id==null? "" : System.Uri.EscapeDataString(ticket_id))+"/comments?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&sort="+sort+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3282,7 +3282,7 @@ namespace MyNS
 		/// <returns>Users</returns>
 		public async Task<GetCollectionUsersResponse> CollectionUsersAllAsync(string collection_id, bool raw, string cursor, int limit, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/users&raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "issue-tracking/collections/"+ (collection_id==null? "" : System.Uri.EscapeDataString(collection_id))+"/users&raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

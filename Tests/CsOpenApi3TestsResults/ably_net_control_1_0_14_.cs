@@ -294,7 +294,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -606,7 +606,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -842,7 +842,7 @@ namespace MyNS
 		/// A link self-referencing the app that has been created.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The ID of your Ably account.
@@ -1145,7 +1145,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -1440,7 +1440,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -1722,7 +1722,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -2061,7 +2061,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -2363,7 +2363,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -2495,7 +2495,7 @@ namespace MyNS
 		/// Any additional details about the error message.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		/// <summary>
 		/// The URL to documentation about the error code.
@@ -2737,7 +2737,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -3077,7 +3077,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -3276,7 +3276,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -3968,7 +3968,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.
@@ -4221,7 +4221,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		/// <summary>
 		/// The Ably application ID.

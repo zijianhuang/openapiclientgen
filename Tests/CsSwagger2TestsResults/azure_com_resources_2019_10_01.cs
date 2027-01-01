@@ -177,7 +177,7 @@ namespace MyNS
 		/// The template content.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="template")]
-		public string Template { get; set; }
+		public object Template { get; set; }
 	}
 	
 	/// <summary>
@@ -325,7 +325,7 @@ namespace MyNS
 		/// Operation status message.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="statusMessage")]
-		public string StatusMessage { get; set; }
+		public object StatusMessage { get; set; }
 		
 		/// <summary>
 		/// Target resource.
@@ -391,7 +391,7 @@ namespace MyNS
 		/// Name and value pairs that define the deployment parameters for the template. You use this element when you want to provide the parameter values directly in the request rather than link to an existing parameter file. Use either the parametersLink property or the parameters property, but not both. It can be a JObject or a well formed JSON string.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Entity representing the reference to the deployment parameters.
@@ -403,7 +403,7 @@ namespace MyNS
 		/// The template content. You use this element when you want to pass the template syntax directly in the request rather than link to an existing template. It can be a JObject or well-formed JSON string. Use either the templateLink property or the template property, but not both.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="template")]
-		public string Template { get; set; }
+		public object Template { get; set; }
 		
 		/// <summary>
 		/// Entity representing the reference to the template.
@@ -470,13 +470,13 @@ namespace MyNS
 		/// Key/value pairs that represent deployment output.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="outputs")]
-		public string Outputs { get; set; }
+		public object Outputs { get; set; }
 		
 		/// <summary>
 		/// Deployment parameters. Use only one of Parameters or ParametersLink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Entity representing the reference to the deployment parameters.
@@ -500,7 +500,7 @@ namespace MyNS
 		/// The template content. Use only one of Template or TemplateLink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="template")]
-		public string Template { get; set; }
+		public object Template { get; set; }
 		
 		/// <summary>
 		/// Entity representing the reference to the template.
@@ -740,7 +740,7 @@ namespace MyNS
 		/// The resource properties.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 		
 		/// <summary>
 		/// SKU for the resource.
@@ -786,7 +786,7 @@ namespace MyNS
 		/// HTTP message content.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string Content { get; set; }
+		public object Content { get; set; }
 	}
 	
 	/// <summary>
@@ -1138,7 +1138,7 @@ namespace MyNS
 		/// The template content.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="template")]
-		public string Template { get; set; }
+		public object Template { get; set; }
 	}
 	
 	/// <summary>
@@ -1643,13 +1643,13 @@ namespace MyNS
 		/// The predicted snapshot of the resource after the deployment is executed.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="after")]
-		public string After { get; set; }
+		public object After { get; set; }
 		
 		/// <summary>
 		/// The snapshot of the resource before the deployment is executed.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="before")]
-		public string Before { get; set; }
+		public object Before { get; set; }
 		
 		/// <summary>
 		/// Type of change that will be made to the resource when the deployment is executed.
@@ -1708,13 +1708,13 @@ namespace MyNS
 		/// The value of the property after the deployment is executed.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="after")]
-		public string After { get; set; }
+		public object After { get; set; }
 		
 		/// <summary>
 		/// The value of the property before the deployment is executed.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="before")]
-		public string Before { get; set; }
+		public object Before { get; set; }
 		
 		/// <summary>
 		/// Nested property changes.
@@ -2135,7 +2135,7 @@ namespace MyNS
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="requestBody">The template provided to calculate hash.</param>
 		/// <returns>OK - Returns the hash.</returns>
-		public async Task<TemplateHashResult> Deployments_CalculateTemplateHashAsync(string api_version, string requestBody)
+		public async Task<TemplateHashResult> Deployments_CalculateTemplateHashAsync(string api_version, object requestBody)
 		{
 			var requestUri = "providers/Microsoft.Resources/calculateTemplateHash?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

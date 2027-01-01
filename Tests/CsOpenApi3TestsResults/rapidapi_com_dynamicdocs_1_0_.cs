@@ -52,7 +52,7 @@ namespace MyNS
 		/// <param name="doc_file_name">The doc-file-name is a string parameter which determines the name of the file. Note that the extension of the file is not required.</param>
 		/// <param name="requestBody">Post the dynamic data for the template to compile the document PDF.</param>
 		/// <returns>Document Status URL Created</returns>
-		public async Task<string> CompileAsync(int doc_url_expires_in, CompileLatex_compiler latex_compiler, int latex_runs , string main_file_name, string doc_file_name, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CompileAsync(int doc_url_expires_in, CompileLatex_compiler latex_compiler, int latex_runs , string main_file_name, string doc_file_name, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates/{template_token}/compile?doc-url-expires-in="+doc_url_expires_in+"&latex-compiler=" + latex_compiler+"&latex-runs ="+latex_runs +"&main-file-name=" + (main_file_name==null? "" : System.Uri.EscapeDataString(main_file_name))+"&doc-file-name=" + (doc_file_name==null? "" : System.Uri.EscapeDataString(doc_file_name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -68,7 +68,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

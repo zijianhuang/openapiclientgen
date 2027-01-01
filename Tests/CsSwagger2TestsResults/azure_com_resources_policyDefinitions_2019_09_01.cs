@@ -56,13 +56,13 @@ namespace MyNS
 		/// The allowed values for the parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowedValues")]
-		public string[] AllowedValues { get; set; }
+		public object[] AllowedValues { get; set; }
 		
 		/// <summary>
 		/// The default value for the parameter if no value is provided.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// General metadata for the parameter.
@@ -194,7 +194,7 @@ namespace MyNS
 		/// The policy definition metadata.  Metadata is an open ended object and is typically a collection of key value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The policy definition mode. Some examples are All, Indexed, Microsoft.KeyVault.Data.
@@ -212,7 +212,7 @@ namespace MyNS
 		/// The policy rule.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="policyRule")]
-		public string PolicyRule { get; set; }
+		public object PolicyRule { get; set; }
 		
 		/// <summary>
 		/// The type of policy definition. Possible values are NotSpecified, BuiltIn, Custom, and Static.

@@ -164,12 +164,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SuccessfulPackageVersionInfoMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SuccessfulPackageVersionInfoMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PackageVersionErrorMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class PackageVersionErrorMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

@@ -1207,7 +1207,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ContactReferences : System.Collections.Generic.Dictionary<string, System.String>
+	public class ContactReferences : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1975,12 +1975,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EvaluationAnswersOutputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class EvaluationAnswersOutputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EvaluationNotesMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class EvaluationNotesMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1996,7 +1996,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EvaluationScoresMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class EvaluationScoresMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -8770,7 +8770,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EvaluationAnswersInputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class EvaluationAnswersInputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

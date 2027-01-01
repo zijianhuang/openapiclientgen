@@ -149,7 +149,7 @@ namespace MyNS
 		/// Gets or sets the values of the job stream.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public System.Collections.Generic.Dictionary<string, string> Value { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Value { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]

@@ -331,7 +331,7 @@ namespace MyNS
 		public ImagesReturnImage_results[] ImagesReturnImage_results { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public string[] Results { get; set; }
+		public object[] Results { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="total")]
 		public System.Nullable<System.Int32> Total { get; set; }

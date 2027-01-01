@@ -23,16 +23,16 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="dataEntry")]
-		public string DataEntry { get; set; }
+		public object DataEntry { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="feature")]
-		public string Feature { get; set; }
+		public object Feature { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="model_uri")]
 		public string Model_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -40,7 +40,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="facet")]
-		public string Facet1 { get; set; }
+		public object Facet1 { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -48,7 +48,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _childDocuments_ { get; set; }
+		public object _childDocuments_ { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="assay")]
 		public string Assay { get; set; }
@@ -173,7 +173,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="docs")]
-		public string[] Docs { get; set; }
+		public object[] Docs { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="maxScore")]
 		public System.Nullable<System.Double> MaxScore { get; set; }
@@ -192,7 +192,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> QTime { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="params")]
-		public string Params { get; set; }
+		public object Params { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public System.Nullable<System.Int32> Status { get; set; }
@@ -206,7 +206,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="substance")]
-		public string Substance1 { get; set; }
+		public object Substance1 { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -214,10 +214,10 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="composition")]
-		public string Composition { get; set; }
+		public object Composition { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="feature")]
-		public string Feature { get; set; }
+		public object Feature { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -225,7 +225,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="study")]
-		public string Study { get; set; }
+		public object Study { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -233,7 +233,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="facet")]
-		public string Facet { get; set; }
+		public object Facet { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -241,7 +241,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="facet")]
-		public string Facet { get; set; }
+		public object Facet { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="params")]
 		public QueryBodyParams Params { get; set; }

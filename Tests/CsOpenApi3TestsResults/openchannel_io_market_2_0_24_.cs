@@ -173,7 +173,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		/// <summary>
 		/// The date (in millis) that this app was created
@@ -189,7 +189,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The id of the developer that owns this app
@@ -279,7 +279,7 @@ namespace MyNS
 		/// A field containing summary stats about the app and is specially designed to allow apps to be sorted by popularity
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="statistics")]
-		public string Statistics { get; set; }
+		public object Statistics { get; set; }
 		
 		/// <summary>
 		/// The current status of this review
@@ -350,7 +350,7 @@ namespace MyNS
 		/// A custom JSON object that you can create and attach to this record
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The payee that will be paying for any payment processing fees
@@ -564,7 +564,7 @@ namespace MyNS
 		/// A custom defined list of app attributes
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		/// <summary>
 		/// The date (in millis) that this app was created
@@ -580,7 +580,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The id of the developer that owns this app
@@ -969,7 +969,7 @@ namespace MyNS
 		/// A custom JSON object that you can create and attach to this record
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The id of this developer
@@ -1010,7 +1010,7 @@ namespace MyNS
 		/// A custom JSON object that you can create and attach to this record
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The id of this developer account
@@ -1608,7 +1608,7 @@ namespace MyNS
 		/// A custom JSON object that you can create and attach to this record
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The date (in millis) of when this app was owned
@@ -1811,13 +1811,13 @@ namespace MyNS
 		/// A custom object containing fields paired with an array value of restrictions. Restricts the users that may own this app. Example: {'country':['Canada','Mexico']}
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="own")]
-		public string Own { get; set; }
+		public object Own { get; set; }
 		
 		/// <summary>
 		/// A custom object containing fields paired with an array value of restrictions. Restricts the users that may view this app. Example: {'country':['Canada','Mexico']}
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="view")]
-		public string View { get; set; }
+		public object View { get; set; }
 	}
 	
 	/// <summary>
@@ -2193,7 +2193,7 @@ namespace MyNS
 		/// A custom JSON object that you can create and attach to this record
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The date (in millis) of when this transaction occurred
@@ -2334,7 +2334,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The user's email
@@ -2375,7 +2375,7 @@ namespace MyNS
 		/// A custom JSON object that you can create and attach to this record
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// The contact email address

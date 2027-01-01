@@ -2521,7 +2521,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DeleteAnomalyDetectorAsync(string Namespace, string MetricName, Dimension[] Dimensions, string Stat, GET_DeleteAnomalyDetectorSingleMetricAnomalyDetector SingleMetricAnomalyDetector, GET_DeleteAnomalyDetectorMetricMathAnomalyDetector MetricMathAnomalyDetector, GET_DeleteAnomalyDetectorAction Action, GET_DeleteAnomalyDetectorVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DeleteAnomalyDetector?Namespace=" + (Namespace==null? "" : System.Uri.EscapeDataString(Namespace))+"&MetricName=" + (MetricName==null? "" : System.Uri.EscapeDataString(MetricName))+"&"+string.Join("&", Dimensions.Select(z => $"Dimensions={z}"))+"&Stat=" + (Stat==null? "" : System.Uri.EscapeDataString(Stat))+"&SingleMetricAnomalyDetector=" + SingleMetricAnomalyDetector+"&MetricMathAnomalyDetector=" + MetricMathAnomalyDetector+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DeleteAnomalyDetector?Namespace=" + (Namespace==null? "" : System.Uri.EscapeDataString(Namespace))+"&MetricName=" + (MetricName==null? "" : System.Uri.EscapeDataString(MetricName))+"&"+string.Join("&", Dimensions.Select(z => $"Dimensions={z}"))+"&Stat=" + (Stat==null? "" : System.Uri.EscapeDataString(Stat))+"&SingleMetricAnomalyDetector="+SingleMetricAnomalyDetector+"&MetricMathAnomalyDetector="+MetricMathAnomalyDetector+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3013,7 +3013,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_GetMetricDataAsync(MetricDataQuery[] MetricDataQueries, System.DateTimeOffset StartTime, System.DateTimeOffset EndTime, string NextToken, ScanBy ScanBy, int MaxDatapoints, GET_GetMetricDataLabelOptions LabelOptions, GET_GetMetricDataAction Action, GET_GetMetricDataVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=GetMetricData?"+string.Join("&", MetricDataQueries.Select(z => $"MetricDataQueries={z}"))+"&StartTime=" + StartTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&EndTime=" + EndTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&NextToken=" + (NextToken==null? "" : System.Uri.EscapeDataString(NextToken))+"&ScanBy=" + ScanBy+"&MaxDatapoints="+MaxDatapoints+"&LabelOptions=" + LabelOptions+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=GetMetricData?"+string.Join("&", MetricDataQueries.Select(z => $"MetricDataQueries={z}"))+"&StartTime=" + StartTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&EndTime=" + EndTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&NextToken=" + (NextToken==null? "" : System.Uri.EscapeDataString(NextToken))+"&ScanBy=" + ScanBy+"&MaxDatapoints="+MaxDatapoints+"&LabelOptions="+LabelOptions+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3324,7 +3324,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_PutAnomalyDetectorAsync(string Namespace, string MetricName, Dimension[] Dimensions, string Stat, GET_PutAnomalyDetectorConfiguration Configuration, GET_PutAnomalyDetectorSingleMetricAnomalyDetector SingleMetricAnomalyDetector, GET_PutAnomalyDetectorMetricMathAnomalyDetector MetricMathAnomalyDetector, GET_PutAnomalyDetectorAction Action, GET_PutAnomalyDetectorVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=PutAnomalyDetector?Namespace=" + (Namespace==null? "" : System.Uri.EscapeDataString(Namespace))+"&MetricName=" + (MetricName==null? "" : System.Uri.EscapeDataString(MetricName))+"&"+string.Join("&", Dimensions.Select(z => $"Dimensions={z}"))+"&Stat=" + (Stat==null? "" : System.Uri.EscapeDataString(Stat))+"&Configuration=" + Configuration+"&SingleMetricAnomalyDetector=" + SingleMetricAnomalyDetector+"&MetricMathAnomalyDetector=" + MetricMathAnomalyDetector+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=PutAnomalyDetector?Namespace=" + (Namespace==null? "" : System.Uri.EscapeDataString(Namespace))+"&MetricName=" + (MetricName==null? "" : System.Uri.EscapeDataString(MetricName))+"&"+string.Join("&", Dimensions.Select(z => $"Dimensions={z}"))+"&Stat=" + (Stat==null? "" : System.Uri.EscapeDataString(Stat))+"&Configuration="+Configuration+"&SingleMetricAnomalyDetector="+SingleMetricAnomalyDetector+"&MetricMathAnomalyDetector="+MetricMathAnomalyDetector+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

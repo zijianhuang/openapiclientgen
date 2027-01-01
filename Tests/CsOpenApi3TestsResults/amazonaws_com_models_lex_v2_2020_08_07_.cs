@@ -449,7 +449,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BotAliasLocaleSettingsMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class BotAliasLocaleSettingsMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -763,7 +763,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BotVersionLocaleSpecification : System.Collections.Generic.Dictionary<string, System.String>
+	public class BotVersionLocaleSpecification : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1340,7 +1340,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SlotValueOverrideMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SlotValueOverrideMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1622,7 +1622,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PromptAttemptsSpecificationMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class PromptAttemptsSpecificationMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2143,7 +2143,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SubSlotSpecificationMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SubSlotSpecificationMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -6701,7 +6701,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SlotHintsIntentMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SlotHintsIntentMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -6745,7 +6745,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UserTurnSlotOutputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class UserTurnSlotOutputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -8264,7 +8264,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConditionMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ConditionMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -9689,7 +9689,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SlotHintsSlotMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SlotHintsSlotMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

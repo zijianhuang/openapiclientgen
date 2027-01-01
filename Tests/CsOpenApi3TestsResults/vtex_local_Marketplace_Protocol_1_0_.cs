@@ -1444,7 +1444,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1572,7 +1572,7 @@ namespace MyNS
 		/// In other contexts, this field tipically holds an object with payment information. However, since the payment is processed by the marketplace, it will be sent to the seller as `null` in this context.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="paymentData")]
-		public string PaymentData { get; set; }
+		public object PaymentData { get; set; }
 		
 		/// <summary>
 		/// Shipping information.
@@ -2957,7 +2957,7 @@ namespace MyNS
 		/// Object containing promotion data such as coupon tracking information and internal or external UTMs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="marketingData")]
-		public string MarketingData { get; set; }
+		public object MarketingData { get; set; }
 		
 		/// <summary>
 		/// Payment data information.
@@ -3259,7 +3259,7 @@ namespace MyNS
 		/// Subscription information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionData")]
-		public string SubscriptionData { get; set; }
+		public object SubscriptionData { get; set; }
 		
 		/// <summary>
 		/// Information on order totals.
@@ -3581,7 +3581,7 @@ namespace MyNS
 		/// Address information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="address")]
-		public string Address { get; set; }
+		public object Address { get; set; }
 		
 		/// <summary>
 		/// Corresponding dock ID.
@@ -3823,7 +3823,7 @@ namespace MyNS
 		/// Address information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="address")]
-		public string Address { get; set; }
+		public object Address { get; set; }
 		
 		/// <summary>
 		/// Corresponding dock ID.
@@ -3879,7 +3879,7 @@ namespace MyNS
 		/// Available associations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="availableAssociations")]
-		public string AvailableAssociations { get; set; }
+		public object AvailableAssociations { get; set; }
 		
 		/// <summary>
 		/// Available tokens.
@@ -3997,7 +3997,7 @@ namespace MyNS
 		/// Payment system validator.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="validator")]
-		public string Validator { get; set; }
+		public object Validator { get; set; }
 	}
 	
 	public class Fulfillment_simulation_external_marketplaceReturnRatesAndBenefitsData
@@ -4078,7 +4078,7 @@ namespace MyNS
 		/// In other contexts, this field tipically holds an object with payment information. However, since the payment is processed by the marketplace, it will be sent to the seller as `null` in this context.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="paymentData")]
-		public string PaymentData { get; set; }
+		public object PaymentData { get; set; }
 		
 		/// <summary>
 		/// Shipping information.

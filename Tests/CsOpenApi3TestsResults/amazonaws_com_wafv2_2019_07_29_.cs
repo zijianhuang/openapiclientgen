@@ -3038,7 +3038,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CustomResponseBodies : System.Collections.Generic.Dictionary<string, System.String>
+	public class CustomResponseBodies : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3156,7 +3156,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RequestBody : System.Collections.Generic.Dictionary<string, System.String>
+	public class RequestBody : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3957,7 +3957,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PublishedVersions : System.Collections.Generic.Dictionary<string, System.String>
+	public class PublishedVersions : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -5252,7 +5252,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VersionsToPublish : System.Collections.Generic.Dictionary<string, System.String>
+	public class VersionsToPublish : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

@@ -221,7 +221,7 @@ namespace MyNS
 		/// Object containing the type of the items if the field is an array. Typically, arrays will contain strings and will be used for fields such as `email`.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="items")]
-		public string Items { get; set; }
+		public object Items { get; set; }
 		
 		/// <summary>
 		/// Indicates whether property is Personal Identifiable Information.
@@ -282,7 +282,7 @@ namespace MyNS
 		///
 		///		///> Currently, the available default document schemas have no TTL. This means that documents are stored indefinitely, unless a TTL is sent when creating or updating.</param>
 		/// <returns>Created</returns>
-		public async Task<string> CreateClientProfileAsync(int ttl, Profile requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CreateClientProfileAsync(int ttl, Profile requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles?ttl="+ttl;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -298,7 +298,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -316,7 +316,7 @@ namespace MyNS
 		/// CreateOrUpdateProfileSchema api/storage/profile-system/profiles/schema
 		/// </summary>
 		/// <returns>Created</returns>
-		public async Task<string> CreateOrUpdateProfileSchemaAsync(Schema requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CreateOrUpdateProfileSchemaAsync(Schema requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/schema";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -332,7 +332,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -423,7 +423,7 @@ namespace MyNS
 		///
 		///		///> Currently, the available default document schemas have no TTL. This means that documents are stored indefinitely, unless a TTL is sent when creating or updating.</param>
 		/// <returns>OK</returns>
-		public async Task<string> UpdateClientProfileAsync(string profileId, string alternativeKey, int ttl, UpdateClientProfilePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> UpdateClientProfileAsync(string profileId, string alternativeKey, int ttl, UpdateClientProfilePatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey))+"&ttl="+ttl;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -439,7 +439,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -497,7 +497,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>Created</returns>
-		public async Task<string> CreateClientAddressAsync(string profileId, string alternativeKey, Address requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CreateClientAddressAsync(string profileId, string alternativeKey, Address requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/addresses&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -513,7 +513,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -533,7 +533,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>OK</returns>
-		public async Task<string[]> GetUnmaskedClientAddressesAsync(string profileId, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> GetUnmaskedClientAddressesAsync(string profileId, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/addresses/unmask&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -547,7 +547,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -602,7 +602,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>OK</returns>
-		public async Task<string> GetAddressAsync(string profileId, string addressId, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetAddressAsync(string profileId, string addressId, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/addresses/"+ (addressId==null? "" : System.Uri.EscapeDataString(addressId))+"&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -616,7 +616,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -637,7 +637,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>OK</returns>
-		public async Task<string> UpdateClientAddressAsync(string profileId, string addressId, string alternativeKey, UpdateClientAddressPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> UpdateClientAddressAsync(string profileId, string addressId, string alternativeKey, UpdateClientAddressPatchBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/addresses/"+ (addressId==null? "" : System.Uri.EscapeDataString(addressId))+"&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -653,7 +653,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -675,7 +675,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>OK</returns>
-		public async Task<string> GetUnmaskedAddressAsync(string profileId, string addressId, string reason, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetUnmaskedAddressAsync(string profileId, string addressId, string reason, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/addresses/"+ (addressId==null? "" : System.Uri.EscapeDataString(addressId))+"/unmask&reason=" + (reason==null? "" : System.Uri.EscapeDataString(reason))+"&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -689,7 +689,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -714,7 +714,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>OK</returns>
-		public async Task<string> GetAddressByVersionAsync(string profileId, string addressId, string addressVersionId, string reason, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetAddressByVersionAsync(string profileId, string addressId, string addressVersionId, string reason, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/addresses/"+ (addressId==null? "" : System.Uri.EscapeDataString(addressId))+"/versions/"+ (addressVersionId==null? "" : System.Uri.EscapeDataString(addressVersionId))+"&reason=" + (reason==null? "" : System.Uri.EscapeDataString(reason))+"&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -728,7 +728,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -751,7 +751,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>OK</returns>
-		public async Task<string> GetUnmaskedAddressByVersionAsync(string profileId, string addressId, string addressVersionId, string reason, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetUnmaskedAddressByVersionAsync(string profileId, string addressId, string addressVersionId, string reason, string alternativeKey, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/addresses/"+ (addressId==null? "" : System.Uri.EscapeDataString(addressId))+"/versions/"+ (addressVersionId==null? "" : System.Uri.EscapeDataString(addressVersionId))+"/unmask&reason=" + (reason==null? "" : System.Uri.EscapeDataString(reason))+"&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -765,7 +765,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -852,7 +852,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>OK</returns>
-		public async Task<string> UpdatePurchaseInformationAsync(string profileId, string alternativeKey, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> UpdatePurchaseInformationAsync(string profileId, string alternativeKey, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/purchase-info&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -868,7 +868,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -888,7 +888,7 @@ namespace MyNS
 		///
 		///		///> Currently, there are two possible values for this parameter: `email` and `document`.</param>
 		/// <returns>Created</returns>
-		public async Task<string> CreatePurchaseInformationAsync(string profileId, string alternativeKey, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CreatePurchaseInformationAsync(string profileId, string alternativeKey, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/purchase-info&alternativeKey=" + (alternativeKey==null? "" : System.Uri.EscapeDataString(alternativeKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -904,7 +904,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -921,7 +921,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="profileId">ID of the client's profile as returned by the Create profile endpoint's response, in the `id` field. It can also be an `alternativeKey` according to your custom profile schema. In this case, this request should also send the `alternativeKey` parameter.</param>
 		/// <returns>OK</returns>
-		public async Task<string[]> GetUnmaskedPurchaseInformationAsync(string profileId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> GetUnmaskedPurchaseInformationAsync(string profileId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/profiles/"+ (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"/purchase-info/unmask";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -935,7 +935,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1061,7 +1061,7 @@ namespace MyNS
 		/// CreateProspect api/storage/profile-system/prospects
 		/// </summary>
 		/// <returns>Created</returns>
-		public async Task<string> CreateProspectAsync(Prospect requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CreateProspectAsync(Prospect requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/prospects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1077,7 +1077,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1155,7 +1155,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="prospectId">ID of the prospect as returned by the Create prospect endpoint's response, in the `id` field.</param>
 		/// <returns>OK</returns>
-		public async Task<string> UpdateProspectAsync(string prospectId, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> UpdateProspectAsync(string prospectId, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/storage/profile-system/prospects/"+ (prospectId==null? "" : System.Uri.EscapeDataString(prospectId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1171,7 +1171,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

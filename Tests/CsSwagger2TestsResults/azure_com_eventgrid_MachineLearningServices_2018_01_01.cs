@@ -103,13 +103,13 @@ namespace MyNS
 		/// The properties of the deployed service.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceProperties")]
-		public string ServiceProperties { get; set; }
+		public object ServiceProperties { get; set; }
 		
 		/// <summary>
 		/// The tags of the deployed service.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceTags")]
-		public string ServiceTags { get; set; }
+		public object ServiceTags { get; set; }
 	}
 	
 	/// <summary>
@@ -129,13 +129,13 @@ namespace MyNS
 		/// The properties of the model that was registered.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modelProperties")]
-		public string ModelProperties { get; set; }
+		public object ModelProperties { get; set; }
 		
 		/// <summary>
 		/// The tags of the model that was registered.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modelTags")]
-		public string ModelTags { get; set; }
+		public object ModelTags { get; set; }
 		
 		/// <summary>
 		/// The version of the model that was registered.
@@ -173,13 +173,13 @@ namespace MyNS
 		/// The properties of the completed Run.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runProperties")]
-		public string RunProperties { get; set; }
+		public object RunProperties { get; set; }
 		
 		/// <summary>
 		/// The tags of the completed Run.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runTags")]
-		public string RunTags { get; set; }
+		public object RunTags { get; set; }
 		
 		/// <summary>
 		/// The Run Type of the completed Run.

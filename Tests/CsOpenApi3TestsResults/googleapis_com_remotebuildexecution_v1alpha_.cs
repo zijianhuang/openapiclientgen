@@ -201,7 +201,7 @@ namespace MyNS
 		/// Details that are specific to the kind of worker used. For example, on POSIX-like systems this could contain a message with getrusage(2) statistics.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="auxiliaryMetadata")]
-		public string[] AuxiliaryMetadata { get; set; }
+		public object[] AuxiliaryMetadata { get; set; }
 		
 		/// <summary>
 		/// When the worker completed executing the action command.
@@ -725,7 +725,7 @@ namespace MyNS
 		/// A list of messages that carry the error details. There is a common set of message types for APIs to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
@@ -2240,7 +2240,7 @@ namespace MyNS
 		/// Implementation-dependent metadata about the task. Both servers and bots may define messages which can be encoded here; bots are free to provide metadata in multiple formats, and servers are free to choose one or more of the values to process and ignore others. In particular, it is *not* considered an error for the bot to provide the server with a field that it doesn't know about.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string[] Metadata { get; set; }
+		public object[] Metadata { get; set; }
 		
 		/// <summary>
 		/// The CommandTask and CommandResult messages assume the existence of a service that can serve blobs of content, identified by a hash and size known as a "digest." The method by which these blobs may be retrieved is not specified here, but a model implementation is in the Remote Execution API's "ContentAddressibleStorage" interface. In the context of the RWAPI, a Digest will virtually always refer to the contents of a file or a directory. The latter is represented by the byte-encoded Directory message.

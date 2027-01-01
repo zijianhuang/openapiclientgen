@@ -119,7 +119,7 @@ namespace MyNS
 		/// __lbheartbeat__ __lbheartbeat__
 		/// </summary>
 		/// <returns>Returned if server is reachable.</returns>
-		public async Task<string> @__lbheartbeat__Async(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> @__lbheartbeat__Async(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "__lbheartbeat__";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -133,7 +133,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -788,7 +788,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string[] Data { get; set; }
+		public object[] Data { get; set; }
 	}
 	
 	public class Get_recordReturn

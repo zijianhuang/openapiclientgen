@@ -103,7 +103,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Added { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="added_by_status")]
-		public string Added_by_status { get; set; }
+		public object Added_by_status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="background_image")]
 		public string Background_image { get; set; }
@@ -144,7 +144,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Rating_top { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ratings")]
-		public string Ratings { get; set; }
+		public object Ratings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ratings_count")]
 		public System.Nullable<System.Int32> Ratings_count { get; set; }
@@ -334,7 +334,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Added { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="added_by_status")]
-		public string Added_by_status { get; set; }
+		public object Added_by_status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="additions_count")]
 		public System.Nullable<System.Int32> Additions_count { get; set; }
@@ -424,13 +424,13 @@ namespace MyNS
 		public System.Nullable<System.Int32> Rating_top { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ratings")]
-		public string Ratings { get; set; }
+		public object Ratings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ratings_count")]
 		public System.Nullable<System.Int32> Ratings_count { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="reactions")]
-		public string Reactions { get; set; }
+		public object Reactions { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="reddit_count")]
 		public System.Nullable<System.Int32> Reddit_count { get; set; }
@@ -706,7 +706,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public System.Nullable<System.Int32> Id { get; set; }
@@ -1449,7 +1449,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="thumbnails")]
-		public string Thumbnails { get; set; }
+		public object Thumbnails { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="view_count")]
 		public System.Nullable<System.Int32> View_count { get; set; }

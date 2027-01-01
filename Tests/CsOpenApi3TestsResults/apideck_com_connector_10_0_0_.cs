@@ -191,7 +191,7 @@ namespace MyNS
 		/// JSON Schema of the resource in our Unified API
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// Status of the resource. Resources with status live or beta are callable.
@@ -1089,7 +1089,7 @@ namespace MyNS
 		/// The resources that will be requested from downstream.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resources")]
-		public string Resources { get; set; }
+		public object Resources { get; set; }
 	}
 	
 	public class WebhookSupportVirtual_webhooksRequest_rate
@@ -2018,7 +2018,7 @@ namespace MyNS
 		public string Context { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -2225,7 +2225,7 @@ namespace MyNS
 		/// <returns>Apis</returns>
 		public async Task<GetApisResponse> ApisAllAsync(string cursor, int limit, ApisFilter filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "connector/apis?cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter=" + filter;
+			var requestUri = "connector/apis?cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter="+filter;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2348,7 +2348,7 @@ namespace MyNS
 		/// <returns>Connectors</returns>
 		public async Task<GetConnectorsResponse> ConnectorsAllAsync(string cursor, int limit, ConnectorsFilter filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "connector/connectors?cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter=" + filter;
+			var requestUri = "connector/connectors?cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter="+filter;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

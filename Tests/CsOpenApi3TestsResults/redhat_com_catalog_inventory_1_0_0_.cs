@@ -26,7 +26,7 @@ namespace MyNS
 		/// The provider specific parameters needed to compute list of used service inventories
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="service_parameters")]
-		public string Service_parameters { get; set; }
+		public object Service_parameters { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -55,7 +55,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -64,7 +64,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="owner")]
 		public string Owner { get; set; }
@@ -208,7 +208,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -217,7 +217,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="owner")]
 		public string Owner { get; set; }
@@ -275,7 +275,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -284,7 +284,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="owner")]
 		public string Owner { get; set; }
@@ -340,7 +340,7 @@ namespace MyNS
 		/// Optional Query variables
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="variables")]
-		public string Variables { get; set; }
+		public object Variables { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -351,13 +351,13 @@ namespace MyNS
 		/// Results from the GraphQL query
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Errors resulting from the GraphQL query
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="errors")]
-		public string[] Errors { get; set; }
+		public object[] Errors { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -386,7 +386,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -395,7 +395,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="owner")]
 		public string Owner { get; set; }
@@ -453,7 +453,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -462,7 +462,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="owner")]
 		public string Owner { get; set; }
@@ -502,13 +502,13 @@ namespace MyNS
 		/// The provider specific parameters needed to provision this service. This might include namespaces, special keys
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="provider_control_parameters")]
-		public string Provider_control_parameters { get; set; }
+		public object Provider_control_parameters { get; set; }
 		
 		/// <summary>
 		/// JSON object with provisioning parameters
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="service_parameters")]
-		public string Service_parameters { get; set; }
+		public object Service_parameters { get; set; }
 		
 		/// <summary>
 		/// ID of the resource
@@ -527,13 +527,13 @@ namespace MyNS
 		/// The provider specific parameters needed to provision this service. This might include namespaces, special keys
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="provider_control_parameters")]
-		public string Provider_control_parameters { get; set; }
+		public object Provider_control_parameters { get; set; }
 		
 		/// <summary>
 		/// JSON object with provisioning parameters
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="service_parameters")]
-		public string Service_parameters { get; set; }
+		public object Service_parameters { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -710,7 +710,7 @@ namespace MyNS
 		/// Extra information about this object in JSON format
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extra")]
-		public string Extra { get; set; }
+		public object Extra { get; set; }
 		
 		/// <summary>
 		/// ID of the resource
@@ -798,7 +798,7 @@ namespace MyNS
 		public System.Nullable<System.DateTimeOffset> Created_at { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="extra")]
-		public string Extra { get; set; }
+		public object Extra { get; set; }
 		
 		/// <summary>
 		/// ID of the resource
@@ -923,7 +923,7 @@ namespace MyNS
 		public string Description { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="extra")]
-		public string Extra { get; set; }
+		public object Extra { get; set; }
 		
 		/// <summary>
 		/// ID of the resource
@@ -994,7 +994,7 @@ namespace MyNS
 		/// Extra information about this object in JSON format
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extra")]
-		public string Extra { get; set; }
+		public object Extra { get; set; }
 		
 		/// <summary>
 		/// ID of the resource
@@ -1131,7 +1131,7 @@ namespace MyNS
 		public System.Nullable<System.DateTimeOffset> Created_at { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="extra")]
-		public string Extra { get; set; }
+		public object Extra { get; set; }
 		
 		/// <summary>
 		/// ID of the resource
@@ -1236,7 +1236,7 @@ namespace MyNS
 		public System.Nullable<System.DateTimeOffset> Archived_at { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="create_json_schema")]
-		public string Create_json_schema { get; set; }
+		public object Create_json_schema { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="created_at")]
 		public System.Nullable<System.DateTimeOffset> Created_at { get; set; }
@@ -1248,7 +1248,7 @@ namespace MyNS
 		/// Extra information about this object in JSON format
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extra")]
-		public string Extra { get; set; }
+		public object Extra { get; set; }
 		
 		/// <summary>
 		/// ID of the resource
@@ -1352,7 +1352,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="info")]
-		public string Info { get; set; }
+		public object Info { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="last_available_at")]
 		public System.Nullable<System.DateTimeOffset> Last_available_at { get; set; }
@@ -1456,7 +1456,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -1465,7 +1465,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="owner")]
 		public string Owner { get; set; }
@@ -1559,7 +1559,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -1568,7 +1568,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="owner")]
 		public string Owner { get; set; }
@@ -1655,7 +1655,7 @@ namespace MyNS
 		/// GetDocumentation openapi.json
 		/// </summary>
 		/// <returns>The API document for this version of the API</returns>
-		public async Task<string> GetDocumentationAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetDocumentationAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "openapi.json";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1669,7 +1669,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1692,9 +1692,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>ServiceCredentialTypes collection</returns>
-		public async Task<ServiceCredentialTypesCollection> ListServiceCredentialTypesAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceCredentialTypesCollection> ListServiceCredentialTypesAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_credential_types?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_credential_types?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1758,9 +1758,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>ServiceCredentials collection</returns>
-		public async Task<ServiceCredentialsCollection> ListServiceCredentialsAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceCredentialsCollection> ListServiceCredentialsAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_credentials?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_credentials?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1824,9 +1824,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>ServiceInstances collection</returns>
-		public async Task<ServiceInstancesCollection> ListServiceInstancesAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceInstancesCollection> ListServiceInstancesAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_instances?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_instances?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1890,9 +1890,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>ServiceInventories collection</returns>
-		public async Task<ServiceInventoriesCollection> ListServiceInventoriesAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceInventoriesCollection> ListServiceInventoriesAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_inventories?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_inventories?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1989,9 +1989,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>Tags collection</returns>
-		public async Task<TagsCollection> ListServiceInventoryTagsAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TagsCollection> ListServiceInventoryTagsAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_inventories/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/tags?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_inventories/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/tags?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2055,9 +2055,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>ServiceOfferingNodes collection</returns>
-		public async Task<ServiceOfferingNodesCollection> ListServiceOfferingNodesAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceOfferingNodesCollection> ListServiceOfferingNodesAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_offering_nodes?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_offering_nodes?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2121,9 +2121,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>ServiceOfferings collection</returns>
-		public async Task<ServiceOfferingsCollection> ListServiceOfferingsAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceOfferingsCollection> ListServiceOfferingsAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_offerings?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_offerings?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2252,9 +2252,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServiceInstances collection</returns>
-		public async Task<ServiceInstancesCollection> ListServiceOfferingServiceInstancesAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceInstancesCollection> ListServiceOfferingServiceInstancesAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_offerings/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_instances?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_offerings/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_instances?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2290,9 +2290,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServiceOfferingNodes collection</returns>
-		public async Task<ServiceOfferingNodesCollection> ListServiceOfferingServiceOfferingNodesAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceOfferingNodesCollection> ListServiceOfferingServiceOfferingNodesAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_offerings/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_offering_nodes?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_offerings/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_offering_nodes?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2328,9 +2328,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServicePlans collection</returns>
-		public async Task<ServicePlansCollection> ListServiceOfferingServicePlansAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServicePlansCollection> ListServiceOfferingServicePlansAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_offerings/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_plans?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_offerings/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_plans?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2365,9 +2365,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>ServicePlans collection</returns>
-		public async Task<ServicePlansCollection> ListServicePlansAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServicePlansCollection> ListServicePlansAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "service_plans?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "service_plans?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2431,9 +2431,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>Sources collection</returns>
-		public async Task<SourcesCollection> ListSourcesAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SourcesCollection> ListSourcesAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "sources?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "sources?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2540,9 +2540,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServiceInstances collection</returns>
-		public async Task<ServiceInstancesCollection> ListSourceServiceInstancesAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceInstancesCollection> ListSourceServiceInstancesAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_instances?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_instances?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2578,9 +2578,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServiceInventories collection</returns>
-		public async Task<ServiceInventoriesCollection> ListSourceServiceInventoriesAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceInventoriesCollection> ListSourceServiceInventoriesAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_inventories?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_inventories?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2616,9 +2616,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServiceOfferingNodes collection</returns>
-		public async Task<ServiceOfferingNodesCollection> ListSourceServiceOfferingNodesAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceOfferingNodesCollection> ListSourceServiceOfferingNodesAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_offering_nodes?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_offering_nodes?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2654,9 +2654,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServiceOfferings collection</returns>
-		public async Task<ServiceOfferingsCollection> ListSourceServiceOfferingsAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServiceOfferingsCollection> ListSourceServiceOfferingsAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_offerings?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_offerings?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2692,9 +2692,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>ServicePlans collection</returns>
-		public async Task<ServicePlansCollection> ListSourceServicePlansAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ServicePlansCollection> ListSourceServicePlansAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_plans?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/service_plans?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2730,9 +2730,9 @@ namespace MyNS
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <param name="id">ID of the resource</param>
 		/// <returns>Tasks collection</returns>
-		public async Task<TasksCollection> ListSourceTasksAsync(int limit, int offset, string filter, string sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TasksCollection> ListSourceTasksAsync(int limit, int offset, object filter, object sort_by, string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/tasks?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/tasks?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2767,9 +2767,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>Tags collection</returns>
-		public async Task<TagsCollection> ListTagsAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TagsCollection> ListTagsAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "tags?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "tags?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2804,9 +2804,9 @@ namespace MyNS
 		/// <param name="filter">Filter for querying collections.</param>
 		/// <param name="sort_by">The list of attribute and order to sort the result set by.</param>
 		/// <returns>Tasks collection</returns>
-		public async Task<TasksCollection> ListTasksAsync(int limit, int offset, string filter, string sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<TasksCollection> ListTasksAsync(int limit, int offset, object filter, object sort_by, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "tasks?limit="+limit+"&offset="+offset+"&filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&sort_by=" + (sort_by==null? "" : System.Uri.EscapeDataString(sort_by));
+			var requestUri = "tasks?limit="+limit+"&offset="+offset+"&filter="+filter+"&sort_by="+sort_by;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

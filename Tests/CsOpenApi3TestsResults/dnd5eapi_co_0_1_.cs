@@ -218,7 +218,7 @@ namespace MyNS
 		/// Choice of personality traits for this background.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="personality_traits")]
-		public string Personality_traits { get; set; }
+		public object Personality_traits { get; set; }
 		
 		/// <summary>
 		/// Starting equipment for all new characters of this background.
@@ -679,7 +679,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="damage_at_character_level")]
-		public string Damage_at_character_level { get; set; }
+		public object Damage_at_character_level { get; set; }
 		
 		/// <summary>
 		/// `APIReference`
@@ -699,7 +699,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="damage_at_slot_level")]
-		public string Damage_at_slot_level { get; set; }
+		public object Damage_at_slot_level { get; set; }
 		
 		/// <summary>
 		/// `APIReference`

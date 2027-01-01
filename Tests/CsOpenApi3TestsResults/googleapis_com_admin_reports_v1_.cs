@@ -469,7 +469,7 @@ namespace MyNS
 		/// Output only. Nested message value of the parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="msgValue")]
-		public string[] MsgValue { get; set; }
+		public object[] MsgValue { get; set; }
 		
 		/// <summary>
 		/// The name of the parameter. For the User Usage Report parameter names, see the User Usage parameters reference.

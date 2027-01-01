@@ -186,7 +186,7 @@ namespace MyNS
 		/// The policy set definition metadata.  Metadata is an open ended object and is typically a collection of key value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The parameter definitions for parameters used in the policy. The keys are the parameter names.

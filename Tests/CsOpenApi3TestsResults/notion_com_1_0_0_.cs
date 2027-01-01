@@ -762,7 +762,7 @@ namespace MyNS
 		public string Type { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="unsupported")]
-		public string Unsupported { get; set; }
+		public object Unsupported { get; set; }
 	}
 	
 	public class RetrieveBlockChildrenReturnResultsParagraph
@@ -940,7 +940,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="comment")]
-		public string Comment { get; set; }
+		public object Comment { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="has_more")]
 		public System.Nullable<System.Boolean> Has_more { get; set; }
@@ -1213,7 +1213,7 @@ namespace MyNS
 		public string Type { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	public class RetrieveADatabaseReturnPropertiesName
@@ -1226,7 +1226,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="title")]
-		public string Title { get; set; }
+		public object Title { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
@@ -1272,7 +1272,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="date")]
-		public string Date { get; set; }
+		public object Date { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -1288,7 +1288,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="checkbox")]
-		public string Checkbox { get; set; }
+		public object Checkbox { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -1382,7 +1382,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rich_text")]
-		public string Rich_text { get; set; }
+		public object Rich_text { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
@@ -1496,7 +1496,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="rich_text")]
-		public string Rich_text { get; set; }
+		public object Rich_text { get; set; }
 	}
 	
 	public class UpdateADatabasePatchBodyTitle
@@ -1672,7 +1672,7 @@ namespace MyNS
 		public string Type { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	public class UpdateADatabaseReturnPropertiesName
@@ -1685,7 +1685,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="title")]
-		public string Title { get; set; }
+		public object Title { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
@@ -1731,7 +1731,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="date")]
-		public string Date { get; set; }
+		public object Date { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -1747,7 +1747,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="checkbox")]
-		public string Checkbox { get; set; }
+		public object Checkbox { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -1841,7 +1841,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rich_text")]
-		public string Rich_text { get; set; }
+		public object Rich_text { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }
@@ -1893,7 +1893,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rich_text")]
-		public string Rich_text { get; set; }
+		public object Rich_text { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public string Type { get; set; }

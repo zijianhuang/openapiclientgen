@@ -89,7 +89,7 @@ namespace MyNS
 		/// For service use only. Diagnostic data occasionally included by the Azure Storage service. This property should be ignored by event consumers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storageDiagnostics")]
-		public string StorageDiagnostics { get; set; }
+		public object StorageDiagnostics { get; set; }
 		
 		/// <summary>
 		/// The path to the blob.
@@ -151,7 +151,7 @@ namespace MyNS
 		/// For service use only. Diagnostic data occasionally included by the Azure Storage service. This property should be ignored by event consumers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storageDiagnostics")]
-		public string StorageDiagnostics { get; set; }
+		public object StorageDiagnostics { get; set; }
 		
 		/// <summary>
 		/// The path to the blob.
@@ -213,7 +213,7 @@ namespace MyNS
 		/// For service use only. Diagnostic data occasionally included by the Azure Storage service. This property should be ignored by event consumers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storageDiagnostics")]
-		public string StorageDiagnostics { get; set; }
+		public object StorageDiagnostics { get; set; }
 	}
 	
 	/// <summary>
@@ -263,7 +263,7 @@ namespace MyNS
 		/// For service use only. Diagnostic data occasionally included by the Azure Storage service. This property should be ignored by event consumers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storageDiagnostics")]
-		public string StorageDiagnostics { get; set; }
+		public object StorageDiagnostics { get; set; }
 		
 		/// <summary>
 		/// The path to the directory.
@@ -319,7 +319,7 @@ namespace MyNS
 		/// For service use only. Diagnostic data occasionally included by the Azure Storage service. This property should be ignored by event consumers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storageDiagnostics")]
-		public string StorageDiagnostics { get; set; }
+		public object StorageDiagnostics { get; set; }
 		
 		/// <summary>
 		/// The path to the deleted directory.
@@ -381,7 +381,7 @@ namespace MyNS
 		/// For service use only. Diagnostic data occasionally included by the Azure Storage service. This property should be ignored by event consumers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storageDiagnostics")]
-		public string StorageDiagnostics { get; set; }
+		public object StorageDiagnostics { get; set; }
 	}
 }
 

@@ -2065,7 +2065,7 @@ namespace MyNS
 		/// <returns>EventLogs</returns>
 		public async Task<GetWebhookEventLogsResponse> EventLogsAllAsync(string cursor, int limit, WebhookEventLogsFilter filter, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "webhook/logs?cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter=" + filter;
+			var requestUri = "webhook/logs?cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter="+filter;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

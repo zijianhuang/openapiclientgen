@@ -4202,7 +4202,7 @@ namespace MyNS
 		/// SeasonCurrent {format}/CurrentSeason
 		/// </summary>
 		/// <param name="format">Desired response format. Valid entries are <code>XML</code> or <code>JSON</code>.</param>
-		public async Task<string> SeasonCurrentAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<int> SeasonCurrentAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+format+"/CurrentSeason";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4216,7 +4216,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<int>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4230,7 +4230,7 @@ namespace MyNS
 		/// WeekCurrent {format}/CurrentWeek
 		/// </summary>
 		/// <param name="format">Desired response format. Valid entries are <code>XML</code> or <code>JSON</code>.</param>
-		public async Task<string> WeekCurrentAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<int> WeekCurrentAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+format+"/CurrentWeek";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4244,7 +4244,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<int>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4378,7 +4378,7 @@ namespace MyNS
 		/// SeasonLastCompleted {format}/LastCompletedSeason
 		/// </summary>
 		/// <param name="format">Desired response format. Valid entries are <code>XML</code> or <code>JSON</code>.</param>
-		public async Task<string> SeasonLastCompletedAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<int> SeasonLastCompletedAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+format+"/LastCompletedSeason";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4392,7 +4392,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<int>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4406,7 +4406,7 @@ namespace MyNS
 		/// WeekLastCompleted {format}/LastCompletedWeek
 		/// </summary>
 		/// <param name="format">Desired response format. Valid entries are <code>XML</code> or <code>JSON</code>.</param>
-		public async Task<string> WeekLastCompletedAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<int> WeekLastCompletedAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+format+"/LastCompletedWeek";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4420,7 +4420,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<int>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5234,7 +5234,7 @@ namespace MyNS
 		/// SeasonUpcoming {format}/UpcomingSeason
 		/// </summary>
 		/// <param name="format">Desired response format. Valid entries are <code>XML</code> or <code>JSON</code>.</param>
-		public async Task<string> SeasonUpcomingAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<int> SeasonUpcomingAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+format+"/UpcomingSeason";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5248,7 +5248,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<int>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5262,7 +5262,7 @@ namespace MyNS
 		/// WeekUpcoming {format}/UpcomingWeek
 		/// </summary>
 		/// <param name="format">Desired response format. Valid entries are <code>XML</code> or <code>JSON</code>.</param>
-		public async Task<string> WeekUpcomingAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<int> WeekUpcomingAsync(TeamsAllFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+format+"/UpcomingWeek";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5276,7 +5276,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<int>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

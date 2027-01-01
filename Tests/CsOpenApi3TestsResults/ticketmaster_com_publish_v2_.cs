@@ -455,7 +455,7 @@ namespace MyNS
 		/// Data to change. MUST be a valid json object.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -712,7 +712,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Id of the entity to add this extionsion to. If the relatedEntityId is Null, a relatedEntitySource MUST be provided
@@ -1687,7 +1687,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Id of the entity to add this extionsion to. If the relatedEntityId is Null, a relatedEntitySource MUST be provided

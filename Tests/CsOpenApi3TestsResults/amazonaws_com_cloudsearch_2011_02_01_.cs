@@ -1501,7 +1501,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DefineIndexFieldAsync(string DomainName, GET_DefineIndexFieldIndexField IndexField, GET_DefineIndexFieldAction Action, GET_DefineIndexFieldVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DefineIndexField?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&IndexField=" + IndexField+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DefineIndexField?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&IndexField="+IndexField+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1529,7 +1529,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DefineRankExpressionAsync(string DomainName, GET_DefineRankExpressionRankExpression RankExpression, GET_DefineRankExpressionAction Action, GET_DefineRankExpressionVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DefineRankExpression?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&RankExpression=" + RankExpression+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DefineRankExpression?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&RankExpression="+RankExpression+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

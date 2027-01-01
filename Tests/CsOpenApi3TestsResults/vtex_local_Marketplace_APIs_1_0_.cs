@@ -659,7 +659,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public string MainImage { get; set; }
+		public object MainImage { get; set; }
 		
 		/// <summary>
 		/// Summarized name of the SKU
@@ -985,7 +985,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="sellerCommissionConfiguration")]
-		public string SellerCommissionConfiguration { get; set; }
+		public object SellerCommissionConfiguration { get; set; }
 		
 		/// <summary>
 		/// Type of seller, including: 

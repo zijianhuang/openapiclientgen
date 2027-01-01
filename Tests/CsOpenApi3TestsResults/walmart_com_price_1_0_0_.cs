@@ -106,10 +106,10 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="additionalAttributes")]
-		public string AdditionalAttributes { get; set; }
+		public object AdditionalAttributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="errors")]
-		public string Errors { get; set; }
+		public object Errors { get; set; }
 		
 		/// <summary>
 		/// A unique ID, returned from the Bulk Upload API, used for tracking the feed file
@@ -422,7 +422,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="definitions")]
-		public string Definitions { get; set; }
+		public object Definitions { get; set; }
 		
 		/// <summary>
 		/// This is applicable only for promotions
@@ -1265,7 +1265,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="definitions")]
-		public string Definitions { get; set; }
+		public object Definitions { get; set; }
 		
 		/// <summary>
 		/// This is applicable only for promotions

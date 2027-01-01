@@ -80,9 +80,9 @@ namespace MyNS
 		/// <summary>
 		/// CIDR for the OpenShift Vnet.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(10.0.0.0/8)]
+		[System.ComponentModel.DefaultValue("10.0.0.0/8")]
 		[System.Runtime.Serialization.DataMember(Name="vnetCidr")]
-		public string VnetCidr { get; set; } = 10.0.0.0/8;
+		public string VnetCidr { get; set; } = "10.0.0.0/8";
 	}
 	
 	/// <summary>
@@ -305,9 +305,9 @@ namespace MyNS
 		/// <summary>
 		/// Subnet CIDR for the peering.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(10.0.0.0/24)]
+		[System.ComponentModel.DefaultValue("10.0.0.0/24")]
 		[System.Runtime.Serialization.DataMember(Name="subnetCidr")]
-		public string SubnetCidr { get; set; } = 10.0.0.0/24;
+		public string SubnetCidr { get; set; } = "10.0.0.0/24";
 		
 		/// <summary>
 		/// Size of OpenShift VMs.

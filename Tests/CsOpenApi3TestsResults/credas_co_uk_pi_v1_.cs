@@ -643,7 +643,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }

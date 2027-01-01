@@ -119,7 +119,7 @@ namespace MyNS
 		/// GeoJSON encoded location of target or source of green energy.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="location")]
-		public string Location { get; set; }
+		public object Location { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1150,13 +1150,13 @@ namespace MyNS
 		/// Green Energy Mix after dispatch of given city
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postmix")]
-		public string Postmix { get; set; }
+		public object Postmix { get; set; }
 		
 		/// <summary>
 		/// Green Energy Mix prior to dispatch of given city
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="premix")]
-		public string Premix { get; set; }
+		public object Premix { get; set; }
 		
 		/// <summary>
 		/// Evaluated timeframe for this request

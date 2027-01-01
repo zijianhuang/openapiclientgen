@@ -159,7 +159,7 @@ namespace MyNS
 		/// Attach your own consumer specific metadata
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The name of the connection
@@ -198,7 +198,7 @@ namespace MyNS
 		/// Connection settings. Values will persist to `form_fields` with corresponding id
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 		
 		/// <summary>
 		/// List of settings that are required to be configured on integration before authorization can occur
@@ -638,7 +638,7 @@ namespace MyNS
 		/// Attach your own consumer specific metadata
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
@@ -650,7 +650,7 @@ namespace MyNS
 		/// Connection settings. Values will persist to `form_fields` with corresponding id
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="state")]
 		public System.Nullable<ConsumerConnectionState> State { get; set; }
@@ -728,13 +728,13 @@ namespace MyNS
 		/// Attach your own consumer specific metadata
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Connection settings. Values will persist to `form_fields` with corresponding id
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 	}
 	
 	public class ConnectionImportDataCredentials
@@ -1946,7 +1946,7 @@ namespace MyNS
 		/// Example response from the downstream API
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="example_response")]
-		public string Example_response { get; set; }
+		public object Example_response { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="resource")]
 		public LinkedConnectorResource Resource { get; set; }
@@ -2351,7 +2351,7 @@ namespace MyNS
 		/// Custom consumer settings that are passed as part of the session.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_consumer_settings")]
-		public string Custom_consumer_settings { get; set; }
+		public object Custom_consumer_settings { get; set; }
 		
 		/// <summary>
 		/// The URL to redirect the user to after the session has been configured.
@@ -3143,7 +3143,7 @@ namespace MyNS
 		/// <param name="service_id">Service ID of the resource to return</param>
 		/// <param name="unified_api">Unified API</param>
 		/// <returns>Connection</returns>
-		public async Task<GetConnectionResponse> ConnectionsTokenAsync(string service_id, string unified_api, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetConnectionResponse> ConnectionsTokenAsync(string service_id, string unified_api, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "vault/connections/"+ (unified_api==null? "" : System.Uri.EscapeDataString(unified_api))+"/"+ (service_id==null? "" : System.Uri.EscapeDataString(service_id))+"/token";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3660,7 +3660,7 @@ namespace MyNS
 		/// <returns>Logs</returns>
 		public async Task<GetLogsResponse> LogsAllAsync(LogsFilter filter, string cursor, int limit, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "vault/logs?filter=" + filter+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit;
+			var requestUri = "vault/logs?filter="+filter+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

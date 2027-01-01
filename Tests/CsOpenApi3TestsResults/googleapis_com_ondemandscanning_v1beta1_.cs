@@ -720,7 +720,7 @@ namespace MyNS
 		/// Collection of all external inputs that influenced the build on top of recipe.definedInMaterial and recipe.entryPoint. For example, if the recipe type were "make", then this might be the flags passed to make aside from the target, which is captured in recipe.entryPoint. Since the arguments field can greatly vary in structure, depending on the builder and recipe type, this is of form "Any".
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="arguments")]
-		public string[] Arguments { get; set; }
+		public object[] Arguments { get; set; }
 		
 		/// <summary>
 		/// Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64.
@@ -738,7 +738,7 @@ namespace MyNS
 		/// Any other builder-controlled inputs necessary for correctly evaluating the recipe. Usually only needed for reproducing the build but not evaluated as part of policy. Since the environment field can greatly vary in structure, depending on the builder and recipe type, this is of form "Any".
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="environment")]
-		public string[] Environment { get; set; }
+		public object[] Environment { get; set; }
 		
 		/// <summary>
 		/// URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials.
@@ -1841,7 +1841,7 @@ namespace MyNS
 		/// A list of messages that carry the error details. There is a common set of message types for APIs to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.

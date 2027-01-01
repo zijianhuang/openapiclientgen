@@ -47,13 +47,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="accessKeyId")]
-		public string AccessKeyId { get; set; }
+		public object AccessKeyId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Amazon MWS server, (i.e. mws.amazonservices.com)
@@ -61,7 +61,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// The Amazon Marketplace ID you want to retrieve data from. To retrieve data from multiple Marketplace IDs, separate them with a comma (,). (i.e. A2EUQ1WTGCTBG2)
@@ -69,7 +69,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="marketplaceID")]
-		public string MarketplaceID { get; set; }
+		public object MarketplaceID { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -89,25 +89,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="sellerID")]
-		public string SellerID { get; set; }
+		public object SellerID { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class AmazonMWSLinkedServiceTypePropertiesMwsAuthToken
@@ -163,13 +163,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -181,7 +181,7 @@ namespace MyNS
 		/// The TCP port number that the Amazon Redshift server uses to listen for client connections. The default value is 5439. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The name of the Amazon Redshift server. Type: string (or Expression with resultType string).
@@ -189,13 +189,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// The username of the Amazon Redshift source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class AmazonRedshiftLinkedServiceTypePropertiesPassword
@@ -237,13 +237,13 @@ namespace MyNS
 		/// The access key identifier of the Amazon S3 Identity and Access Management (IAM) user. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="accessKeyId")]
-		public string AccessKeyId { get; set; }
+		public object AccessKeyId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -255,7 +255,7 @@ namespace MyNS
 		/// This value specifies the endpoint to access with the S3 Connector. This is an optional property; change it only if you want to try a different service endpoint or want to switch between https and http. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceUrl")]
-		public string ServiceUrl { get; set; }
+		public object ServiceUrl { get; set; }
 	}
 	
 	public class AmazonS3LinkedServiceTypePropertiesSecretAccessKey
@@ -305,7 +305,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="accountName")]
-		public string AccountName { get; set; }
+		public object AccountName { get; set; }
 		
 		/// <summary>
 		/// The Azure Batch URI. Type: string (or Expression with resultType string).
@@ -313,13 +313,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="batchUri")]
-		public string BatchUri { get; set; }
+		public object BatchUri { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -335,7 +335,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="poolName")]
-		public string PoolName { get; set; }
+		public object PoolName { get; set; }
 	}
 	
 	public class AzureBatchLinkedServiceTypePropertiesAccessKey
@@ -377,19 +377,19 @@ namespace MyNS
 		/// Account key for the Azure Data Lake Storage Gen2 service. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="accountKey")]
-		public string AccountKey { get; set; }
+		public object AccountKey { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The ID of the application used to authenticate against the Azure Data Lake Storage Gen2 account. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -401,7 +401,7 @@ namespace MyNS
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 		
 		/// <summary>
 		/// Endpoint for the Azure Data Lake Storage Gen2 service. Type: string (or Expression with resultType string).
@@ -409,7 +409,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	public class AzureBlobFSLinkedServiceTypePropertiesServicePrincipalKey
@@ -457,7 +457,7 @@ namespace MyNS
 		/// The connection string. It is mutually exclusive with sasUri, serviceEndpoint property. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
@@ -475,7 +475,7 @@ namespace MyNS
 		/// SAS URI of the Azure Blob Storage resource. It is mutually exclusive with connectionString, serviceEndpoint property. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sasUri")]
-		public string SasUri { get; set; }
+		public object SasUri { get; set; }
 		
 		/// <summary>
 		/// Blob service endpoint of the Azure Blob Storage resource. It is mutually exclusive with connectionString, sasUri property.
@@ -487,7 +487,7 @@ namespace MyNS
 		/// The ID of the service principal used to authenticate against Azure SQL Data Warehouse. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -499,7 +499,7 @@ namespace MyNS
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureBlobStorageLinkedServiceTypePropertiesAccountKey
@@ -511,13 +511,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -537,13 +537,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -595,7 +595,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 		
 		/// <summary>
 		/// The endpoint of Azure Data Explorer (the engine's endpoint). URL will be in the format https://<clusterName>.<regionName>.kusto.windows.net. Type: string (or Expression with resultType string)
@@ -603,7 +603,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// The ID of the service principal used to authenticate against Azure Data Explorer. Type: string (or Expression with resultType string).
@@ -611,7 +611,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -627,7 +627,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureDataExplorerLinkedServiceTypePropertiesServicePrincipalKey
@@ -671,31 +671,31 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="accountName")]
-		public string AccountName { get; set; }
+		public object AccountName { get; set; }
 		
 		/// <summary>
 		/// Azure Data Lake Analytics URI Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dataLakeAnalyticsUri")]
-		public string DataLakeAnalyticsUri { get; set; }
+		public object DataLakeAnalyticsUri { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Data Lake Analytics account resource group name (if different from Data Factory account). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resourceGroupName")]
-		public string ResourceGroupName { get; set; }
+		public object ResourceGroupName { get; set; }
 		
 		/// <summary>
 		/// The ID of the application used to authenticate against the Azure Data Lake Analytics account. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -707,7 +707,7 @@ namespace MyNS
 		/// Data Lake Analytics account subscription ID (if different from Data Factory account). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionId")]
-		public string SubscriptionId { get; set; }
+		public object SubscriptionId { get; set; }
 		
 		/// <summary>
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
@@ -715,7 +715,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureDataLakeAnalyticsLinkedServiceTypePropertiesServicePrincipalKey
@@ -757,7 +757,7 @@ namespace MyNS
 		/// Data Lake Store account name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="accountName")]
-		public string AccountName { get; set; }
+		public object AccountName { get; set; }
 		
 		/// <summary>
 		/// Data Lake Store service URI. Type: string (or Expression with resultType string).
@@ -765,25 +765,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="dataLakeStoreUri")]
-		public string DataLakeStoreUri { get; set; }
+		public object DataLakeStoreUri { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Data Lake Store account resource group name (if different from Data Factory account). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resourceGroupName")]
-		public string ResourceGroupName { get; set; }
+		public object ResourceGroupName { get; set; }
 		
 		/// <summary>
 		/// The ID of the application used to authenticate against the Azure Data Lake Store account. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -795,13 +795,13 @@ namespace MyNS
 		/// Data Lake Store account subscription ID (if different from Data Factory account). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionId")]
-		public string SubscriptionId { get; set; }
+		public object SubscriptionId { get; set; }
 		
 		/// <summary>
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureDataLakeStoreLinkedServiceTypePropertiesServicePrincipalKey
@@ -853,79 +853,79 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="domain")]
-		public string Domain { get; set; }
+		public object Domain { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The id of an existing interactive cluster that will be used for all runs of this activity. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="existingClusterId")]
-		public string ExistingClusterId { get; set; }
+		public object ExistingClusterId { get; set; }
 		
 		/// <summary>
 		/// The id of an existing instance pool that will be used for all runs of this activity. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="instancePoolId")]
-		public string InstancePoolId { get; set; }
+		public object InstancePoolId { get; set; }
 		
 		/// <summary>
 		/// Additional tags for cluster resources. This property is ignored in instance pool configurations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterCustomTags")]
-		public System.Collections.Generic.Dictionary<string, string> NewClusterCustomTags { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> NewClusterCustomTags { get; set; }
 		
 		/// <summary>
 		/// The driver node type for the new job cluster. This property is ignored in instance pool configurations. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterDriverNodeType")]
-		public string NewClusterDriverNodeType { get; set; }
+		public object NewClusterDriverNodeType { get; set; }
 		
 		/// <summary>
 		/// Enable the elastic disk on the new cluster. This property is now ignored, and takes the default elastic disk behavior in Databricks (elastic disks are always enabled). Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterEnableElasticDisk")]
-		public string NewClusterEnableElasticDisk { get; set; }
+		public object NewClusterEnableElasticDisk { get; set; }
 		
 		/// <summary>
 		/// User-defined initialization scripts for the new cluster. Type: array of strings (or Expression with resultType array of strings).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterInitScripts")]
-		public string NewClusterInitScripts { get; set; }
+		public object NewClusterInitScripts { get; set; }
 		
 		/// <summary>
 		/// The node type of the new job cluster. This property is required if newClusterVersion is specified and instancePoolId is not specified. If instancePoolId is specified, this property is ignored. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterNodeType")]
-		public string NewClusterNodeType { get; set; }
+		public object NewClusterNodeType { get; set; }
 		
 		/// <summary>
 		/// If not using an existing interactive cluster, this specifies the number of worker nodes to use for the new job cluster or instance pool. For new job clusters, this a string-formatted Int32, like '1' means numOfWorker is 1 or '1:10' means auto-scale from 1 (min) to 10 (max). For instance pools, this is a string-formatted Int32, and can only specify a fixed number of worker nodes, such as '2'. Required if newClusterVersion is specified. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterNumOfWorker")]
-		public string NewClusterNumOfWorker { get; set; }
+		public object NewClusterNumOfWorker { get; set; }
 		
 		/// <summary>
 		/// A set of optional, user-specified Spark configuration key-value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterSparkConf")]
-		public System.Collections.Generic.Dictionary<string, string> NewClusterSparkConf { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> NewClusterSparkConf { get; set; }
 		
 		/// <summary>
 		/// A set of optional, user-specified Spark environment variables key-value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterSparkEnvVars")]
-		public System.Collections.Generic.Dictionary<string, string> NewClusterSparkEnvVars { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> NewClusterSparkEnvVars { get; set; }
 		
 		/// <summary>
 		/// If not using an existing interactive cluster, this specifies the Spark version of a new job cluster or instance pool nodes created for each run of this activity. Required if instancePoolId is specified. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="newClusterVersion")]
-		public string NewClusterVersion { get; set; }
+		public object NewClusterVersion { get; set; }
 	}
 	
 	public class AzureDatabricksLinkedServiceTypePropertiesAccessToken
@@ -967,7 +967,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Host name of the server. Type: string (or Expression with resultType string).
@@ -975,7 +975,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -987,7 +987,7 @@ namespace MyNS
 		/// User ID to logon the server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userId")]
-		public string UserId { get; set; }
+		public object UserId { get; set; }
 	}
 	
 	public class AzureFileStorageLinkedServiceTypePropertiesPassword
@@ -1029,7 +1029,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Azure Function App. URL will be in the format https://<accountName>.azurewebsites.net.
@@ -1037,7 +1037,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="functionAppUrl")]
-		public string FunctionAppUrl { get; set; }
+		public object FunctionAppUrl { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -1087,7 +1087,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="baseUrl")]
-		public string BaseUrl { get; set; }
+		public object BaseUrl { get; set; }
 	}
 	
 	/// <summary>
@@ -1125,7 +1125,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The Batch Execution REST URL for an Azure ML Studio Web Service endpoint. Type: string (or Expression with resultType string).
@@ -1133,13 +1133,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="mlEndpoint")]
-		public string MlEndpoint { get; set; }
+		public object MlEndpoint { get; set; }
 		
 		/// <summary>
 		/// The ID of the service principal used to authenticate against the ARM-based updateResourceEndpoint of an Azure ML Studio web service. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -1151,13 +1151,13 @@ namespace MyNS
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 		
 		/// <summary>
 		/// The Update Resource REST URL for an Azure ML Studio Web Service endpoint. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="updateResourceEndpoint")]
-		public string UpdateResourceEndpoint { get; set; }
+		public object UpdateResourceEndpoint { get; set; }
 	}
 	
 	public class AzureMLLinkedServiceTypePropertiesApiKey
@@ -1211,7 +1211,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure ML Service workspace name. Type: string (or Expression with resultType string).
@@ -1219,7 +1219,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="mlWorkspaceName")]
-		public string MlWorkspaceName { get; set; }
+		public object MlWorkspaceName { get; set; }
 		
 		/// <summary>
 		/// Azure ML Service workspace resource group name. Type: string (or Expression with resultType string).
@@ -1227,13 +1227,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="resourceGroupName")]
-		public string ResourceGroupName { get; set; }
+		public object ResourceGroupName { get; set; }
 		
 		/// <summary>
 		/// The ID of the service principal used to authenticate against the endpoint of a published Azure ML Service pipeline. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -1247,13 +1247,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="subscriptionId")]
-		public string SubscriptionId { get; set; }
+		public object SubscriptionId { get; set; }
 		
 		/// <summary>
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureMLServiceLinkedServiceTypePropertiesServicePrincipalKey
@@ -1295,13 +1295,13 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -1319,13 +1319,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1365,13 +1365,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -1389,13 +1389,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1433,13 +1433,13 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -1457,13 +1457,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1501,7 +1501,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -1515,7 +1515,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	public class AzureSearchLinkedServiceTypePropertiesKey
@@ -1559,13 +1559,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -1577,7 +1577,7 @@ namespace MyNS
 		/// The ID of the service principal used to authenticate against Azure SQL Data Warehouse. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -1589,7 +1589,7 @@ namespace MyNS
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureSqlDWLinkedServiceTypePropertiesPassword
@@ -1601,13 +1601,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1659,13 +1659,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -1677,7 +1677,7 @@ namespace MyNS
 		/// The ID of the service principal used to authenticate against Azure SQL Database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -1689,7 +1689,7 @@ namespace MyNS
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureSqlDatabaseLinkedServiceTypePropertiesPassword
@@ -1701,13 +1701,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1759,13 +1759,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -1777,7 +1777,7 @@ namespace MyNS
 		/// The ID of the service principal used to authenticate against Azure SQL Managed Instance. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -1789,7 +1789,7 @@ namespace MyNS
 		/// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 	}
 	
 	public class AzureSqlMILinkedServiceTypePropertiesPassword
@@ -1801,13 +1801,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1863,7 +1863,7 @@ namespace MyNS
 		/// The connection string. It is mutually exclusive with sasUri property. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
@@ -1881,7 +1881,7 @@ namespace MyNS
 		/// SAS URI of the Azure Storage resource. It is mutually exclusive with connectionString property. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sasUri")]
-		public string SasUri { get; set; }
+		public object SasUri { get; set; }
 	}
 	
 	public class AzureStorageLinkedServiceTypePropertiesAccountKey
@@ -1893,13 +1893,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1919,13 +1919,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1979,13 +1979,13 @@ namespace MyNS
 		/// AuthenticationType to be used for connection. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authenticationType")]
-		public string AuthenticationType { get; set; }
+		public object AuthenticationType { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Host name for connection. Type: string (or Expression with resultType string).
@@ -1993,7 +1993,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2005,13 +2005,13 @@ namespace MyNS
 		/// The port for the connection. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// Username for authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class CassandraLinkedServiceTypePropertiesPassword
@@ -2069,19 +2069,19 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The host name of the on-premises Common Data Service for Apps server. The property is required for on-prem and not allowed for online. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hostName")]
-		public string HostName { get; set; }
+		public object HostName { get; set; }
 		
 		/// <summary>
 		/// The organization name of the Common Data Service for Apps instance. The property is required for on-prem and required for online when there are more than one Common Data Service for Apps instances associated with the user. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="organizationName")]
-		public string OrganizationName { get; set; }
+		public object OrganizationName { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2093,7 +2093,7 @@ namespace MyNS
 		/// The port of on-premises Common Data Service for Apps server. The property is required for on-prem and not allowed for online. Default is 443. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2111,19 +2111,19 @@ namespace MyNS
 		/// The client ID of the application in Azure Active Directory used for Server-To-Server authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The URL to the Microsoft Common Data Service for Apps server. The property is required for on-line and not allowed for on-prem. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceUri")]
-		public string ServiceUri { get; set; }
+		public object ServiceUri { get; set; }
 		
 		/// <summary>
 		/// User name to access the Common Data Service for Apps instance. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -2215,13 +2215,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2233,19 +2233,19 @@ namespace MyNS
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 		
 		/// <summary>
 		/// The user name that you use to access Concur Service.
@@ -2253,7 +2253,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class ConcurLinkedServiceTypePropertiesPassword
@@ -2295,7 +2295,7 @@ namespace MyNS
 		/// The endpoint of the Azure CosmosDB account. Type: string (or Expression with resultType string)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="accountEndpoint")]
-		public string AccountEndpoint { get; set; }
+		public object AccountEndpoint { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2307,19 +2307,19 @@ namespace MyNS
 		/// The connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The name of the database. Type: string (or Expression with resultType string)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 	}
 	
 	public class CosmosDbLinkedServiceTypePropertiesAccountKey
@@ -2363,7 +2363,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The name of the CosmosDB (MongoDB API) database that you want to access. Type: string (or Expression with resultType string).
@@ -2371,7 +2371,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 	}
 	
 	/// <summary>
@@ -2401,7 +2401,7 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -2413,7 +2413,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 	}
 	
 	public class CouchbaseLinkedServiceTypePropertiesCredString
@@ -2425,13 +2425,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -2455,7 +2455,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="typeProperties")]
-		public string TypeProperties { get; set; }
+		public object TypeProperties { get; set; }
 	}
 	
 	/// <summary>
@@ -2491,7 +2491,7 @@ namespace MyNS
 		/// Certificate Common Name when TLS is enabled. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="certificateCommonName")]
-		public string CertificateCommonName { get; set; }
+		public object CertificateCommonName { get; set; }
 		
 		/// <summary>
 		/// Database name for connection. Type: string (or Expression with resultType string).
@@ -2499,19 +2499,19 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Under where packages are created when querying database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="packageCollection")]
-		public string PackageCollection { get; set; }
+		public object PackageCollection { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2525,13 +2525,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// Username for authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -2581,13 +2581,13 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -2605,13 +2605,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -2651,13 +2651,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="aadResourceId")]
-		public string AadResourceId { get; set; }
+		public object AadResourceId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Specify the application's client ID. Type: string (or Expression with resultType string).
@@ -2665,7 +2665,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2681,7 +2681,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 		
 		/// <summary>
 		/// The Dynamics AX (or Dynamics 365 Finance and Operations) instance OData endpoint.
@@ -2689,7 +2689,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	public class DynamicsAXLinkedServiceTypePropertiesServicePrincipalKey
@@ -2747,19 +2747,19 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The host name of the on-premises Dynamics CRM server. The property is required for on-prem and not allowed for online. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hostName")]
-		public string HostName { get; set; }
+		public object HostName { get; set; }
 		
 		/// <summary>
 		/// The organization name of the Dynamics CRM instance. The property is required for on-prem and required for online when there are more than one Dynamics CRM instances associated with the user. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="organizationName")]
-		public string OrganizationName { get; set; }
+		public object OrganizationName { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2771,7 +2771,7 @@ namespace MyNS
 		/// The port of on-premises Dynamics CRM server. The property is required for on-prem and not allowed for online. Default is 443. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2789,19 +2789,19 @@ namespace MyNS
 		/// The client ID of the application in Azure Active Directory used for Server-To-Server authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The URL to the Microsoft Dynamics CRM server. The property is required for on-line and not allowed for on-prem. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceUri")]
-		public string ServiceUri { get; set; }
+		public object ServiceUri { get; set; }
 		
 		/// <summary>
 		/// User name to access the Dynamics CRM instance. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class DynamicsCrmLinkedServiceTypePropertiesPassword
@@ -2882,19 +2882,19 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The host name of the on-premises Dynamics server. The property is required for on-prem and not allowed for online. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hostName")]
-		public string HostName { get; set; }
+		public object HostName { get; set; }
 		
 		/// <summary>
 		/// The organization name of the Dynamics instance. The property is required for on-prem and required for online when there are more than one Dynamics instances associated with the user. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="organizationName")]
-		public string OrganizationName { get; set; }
+		public object OrganizationName { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2906,7 +2906,7 @@ namespace MyNS
 		/// The port of on-premises Dynamics server. The property is required for on-prem and not allowed for online. Default is 443. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -2924,19 +2924,19 @@ namespace MyNS
 		/// The client ID of the application in Azure Active Directory used for Server-To-Server authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The URL to the Microsoft Dynamics server. The property is required for on-line and not allowed for on-prem. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceUri")]
-		public string ServiceUri { get; set; }
+		public object ServiceUri { get; set; }
 		
 		/// <summary>
 		/// User name to access the Dynamics instance. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -3026,7 +3026,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Eloqua server. (i.e. eloqua.example.com)
@@ -3034,7 +3034,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3046,19 +3046,19 @@ namespace MyNS
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 		
 		/// <summary>
 		/// The site name and user name of your Eloqua account in the form: sitename/username. (i.e. Eloqua/Alice)
@@ -3066,7 +3066,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class EloquaLinkedServiceTypePropertiesPassword
@@ -3108,7 +3108,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Host name of the server. Type: string (or Expression with resultType string).
@@ -3116,7 +3116,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3128,7 +3128,7 @@ namespace MyNS
 		/// User ID to logon the server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userId")]
-		public string UserId { get; set; }
+		public object UserId { get; set; }
 	}
 	
 	public class FileServerLinkedServiceTypePropertiesPassword
@@ -3176,19 +3176,19 @@ namespace MyNS
 		/// If true, validate the FTP server SSL certificate when connect over SSL/TLS channel. Default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableServerCertificateValidation")]
-		public string EnableServerCertificateValidation { get; set; }
+		public object EnableServerCertificateValidation { get; set; }
 		
 		/// <summary>
 		/// If true, connect to the FTP server over SSL/TLS channel. Default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Host name of the FTP server. Type: string (or Expression with resultType string).
@@ -3196,7 +3196,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3208,13 +3208,13 @@ namespace MyNS
 		/// The TCP port number that the FTP server uses to listen for client connections. Default value is 21. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// Username to logon the FTP server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -3277,13 +3277,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientCustomerID")]
-		public string ClientCustomerID { get; set; }
+		public object ClientCustomerID { get; set; }
 		
 		/// <summary>
 		/// The client id of the google application used to acquire the refresh token. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3303,19 +3303,19 @@ namespace MyNS
 		/// The service account email ID that is used for ServiceAuthentication and can only be used on self-hosted IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="email")]
-		public string Email { get; set; }
+		public object Email { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The full path to the .p12 key file that is used to authenticate the service account email address and can only be used on self-hosted IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="keyFilePath")]
-		public string KeyFilePath { get; set; }
+		public object KeyFilePath { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3327,13 +3327,13 @@ namespace MyNS
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useSystemTrustStore")]
-		public string UseSystemTrustStore { get; set; }
+		public object UseSystemTrustStore { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -3410,7 +3410,7 @@ namespace MyNS
 		/// A comma-separated list of public BigQuery projects to access.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProjects")]
-		public string AdditionalProjects { get; set; }
+		public object AdditionalProjects { get; set; }
 		
 		/// <summary>
 		/// The OAuth 2.0 authentication mechanism used for authentication. ServiceAuthentication can only be used on self-hosted IR.
@@ -3424,7 +3424,7 @@ namespace MyNS
 		/// The client id of the google application used to acquire the refresh token. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3436,19 +3436,19 @@ namespace MyNS
 		/// The service account email ID that is used for ServiceAuthentication and can only be used on self-hosted IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="email")]
-		public string Email { get; set; }
+		public object Email { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The full path to the .p12 key file that is used to authenticate the service account email address and can only be used on self-hosted IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="keyFilePath")]
-		public string KeyFilePath { get; set; }
+		public object KeyFilePath { get; set; }
 		
 		/// <summary>
 		/// The default BigQuery project to query against.
@@ -3456,7 +3456,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="project")]
-		public string Project { get; set; }
+		public object Project { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3468,19 +3468,19 @@ namespace MyNS
 		/// Whether to request access to Google Drive. Allowing Google Drive access enables support for federated tables that combine BigQuery data with data from Google Drive. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestGoogleDriveScope")]
-		public string RequestGoogleDriveScope { get; set; }
+		public object RequestGoogleDriveScope { get; set; }
 		
 		/// <summary>
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useSystemTrustStore")]
-		public string UseSystemTrustStore { get; set; }
+		public object UseSystemTrustStore { get; set; }
 	}
 	
 	public class GoogleBigQueryLinkedServiceTypePropertiesClientSecret
@@ -3534,13 +3534,13 @@ namespace MyNS
 		/// The access key identifier of the Google Cloud Storage Identity and Access Management (IAM) user. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="accessKeyId")]
-		public string AccessKeyId { get; set; }
+		public object AccessKeyId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3552,7 +3552,7 @@ namespace MyNS
 		/// This value specifies the endpoint to access with the Google Cloud Storage Connector. This is an optional property; change it only if you want to try a different service endpoint or want to switch between https and http. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceUrl")]
-		public string ServiceUrl { get; set; }
+		public object ServiceUrl { get; set; }
 	}
 	
 	public class GoogleCloudStorageLinkedServiceTypePropertiesSecretAccessKey
@@ -3594,13 +3594,13 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -3618,13 +3618,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -3662,13 +3662,13 @@ namespace MyNS
 		/// Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowHostNameCNMismatch")]
-		public string AllowHostNameCNMismatch { get; set; }
+		public object AllowHostNameCNMismatch { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to allow self-signed certificates from the server. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowSelfSignedServerCert")]
-		public string AllowSelfSignedServerCert { get; set; }
+		public object AllowSelfSignedServerCert { get; set; }
 		
 		/// <summary>
 		/// The authentication mechanism to use to connect to the HBase server.
@@ -3682,13 +3682,13 @@ namespace MyNS
 		/// Specifies whether the connections to the server are encrypted using SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The IP address or host name of the HBase server. (i.e. 192.168.222.160)
@@ -3696,13 +3696,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The partial URL corresponding to the HBase server. (i.e. /gateway/sandbox/hbase/version)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="httpPath")]
-		public string HttpPath { get; set; }
+		public object HttpPath { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3714,19 +3714,19 @@ namespace MyNS
 		/// The TCP port that the HBase instance uses to listen for client connections. The default value is 9090.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// The user name used to connect to the HBase instance.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -3781,19 +3781,19 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterUri")]
-		public string ClusterUri { get; set; }
+		public object ClusterUri { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Specify the FileSystem if the main storage for the HDInsight is ADLS Gen2. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileSystem")]
-		public string FileSystem { get; set; }
+		public object FileSystem { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -3805,7 +3805,7 @@ namespace MyNS
 		/// Specify if the HDInsight is created with ESP (Enterprise Security Package). Type: Boolean.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="isEspEnabled")]
-		public string IsEspEnabled { get; set; }
+		public object IsEspEnabled { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -3823,7 +3823,7 @@ namespace MyNS
 		/// HDInsight cluster user name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class HDInsightLinkedServiceTypePropertiesPassword
@@ -3871,7 +3871,7 @@ namespace MyNS
 		/// The prefix of cluster name, postfix will be distinct with timestamp. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clusterNamePrefix")]
-		public string ClusterNamePrefix { get; set; }
+		public object ClusterNamePrefix { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3885,7 +3885,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterResourceGroup")]
-		public string ClusterResourceGroup { get; set; }
+		public object ClusterResourceGroup { get; set; }
 		
 		/// <summary>
 		/// Number of worker/data nodes in the cluster. Suggestion value: 4. Type: string (or Expression with resultType string).
@@ -3893,7 +3893,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clusterSize")]
-		public string ClusterSize { get; set; }
+		public object ClusterSize { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3905,43 +3905,43 @@ namespace MyNS
 		/// The username to SSH remotely connect to cluster’s node (for Linux). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clusterSshUserName")]
-		public string ClusterSshUserName { get; set; }
+		public object ClusterSshUserName { get; set; }
 		
 		/// <summary>
 		/// The cluster type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clusterType")]
-		public string ClusterType { get; set; }
+		public object ClusterType { get; set; }
 		
 		/// <summary>
 		/// The username to access the cluster. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clusterUserName")]
-		public string ClusterUserName { get; set; }
+		public object ClusterUserName { get; set; }
 		
 		/// <summary>
 		/// Specifies the core configuration parameters (as in core-site.xml) for the HDInsight cluster to be created.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="coreConfiguration")]
-		public string CoreConfiguration { get; set; }
+		public object CoreConfiguration { get; set; }
 		
 		/// <summary>
 		/// Specifies the size of the data node for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dataNodeSize")]
-		public string DataNodeSize { get; set; }
+		public object DataNodeSize { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Specifies the HBase configuration parameters (hbase-site.xml) for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hBaseConfiguration")]
-		public string HBaseConfiguration { get; set; }
+		public object HBaseConfiguration { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -3953,19 +3953,19 @@ namespace MyNS
 		/// Specifies the HDFS configuration parameters (hdfs-site.xml) for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hdfsConfiguration")]
-		public string HdfsConfiguration { get; set; }
+		public object HdfsConfiguration { get; set; }
 		
 		/// <summary>
 		/// Specifies the size of the head node for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headNodeSize")]
-		public string HeadNodeSize { get; set; }
+		public object HeadNodeSize { get; set; }
 		
 		/// <summary>
 		/// Specifies the hive configuration parameters (hive-site.xml) for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hiveConfiguration")]
-		public string HiveConfiguration { get; set; }
+		public object HiveConfiguration { get; set; }
 		
 		/// <summary>
 		/// The customer’s subscription to host the cluster. Type: string (or Expression with resultType string).
@@ -3973,7 +3973,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="hostSubscriptionId")]
-		public string HostSubscriptionId { get; set; }
+		public object HostSubscriptionId { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -3987,13 +3987,13 @@ namespace MyNS
 		/// Specifies the MapReduce configuration parameters (mapred-site.xml) for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mapReduceConfiguration")]
-		public string MapReduceConfiguration { get; set; }
+		public object MapReduceConfiguration { get; set; }
 		
 		/// <summary>
 		/// Specifies the Oozie configuration parameters (oozie-site.xml) for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="oozieConfiguration")]
-		public string OozieConfiguration { get; set; }
+		public object OozieConfiguration { get; set; }
 		
 		/// <summary>
 		/// Custom script actions to run on HDI ondemand cluster once it's up. Please refer to https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-hadoop-customize-cluster-linux?toc=%2Fen-us%2Fazure%2Fhdinsight%2Fr-server%2FTOC.json&bc=%2Fen-us%2Fazure%2Fbread%2Ftoc.json#understanding-script-actions.
@@ -4005,7 +4005,7 @@ namespace MyNS
 		/// The service principal id for the hostSubscriptionId. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4017,19 +4017,19 @@ namespace MyNS
 		/// The version of spark if the cluster type is 'spark'. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sparkVersion")]
-		public string SparkVersion { get; set; }
+		public object SparkVersion { get; set; }
 		
 		/// <summary>
 		/// Specifies the Storm configuration parameters (storm-site.xml) for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stormConfiguration")]
-		public string StormConfiguration { get; set; }
+		public object StormConfiguration { get; set; }
 		
 		/// <summary>
 		/// The ARM resource ID for the subnet in the vNet. If virtualNetworkId was specified, then this property is required. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subnetName")]
-		public string SubnetName { get; set; }
+		public object SubnetName { get; set; }
 		
 		/// <summary>
 		/// The Tenant id/name to which the service principal belongs. Type: string (or Expression with resultType string).
@@ -4037,7 +4037,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 		
 		/// <summary>
 		/// The allowed idle time for the on-demand HDInsight cluster. Specifies how long the on-demand HDInsight cluster stays alive after completion of an activity run if there are no other active jobs in the cluster. The minimum value is 5 mins. Type: string (or Expression with resultType string).
@@ -4045,7 +4045,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="timeToLive")]
-		public string TimeToLive { get; set; }
+		public object TimeToLive { get; set; }
 		
 		/// <summary>
 		/// Version of the HDInsight cluster.  Type: string (or Expression with resultType string).
@@ -4053,25 +4053,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		public string Version { get; set; }
+		public object Version { get; set; }
 		
 		/// <summary>
 		/// The ARM resource ID for the vNet to which the cluster should be joined after creation. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="virtualNetworkId")]
-		public string VirtualNetworkId { get; set; }
+		public object VirtualNetworkId { get; set; }
 		
 		/// <summary>
 		/// Specifies the Yarn configuration parameters (yarn-site.xml) for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="yarnConfiguration")]
-		public string YarnConfiguration { get; set; }
+		public object YarnConfiguration { get; set; }
 		
 		/// <summary>
 		/// Specifies the size of the Zoo Keeper node for the HDInsight cluster.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="zookeeperNodeSize")]
-		public string ZookeeperNodeSize { get; set; }
+		public object ZookeeperNodeSize { get; set; }
 	}
 	
 	public class HDInsightOnDemandLinkedServiceTypePropertiesAdditionalLinkedServiceNames
@@ -4081,7 +4081,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -4223,13 +4223,13 @@ namespace MyNS
 		/// Type of authentication used to connect to the HDFS. Possible values are: Anonymous and Windows. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authenticationType")]
-		public string AuthenticationType { get; set; }
+		public object AuthenticationType { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4243,13 +4243,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 		
 		/// <summary>
 		/// User name for Windows authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class HdfsLinkedServiceTypePropertiesPassword
@@ -4291,13 +4291,13 @@ namespace MyNS
 		/// Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowHostNameCNMismatch")]
-		public string AllowHostNameCNMismatch { get; set; }
+		public object AllowHostNameCNMismatch { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to allow self-signed certificates from the server. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowSelfSignedServerCert")]
-		public string AllowSelfSignedServerCert { get; set; }
+		public object AllowSelfSignedServerCert { get; set; }
 		
 		/// <summary>
 		/// The authentication method used to access the Hive server.
@@ -4311,13 +4311,13 @@ namespace MyNS
 		/// Specifies whether the connections to the server are encrypted using SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// IP address or host name of the Hive server, separated by ';' for multiple hosts (only when serviceDiscoveryMode is enable).
@@ -4325,13 +4325,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The partial URL corresponding to the Hive server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="httpPath")]
-		public string HttpPath { get; set; }
+		public object HttpPath { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4343,7 +4343,7 @@ namespace MyNS
 		/// The TCP port that the Hive server uses to listen for client connections.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The type of Hive server.
@@ -4355,7 +4355,7 @@ namespace MyNS
 		/// true to indicate using the ZooKeeper service, false not.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serviceDiscoveryMode")]
-		public string ServiceDiscoveryMode { get; set; }
+		public object ServiceDiscoveryMode { get; set; }
 		
 		/// <summary>
 		/// The transport protocol to use in the Thrift layer.
@@ -4367,31 +4367,31 @@ namespace MyNS
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the driver uses native HiveQL queries,or converts them into an equivalent form in HiveQL.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useNativeQuery")]
-		public string UseNativeQuery { get; set; }
+		public object UseNativeQuery { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useSystemTrustStore")]
-		public string UseSystemTrustStore { get; set; }
+		public object UseSystemTrustStore { get; set; }
 		
 		/// <summary>
 		/// The user name that you use to access Hive Server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 		
 		/// <summary>
 		/// The namespace on ZooKeeper under which Hive Server 2 nodes are added.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="zooKeeperNameSpace")]
-		public string ZooKeeperNameSpace { get; set; }
+		public object ZooKeeperNameSpace { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -4484,25 +4484,25 @@ namespace MyNS
 		/// Thumbprint of certificate for ClientCertificate authentication. Only valid for on-premises copy. For on-premises copy with ClientCertificate authentication, either CertThumbprint or EmbeddedCertData/Password should be specified. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="certThumbprint")]
-		public string CertThumbprint { get; set; }
+		public object CertThumbprint { get; set; }
 		
 		/// <summary>
 		/// Base64 encoded certificate data for ClientCertificate authentication. For on-premises copy with ClientCertificate authentication, either CertThumbprint or EmbeddedCertData/Password should be specified. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="embeddedCertData")]
-		public string EmbeddedCertData { get; set; }
+		public object EmbeddedCertData { get; set; }
 		
 		/// <summary>
 		/// If true, validate the HTTPS server SSL certificate. Default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableServerCertificateValidation")]
-		public string EnableServerCertificateValidation { get; set; }
+		public object EnableServerCertificateValidation { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4516,13 +4516,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 		
 		/// <summary>
 		/// User name for Basic, Digest, or Windows authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -4592,7 +4592,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4604,7 +4604,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4616,19 +4616,19 @@ namespace MyNS
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class HubspotLinkedServiceTypePropertiesAccessToken
@@ -4694,13 +4694,13 @@ namespace MyNS
 		/// Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowHostNameCNMismatch")]
-		public string AllowHostNameCNMismatch { get; set; }
+		public object AllowHostNameCNMismatch { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to allow self-signed certificates from the server. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowSelfSignedServerCert")]
-		public string AllowSelfSignedServerCert { get; set; }
+		public object AllowSelfSignedServerCert { get; set; }
 		
 		/// <summary>
 		/// The authentication type to use.
@@ -4714,13 +4714,13 @@ namespace MyNS
 		/// Specifies whether the connections to the server are encrypted using SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The IP address or host name of the Impala server. (i.e. 192.168.222.160)
@@ -4728,7 +4728,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4740,25 +4740,25 @@ namespace MyNS
 		/// The TCP port that the Impala server uses to listen for client connections. The default value is 21050.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useSystemTrustStore")]
-		public string UseSystemTrustStore { get; set; }
+		public object UseSystemTrustStore { get; set; }
 		
 		/// <summary>
 		/// The user name used to access the Impala server. The default value is anonymous when using SASLUsername.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -4814,7 +4814,7 @@ namespace MyNS
 		/// Type of authentication used to connect to the Informix as ODBC data store. Possible values are: Anonymous and Basic. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authenticationType")]
-		public string AuthenticationType { get; set; }
+		public object AuthenticationType { get; set; }
 		
 		/// <summary>
 		/// The non-access credential portion of the connection string as well as an optional encrypted credential. Type: string, SecureString or AzureKeyVaultSecretReference.
@@ -4822,7 +4822,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4834,7 +4834,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4846,7 +4846,7 @@ namespace MyNS
 		/// User name for Basic authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class InformixLinkedServiceTypePropertiesCredential
@@ -4900,7 +4900,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The IP address or host name of the Jira service. (e.g. jira.example.com)
@@ -4908,7 +4908,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -4920,25 +4920,25 @@ namespace MyNS
 		/// The TCP port that the Jira server uses to listen for client connections. The default value is 443 if connecting through HTTPS, or 8080 if connecting through HTTP.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 		
 		/// <summary>
 		/// The user name that you use to access Jira Service.
@@ -4946,7 +4946,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class JiraLinkedServiceTypePropertiesPassword
@@ -4972,7 +4972,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the linked service.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Integration runtime reference type.
@@ -5008,7 +5008,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -5078,7 +5078,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The URL of the Magento instance. (i.e. 192.168.222.110/magento3)
@@ -5086,25 +5086,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class MagentoLinkedServiceTypePropertiesAccessToken
@@ -5146,13 +5146,13 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -5170,13 +5170,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -5216,7 +5216,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5228,7 +5228,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Marketo server. (i.e. 123-ABC-321.mktorest.com)
@@ -5236,25 +5236,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class MarketoLinkedServiceTypePropertiesClientSecret
@@ -5296,7 +5296,7 @@ namespace MyNS
 		/// Type of authentication used to connect to the Microsoft Access as ODBC data store. Possible values are: Anonymous and Basic. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authenticationType")]
-		public string AuthenticationType { get; set; }
+		public object AuthenticationType { get; set; }
 		
 		/// <summary>
 		/// The non-access credential portion of the connection string as well as an optional encrypted credential. Type: string, SecureString or AzureKeyVaultSecretReference.
@@ -5304,7 +5304,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5316,7 +5316,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5328,7 +5328,7 @@ namespace MyNS
 		/// User name for Basic authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class MicrosoftAccessLinkedServiceTypePropertiesCredential
@@ -5382,13 +5382,13 @@ namespace MyNS
 		/// Specifies whether to allow self-signed certificates from the server. The default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowSelfSignedServerCert")]
-		public string AllowSelfSignedServerCert { get; set; }
+		public object AllowSelfSignedServerCert { get; set; }
 		
 		/// <summary>
 		/// Database to verify the username and password. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authSource")]
-		public string AuthSource { get; set; }
+		public object AuthSource { get; set; }
 		
 		/// <summary>
 		/// The authentication type to be used to connect to the MongoDB database.
@@ -5402,19 +5402,19 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="databaseName")]
-		public string DatabaseName { get; set; }
+		public object DatabaseName { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the connections to the server are encrypted using SSL. The default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5426,7 +5426,7 @@ namespace MyNS
 		/// The TCP port number that the MongoDB server uses to listen for client connections. The default value is 27017. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The IP address or server name of the MongoDB server. Type: string (or Expression with resultType string).
@@ -5434,13 +5434,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// Username for authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class MongoDbLinkedServiceTypePropertiesPassword
@@ -5484,7 +5484,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The name of the MongoDB database that you want to access. Type: string (or Expression with resultType string).
@@ -5492,7 +5492,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 	}
 	
 	/// <summary>
@@ -5524,13 +5524,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -5548,13 +5548,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -5592,13 +5592,13 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -5616,13 +5616,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -5660,7 +5660,7 @@ namespace MyNS
 		/// Specify the resource you are requesting authorization to use Directory. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="aadResourceId")]
-		public string AadResourceId { get; set; }
+		public object AadResourceId { get; set; }
 		
 		/// <summary>
 		/// Specify the credential type (key or cert) is used for service principal.
@@ -5678,7 +5678,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5702,7 +5702,7 @@ namespace MyNS
 		/// Specify the application id of your application registered in Azure Active Directory. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5714,7 +5714,7 @@ namespace MyNS
 		/// Specify the tenant information (domain name or tenant ID) under which your application resides. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 		
 		/// <summary>
 		/// The URL of the OData service endpoint. Type: string (or Expression with resultType string).
@@ -5722,13 +5722,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 		
 		/// <summary>
 		/// User name of the OData service. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -5826,7 +5826,7 @@ namespace MyNS
 		/// Type of authentication used to connect to the ODBC data store. Possible values are: Anonymous and Basic. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authenticationType")]
-		public string AuthenticationType { get; set; }
+		public object AuthenticationType { get; set; }
 		
 		/// <summary>
 		/// The non-access credential portion of the connection string as well as an optional encrypted credential. Type: string, SecureString or AzureKeyVaultSecretReference.
@@ -5834,7 +5834,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5846,7 +5846,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5858,7 +5858,7 @@ namespace MyNS
 		/// User name for Basic authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class OdbcLinkedServiceTypePropertiesCredential
@@ -5912,7 +5912,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure tenant ID to which the Office 365 account belongs. Type: string (or Expression with resultType string).
@@ -5920,7 +5920,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="office365TenantId")]
-		public string Office365TenantId { get; set; }
+		public object Office365TenantId { get; set; }
 		
 		/// <summary>
 		/// Specify the application's client ID. Type: string (or Expression with resultType string).
@@ -5928,7 +5928,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -5944,7 +5944,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalTenantId")]
-		public string ServicePrincipalTenantId { get; set; }
+		public object ServicePrincipalTenantId { get; set; }
 	}
 	
 	public class Office365LinkedServiceTypePropertiesServicePrincipalKey
@@ -5988,13 +5988,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -6012,13 +6012,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -6056,7 +6056,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The URL of the Oracle Service Cloud instance.
@@ -6064,7 +6064,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6078,19 +6078,19 @@ namespace MyNS
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 		
 		/// <summary>
 		/// The user name that you use to access Oracle Service Cloud server.
@@ -6098,7 +6098,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class OracleServiceCloudLinkedServiceTypePropertiesPassword
@@ -6142,7 +6142,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6154,7 +6154,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The URL of the PayPal instance. (i.e. api.sandbox.paypal.com)
@@ -6162,25 +6162,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class PaypalLinkedServiceTypePropertiesClientSecret
@@ -6222,13 +6222,13 @@ namespace MyNS
 		/// Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowHostNameCNMismatch")]
-		public string AllowHostNameCNMismatch { get; set; }
+		public object AllowHostNameCNMismatch { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to allow self-signed certificates from the server. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowSelfSignedServerCert")]
-		public string AllowSelfSignedServerCert { get; set; }
+		public object AllowSelfSignedServerCert { get; set; }
 		
 		/// <summary>
 		/// The authentication mechanism used to connect to the Phoenix server.
@@ -6242,13 +6242,13 @@ namespace MyNS
 		/// Specifies whether the connections to the server are encrypted using SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The IP address or host name of the Phoenix server. (i.e. 192.168.222.160)
@@ -6256,13 +6256,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The partial URL corresponding to the Phoenix server. (i.e. /gateway/sandbox/phoenix/version). The default value is hbasephoenix if using WindowsAzureHDInsightService.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="httpPath")]
-		public string HttpPath { get; set; }
+		public object HttpPath { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6274,25 +6274,25 @@ namespace MyNS
 		/// The TCP port that the Phoenix server uses to listen for client connections. The default value is 8765.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useSystemTrustStore")]
-		public string UseSystemTrustStore { get; set; }
+		public object UseSystemTrustStore { get; set; }
 		
 		/// <summary>
 		/// The user name used to connect to the Phoenix server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -6350,13 +6350,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -6374,13 +6374,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -6418,13 +6418,13 @@ namespace MyNS
 		/// Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowHostNameCNMismatch")]
-		public string AllowHostNameCNMismatch { get; set; }
+		public object AllowHostNameCNMismatch { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to allow self-signed certificates from the server. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowSelfSignedServerCert")]
-		public string AllowSelfSignedServerCert { get; set; }
+		public object AllowSelfSignedServerCert { get; set; }
 		
 		/// <summary>
 		/// The authentication mechanism used to connect to the Presto server.
@@ -6440,19 +6440,19 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="catalog")]
-		public string Catalog { get; set; }
+		public object Catalog { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the connections to the server are encrypted using SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The IP address or host name of the Presto server. (i.e. 192.168.222.160)
@@ -6460,7 +6460,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6472,7 +6472,7 @@ namespace MyNS
 		/// The TCP port that the Presto server uses to listen for client connections. The default value is 8080.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The version of the Presto server. (i.e. 0.148-t)
@@ -6480,31 +6480,31 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="serverVersion")]
-		public string ServerVersion { get; set; }
+		public object ServerVersion { get; set; }
 		
 		/// <summary>
 		/// The local time zone used by the connection. Valid values for this option are specified in the IANA Time Zone Database. The default value is the system time zone.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="timeZoneID")]
-		public string TimeZoneID { get; set; }
+		public object TimeZoneID { get; set; }
 		
 		/// <summary>
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useSystemTrustStore")]
-		public string UseSystemTrustStore { get; set; }
+		public object UseSystemTrustStore { get; set; }
 		
 		/// <summary>
 		/// The user name used to connect to the Presto server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -6575,7 +6575,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="companyId")]
-		public string CompanyId { get; set; }
+		public object CompanyId { get; set; }
 		
 		/// <summary>
 		/// The consumer key for OAuth 1.0 authentication.
@@ -6583,7 +6583,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="consumerKey")]
-		public string ConsumerKey { get; set; }
+		public object ConsumerKey { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6597,7 +6597,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the QuickBooks server. (i.e. quickbooks.api.intuit.com)
@@ -6605,13 +6605,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 	}
 	
 	public class QuickBooksLinkedServiceTypePropertiesAccessToken
@@ -6679,7 +6679,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6691,7 +6691,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Responsys server.
@@ -6699,25 +6699,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class ResponsysLinkedServiceTypePropertiesClientSecret
@@ -6759,7 +6759,7 @@ namespace MyNS
 		/// The resource you are requesting authorization to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="aadResourceId")]
-		public string AadResourceId { get; set; }
+		public object AadResourceId { get; set; }
 		
 		/// <summary>
 		/// Type of authentication used to connect to the REST service.
@@ -6773,13 +6773,13 @@ namespace MyNS
 		/// Whether to validate server side SSL certificate when connecting to the endpoint.The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableServerCertificateValidation")]
-		public string EnableServerCertificateValidation { get; set; }
+		public object EnableServerCertificateValidation { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6791,7 +6791,7 @@ namespace MyNS
 		/// The application's client ID used in AadServicePrincipal authentication type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="servicePrincipalId")]
-		public string ServicePrincipalId { get; set; }
+		public object ServicePrincipalId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6803,7 +6803,7 @@ namespace MyNS
 		/// The tenant information (domain name or tenant ID) used in AadServicePrincipal authentication type under which your application resides.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tenant")]
-		public string Tenant { get; set; }
+		public object Tenant { get; set; }
 		
 		/// <summary>
 		/// The base URL of the REST service.
@@ -6811,13 +6811,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 		
 		/// <summary>
 		/// The user name used in Basic authentication type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -6888,13 +6888,13 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The URL of Salesforce instance. Default is 'https://login.salesforce.com'. To copy data from sandbox, specify 'https://test.salesforce.com'. To copy data from custom domain, specify, for example, 'https://[domain].my.salesforce.com'. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="environmentUrl")]
-		public string EnvironmentUrl { get; set; }
+		public object EnvironmentUrl { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6912,7 +6912,7 @@ namespace MyNS
 		/// The username for Basic authentication of the Salesforce instance. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class SalesforceLinkedServiceTypePropertiesPassword
@@ -6968,7 +6968,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -6980,25 +6980,25 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class SalesforceMarketingCloudLinkedServiceTypePropertiesClientSecret
@@ -7040,19 +7040,19 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The URL of Salesforce Service Cloud instance. Default is 'https://login.salesforce.com'. To copy data from sandbox, specify 'https://test.salesforce.com'. To copy data from custom domain, specify, for example, 'https://[domain].my.salesforce.com'. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="environmentUrl")]
-		public string EnvironmentUrl { get; set; }
+		public object EnvironmentUrl { get; set; }
 		
 		/// <summary>
 		/// Extended properties appended to the connection string. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extendedProperties")]
-		public string ExtendedProperties { get; set; }
+		public object ExtendedProperties { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7070,7 +7070,7 @@ namespace MyNS
 		/// The username for Basic authentication of the Salesforce instance. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class SalesforceServiceCloudLinkedServiceTypePropertiesPassword
@@ -7126,13 +7126,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7146,7 +7146,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// System number of the BW system. (Usually a two-digit decimal number represented as a string.) Type: string (or Expression with resultType string).
@@ -7154,13 +7154,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="systemNumber")]
-		public string SystemNumber { get; set; }
+		public object SystemNumber { get; set; }
 		
 		/// <summary>
 		/// Username to access the SAP BW server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class SapBWLinkedServiceTypePropertiesPassword
@@ -7202,7 +7202,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Either encryptedCredential or username/password must be provided. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7216,13 +7216,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 		
 		/// <summary>
 		/// The username for Basic authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class SapCloudForCustomerLinkedServiceTypePropertiesPassword
@@ -7332,13 +7332,13 @@ namespace MyNS
 		/// SAP HANA ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7352,13 +7352,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// Username to access the SAP HANA server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -7413,19 +7413,19 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Language of the BW system where the open hub destination is located. The default value is EN. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="language")]
-		public string Language { get; set; }
+		public object Language { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7439,7 +7439,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// System number of the BW system where the open hub destination is located. (Usually a two-digit decimal number represented as a string.) Type: string (or Expression with resultType string).
@@ -7447,13 +7447,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="systemNumber")]
-		public string SystemNumber { get; set; }
+		public object SystemNumber { get; set; }
 		
 		/// <summary>
 		/// Username to access the SAP BW server where the open hub destination is located. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class SapOpenHubLinkedServiceTypePropertiesPassword
@@ -7495,37 +7495,37 @@ namespace MyNS
 		/// Client ID of the client on the SAP system where the table is located. (Usually a three-digit decimal number represented as a string) Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Language of the SAP system where the table is located. The default value is EN. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="language")]
-		public string Language { get; set; }
+		public object Language { get; set; }
 		
 		/// <summary>
 		/// The Logon Group for the SAP System. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="logonGroup")]
-		public string LogonGroup { get; set; }
+		public object LogonGroup { get; set; }
 		
 		/// <summary>
 		/// The hostname of the SAP Message Server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="messageServer")]
-		public string MessageServer { get; set; }
+		public object MessageServer { get; set; }
 		
 		/// <summary>
 		/// The service name or port number of the Message Server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="messageServerService")]
-		public string MessageServerService { get; set; }
+		public object MessageServerService { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7537,55 +7537,55 @@ namespace MyNS
 		/// Host name of the SAP instance where the table is located. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// External security product's library to access the SAP server where the table is located. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sncLibraryPath")]
-		public string SncLibraryPath { get; set; }
+		public object SncLibraryPath { get; set; }
 		
 		/// <summary>
 		/// SNC activation indicator to access the SAP server where the table is located. Must be either 0 (off) or 1 (on). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sncMode")]
-		public string SncMode { get; set; }
+		public object SncMode { get; set; }
 		
 		/// <summary>
 		/// Initiator's SNC name to access the SAP server where the table is located. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sncMyName")]
-		public string SncMyName { get; set; }
+		public object SncMyName { get; set; }
 		
 		/// <summary>
 		/// Communication partner's SNC name to access the SAP server where the table is located. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sncPartnerName")]
-		public string SncPartnerName { get; set; }
+		public object SncPartnerName { get; set; }
 		
 		/// <summary>
 		/// SNC Quality of Protection. Allowed value include: 1, 2, 3, 8, 9. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sncQop")]
-		public string SncQop { get; set; }
+		public object SncQop { get; set; }
 		
 		/// <summary>
 		/// SystemID of the SAP system where the table is located. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="systemId")]
-		public string SystemId { get; set; }
+		public object SystemId { get; set; }
 		
 		/// <summary>
 		/// System number of the SAP system where the table is located. (Usually a two-digit decimal number represented as a string.) Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="systemNumber")]
-		public string SystemNumber { get; set; }
+		public object SystemNumber { get; set; }
 		
 		/// <summary>
 		/// Username to access the SAP server where the table is located. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class SapTableLinkedServiceTypePropertiesPassword
@@ -7635,7 +7635,7 @@ namespace MyNS
 		/// The client id for OAuth2 authentication.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7647,7 +7647,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the ServiceNow server. (i.e. <instance>.service-now.com)
@@ -7655,7 +7655,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7667,25 +7667,25 @@ namespace MyNS
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 		
 		/// <summary>
 		/// The user name used to connect to the ServiceNow server for Basic and OAuth2 authentication.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -7756,7 +7756,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The SFTP server host name. Type: string (or Expression with resultType string).
@@ -7764,13 +7764,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The host key finger-print of the SFTP server. When SkipHostKeyValidation is false, HostKeyFingerprint should be specified. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hostKeyFingerprint")]
-		public string HostKeyFingerprint { get; set; }
+		public object HostKeyFingerprint { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7788,7 +7788,7 @@ namespace MyNS
 		/// The TCP port number that the SFTP server uses to listen for client connections. Default value is 22. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -7800,19 +7800,19 @@ namespace MyNS
 		/// The SSH private key file path for SshPublicKey authentication. Only valid for on-premises copy. For on-premises copy with SshPublicKey authentication, either PrivateKeyPath or PrivateKeyContent should be specified. SSH private key should be OpenSSH format. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="privateKeyPath")]
-		public string PrivateKeyPath { get; set; }
+		public object PrivateKeyPath { get; set; }
 		
 		/// <summary>
 		/// If true, skip the SSH host key validation. Default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="skipHostKeyValidation")]
-		public string SkipHostKeyValidation { get; set; }
+		public object SkipHostKeyValidation { get; set; }
 		
 		/// <summary>
 		/// The username used to log on to the SFTP server. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -7895,7 +7895,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Shopify server. (i.e. mystore.myshopify.com)
@@ -7903,25 +7903,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class ShopifyLinkedServiceTypePropertiesAccessToken
@@ -7963,13 +7963,13 @@ namespace MyNS
 		/// Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowHostNameCNMismatch")]
-		public string AllowHostNameCNMismatch { get; set; }
+		public object AllowHostNameCNMismatch { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to allow self-signed certificates from the server. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowSelfSignedServerCert")]
-		public string AllowSelfSignedServerCert { get; set; }
+		public object AllowSelfSignedServerCert { get; set; }
 		
 		/// <summary>
 		/// The authentication method used to access the Spark server.
@@ -7983,13 +7983,13 @@ namespace MyNS
 		/// Specifies whether the connections to the server are encrypted using SSL. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSsl")]
-		public string EnableSsl { get; set; }
+		public object EnableSsl { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// IP address or host name of the Spark server
@@ -7997,13 +7997,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The partial URL corresponding to the Spark server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="httpPath")]
-		public string HttpPath { get; set; }
+		public object HttpPath { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -8017,7 +8017,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="port")]
-		public string Port { get; set; }
+		public object Port { get; set; }
 		
 		/// <summary>
 		/// The type of Spark server.
@@ -8035,19 +8035,19 @@ namespace MyNS
 		/// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="trustedCertPath")]
-		public string TrustedCertPath { get; set; }
+		public object TrustedCertPath { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to use a CA certificate from the system trust store or from a specified PEM file. The default value is false.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useSystemTrustStore")]
-		public string UseSystemTrustStore { get; set; }
+		public object UseSystemTrustStore { get; set; }
 		
 		/// <summary>
 		/// The user name that you use to access Spark Server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class SparkLinkedServiceTypePropertiesPassword
@@ -8119,13 +8119,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -8137,7 +8137,7 @@ namespace MyNS
 		/// The on-premises Windows authentication user name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class SqlServerLinkedServiceTypePropertiesPassword
@@ -8181,7 +8181,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
+		public object ClientId { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -8193,7 +8193,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The URL of the Square instance. (i.e. mystore.mysquare.com)
@@ -8201,7 +8201,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The redirect URL assigned in the Square application dashboard. (i.e. http://localhost:2500)
@@ -8209,25 +8209,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="redirectUri")]
-		public string RedirectUri { get; set; }
+		public object RedirectUri { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class SquareLinkedServiceTypePropertiesClientSecret
@@ -8277,13 +8277,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -8295,7 +8295,7 @@ namespace MyNS
 		/// Schema name for connection. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// Server name for connection. Type: string (or Expression with resultType string).
@@ -8303,13 +8303,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// Username for authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class SybaseLinkedServiceTypePropertiesPassword
@@ -8357,13 +8357,13 @@ namespace MyNS
 		/// Teradata ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -8375,13 +8375,13 @@ namespace MyNS
 		/// Server name for connection. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="server")]
-		public string Server { get; set; }
+		public object Server { get; set; }
 		
 		/// <summary>
 		/// Username for authentication. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class TeradataLinkedServiceTypePropertiesPassword
@@ -8423,13 +8423,13 @@ namespace MyNS
 		/// An ODBC connection string. Type: string, SecureString or AzureKeyVaultSecretReference.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="connectionString")]
-		public string ConnectionString { get; set; }
+		public object ConnectionString { get; set; }
 		
 		/// <summary>
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// Azure Key Vault secret reference.
@@ -8447,13 +8447,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -8493,7 +8493,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="username")]
-		public string Username { get; set; }
+		public object Username { get; set; }
 	}
 	
 	public class WebBasicAuthenticationPassword
@@ -8593,7 +8593,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -8643,7 +8643,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Xero server. (i.e. api.xero.com)
@@ -8651,7 +8651,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="host")]
-		public string Host { get; set; }
+		public object Host { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -8663,19 +8663,19 @@ namespace MyNS
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class XeroLinkedServiceTypePropertiesConsumerKey
@@ -8735,7 +8735,7 @@ namespace MyNS
 		/// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encryptedCredential")]
-		public string EncryptedCredential { get; set; }
+		public object EncryptedCredential { get; set; }
 		
 		/// <summary>
 		/// The endpoint of the Zoho server. (i.e. crm.zoho.com/crm/private)
@@ -8743,25 +8743,25 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="endpoint")]
-		public string Endpoint { get; set; }
+		public object Endpoint { get; set; }
 		
 		/// <summary>
 		/// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useEncryptedEndpoints")]
-		public string UseEncryptedEndpoints { get; set; }
+		public object UseEncryptedEndpoints { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useHostVerification")]
-		public string UseHostVerification { get; set; }
+		public object UseHostVerification { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="usePeerVerification")]
-		public string UsePeerVerification { get; set; }
+		public object UsePeerVerification { get; set; }
 	}
 	
 	public class ZohoLinkedServiceTypePropertiesAccessToken

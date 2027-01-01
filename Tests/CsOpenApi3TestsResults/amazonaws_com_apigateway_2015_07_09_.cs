@@ -198,7 +198,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PathToMapOfMethodSnapshot : System.Collections.Generic.Dictionary<string, System.String>
+	public class PathToMapOfMethodSnapshot : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -517,7 +517,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethod : System.Collections.Generic.Dictionary<string, System.String>
+	public class MapOfMethod : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -694,7 +694,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethodSettings : System.Collections.Generic.Dictionary<string, System.String>
+	public class MapOfMethodSettings : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -782,7 +782,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfApiStageThrottleSettings : System.Collections.Generic.Dictionary<string, System.String>
+	public class MapOfApiStageThrottleSettings : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1273,7 +1273,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfIntegrationResponse : System.Collections.Generic.Dictionary<string, System.String>
+	public class MapOfIntegrationResponse : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1358,7 +1358,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethodResponse : System.Collections.Generic.Dictionary<string, System.String>
+	public class MapOfMethodResponse : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2933,7 +2933,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapOfMethodSnapshot : System.Collections.Generic.Dictionary<string, System.String>
+	public class MapOfMethodSnapshot : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -6007,7 +6007,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task<RestApi> PutRestApiAsync(string restapi_id, PutMode mode, bool failonwarnings, System.Collections.Generic.Dictionary<string, string> parameters, PutRestApiPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"&mode=" + mode+"&failonwarnings="+failonwarnings+"&parameters=" + parameters;
+			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"&mode=" + mode+"&failonwarnings="+failonwarnings+"&parameters="+parameters;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
@@ -6543,7 +6543,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task<ExportResponse> GetExportAsync(string restapi_id, string stage_name, string export_type, System.Collections.Generic.Dictionary<string, string> parameters, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/stages/"+ (stage_name==null? "" : System.Uri.EscapeDataString(stage_name))+"/exports/"+ (export_type==null? "" : System.Uri.EscapeDataString(export_type))+"&parameters=" + parameters;
+			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/stages/"+ (stage_name==null? "" : System.Uri.EscapeDataString(stage_name))+"/exports/"+ (export_type==null? "" : System.Uri.EscapeDataString(export_type))+"&parameters="+parameters;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -6664,7 +6664,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task<SdkResponse> GetSdkAsync(string restapi_id, string stage_name, string sdk_type, System.Collections.Generic.Dictionary<string, string> parameters, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/stages/"+ (stage_name==null? "" : System.Uri.EscapeDataString(stage_name))+"/sdks/"+ (sdk_type==null? "" : System.Uri.EscapeDataString(sdk_type))+"&parameters=" + parameters;
+			var requestUri = "restapis/"+ (restapi_id==null? "" : System.Uri.EscapeDataString(restapi_id))+"/stages/"+ (stage_name==null? "" : System.Uri.EscapeDataString(stage_name))+"/sdks/"+ (sdk_type==null? "" : System.Uri.EscapeDataString(sdk_type))+"&parameters="+parameters;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -6871,7 +6871,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task<RestApi> ImportRestApiAsync(bool failonwarnings, System.Collections.Generic.Dictionary<string, string> parameters, ImportApiKeysMode mode, ImportRestApiPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "restapis#mode=import?failonwarnings="+failonwarnings+"&parameters=" + parameters+"&mode=" + mode;
+			var requestUri = "restapis#mode=import?failonwarnings="+failonwarnings+"&parameters="+parameters+"&mode=" + mode;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;

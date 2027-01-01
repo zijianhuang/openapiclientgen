@@ -1583,7 +1583,7 @@ namespace MyNS
 		/// Job Stage Details
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jobStageDetails")]
-		public string JobStageDetails { get; set; }
+		public object JobStageDetails { get; set; }
 		
 		/// <summary>
 		/// Name of the job stage.

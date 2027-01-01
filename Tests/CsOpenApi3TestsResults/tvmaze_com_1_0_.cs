@@ -32,13 +32,13 @@ namespace MyNS
 		/// A list of validation errors for this item (in case of error)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="errors")]
-		public string Errors { get; set; }
+		public object Errors { get; set; }
 		
 		/// <summary>
 		/// The request data that belonged to this response (in case of error)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// A human-readable error message (in case of error)
@@ -50,7 +50,7 @@ namespace MyNS
 		/// The resulting created/updated object (in case of success)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -1637,13 +1637,13 @@ namespace MyNS
 		/// A list of validation errors for this item (in case of error)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="errors")]
-		public string Errors { get; set; }
+		public object Errors { get; set; }
 		
 		/// <summary>
 		/// The request data that belonged to this response (in case of error)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// A human-readable error message (in case of error)
@@ -1655,7 +1655,7 @@ namespace MyNS
 		/// The resulting created/updated object (in case of success)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class ScrobbleShowsPostByTvmaze_idAndThetvdb_idAndImdb_idPostBody
@@ -1705,13 +1705,13 @@ namespace MyNS
 		/// A list of validation errors for this item (in case of error)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="errors")]
-		public string Errors { get; set; }
+		public object Errors { get; set; }
 		
 		/// <summary>
 		/// The request data that belonged to this response (in case of error)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// A human-readable error message (in case of error)
@@ -1723,7 +1723,7 @@ namespace MyNS
 		/// The resulting created/updated object (in case of success)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public enum UserFollowsNetworksGetByEmbedEmbed

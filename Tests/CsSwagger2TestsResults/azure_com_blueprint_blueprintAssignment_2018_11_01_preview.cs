@@ -196,7 +196,7 @@ namespace MyNS
 	/// A dictionary for parameters and their corresponding values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterValueCollection : System.Collections.Generic.Dictionary<string, System.String>
+	public class ParameterValueCollection : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -239,7 +239,7 @@ namespace MyNS
 	/// A dictionary which maps resource group placeholders to the resource groups which will be created.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceGroupValueCollection : System.Collections.Generic.Dictionary<string, System.String>
+	public class ResourceGroupValueCollection : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

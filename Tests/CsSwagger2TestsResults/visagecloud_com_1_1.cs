@@ -26,7 +26,7 @@ namespace MyNS
 		public string Message { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="payload")]
-		public string Payload { get; set; }
+		public object Payload { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public string Status { get; set; }
@@ -580,7 +580,7 @@ namespace MyNS
 		/// <param name="secretKey">The secretKey or readOnlyKey provided by VisageCloud</param>
 		/// <param name="collectionId">The id of the collection for which the data will be retrieved</param>
 		/// <returns>OK</returns>
-		public async Task<string> ExportCSVUsingGETAsync(string accessKey, string secretKey, string collectionId)
+		public async Task<object> ExportCSVUsingGETAsync(string accessKey, string secretKey, string collectionId)
 		{
 			var requestUri = "rest/v1.1/collection/export/csv?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -589,7 +589,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

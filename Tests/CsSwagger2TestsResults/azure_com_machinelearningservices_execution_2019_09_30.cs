@@ -168,7 +168,7 @@ namespace MyNS
 		public string BaseCondaEnvironment { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="condaDependencies")]
-		public string CondaDependencies { get; set; }
+		public object CondaDependencies { get; set; }
 		
 		/// <summary>
 		/// The python interpreter path. This is only used when user_managed_dependencies=True.

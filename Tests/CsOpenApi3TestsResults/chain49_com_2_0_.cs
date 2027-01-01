@@ -120,7 +120,7 @@ namespace MyNS
 		/// <param name="contract">return only transactions which affect specified contract (applicable only to coins which support contracts)</param>
 		/// <param name="secondary">specifies secondary (fiat) currency in which the token and total balances are returned in addition to crypto values</param>
 		/// <returns>OK</returns>
-		public async Task<string> GetAddressV2Async(int page, int pageSize, int fromBlock, int toBlock, GetAddressV2Details details, string contract, string secondary, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetAddressV2Async(int page, int pageSize, int fromBlock, int toBlock, GetAddressV2Details details, string contract, string secondary, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{blockchain}/v2/address/{address}?page="+page+"&pageSize="+pageSize+"&fromBlock="+fromBlock+"&toBlock="+toBlock+"&details=" + details+"&contract=" + (contract==null? "" : System.Uri.EscapeDataString(contract))+"&secondary=" + (secondary==null? "" : System.Uri.EscapeDataString(secondary));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -134,7 +134,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -457,7 +457,7 @@ namespace MyNS
 		/// GetTxSpecificV2 {blockchain}/v2/tx-specific/{txId}
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> GetTxSpecificV2Async(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetTxSpecificV2Async(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "{blockchain}/v2/tx-specific/{txId}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -471,7 +471,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -716,7 +716,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="rates")]
-		public string Rates { get; set; }
+		public object Rates { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="received")]
 		public string Received { get; set; }
@@ -955,7 +955,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="rates")]
-		public string Rates { get; set; }
+		public object Rates { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ts")]
 		public System.Nullable<System.Int32> Ts { get; set; }

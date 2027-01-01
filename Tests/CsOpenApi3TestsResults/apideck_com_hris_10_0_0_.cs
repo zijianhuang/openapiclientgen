@@ -4665,7 +4665,7 @@ namespace MyNS
 		public string Context { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -5179,7 +5179,7 @@ namespace MyNS
 		/// <returns>Companies</returns>
 		public async Task<GetHrisCompaniesResponse> CompaniesAllAsync(bool raw, string cursor, int limit, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "hris/companies?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "hris/companies?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5339,7 +5339,7 @@ namespace MyNS
 		/// <returns>Departments</returns>
 		public async Task<GetDepartmentsResponse> DepartmentsAllAsync(bool raw, string cursor, int limit, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "hris/departments?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "hris/departments?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5501,7 +5501,7 @@ namespace MyNS
 		/// <returns>Employees</returns>
 		public async Task<GetEmployeesResponse> EmployeesAllAsync(bool raw, string cursor, int limit, EmployeesFilter filter, EmployeesSort sort, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "hris/employees?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter=" + filter+"&sort=" + sort+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "hris/employees?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter="+filter+"&sort="+sort+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5657,7 +5657,7 @@ namespace MyNS
 		/// <returns>Payrolls</returns>
 		public async Task<GetPayrollsResponse> PayrollsAllAsync(bool raw, PayrollsFilter filter, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "hris/payrolls?raw="+raw+"&filter=" + filter+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "hris/payrolls?raw="+raw+"&filter="+filter+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5690,7 +5690,7 @@ namespace MyNS
 		/// <returns>EmployeePayrolls</returns>
 		public async Task<GetEmployeePayrollsResponse> EmployeePayrollsAllAsync(string employee_id, bool raw, PayrollsFilter filter, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "hris/payrolls/employees/"+ (employee_id==null? "" : System.Uri.EscapeDataString(employee_id))+"&raw="+raw+"&filter=" + filter+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "hris/payrolls/employees/"+ (employee_id==null? "" : System.Uri.EscapeDataString(employee_id))+"&raw="+raw+"&filter="+filter+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5785,7 +5785,7 @@ namespace MyNS
 		/// <returns>EmployeeSchedules</returns>
 		public async Task<GetEmployeeSchedulesResponse> EmployeeSchedulesAllAsync(string employee_id, bool raw, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "hris/schedules/employees/"+ (employee_id==null? "" : System.Uri.EscapeDataString(employee_id))+"&raw="+raw+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "hris/schedules/employees/"+ (employee_id==null? "" : System.Uri.EscapeDataString(employee_id))+"&raw="+raw+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5822,7 +5822,7 @@ namespace MyNS
 		/// <returns>TimeOffRequests</returns>
 		public async Task<GetTimeOffRequestsResponse> TimeOffRequestsAllAsync(bool raw, string cursor, int limit, TimeOffRequestsFilter filter, PassThroughQuery pass_through, string fields, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "hris/time-off-requests?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter=" + filter+"&pass_through=" + pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
+			var requestUri = "hris/time-off-requests?raw="+raw+"&cursor=" + (cursor==null? "" : System.Uri.EscapeDataString(cursor))+"&limit="+limit+"&filter="+filter+"&pass_through="+pass_through+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

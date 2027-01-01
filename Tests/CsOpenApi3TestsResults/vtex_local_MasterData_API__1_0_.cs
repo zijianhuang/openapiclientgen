@@ -986,7 +986,7 @@ namespace MyNS
 		/// Createorupdatepartialdocument api/dataentities/{acronym}/documents
 		/// </summary>
 		/// <param name="acronym">Identifies the kind of data</param>
-		public async Task CreateorupdatepartialdocumentAsync(string acronym, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task CreateorupdatepartialdocumentAsync(string acronym, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/dataentities/"+ (acronym==null? "" : System.Uri.EscapeDataString(acronym))+"/documents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1014,7 +1014,7 @@ namespace MyNS
 		/// Createnewdocument api/dataentities/{acronym}/documents
 		/// </summary>
 		/// <param name="acronym">Identifies the kind of data</param>
-		public async Task<Createnewdocument> CreatenewdocumentAsync(string acronym, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Createnewdocument> CreatenewdocumentAsync(string acronym, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/dataentities/"+ (acronym==null? "" : System.Uri.EscapeDataString(acronym))+"/documents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1043,7 +1043,7 @@ namespace MyNS
 		/// Createorupdateentiredocument api/dataentities/{acronym}/documents
 		/// </summary>
 		/// <param name="acronym">Identifies the kind of data</param>
-		public async Task CreateorupdateentiredocumentAsync(string acronym, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task CreateorupdateentiredocumentAsync(string acronym, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/dataentities/"+ (acronym==null? "" : System.Uri.EscapeDataString(acronym))+"/documents";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1129,7 +1129,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="acronym">Two letter word that identifies the data structure</param>
 		/// <param name="id">Id of the document</param>
-		public async Task UpdatepartialdocumentAsync(string acronym, string id, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task UpdatepartialdocumentAsync(string acronym, string id, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/dataentities/"+ (acronym==null? "" : System.Uri.EscapeDataString(acronym))+"/documents/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
@@ -1157,7 +1157,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="acronym">Two letter word that identifies the data structure</param>
 		/// <param name="id">Id of the document</param>
-		public async Task UpdateentiredocumentAsync(string acronym, string id, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task UpdateentiredocumentAsync(string acronym, string id, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/dataentities/"+ (acronym==null? "" : System.Uri.EscapeDataString(acronym))+"/documents/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);

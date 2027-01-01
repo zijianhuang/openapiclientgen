@@ -57,19 +57,19 @@ namespace MyNS
 		/// The Amazon Redshift schema name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The Amazon Redshift table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -101,7 +101,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="bucketName")]
-		public string BucketName { get; set; }
+		public object BucketName { get; set; }
 		
 		/// <summary>
 		/// The compression method used on a dataset.
@@ -119,31 +119,31 @@ namespace MyNS
 		/// The key of the Amazon S3 object. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="key")]
-		public string Key { get; set; }
+		public object Key { get; set; }
 		
 		/// <summary>
 		/// The end of S3 object's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of S3 object's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// The prefix filter for the S3 object name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="prefix")]
-		public string Prefix { get; set; }
+		public object Prefix { get; set; }
 		
 		/// <summary>
 		/// The version for the S3 object. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		public string Version { get; set; }
+		public object Version { get; set; }
 	}
 	
 	/// <summary>
@@ -173,13 +173,13 @@ namespace MyNS
 		/// Deserializer. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="deserializer")]
-		public string Deserializer { get; set; }
+		public object Deserializer { get; set; }
 		
 		/// <summary>
 		/// Serializer. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="serializer")]
-		public string Serializer { get; set; }
+		public object Serializer { get; set; }
 		
 		/// <summary>
 		/// Type of dataset storage format.
@@ -201,13 +201,13 @@ namespace MyNS
 		/// Specify the bucketName of amazon S3. Type: string (or Expression with resultType string)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bucketName")]
-		public string BucketName { get; set; }
+		public object BucketName { get; set; }
 		
 		/// <summary>
 		/// Specify the version of amazon S3. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		public string Version { get; set; }
+		public object Version { get; set; }
 	}
 	
 	/// <summary>
@@ -282,13 +282,13 @@ namespace MyNS
 		/// Specify the file name of dataset. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileName")]
-		public string FileName { get; set; }
+		public object FileName { get; set; }
 		
 		/// <summary>
 		/// Specify the folder path of dataset. Type: string (or Expression with resultType string)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="folderPath")]
-		public string FolderPath { get; set; }
+		public object FolderPath { get; set; }
 		
 		/// <summary>
 		/// Type of dataset storage location.
@@ -338,13 +338,13 @@ namespace MyNS
 		/// The name of the Azure Blob. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileName")]
-		public string FileName { get; set; }
+		public object FileName { get; set; }
 		
 		/// <summary>
 		/// The path of the Azure Blob storage. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="folderPath")]
-		public string FolderPath { get; set; }
+		public object FolderPath { get; set; }
 		
 		/// <summary>
 		/// The format definition of a storage.
@@ -356,19 +356,19 @@ namespace MyNS
 		/// The end of Azure Blob's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of Azure Blob's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// The root of blob path. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableRootLocation")]
-		public string TableRootLocation { get; set; }
+		public object TableRootLocation { get; set; }
 	}
 	
 	/// <summary>
@@ -402,13 +402,13 @@ namespace MyNS
 		/// The name of the Azure Data Lake Storage Gen2. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileName")]
-		public string FileName { get; set; }
+		public object FileName { get; set; }
 		
 		/// <summary>
 		/// The path of the Azure Data Lake Storage Gen2 storage. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="folderPath")]
-		public string FolderPath { get; set; }
+		public object FolderPath { get; set; }
 		
 		/// <summary>
 		/// The format definition of a storage.
@@ -428,7 +428,7 @@ namespace MyNS
 		/// Specify the fileSystem of azure blobFS. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileSystem")]
-		public string FileSystem { get; set; }
+		public object FileSystem { get; set; }
 	}
 	
 	/// <summary>
@@ -442,7 +442,7 @@ namespace MyNS
 		/// Specify the container of azure blob. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="container")]
-		public string Container { get; set; }
+		public object Container { get; set; }
 	}
 	
 	/// <summary>
@@ -456,7 +456,7 @@ namespace MyNS
 		/// The table name of the Azure Data Explorer database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 	}
 	
 	/// <summary>
@@ -506,13 +506,13 @@ namespace MyNS
 		/// The name of the file in the Azure Data Lake Store. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileName")]
-		public string FileName { get; set; }
+		public object FileName { get; set; }
 		
 		/// <summary>
 		/// Path to the folder in the Azure Data Lake Store. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="folderPath")]
-		public string FolderPath { get; set; }
+		public object FolderPath { get; set; }
 		
 		/// <summary>
 		/// The format definition of a storage.
@@ -578,13 +578,13 @@ namespace MyNS
 		/// The name of Azure MySQL database table. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// The Azure MySQL database table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -612,19 +612,19 @@ namespace MyNS
 		/// The schema name of the Azure PostgreSQL database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Azure PostgreSQL database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// The table name of the Azure PostgreSQL database which includes both schema and table. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -656,7 +656,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="indexName")]
-		public string IndexName { get; set; }
+		public object IndexName { get; set; }
 	}
 	
 	/// <summary>
@@ -684,19 +684,19 @@ namespace MyNS
 		/// The schema name of the Azure SQL Data Warehouse. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Azure SQL Data Warehouse. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -724,19 +724,19 @@ namespace MyNS
 		/// The schema name of the Azure SQL Managed Instance. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Azure SQL Managed Instance dataset. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -764,19 +764,19 @@ namespace MyNS
 		/// The schema name of the Azure SQL database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Azure SQL database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -808,7 +808,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -872,13 +872,13 @@ namespace MyNS
 		/// The keyspace of the Cassandra database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="keyspace")]
-		public string Keyspace { get; set; }
+		public object Keyspace { get; set; }
 		
 		/// <summary>
 		/// The table name of the Cassandra database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -906,7 +906,7 @@ namespace MyNS
 		/// The logical name of the entity. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="entityName")]
-		public string EntityName { get; set; }
+		public object EntityName { get; set; }
 	}
 	
 	/// <summary>
@@ -966,7 +966,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="collection")]
-		public string Collection { get; set; }
+		public object Collection { get; set; }
 	}
 	
 	/// <summary>
@@ -998,7 +998,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="collectionName")]
-		public string CollectionName { get; set; }
+		public object CollectionName { get; set; }
 	}
 	
 	/// <summary>
@@ -1026,7 +1026,7 @@ namespace MyNS
 		/// Custom dataset properties.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="typeProperties")]
-		public string TypeProperties { get; set; }
+		public object TypeProperties { get; set; }
 	}
 	
 	/// <summary>
@@ -1040,7 +1040,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the Dataset.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Dataset description.
@@ -1072,13 +1072,13 @@ namespace MyNS
 		/// Columns that define the physical type schema of the dataset. Type: array (or Expression with resultType array), itemType: DatasetSchemaDataElement.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// Columns that define the structure of the dataset. Type: array (or Expression with resultType array), itemType: DatasetDataElement.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="structure")]
-		public string Structure { get; set; }
+		public object Structure { get; set; }
 		
 		/// <summary>
 		/// Type of dataset.
@@ -1106,7 +1106,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -1162,13 +1162,13 @@ namespace MyNS
 		/// Name of the column. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
+		public object Name { get; set; }
 		
 		/// <summary>
 		/// Type of the column. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; }
+		public object Type { get; set; }
 	}
 	
 	/// <summary>
@@ -1210,13 +1210,13 @@ namespace MyNS
 		/// Name of the schema column. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
+		public object Name { get; set; }
 		
 		/// <summary>
 		/// Type of the schema column. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; }
+		public object Type { get; set; }
 	}
 	
 	/// <summary>
@@ -1258,19 +1258,19 @@ namespace MyNS
 		/// The Db2 schema name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The Db2 table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -1298,7 +1298,7 @@ namespace MyNS
 		/// The column delimiter. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="columnDelimiter")]
-		public string ColumnDelimiter { get; set; }
+		public object ColumnDelimiter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="compressionCodec")]
 		public System.Nullable<DelimitedTextDatasetTypePropertiesCompressionCodec> CompressionCodec { get; set; }
@@ -1313,19 +1313,19 @@ namespace MyNS
 		/// The code page name of the preferred encoding. If miss, the default value is UTF-8, unless BOM denotes another Unicode encoding. Refer to the name column of the table in the following link to set supported values: https://msdn.microsoft.com/library/system.text.encoding.aspx. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encodingName")]
-		public string EncodingName { get; set; }
+		public object EncodingName { get; set; }
 		
 		/// <summary>
 		/// The escape character. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="escapeChar")]
-		public string EscapeChar { get; set; }
+		public object EscapeChar { get; set; }
 		
 		/// <summary>
 		/// When used as input, treat the first row of data as headers. When used as output,write the headers into the output as the first row of data. The default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="firstRowAsHeader")]
-		public string FirstRowAsHeader { get; set; }
+		public object FirstRowAsHeader { get; set; }
 		
 		/// <summary>
 		/// Dataset location.
@@ -1339,19 +1339,19 @@ namespace MyNS
 		/// The null value string. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="nullValue")]
-		public string NullValue { get; set; }
+		public object NullValue { get; set; }
 		
 		/// <summary>
 		/// The quote character. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="quoteChar")]
-		public string QuoteChar { get; set; }
+		public object QuoteChar { get; set; }
 		
 		/// <summary>
 		/// The row delimiter. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rowDelimiter")]
-		public string RowDelimiter { get; set; }
+		public object RowDelimiter { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -1406,7 +1406,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="collectionName")]
-		public string CollectionName { get; set; }
+		public object CollectionName { get; set; }
 	}
 	
 	/// <summary>
@@ -1420,19 +1420,19 @@ namespace MyNS
 		/// The schema name of the Drill. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Drill. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -1478,7 +1478,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>
@@ -1506,7 +1506,7 @@ namespace MyNS
 		/// The logical name of the entity. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="entityName")]
-		public string EntityName { get; set; }
+		public object EntityName { get; set; }
 	}
 	
 	/// <summary>
@@ -1534,7 +1534,7 @@ namespace MyNS
 		/// The logical name of the entity. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="entityName")]
-		public string EntityName { get; set; }
+		public object EntityName { get; set; }
 	}
 	
 	/// <summary>
@@ -1590,19 +1590,19 @@ namespace MyNS
 		/// Specify a filter to be used to select a subset of files in the folderPath rather than all files. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileFilter")]
-		public string FileFilter { get; set; }
+		public object FileFilter { get; set; }
 		
 		/// <summary>
 		/// The name of the on-premises file system. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fileName")]
-		public string FileName { get; set; }
+		public object FileName { get; set; }
 		
 		/// <summary>
 		/// The path of the on-premises file system. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="folderPath")]
-		public string FolderPath { get; set; }
+		public object FolderPath { get; set; }
 		
 		/// <summary>
 		/// The format definition of a storage.
@@ -1614,13 +1614,13 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 	}
 	
 	/// <summary>
@@ -1642,7 +1642,7 @@ namespace MyNS
 		/// The table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -1670,19 +1670,19 @@ namespace MyNS
 		/// The database name of the Google BigQuery. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dataset")]
-		public string Dataset { get; set; }
+		public object Dataset { get; set; }
 		
 		/// <summary>
 		/// The table name of the Google BigQuery. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using database + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -1710,13 +1710,13 @@ namespace MyNS
 		/// Specify the bucketName of Google Cloud Storage. Type: string (or Expression with resultType string)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bucketName")]
-		public string BucketName { get; set; }
+		public object BucketName { get; set; }
 		
 		/// <summary>
 		/// Specify the version of Google Cloud Storage. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="version")]
-		public string Version { get; set; }
+		public object Version { get; set; }
 	}
 	
 	/// <summary>
@@ -1730,19 +1730,19 @@ namespace MyNS
 		/// The schema name of Greenplum. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of Greenplum. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -1792,19 +1792,19 @@ namespace MyNS
 		/// The schema name of the Hive. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Hive. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -1848,7 +1848,7 @@ namespace MyNS
 		///request-header-name-n:request-header-value-n Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalHeaders")]
-		public string AdditionalHeaders { get; set; }
+		public object AdditionalHeaders { get; set; }
 		
 		/// <summary>
 		/// The compression method used on a dataset.
@@ -1866,19 +1866,19 @@ namespace MyNS
 		/// The relative URL based on the URL in the HttpLinkedService refers to an HTTP file Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="relativeUrl")]
-		public string RelativeUrl { get; set; }
+		public object RelativeUrl { get; set; }
 		
 		/// <summary>
 		/// The body for the HTTP request. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestBody")]
-		public string RequestBody { get; set; }
+		public object RequestBody { get; set; }
 		
 		/// <summary>
 		/// The HTTP method for the HTTP request. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestMethod")]
-		public string RequestMethod { get; set; }
+		public object RequestMethod { get; set; }
 	}
 	
 	/// <summary>
@@ -1892,7 +1892,7 @@ namespace MyNS
 		/// Specify the relativeUrl of http server. Type: string (or Expression with resultType string)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="relativeUrl")]
-		public string RelativeUrl { get; set; }
+		public object RelativeUrl { get; set; }
 	}
 	
 	/// <summary>
@@ -1920,19 +1920,19 @@ namespace MyNS
 		/// The schema name of the Impala. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Impala. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -1974,7 +1974,7 @@ namespace MyNS
 		/// The Informix table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2022,7 +2022,7 @@ namespace MyNS
 		/// The code page name of the preferred encoding. If not specified, the default value is UTF-8, unless BOM denotes another Unicode encoding. Refer to the name column of the table in the following link to set supported values: https://msdn.microsoft.com/library/system.text.encoding.aspx. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encodingName")]
-		public string EncodingName { get; set; }
+		public object EncodingName { get; set; }
 		
 		/// <summary>
 		/// Dataset location.
@@ -2044,7 +2044,7 @@ namespace MyNS
 		/// The code page name of the preferred encoding. If not provided, the default value is 'utf-8', unless the byte order mark (BOM) denotes another Unicode encoding. The full list of supported values can be found in the 'Name' column of the table of encodings in the following reference: https://go.microsoft.com/fwlink/?linkid=861078. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encodingName")]
-		public string EncodingName { get; set; }
+		public object EncodingName { get; set; }
 		
 		/// <summary>
 		/// JSON format file pattern. A property of JsonFormat.
@@ -2056,19 +2056,19 @@ namespace MyNS
 		/// The JSONPath of the JSON array element to be flattened. Example: "$.ArrayPath". Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonNodeReference")]
-		public string JsonNodeReference { get; set; }
+		public object JsonNodeReference { get; set; }
 		
 		/// <summary>
 		/// The JSONPath definition for each column mapping with a customized column name to extract data from JSON file. For fields under root object, start with "$"; for fields inside the array chosen by jsonNodeReference property, start from the array element. Example: {"Column1": "$.Column1Path", "Column2": "Column2PathInArray"}. Type: object (or Expression with resultType object).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonPathDefinition")]
-		public string JsonPathDefinition { get; set; }
+		public object JsonPathDefinition { get; set; }
 		
 		/// <summary>
 		/// The character used to separate nesting levels. Default value is '.' (dot). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="nestingSeparator")]
-		public string NestingSeparator { get; set; }
+		public object NestingSeparator { get; set; }
 	}
 	
 	/// <summary>
@@ -2152,7 +2152,7 @@ namespace MyNS
 		/// The Microsoft Access table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2184,7 +2184,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="collectionName")]
-		public string CollectionName { get; set; }
+		public object CollectionName { get; set; }
 	}
 	
 	/// <summary>
@@ -2216,7 +2216,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="collection")]
-		public string Collection { get; set; }
+		public object Collection { get; set; }
 	}
 	
 	/// <summary>
@@ -2244,7 +2244,7 @@ namespace MyNS
 		/// The MySQL table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2272,19 +2272,19 @@ namespace MyNS
 		/// The schema name of the Netezza. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Netezza. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2312,7 +2312,7 @@ namespace MyNS
 		/// The OData resource path. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>
@@ -2340,7 +2340,7 @@ namespace MyNS
 		/// The ODBC table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2370,7 +2370,7 @@ namespace MyNS
 		/// A predicate expression that can be used to filter the specific rows to extract from Office 365. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="predicate")]
-		public string Predicate { get; set; }
+		public object Predicate { get; set; }
 		
 		/// <summary>
 		/// Name of the dataset to extract from Office 365. Type: string (or Expression with resultType string).
@@ -2378,7 +2378,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2420,19 +2420,19 @@ namespace MyNS
 		/// The schema name of the on-premises Oracle database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the on-premises Oracle database. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2573,19 +2573,19 @@ namespace MyNS
 		/// The schema name of the Phoenix. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Phoenix. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2627,19 +2627,19 @@ namespace MyNS
 		/// The PostgreSQL schema name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The PostgreSQL table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2653,19 +2653,19 @@ namespace MyNS
 		/// The schema name of the Presto. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Presto. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2721,7 +2721,7 @@ namespace MyNS
 		/// The relational table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -2763,31 +2763,31 @@ namespace MyNS
 		/// The additional HTTP headers in the request to the RESTful API. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalHeaders")]
-		public string AdditionalHeaders { get; set; }
+		public object AdditionalHeaders { get; set; }
 		
 		/// <summary>
 		/// The pagination rules to compose next page requests. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="paginationRules")]
-		public string PaginationRules { get; set; }
+		public object PaginationRules { get; set; }
 		
 		/// <summary>
 		/// The relative URL to the resource that the RESTful API provides. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="relativeUrl")]
-		public string RelativeUrl { get; set; }
+		public object RelativeUrl { get; set; }
 		
 		/// <summary>
 		/// The HTTP request body to the RESTful API if requestMethod is POST. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestBody")]
-		public string RequestBody { get; set; }
+		public object RequestBody { get; set; }
 		
 		/// <summary>
 		/// The HTTP method used to call the RESTful API. The default is GET. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestMethod")]
-		public string RequestMethod { get; set; }
+		public object RequestMethod { get; set; }
 	}
 	
 	/// <summary>
@@ -2829,7 +2829,7 @@ namespace MyNS
 		/// The Salesforce object API name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="objectApiName")]
-		public string ObjectApiName { get; set; }
+		public object ObjectApiName { get; set; }
 	}
 	
 	/// <summary>
@@ -2857,7 +2857,7 @@ namespace MyNS
 		/// The Salesforce Service Cloud object API name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="objectApiName")]
-		public string ObjectApiName { get; set; }
+		public object ObjectApiName { get; set; }
 	}
 	
 	/// <summary>
@@ -2897,7 +2897,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>
@@ -2929,7 +2929,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>
@@ -2957,13 +2957,13 @@ namespace MyNS
 		/// The schema name of SAP HANA. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of SAP HANA. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 	}
 	
 	/// <summary>
@@ -2993,13 +2993,13 @@ namespace MyNS
 		/// The ID of request for delta loading. Once it is set, only data with requestId larger than the value of this property will be retrieved. The default value is 0. Type: integer (or Expression with resultType integer ).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="baseRequestId")]
-		public string BaseRequestId { get; set; }
+		public object BaseRequestId { get; set; }
 		
 		/// <summary>
 		/// Whether to exclude the records of the last request. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="excludeLastRequest")]
-		public string ExcludeLastRequest { get; set; }
+		public object ExcludeLastRequest { get; set; }
 		
 		/// <summary>
 		/// The name of the Open Hub Destination with destination type as Database Table. Type: string (or Expression with resultType string).
@@ -3007,7 +3007,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="openHubDestinationName")]
-		public string OpenHubDestinationName { get; set; }
+		public object OpenHubDestinationName { get; set; }
 	}
 	
 	/// <summary>
@@ -3039,7 +3039,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -3089,19 +3089,19 @@ namespace MyNS
 		/// The schema name of the Spark. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Spark. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -3143,19 +3143,19 @@ namespace MyNS
 		/// The schema name of the SQL Server dataset. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the SQL Server dataset. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -3197,7 +3197,7 @@ namespace MyNS
 		/// The Sybase table name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -3225,13 +3225,13 @@ namespace MyNS
 		/// The database name of Teradata. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="database")]
-		public string Database { get; set; }
+		public object Database { get; set; }
 		
 		/// <summary>
 		/// The table name of Teradata. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 	}
 	
 	/// <summary>
@@ -3245,55 +3245,55 @@ namespace MyNS
 		/// The column delimiter. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="columnDelimiter")]
-		public string ColumnDelimiter { get; set; }
+		public object ColumnDelimiter { get; set; }
 		
 		/// <summary>
 		/// The code page name of the preferred encoding. If miss, the default value is ΓÇ£utf-8ΓÇ¥, unless BOM denotes another Unicode encoding. Refer to the ΓÇ£NameΓÇ¥ column of the table in the following link to set supported values: https://msdn.microsoft.com/library/system.text.encoding.aspx. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="encodingName")]
-		public string EncodingName { get; set; }
+		public object EncodingName { get; set; }
 		
 		/// <summary>
 		/// The escape character. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="escapeChar")]
-		public string EscapeChar { get; set; }
+		public object EscapeChar { get; set; }
 		
 		/// <summary>
 		/// When used as input, treat the first row of data as headers. When used as output,write the headers into the output as the first row of data. The default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="firstRowAsHeader")]
-		public string FirstRowAsHeader { get; set; }
+		public object FirstRowAsHeader { get; set; }
 		
 		/// <summary>
 		/// The null value string. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="nullValue")]
-		public string NullValue { get; set; }
+		public object NullValue { get; set; }
 		
 		/// <summary>
 		/// The quote character. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="quoteChar")]
-		public string QuoteChar { get; set; }
+		public object QuoteChar { get; set; }
 		
 		/// <summary>
 		/// The row delimiter. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rowDelimiter")]
-		public string RowDelimiter { get; set; }
+		public object RowDelimiter { get; set; }
 		
 		/// <summary>
 		/// The number of lines/rows to be skipped when parsing text files. The default value is 0. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="skipLineCount")]
-		public string SkipLineCount { get; set; }
+		public object SkipLineCount { get; set; }
 		
 		/// <summary>
 		/// Treat empty column values in the text file as null. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="treatEmptyAsNull")]
-		public string TreatEmptyAsNull { get; set; }
+		public object TreatEmptyAsNull { get; set; }
 	}
 	
 	/// <summary>
@@ -3307,19 +3307,19 @@ namespace MyNS
 		/// The schema name of the Vertica. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// The table name of the Vertica. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="table")]
-		public string Table { get; set; }
+		public object Table { get; set; }
 		
 		/// <summary>
 		/// This property will be retired. Please consider using schema + table properties instead.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableName")]
-		public string TableName { get; set; }
+		public object TableName { get; set; }
 	}
 	
 	/// <summary>
@@ -3365,13 +3365,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="index")]
-		public string Index { get; set; }
+		public object Index { get; set; }
 		
 		/// <summary>
 		/// The relative URL to the web page from the linked service URL. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>

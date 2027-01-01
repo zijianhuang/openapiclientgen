@@ -688,7 +688,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 		
 		/// <summary>
 		/// Required

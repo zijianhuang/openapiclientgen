@@ -131,7 +131,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="components")]
-		public string[] Components { get; set; }
+		public object[] Components { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -177,7 +177,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="preview_payload")]
-		public string Preview_payload { get; set; }
+		public object Preview_payload { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -417,7 +417,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="components")]
-		public string[] Components { get; set; }
+		public object[] Components { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="created_at")]
 		public System.Nullable<System.DateTimeOffset> Created_at { get; set; }
@@ -473,7 +473,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="preview_payload")]
-		public string Preview_payload { get; set; }
+		public object Preview_payload { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -488,7 +488,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 	}
 	
 	/// <summary>
@@ -529,7 +529,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 	}
 	
 	/// <summary>
@@ -642,7 +642,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="footer_html")]
 		public string Footer_html { get; set; }

@@ -23,7 +23,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -102,10 +102,10 @@ namespace MyNS
 		public string Created_at { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="outputs")]
-		public string Outputs { get; set; }
+		public object Outputs { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -126,7 +126,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="userdata")]
-		public string Userdata { get; set; }
+		public object Userdata { get; set; }
 		
 		/// <summary>
 		/// Required

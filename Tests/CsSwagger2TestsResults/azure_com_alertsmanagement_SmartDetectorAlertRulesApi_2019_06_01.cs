@@ -89,7 +89,7 @@ namespace MyNS
 		/// The resource tags.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 		
 		/// <summary>
 		/// The resource type.
@@ -277,9 +277,9 @@ namespace MyNS
 		/// <summary>
 		/// The resource location.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(global)]
+		[System.ComponentModel.DefaultValue("global")]
 		[System.Runtime.Serialization.DataMember(Name="location")]
-		public string Location { get; set; } = global;
+		public string Location { get; set; } = "global";
 		
 		/// <summary>
 		/// The resource name.
@@ -291,7 +291,7 @@ namespace MyNS
 		/// The resource tags.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 		
 		/// <summary>
 		/// The resource type.
@@ -337,7 +337,7 @@ namespace MyNS
 		/// The detector's parameters.'
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// The Smart Detector supported resource types. By default this is not populated, unless it's specified in expandDetector

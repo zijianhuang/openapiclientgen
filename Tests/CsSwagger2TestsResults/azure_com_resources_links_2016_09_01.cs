@@ -87,7 +87,7 @@ namespace MyNS
 		/// The resource link object.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; }
+		public object Type { get; set; }
 	}
 	
 	/// <summary>

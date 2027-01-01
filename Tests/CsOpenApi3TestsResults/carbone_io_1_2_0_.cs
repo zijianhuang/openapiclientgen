@@ -217,7 +217,7 @@ namespace MyNS
 		/// Optional - Object|Array, extra data accessible in the template with {c.} instead of {d.}
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="complement")]
-		public string Complement { get; set; }
+		public object Complement { get; set; }
 		
 		/// <summary>
 		/// Optional - Convert the document into another format. Accepted values: ods xlsx xls csv pdf txt odp ppt pptx jpg png odt doc docx txt jpg png epub html xml idml. List of supported formats: https://carbone.io/documentation.html#supported-files-and-features-list
@@ -229,7 +229,7 @@ namespace MyNS
 		/// Optional - Currency exchange rates for conversions from `currencySource` to `currencyTarget`. Learn more: https://carbone.io/documentation.html#formatc-precisionorformat-
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currencyRates")]
-		public string CurrencyRates { get; set; }
+		public object CurrencyRates { get; set; }
 		
 		/// <summary>
 		/// Optional - Currency source coming from your JSON data. The option is used by `formatC` to convert the currency based on the `currencyTarget` and `currencyRates`. Learn more: https://carbone.io/documentation.html#formatc-precisionorformat-
@@ -249,13 +249,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Optional - List of enumerations, use it in reports with `convEnum` formatters, documentation: https://carbone.io/documentation.html#convenum-type-
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enum")]
-		public string Enum { get; set; }
+		public object Enum { get; set; }
 		
 		/// <summary>
 		/// Optional - If true, the report content is refreshed at the end of the rendering process. To use this option, `convertTo` has to be defined. It is mostly used to refresh a table of content.
@@ -285,7 +285,7 @@ namespace MyNS
 		/// Optional - When the report is generated, all text between `{t( )}` is replaced with the corresponding translation. The `lang` option is required to select the correct translation. Learn more: https://carbone.io/documentation.html#translations
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="translations")]
-		public string Translations { get; set; }
+		public object Translations { get; set; }
 		
 		/// <summary>
 		/// Optional - Predefine alias, related documenation: https://carbone.io/documentation.html#alias

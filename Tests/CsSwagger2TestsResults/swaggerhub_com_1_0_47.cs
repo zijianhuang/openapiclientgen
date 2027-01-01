@@ -269,7 +269,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="items")]
-		public string[] Items { get; set; }
+		public object[] Items { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="offset")]
 		public System.Nullable<System.Int32> Offset { get; set; }
@@ -545,7 +545,7 @@ namespace MyNS
 		/// <param name="api">API name (case-sensitive)</param>
 		/// <param name="version">Version identifier (case-sensitive)</param>
 		/// <returns>The Swagger API in requested format</returns>
-		public async Task<string> GetDefinitionAsync(string owner, string api, string version)
+		public async Task<object> GetDefinitionAsync(string owner, string api, string version)
 		{
 			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -554,7 +554,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -597,7 +597,7 @@ namespace MyNS
 		/// <param name="api">API name (case-sensitive)</param>
 		/// <param name="version">Version identifier (case-sensitive)</param>
 		/// <returns>The Swagger API in JSON format</returns>
-		public async Task<string> GetJsonDefinitionAsync(string owner, string api, string version)
+		public async Task<object> GetJsonDefinitionAsync(string owner, string api, string version)
 		{
 			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"/swagger.json";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -606,7 +606,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -811,7 +811,7 @@ namespace MyNS
 		/// <param name="domain">Domain name (case-sensitive)</param>
 		/// <param name="version">Version identifier (case-sensitive)</param>
 		/// <returns>The Swagger domain in requested format</returns>
-		public async Task<string> GetDomainDefinitionAsync(string owner, string domain, string version)
+		public async Task<object> GetDomainDefinitionAsync(string owner, string domain, string version)
 		{
 			var requestUri = "domains/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (domain==null? "" : System.Uri.EscapeDataString(domain))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -820,7 +820,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -863,7 +863,7 @@ namespace MyNS
 		/// <param name="domain">Domain name (case-sensitive)</param>
 		/// <param name="version">Version identifier (case-sensitive)</param>
 		/// <returns>Definition in JSON format</returns>
-		public async Task<string> GetDomainJsonDefinitionAsync(string owner, string domain, string version)
+		public async Task<object> GetDomainJsonDefinitionAsync(string owner, string domain, string version)
 		{
 			var requestUri = "domains/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (domain==null? "" : System.Uri.EscapeDataString(domain))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"/domain.json";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -872,7 +872,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

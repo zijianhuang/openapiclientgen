@@ -661,7 +661,7 @@ namespace MyNS
 		public GET_lists_date_list_jsonReturnResultsBooks[] GET_lists_date_list_jsonReturnResultsBooks { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="corrections")]
-		public string[] Corrections { get; set; }
+		public object[] Corrections { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="display_name")]
 		public string Display_name { get; set; }

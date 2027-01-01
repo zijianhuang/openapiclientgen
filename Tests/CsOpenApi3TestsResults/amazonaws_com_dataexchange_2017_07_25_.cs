@@ -3519,7 +3519,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task<SendApiAssetResponse> SendApiAssetAsync(System.Collections.Generic.Dictionary<string, string> QueryStringParameters, SendApiAssetPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "v1#x-amzn-dataexchange-asset-id&x-amzn-dataexchange-data-set-id&x-amzn-dataexchange-revision-id?QueryStringParameters=" + QueryStringParameters;
+			var requestUri = "v1#x-amzn-dataexchange-asset-id&x-amzn-dataexchange-data-set-id&x-amzn-dataexchange-revision-id?QueryStringParameters="+QueryStringParameters;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;

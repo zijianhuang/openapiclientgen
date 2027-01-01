@@ -1021,7 +1021,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ContextMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ContextMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1058,7 +1058,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EntityAttributes : System.Collections.Generic.Dictionary<string, System.String>
+	public class EntityAttributes : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1930,7 +1930,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RecordAttribute : System.Collections.Generic.Dictionary<string, System.String>
+	public class RecordAttribute : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

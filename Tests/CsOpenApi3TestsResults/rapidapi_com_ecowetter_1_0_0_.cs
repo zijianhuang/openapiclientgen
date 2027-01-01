@@ -46,7 +46,7 @@ namespace MyNS
 		/// <param name="from">Startdatum der Abfrage im Format (JJJJ-MM-DD)</param>
 		/// <param name="to">Enddatum der Abfrage im Format (JJJJ-MM-DD)</param>
 		/// <returns>OK</returns>
-		public async Task<string> DefaultGetByQAndFromAndToAsync(string q, string from, string to, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> DefaultGetByQAndFromAndToAsync(string q, string from, string to, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "public/history?q=" + (q==null? "" : System.Uri.EscapeDataString(q))+"&from=" + (from==null? "" : System.Uri.EscapeDataString(from))+"&to=" + (to==null? "" : System.Uri.EscapeDataString(to));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -60,7 +60,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

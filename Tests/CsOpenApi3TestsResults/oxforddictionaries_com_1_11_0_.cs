@@ -677,7 +677,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A mapping of filters available per endpoints.
@@ -1356,7 +1356,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of languages available.
@@ -1458,7 +1458,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of inflections matching a given word
@@ -1481,7 +1481,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of found ngrams along with their frequencies
@@ -1559,7 +1559,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A mapping of regions available.
@@ -1580,7 +1580,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of entries and all the data related to them
@@ -1701,7 +1701,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of entries and all the data related to them
@@ -1724,7 +1724,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Frequency information for a given entity
@@ -1797,7 +1797,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of found words along with their frequencies
@@ -1904,7 +1904,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of found synonyms or antonyms
@@ -1973,7 +1973,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Mapping of labels available.
@@ -2020,7 +2020,7 @@ namespace MyNS
 		/// Additional Information provided by OUP
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// A list of found words

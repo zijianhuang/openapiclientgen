@@ -2368,10 +2368,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2383,7 +2383,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2606,10 +2606,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2621,7 +2621,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2647,10 +2647,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2662,7 +2662,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2688,10 +2688,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2703,7 +2703,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2729,10 +2729,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2744,7 +2744,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2770,10 +2770,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2785,7 +2785,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2811,10 +2811,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2826,7 +2826,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2852,10 +2852,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2867,7 +2867,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2893,10 +2893,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2908,7 +2908,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2934,10 +2934,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2949,7 +2949,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -2975,10 +2975,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -2990,7 +2990,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3016,10 +3016,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3031,7 +3031,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3057,10 +3057,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3072,7 +3072,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3098,10 +3098,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3113,7 +3113,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3139,10 +3139,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3154,7 +3154,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3180,10 +3180,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3195,7 +3195,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3221,10 +3221,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3236,7 +3236,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3262,10 +3262,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3277,7 +3277,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3303,10 +3303,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3318,7 +3318,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3344,10 +3344,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3359,7 +3359,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3385,10 +3385,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3400,7 +3400,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3426,10 +3426,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3441,7 +3441,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3467,10 +3467,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3482,7 +3482,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3508,10 +3508,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3523,7 +3523,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3549,10 +3549,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3564,7 +3564,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -3590,10 +3590,10 @@ namespace MyNS
 		public FilterQueryOption Filter { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfMatch { get; set; }
+		public object IfMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string IfNoneMatch { get; set; }
+		public object IfNoneMatch { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public InlineCountQueryOption InlineCount { get; set; }
@@ -3605,7 +3605,7 @@ namespace MyNS
 		public ODataRawQueryOptions RawValues { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Request { get; set; }
+		public object Request { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public SelectExpandQueryOption SelectExpand { get; set; }
@@ -4798,7 +4798,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Bank Account to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> BankAccounts_PostAsync(BankAccountDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> BankAccounts_PostAsync(BankAccountDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bankAccounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4814,7 +4814,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4828,7 +4828,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Bank Accounts to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> BankAccounts_ProcessBatchAsync(BatchItem_BankAccountDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> BankAccounts_ProcessBatchAsync(BatchItem_BankAccountDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bankAccounts/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -4844,7 +4844,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4859,7 +4859,7 @@ namespace MyNS
 		/// <param name="id">Id of Bank Account to remove.</param>
 		/// <param name="timestamp">Timestamp of Bank Account to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> BankAccounts_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> BankAccounts_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bankAccounts/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4873,7 +4873,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4916,7 +4916,7 @@ namespace MyNS
 		/// <param name="id">Id of Bank Account to update.</param>
 		/// <param name="requestBody">Information of Bank Account to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> BankAccounts_PutAsync(long id, BankAccountDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> BankAccounts_PutAsync(long id, BankAccountDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/bankAccounts/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -4932,7 +4932,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5004,7 +5004,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Cash Receipt to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashPayments_PostAsync(CashPaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashPayments_PostAsync(CashPaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashPayments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5020,7 +5020,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5034,7 +5034,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Cash Receipts to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashPayments_ProcessBatchAsync(BatchItem_CashPaymentDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashPayments_ProcessBatchAsync(BatchItem_CashPaymentDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashPayments/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5050,7 +5050,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5065,7 +5065,7 @@ namespace MyNS
 		/// <param name="id">Id of Cash Receipt to remove.</param>
 		/// <param name="timestamp">Timestamp of Cash Receipt to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashPayments_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashPayments_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashPayments/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5079,7 +5079,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5122,7 +5122,7 @@ namespace MyNS
 		/// <param name="id">Id of Cash Receipt to update.</param>
 		/// <param name="requestBody">Information of Cash Receipt to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashPayments_PutAsync(long id, CashPaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashPayments_PutAsync(long id, CashPaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashPayments/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5138,7 +5138,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5181,7 +5181,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Cash Receipt to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashReceipts_PostAsync(CashReceiptDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashReceipts_PostAsync(CashReceiptDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashReceipts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5197,7 +5197,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5211,7 +5211,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Cash Receipts to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashReceipts_ProcessBatchAsync(BatchItem_CashReceiptDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashReceipts_ProcessBatchAsync(BatchItem_CashReceiptDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashReceipts/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5227,7 +5227,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5242,7 +5242,7 @@ namespace MyNS
 		/// <param name="id">Id of Cash Receipt to remove.</param>
 		/// <param name="timestamp">Timestamp of Cash Receipt to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashReceipts_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashReceipts_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashReceipts/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5256,7 +5256,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5299,7 +5299,7 @@ namespace MyNS
 		/// <param name="id">Id of Cash Receipt to update.</param>
 		/// <param name="requestBody">Information of Cash Receipt to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> CashReceipts_PutAsync(long id, CashReceiptDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> CashReceipts_PutAsync(long id, CashReceiptDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/cashReceipts/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5315,7 +5315,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5496,7 +5496,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Customer to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Customers_PostAsync(CustomerDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Customers_PostAsync(CustomerDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5512,7 +5512,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5526,7 +5526,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Customers to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Customers_ProcessBatchAsync(BatchItem_CustomerDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Customers_ProcessBatchAsync(BatchItem_CustomerDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5542,7 +5542,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5557,7 +5557,7 @@ namespace MyNS
 		/// <param name="id">Id of Customer to remove.</param>
 		/// <param name="timestamp">Timestamp of Customer to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Customers_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Customers_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5571,7 +5571,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5615,7 +5615,7 @@ namespace MyNS
 		/// <param name="id">Id of Customer to update.</param>
 		/// <param name="requestBody">Information of Customer to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Customers_PutAsync(long id, CustomerDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Customers_PutAsync(long id, CustomerDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/customers/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5631,7 +5631,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5757,7 +5757,7 @@ namespace MyNS
 		/// Email_SendEmailStatement v1/email/sendEmailStatement
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Email_SendEmailStatementAsync(EmailStatementDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Email_SendEmailStatementAsync(EmailStatementDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/email/sendEmailStatement";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5773,7 +5773,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5787,7 +5787,7 @@ namespace MyNS
 		/// Email_SendQuote v1/email/sendQuote
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Email_SendQuoteAsync(EmailQuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Email_SendQuoteAsync(EmailQuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/email/sendQuote";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5803,7 +5803,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5817,7 +5817,7 @@ namespace MyNS
 		/// Email_SendSalesInvoice v1/email/sendSalesInvoice
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> Email_SendSalesInvoiceAsync(SalesInvoiceEmailInfoDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Email_SendSalesInvoiceAsync(SalesInvoiceEmailInfoDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/email/sendSalesInvoice";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5833,7 +5833,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5934,7 +5934,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Payment to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Payments_PostAsync(PaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Payments_PostAsync(PaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/payments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5950,7 +5950,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5964,7 +5964,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Payments to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Payments_ProcessBatchAsync(BatchItem_PaymentDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Payments_ProcessBatchAsync(BatchItem_PaymentDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/payments/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -5980,7 +5980,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5995,7 +5995,7 @@ namespace MyNS
 		/// <param name="id">Id of Payment to remove.</param>
 		/// <param name="timestamp">Timestamp of Payment to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Payments_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Payments_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/payments/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6009,7 +6009,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6052,7 +6052,7 @@ namespace MyNS
 		/// <param name="id">Id of Payment to update.</param>
 		/// <param name="requestBody">Information of Payment to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Payments_PutAsync(long id, PaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Payments_PutAsync(long id, PaymentDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/payments/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6068,7 +6068,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6140,7 +6140,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Product to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Products_PostAsync(ProductDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Products_PostAsync(ProductDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6156,7 +6156,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6170,7 +6170,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Products to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Products_ProcessBatchAsync(BatchItem_ProductDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Products_ProcessBatchAsync(BatchItem_ProductDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6186,7 +6186,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6201,7 +6201,7 @@ namespace MyNS
 		/// <param name="id">Id of Product to remove.</param>
 		/// <param name="timestamp">Timestamp of Product to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Products_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Products_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6215,7 +6215,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6258,7 +6258,7 @@ namespace MyNS
 		/// <param name="id">Id of Product to update.</param>
 		/// <param name="requestBody">Information of Product to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Products_PutAsync(long id, ProductDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Products_PutAsync(long id, ProductDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/products/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6274,7 +6274,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6317,7 +6317,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Purchase to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Purchases_PostAsync(PurchaseDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Purchases_PostAsync(PurchaseDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/purchases";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6333,7 +6333,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6347,7 +6347,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Purchases to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Purchases_ProcessBatchAsync(BatchItem_PurchaseDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Purchases_ProcessBatchAsync(BatchItem_PurchaseDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/purchases/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6363,7 +6363,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6378,7 +6378,7 @@ namespace MyNS
 		/// <param name="id">Id of Purchase to remove.</param>
 		/// <param name="timestamp">Timestamp of Purchase to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Purchases_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Purchases_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/purchases/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6392,7 +6392,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6435,7 +6435,7 @@ namespace MyNS
 		/// <param name="id">Id of Purchase to update.</param>
 		/// <param name="requestBody">Information of Purchase to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Purchases_PutAsync(long id, PurchaseDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Purchases_PutAsync(long id, PurchaseDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/purchases/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6451,7 +6451,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6494,7 +6494,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Quote to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_PostAsync(QuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_PostAsync(QuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6510,7 +6510,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6524,7 +6524,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Quote to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_ProcessBatchAsync(BatchItem_QuoteDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_ProcessBatchAsync(BatchItem_QuoteDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6540,7 +6540,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6554,7 +6554,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">Id of Quote to close</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_CloseAsync(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_CloseAsync(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes/close/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6563,7 +6563,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6577,7 +6577,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Quote to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_Post_CreateQuoteWithGeneratingReferenceAsync(QuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_Post_CreateQuoteWithGeneratingReferenceAsync(QuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes/createQuoteWithGeneratingReference";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6593,7 +6593,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6608,7 +6608,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Id of Quote to generate</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_Post_GenerateSaleInvoiceAsync(QuoteGeneratingInvoiceDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_Post_GenerateSaleInvoiceAsync(QuoteGeneratingInvoiceDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes/generateSaleInvoice";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6624,7 +6624,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6638,7 +6638,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="id">Id of Quote to reopen</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_ReopenAsync(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_ReopenAsync(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes/reopen/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6647,7 +6647,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6662,7 +6662,7 @@ namespace MyNS
 		/// <param name="id">Id of Quote to remove.</param>
 		/// <param name="timestamp">Timestamp of Quote to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6676,7 +6676,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6719,7 +6719,7 @@ namespace MyNS
 		/// <param name="id">Id of Quote to update.</param>
 		/// <param name="requestBody">Information of Quote to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Quote_PutAsync(long id, QuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Quote_PutAsync(long id, QuoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/quotes/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6735,7 +6735,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6807,7 +6807,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Sales Credit Note to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesCreditNotes_PostAsync(SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesCreditNotes_PostAsync(SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesCreditNotes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6823,7 +6823,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6837,7 +6837,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Sales Credit Notes to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesCreditNotes_ProcessBatchAsync(BatchItem_SalesInvoiceCreditNoteDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesCreditNotes_ProcessBatchAsync(BatchItem_SalesInvoiceCreditNoteDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesCreditNotes/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6853,7 +6853,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6868,7 +6868,7 @@ namespace MyNS
 		/// <param name="id">Id of Sales Credit Note to remove.</param>
 		/// <param name="timestamp">Timestamp of Sales Credit Note to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesCreditNotes_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesCreditNotes_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesCreditNotes/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -6882,7 +6882,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6925,7 +6925,7 @@ namespace MyNS
 		/// <param name="id">Id of Sales Credit Note to update.</param>
 		/// <param name="requestBody">Information of Sales Credit Note to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesCreditNotes_PutAsync(long id, SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesCreditNotes_PutAsync(long id, SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesCreditNotes/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -6941,7 +6941,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6984,7 +6984,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Sales Entry to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesEntries_PostAsync(SalesEntryDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesEntries_PostAsync(SalesEntryDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesEntries";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7000,7 +7000,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7014,7 +7014,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Sales Entries to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesEntries_ProcessBatchAsync(BatchItem_SalesEntryDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesEntries_ProcessBatchAsync(BatchItem_SalesEntryDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesEntries/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7030,7 +7030,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7045,7 +7045,7 @@ namespace MyNS
 		/// <param name="id">Id of Sales Entry to remove.</param>
 		/// <param name="timestamp">Timestamp of Sales Entry to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesEntries_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesEntries_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesEntries/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -7059,7 +7059,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7102,7 +7102,7 @@ namespace MyNS
 		/// <param name="id">Id of Sales Entry to update.</param>
 		/// <param name="requestBody">Information of Sales Entry to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesEntries_PutAsync(long id, SalesEntryDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesEntries_PutAsync(long id, SalesEntryDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesEntries/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7118,7 +7118,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7161,7 +7161,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Sales Invoice to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesInvoices_PostAsync(SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesInvoices_PostAsync(SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesInvoices";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7177,7 +7177,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7191,7 +7191,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Sales Invoices to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesInvoices_ProcessBatchAsync(BatchItem_SalesInvoiceCreditNoteDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesInvoices_ProcessBatchAsync(BatchItem_SalesInvoiceCreditNoteDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesInvoices/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7207,7 +7207,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7221,7 +7221,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Sale Invoice to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesInvoices_Post_CreateSaleInvoiceWithGeneratingReferenceAsync(SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesInvoices_Post_CreateSaleInvoiceWithGeneratingReferenceAsync(SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesInvoices/createSaleInvoiceWithGeneratingReference";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7237,7 +7237,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7252,7 +7252,7 @@ namespace MyNS
 		/// <param name="id">Id of Sales Invoice to remove.</param>
 		/// <param name="timestamp">Timestamp of Sales Invoice to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesInvoices_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesInvoices_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesInvoices/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -7266,7 +7266,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7309,7 +7309,7 @@ namespace MyNS
 		/// <param name="id">Id of Sales Invoice to update.</param>
 		/// <param name="requestBody">Information of Sales Invoice to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesInvoices_PutAsync(long id, SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesInvoices_PutAsync(long id, SalesInvoiceCreditNoteDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesInvoices/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7325,7 +7325,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7368,7 +7368,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Sale Rep to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesRep_PostAsync(SaleRepsDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesRep_PostAsync(SaleRepsDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesReps";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7384,7 +7384,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7398,7 +7398,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Sale Rep to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesRep_ProcessBatchAsync(BatchItem_SaleRepsDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesRep_ProcessBatchAsync(BatchItem_SaleRepsDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesReps/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7414,7 +7414,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7429,7 +7429,7 @@ namespace MyNS
 		/// <param name="id">Id of Sale Rep to remove.</param>
 		/// <param name="timestamp">Timestamp of Sale Rep to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesRep_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesRep_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesReps/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -7443,7 +7443,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7486,7 +7486,7 @@ namespace MyNS
 		/// <param name="id">Id of Sale Rep to update.</param>
 		/// <param name="requestBody">Information of Sale Rep to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> SalesRep_PutAsync(long id, SaleRepsDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SalesRep_PutAsync(long id, SaleRepsDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/salesReps/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7502,7 +7502,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7545,7 +7545,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Information of Supplier to create.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Suppliers_PostAsync(SupplierDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Suppliers_PostAsync(SupplierDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/suppliers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7561,7 +7561,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7575,7 +7575,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Batch of Suppliers to process.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Suppliers_ProcessBatchAsync(BatchItem_SupplierDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Suppliers_ProcessBatchAsync(BatchItem_SupplierDto_[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/suppliers/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7591,7 +7591,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7606,7 +7606,7 @@ namespace MyNS
 		/// <param name="id">Id of Supplier to remove.</param>
 		/// <param name="timestamp">Timestamp of Supplier to remove. Should be encoded in Base64.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Suppliers_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Suppliers_DeleteAsync(long id, string timestamp, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/suppliers/"+id+"?timestamp=" + (timestamp==null? "" : System.Uri.EscapeDataString(timestamp));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -7620,7 +7620,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7664,7 +7664,7 @@ namespace MyNS
 		/// <param name="id">Id of Supplier to update.</param>
 		/// <param name="requestBody">Information of Supplier to update.</param>
 		/// <returns>OK</returns>
-		public async Task<string> Suppliers_PutAsync(long id, SupplierDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Suppliers_PutAsync(long id, SupplierDto requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/suppliers/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7680,7 +7680,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7865,7 +7865,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="requestBody">Array of Vat Rates.</param>
 		/// <returns>OK</returns>
-		public async Task<string> VatCategories_ProcessVatRatesAsync(VatRatesByVatCategoryDto[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> VatCategories_ProcessVatRatesAsync(VatRatesByVatCategoryDto[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/vatCategories/vatRates";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -7881,7 +7881,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

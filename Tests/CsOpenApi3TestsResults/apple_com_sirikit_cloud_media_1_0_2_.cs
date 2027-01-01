@@ -936,7 +936,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="hdr")]
-		public string Hdr { get; set; }
+		public object Hdr { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -977,7 +977,7 @@ namespace MyNS
 		public ExtensionConfigIntentAddMedia AddMedia { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="hdr")]
-		public string Hdr { get; set; }
+		public object Hdr { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1022,7 +1022,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="hdr")]
-		public string Hdr { get; set; }
+		public object Hdr { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="playMedia")]
 		public ExtensionConfigMediaQueuesPlayMedia PlayMedia { get; set; }
@@ -1035,7 +1035,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="hdr")]
-		public string Hdr { get; set; }
+		public object Hdr { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -1051,7 +1051,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="hdr")]
-		public string Hdr { get; set; }
+		public object Hdr { get; set; }
 		
 		/// <summary>
 		/// Min length: 1
@@ -1068,7 +1068,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="hdr")]
-		public string Hdr { get; set; }
+		public object Hdr { get; set; }
 		
 		/// <summary>
 		/// Min length: 0
@@ -1110,13 +1110,13 @@ namespace MyNS
 		public string Class { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="needsValue")]
-		public string NeedsValue { get; set; }
+		public object NeedsValue { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="notRequired")]
-		public string NotRequired { get; set; }
+		public object NotRequired { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="unsupported")]
-		public string Unsupported { get; set; }
+		public object Unsupported { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1166,7 +1166,7 @@ namespace MyNS
 		public string Title { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="userInfo")]
-		public string UserInfo { get; set; }
+		public object UserInfo { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1196,7 +1196,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="params")]
-		public string Params { get; set; }
+		public object Params { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="session")]
 		public Session Session { get; set; }
@@ -1310,7 +1310,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

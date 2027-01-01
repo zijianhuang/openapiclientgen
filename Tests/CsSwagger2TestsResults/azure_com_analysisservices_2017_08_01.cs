@@ -342,9 +342,9 @@ namespace MyNS
 		/// <summary>
 		/// The resource type of azure analysis services.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Microsoft.AnalysisServices/servers)]
+		[System.ComponentModel.DefaultValue("Microsoft.AnalysisServices/servers")]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; } = Microsoft.AnalysisServices/servers;
+		public string Type { get; set; } = "Microsoft.AnalysisServices/servers";
 	}
 	
 	/// <summary>

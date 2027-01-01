@@ -109,7 +109,7 @@ namespace MyNS
 	/// The configuration for what data should be pulled from the source.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ObjectConfiguration : System.Collections.Generic.Dictionary<string, System.String>
+	public class ObjectConfiguration : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

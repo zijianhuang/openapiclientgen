@@ -47,7 +47,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		/// <summary>
 		/// base64 encoded in iCalendar format
@@ -68,7 +68,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="description")]
 		public string Description { get; set; }
@@ -98,7 +98,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="category")]
 		public string Category { get; set; }
@@ -167,7 +167,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public System.Nullable<System.Int32> Id { get; set; }
@@ -185,7 +185,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="deviceId")]
 		public System.Nullable<System.Int32> DeviceId { get; set; }
@@ -221,7 +221,7 @@ namespace MyNS
 		public string Area { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="calendarId")]
 		public System.Nullable<System.Int32> CalendarId { get; set; }
@@ -242,7 +242,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="groupId")]
 		public System.Nullable<System.Int32> GroupId { get; set; }
@@ -260,7 +260,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public System.Nullable<System.Int32> Id { get; set; }
@@ -287,7 +287,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Always { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="calendarId")]
 		public System.Nullable<System.Int32> CalendarId { get; set; }
@@ -395,7 +395,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Altitude { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="course")]
 		public System.Nullable<System.Double> Course { get; set; }
@@ -425,7 +425,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Longitude { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="network")]
-		public string Network { get; set; }
+		public object Network { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="outdated")]
 		public System.Nullable<System.Boolean> Outdated { get; set; }
@@ -614,7 +614,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="bingKey")]
 		public string BingKey { get; set; }
@@ -701,7 +701,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Administrator { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="coordinateFormat")]
 		public string CoordinateFormat { get; set; }

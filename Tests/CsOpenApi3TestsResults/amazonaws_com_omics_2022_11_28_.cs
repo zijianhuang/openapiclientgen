@@ -2210,7 +2210,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WorkflowParameterTemplate : System.Collections.Generic.Dictionary<string, System.String>
+	public class WorkflowParameterTemplate : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -8598,7 +8598,7 @@ namespace MyNS
 		/// Parameters for the run.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// A storage capacity for the run in gigabytes.

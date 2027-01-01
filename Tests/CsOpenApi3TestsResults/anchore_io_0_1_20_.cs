@@ -452,7 +452,7 @@ namespace MyNS
 		public string Analysis_status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="image_digest")]
 		public string Image_digest { get; set; }
@@ -482,7 +482,7 @@ namespace MyNS
 		/// List of Corresponding Image Annotations
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		/// <summary>
 		/// Evaluation Results for an entity (current or last)
@@ -531,7 +531,7 @@ namespace MyNS
 		public System.Nullable<AnchoreImageAnalysis_status> Analysis_status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="created_at")]
 		public System.Nullable<System.DateTimeOffset> Created_at { get; set; }
@@ -713,7 +713,7 @@ namespace MyNS
 		/// Details structure for additional information about the error if available. Content and structure will be error specific.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="detail")]
-		public string Detail { get; set; }
+		public object Detail { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="error_type")]
 		public string Error_type { get; set; }
@@ -753,7 +753,7 @@ namespace MyNS
 		/// User provided annotations as key-value pairs
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		/// <summary>
 		/// The size, in bytes, of the analysis archive file
@@ -1025,7 +1025,7 @@ namespace MyNS
 		/// Open schema for scanner-specific metadata related to the scan result
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The name of the scanner that produced the finding
@@ -1112,7 +1112,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string[] Content { get; set; }
+		public object[] Content { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="content_type")]
 		public string Content_type { get; set; }
@@ -1251,7 +1251,7 @@ namespace MyNS
 		public string Category { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="level")]
 		public string Level { get; set; }
@@ -1628,7 +1628,7 @@ namespace MyNS
 		/// If present, a definition for validation of input. Typically a jsonschema object that can be used to validate an input against.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="validator")]
-		public string Validator { get; set; }
+		public object Validator { get; set; }
 	}
 	
 	/// <summary>
@@ -1670,7 +1670,7 @@ namespace MyNS
 		/// Annotations to be associated with the added image in key/value form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		/// <summary>
 		/// Optional override of the image creation time, only honored when both tag and digest are also supplied  e.g. 2018-10-17T18:14:00Z. Deprecated in favor of the 'source' field
@@ -2012,7 +2012,7 @@ namespace MyNS
 		public string Child { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2068,7 +2068,7 @@ namespace MyNS
 		public ImportPackageLocation[] Locations { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3024,19 +3024,19 @@ namespace MyNS
 		/// List of Corresponding Image Annotations
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		/// <summary>
 		/// The Current Policy Evaluation result
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="curr_eval")]
-		public string Curr_eval { get; set; }
+		public object Curr_eval { get; set; }
 		
 		/// <summary>
 		/// The Previous Policy Evaluation result
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="last_eval")]
-		public string Last_eval { get; set; }
+		public object Last_eval { get; set; }
 	}
 	
 	/// <summary>
@@ -3233,7 +3233,7 @@ namespace MyNS
 		public string Db_version { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="detail")]
-		public string Detail { get; set; }
+		public object Detail { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3414,7 +3414,7 @@ namespace MyNS
 		/// List of Corresponding Image Annotations
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		/// <summary>
 		/// A list containing the current image digest
@@ -3565,7 +3565,7 @@ namespace MyNS
 		/// List of Corresponding Image Annotations
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string Annotations { get; set; }
+		public object Annotations { get; set; }
 		
 		/// <summary>
 		/// The results of the comparing two vulnerability records during an update
@@ -5435,7 +5435,7 @@ namespace MyNS
 		/// Import_image_config imports/images/{operation_id}/image_config
 		/// </summary>
 		/// <returns>success</returns>
-		public async Task<ImageImportContentResponse> Import_image_configAsync(string operation_id, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ImageImportContentResponse> Import_image_configAsync(string operation_id, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "imports/images/"+ (operation_id==null? "" : System.Uri.EscapeDataString(operation_id))+"/image_config";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

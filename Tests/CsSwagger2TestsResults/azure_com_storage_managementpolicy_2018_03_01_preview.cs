@@ -29,7 +29,7 @@ namespace MyNS
 		/// The Storage Account ManagementPolicies Rules, in JSON format. See more details in: https://docs.microsoft.com/en-us/azure/storage/common/storage-lifecycle-managment-concepts.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="policy")]
-		public string Policy { get; set; }
+		public object Policy { get; set; }
 	}
 	
 	/// <summary>

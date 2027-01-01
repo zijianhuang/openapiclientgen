@@ -507,12 +507,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageBodyAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class MessageBodyAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageBodySystemAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class MessageBodySystemAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1364,7 +1364,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateQueueAsync(string QueueName, System.Collections.Generic.Dictionary<string, string> Attribute, System.Collections.Generic.Dictionary<string, string> Tag, GET_CreateQueueAction Action, GET_CreateQueueVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateQueue?QueueName=" + (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"&Attribute=" + Attribute+"&Tag=" + Tag+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateQueue?QueueName=" + (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"&Attribute="+Attribute+"&Tag="+Tag+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1734,7 +1734,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SendMessageAsync(string MessageBody, int DelaySeconds, System.Collections.Generic.Dictionary<string, MessageAttributeValue> MessageAttribute, System.Collections.Generic.Dictionary<string, MessageSystemAttributeValue> MessageSystemAttribute, string MessageDeduplicationId, string MessageGroupId, int AccountNumber, string QueueName, GET_SendMessageAction Action, GET_SendMessageVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = ""+AccountNumber+"/"+ (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"/#Action=SendMessage?MessageBody=" + (MessageBody==null? "" : System.Uri.EscapeDataString(MessageBody))+"&DelaySeconds="+DelaySeconds+"&MessageAttribute=" + MessageAttribute+"&MessageSystemAttribute=" + MessageSystemAttribute+"&MessageDeduplicationId=" + (MessageDeduplicationId==null? "" : System.Uri.EscapeDataString(MessageDeduplicationId))+"&MessageGroupId=" + (MessageGroupId==null? "" : System.Uri.EscapeDataString(MessageGroupId))+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = ""+AccountNumber+"/"+ (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"/#Action=SendMessage?MessageBody=" + (MessageBody==null? "" : System.Uri.EscapeDataString(MessageBody))+"&DelaySeconds="+DelaySeconds+"&MessageAttribute="+MessageAttribute+"&MessageSystemAttribute="+MessageSystemAttribute+"&MessageDeduplicationId=" + (MessageDeduplicationId==null? "" : System.Uri.EscapeDataString(MessageDeduplicationId))+"&MessageGroupId=" + (MessageGroupId==null? "" : System.Uri.EscapeDataString(MessageGroupId))+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1790,7 +1790,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SetQueueAttributesAsync(System.Collections.Generic.Dictionary<string, string> Attribute, int AccountNumber, string QueueName, GET_SetQueueAttributesAction Action, GET_SetQueueAttributesVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = ""+AccountNumber+"/"+ (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"/#Action=SetQueueAttributes?Attribute=" + Attribute+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = ""+AccountNumber+"/"+ (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"/#Action=SetQueueAttributes?Attribute="+Attribute+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1846,7 +1846,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_TagQueueAsync(System.Collections.Generic.Dictionary<string, string> Tags, int AccountNumber, string QueueName, GET_TagQueueAction Action, GET_TagQueueVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = ""+AccountNumber+"/"+ (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"/#Action=TagQueue?Tags=" + Tags+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = ""+AccountNumber+"/"+ (QueueName==null? "" : System.Uri.EscapeDataString(QueueName))+"/#Action=TagQueue?Tags="+Tags+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

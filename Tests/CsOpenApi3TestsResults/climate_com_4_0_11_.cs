@@ -343,7 +343,7 @@ namespace MyNS
 		/// Additional specifications for a client's data export request, dependent on the content type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="definition")]
-		public string Definition { get; set; }
+		public object Definition { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]

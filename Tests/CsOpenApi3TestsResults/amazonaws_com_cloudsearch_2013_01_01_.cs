@@ -2419,7 +2419,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DefineAnalysisSchemeAsync(string DomainName, GET_DefineAnalysisSchemeAnalysisScheme AnalysisScheme, GET_DefineAnalysisSchemeAction Action, GET_DefineAnalysisSchemeVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DefineAnalysisScheme?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&AnalysisScheme=" + AnalysisScheme+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DefineAnalysisScheme?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&AnalysisScheme="+AnalysisScheme+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2447,7 +2447,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DefineExpressionAsync(string DomainName, GET_DefineExpressionExpression Expression, GET_DefineExpressionAction Action, GET_DefineExpressionVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DefineExpression?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&Expression=" + Expression+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DefineExpression?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&Expression="+Expression+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2476,7 +2476,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DefineIndexFieldAsync(string DomainName, GET_DefineIndexFieldIndexField IndexField, GET_DefineIndexFieldAction Action, GET_DefineIndexFieldVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DefineIndexField?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&IndexField=" + IndexField+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DefineIndexField?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&IndexField="+IndexField+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2504,7 +2504,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DefineSuggesterAsync(string DomainName, GET_DefineSuggesterSuggester Suggester, GET_DefineSuggesterAction Action, GET_DefineSuggesterVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DefineSuggester?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&Suggester=" + Suggester+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DefineSuggester?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&Suggester="+Suggester+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3061,7 +3061,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_UpdateDomainEndpointOptionsAsync(string DomainName, GET_UpdateDomainEndpointOptionsDomainEndpointOptions DomainEndpointOptions, GET_UpdateDomainEndpointOptionsAction Action, GET_UpdateDomainEndpointOptionsVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=UpdateDomainEndpointOptions?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&DomainEndpointOptions=" + DomainEndpointOptions+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=UpdateDomainEndpointOptions?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&DomainEndpointOptions="+DomainEndpointOptions+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3089,7 +3089,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_UpdateScalingParametersAsync(string DomainName, GET_UpdateScalingParametersScalingParameters ScalingParameters, GET_UpdateScalingParametersAction Action, GET_UpdateScalingParametersVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=UpdateScalingParameters?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&ScalingParameters=" + ScalingParameters+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=UpdateScalingParameters?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&ScalingParameters="+ScalingParameters+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

@@ -65,7 +65,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="context")]
-		public string Context { get; set; }
+		public object Context { get; set; }
 		
 		/// <summary>
 		/// Scope on which this policy must be evaluated
@@ -91,7 +91,7 @@ namespace MyNS
 		/// Metadata object from the current action
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

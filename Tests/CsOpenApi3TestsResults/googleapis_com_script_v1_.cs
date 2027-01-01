@@ -1057,7 +1057,7 @@ namespace MyNS
 		/// An array that contains a single ExecutionError object that provides information about the nature of the error.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which is in English. Any user-facing error message is localized and sent in the details field, or localized by the client.

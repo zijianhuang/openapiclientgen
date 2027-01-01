@@ -5392,7 +5392,7 @@ namespace MyNS
 		/// The metadata.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 	}
 	
 	/// <summary>
@@ -5476,7 +5476,7 @@ namespace MyNS
 		/// The metadata.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The public certificate.
@@ -5642,7 +5642,7 @@ namespace MyNS
 		/// The metadata.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The parameters schema of integration account map.
@@ -5764,7 +5764,7 @@ namespace MyNS
 		/// The metadata.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The partner type.
@@ -5905,7 +5905,7 @@ namespace MyNS
 		/// The metadata.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The schema type.
@@ -6276,7 +6276,7 @@ namespace MyNS
 	/// The integration service environment network health of all the subnets.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class IntegrationServiceEnvironmentNetworkHealth : System.Collections.Generic.Dictionary<string, System.String>
+	public class IntegrationServiceEnvironmentNetworkHealth : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

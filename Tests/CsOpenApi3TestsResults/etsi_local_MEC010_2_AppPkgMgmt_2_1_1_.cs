@@ -288,7 +288,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="inherited_attributes")]
-		public string Inherited_attributes { get; set; }
+		public object Inherited_attributes { get; set; }
 		
 		/// <summary>
 		/// Specifies requirements on a virtual network interface realizing the CPs instantiated from this CPD.
@@ -1698,7 +1698,7 @@ namespace MyNS
 		/// <param name="exclude_fields">Complex attributes of AppPkgInfo to be excluded from the response.</param>
 		/// <param name="exclude_default">Indicates to exclude the following complex attributes of AppPkgInfo from the response.</param>
 		/// <returns>Content of the AppD is returned.</returns>
-		public async Task<string> AppPkgIdGETAsync(string filter, string all_fields, string fields, string exclude_fields, string exclude_default, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> AppPkgIdGETAsync(string filter, string all_fields, string fields, string exclude_fields, string exclude_default, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "app_packages/{appPkgId}/appd?filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&all_fields=" + (all_fields==null? "" : System.Uri.EscapeDataString(all_fields))+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields))+"&exclude_fields=" + (exclude_fields==null? "" : System.Uri.EscapeDataString(exclude_fields))+"&exclude_default=" + (exclude_default==null? "" : System.Uri.EscapeDataString(exclude_default));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1712,7 +1712,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1757,7 +1757,7 @@ namespace MyNS
 		/// <param name="exclude_fields">Complex attributes of AppPkgInfo to be excluded from the response.</param>
 		/// <param name="exclude_default">Indicates to exclude the following complex attributes of AppPkgInfo from the response.</param>
 		/// <returns>Content of the AppD is returned.</returns>
-		public async Task<string> AppDGETAsync(string filter, string all_fields, string fields, string exclude_fields, string exclude_default, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> AppDGETAsync(string filter, string all_fields, string fields, string exclude_fields, string exclude_default, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "onboarded_app_packages/{appDId}/appd?filter=" + (filter==null? "" : System.Uri.EscapeDataString(filter))+"&all_fields=" + (all_fields==null? "" : System.Uri.EscapeDataString(all_fields))+"&fields=" + (fields==null? "" : System.Uri.EscapeDataString(fields))+"&exclude_fields=" + (exclude_fields==null? "" : System.Uri.EscapeDataString(exclude_fields))+"&exclude_default=" + (exclude_default==null? "" : System.Uri.EscapeDataString(exclude_default));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1771,7 +1771,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

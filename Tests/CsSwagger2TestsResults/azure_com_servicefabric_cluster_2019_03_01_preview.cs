@@ -91,7 +91,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ServiceTypeDeltaHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ServiceTypeDeltaHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -103,7 +103,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ApplicationDeltaHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ApplicationDeltaHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -166,7 +166,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ServiceTypeHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ServiceTypeHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -178,7 +178,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ApplicationHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ApplicationHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

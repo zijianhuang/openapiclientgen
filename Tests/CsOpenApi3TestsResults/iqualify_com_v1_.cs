@@ -2083,7 +2083,7 @@ namespace MyNS
 		/// Get 
 		/// </summary>
 		/// <returns>Supported endpoints</returns>
-		public async Task<string> GetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2098,7 +2098,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{

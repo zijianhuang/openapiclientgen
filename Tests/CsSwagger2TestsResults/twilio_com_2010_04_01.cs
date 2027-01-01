@@ -57,7 +57,7 @@ namespace MyNS
 		public string Status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="subresource_uris")]
-		public string Subresource_uris { get; set; }
+		public object Subresource_uris { get; set; }
 		
 		/// <summary>
 		/// The type of this account. Either Trial or Full if you've upgraded.
@@ -344,34 +344,34 @@ namespace MyNS
 		public string Sms_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_fallback_url")]
-		public string Sms_fallback_url { get; set; }
+		public object Sms_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_method")]
 		public string Sms_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_status_callback")]
-		public string Sms_status_callback { get; set; }
+		public object Sms_status_callback { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_url")]
-		public string Sms_url { get; set; }
+		public object Sms_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status_callback")]
-		public string Status_callback { get; set; }
+		public object Status_callback { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status_callback_method")]
-		public string Status_callback_method { get; set; }
+		public object Status_callback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="uri")]
 		public string Uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_caller_id_lookup")]
-		public string Voice_caller_id_lookup { get; set; }
+		public object Voice_caller_id_lookup { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_method")]
 		public string Voice_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_url")]
-		public string Voice_fallback_url { get; set; }
+		public object Voice_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_method")]
 		public string Voice_method { get; set; }
@@ -398,7 +398,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -410,7 +410,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -444,37 +444,37 @@ namespace MyNS
 		public string Sid { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_fallback_method")]
-		public string Sms_fallback_method { get; set; }
+		public object Sms_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_fallback_url")]
-		public string Sms_fallback_url { get; set; }
+		public object Sms_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_method")]
-		public string Sms_method { get; set; }
+		public object Sms_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_status_callback")]
-		public string Sms_status_callback { get; set; }
+		public object Sms_status_callback { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_url")]
-		public string Sms_url { get; set; }
+		public object Sms_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status_callback")]
-		public string Status_callback { get; set; }
+		public object Status_callback { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status_callback_method")]
-		public string Status_callback_method { get; set; }
+		public object Status_callback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="uri")]
 		public string Uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_caller_id_lookup")]
-		public string Voice_caller_id_lookup { get; set; }
+		public object Voice_caller_id_lookup { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_method")]
-		public string Voice_fallback_method { get; set; }
+		public object Voice_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_url")]
-		public string Voice_fallback_url { get; set; }
+		public object Voice_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_method")]
 		public string Voice_method { get; set; }
@@ -888,7 +888,7 @@ namespace MyNS
 		public System.Nullable<CallInstanceStatus> Status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="subresource_uris")]
-		public string Subresource_uris { get; set; }
+		public object Subresource_uris { get; set; }
 		
 		/// <summary>
 		/// Phone numbers are in E.164 format (e.g. +16175551212). SIP addresses are formated as name@company.com. Client identifiers are formatted client:name.
@@ -993,7 +993,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -1012,13 +1012,13 @@ namespace MyNS
 		public string Account_sid { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="answered_by")]
-		public string Answered_by { get; set; }
+		public object Answered_by { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="api_version")]
 		public string Api_version { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="caller_name")]
-		public string Caller_name { get; set; }
+		public object Caller_name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="date_created")]
 		public string Date_created { get; set; }
@@ -1036,7 +1036,7 @@ namespace MyNS
 		public string End_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="forwarded_from")]
-		public string Forwarded_from { get; set; }
+		public object Forwarded_from { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="from")]
 		public string From { get; set; }
@@ -1045,7 +1045,7 @@ namespace MyNS
 		public string From_formatted { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="parent_call_sid")]
-		public string Parent_call_sid { get; set; }
+		public object Parent_call_sid { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="phone_number_sid")]
 		public string Phone_number_sid { get; set; }
@@ -1436,7 +1436,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -1448,7 +1448,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -1478,7 +1478,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -1490,7 +1490,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -1549,7 +1549,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -1561,7 +1561,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -1637,7 +1637,7 @@ namespace MyNS
 		public string Voice_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_url")]
-		public string Voice_fallback_url { get; set; }
+		public object Voice_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_method")]
 		public string Voice_method { get; set; }
@@ -1646,7 +1646,7 @@ namespace MyNS
 		public string Voice_status_callback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_status_callback_url")]
-		public string Voice_status_callback_url { get; set; }
+		public object Voice_status_callback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_url")]
 		public string Voice_url { get; set; }
@@ -1677,7 +1677,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -1689,7 +1689,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sip_domains")]
 		public DomainsSip_domains[] DomainsSip_domains { get; set; }
@@ -1741,7 +1741,7 @@ namespace MyNS
 		public string Voice_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_url")]
-		public string Voice_fallback_url { get; set; }
+		public object Voice_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_method")]
 		public string Voice_method { get; set; }
@@ -1750,7 +1750,7 @@ namespace MyNS
 		public string Voice_status_callback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_status_callback_url")]
-		public string Voice_status_callback_url { get; set; }
+		public object Voice_status_callback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_url")]
 		public string Voice_url { get; set; }
@@ -1866,7 +1866,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -1878,7 +1878,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -1921,37 +1921,37 @@ namespace MyNS
 		public string Sms_application_sid { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_fallback_method")]
-		public string Sms_fallback_method { get; set; }
+		public object Sms_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_fallback_url")]
-		public string Sms_fallback_url { get; set; }
+		public object Sms_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_method")]
-		public string Sms_method { get; set; }
+		public object Sms_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sms_url")]
-		public string Sms_url { get; set; }
+		public object Sms_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status_callback")]
-		public string Status_callback { get; set; }
+		public object Status_callback { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status_callback_method")]
-		public string Status_callback_method { get; set; }
+		public object Status_callback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="uri")]
 		public string Uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_application_sid")]
-		public string Voice_application_sid { get; set; }
+		public object Voice_application_sid { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_caller_id_lookup")]
-		public string Voice_caller_id_lookup { get; set; }
+		public object Voice_caller_id_lookup { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_method")]
-		public string Voice_fallback_method { get; set; }
+		public object Voice_fallback_method { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_fallback_url")]
-		public string Voice_fallback_url { get; set; }
+		public object Voice_fallback_url { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="voice_method")]
 		public string Voice_method { get; set; }
@@ -2105,7 +2105,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -2117,7 +2117,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -2196,7 +2196,7 @@ namespace MyNS
 		public MediaListMedia_list[] MediaListMedia_list { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -2208,7 +2208,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -2408,7 +2408,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -2494,22 +2494,22 @@ namespace MyNS
 		public string Iso_country { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="lata")]
-		public string Lata { get; set; }
+		public object Lata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public string Latitude { get; set; }
+		public object Latitude { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public string Longitude { get; set; }
+		public object Longitude { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="phone_number")]
 		public string Phone_number { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="postal_code")]
-		public string Postal_code { get; set; }
+		public object Postal_code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rate_center")]
-		public string Rate_center { get; set; }
+		public object Rate_center { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="region")]
 		public string Region { get; set; }
@@ -3008,22 +3008,22 @@ namespace MyNS
 		public string Iso_country { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="lata")]
-		public string Lata { get; set; }
+		public object Lata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="latitude")]
-		public string Latitude { get; set; }
+		public object Latitude { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="longitude")]
-		public string Longitude { get; set; }
+		public object Longitude { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="phone_number")]
 		public string Phone_number { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="postal_code")]
-		public string Postal_code { get; set; }
+		public object Postal_code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rate_center")]
-		public string Rate_center { get; set; }
+		public object Rate_center { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="region")]
 		public string Region { get; set; }
@@ -3398,7 +3398,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -3410,7 +3410,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="short_codes")]
 		public ShortCodesShort_codes[] ShortCodesShort_codes { get; set; }
@@ -3531,7 +3531,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }
@@ -3930,7 +3930,7 @@ namespace MyNS
 		public string Last_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="next_page_uri")]
-		public string Next_page_uri { get; set; }
+		public object Next_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="num_pages")]
 		public System.Nullable<System.Double> Num_pages { get; set; }
@@ -3942,7 +3942,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Page_size { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="previous_page_uri")]
-		public string Previous_page_uri { get; set; }
+		public object Previous_page_uri { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="start")]
 		public System.Nullable<System.Double> Start { get; set; }

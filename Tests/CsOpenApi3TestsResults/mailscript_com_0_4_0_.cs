@@ -680,7 +680,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// Required

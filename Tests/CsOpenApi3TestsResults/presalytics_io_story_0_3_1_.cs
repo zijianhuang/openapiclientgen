@@ -160,7 +160,7 @@ namespace MyNS
 		public System.Nullable<Manage_eventAction> Action { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="action_params")]
-		public string Action_params { get; set; }
+		public object Action_params { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
@@ -620,7 +620,7 @@ namespace MyNS
 		/// Get_environment environment/
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> Get_environmentAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Get_environmentAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "environment/";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -634,7 +634,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1296,7 +1296,7 @@ namespace MyNS
 		/// <param name="id">the id from the story object</param>
 		/// <param name="requestBody">Collaborator user id and permission type</param>
 		/// <returns>A repsonse to the requested action</returns>
-		public async Task<string> Story_id_events_postAsync(string id, Manage_event requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Story_id_events_postAsync(string id, Manage_event requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+ (id==null? "" : System.Uri.EscapeDataString(id))+"/events";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1312,7 +1312,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

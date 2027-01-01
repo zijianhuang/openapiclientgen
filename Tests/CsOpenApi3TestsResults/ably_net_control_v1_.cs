@@ -227,7 +227,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -470,7 +470,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -629,7 +629,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="accountId")]
 		public string AccountId { get; set; }
@@ -865,7 +865,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -1101,7 +1101,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -1330,7 +1330,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -1578,7 +1578,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -1806,7 +1806,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -1902,7 +1902,7 @@ namespace MyNS
 		public int Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2089,7 +2089,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -2332,7 +2332,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -2527,7 +2527,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -2793,7 +2793,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -3291,7 +3291,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -3511,7 +3511,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }
@@ -3710,7 +3710,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string _links { get; set; }
+		public object _links { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="appId")]
 		public string AppId { get; set; }

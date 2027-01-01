@@ -1271,7 +1271,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="closed_caption")]
-		public string Closed_caption { get; set; }
+		public object Closed_caption { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2754,7 +2754,7 @@ namespace MyNS
 		/// This is to forget paired devices by mac address. Works for both kinds of devices (Part 1 and Part 2).
 		/// Forgetpaireddevice bluetooth/bond
 		/// </summary>
-		public async Task<string> ForgetpaireddeviceAsync(ForgetpaireddeviceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ForgetpaireddeviceAsync(ForgetpaireddeviceRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "bluetooth/bond";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2770,7 +2770,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2787,7 +2787,7 @@ namespace MyNS
 		/// This pairs with other bluetooth speakers by mac address.
 		/// PairwithSpeaker bluetooth/connect
 		/// </summary>
-		public async Task<string> PairwithSpeakerAsync(PairwithSpeakerRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> PairwithSpeakerAsync(PairwithSpeakerRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "bluetooth/connect";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2803,7 +2803,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2820,7 +2820,7 @@ namespace MyNS
 		/// This enables/disables Home's bluetooth discovery and other devices can pair with Home (where Home acts as a speaker).
 		/// ChangeDiscoverability bluetooth/discovery
 		/// </summary>
-		public async Task<string> ChangeDiscoverabilityAsync(ChangeDiscoverabilityRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ChangeDiscoverabilityAsync(ChangeDiscoverabilityRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "bluetooth/discovery";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2836,7 +2836,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2885,7 +2885,7 @@ namespace MyNS
 		/// To get the scan results, see /setup/bluetooth/scan_results.
 		/// Scanfordevices bluetooth/scan
 		/// </summary>
-		public async Task<string> ScanfordevicesAsync(ScanfordevicesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ScanfordevicesAsync(ScanfordevicesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "bluetooth/scan";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2901,7 +2901,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3086,7 +3086,7 @@ namespace MyNS
 		/// This is to forget a saved network by `wpa_id`. Get the `wpa_id` from /setup/configured_networks
 		/// ForgetWi_FiNetwork forget_wifi
 		/// </summary>
-		public async Task<string> ForgetWi_FiNetworkAsync(ForgetWi_FiNetworkRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ForgetWi_FiNetworkAsync(ForgetWi_FiNetworkRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "forget_wifi";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3102,7 +3102,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3204,7 +3204,7 @@ namespace MyNS
 		/// This can simply reboot the device (`params: "now"`) or factory reset the device (`params: "fdr"`).
 		/// RebootandFactoryReset reboot
 		/// </summary>
-		public async Task<string> RebootandFactoryResetAsync(RebootandFactoryResetRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> RebootandFactoryResetAsync(RebootandFactoryResetRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "reboot";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3220,7 +3220,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3264,7 +3264,7 @@ namespace MyNS
 		/// The results can be obtained with `/setup/scan_results` after triggering the scan with this request.
 		/// ScanforNetworks scan_wifi
 		/// </summary>
-		public async Task<string> ScanforNetworksAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ScanforNetworksAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "scan_wifi";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3273,7 +3273,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3292,7 +3292,7 @@ namespace MyNS
 		/// Sending non-existant fields will still return a 200 OK, but they are not saved.
 		/// SetEurekaInfo set_eureka_info
 		/// </summary>
-		public async Task<string> SetEurekaInfoAsync(SetEurekaInfoRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SetEurekaInfoAsync(SetEurekaInfoRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "set_eureka_info";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3308,7 +3308,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3413,7 +3413,7 @@ namespace MyNS
 		/// While the slider in the Home app only ranges from -6 to +6, they can be set to any integer like 50 or -100. These changes persist.
 		/// SetEqualizerValues user_eq/set_equalizer
 		/// </summary>
-		public async Task<string> SetEqualizerValuesAsync(SetEqualizerValuesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SetEqualizerValuesAsync(SetEqualizerValuesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "user_eq/set_equalizer";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3429,7 +3429,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

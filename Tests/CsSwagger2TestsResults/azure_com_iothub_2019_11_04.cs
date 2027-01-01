@@ -2006,7 +2006,7 @@ namespace MyNS
 		/// Twin Tags
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 	}
 	
 	/// <summary>

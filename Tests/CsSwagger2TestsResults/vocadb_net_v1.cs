@@ -3148,7 +3148,7 @@ namespace MyNS
 		/// ApiAlbums_idTracksFieldsGetByFieldAndDiscNumberAndLang api/albums/{id}/tracks/fields
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string[]> ApiAlbums_idTracksFieldsGetByFieldAndDiscNumberAndLangAsync(int id, string[] field, int discNumber, ApiActivityEntriesGetByBeforeAndSinceAndUserIdAndEditEventAndMaxResultsAndGetTotalCountAndFieldsAndEntryFieldsAndLangLang lang, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> ApiAlbums_idTracksFieldsGetByFieldAndDiscNumberAndLangAsync(int id, string[] field, int discNumber, ApiActivityEntriesGetByBeforeAndSinceAndUserIdAndEditEventAndMaxResultsAndGetTotalCountAndFieldsAndEntryFieldsAndLangLang lang, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/albums/"+id+"/tracks/fields?"+string.Join("&", field.Select(z => $"field={System.Uri.EscapeDataString(z.ToString())}"))+"&discNumber="+discNumber+"&lang=" + lang;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3162,7 +3162,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

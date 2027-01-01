@@ -982,7 +982,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public string List { get; set; }
+		public object List { get; set; }
 		
 		/// <summary>
 		/// Response message
@@ -1057,7 +1057,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember()]
-		public string List { get; set; }
+		public object List { get; set; }
 		
 		/// <summary>
 		/// Response message

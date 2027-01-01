@@ -45,7 +45,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Map_id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sizes")]
-		public string Sizes { get; set; }
+		public object Sizes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="spot")]
 		public Spot Spot { get; set; }

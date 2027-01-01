@@ -105,7 +105,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	/// <summary>
@@ -119,7 +119,7 @@ namespace MyNS
 		/// Maximum ordinary retry attempts. Default is 0. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="retry")]
-		public string Retry { get; set; }
+		public object Retry { get; set; }
 		
 		/// <summary>
 		/// Interval between each retry attempt (in seconds). The default is 30 sec.
@@ -146,7 +146,7 @@ namespace MyNS
 		/// Specifies the timeout for the activity to run. The default timeout is 7 days. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="timeout")]
-		public string Timeout { get; set; }
+		public object Timeout { get; set; }
 	}
 	
 	/// <summary>
@@ -160,7 +160,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -174,7 +174,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 		
 		/// <summary>
 		/// The Amazon S3 settings needed for the interim Amazon S3 when copying from Amazon Redshift with unload. With this, data from Amazon Redshift source will be unloaded into S3 first and then copied into the targeted sink from the interim S3.
@@ -196,7 +196,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="bucketName")]
-		public string BucketName { get; set; }
+		public object BucketName { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -224,37 +224,37 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// The prefix filter for the S3 object name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="prefix")]
-		public string Prefix { get; set; }
+		public object Prefix { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// AmazonS3 wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// AmazonS3 wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -284,7 +284,7 @@ namespace MyNS
 		/// Value to be appended. Could be a static value or Expression
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 		
 		/// <summary>
 		/// Name of the variable whose value needs to be appended to.
@@ -344,13 +344,13 @@ namespace MyNS
 		/// The type of copy behavior for copy sink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="copyBehavior")]
-		public string CopyBehavior { get; set; }
+		public object CopyBehavior { get; set; }
 		
 		/// <summary>
 		/// The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="maxConcurrentConnections")]
-		public string MaxConcurrentConnections { get; set; }
+		public object MaxConcurrentConnections { get; set; }
 		
 		/// <summary>
 		/// The write setting type.
@@ -386,7 +386,7 @@ namespace MyNS
 		/// The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="maxConcurrentConnections")]
-		public string MaxConcurrentConnections { get; set; }
+		public object MaxConcurrentConnections { get; set; }
 		
 		/// <summary>
 		/// The read setting type.
@@ -414,31 +414,31 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Azure blobFS wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// Azure blobFS wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -452,7 +452,7 @@ namespace MyNS
 		/// The type of copy behavior for copy sink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="copyBehavior")]
-		public string CopyBehavior { get; set; }
+		public object CopyBehavior { get; set; }
 	}
 	
 	/// <summary>
@@ -466,19 +466,19 @@ namespace MyNS
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Number of header lines to skip from each blob. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="skipHeaderLineCount")]
-		public string SkipHeaderLineCount { get; set; }
+		public object SkipHeaderLineCount { get; set; }
 		
 		/// <summary>
 		/// Treat empty as null. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="treatEmptyAsNull")]
-		public string TreatEmptyAsNull { get; set; }
+		public object TreatEmptyAsNull { get; set; }
 	}
 	
 	/// <summary>
@@ -492,7 +492,7 @@ namespace MyNS
 		/// Indicates the block size(MB) when writing data to blob. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="blockSizeInMB")]
-		public string BlockSizeInMB { get; set; }
+		public object BlockSizeInMB { get; set; }
 	}
 	
 	/// <summary>
@@ -512,37 +512,37 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// The prefix filter for the Azure Blob name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="prefix")]
-		public string Prefix { get; set; }
+		public object Prefix { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Azure blob wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// Azure blob wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -556,7 +556,7 @@ namespace MyNS
 		/// Indicates the block size(MB) when writing data to blob. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="blockSizeInMB")]
-		public string BlockSizeInMB { get; set; }
+		public object BlockSizeInMB { get; set; }
 	}
 	
 	/// <summary>
@@ -588,13 +588,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="command")]
-		public string Command { get; set; }
+		public object Command { get; set; }
 		
 		/// <summary>
 		/// Control command timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9]))..)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="commandTimeout")]
-		public string CommandTimeout { get; set; }
+		public object CommandTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -608,19 +608,19 @@ namespace MyNS
 		/// If set to true, any aggregation will be skipped. Default is false. Type: boolean.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="flushImmediately")]
-		public string FlushImmediately { get; set; }
+		public object FlushImmediately { get; set; }
 		
 		/// <summary>
 		/// An explicit column mapping description provided in a json format. Type: string.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ingestionMappingAsJson")]
-		public string IngestionMappingAsJson { get; set; }
+		public object IngestionMappingAsJson { get; set; }
 		
 		/// <summary>
 		/// A name of a pre-created csv mapping that was defined on the target Kusto table. Type: string.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ingestionMappingName")]
-		public string IngestionMappingName { get; set; }
+		public object IngestionMappingName { get; set; }
 	}
 	
 	/// <summary>
@@ -634,7 +634,7 @@ namespace MyNS
 		/// The name of the Boolean option that controls whether truncation is applied to result-sets that go beyond a certain row-count limit.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="noTruncation")]
-		public string NoTruncation { get; set; }
+		public object NoTruncation { get; set; }
 		
 		/// <summary>
 		/// Database query. Should be a Kusto Query Language (KQL) query. Type: string (or Expression with resultType string).
@@ -642,13 +642,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 		
 		/// <summary>
 		/// Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9]))..
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryTimeout")]
-		public string QueryTimeout { get; set; }
+		public object QueryTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -668,31 +668,31 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// ADLS wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// ADLS wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -706,13 +706,13 @@ namespace MyNS
 		/// The type of copy behavior for copy sink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="copyBehavior")]
-		public string CopyBehavior { get; set; }
+		public object CopyBehavior { get; set; }
 		
 		/// <summary>
 		/// Single File Parallel.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableAdlsSingleFileParallel")]
-		public string EnableAdlsSingleFileParallel { get; set; }
+		public object EnableAdlsSingleFileParallel { get; set; }
 	}
 	
 	/// <summary>
@@ -726,7 +726,7 @@ namespace MyNS
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 	}
 	
 	/// <summary>
@@ -754,31 +754,31 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Azure File Storage wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// Azure File Storage wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -837,7 +837,7 @@ namespace MyNS
 		/// Represents the payload that will be sent to the endpoint. Required for POST/PUT method, not allowed for GET method Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="body")]
-		public string Body { get; set; }
+		public object Body { get; set; }
 		
 		/// <summary>
 		/// Name of the Function that the Azure Function Activity will call. Type: string (or Expression with resultType string)
@@ -845,13 +845,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="functionName")]
-		public string FunctionName { get; set; }
+		public object FunctionName { get; set; }
 		
 		/// <summary>
 		/// Represents the headers that will be sent to the request. For example, to set the language and type on a request: "headers" : { "Accept-Language": "en-us", "Content-Type": "application/json" }. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The list of HTTP methods supported by a AzureFunctionActivity.
@@ -889,7 +889,7 @@ namespace MyNS
 		/// Key,Value pairs to be passed to the Azure ML Batch Execution Service endpoint. Keys must match the names of web service parameters defined in the published Azure ML web service. Values will be passed in the GlobalParameters property of the Azure ML batch execution request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="globalParameters")]
-		public System.Collections.Generic.Dictionary<string, string> GlobalParameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> GlobalParameters { get; set; }
 		
 		/// <summary>
 		/// Key,Value pairs, mapping the names of Azure ML endpoint's Web Service Inputs to AzureMLWebServiceFile objects specifying the input Blob locations.. This information will be passed in the WebServiceInputs property of the Azure ML batch execution request.
@@ -917,7 +917,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="filePath")]
-		public string FilePath { get; set; }
+		public object FilePath { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -955,19 +955,19 @@ namespace MyNS
 		/// Whether to continue execution of other steps in the PipelineRun if a step fails. This information will be passed in the continueOnStepFailure property of the published pipeline execution request. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="continueOnStepFailure")]
-		public string ContinueOnStepFailure { get; set; }
+		public object ContinueOnStepFailure { get; set; }
 		
 		/// <summary>
 		/// Run history experiment name of the pipeline run. This information will be passed in the ExperimentName property of the published pipeline execution request. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="experimentName")]
-		public string ExperimentName { get; set; }
+		public object ExperimentName { get; set; }
 		
 		/// <summary>
 		/// The parent Azure ML Service pipeline run id. This information will be passed in the ParentRunId property of the published pipeline execution request. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mlParentRunId")]
-		public string MlParentRunId { get; set; }
+		public object MlParentRunId { get; set; }
 		
 		/// <summary>
 		/// ID of the published Azure ML pipeline. Type: string (or Expression with resultType string).
@@ -975,20 +975,20 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="mlPipelineId")]
-		public string MlPipelineId { get; set; }
+		public object MlPipelineId { get; set; }
 		
 		/// <summary>
 		/// Key,Value pairs to be passed to the published Azure ML pipeline endpoint. Keys must match the names of pipeline parameters defined in the published pipeline. Values will be passed in the ParameterAssignments property of the published pipeline execution request. Type: object with key value pairs (or Expression with resultType object).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mlPipelineParameters")]
-		public string MlPipelineParameters { get; set; }
+		public object MlPipelineParameters { get; set; }
 	}
 	
 	/// <summary>
 	/// Key,Value pairs to be passed to the published Azure ML pipeline endpoint. Keys must match the names of pipeline parameters defined in the published pipeline. Values will be passed in the ParameterAssignments property of the published pipeline execution request.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AzureMLPipelineParameters : System.Collections.Generic.Dictionary<string, System.String>
+	public class AzureMLPipelineParameters : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1021,7 +1021,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="trainedModelFilePath")]
-		public string TrainedModelFilePath { get; set; }
+		public object TrainedModelFilePath { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1037,7 +1037,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="trainedModelName")]
-		public string TrainedModelName { get; set; }
+		public object TrainedModelName { get; set; }
 	}
 	
 	/// <summary>
@@ -1051,7 +1051,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -1065,7 +1065,7 @@ namespace MyNS
 		/// A query to execute before starting the copy. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 	}
 	
 	/// <summary>
@@ -1079,7 +1079,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -1093,7 +1093,7 @@ namespace MyNS
 		/// A query to execute before starting the copy. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 	}
 	
 	/// <summary>
@@ -1107,7 +1107,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -1154,19 +1154,19 @@ namespace MyNS
 		/// SQL pre-copy script. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 		
 		/// <summary>
 		/// SQL writer stored procedure name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterStoredProcedureName")]
-		public string SqlWriterStoredProcedureName { get; set; }
+		public object SqlWriterStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// SQL writer table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterTableType")]
-		public string SqlWriterTableType { get; set; }
+		public object SqlWriterTableType { get; set; }
 		
 		/// <summary>
 		/// SQL stored procedure parameters.
@@ -1178,13 +1178,13 @@ namespace MyNS
 		/// The stored procedure parameter name of the table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storedProcedureTableTypeParameterName")]
-		public string StoredProcedureTableTypeParameterName { get; set; }
+		public object StoredProcedureTableTypeParameterName { get; set; }
 		
 		/// <summary>
 		/// The option to handle sink table, such as autoCreate. For now only 'autoCreate' value is supported. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableOption")]
-		public string TableOption { get; set; }
+		public object TableOption { get; set; }
 	}
 	
 	/// <summary>
@@ -1204,7 +1204,7 @@ namespace MyNS
 		/// Stored procedure parameter value. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -1244,19 +1244,19 @@ namespace MyNS
 		/// Which additional types to produce.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="produceAdditionalTypes")]
-		public string ProduceAdditionalTypes { get; set; }
+		public object ProduceAdditionalTypes { get; set; }
 		
 		/// <summary>
 		/// SQL reader query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderQuery")]
-		public string SqlReaderQuery { get; set; }
+		public object SqlReaderQuery { get; set; }
 		
 		/// <summary>
 		/// Name of the stored procedure for a SQL Database source. This cannot be used at the same time as SqlReaderQuery. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderStoredProcedureName")]
-		public string SqlReaderStoredProcedureName { get; set; }
+		public object SqlReaderStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}".
@@ -1276,25 +1276,25 @@ namespace MyNS
 		/// Azure Table default partition key value. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="azureTableDefaultPartitionKeyValue")]
-		public string AzureTableDefaultPartitionKeyValue { get; set; }
+		public object AzureTableDefaultPartitionKeyValue { get; set; }
 		
 		/// <summary>
 		/// Azure Table insert type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="azureTableInsertType")]
-		public string AzureTableInsertType { get; set; }
+		public object AzureTableInsertType { get; set; }
 		
 		/// <summary>
 		/// Azure Table partition key name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="azureTablePartitionKeyName")]
-		public string AzureTablePartitionKeyName { get; set; }
+		public object AzureTablePartitionKeyName { get; set; }
 		
 		/// <summary>
 		/// Azure Table row key name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="azureTableRowKeyName")]
-		public string AzureTableRowKeyName { get; set; }
+		public object AzureTableRowKeyName { get; set; }
 	}
 	
 	/// <summary>
@@ -1308,13 +1308,13 @@ namespace MyNS
 		/// Azure Table source ignore table not found. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="azureTableSourceIgnoreTableNotFound")]
-		public string AzureTableSourceIgnoreTableNotFound { get; set; }
+		public object AzureTableSourceIgnoreTableNotFound { get; set; }
 		
 		/// <summary>
 		/// Azure Table source query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="azureTableSourceQuery")]
-		public string AzureTableSourceQuery { get; set; }
+		public object AzureTableSourceQuery { get; set; }
 	}
 	
 	/// <summary>
@@ -1356,25 +1356,25 @@ namespace MyNS
 		/// Blob writer add header. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="blobWriterAddHeader")]
-		public string BlobWriterAddHeader { get; set; }
+		public object BlobWriterAddHeader { get; set; }
 		
 		/// <summary>
 		/// Blob writer date time format. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="blobWriterDateTimeFormat")]
-		public string BlobWriterDateTimeFormat { get; set; }
+		public object BlobWriterDateTimeFormat { get; set; }
 		
 		/// <summary>
 		/// Blob writer overwrite files. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="blobWriterOverwriteFiles")]
-		public string BlobWriterOverwriteFiles { get; set; }
+		public object BlobWriterOverwriteFiles { get; set; }
 		
 		/// <summary>
 		/// The type of copy behavior for copy sink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="copyBehavior")]
-		public string CopyBehavior { get; set; }
+		public object CopyBehavior { get; set; }
 	}
 	
 	/// <summary>
@@ -1388,19 +1388,19 @@ namespace MyNS
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Number of header lines to skip from each blob. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="skipHeaderLineCount")]
-		public string SkipHeaderLineCount { get; set; }
+		public object SkipHeaderLineCount { get; set; }
 		
 		/// <summary>
 		/// Treat empty as null. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="treatEmptyAsNull")]
-		public string TreatEmptyAsNull { get; set; }
+		public object TreatEmptyAsNull { get; set; }
 	}
 	
 	/// <summary>
@@ -1420,7 +1420,7 @@ namespace MyNS
 		/// Database query. Should be a SQL-92 query expression or Cassandra Query Language (CQL) command. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -1469,13 +1469,13 @@ namespace MyNS
 		/// The logical name of the alternate key which will be used when upserting records. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="alternateKeyName")]
-		public string AlternateKeyName { get; set; }
+		public object AlternateKeyName { get; set; }
 		
 		/// <summary>
 		/// The flag indicating whether to ignore null values from input dataset (except key fields) during write operation. Default is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ignoreNullValues")]
-		public string IgnoreNullValues { get; set; }
+		public object IgnoreNullValues { get; set; }
 		
 		/// <summary>
 		/// The write behavior for the operation.
@@ -1505,7 +1505,7 @@ namespace MyNS
 		/// FetchXML is a proprietary query language that is used in Microsoft Common Data Service for Apps (online & on-premises). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -1519,7 +1519,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -1565,7 +1565,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -1599,7 +1599,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -1629,37 +1629,37 @@ namespace MyNS
 		/// Maximum number of data integration units that can be used to perform this data movement. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dataIntegrationUnits")]
-		public string DataIntegrationUnits { get; set; }
+		public object DataIntegrationUnits { get; set; }
 		
 		/// <summary>
 		/// Whether to skip incompatible row. Default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableSkipIncompatibleRow")]
-		public string EnableSkipIncompatibleRow { get; set; }
+		public object EnableSkipIncompatibleRow { get; set; }
 		
 		/// <summary>
 		/// Specifies whether to copy data via an interim staging. Default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableStaging")]
-		public string EnableStaging { get; set; }
+		public object EnableStaging { get; set; }
 		
 		/// <summary>
 		/// Maximum number of concurrent sessions opened on the source or sink to avoid overloading the data store. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parallelCopies")]
-		public string ParallelCopies { get; set; }
+		public object ParallelCopies { get; set; }
 		
 		/// <summary>
 		/// Preserve rules.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preserve")]
-		public string[] Preserve { get; set; }
+		public object[] Preserve { get; set; }
 		
 		/// <summary>
 		/// Preserve Rules.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preserveRules")]
-		public string[] PreserveRules { get; set; }
+		public object[] PreserveRules { get; set; }
 		
 		/// <summary>
 		/// Redirect incompatible row settings
@@ -1693,7 +1693,7 @@ namespace MyNS
 		/// Copy activity translator. If not specified, tabular translator is used.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="translator")]
-		public string Translator { get; set; }
+		public object Translator { get; set; }
 	}
 	
 	/// <summary>
@@ -1709,13 +1709,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="linkedServiceName")]
-		public string LinkedServiceName { get; set; }
+		public object LinkedServiceName { get; set; }
 		
 		/// <summary>
 		/// The path for storing the redirect incompatible row data. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>
@@ -1729,19 +1729,19 @@ namespace MyNS
 		/// The maximum concurrent connection count for the sink data store. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="maxConcurrentConnections")]
-		public string MaxConcurrentConnections { get; set; }
+		public object MaxConcurrentConnections { get; set; }
 		
 		/// <summary>
 		/// Sink retry count. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sinkRetryCount")]
-		public string SinkRetryCount { get; set; }
+		public object SinkRetryCount { get; set; }
 		
 		/// <summary>
 		/// Sink retry wait. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sinkRetryWait")]
-		public string SinkRetryWait { get; set; }
+		public object SinkRetryWait { get; set; }
 		
 		/// <summary>
 		/// Copy sink type.
@@ -1755,13 +1755,13 @@ namespace MyNS
 		/// Write batch size. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="writeBatchSize")]
-		public string WriteBatchSize { get; set; }
+		public object WriteBatchSize { get; set; }
 		
 		/// <summary>
 		/// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="writeBatchTimeout")]
-		public string WriteBatchTimeout { get; set; }
+		public object WriteBatchTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -1775,19 +1775,19 @@ namespace MyNS
 		/// The maximum concurrent connection count for the source data store. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="maxConcurrentConnections")]
-		public string MaxConcurrentConnections { get; set; }
+		public object MaxConcurrentConnections { get; set; }
 		
 		/// <summary>
 		/// Source retry count. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sourceRetryCount")]
-		public string SourceRetryCount { get; set; }
+		public object SourceRetryCount { get; set; }
 		
 		/// <summary>
 		/// Source retry wait. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sourceRetryWait")]
-		public string SourceRetryWait { get; set; }
+		public object SourceRetryWait { get; set; }
 		
 		/// <summary>
 		/// Copy source type.
@@ -1809,7 +1809,7 @@ namespace MyNS
 		/// Specifies whether to use compression when copying data via an interim staging. Default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableCompression")]
-		public string EnableCompression { get; set; }
+		public object EnableCompression { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -1823,7 +1823,7 @@ namespace MyNS
 		/// The path to storage for storing the interim data. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>
@@ -1870,7 +1870,7 @@ namespace MyNS
 		/// Specifies whether the document with same key to be overwritten (upsert) rather than throw exception (insert). The default value is "insert". Type: string (or Expression with resultType string). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="writeBehavior")]
-		public string WriteBehavior { get; set; }
+		public object WriteBehavior { get; set; }
 	}
 	
 	/// <summary>
@@ -1884,7 +1884,7 @@ namespace MyNS
 		/// Specifies the number of documents to return in each batch of the response from MongoDB instance. In most cases, modifying the batch size will not affect the user or the application. This property's main purpose is to avoid hit the limitation of response size. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="batchSize")]
-		public string BatchSize { get; set; }
+		public object BatchSize { get; set; }
 		
 		/// <summary>
 		/// Cursor methods for Mongodb query
@@ -1896,13 +1896,13 @@ namespace MyNS
 		/// Specifies selection filter using query operators. To return all documents in a collection, omit this parameter or pass an empty document ({}). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="filter")]
-		public string Filter { get; set; }
+		public object Filter { get; set; }
 		
 		/// <summary>
 		/// Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryTimeout")]
-		public string QueryTimeout { get; set; }
+		public object QueryTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -1916,25 +1916,25 @@ namespace MyNS
 		/// Specifies the maximum number of documents the server returns. limit() is analogous to the LIMIT statement in a SQL database. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="limit")]
-		public string Limit { get; set; }
+		public object Limit { get; set; }
 		
 		/// <summary>
 		/// Specifies the fields to return in the documents that match the query filter. To return all fields in the matching documents, omit this parameter. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="project")]
-		public string Project { get; set; }
+		public object Project { get; set; }
 		
 		/// <summary>
 		/// Specifies the how many documents skipped and where MongoDB begins returning results. This approach may be useful in implementing paginated results. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="skip")]
-		public string Skip { get; set; }
+		public object Skip { get; set; }
 		
 		/// <summary>
 		/// Specifies the order in which the query returns matching documents. Type: string (or Expression with resultType string). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sort")]
-		public string Sort { get; set; }
+		public object Sort { get; set; }
 	}
 	
 	/// <summary>
@@ -1948,7 +1948,7 @@ namespace MyNS
 		/// Describes how to write data to Azure Cosmos DB. Type: string (or Expression with resultType string). Allowed values: insert and upsert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="writeBehavior")]
-		public string WriteBehavior { get; set; }
+		public object WriteBehavior { get; set; }
 	}
 	
 	/// <summary>
@@ -1962,19 +1962,19 @@ namespace MyNS
 		/// Page size of the result. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pageSize")]
-		public string PageSize { get; set; }
+		public object PageSize { get; set; }
 		
 		/// <summary>
 		/// Preferred regions. Type: array of strings (or Expression with resultType array of strings).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preferredRegions")]
-		public string PreferredRegions { get; set; }
+		public object PreferredRegions { get; set; }
 		
 		/// <summary>
 		/// SQL API query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -1988,7 +1988,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -2034,7 +2034,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -2060,7 +2060,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -2100,19 +2100,19 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="command")]
-		public string Command { get; set; }
+		public object Command { get; set; }
 		
 		/// <summary>
 		/// User defined property bag. There is no restriction on the keys or values that can be used. The user specified custom activity has the full responsibility to consume and interpret the content defined.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extendedProperties")]
-		public System.Collections.Generic.Dictionary<string, string> ExtendedProperties { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> ExtendedProperties { get; set; }
 		
 		/// <summary>
 		/// Folder path for resource files Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="folderPath")]
-		public string FolderPath { get; set; }
+		public object FolderPath { get; set; }
 		
 		/// <summary>
 		/// Reference objects for custom activity
@@ -2130,7 +2130,7 @@ namespace MyNS
 		/// The retention time for the files submitted for custom activity. Type: double (or Expression with resultType double).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="retentionTimeInDays")]
-		public string RetentionTimeInDays { get; set; }
+		public object RetentionTimeInDays { get; set; }
 	}
 	
 	/// <summary>
@@ -2144,13 +2144,13 @@ namespace MyNS
 		/// Column name. Type: object (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="columnName")]
-		public string ColumnName { get; set; }
+		public object ColumnName { get; set; }
 		
 		/// <summary>
 		/// The default value of the column. Type: object (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 	}
 	
 	/// <summary>
@@ -2200,31 +2200,31 @@ namespace MyNS
 		/// Compilation mode of U-SQL. Must be one of these values : Semantic, Full and SingleBox. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="compilationMode")]
-		public string CompilationMode { get; set; }
+		public object CompilationMode { get; set; }
 		
 		/// <summary>
 		/// The maximum number of nodes simultaneously used to run the job. Default value is 1. Type: integer (or Expression with resultType integer), minimum: 1.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="degreeOfParallelism")]
-		public string DegreeOfParallelism { get; set; }
+		public object DegreeOfParallelism { get; set; }
 		
 		/// <summary>
 		/// Parameters for U-SQL job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Determines which jobs out of all that are queued should be selected to run first. The lower the number, the higher the priority. Default value is 1000. Type: integer (or Expression with resultType integer), minimum: 1.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="priority")]
-		public string Priority { get; set; }
+		public object Priority { get; set; }
 		
 		/// <summary>
 		/// Runtime version of the U-SQL engine to use. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runtimeVersion")]
-		public string RuntimeVersion { get; set; }
+		public object RuntimeVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -2240,7 +2240,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="scriptPath")]
-		public string ScriptPath { get; set; }
+		public object ScriptPath { get; set; }
 	}
 	
 	/// <summary>
@@ -2270,13 +2270,13 @@ namespace MyNS
 		/// Base parameters to be used for each run of this job.If the notebook takes a parameter that is not specified, the default value from the notebook will be used.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="baseParameters")]
-		public System.Collections.Generic.Dictionary<string, string> BaseParameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> BaseParameters { get; set; }
 		
 		/// <summary>
 		/// A list of libraries to be installed on the cluster that will execute the job.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="libraries")]
-		public string[] Libraries { get; set; }
+		public object[] Libraries { get; set; }
 		
 		/// <summary>
 		/// The absolute path of the notebook to be run in the Databricks Workspace. This path must begin with a slash. Type: string (or Expression with resultType string).
@@ -2284,7 +2284,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="notebookPath")]
-		public string NotebookPath { get; set; }
+		public object NotebookPath { get; set; }
 	}
 	
 	/// <summary>
@@ -2314,7 +2314,7 @@ namespace MyNS
 		/// A list of libraries to be installed on the cluster that will execute the job.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="libraries")]
-		public string[] Libraries { get; set; }
+		public object[] Libraries { get; set; }
 		
 		/// <summary>
 		/// The full name of the class containing the main method to be executed. This class must be contained in a JAR provided as a library. Type: string (or Expression with resultType string).
@@ -2322,13 +2322,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="mainClassName")]
-		public string MainClassName { get; set; }
+		public object MainClassName { get; set; }
 		
 		/// <summary>
 		/// Parameters that will be passed to the main method.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string[] Parameters { get; set; }
+		public object[] Parameters { get; set; }
 	}
 	
 	/// <summary>
@@ -2358,13 +2358,13 @@ namespace MyNS
 		/// A list of libraries to be installed on the cluster that will execute the job.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="libraries")]
-		public string[] Libraries { get; set; }
+		public object[] Libraries { get; set; }
 		
 		/// <summary>
 		/// Command line parameters that will be passed to the Python file.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string[] Parameters { get; set; }
+		public object[] Parameters { get; set; }
 		
 		/// <summary>
 		/// The URI of the Python file to be executed. DBFS paths are supported. Type: string (or Expression with resultType string).
@@ -2372,7 +2372,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="pythonFile")]
-		public string PythonFile { get; set; }
+		public object PythonFile { get; set; }
 	}
 	
 	/// <summary>
@@ -2386,7 +2386,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -2424,7 +2424,7 @@ namespace MyNS
 		/// Whether to record detailed logs of delete-activity execution. Default value is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="enableLogging")]
-		public string EnableLogging { get; set; }
+		public object EnableLogging { get; set; }
 		
 		/// <summary>
 		/// Log storage settings.
@@ -2444,7 +2444,7 @@ namespace MyNS
 		/// If true, files or sub-folders under current folder path will be deleted recursively. Default is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 	}
 	
 	/// <summary>
@@ -2466,7 +2466,7 @@ namespace MyNS
 		/// The path to storage for storing detailed logs of activity execution. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="path")]
-		public string Path { get; set; }
+		public object Path { get; set; }
 	}
 	
 	/// <summary>
@@ -2480,7 +2480,7 @@ namespace MyNS
 		/// Indicates the number of non-empty rows to skip when reading data from input files. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="skipLineCount")]
-		public string SkipLineCount { get; set; }
+		public object SkipLineCount { get; set; }
 	}
 	
 	/// <summary>
@@ -2516,13 +2516,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="fileExtension")]
-		public string FileExtension { get; set; }
+		public object FileExtension { get; set; }
 		
 		/// <summary>
 		/// Indicates whether string values should always be enclosed with quotes. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="quoteAllText")]
-		public string QuoteAllText { get; set; }
+		public object QuoteAllText { get; set; }
 	}
 	
 	/// <summary>
@@ -2556,7 +2556,7 @@ namespace MyNS
 		/// Specifies the Distcp options. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="distcpOptions")]
-		public string DistcpOptions { get; set; }
+		public object DistcpOptions { get; set; }
 		
 		/// <summary>
 		/// Specifies the Yarn ResourceManager endpoint. Type: string (or Expression with resultType string).
@@ -2564,7 +2564,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="resourceManagerEndpoint")]
-		public string ResourceManagerEndpoint { get; set; }
+		public object ResourceManagerEndpoint { get; set; }
 		
 		/// <summary>
 		/// Specifies an existing folder path which will be used to store temp Distcp command script. The script file is generated by ADF and will be removed after Copy job finished. Type: string (or Expression with resultType string).
@@ -2572,7 +2572,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="tempScriptPath")]
-		public string TempScriptPath { get; set; }
+		public object TempScriptPath { get; set; }
 	}
 	
 	/// <summary>
@@ -2586,13 +2586,13 @@ namespace MyNS
 		/// Nested properties separator. Default is . (dot). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="nestingSeparator")]
-		public string NestingSeparator { get; set; }
+		public object NestingSeparator { get; set; }
 		
 		/// <summary>
 		/// Describes how to write data to Azure Cosmos DB. Type: string (or Expression with resultType string). Allowed values: insert and upsert.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="writeBehavior")]
-		public string WriteBehavior { get; set; }
+		public object WriteBehavior { get; set; }
 	}
 	
 	/// <summary>
@@ -2606,19 +2606,19 @@ namespace MyNS
 		/// Nested properties separator. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="nestingSeparator")]
-		public string NestingSeparator { get; set; }
+		public object NestingSeparator { get; set; }
 		
 		/// <summary>
 		/// Documents query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 		
 		/// <summary>
 		/// Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryTimeout")]
-		public string QueryTimeout { get; set; }
+		public object QueryTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -2632,7 +2632,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -2646,7 +2646,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -2660,13 +2660,13 @@ namespace MyNS
 		/// The logical name of the alternate key which will be used when upserting records. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="alternateKeyName")]
-		public string AlternateKeyName { get; set; }
+		public object AlternateKeyName { get; set; }
 		
 		/// <summary>
 		/// The flag indicating whether to ignore null values from input dataset (except key fields) during write operation. Default is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ignoreNullValues")]
-		public string IgnoreNullValues { get; set; }
+		public object IgnoreNullValues { get; set; }
 		
 		/// <summary>
 		/// The write behavior for the operation.
@@ -2688,7 +2688,7 @@ namespace MyNS
 		/// FetchXML is a proprietary query language that is used in Microsoft Dynamics CRM (online & on-premises). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -2702,13 +2702,13 @@ namespace MyNS
 		/// The logical name of the alternate key which will be used when upserting records. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="alternateKeyName")]
-		public string AlternateKeyName { get; set; }
+		public object AlternateKeyName { get; set; }
 		
 		/// <summary>
 		/// The flag indicating whether ignore null values from input dataset (except key fields) during write operation. Default is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ignoreNullValues")]
-		public string IgnoreNullValues { get; set; }
+		public object IgnoreNullValues { get; set; }
 		
 		/// <summary>
 		/// The write behavior for the operation.
@@ -2730,7 +2730,7 @@ namespace MyNS
 		/// FetchXML is a proprietary query language that is used in Microsoft Dynamics (online & on-premises). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -2744,7 +2744,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -2854,7 +2854,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Pipeline reference type.
@@ -2906,7 +2906,7 @@ namespace MyNS
 		/// The environment path to execute the SSIS package. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="environmentPath")]
-		public string EnvironmentPath { get; set; }
+		public object EnvironmentPath { get; set; }
 		
 		/// <summary>
 		/// SSIS package execution credential.
@@ -2924,7 +2924,7 @@ namespace MyNS
 		/// The logging level of SSIS package execution. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="loggingLevel")]
-		public string LoggingLevel { get; set; }
+		public object LoggingLevel { get; set; }
 		
 		/// <summary>
 		/// The package level connection managers to execute the SSIS package.
@@ -2968,7 +2968,7 @@ namespace MyNS
 		/// Specifies the runtime to execute SSIS package. The value should be "x86" or "x64". Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runtime")]
-		public string Runtime { get; set; }
+		public object Runtime { get; set; }
 	}
 	
 	/// <summary>
@@ -2984,7 +2984,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="domain")]
-		public string Domain { get; set; }
+		public object Domain { get; set; }
 		
 		/// <summary>
 		/// Azure Data Factory secure string definition. The string value will be masked with asterisks '*' during Get or List API calls.
@@ -3000,7 +3000,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class SSISExecutionCredentialPassword
@@ -3028,7 +3028,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="logPath")]
-		public string LogPath { get; set; }
+		public object LogPath { get; set; }
 		
 		/// <summary>
 		/// The type of SSIS log location.
@@ -3072,7 +3072,7 @@ namespace MyNS
 		/// Specifies the interval to refresh log. The default interval is 5 minutes. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="logRefreshInterval")]
-		public string LogRefreshInterval { get; set; }
+		public object LogRefreshInterval { get; set; }
 	}
 	
 	/// <summary>
@@ -3088,7 +3088,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="domain")]
-		public string Domain { get; set; }
+		public object Domain { get; set; }
 		
 		/// <summary>
 		/// The base definition of a secret type.
@@ -3104,7 +3104,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class SSISAccessCredentialPassword
@@ -3123,7 +3123,7 @@ namespace MyNS
 	/// SSIS Connection Manager.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class SSISConnectionManager : System.Collections.Generic.Dictionary<string, System.String>
+	public class SSISConnectionManager : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3138,7 +3138,7 @@ namespace MyNS
 		/// The SSIS package path. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="packagePath")]
-		public string PackagePath { get; set; }
+		public object PackagePath { get; set; }
 		
 		/// <summary>
 		/// The type of SSIS package location.
@@ -3190,13 +3190,13 @@ namespace MyNS
 		/// The configuration file of the package execution. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="configurationPath")]
-		public string ConfigurationPath { get; set; }
+		public object ConfigurationPath { get; set; }
 		
 		/// <summary>
 		/// The embedded package content. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="packageContent")]
-		public string PackageContent { get; set; }
+		public object PackageContent { get; set; }
 		
 		/// <summary>
 		/// The embedded package last modified date.
@@ -3230,7 +3230,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="packageContent")]
-		public string PackageContent { get; set; }
+		public object PackageContent { get; set; }
 		
 		/// <summary>
 		/// Last modified date for embedded child package.
@@ -3250,7 +3250,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="packagePath")]
-		public string PackagePath { get; set; }
+		public object PackagePath { get; set; }
 	}
 	
 	public class SSISPackageLocationTypePropertiesPackagePassword
@@ -3278,7 +3278,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	/// <summary>
@@ -3300,7 +3300,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	/// <summary>
@@ -3340,31 +3340,31 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// FileServer wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// FileServer wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -3386,7 +3386,7 @@ namespace MyNS
 		/// The type of copy behavior for copy sink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="copyBehavior")]
-		public string CopyBehavior { get; set; }
+		public object CopyBehavior { get; set; }
 	}
 	
 	/// <summary>
@@ -3400,7 +3400,7 @@ namespace MyNS
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 	}
 	
 	/// <summary>
@@ -3608,7 +3608,7 @@ namespace MyNS
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Specify whether to use binary transfer mode for FTP stores.
@@ -3620,13 +3620,13 @@ namespace MyNS
 		/// Ftp wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// Ftp wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -3664,7 +3664,7 @@ namespace MyNS
 		/// Fields of metadata to get from dataset.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="fieldList")]
-		public string[] FieldList { get; set; }
+		public object[] FieldList { get; set; }
 	}
 	
 	/// <summary>
@@ -3678,7 +3678,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -3692,7 +3692,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -3712,37 +3712,37 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// The prefix filter for the Google Cloud Storage object name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="prefix")]
-		public string Prefix { get; set; }
+		public object Prefix { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Google Cloud Storage wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// Google Cloud Storage wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -3756,7 +3756,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -3770,7 +3770,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -3817,13 +3817,13 @@ namespace MyNS
 		/// User specified arguments to HDInsightActivity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="arguments")]
-		public string[] Arguments { get; set; }
+		public object[] Arguments { get; set; }
 		
 		/// <summary>
 		/// Allows user to specify defines for Hive job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -3847,7 +3847,7 @@ namespace MyNS
 		/// Script path. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scriptPath")]
-		public string ScriptPath { get; set; }
+		public object ScriptPath { get; set; }
 		
 		/// <summary>
 		/// Storage linked service references.
@@ -3859,7 +3859,7 @@ namespace MyNS
 		/// User specified arguments under hivevar namespace.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="variables")]
-		public string[] Variables { get; set; }
+		public object[] Variables { get; set; }
 	}
 	
 	public class HDInsightHiveActivityTypePropertiesStorageLinkedServices
@@ -3869,7 +3869,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -3915,7 +3915,7 @@ namespace MyNS
 		/// User specified arguments to HDInsightActivity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="arguments")]
-		public string[] Arguments { get; set; }
+		public object[] Arguments { get; set; }
 		
 		/// <summary>
 		/// Class name. Type: string (or Expression with resultType string).
@@ -3923,13 +3923,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="className")]
-		public string ClassName { get; set; }
+		public object ClassName { get; set; }
 		
 		/// <summary>
 		/// Allows user to specify defines for the MapReduce job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -3943,13 +3943,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="jarFilePath")]
-		public string JarFilePath { get; set; }
+		public object JarFilePath { get; set; }
 		
 		/// <summary>
 		/// Jar libs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jarLibs")]
-		public string[] JarLibs { get; set; }
+		public object[] JarLibs { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -3971,7 +3971,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -4017,13 +4017,13 @@ namespace MyNS
 		/// User specified arguments to HDInsightActivity. Type: array (or Expression with resultType array).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="arguments")]
-		public string Arguments { get; set; }
+		public object Arguments { get; set; }
 		
 		/// <summary>
 		/// Allows user to specify defines for Pig job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -4041,7 +4041,7 @@ namespace MyNS
 		/// Script path. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scriptPath")]
-		public string ScriptPath { get; set; }
+		public object ScriptPath { get; set; }
 		
 		/// <summary>
 		/// Storage linked service references.
@@ -4057,7 +4057,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -4103,7 +4103,7 @@ namespace MyNS
 		/// The user-specified arguments to HDInsightSparkActivity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="arguments")]
-		public string[] Arguments { get; set; }
+		public object[] Arguments { get; set; }
 		
 		/// <summary>
 		/// The application's Java/Spark main class.
@@ -4117,7 +4117,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="entryFilePath")]
-		public string EntryFilePath { get; set; }
+		public object EntryFilePath { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -4129,7 +4129,7 @@ namespace MyNS
 		/// The user to impersonate that will execute the job. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="proxyUser")]
-		public string ProxyUser { get; set; }
+		public object ProxyUser { get; set; }
 		
 		/// <summary>
 		/// The root path in 'sparkJobLinkedService' for all the job’s files. Type: string (or Expression with resultType string).
@@ -4137,13 +4137,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="rootPath")]
-		public string RootPath { get; set; }
+		public object RootPath { get; set; }
 		
 		/// <summary>
 		/// Spark configuration property.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sparkConfig")]
-		public System.Collections.Generic.Dictionary<string, string> SparkConfig { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> SparkConfig { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -4179,25 +4179,25 @@ namespace MyNS
 		/// User specified arguments to HDInsightActivity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="arguments")]
-		public string[] Arguments { get; set; }
+		public object[] Arguments { get; set; }
 		
 		/// <summary>
 		/// Combiner executable name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="combiner")]
-		public string Combiner { get; set; }
+		public object Combiner { get; set; }
 		
 		/// <summary>
 		/// Command line environment values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="commandEnvironment")]
-		public string[] CommandEnvironment { get; set; }
+		public object[] CommandEnvironment { get; set; }
 		
 		/// <summary>
 		/// Allows user to specify defines for streaming job request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defines")]
-		public System.Collections.Generic.Dictionary<string, string> Defines { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Defines { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -4211,7 +4211,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="filePaths")]
-		public string[] FilePaths { get; set; }
+		public object[] FilePaths { get; set; }
 		
 		/// <summary>
 		/// The HDInsightActivityDebugInfoOption settings to use.
@@ -4225,7 +4225,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// Mapper executable name. Type: string (or Expression with resultType string).
@@ -4233,7 +4233,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="mapper")]
-		public string Mapper { get; set; }
+		public object Mapper { get; set; }
 		
 		/// <summary>
 		/// Output blob path. Type: string (or Expression with resultType string).
@@ -4241,7 +4241,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		/// <summary>
 		/// Reducer executable name. Type: string (or Expression with resultType string).
@@ -4249,7 +4249,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="reducer")]
-		public string Reducer { get; set; }
+		public object Reducer { get; set; }
 		
 		/// <summary>
 		/// Storage linked service references.
@@ -4265,7 +4265,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -4307,31 +4307,31 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// HDFS wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// HDFS wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -4351,7 +4351,7 @@ namespace MyNS
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 	}
 	
 	/// <summary>
@@ -4365,7 +4365,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4379,25 +4379,25 @@ namespace MyNS
 		/// The additional HTTP headers in the request to the RESTful API. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalHeaders")]
-		public string AdditionalHeaders { get; set; }
+		public object AdditionalHeaders { get; set; }
 		
 		/// <summary>
 		/// The HTTP request body to the RESTful API if requestMethod is POST. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestBody")]
-		public string RequestBody { get; set; }
+		public object RequestBody { get; set; }
 		
 		/// <summary>
 		/// The HTTP method used to call the RESTful API. The default is GET. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestMethod")]
-		public string RequestMethod { get; set; }
+		public object RequestMethod { get; set; }
 		
 		/// <summary>
 		/// Specifies the timeout for a HTTP client to get HTTP response from HTTP server.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestTimeout")]
-		public string RequestTimeout { get; set; }
+		public object RequestTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -4411,7 +4411,7 @@ namespace MyNS
 		/// Specifies the timeout for a HTTP client to get HTTP response from HTTP server. The default value is equivalent to System.Net.HttpWebRequest.Timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="httpRequestTimeout")]
-		public string HttpRequestTimeout { get; set; }
+		public object HttpRequestTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -4425,7 +4425,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4503,7 +4503,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4517,7 +4517,7 @@ namespace MyNS
 		/// A query to execute before starting the copy. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 	}
 	
 	/// <summary>
@@ -4531,7 +4531,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4545,7 +4545,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4642,7 +4642,7 @@ namespace MyNS
 		/// Whether to return first row or all rows. Default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="firstRowOnly")]
-		public string FirstRowOnly { get; set; }
+		public object FirstRowOnly { get; set; }
 		
 		/// <summary>
 		/// A copy activity source.
@@ -4664,7 +4664,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4678,7 +4678,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4692,7 +4692,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4706,7 +4706,7 @@ namespace MyNS
 		/// A query to execute before starting the copy. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 	}
 	
 	/// <summary>
@@ -4720,7 +4720,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4734,7 +4734,7 @@ namespace MyNS
 		/// Database query. Should be a SQL-92 query expression. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4748,7 +4748,7 @@ namespace MyNS
 		/// Specifies the number of documents to return in each batch of the response from MongoDB instance. In most cases, modifying the batch size will not affect the user or the application. This property's main purpose is to avoid hit the limitation of response size. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="batchSize")]
-		public string BatchSize { get; set; }
+		public object BatchSize { get; set; }
 		
 		/// <summary>
 		/// Cursor methods for Mongodb query
@@ -4760,13 +4760,13 @@ namespace MyNS
 		/// Specifies selection filter using query operators. To return all documents in a collection, omit this parameter or pass an empty document ({}). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="filter")]
-		public string Filter { get; set; }
+		public object Filter { get; set; }
 		
 		/// <summary>
 		/// Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryTimeout")]
-		public string QueryTimeout { get; set; }
+		public object QueryTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -4780,7 +4780,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4794,19 +4794,19 @@ namespace MyNS
 		/// The name of the column in integer type that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionColumnName")]
-		public string PartitionColumnName { get; set; }
+		public object PartitionColumnName { get; set; }
 		
 		/// <summary>
 		/// The minimum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionLowerBound")]
-		public string PartitionLowerBound { get; set; }
+		public object PartitionLowerBound { get; set; }
 		
 		/// <summary>
 		/// The maximum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionUpperBound")]
-		public string PartitionUpperBound { get; set; }
+		public object PartitionUpperBound { get; set; }
 	}
 	
 	/// <summary>
@@ -4832,7 +4832,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -4860,7 +4860,7 @@ namespace MyNS
 		/// OData query. For example, "$top=1". Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4874,7 +4874,7 @@ namespace MyNS
 		/// A query to execute before starting the copy. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 	}
 	
 	/// <summary>
@@ -4888,7 +4888,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4902,37 +4902,37 @@ namespace MyNS
 		/// The groups containing all the users. Type: array of strings (or Expression with resultType array of strings).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowedGroups")]
-		public string AllowedGroups { get; set; }
+		public object AllowedGroups { get; set; }
 		
 		/// <summary>
 		/// The Column to apply the <paramref name="StartTime"/> and <paramref name="EndTime"/>. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dateFilterColumn")]
-		public string DateFilterColumn { get; set; }
+		public object DateFilterColumn { get; set; }
 		
 		/// <summary>
 		/// End time of the requested range for this dataset. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="endTime")]
-		public string EndTime { get; set; }
+		public object EndTime { get; set; }
 		
 		/// <summary>
 		/// The columns to be read out from the Office 365 table. Type: array of objects (or Expression with resultType array of objects). Example: [ { "name": "Id" }, { "name": "CreatedDateTime" } ]
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="outputColumns")]
-		public string OutputColumns { get; set; }
+		public object OutputColumns { get; set; }
 		
 		/// <summary>
 		/// Start time of the requested range for this dataset. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="startTime")]
-		public string StartTime { get; set; }
+		public object StartTime { get; set; }
 		
 		/// <summary>
 		/// The user scope uri. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userScopeFilterUri")]
-		public string UserScopeFilterUri { get; set; }
+		public object UserScopeFilterUri { get; set; }
 	}
 	
 	/// <summary>
@@ -4946,25 +4946,25 @@ namespace MyNS
 		/// The name of the column in integer type that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionColumnName")]
-		public string PartitionColumnName { get; set; }
+		public object PartitionColumnName { get; set; }
 		
 		/// <summary>
 		/// The minimum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionLowerBound")]
-		public string PartitionLowerBound { get; set; }
+		public object PartitionLowerBound { get; set; }
 		
 		/// <summary>
 		/// Names of the physical partitions of Oracle table. 
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionNames")]
-		public string PartitionNames { get; set; }
+		public object PartitionNames { get; set; }
 		
 		/// <summary>
 		/// The maximum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionUpperBound")]
-		public string PartitionUpperBound { get; set; }
+		public object PartitionUpperBound { get; set; }
 	}
 	
 	/// <summary>
@@ -4978,7 +4978,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -4992,7 +4992,7 @@ namespace MyNS
 		/// SQL pre-copy script. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 	}
 	
 	/// <summary>
@@ -5006,7 +5006,7 @@ namespace MyNS
 		/// Oracle reader query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="oracleReaderQuery")]
-		public string OracleReaderQuery { get; set; }
+		public object OracleReaderQuery { get; set; }
 		
 		/// <summary>
 		/// The partition mechanism that will be used for Oracle read in parallel.
@@ -5024,7 +5024,7 @@ namespace MyNS
 		/// Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryTimeout")]
-		public string QueryTimeout { get; set; }
+		public object QueryTimeout { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -5108,7 +5108,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5122,7 +5122,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5142,7 +5142,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the Pipeline.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// The max number of concurrent runs for the pipeline.
@@ -5174,7 +5174,7 @@ namespace MyNS
 		/// Dimensions emitted by Pipeline.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runDimensions")]
-		public System.Collections.Generic.Dictionary<string, string> RunDimensions { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> RunDimensions { get; set; }
 		
 		/// <summary>
 		/// Definition of variable for a Pipeline.
@@ -5200,7 +5200,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -5244,7 +5244,7 @@ namespace MyNS
 		/// Default value of variable.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Variable type.
@@ -5280,7 +5280,7 @@ namespace MyNS
 		/// Determines the number of rows to attempt to retrieve before the PolyBase recalculates the percentage of rejected rows. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rejectSampleValue")]
-		public string RejectSampleValue { get; set; }
+		public object RejectSampleValue { get; set; }
 		
 		/// <summary>
 		/// Indicates whether the RejectValue property is specified as a literal value or a percentage.
@@ -5292,13 +5292,13 @@ namespace MyNS
 		/// Specifies the value or the percentage of rows that can be rejected before the query fails. Type: number (or Expression with resultType number), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rejectValue")]
-		public string RejectValue { get; set; }
+		public object RejectValue { get; set; }
 		
 		/// <summary>
 		/// Specifies how to handle missing values in delimited text files when PolyBase retrieves data from the text file. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useTypeDefault")]
-		public string UseTypeDefault { get; set; }
+		public object UseTypeDefault { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -5323,7 +5323,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5337,7 +5337,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5351,7 +5351,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5365,7 +5365,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5379,7 +5379,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5393,37 +5393,37 @@ namespace MyNS
 		/// The additional HTTP headers in the request to the RESTful API. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalHeaders")]
-		public string AdditionalHeaders { get; set; }
+		public object AdditionalHeaders { get; set; }
 		
 		/// <summary>
 		/// The timeout (TimeSpan) to get an HTTP response. It is the timeout to get a response, not the timeout to read response data. Default value: 00:01:40. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="httpRequestTimeout")]
-		public string HttpRequestTimeout { get; set; }
+		public object HttpRequestTimeout { get; set; }
 		
 		/// <summary>
 		/// The pagination rules to compose next page requests. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="paginationRules")]
-		public string PaginationRules { get; set; }
+		public object PaginationRules { get; set; }
 		
 		/// <summary>
 		/// The HTTP request body to the RESTful API if requestMethod is POST. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestBody")]
-		public string RequestBody { get; set; }
+		public object RequestBody { get; set; }
 		
 		/// <summary>
 		/// The time to await before sending next page request. 
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestInterval")]
-		public string RequestInterval { get; set; }
+		public object RequestInterval { get; set; }
 		
 		/// <summary>
 		/// The HTTP method used to call the RESTful API. The default is GET. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestMethod")]
-		public string RequestMethod { get; set; }
+		public object RequestMethod { get; set; }
 	}
 	
 	/// <summary>
@@ -5437,7 +5437,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5451,13 +5451,13 @@ namespace MyNS
 		/// The name of the external ID field for upsert operation. Default value is 'Id' column. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="externalIdFieldName")]
-		public string ExternalIdFieldName { get; set; }
+		public object ExternalIdFieldName { get; set; }
 		
 		/// <summary>
 		/// The flag indicating whether or not to ignore null values from input dataset (except key fields) during write operation. Default value is false. If set it to true, it means ADF will leave the data in the destination object unchanged when doing upsert/update operation and insert defined default value when doing insert operation, versus ADF will update the data in the destination object to NULL when doing upsert/update operation and insert NULL value when doing insert operation. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ignoreNullValues")]
-		public string IgnoreNullValues { get; set; }
+		public object IgnoreNullValues { get; set; }
 		
 		/// <summary>
 		/// The write behavior for the operation. Default is Insert.
@@ -5488,7 +5488,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 		
 		/// <summary>
 		/// The read behavior for the operation. Default is Query.
@@ -5519,13 +5519,13 @@ namespace MyNS
 		/// The name of the external ID field for upsert operation. Default value is 'Id' column. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="externalIdFieldName")]
-		public string ExternalIdFieldName { get; set; }
+		public object ExternalIdFieldName { get; set; }
 		
 		/// <summary>
 		/// The flag indicating whether or not to ignore null values from input dataset (except key fields) during write operation. Default value is false. If set it to true, it means ADF will leave the data in the destination object unchanged when doing upsert/update operation and insert defined default value when doing insert operation, versus ADF will update the data in the destination object to NULL when doing upsert/update operation and insert NULL value when doing insert operation. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="ignoreNullValues")]
-		public string IgnoreNullValues { get; set; }
+		public object IgnoreNullValues { get; set; }
 		
 		/// <summary>
 		/// The write behavior for the operation. Default is Insert.
@@ -5545,7 +5545,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 		
 		/// <summary>
 		/// The read behavior for the operation. Default is Query.
@@ -5565,7 +5565,7 @@ namespace MyNS
 		/// MDX query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5604,7 +5604,7 @@ namespace MyNS
 		/// SAP Cloud for Customer OData query. For example, "$top=1". Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5618,7 +5618,7 @@ namespace MyNS
 		/// SAP ECC OData query. For example, "$top=1". Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5632,7 +5632,7 @@ namespace MyNS
 		/// The name of the column that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionColumnName")]
-		public string PartitionColumnName { get; set; }
+		public object PartitionColumnName { get; set; }
 	}
 	
 	/// <summary>
@@ -5646,7 +5646,7 @@ namespace MyNS
 		/// The packet size of data read from SAP HANA. Type: integer(or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="packetSize")]
-		public string PacketSize { get; set; }
+		public object PacketSize { get; set; }
 		
 		/// <summary>
 		/// The partition mechanism that will be used for SAP HANA read in parallel.
@@ -5664,7 +5664,7 @@ namespace MyNS
 		/// SAP HANA Sql query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -5692,13 +5692,13 @@ namespace MyNS
 		/// The ID of request for delta loading. Once it is set, only data with requestId larger than the value of this property will be retrieved. The default value is 0. Type: integer (or Expression with resultType integer ).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="baseRequestId")]
-		public string BaseRequestId { get; set; }
+		public object BaseRequestId { get; set; }
 		
 		/// <summary>
 		/// Whether to exclude the records of the last request. The default value is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="excludeLastRequest")]
-		public string ExcludeLastRequest { get; set; }
+		public object ExcludeLastRequest { get; set; }
 	}
 	
 	/// <summary>
@@ -5712,25 +5712,25 @@ namespace MyNS
 		/// The maximum value of partitions the table will be split into. Type: integer (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="maxPartitionsNumber")]
-		public string MaxPartitionsNumber { get; set; }
+		public object MaxPartitionsNumber { get; set; }
 		
 		/// <summary>
 		/// The name of the column that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionColumnName")]
-		public string PartitionColumnName { get; set; }
+		public object PartitionColumnName { get; set; }
 		
 		/// <summary>
 		/// The minimum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionLowerBound")]
-		public string PartitionLowerBound { get; set; }
+		public object PartitionLowerBound { get; set; }
 		
 		/// <summary>
 		/// The maximum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionUpperBound")]
-		public string PartitionUpperBound { get; set; }
+		public object PartitionUpperBound { get; set; }
 	}
 	
 	/// <summary>
@@ -5744,13 +5744,13 @@ namespace MyNS
 		/// Specifies the maximum number of rows that will be retrieved at a time when retrieving data from SAP Table. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="batchSize")]
-		public string BatchSize { get; set; }
+		public object BatchSize { get; set; }
 		
 		/// <summary>
 		/// Specifies the custom RFC function module that will be used to read data from SAP Table. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customRfcReadTableFunctionModule")]
-		public string CustomRfcReadTableFunctionModule { get; set; }
+		public object CustomRfcReadTableFunctionModule { get; set; }
 		
 		/// <summary>
 		/// The partition mechanism that will be used for SAP table read in parallel.
@@ -5768,25 +5768,25 @@ namespace MyNS
 		/// The fields of the SAP table that will be retrieved. For example, column0, column1. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rfcTableFields")]
-		public string RfcTableFields { get; set; }
+		public object RfcTableFields { get; set; }
 		
 		/// <summary>
 		/// The options for the filtering of the SAP Table. For example, COLUMN0 EQ SOME VALUE. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rfcTableOptions")]
-		public string RfcTableOptions { get; set; }
+		public object RfcTableOptions { get; set; }
 		
 		/// <summary>
 		/// The number of rows to be retrieved. Type: integer(or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rowCount")]
-		public string RowCount { get; set; }
+		public object RowCount { get; set; }
 		
 		/// <summary>
 		/// The number of rows that will be skipped. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rowSkips")]
-		public string RowSkips { get; set; }
+		public object RowSkips { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -5823,7 +5823,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5853,7 +5853,7 @@ namespace MyNS
 		/// Value to be set. Could be a static value or Expression
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 		
 		/// <summary>
 		/// Name of the variable whose value needs to be set.
@@ -5873,31 +5873,31 @@ namespace MyNS
 		/// The end of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeEnd")]
-		public string ModifiedDatetimeEnd { get; set; }
+		public object ModifiedDatetimeEnd { get; set; }
 		
 		/// <summary>
 		/// The start of file's modified datetime. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="modifiedDatetimeStart")]
-		public string ModifiedDatetimeStart { get; set; }
+		public object ModifiedDatetimeStart { get; set; }
 		
 		/// <summary>
 		/// If true, files under the folder path will be read recursively. Default is true. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="recursive")]
-		public string Recursive { get; set; }
+		public object Recursive { get; set; }
 		
 		/// <summary>
 		/// Sftp wildcardFileName. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFileName")]
-		public string WildcardFileName { get; set; }
+		public object WildcardFileName { get; set; }
 		
 		/// <summary>
 		/// Sftp wildcardFolderPath. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="wildcardFolderPath")]
-		public string WildcardFolderPath { get; set; }
+		public object WildcardFolderPath { get; set; }
 	}
 	
 	/// <summary>
@@ -5911,7 +5911,7 @@ namespace MyNS
 		/// Specifies the timeout for writing each chunk to SFTP server. Default value: 01:00:00 (one hour). Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="operationTimeout")]
-		public string OperationTimeout { get; set; }
+		public object OperationTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -5925,7 +5925,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5939,7 +5939,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -5953,13 +5953,13 @@ namespace MyNS
 		/// Indicates to use Copy Command to copy data into SQL Data Warehouse. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowCopyCommand")]
-		public string AllowCopyCommand { get; set; }
+		public object AllowCopyCommand { get; set; }
 		
 		/// <summary>
 		/// Indicates to use PolyBase to copy data into SQL Data Warehouse when applicable. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="allowPolyBase")]
-		public string AllowPolyBase { get; set; }
+		public object AllowPolyBase { get; set; }
 		
 		/// <summary>
 		/// DW Copy Command settings.
@@ -5977,13 +5977,13 @@ namespace MyNS
 		/// SQL pre-copy script. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 		
 		/// <summary>
 		/// The option to handle sink table, such as autoCreate. For now only 'autoCreate' value is supported. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableOption")]
-		public string TableOption { get; set; }
+		public object TableOption { get; set; }
 	}
 	
 	/// <summary>
@@ -5997,19 +5997,19 @@ namespace MyNS
 		/// SQL Data Warehouse reader query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderQuery")]
-		public string SqlReaderQuery { get; set; }
+		public object SqlReaderQuery { get; set; }
 		
 		/// <summary>
 		/// Name of the stored procedure for a SQL Data Warehouse source. This cannot be used at the same time as SqlReaderQuery. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderStoredProcedureName")]
-		public string SqlReaderStoredProcedureName { get; set; }
+		public object SqlReaderStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}". Type: object (or Expression with resultType object), itemType: StoredProcedureParameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storedProcedureParameters")]
-		public string StoredProcedureParameters { get; set; }
+		public object StoredProcedureParameters { get; set; }
 	}
 	
 	/// <summary>
@@ -6023,19 +6023,19 @@ namespace MyNS
 		/// SQL pre-copy script. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 		
 		/// <summary>
 		/// SQL writer stored procedure name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterStoredProcedureName")]
-		public string SqlWriterStoredProcedureName { get; set; }
+		public object SqlWriterStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// SQL writer table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterTableType")]
-		public string SqlWriterTableType { get; set; }
+		public object SqlWriterTableType { get; set; }
 		
 		/// <summary>
 		/// SQL stored procedure parameters.
@@ -6047,13 +6047,13 @@ namespace MyNS
 		/// The stored procedure parameter name of the table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storedProcedureTableTypeParameterName")]
-		public string StoredProcedureTableTypeParameterName { get; set; }
+		public object StoredProcedureTableTypeParameterName { get; set; }
 		
 		/// <summary>
 		/// The option to handle sink table, such as autoCreate. For now only 'autoCreate' value is supported. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableOption")]
-		public string TableOption { get; set; }
+		public object TableOption { get; set; }
 	}
 	
 	/// <summary>
@@ -6067,19 +6067,19 @@ namespace MyNS
 		/// Which additional types to produce.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="produceAdditionalTypes")]
-		public string ProduceAdditionalTypes { get; set; }
+		public object ProduceAdditionalTypes { get; set; }
 		
 		/// <summary>
 		/// SQL reader query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderQuery")]
-		public string SqlReaderQuery { get; set; }
+		public object SqlReaderQuery { get; set; }
 		
 		/// <summary>
 		/// Name of the stored procedure for a Azure SQL Managed Instance source. This cannot be used at the same time as SqlReaderQuery. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderStoredProcedureName")]
-		public string SqlReaderStoredProcedureName { get; set; }
+		public object SqlReaderStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}".
@@ -6099,19 +6099,19 @@ namespace MyNS
 		/// SQL pre-copy script. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 		
 		/// <summary>
 		/// SQL writer stored procedure name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterStoredProcedureName")]
-		public string SqlWriterStoredProcedureName { get; set; }
+		public object SqlWriterStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// SQL writer table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterTableType")]
-		public string SqlWriterTableType { get; set; }
+		public object SqlWriterTableType { get; set; }
 		
 		/// <summary>
 		/// SQL stored procedure parameters.
@@ -6123,13 +6123,13 @@ namespace MyNS
 		/// The stored procedure parameter name of the table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storedProcedureTableTypeParameterName")]
-		public string StoredProcedureTableTypeParameterName { get; set; }
+		public object StoredProcedureTableTypeParameterName { get; set; }
 		
 		/// <summary>
 		/// The option to handle sink table, such as autoCreate. For now only 'autoCreate' value is supported. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableOption")]
-		public string TableOption { get; set; }
+		public object TableOption { get; set; }
 	}
 	
 	/// <summary>
@@ -6143,19 +6143,19 @@ namespace MyNS
 		/// Which additional types to produce.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="produceAdditionalTypes")]
-		public string ProduceAdditionalTypes { get; set; }
+		public object ProduceAdditionalTypes { get; set; }
 		
 		/// <summary>
 		/// SQL reader query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderQuery")]
-		public string SqlReaderQuery { get; set; }
+		public object SqlReaderQuery { get; set; }
 		
 		/// <summary>
 		/// Name of the stored procedure for a SQL Database source. This cannot be used at the same time as SqlReaderQuery. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderStoredProcedureName")]
-		public string SqlReaderStoredProcedureName { get; set; }
+		public object SqlReaderStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}".
@@ -6193,7 +6193,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="storedProcedureName")]
-		public string StoredProcedureName { get; set; }
+		public object StoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}".
@@ -6213,19 +6213,19 @@ namespace MyNS
 		/// SQL pre-copy script. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preCopyScript")]
-		public string PreCopyScript { get; set; }
+		public object PreCopyScript { get; set; }
 		
 		/// <summary>
 		/// SQL writer stored procedure name. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterStoredProcedureName")]
-		public string SqlWriterStoredProcedureName { get; set; }
+		public object SqlWriterStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// SQL writer table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlWriterTableType")]
-		public string SqlWriterTableType { get; set; }
+		public object SqlWriterTableType { get; set; }
 		
 		/// <summary>
 		/// SQL stored procedure parameters.
@@ -6237,13 +6237,13 @@ namespace MyNS
 		/// The stored procedure parameter name of the table type. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storedProcedureTableTypeParameterName")]
-		public string StoredProcedureTableTypeParameterName { get; set; }
+		public object StoredProcedureTableTypeParameterName { get; set; }
 		
 		/// <summary>
 		/// The option to handle sink table, such as autoCreate. For now only 'autoCreate' value is supported. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tableOption")]
-		public string TableOption { get; set; }
+		public object TableOption { get; set; }
 	}
 	
 	/// <summary>
@@ -6257,13 +6257,13 @@ namespace MyNS
 		/// SQL reader query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderQuery")]
-		public string SqlReaderQuery { get; set; }
+		public object SqlReaderQuery { get; set; }
 		
 		/// <summary>
 		/// Name of the stored procedure for a SQL Database source. This cannot be used at the same time as SqlReaderQuery. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sqlReaderStoredProcedureName")]
-		public string SqlReaderStoredProcedureName { get; set; }
+		public object SqlReaderStoredProcedureName { get; set; }
 		
 		/// <summary>
 		/// Value and type setting for stored procedure parameters. Example: "{Parameter1: {value: "1", type: "int"}}".
@@ -6283,7 +6283,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -6381,7 +6381,7 @@ namespace MyNS
 		/// Database query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -6395,7 +6395,7 @@ namespace MyNS
 		/// Query timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryTimeout")]
-		public string QueryTimeout { get; set; }
+		public object QueryTimeout { get; set; }
 	}
 	
 	/// <summary>
@@ -6409,31 +6409,31 @@ namespace MyNS
 		/// The JSON Path of the Nested Array that is going to do cross-apply. Type: object (or Expression with resultType object).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="collectionReference")]
-		public string CollectionReference { get; set; }
+		public object CollectionReference { get; set; }
 		
 		/// <summary>
 		/// Column mappings. Example: "UserId: MyUserId, Group: MyGroup, Name: MyName" Type: string (or Expression with resultType string). This property will be retired. Please use mappings property.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="columnMappings")]
-		public string ColumnMappings { get; set; }
+		public object ColumnMappings { get; set; }
 		
 		/// <summary>
 		/// Whether to map complex (array and object) values to simple strings in json format. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mapComplexValuesToString")]
-		public string MapComplexValuesToString { get; set; }
+		public object MapComplexValuesToString { get; set; }
 		
 		/// <summary>
 		/// Column mappings with logical types. Tabular->tabular example: [{"source":{"name":"CustomerName","type":"String"},"sink":{"name":"ClientName","type":"String"}},{"source":{"name":"CustomerAddress","type":"String"},"sink":{"name":"ClientAddress","type":"String"}}].  Hierarchical->tabular example: [{"source":{"path":"$.CustomerName","type":"String"},"sink":{"name":"ClientName","type":"String"}},{"source":{"path":"$.CustomerAddress","type":"String"},"sink":{"name":"ClientAddress","type":"String"}}]. Type: object (or Expression with resultType object).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mappings")]
-		public string Mappings { get; set; }
+		public object Mappings { get; set; }
 		
 		/// <summary>
 		/// The schema mapping to map between tabular data and hierarchical data. Example: {"Column1": "$.Column1", "Column2": "$.Column2.Property1", "Column3": "$.Column2.Property2"}. Type: object (or Expression with resultType object). This property will be retired. Please use mappings property.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schemaMapping")]
-		public string SchemaMapping { get; set; }
+		public object SchemaMapping { get; set; }
 	}
 	
 	/// <summary>
@@ -6447,19 +6447,19 @@ namespace MyNS
 		/// The name of the column that will be used for proceeding range or hash partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionColumnName")]
-		public string PartitionColumnName { get; set; }
+		public object PartitionColumnName { get; set; }
 		
 		/// <summary>
 		/// The minimum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionLowerBound")]
-		public string PartitionLowerBound { get; set; }
+		public object PartitionLowerBound { get; set; }
 		
 		/// <summary>
 		/// The maximum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="partitionUpperBound")]
-		public string PartitionUpperBound { get; set; }
+		public object PartitionUpperBound { get; set; }
 	}
 	
 	/// <summary>
@@ -6485,7 +6485,7 @@ namespace MyNS
 		/// Teradata query. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -6545,7 +6545,7 @@ namespace MyNS
 		/// Specifies the timeout for the activity to run. If there is no value specified, it takes the value of TimeSpan.FromDays(7) which is 1 week as default. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])). Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="timeout")]
-		public string Timeout { get; set; }
+		public object Timeout { get; set; }
 	}
 	
 	public class UntilActivityTypePropertiesExpression
@@ -6595,7 +6595,7 @@ namespace MyNS
 		/// Can be used if dataset points to a folder. If set to true, the folder must have at least one file. If set to false, the folder must be empty. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="childItems")]
-		public string ChildItems { get; set; }
+		public object ChildItems { get; set; }
 		
 		/// <summary>
 		/// Dataset reference type.
@@ -6609,19 +6609,19 @@ namespace MyNS
 		/// Can be used if dataset points to a file. The file must be greater than or equal in size to the value specified. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="minimumSize")]
-		public string MinimumSize { get; set; }
+		public object MinimumSize { get; set; }
 		
 		/// <summary>
 		/// A delay in seconds between validation attempts. If no value is specified, 10 seconds will be used as the default. Type: integer (or Expression with resultType integer).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sleep")]
-		public string Sleep { get; set; }
+		public object Sleep { get; set; }
 		
 		/// <summary>
 		/// Specifies the timeout for the activity to run. If there is no value specified, it takes the value of TimeSpan.FromDays(7) which is 1 week as default. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="timeout")]
-		public string Timeout { get; set; }
+		public object Timeout { get; set; }
 	}
 	
 	/// <summary>
@@ -6635,7 +6635,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -6787,7 +6787,7 @@ namespace MyNS
 		/// Represents the payload that will be sent to the endpoint. Required for POST/PUT method, not allowed for GET method Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="body")]
-		public string Body { get; set; }
+		public object Body { get; set; }
 		
 		/// <summary>
 		/// Integration runtime reference type.
@@ -6805,7 +6805,7 @@ namespace MyNS
 		/// Represents the headers that will be sent to the request. For example, to set the language and type on a request: "headers" : { "Accept-Language": "en-us", "Content-Type": "application/json" }. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// List of linked services passed to web endpoint.
@@ -6827,7 +6827,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	public class WebActivityTypePropertiesDatasets
@@ -6837,7 +6837,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference dataset name.
@@ -6863,7 +6863,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -6926,13 +6926,13 @@ namespace MyNS
 		/// Represents the payload that will be sent to the endpoint. Required for POST/PUT method, not allowed for GET method Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="body")]
-		public string Body { get; set; }
+		public object Body { get; set; }
 		
 		/// <summary>
 		/// Represents the headers that will be sent to the request. For example, to set the language and type on a request: "headers" : { "Accept-Language": "en-us", "Content-Type": "application/json" }. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The list of HTTP methods supported by a WebHook activity.
@@ -6946,7 +6946,7 @@ namespace MyNS
 		/// When set to true, statusCode, output and error in callback request body will be consumed by activity. The activity can be marked as failed by setting statusCode >= 400 in callback request. Default is false. Type: boolean (or Expression with resultType boolean).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="reportStatusOnCallBack")]
-		public string ReportStatusOnCallBack { get; set; }
+		public object ReportStatusOnCallBack { get; set; }
 		
 		/// <summary>
 		/// The timeout within which the webhook should be called back. If there is no value specified, it defaults to 10 minutes. Type: string. Pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
@@ -6960,7 +6960,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="url")]
-		public string Url { get; set; }
+		public object Url { get; set; }
 	}
 	
 	/// <summary>
@@ -6982,7 +6982,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 	
 	/// <summary>
@@ -6996,7 +6996,7 @@ namespace MyNS
 		/// A query to retrieve data from source. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
-		public string Query { get; set; }
+		public object Query { get; set; }
 	}
 }
 

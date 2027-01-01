@@ -1872,7 +1872,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="chargestation")]
-		public string Chargestation { get; set; }
+		public object Chargestation { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -1891,7 +1891,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class CancelreservationPostBody
@@ -1911,14 +1911,14 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class DeletechargingscheduleReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="command")]
-		public string Command { get; set; }
+		public object Command { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -1931,7 +1931,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="command")]
-		public string Command { get; set; }
+		public object Command { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -1960,7 +1960,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="command")]
-		public string Command { get; set; }
+		public object Command { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2005,7 +2005,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="command")]
-		public string Command { get; set; }
+		public object Command { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2034,7 +2034,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class UnlockconnectorPostBody
@@ -2051,7 +2051,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="command")]
-		public string Command { get; set; }
+		public object Command { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2103,7 +2103,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class PostConfigurationsPostBody
@@ -2126,7 +2126,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class PostConnectorsPostBody
@@ -2161,7 +2161,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class PatchConnectorPatchBody
@@ -2196,7 +2196,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class GetDriversReturn
@@ -2305,7 +2305,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class PatchDriverPatchBody
@@ -2607,7 +2607,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class PatchOrganizationPatchBody
@@ -2682,10 +2682,10 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="slack")]
-		public string Slack { get; set; }
+		public object Slack { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="telegram")]
-		public string Telegram { get; set; }
+		public object Telegram { get; set; }
 	}
 	
 	public class PatchOrganizationPatchBodyConfigurations
@@ -2791,7 +2791,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	public class GetTokensReturn
@@ -2962,7 +2962,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Ok { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 }
 

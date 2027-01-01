@@ -321,7 +321,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	/// <summary>

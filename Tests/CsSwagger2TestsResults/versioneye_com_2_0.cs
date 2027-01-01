@@ -1276,16 +1276,16 @@ namespace MyNS
 		/// <summary>
 		/// the name of the branch
 		/// </summary>
-		[System.ComponentModel.DefaultValue(master)]
+		[System.ComponentModel.DefaultValue("master")]
 		[System.Runtime.Serialization.DataMember(Name="branch")]
-		public string Branch { get; set; } = master;
+		public string Branch { get; set; } = "master";
 		
 		/// <summary>
 		/// the project file (default is Gemfile)
 		/// </summary>
-		[System.ComponentModel.DefaultValue(Gemfile)]
+		[System.ComponentModel.DefaultValue("Gemfile")]
 		[System.Runtime.Serialization.DataMember(Name="file")]
-		public string File { get; set; } = Gemfile;
+		public string File { get; set; } = "Gemfile";
 	}
 	
 	public class PostOrganisationsOrgaNameInventoryDiffPostBody

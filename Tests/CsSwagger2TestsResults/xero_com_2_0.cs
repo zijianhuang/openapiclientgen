@@ -1658,7 +1658,7 @@ namespace MyNS
 		public string EmployeeID { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ExternalLink { get; set; }
+		public object ExternalLink { get; set; }
 		
 		/// <summary>
 		/// First name of an employee (max length = 255)

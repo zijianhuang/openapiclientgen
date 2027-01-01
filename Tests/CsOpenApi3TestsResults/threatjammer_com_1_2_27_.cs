@@ -170,7 +170,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1597,7 +1597,7 @@ namespace MyNS
 		/// The configuration information to store in the origin.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		/// <summary>
 		/// The origin site to modify the configruation
@@ -2848,7 +2848,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="config")]
-		public string Config { get; set; }
+		public object Config { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -7637,7 +7637,7 @@ namespace MyNS
 		/// Update_configuration_origin_v1_origin_put v1/origin
 		/// </summary>
 		/// <returns>Successful Response</returns>
-		public async Task<string> Update_configuration_origin_v1_origin_putAsync(Body_update_configuration_origin_v1_origin_put requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Update_configuration_origin_v1_origin_putAsync(Body_update_configuration_origin_v1_origin_put requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/origin";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -7653,7 +7653,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

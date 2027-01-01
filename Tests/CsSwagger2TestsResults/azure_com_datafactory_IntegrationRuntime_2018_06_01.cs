@@ -55,7 +55,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="targetName")]
-		public string TargetName { get; set; }
+		public object TargetName { get; set; }
 		
 		/// <summary>
 		/// The user name of data source access.
@@ -63,7 +63,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="userName")]
-		public string UserName { get; set; }
+		public object UserName { get; set; }
 	}
 	
 	public class CmdkeySetupTypePropertiesPassword

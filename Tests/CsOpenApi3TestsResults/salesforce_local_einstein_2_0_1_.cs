@@ -627,19 +627,19 @@ namespace MyNS
 		/// Epoch to which the metrics correspond.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="epoch")]
-		public string Epoch { get; set; }
+		public object Epoch { get; set; }
 		
 		/// <summary>
 		/// Prediction results for the set of data used to test the model during training.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="epochResults")]
-		public string EpochResults { get; set; }
+		public object EpochResults { get; set; }
 		
 		/// <summary>
 		/// Model metrics values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metricsData")]
-		public string MetricsData { get; set; }
+		public object MetricsData { get; set; }
 		
 		/// <summary>
 		/// Object returned; in this case, learningcurve.
@@ -685,7 +685,7 @@ namespace MyNS
 		/// Model metrics values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metricsData")]
-		public string MetricsData { get; set; }
+		public object MetricsData { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="object")]
 		public string Object { get; set; }

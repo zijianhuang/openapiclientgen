@@ -5034,7 +5034,7 @@ namespace MyNS
 		/// Organisations_idAddons_addonIdMigrationsPost organisations/{id}/addons/{addonId}/migrations
 		/// </summary>
 		/// <returns>Migration has started.</returns>
-		public async Task<string> Organisations_idAddons_addonIdMigrationsPostAsync(Organisations_idAddons_addonIdMigrationsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Organisations_idAddons_addonIdMigrationsPostAsync(Organisations_idAddons_addonIdMigrationsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organisations/{id}/addons/{addonId}/migrations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5054,7 +5054,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -6477,7 +6478,7 @@ namespace MyNS
 		/// Organisations_idInstancesGet organisations/{id}/instances
 		/// </summary>
 		/// <returns>getInstancesForAllApps</returns>
-		public async Task<string> Organisations_idInstancesGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Organisations_idInstancesGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "organisations/{id}/instances";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6492,7 +6493,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{

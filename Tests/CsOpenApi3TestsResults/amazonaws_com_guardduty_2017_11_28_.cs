@@ -260,7 +260,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Criterion : System.Collections.Generic.Dictionary<string, System.String>
+	public class Criterion : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3153,7 +3153,7 @@ namespace MyNS
 	/// Represents a map of resource properties that match specified conditions and values when triggering malware scans.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ScanCriterion : System.Collections.Generic.Dictionary<string, System.String>
+	public class ScanCriterion : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

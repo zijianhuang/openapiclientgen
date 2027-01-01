@@ -1291,7 +1291,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="chapters")]
-		public string Chapters { get; set; }
+		public object Chapters { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1874,7 +1874,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="linked_from")]
-		public string Linked_from { get; set; }
+		public object Linked_from { get; set; }
 		
 		/// <summary>
 		/// The name of the track.
@@ -2706,7 +2706,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tracks")]
-		public string Tracks { get; set; }
+		public object Tracks { get; set; }
 		
 		/// <summary>
 		/// The object type: "playlist"
@@ -3332,7 +3332,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="episodes")]
-		public string Episodes { get; set; }
+		public object Episodes { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -5588,7 +5588,7 @@ namespace MyNS
 		/// Maximum: 50
 		// </param>
 		/// <returns>Pages of artists or tracks</returns>
-		public async Task<string> Get_users_top_artists_and_tracksAsync(Get_users_top_artists_and_tracksType type, string time_range, int limit, int offset, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Get_users_top_artists_and_tracksAsync(Get_users_top_artists_and_tracksType type, string time_range, int limit, int offset, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/top/"+type+"?time_range=" + (time_range==null? "" : System.Uri.EscapeDataString(time_range))+"&limit="+limit+"&offset="+offset;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5602,7 +5602,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6761,7 +6761,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="offset")]
-		public string Offset { get; set; }
+		public object Offset { get; set; }
 		
 		/// <summary>
 		/// integer

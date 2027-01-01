@@ -2418,7 +2418,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2431,7 +2431,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2444,7 +2444,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2457,7 +2457,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2470,7 +2470,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2483,7 +2483,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2496,7 +2496,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2509,7 +2509,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2522,7 +2522,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2535,7 +2535,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2628,7 +2628,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2641,7 +2641,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2734,7 +2734,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2747,7 +2747,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2760,7 +2760,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2773,7 +2773,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2826,7 +2826,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2839,7 +2839,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2852,7 +2852,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2865,7 +2865,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2878,7 +2878,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2891,7 +2891,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2904,7 +2904,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -2917,7 +2917,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3226,7 +3226,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3239,7 +3239,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3332,7 +3332,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3345,7 +3345,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3398,7 +3398,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3411,7 +3411,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3496,7 +3496,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3509,7 +3509,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3762,7 +3762,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3775,7 +3775,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3932,7 +3932,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -3945,7 +3945,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4070,7 +4070,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4083,7 +4083,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4096,7 +4096,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4109,7 +4109,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4122,7 +4122,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4135,7 +4135,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4148,7 +4148,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4161,7 +4161,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4174,7 +4174,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4187,7 +4187,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4200,7 +4200,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
@@ -4213,7 +4213,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }

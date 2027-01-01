@@ -650,7 +650,7 @@ namespace MyNS
 		/// DoCreateBabelBox mosaik/babelfee/newoffer/doit
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task DoCreateBabelBoxAsync(System.Collections.Generic.Dictionary<string, string> requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task DoCreateBabelBoxAsync(System.Collections.Generic.Dictionary<string, object> requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mosaik/babelfee/newoffer/doit";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -676,7 +676,7 @@ namespace MyNS
 		/// ReplaceTokenAmountInputFields mosaik/babelfee/newoffer/new-input
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task ReplaceTokenAmountInputFieldsAsync(System.Collections.Generic.Dictionary<string, string> requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ReplaceTokenAmountInputFieldsAsync(System.Collections.Generic.Dictionary<string, object> requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mosaik/babelfee/newoffer/new-input";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -822,7 +822,7 @@ namespace MyNS
 		/// PrepareTransaction mosaik/tokenburn/prepare
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task PrepareTransactionAsync(System.Collections.Generic.Dictionary<string, string> requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task PrepareTransactionAsync(System.Collections.Generic.Dictionary<string, object> requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mosaik/tokenburn/prepare";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

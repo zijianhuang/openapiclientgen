@@ -1261,7 +1261,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="ncco")]
-		public string[] Ncco { get; set; }
+		public object[] Ncco { get; set; }
 		
 		/// <summary>
 		/// Always `ncco`

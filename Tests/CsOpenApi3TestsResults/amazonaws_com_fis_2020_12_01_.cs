@@ -65,12 +65,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExperimentTemplateTargetMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ExperimentTemplateTargetMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExperimentTemplateActionMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ExperimentTemplateActionMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -344,12 +344,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActionParameterMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ActionParameterMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ActionTargetMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ActionTargetMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -446,12 +446,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExperimentTargetMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ExperimentTargetMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExperimentActionMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ExperimentActionMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -545,7 +545,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class TargetResourceTypeParameterMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class TargetResourceTypeParameterMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -816,7 +816,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateExperimentTemplateActionInputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class CreateExperimentTemplateActionInputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -842,7 +842,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CreateExperimentTemplateTargetInputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class CreateExperimentTemplateTargetInputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1197,7 +1197,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpdateExperimentTemplateActionInputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class UpdateExperimentTemplateActionInputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1219,7 +1219,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class UpdateExperimentTemplateTargetInputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class UpdateExperimentTemplateTargetInputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

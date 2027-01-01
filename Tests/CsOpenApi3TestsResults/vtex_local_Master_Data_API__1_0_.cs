@@ -217,7 +217,7 @@ namespace MyNS
 		public string Date { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="document")]
-		public string Document { get; set; }
+		public object Document { get; set; }
 		
 		/// <summary>
 		/// Required

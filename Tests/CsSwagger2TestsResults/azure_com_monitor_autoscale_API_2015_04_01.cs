@@ -590,9 +590,9 @@ namespace MyNS
 		/// <summary>
 		/// the number of instances that are involved in the scaling action. This value must be 1 or greater. The default value is 1.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(1)]
+		[System.ComponentModel.DefaultValue("1")]
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; } = 1;
+		public string Value { get; set; } = "1";
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]

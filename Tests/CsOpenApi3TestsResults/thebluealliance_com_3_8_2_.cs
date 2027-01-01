@@ -756,13 +756,13 @@ namespace MyNS
 		/// Insights for the playoff round of an event
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="playoff")]
-		public string Playoff { get; set; }
+		public object Playoff { get; set; }
 		
 		/// <summary>
 		/// Inights for the qualification round of an event
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="qual")]
-		public string Qual { get; set; }
+		public object Qual { get; set; }
 	}
 	
 	/// <summary>
@@ -1842,7 +1842,7 @@ namespace MyNS
 		/// Score breakdown for auto, teleop, etc. points. Varies from year to year. May be null.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="score_breakdown")]
-		public string Score_breakdown { get; set; }
+		public object Score_breakdown { get; set; }
 		
 		/// <summary>
 		/// The set number in a series of matches where more than one match is required in the match series.
@@ -3463,7 +3463,7 @@ namespace MyNS
 		/// If required, a JSON dict of additional media information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		/// <summary>
 		/// Direct URL to the media.
@@ -3582,7 +3582,7 @@ namespace MyNS
 		/// Location of the team's home championship each year as a key-value pair. The year (as a string) is the key, and the city is the value.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="home_championship")]
-		public string Home_championship { get; set; }
+		public object Home_championship { get; set; }
 		
 		/// <summary>
 		/// TBA team key with the format `frcXXXX` with `XXXX` representing the team number.
@@ -4938,7 +4938,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="match_key">TBA Match Key, eg `2016nytr_qm1`</param>
 		/// <returns>Successful response</returns>
-		public async Task<string[]> GetMatchTimeseriesAsync(string match_key, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> GetMatchTimeseriesAsync(string match_key, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "match/"+ (match_key==null? "" : System.Uri.EscapeDataString(match_key))+"/timeseries";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4952,7 +4952,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

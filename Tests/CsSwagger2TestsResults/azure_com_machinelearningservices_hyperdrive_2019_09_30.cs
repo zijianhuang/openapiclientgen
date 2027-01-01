@@ -172,7 +172,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="platform_config")]
-		public string Platform_config { get; set; }
+		public object Platform_config { get; set; }
 		
 		/// <summary>
 		/// Early termination policy configuration.

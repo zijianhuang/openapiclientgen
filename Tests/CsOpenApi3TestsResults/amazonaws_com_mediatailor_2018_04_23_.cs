@@ -1198,7 +1198,7 @@ namespace MyNS
 	/// The predefined aliases for dynamic variables.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConfigurationAliasesResponse : System.Collections.Generic.Dictionary<string, System.String>
+	public class ConfigurationAliasesResponse : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2034,7 +2034,7 @@ namespace MyNS
 	/// The predefined aliases for dynamic variables.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ConfigurationAliasesRequest : System.Collections.Generic.Dictionary<string, System.String>
+	public class ConfigurationAliasesRequest : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

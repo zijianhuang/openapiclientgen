@@ -211,7 +211,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
@@ -275,7 +275,7 @@ namespace MyNS
 		public System.Collections.Generic.Dictionary<string, string> Properties { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="runDefinition")]
-		public string RunDefinition { get; set; }
+		public object RunDefinition { get; set; }
 		
 		/// <summary>
 		/// The identifier for the run. Run IDs must be less than 256 characters and contain only alphanumeric characters with dashes and underscores.
@@ -556,7 +556,7 @@ namespace MyNS
 		public string RootRunId { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="runDefinition")]
-		public string RunDefinition { get; set; }
+		public object RunDefinition { get; set; }
 		
 		/// <summary>
 		/// The identifier for the run. Run IDs must be less than 256 characters and contain only alphanumeric characters with dashes and underscores.
@@ -724,7 +724,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="cells")]
-		public string[] Cells { get; set; }
+		public object[] Cells { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="createdUtc")]
 		public System.Nullable<System.DateTimeOffset> CreatedUtc { get; set; }
@@ -968,7 +968,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="cells")]
-		public string[] Cells { get; set; }
+		public object[] Cells { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="createdUtc")]
 		public System.Nullable<System.DateTimeOffset> CreatedUtc { get; set; }
@@ -1081,7 +1081,7 @@ namespace MyNS
 		/// The run definition specification.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runDefinition")]
-		public string RunDefinition { get; set; }
+		public object RunDefinition { get; set; }
 		
 		/// <summary>
 		/// The identifier for the run.

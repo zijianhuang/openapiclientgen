@@ -178,7 +178,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DataValueMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class DataValueMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -520,7 +520,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentPropertyGroupRequests : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentPropertyGroupRequests : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -791,12 +791,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyDefinitionsResponse : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyDefinitionsResponse : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FunctionsResponse : System.Collections.Generic.Dictionary<string, System.String>
+	public class FunctionsResponse : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -849,7 +849,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyGroupsResponse : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyGroupsResponse : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -931,7 +931,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentsMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentsMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1076,12 +1076,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyLatestValueMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyLatestValueMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyTableValue : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyTableValue : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1932,7 +1932,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyRequests : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyRequests : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2059,7 +2059,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentPropertyGroupResponses : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentPropertyGroupResponses : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2099,27 +2099,27 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentUpdatesMapRequest : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentUpdatesMapRequest : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentsMapRequest : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentsMapRequest : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyDefinitionsRequest : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyDefinitionsRequest : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FunctionsRequest : System.Collections.Generic.Dictionary<string, System.String>
+	public class FunctionsRequest : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyGroupsRequest : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyGroupsRequest : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2747,7 +2747,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PropertyResponses : System.Collections.Generic.Dictionary<string, System.String>
+	public class PropertyResponses : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

@@ -78,7 +78,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="result_data")]
-		public string Result_data { get; set; }
+		public object Result_data { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -182,7 +182,7 @@ namespace MyNS
 		public string Batch_id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data_requests")]
 		public Submission_data_request[] Data_requests { get; set; }
@@ -211,7 +211,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="pdf_hash")]
 		public string Pdf_hash { get; set; }
@@ -246,7 +246,7 @@ namespace MyNS
 		public bool Test { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="truncated_text")]
-		public string Truncated_text { get; set; }
+		public object Truncated_text { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -286,7 +286,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="result_data")]
-		public string Result_data { get; set; }
+		public object Result_data { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -356,7 +356,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1337,7 +1337,7 @@ namespace MyNS
 		/// BatchGeneratePdfV1 templates/{template_id}/submissions/batch
 		/// </summary>
 		/// <returns>submissions created</returns>
-		public async Task<BatchGeneratePdfV1Return[]> BatchGeneratePdfV1Async(string template_id, string[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<BatchGeneratePdfV1Return[]> BatchGeneratePdfV1Async(string template_id, object[] requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "templates/"+ (template_id==null? "" : System.Uri.EscapeDataString(template_id))+"/submissions/batch";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1526,7 +1526,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -1578,7 +1578,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Expires_in { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -1648,7 +1648,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -1723,7 +1723,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -1787,7 +1787,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -1828,7 +1828,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Expires_in { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -1899,7 +1899,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -2016,7 +2016,7 @@ namespace MyNS
 		public string[] Fields { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
@@ -2235,7 +2235,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2262,13 +2262,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="html")]
 		public string Html { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2341,7 +2341,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -2435,7 +2435,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -3750,7 +3750,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> AdditionalProperties { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="definitions")]
-		public string Definitions { get; set; }
+		public object Definitions { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="description")]
 		public string Description { get; set; }
@@ -3759,7 +3759,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="required")]
 		public string[] Required { get; set; }
@@ -3807,7 +3807,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="data_requests")]
 		public GeneratePDFPostBodyData_requests[] GeneratePDFPostBodyData_requests { get; set; }
@@ -3816,13 +3816,13 @@ namespace MyNS
 		public System.Nullable<System.Int32> Expires_in { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="field_overrides")]
-		public string Field_overrides { get; set; }
+		public object Field_overrides { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="html")]
 		public string Html { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="password")]
 		public string Password { get; set; }
@@ -3873,7 +3873,7 @@ namespace MyNS
 		public string[] Fields { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
 		public string Name { get; set; }
@@ -4058,7 +4058,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="fields")]
-		public string Fields { get; set; }
+		public object Fields { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4177,7 +4177,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="shared_field_data")]
-		public string Shared_field_data { get; set; }
+		public object Shared_field_data { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -4675,7 +4675,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="method")]
 		public System.Nullable<GetPresignUrlReturnMethod> Method { get; set; }

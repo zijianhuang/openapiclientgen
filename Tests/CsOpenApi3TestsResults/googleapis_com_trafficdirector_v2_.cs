@@ -624,7 +624,7 @@ namespace MyNS
 		/// The scoped route configurations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scopedRouteConfigs")]
-		public string[] ScopedRouteConfigs { get; set; }
+		public object[] ScopedRouteConfigs { get; set; }
 		
 		/// <summary>
 		/// This is the per-resource version information. This version is currently taken from the :ref:`version_info ` field at the time that the scoped routes configuration was loaded.
@@ -653,7 +653,7 @@ namespace MyNS
 		/// The scoped route configurations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scopedRouteConfigs")]
-		public string[] ScopedRouteConfigs { get; set; }
+		public object[] ScopedRouteConfigs { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

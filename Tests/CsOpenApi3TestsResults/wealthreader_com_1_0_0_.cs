@@ -170,7 +170,7 @@ namespace MyNS
 		public System.Nullable<System.Double> Tae { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="transactions")]
-		public string[] Transactions { get; set; }
+		public object[] Transactions { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -480,19 +480,19 @@ namespace MyNS
 		/// Cuentas bancarias. En cuentas europeas, solamente activado cuando el cliente de Wealth Reader cuenta con licencia PSD2
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="accounts")]
-		public string[] Accounts { get; set; }
+		public object[] Accounts { get; set; }
 		
 		/// <summary>
 		/// Tarjetas de crédito, débito y prepago
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cards")]
-		public string[] Cards { get; set; }
+		public object[] Cards { get; set; }
 		
 		/// <summary>
 		/// Carteras de acciones, fondos y planes de pensiones
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="portfolios")]
-		public string[] Portfolios { get; set; }
+		public object[] Portfolios { get; set; }
 		
 		/// <summary>
 		/// Activos inmobiliarios
@@ -699,7 +699,7 @@ namespace MyNS
 		/// Solamente estará informado cuando el valor de code sea 2020 (usuario multicontrato)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="contracts")]
-		public string[] Contracts { get; set; }
+		public object[] Contracts { get; set; }
 		
 		/// <summary>
 		/// Texto en el idioma de la entidad. Es seguro mostrárselo al usuario y en muchos casos le ayudará a corregir el error
@@ -816,7 +816,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="composition")]
-		public string[] Composition { get; set; }
+		public object[] Composition { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -880,7 +880,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="transactions")]
-		public string[] Transactions { get; set; }
+		public object[] Transactions { get; set; }
 		
 		/// <summary>
 		/// Identificador único asignado por Wealth Reader

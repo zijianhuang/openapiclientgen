@@ -340,7 +340,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SyncStates : System.Collections.Generic.Dictionary<string, System.String>
+	public class SyncStates : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -373,7 +373,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IPSetMetadataMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class IPSetMetadataMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -766,7 +766,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IPSets : System.Collections.Generic.Dictionary<string, System.String>
+	public class IPSets : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -962,7 +962,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PortSets : System.Collections.Generic.Dictionary<string, System.String>
+	public class PortSets : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -978,7 +978,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class IPSetReferenceMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class IPSetReferenceMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2853,7 +2853,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SyncStateConfig : System.Collections.Generic.Dictionary<string, System.String>
+	public class SyncStateConfig : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

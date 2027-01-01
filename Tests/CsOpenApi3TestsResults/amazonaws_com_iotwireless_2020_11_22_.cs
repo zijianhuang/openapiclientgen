@@ -9770,7 +9770,7 @@ namespace MyNS
 		/// Sidewalk object for creating a device profile.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string Sidewalk { get; set; }
+		public object Sidewalk { get; set; }
 	}
 	
 	public class CreateDeviceProfilePostBodyLoRaWAN

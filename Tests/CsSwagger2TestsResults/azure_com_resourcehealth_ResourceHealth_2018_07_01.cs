@@ -1027,7 +1027,7 @@ namespace MyNS
 		/// It provides a map of parameter name and value for portal extension blade to produce lik for given service health event.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Type of link.

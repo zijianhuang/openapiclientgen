@@ -156,16 +156,16 @@ namespace MyNS
 		/// <summary>
 		/// File mode for directories on the mounted file share. Default value: 0777.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(0777)]
+		[System.ComponentModel.DefaultValue("0777")]
 		[System.Runtime.Serialization.DataMember(Name="directoryMode")]
-		public string DirectoryMode { get; set; } = 0777;
+		public string DirectoryMode { get; set; } = "0777";
 		
 		/// <summary>
 		/// File mode for files on the mounted file share. Default value: 0777.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(0777)]
+		[System.ComponentModel.DefaultValue("0777")]
 		[System.Runtime.Serialization.DataMember(Name="fileMode")]
-		public string FileMode { get; set; } = 0777;
+		public string FileMode { get; set; } = "0777";
 		
 		/// <summary>
 		/// The relative path on the compute node where the Azure File share will be mounted. Note that all cluster level file shares will be mounted under $AZ_BATCHAI_MOUNT_ROOT location and all job level file shares will be mounted under $AZ_BATCHAI_JOB_MOUNT_ROOT.
@@ -2135,7 +2135,7 @@ namespace MyNS
 		public string Origin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 	
 	/// <summary>

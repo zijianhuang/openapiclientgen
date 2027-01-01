@@ -3022,12 +3022,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AuditNotificationTargetConfigurations : System.Collections.Generic.Dictionary<string, System.String>
+	public class AuditNotificationTargetConfigurations : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AuditCheckConfigurations : System.Collections.Generic.Dictionary<string, System.String>
+	public class AuditCheckConfigurations : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3253,7 +3253,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AuditMitigationActionsTaskStatistics : System.Collections.Generic.Dictionary<string, System.String>
+	public class AuditMitigationActionsTaskStatistics : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3420,7 +3420,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AuditDetails : System.Collections.Generic.Dictionary<string, System.String>
+	public class AuditDetails : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -4100,7 +4100,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class EventConfigurations : System.Collections.Generic.Dictionary<string, System.String>
+	public class EventConfigurations : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -5019,7 +5019,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AlertTargets : System.Collections.Generic.Dictionary<string, System.String>
+	public class AlertTargets : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

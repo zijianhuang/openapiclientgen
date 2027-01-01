@@ -329,7 +329,7 @@ namespace MyNS
 		/// Model-specific response
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	/// <summary>
@@ -581,7 +581,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="boundingBox")]
-		public int[] BoundingBox { get; set; }
+		public Int32[] BoundingBox { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="text")]
 		public string Text { get; set; }
@@ -595,7 +595,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="boundingBox")]
-		public int[] BoundingBox { get; set; }
+		public Int32[] BoundingBox { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="text")]
 		public string Text { get; set; }

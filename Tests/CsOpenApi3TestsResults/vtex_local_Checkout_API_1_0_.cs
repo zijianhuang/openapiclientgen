@@ -629,7 +629,7 @@ namespace MyNS
 		/// <param name="orderFormId">ID of the orderForm that will receive the new custom field values.</param>
 		/// <param name="appId">ID of the app created with the configuration API.</param>
 		/// <returns>OK</returns>
-		public async Task<object> SetMultipleCustomFieldValuesAsync(string orderFormId, string appId, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> SetMultipleCustomFieldValuesAsync(string orderFormId, string appId, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/checkout/pub/orderForm/"+ (orderFormId==null? "" : System.Uri.EscapeDataString(orderFormId))+"/customData/"+ (appId==null? "" : System.Uri.EscapeDataString(appId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -806,7 +806,7 @@ namespace MyNS
 		/// RemoveAllItems api/checkout/pub/orderForm/{orderFormId}/items/removeAll
 		/// </summary>
 		/// <param name="orderFormId">ID of the orderForm corresponding to the cart whose items you want to remove.</param>
-		public async Task<string> RemoveAllItemsAsync(string orderFormId, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> RemoveAllItemsAsync(string orderFormId, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/checkout/pub/orderForm/"+ (orderFormId==null? "" : System.Uri.EscapeDataString(orderFormId))+"/items/removeAll";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -822,7 +822,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -926,7 +926,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orderFormId">ID of the orderForm corresponding to the cart whose messages you want to remove.</param>
 		/// <returns>OK</returns>
-		public async Task<ClearorderFormMessagesReturn> ClearorderFormMessagesAsync(string orderFormId, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ClearorderFormMessagesReturn> ClearorderFormMessagesAsync(string orderFormId, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/checkout/pub/orderForm/"+ (orderFormId==null? "" : System.Uri.EscapeDataString(orderFormId))+"/messages/clear";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -990,7 +990,7 @@ namespace MyNS
 		/// PlaceOrderFromExistingOrderForm api/checkout/pub/orderForm/{orderFormId}/transaction
 		/// </summary>
 		/// <param name="orderFormId">ID of the `orderForm` corresponding to the cart from which to place the order.</param>
-		public async Task<string> PlaceOrderFromExistingOrderFormAsync(string orderFormId, PlaceOrderFromExistingOrderFormPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> PlaceOrderFromExistingOrderFormAsync(string orderFormId, PlaceOrderFromExistingOrderFormPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/checkout/pub/orderForm/"+ (orderFormId==null? "" : System.Uri.EscapeDataString(orderFormId))+"/transaction";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1006,7 +1006,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1354,7 +1354,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="orderFormId">ID of the orderForm corresponding to the cart whose user's personal data you want to remove.</param>
 		/// <returns>OK</returns>
-		public async Task<string> RemoveallpersonaldataAsync(string orderFormId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> RemoveallpersonaldataAsync(string orderFormId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "checkout/changeToAnonymousUser/"+ (orderFormId==null? "" : System.Uri.EscapeDataString(orderFormId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1368,7 +1368,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1829,25 +1829,25 @@ namespace MyNS
 		/// Object containing commercial condition information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="commercialConditionData")]
-		public string CommercialConditionData { get; set; }
+		public object CommercialConditionData { get; set; }
 		
 		/// <summary>
 		/// Customer additional information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// Gift registry list information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="giftRegistryData")]
-		public string GiftRegistryData { get; set; }
+		public object GiftRegistryData { get; set; }
 		
 		/// <summary>
 		/// Hooks information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hooksData")]
-		public string HooksData { get; set; }
+		public object HooksData { get; set; }
 		
 		/// <summary>
 		/// Ignore customer profile data.
@@ -1859,7 +1859,7 @@ namespace MyNS
 		/// Object containing information pertinent to the order's invoice.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="invoiceData")]
-		public string InvoiceData { get; set; }
+		public object InvoiceData { get; set; }
 		
 		/// <summary>
 		/// Indicates whether order is checked in.
@@ -1968,13 +1968,13 @@ namespace MyNS
 		/// Object containing data from the store's configuration (stored in VTEX's License Manager).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storePreferencesData")]
-		public string StorePreferencesData { get; set; }
+		public object StorePreferencesData { get; set; }
 		
 		/// <summary>
 		/// Subscription information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionData")]
-		public string SubscriptionData { get; set; }
+		public object SubscriptionData { get; set; }
 		
 		/// <summary>
 		/// Array containing an object for each totalizer for the purchase. Totalizers contain the sum of values for a specific part of the order (e.g. Total item value, Total shipping value).
@@ -3561,25 +3561,25 @@ namespace MyNS
 		/// Object containing commercial condition information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="commercialConditionData")]
-		public string CommercialConditionData { get; set; }
+		public object CommercialConditionData { get; set; }
 		
 		/// <summary>
 		/// Customer additional information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// Gift registry list information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="giftRegistryData")]
-		public string GiftRegistryData { get; set; }
+		public object GiftRegistryData { get; set; }
 		
 		/// <summary>
 		/// Hooks information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hooksData")]
-		public string HooksData { get; set; }
+		public object HooksData { get; set; }
 		
 		/// <summary>
 		/// Ignore customer profile data.
@@ -3591,7 +3591,7 @@ namespace MyNS
 		/// Object containing information pertinent to the order's invoice.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="invoiceData")]
-		public string InvoiceData { get; set; }
+		public object InvoiceData { get; set; }
 		
 		/// <summary>
 		/// Indicates whether order is checked in.
@@ -3700,13 +3700,13 @@ namespace MyNS
 		/// Object containing data from the store's configuration (stored in VTEX's License Manager).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storePreferencesData")]
-		public string StorePreferencesData { get; set; }
+		public object StorePreferencesData { get; set; }
 		
 		/// <summary>
 		/// Subscription information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionData")]
-		public string SubscriptionData { get; set; }
+		public object SubscriptionData { get; set; }
 		
 		/// <summary>
 		/// Array containing an object for each totalizer for the purchase. Totalizers contain the sum of values for a specific part of the order (e.g. Total item value, Total shipping value).
@@ -5271,25 +5271,25 @@ namespace MyNS
 		/// Object containing commercial condition information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="commercialConditionData")]
-		public string CommercialConditionData { get; set; }
+		public object CommercialConditionData { get; set; }
 		
 		/// <summary>
 		/// Customer additional information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// Gift registry list information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="giftRegistryData")]
-		public string GiftRegistryData { get; set; }
+		public object GiftRegistryData { get; set; }
 		
 		/// <summary>
 		/// Hooks information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hooksData")]
-		public string HooksData { get; set; }
+		public object HooksData { get; set; }
 		
 		/// <summary>
 		/// Ignore customer profile data.
@@ -5301,7 +5301,7 @@ namespace MyNS
 		/// Object containing information pertinent to the order's invoice.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="invoiceData")]
-		public string InvoiceData { get; set; }
+		public object InvoiceData { get; set; }
 		
 		/// <summary>
 		/// Indicates whether order is checked in.
@@ -5410,13 +5410,13 @@ namespace MyNS
 		/// Object containing data from the store's configuration (stored in VTEX's License Manager).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storePreferencesData")]
-		public string StorePreferencesData { get; set; }
+		public object StorePreferencesData { get; set; }
 		
 		/// <summary>
 		/// Subscription information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionData")]
-		public string SubscriptionData { get; set; }
+		public object SubscriptionData { get; set; }
 		
 		/// <summary>
 		/// Array containing an object for each totalizer for the purchase. Totalizers contain the sum of values for a specific part of the order (e.g. Total item value, Total shipping value).
@@ -6951,25 +6951,25 @@ namespace MyNS
 		/// Object containing commercial condition information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="commercialConditionData")]
-		public string CommercialConditionData { get; set; }
+		public object CommercialConditionData { get; set; }
 		
 		/// <summary>
 		/// Customer additional information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customData")]
-		public string CustomData { get; set; }
+		public object CustomData { get; set; }
 		
 		/// <summary>
 		/// Gift registry list information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="giftRegistryData")]
-		public string GiftRegistryData { get; set; }
+		public object GiftRegistryData { get; set; }
 		
 		/// <summary>
 		/// Hooks information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hooksData")]
-		public string HooksData { get; set; }
+		public object HooksData { get; set; }
 		
 		/// <summary>
 		/// Ignore customer profile data.
@@ -6981,7 +6981,7 @@ namespace MyNS
 		/// Object containing information pertinent to the order's invoice.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="invoiceData")]
-		public string InvoiceData { get; set; }
+		public object InvoiceData { get; set; }
 		
 		/// <summary>
 		/// Indicates whether order is checked in.
@@ -7090,13 +7090,13 @@ namespace MyNS
 		/// Object containing data from the store's configuration (stored in VTEX's License Manager).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="storePreferencesData")]
-		public string StorePreferencesData { get; set; }
+		public object StorePreferencesData { get; set; }
 		
 		/// <summary>
 		/// Subscription information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionData")]
-		public string SubscriptionData { get; set; }
+		public object SubscriptionData { get; set; }
 		
 		/// <summary>
 		/// Array containing an object for each totalizer for the purchase. Totalizers contain the sum of values for a specific part of the order (e.g. Total item value, Total shipping value).
@@ -8725,7 +8725,7 @@ namespace MyNS
 		/// Object containing promotion data such as coupon tracking information and internal or external UTMs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="marketingData")]
-		public string MarketingData { get; set; }
+		public object MarketingData { get; set; }
 		
 		/// <summary>
 		/// Payment data information.
@@ -9027,7 +9027,7 @@ namespace MyNS
 		/// Subscription information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="subscriptionData")]
-		public string SubscriptionData { get; set; }
+		public object SubscriptionData { get; set; }
 		
 		/// <summary>
 		/// Information on order totals.
@@ -9349,7 +9349,7 @@ namespace MyNS
 		/// Address information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="address")]
-		public string Address { get; set; }
+		public object Address { get; set; }
 		
 		/// <summary>
 		/// Corresponding dock ID.
@@ -9591,7 +9591,7 @@ namespace MyNS
 		/// Address information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="address")]
-		public string Address { get; set; }
+		public object Address { get; set; }
 		
 		/// <summary>
 		/// Corresponding dock ID.
@@ -9647,7 +9647,7 @@ namespace MyNS
 		/// Available associations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="availableAssociations")]
-		public string AvailableAssociations { get; set; }
+		public object AvailableAssociations { get; set; }
 		
 		/// <summary>
 		/// Available tokens.
@@ -9765,7 +9765,7 @@ namespace MyNS
 		/// Payment system validator.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="validator")]
-		public string Validator { get; set; }
+		public object Validator { get; set; }
 	}
 	
 	public class CartSimulationReturnRatesAndBenefitsData

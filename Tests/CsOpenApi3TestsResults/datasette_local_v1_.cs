@@ -45,7 +45,7 @@ namespace MyNS
 		/// <param name="sql">The SQL query to be executed</param>
 		/// <param name="_shape">The shape of the response data. Must be "array"</param>
 		/// <returns>Successful SQL results</returns>
-		public async Task<string[]> QueryAsync(string sql, Query_shape _shape, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> QueryAsync(string sql, Query_shape _shape, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "content.json?sql=" + (sql==null? "" : System.Uri.EscapeDataString(sql))+"&_shape=" + _shape;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -59,7 +59,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

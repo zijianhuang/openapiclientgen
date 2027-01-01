@@ -83,7 +83,7 @@ namespace MyNS
 		/// The callback URL, if any.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="callback")]
-		public string Callback { get; set; }
+		public object Callback { get; set; }
 		
 		/// <summary>
 		/// The string representing completed status, for example 'done'.
@@ -107,7 +107,7 @@ namespace MyNS
 		/// The message returned.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="msg")]
-		public string Msg { get; set; }
+		public object Msg { get; set; }
 		
 		/// <summary>
 		/// The parent job ID.
@@ -463,7 +463,7 @@ namespace MyNS
 		/// The callback URL, if any.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="callback")]
-		public string Callback { get; set; }
+		public object Callback { get; set; }
 		
 		/// <summary>
 		/// The define properties defined by the user.
@@ -487,13 +487,13 @@ namespace MyNS
 		/// The query file provided by the user.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="file")]
-		public string File { get; set; }
+		public object File { get; set; }
 		
 		/// <summary>
 		/// The files defined by the user.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="files")]
-		public string Files { get; set; }
+		public object Files { get; set; }
 		
 		/// <summary>
 		/// The JAR file provided by the user.
@@ -505,7 +505,7 @@ namespace MyNS
 		/// The status directory defined by the user.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="statusdir")]
-		public string Statusdir { get; set; }
+		public object Statusdir { get; set; }
 	}
 	
 	public partial class Misc

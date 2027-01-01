@@ -559,7 +559,7 @@ namespace MyNS
 		/// Model-specific response.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	/// <summary>

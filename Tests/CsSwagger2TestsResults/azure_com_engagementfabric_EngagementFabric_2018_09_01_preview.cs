@@ -517,7 +517,7 @@ namespace MyNS
 		/// The restrictions because of which SKU cannot be used
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="restrictions")]
-		public string[] Restrictions { get; set; }
+		public object[] Restrictions { get; set; }
 		
 		/// <summary>
 		/// The price tier of the SKU

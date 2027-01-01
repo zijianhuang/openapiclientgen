@@ -224,7 +224,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> RecommendationCount { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="replies")]
-		public string[] Replies { get; set; }
+		public object[] Replies { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="replyCount")]
 		public System.Nullable<System.Int32> ReplyCount { get; set; }
@@ -339,7 +339,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> RecommendationCount { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="replies")]
-		public string[] Replies { get; set; }
+		public object[] Replies { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public string Status { get; set; }
@@ -385,7 +385,7 @@ namespace MyNS
 		public string CreateDate { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string[] Labels { get; set; }
+		public object[] Labels { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="properties")]
 		public GET_user_content_recent_jsonReturnResultsCommentsAssetProperties Properties { get; set; }
@@ -397,7 +397,7 @@ namespace MyNS
 		public string Taxonomy { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="text")]
-		public string[] Text { get; set; }
+		public object[] Text { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="updateDate")]
 		public string UpdateDate { get; set; }
@@ -416,7 +416,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string[] Properties { get; set; }
+		public object[] Properties { get; set; }
 	}
 	
 	public class GET_user_content_recent_jsonReturnResultsCommentsAssetProperties
@@ -707,7 +707,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> EditorsSelection { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="labels")]
-		public string[] Labels { get; set; }
+		public object[] Labels { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="parentID")]
 		public object ParentID { get; set; }
@@ -722,7 +722,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Recommendations { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="replies")]
-		public string[] Replies { get; set; }
+		public object[] Replies { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="replyCount")]
 		public System.Nullable<System.Int32> ReplyCount { get; set; }
@@ -792,7 +792,7 @@ namespace MyNS
 		public string Taxonomy { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="text")]
-		public string[] Text { get; set; }
+		public object[] Text { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="updateDate")]
 		public string UpdateDate { get; set; }
@@ -811,7 +811,7 @@ namespace MyNS
 		public string Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string[] Properties { get; set; }
+		public object[] Properties { get; set; }
 	}
 	
 	public class GET_user_content_user_jsonReturnResultsCommentsAssetLabels

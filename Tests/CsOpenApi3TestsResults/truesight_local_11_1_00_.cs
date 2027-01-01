@@ -1240,7 +1240,7 @@ namespace MyNS
 		/// The list of currently accessible results.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="items")]
-		public string[] Items { get; set; }
+		public object[] Items { get; set; }
 		
 		/// <summary>
 		/// If <em>true</em>, indicates that you are denied access to part of, or all the results.

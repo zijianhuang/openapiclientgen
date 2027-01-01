@@ -241,7 +241,7 @@ namespace MyNS
 		/// The content of the message from the device.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="body")]
-		public string Body { get; set; }
+		public object Body { get; set; }
 		
 		/// <summary>
 		/// Application properties are user-defined strings that can be added to the message. These fields are optional.

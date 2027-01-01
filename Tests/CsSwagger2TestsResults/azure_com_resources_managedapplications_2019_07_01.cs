@@ -291,7 +291,7 @@ namespace MyNS
 		/// The createUiDefinition json for the backing template with Microsoft.Solutions/applications resource. It can be a JObject or well-formed JSON string.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="createUiDefinition")]
-		public string CreateUiDefinition { get; set; }
+		public object CreateUiDefinition { get; set; }
 		
 		/// <summary>
 		/// Managed application deployment policy.
@@ -335,7 +335,7 @@ namespace MyNS
 		/// The inline main template json which has resources to be provisioned. It can be a JObject or well-formed JSON string.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="mainTemplate")]
-		public string MainTemplate { get; set; }
+		public object MainTemplate { get; set; }
 		
 		/// <summary>
 		/// Managed application management policy.
@@ -782,13 +782,13 @@ namespace MyNS
 		/// Name and value pairs that define the managed application outputs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="outputs")]
-		public string Outputs { get; set; }
+		public object Outputs { get; set; }
 		
 		/// <summary>
 		/// Name and value pairs that define the managed application parameters. It can be a JObject or a well formed JSON string.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Provisioning status of the managed application.
@@ -879,13 +879,13 @@ namespace MyNS
 		/// Name and value pairs that define the managed application outputs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="outputs")]
-		public string Outputs { get; set; }
+		public object Outputs { get; set; }
 		
 		/// <summary>
 		/// Name and value pairs that define the managed application parameters. It can be a JObject or a well formed JSON string.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Provisioning status of the managed application.

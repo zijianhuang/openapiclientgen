@@ -1953,7 +1953,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="connectorResponses")]
-		public string ConnectorResponses { get; set; }
+		public object ConnectorResponses { get; set; }
 		
 		/// <summary>
 		/// Card verification code.
@@ -3663,7 +3663,7 @@ namespace MyNS
 		/// Information pertinent to the order's invoice.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="invoiceData")]
-		public string InvoiceData { get; set; }
+		public object InvoiceData { get; set; }
 		
 		/// <summary>
 		/// Date in which the order was invoiced in UTC.

@@ -632,7 +632,7 @@ namespace MyNS
 		public string Slug { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="social_image")]
-		public string Social_image { get; set; }
+		public object Social_image { get; set; }
 		
 		/// <summary>
 		/// Controls what kind of layout the page is rendered in
@@ -1284,7 +1284,7 @@ namespace MyNS
 		/// ApiArticles_idGet api/articles/{id}
 		/// </summary>
 		/// <returns>An Article</returns>
-		public async Task<string> ApiArticles_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiArticles_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/articles/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1299,7 +1299,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -1380,7 +1381,7 @@ namespace MyNS
 		/// ApiArticles_username_slugGet api/articles/{username}/{slug}
 		/// </summary>
 		/// <returns>An Article</returns>
-		public async Task<string> ApiArticles_username_slugGetAsync(string username, string slug, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiArticles_username_slugGetAsync(string username, string slug, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/articles/"+ (username==null? "" : System.Uri.EscapeDataString(username))+"/"+ (slug==null? "" : System.Uri.EscapeDataString(slug));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1395,7 +1396,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -1504,7 +1506,7 @@ namespace MyNS
 		/// ApiDisplay_adsPost api/display_ads
 		/// </summary>
 		/// <returns>successful</returns>
-		public async Task<string> ApiDisplay_adsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiDisplay_adsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/display_ads";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1524,7 +1526,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -1570,7 +1573,7 @@ namespace MyNS
 		/// Minimum: 1
 		// </param>
 		/// <returns>successful</returns>
-		public async Task<string> ApiDisplay_ads_idPutAsync(int id, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiDisplay_ads_idPutAsync(int id, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/display_ads/"+id;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -1590,7 +1593,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -1699,7 +1703,7 @@ namespace MyNS
 		/// ApiOrganizations_usernameGet api/organizations/{username}
 		/// </summary>
 		/// <returns>An Organization</returns>
-		public async Task<string> ApiOrganizations_usernameGetAsync(string username, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiOrganizations_usernameGetAsync(string username, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/organizations/"+ (username==null? "" : System.Uri.EscapeDataString(username));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1714,7 +1718,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -2014,7 +2019,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="username">The parameter is the username of the user or the username of the organization.</param>
 		/// <returns>An object containing profile image details</returns>
-		public async Task<string> ApiProfile_images_usernameGetAsync(string username, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiProfile_images_usernameGetAsync(string username, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/profile_images/"+ (username==null? "" : System.Uri.EscapeDataString(username));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2029,7 +2034,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -2168,7 +2174,7 @@ namespace MyNS
 		/// ApiUsersMeGet api/users/me
 		/// </summary>
 		/// <returns>successful</returns>
-		public async Task<string> ApiUsersMeGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiUsersMeGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/users/me";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2183,7 +2189,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -2200,7 +2207,7 @@ namespace MyNS
 		/// ApiUsers_idGet api/users/{id}
 		/// </summary>
 		/// <returns>successful</returns>
-		public async Task<string> ApiUsers_idGetAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiUsers_idGetAsync(string id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/users/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2215,7 +2222,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{

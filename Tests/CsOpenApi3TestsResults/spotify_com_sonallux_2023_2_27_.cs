@@ -1338,7 +1338,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="chapters")]
-		public string Chapters { get; set; }
+		public object Chapters { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -2757,7 +2757,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tracks")]
-		public string Tracks { get; set; }
+		public object Tracks { get; set; }
 		
 		/// <summary>
 		/// The object type: "playlist"
@@ -3403,7 +3403,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="episodes")]
-		public string Episodes { get; set; }
+		public object Episodes { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -6816,7 +6816,7 @@ namespace MyNS
 		///
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="offset")]
-		public string Offset { get; set; }
+		public object Offset { get; set; }
 		
 		/// <summary>
 		/// Indicates from what position to start playback. Must be a positive number. Passing in a position that is greater than the length of the track will cause the player to start playing the next song.

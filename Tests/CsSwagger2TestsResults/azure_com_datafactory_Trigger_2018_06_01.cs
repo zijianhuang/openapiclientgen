@@ -140,7 +140,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Pipeline reference type.
@@ -263,7 +263,7 @@ namespace MyNS
 		/// Maximum ordinary retry attempts. Default is 0. Type: integer (or Expression with resultType integer), minimum: 0.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="count")]
-		public string Count { get; set; }
+		public object Count { get; set; }
 		
 		/// <summary>
 		/// Interval between retries in seconds. Default is 30.
@@ -378,7 +378,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the trigger.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Trigger description.

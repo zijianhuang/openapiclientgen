@@ -4801,7 +4801,7 @@ namespace MyNS
 		/// <param name="channel_id">Specifies the id of the channel for the asset data. Valid channel ids can be found in the results of the Get Partner Channel query.</param>
 		/// <param name="batch_size">Specifies the number of assets to return. The default is 2200; maximum is 2200.</param>
 		/// <returns>Success - Channel contains unconfirmed asset change notifications</returns>
-		public async Task<AssetChanges> V3Asset_changesChange_setsPutByChannel_idAndBatch_sizeAsync(int channel_id, string batch_size, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AssetChanges> V3Asset_changesChange_setsPutByChannel_idAndBatch_sizeAsync(int channel_id, int batch_size, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/asset-changes/change-sets?channel_id="+channel_id+"&batch_size="+batch_size;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -4940,7 +4940,7 @@ namespace MyNS
 		///Events occuring _after_ the `last_offset` value provided will be returned.</param>
 		/// <param name="event_count">Specifies the number of events to return. Default is 50, maximum value is 100.</param>
 		/// <returns>Success</returns>
-		public async Task<GetSendEventsResponse> V3Asset_managementAssetsSend_eventsGetByLast_offsetAndEvent_countAsync(string last_offset, string event_count, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetSendEventsResponse> V3Asset_managementAssetsSend_eventsGetByLast_offsetAndEvent_countAsync(System.DateTimeOffset last_offset, int event_count, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/asset-management/assets/send-events?last_offset=" + last_offset.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&event_count="+event_count;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5453,7 +5453,7 @@ namespace MyNS
 		/// <param name="product_type">Specifies product type to be included in the previous download results. Product types easyaccess, editorialsubscription, imagepack, and premiumaccess are for GettyImages API keys. Product types royaltyfreesubscription and creditpack are for iStock API keys. To get previous iStockPhoto credit downloads, creditpack must be selected.</param>
 		/// <param name="company_downloads">If specified, returns the list of previously downloaded images for all users in your company. Your account must be enabled for this functionality. Contact your Getty Images account rep for more information. Default is false.</param>
 		/// <returns>OK</returns>
-		public async Task<GetDownloadsResponse> V3DownloadsGetByDate_fromAndDate_toAndUse_timeAndPageAndPage_sizeAndProduct_typeAndCompany_downloadsAsync(string date_from, string date_to, bool use_time, int page, int page_size, ProductType product_type, bool company_downloads, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetDownloadsResponse> V3DownloadsGetByDate_fromAndDate_toAndUse_timeAndPageAndPage_sizeAndProduct_typeAndCompany_downloadsAsync(System.DateTimeOffset date_from, System.DateTimeOffset date_to, bool use_time, int page, int page_size, ProductType product_type, bool company_downloads, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/downloads?date_from=" + date_from.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&date_to=" + date_to.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&use_time="+use_time+"&page="+page+"&page_size="+page_size+"&product_type=" + product_type+"&company_downloads="+company_downloads;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5573,7 +5573,7 @@ namespace MyNS
 		///                    Only users who have been set up with a project code by Getty Images Sales need to use this field.
 		///                </remarks></param>
 		/// <returns>OK</returns>
-		public async Task V3DownloadsImages_idPostByAuto_downloadAndFile_typeAndHeightAndProduct_idAndProduct_typeAndUse_team_creditsAsync(string id, bool auto_download, DownloadFileType file_type, string height, string product_id, ProductType product_type, string use_team_credits, PremiumAccessDownloadData requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task V3DownloadsImages_idPostByAuto_downloadAndFile_typeAndHeightAndProduct_idAndProduct_typeAndUse_team_creditsAsync(string id, bool auto_download, DownloadFileType file_type, string height, int product_id, ProductType product_type, bool use_team_credits, PremiumAccessDownloadData requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/downloads/images/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&auto_download="+auto_download+"&file_type=" + file_type+"&height=" + (height==null? "" : System.Uri.EscapeDataString(height))+"&product_id="+product_id+"&product_type=" + product_type+"&use_team_credits="+use_team_credits;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -5688,7 +5688,7 @@ namespace MyNS
 		///                    Only users who have been set up with a project code by Getty Images Sales need to use this field.
 		///                </remarks></param>
 		/// <returns>OK</returns>
-		public async Task V3DownloadsVideos_idPostByAuto_downloadAndSizeAndProduct_idAndProduct_typeAndUse_team_creditsAsync(string id, bool auto_download, string size, string product_id, ProductType product_type, string use_team_credits, PremiumAccessDownloadData requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task V3DownloadsVideos_idPostByAuto_downloadAndSizeAndProduct_idAndProduct_typeAndUse_team_creditsAsync(string id, bool auto_download, string size, int product_id, ProductType product_type, bool use_team_credits, PremiumAccessDownloadData requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/downloads/videos/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&auto_download="+auto_download+"&size=" + (size==null? "" : System.Uri.EscapeDataString(size))+"&product_id="+product_id+"&product_type=" + product_type+"&use_team_credits="+use_team_credits;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -6484,7 +6484,7 @@ namespace MyNS
 		/// <param name="date_from">If specified, retrieves previous purchases on or after this date. Dates should be submitted in ISO 8601 format (i.e., YYYY-MM-DD).</param>
 		/// <param name="company_purchases">If specified, returns the list of previously purchased assets for all users in your company. Your account must be enabled for this functionality. Contact your Getty Images account rep for more information. Default is false.</param>
 		/// <returns>OK</returns>
-		public async Task<PreviousAssetPurchases> V3Purchased_assetsGetByDate_toAndPageAndPage_sizeAndDate_fromAndCompany_purchasesAsync(string date_to, int page, int page_size, string date_from, bool company_purchases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PreviousAssetPurchases> V3Purchased_assetsGetByDate_toAndPageAndPage_sizeAndDate_fromAndCompany_purchasesAsync(System.DateTimeOffset date_to, int page, int page_size, System.DateTimeOffset date_from, bool company_purchases, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/purchased-assets?date_to=" + date_to.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&page="+page+"&page_size="+page_size+"&date_from=" + date_from.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&company_purchases="+company_purchases;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6529,7 +6529,7 @@ namespace MyNS
 		/// <param name="phrase">Filters to events related to this phrase</param>
 		/// <param name="sort_order">Specifies the order in which to sort the results. Default is `newest`.</param>
 		/// <returns>OK</returns>
-		public async Task<EventsSearchResult> V3SearchEventsGetByEditorial_segmentAndDate_fromAndDate_toAndFieldsAndPageAndPage_sizeAndPhraseAndSort_orderAsync(EditorialSegmentContract editorial_segment, string date_from, string date_to, EventFieldValues[] fields, int page, int page_size, string phrase, EventSearchSortOrder sort_order, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<EventsSearchResult> V3SearchEventsGetByEditorial_segmentAndDate_fromAndDate_toAndFieldsAndPageAndPage_sizeAndPhraseAndSort_orderAsync(EditorialSegmentContract editorial_segment, System.DateTimeOffset date_from, System.DateTimeOffset date_to, EventFieldValues[] fields, int page, int page_size, string phrase, EventSearchSortOrder sort_order, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/search/events?editorial_segment=" + editorial_segment+"&date_from=" + date_from.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&date_to=" + date_to.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&page="+page+"&page_size="+page_size+"&phrase=" + (phrase==null? "" : System.Uri.EscapeDataString(phrase))+"&sort_order=" + sort_order;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6933,7 +6933,7 @@ namespace MyNS
 					EthnicityFilterType[] ethnicity, 
 					int[] exclude_keyword_ids, 
 					bool exclude_nudity, 
-					string exclude_editorial_use_only, 
+					bool exclude_editorial_use_only, 
 					CreativeImagesFieldValues[] fields, 
 					SearchFileType[] file_types, 
 					GraphicalStyle[] graphical_styles, 
@@ -6949,7 +6949,7 @@ namespace MyNS
 					bool safe_search, 
 					BlendedImageSortOrder sort_order, 
 					CreateImageSearchFacetsFields[] facet_fields, 
-					string include_facets, 
+					bool include_facets, 
 					int facet_max_count, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -7018,7 +7018,7 @@ namespace MyNS
 		///                    For example, some users may have more than one premiumaccess product, so the product_types value would be premiumaccess:1234. 
 		///                    Product ID can be obtained from the GET /products response.</param>
 		/// <returns>Success</returns>
-		public async Task<SearchByImageResourceResults> V3SearchImagesCreativeBy_imageGetByAsset_idAndExclude_editorial_use_onlyAndFacet_fieldsAndFacet_max_countAndFieldsAndImage_urlAndInclude_facetsAndPageAndPage_sizeAndProduct_typesAsync(string asset_id, string exclude_editorial_use_only, CreateImageSearchFacetsFields[] facet_fields, int facet_max_count, CreativeImagesFieldValues[] fields, string image_url, string include_facets, int page, int page_size, string[] product_types, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<SearchByImageResourceResults> V3SearchImagesCreativeBy_imageGetByAsset_idAndExclude_editorial_use_onlyAndFacet_fieldsAndFacet_max_countAndFieldsAndImage_urlAndInclude_facetsAndPageAndPage_sizeAndProduct_typesAsync(string asset_id, bool exclude_editorial_use_only, CreateImageSearchFacetsFields[] facet_fields, int facet_max_count, CreativeImagesFieldValues[] fields, string image_url, bool include_facets, int page, int page_size, string[] product_types, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/search/images/creative/by-image?asset_id=" + (asset_id==null? "" : System.Uri.EscapeDataString(asset_id))+"&exclude_editorial_use_only="+exclude_editorial_use_only+"&"+string.Join("&", facet_fields.Select(z => $"facet_fields={z}"))+"&facet_max_count="+facet_max_count+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&image_url=" + (image_url==null? "" : System.Uri.EscapeDataString(image_url))+"&include_facets="+include_facets+"&page="+page+"&page_size="+page_size+"&"+string.Join("&", product_types.Select(z => $"product_types={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -7206,8 +7206,8 @@ namespace MyNS
 					string[] collection_codes, 
 					CollectionsFilterType collections_filter_type, 
 					CompositionsFilterType[] compositions, 
-					string date_from, 
-					string date_to, 
+					System.DateTimeOffset date_from, 
+					System.DateTimeOffset date_to, 
 					string download_product, 
 					EditorialSegmentContract[] editorial_segments, 
 					bool embed_content_only, 
@@ -7228,9 +7228,9 @@ namespace MyNS
 					string phrase, 
 					SortOrder sort_order, 
 					string[] specific_people, 
-					string minimum_quality_rank, 
+					int minimum_quality_rank, 
 					EditorialImageSearchFacetsFields[] facet_fields, 
-					string include_facets, 
+					bool include_facets, 
 					int facet_max_count, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -7431,7 +7431,7 @@ namespace MyNS
 					CompositionsFilterType[] compositions, 
 					string download_product, 
 					bool exclude_nudity, 
-					string exclude_editorial_use_only, 
+					bool exclude_editorial_use_only, 
 					int[] exclude_keyword_ids, 
 					CreativeVideosFieldValues[] fields, 
 					VideoFormatsRequest format_available, 
@@ -7451,7 +7451,7 @@ namespace MyNS
 					ReleaseStatus release_status, 
 					CreateVideoSearchFacetsFields[] facet_fields, 
 					int facet_max_count, 
-					string include_facets, 
+					bool include_facets, 
 					ViewpointsFilterType[] viewpoints, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
@@ -7520,7 +7520,7 @@ namespace MyNS
 		///                    For example, some users may have more than one premiumaccess product, so the product_types value would be premiumaccess:1234. 
 		///                    Product ID can be obtained from the GET /products response.</param>
 		/// <returns>Success</returns>
-		public async Task<CreativeVideoSearchResults> V3SearchVideosCreativeBy_imageGetByAsset_idAndExclude_editorial_use_onlyAndFacet_fieldsAndFacet_max_countAndFieldsAndImage_urlAndInclude_facetsAndPageAndPage_sizeAndProduct_typesAsync(string asset_id, string exclude_editorial_use_only, CreateVideoSearchFacetsFields[] facet_fields, int facet_max_count, CreativeVideosFieldValues[] fields, string image_url, string include_facets, int page, int page_size, string[] product_types, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CreativeVideoSearchResults> V3SearchVideosCreativeBy_imageGetByAsset_idAndExclude_editorial_use_onlyAndFacet_fieldsAndFacet_max_countAndFieldsAndImage_urlAndInclude_facetsAndPageAndPage_sizeAndProduct_typesAsync(string asset_id, bool exclude_editorial_use_only, CreateVideoSearchFacetsFields[] facet_fields, int facet_max_count, CreativeVideosFieldValues[] fields, string image_url, bool include_facets, int page, int page_size, string[] product_types, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v3/search/videos/creative/by-image?asset_id=" + (asset_id==null? "" : System.Uri.EscapeDataString(asset_id))+"&exclude_editorial_use_only="+exclude_editorial_use_only+"&"+string.Join("&", facet_fields.Select(z => $"facet_fields={z}"))+"&facet_max_count="+facet_max_count+"&"+string.Join("&", fields.Select(z => $"fields={z}"))+"&image_url=" + (image_url==null? "" : System.Uri.EscapeDataString(image_url))+"&include_facets="+include_facets+"&page="+page+"&page_size="+page_size+"&"+string.Join("&", product_types.Select(z => $"product_types={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -7710,8 +7710,8 @@ namespace MyNS
 					string[] collection_codes, 
 					CollectionsFilterType collections_filter_type, 
 					CompositionsFilterType[] compositions, 
-					string date_from, 
-					string date_to, 
+					System.DateTimeOffset date_from, 
+					System.DateTimeOffset date_to, 
 					string download_product, 
 					EditorialVideoType[] editorial_video_types, 
 					EditorialVideosFieldValues[] fields, 
@@ -7730,7 +7730,7 @@ namespace MyNS
 					string[] specific_people, 
 					ReleaseStatus release_status, 
 					EditorialVideoSearchFacetsFields[] facet_fields, 
-					string include_facets, 
+					bool include_facets, 
 					int facet_max_count, 
 					ViewpointsFilterType[] viewpoints, 
 					Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)

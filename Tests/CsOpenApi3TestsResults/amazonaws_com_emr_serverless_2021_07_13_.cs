@@ -278,7 +278,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class InitialCapacityConfigMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class InitialCapacityConfigMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -381,7 +381,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WorkerTypeSpecificationMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class WorkerTypeSpecificationMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1008,7 +1008,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class WorkerTypeSpecificationInputMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class WorkerTypeSpecificationInputMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

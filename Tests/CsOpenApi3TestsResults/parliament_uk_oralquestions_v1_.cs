@@ -589,7 +589,7 @@ namespace MyNS
 		public PagingInfo PagingInfo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Response { get; set; }
+		public object Response { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public ApiResponse_List_PublishedEarlyDayMotion_StatusCode StatusCode { get; set; }

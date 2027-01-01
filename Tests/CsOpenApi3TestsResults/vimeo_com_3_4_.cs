@@ -2688,7 +2688,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="resource")]
-		public string Resource { get; set; }
+		public object Resource { get; set; }
 		
 		/// <summary>
 		/// The contextual resource type.
@@ -6570,7 +6570,7 @@ namespace MyNS
 		/// Information on renting this video.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="rent")]
-		public string Rent { get; set; }
+		public object Rent { get; set; }
 		
 		/// <summary>
 		/// Information on subscribing to this video.
@@ -6723,7 +6723,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="price")]
-		public string Price { get; set; }
+		public object Price { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -7349,7 +7349,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="price")]
-		public string Price { get; set; }
+		public object Price { get; set; }
 		
 		/// <summary>
 		/// Whether this On Demand video has been purchased.
@@ -7549,7 +7549,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="price")]
-		public string Price { get; set; }
+		public object Price { get; set; }
 		
 		/// <summary>
 		/// Whether this On Demand video has been rented.
@@ -7645,7 +7645,7 @@ namespace MyNS
 		/// The URLs for logging events.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="log")]
-		public string Log { get; set; }
+		public object Log { get; set; }
 		
 		/// <summary>
 		/// The MD5 hash of the video file.

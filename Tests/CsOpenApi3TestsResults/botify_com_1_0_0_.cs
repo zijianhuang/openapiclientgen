@@ -548,10 +548,10 @@ namespace MyNS
 		public string[] Fields { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="filters")]
-		public string Filters { get; set; }
+		public object Filters { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sort")]
-		public string[] Sort { get; set; }
+		public object[] Sort { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -583,7 +583,7 @@ namespace MyNS
 		/// If available, detailed error
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="error_detail")]
-		public string Error_detail { get; set; }
+		public object Error_detail { get; set; }
 		
 		/// <summary>
 		/// Error Message
@@ -964,7 +964,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="filters")]
-		public string Filters { get; set; }
+		public object Filters { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="identifier")]
 		public string Identifier { get; set; }
@@ -1137,7 +1137,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="aggs")]
-		public string[] Aggs { get; set; }
+		public object[] Aggs { get; set; }
 		
 		/// <summary>
 		/// Required
@@ -1189,10 +1189,10 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="aggs")]
-		public string[] Aggs { get; set; }
+		public object[] Aggs { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="filters")]
-		public string Filters { get; set; }
+		public object Filters { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

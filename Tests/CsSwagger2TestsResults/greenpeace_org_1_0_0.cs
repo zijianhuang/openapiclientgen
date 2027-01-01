@@ -291,7 +291,7 @@ namespace MyNS
 		public System.Nullable<System.Int32> Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="pagination")]
-		public string Pagination { get; set; }
+		public object Pagination { get; set; }
 		
 		/// <summary>
 		/// The name of the requested object/model/resource. Plural if a collection.

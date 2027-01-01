@@ -416,7 +416,7 @@ namespace MyNS
 		/// __adminRecordingsSnapshotPost __admin/recordings/snapshot
 		/// </summary>
 		/// <returns>Successfully took a snapshot recording</returns>
-		public async Task<@__adminRecordingsSnapshotPostReturn> @__adminRecordingsSnapshotPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<@__adminRecordingsSnapshotPostReturn> @__adminRecordingsSnapshotPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "__admin/recordings/snapshot";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -980,7 +980,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -1004,7 +1004,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -1052,19 +1052,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -1076,7 +1076,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -1128,7 +1128,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -1176,13 +1176,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -1206,7 +1206,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -1281,7 +1281,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -1305,7 +1305,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -1353,19 +1353,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -1377,7 +1377,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -1429,7 +1429,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -1477,13 +1477,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -1507,7 +1507,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -1542,7 +1542,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -1566,7 +1566,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -1614,19 +1614,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -1638,7 +1638,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -1690,7 +1690,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -1738,13 +1738,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -1768,7 +1768,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -1827,7 +1827,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -1851,7 +1851,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -1899,19 +1899,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -1923,7 +1923,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -1975,7 +1975,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -2023,13 +2023,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -2053,7 +2053,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -2113,7 +2113,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -2137,7 +2137,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -2185,19 +2185,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -2209,7 +2209,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -2261,7 +2261,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -2309,13 +2309,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -2339,7 +2339,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -2374,7 +2374,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -2398,7 +2398,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -2446,19 +2446,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -2470,7 +2470,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -2522,7 +2522,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -2570,13 +2570,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -2600,7 +2600,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -2635,7 +2635,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -2659,7 +2659,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -2707,19 +2707,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -2731,7 +2731,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -2783,7 +2783,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -2831,13 +2831,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -2861,7 +2861,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -2902,13 +2902,13 @@ namespace MyNS
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method
@@ -2949,13 +2949,13 @@ namespace MyNS
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method
@@ -2983,19 +2983,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -3007,7 +3007,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -3078,13 +3078,13 @@ namespace MyNS
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method
@@ -3122,7 +3122,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -3146,7 +3146,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -3194,19 +3194,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -3218,7 +3218,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -3270,7 +3270,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -3318,13 +3318,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -3348,7 +3348,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -3412,13 +3412,13 @@ namespace MyNS
 		/// Control the request body matcher used in generated stub mappings
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requestBodyPattern")]
-		public string RequestBodyPattern { get; set; }
+		public object RequestBodyPattern { get; set; }
 		
 		/// <summary>
 		/// List of names of stub mappings transformers to apply to generated stubs
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// Parameters to pass to stub mapping transformers
@@ -3498,7 +3498,7 @@ namespace MyNS
 		/// Arbitrary metadata to be used for e.g. tagging, documentation. Can also be used to find and remove stubs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The stub mapping's name
@@ -3522,7 +3522,7 @@ namespace MyNS
 		/// A map of the names of post serve action extensions to trigger and their parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="postServeActions")]
-		public string PostServeActions { get; set; }
+		public object PostServeActions { get; set; }
 		
 		/// <summary>
 		/// This stub mapping's priority relative to others. 1 is highest.
@@ -3570,19 +3570,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -3594,7 +3594,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -3646,7 +3646,7 @@ namespace MyNS
 		/// Extra request headers to send when proxying to another host.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalProxyRequestHeaders")]
-		public string AdditionalProxyRequestHeaders { get; set; }
+		public object AdditionalProxyRequestHeaders { get; set; }
 		
 		/// <summary>
 		/// The response body as a base64 encoded string (useful for binary content). Only one of body, base64Body, jsonBody or bodyFileName may be specified.
@@ -3694,13 +3694,13 @@ namespace MyNS
 		/// Map of response headers to send
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The response body as a JSON object. Only one of body, base64Body, jsonBody or bodyFileName may be specified.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="jsonBody")]
-		public string JsonBody { get; set; }
+		public object JsonBody { get; set; }
 		
 		/// <summary>
 		/// The base URL of the target to proxy matching requests to.
@@ -3724,7 +3724,7 @@ namespace MyNS
 		/// Parameters to apply to response transformers.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="transformerParameters")]
-		public string TransformerParameters { get; set; }
+		public object TransformerParameters { get; set; }
 		
 		/// <summary>
 		/// List of names of transformers to apply to this response.
@@ -3770,19 +3770,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -3794,7 +3794,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -3859,19 +3859,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -3883,7 +3883,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -3941,19 +3941,19 @@ namespace MyNS
 		/// Request body patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bodyPatterns")]
-		public string[] BodyPatterns { get; set; }
+		public object[] BodyPatterns { get; set; }
 		
 		/// <summary>
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method e.g. GET
@@ -3965,7 +3965,7 @@ namespace MyNS
 		/// Query parameter patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="queryParameters")]
-		public string QueryParameters { get; set; }
+		public object QueryParameters { get; set; }
 		
 		/// <summary>
 		/// The path and query to match exactly against. Only one of url, urlPattern, urlPath or urlPathPattern may be specified.
@@ -4050,13 +4050,13 @@ namespace MyNS
 		/// Cookie patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="cookies")]
-		public string Cookies { get; set; }
+		public object Cookies { get; set; }
 		
 		/// <summary>
 		/// Header patterns to match against in the <key>: { "<predicate>": "<value>" } form
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headers")]
-		public string Headers { get; set; }
+		public object Headers { get; set; }
 		
 		/// <summary>
 		/// The HTTP request method

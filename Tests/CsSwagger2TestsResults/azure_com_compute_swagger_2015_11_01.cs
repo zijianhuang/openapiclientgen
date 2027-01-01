@@ -265,13 +265,13 @@ namespace MyNS
 		/// Gets or sets key/value pairs that represent deployment output.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="outputs")]
-		public string Outputs { get; set; }
+		public object Outputs { get; set; }
 		
 		/// <summary>
 		/// Deployment parameters. Use only one of Parameters or ParametersLink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// Entity representing the reference to the deployment parameters.
@@ -295,7 +295,7 @@ namespace MyNS
 		/// Gets or sets the template content. Use only one of Template or TemplateLink.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="template")]
-		public string Template { get; set; }
+		public object Template { get; set; }
 		
 		/// <summary>
 		/// Entity representing the reference to the template.

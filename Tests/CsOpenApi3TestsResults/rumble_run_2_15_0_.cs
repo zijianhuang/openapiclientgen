@@ -168,7 +168,7 @@ namespace MyNS
 		public string Site_id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="system_info")]
-		public string System_info { get; set; }
+		public object System_info { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="updated_at")]
 		public System.Nullable<System.Int64> Updated_at { get; set; }
@@ -282,7 +282,7 @@ namespace MyNS
 		public string Os_version { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rtts")]
-		public string Rtts { get; set; }
+		public object Rtts { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="service_count")]
 		public System.Nullable<System.Int64> Service_count { get; set; }
@@ -620,7 +620,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="acl")]
-		public string Acl { get; set; }
+		public object Acl { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="cidrs")]
 		public string[] Cidrs { get; set; }
@@ -705,7 +705,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="acl")]
-		public string Acl { get; set; }
+		public object Acl { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="cidrs")]
 		public string Cidrs { get; set; }
@@ -774,7 +774,7 @@ namespace MyNS
 		public System.Nullable<System.Int64> Created_at { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string Details { get; set; }
+		public object Details { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="id")]
 		public string Id { get; set; }
@@ -846,7 +846,7 @@ namespace MyNS
 		public string Org_default_role { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="org_roles")]
-		public string Org_roles { get; set; }
+		public object Org_roles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="role_summary")]
 		public string Role_summary { get; set; }
@@ -923,7 +923,7 @@ namespace MyNS
 		public string Org_default_role { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="org_roles")]
-		public string Org_roles { get; set; }
+		public object Org_roles { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -946,7 +946,7 @@ namespace MyNS
 		public string Org_default_role { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="org_roles")]
-		public string Org_roles { get; set; }
+		public object Org_roles { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1002,7 +1002,7 @@ namespace MyNS
 		public string Phone { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="sso_default_role")]
 		public string Sso_default_role { get; set; }
@@ -1347,7 +1347,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="acl")]
-		public string Acl { get; set; }
+		public object Acl { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="agent_id")]
 		public string Agent_id { get; set; }
@@ -1445,7 +1445,7 @@ namespace MyNS
 		public System.Nullable<System.Int64> Start_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="stats")]
-		public string Stats { get; set; }
+		public object Stats { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public string Status { get; set; }
@@ -1469,7 +1469,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="acl")]
-		public string Acl { get; set; }
+		public object Acl { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="description")]
 		public string Description { get; set; }
@@ -1597,7 +1597,7 @@ namespace MyNS
 		public string Os_version { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="rtts")]
-		public string Rtts { get; set; }
+		public object Rtts { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="service_address")]
 		public string Service_address { get; set; }
@@ -1722,7 +1722,7 @@ namespace MyNS
 		public string Scope { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="subnets")]
-		public string Subnets { get; set; }
+		public object Subnets { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="updated_at")]
 		public System.Nullable<System.Int64> Updated_at { get; set; }
@@ -1826,7 +1826,7 @@ namespace MyNS
 		public System.Nullable<System.Int64> Start_time { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="stats")]
-		public string Stats { get; set; }
+		public object Stats { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="status")]
 		public string Status { get; set; }
@@ -1900,7 +1900,7 @@ namespace MyNS
 		public string Org_default_role { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="org_roles")]
-		public string Org_roles { get; set; }
+		public object Org_roles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="reset_token_expiration")]
 		public System.Nullable<System.Int64> Reset_token_expiration { get; set; }
@@ -1935,7 +1935,7 @@ namespace MyNS
 		public string Org_default_role { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="org_roles")]
-		public string Org_roles { get; set; }
+		public object Org_roles { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="subject")]
 		public string Subject { get; set; }
@@ -1961,7 +1961,7 @@ namespace MyNS
 		public string Org_default_role { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="org_roles")]
-		public string Org_roles { get; set; }
+		public object Org_roles { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

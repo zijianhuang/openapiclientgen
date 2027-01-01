@@ -966,7 +966,7 @@ namespace MyNS
 		/// Additional properties.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 	
 	/// <summary>

@@ -542,7 +542,7 @@ namespace MyNS
 		/// The contents of the ARM template.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="contents")]
-		public string Contents { get; set; }
+		public object Contents { get; set; }
 		
 		/// <summary>
 		/// The creation date of the armTemplate.
@@ -604,7 +604,7 @@ namespace MyNS
 		/// Contents of the file.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parametersValueInfo")]
-		public string ParametersValueInfo { get; set; }
+		public object ParametersValueInfo { get; set; }
 	}
 	
 	/// <summary>
@@ -618,13 +618,13 @@ namespace MyNS
 		/// The parameters of the ARM template.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// The template's contents.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="template")]
-		public string Template { get; set; }
+		public object Template { get; set; }
 	}
 	
 	/// <summary>
@@ -738,7 +738,7 @@ namespace MyNS
 		/// The artifact's parameters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// The artifact's publisher.

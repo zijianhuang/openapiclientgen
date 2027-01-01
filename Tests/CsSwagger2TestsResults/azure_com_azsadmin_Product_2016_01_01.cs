@@ -270,7 +270,7 @@ namespace MyNS
 		/// Product information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="productDetailsProperties")]
-		public string ProductDetailsProperties { get; set; }
+		public object ProductDetailsProperties { get; set; }
 		
 		/// <summary>
 		/// The provisioning state of the resource.

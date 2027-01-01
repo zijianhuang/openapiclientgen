@@ -48,7 +48,7 @@ namespace MyNS
 		/// Origin.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="origin")]
-		public string Origin { get; set; }
+		public object Origin { get; set; }
 		
 		/// <summary>
 		/// Type of activity (track).
@@ -3023,7 +3023,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task TracksGetByQAndIdsAndGenresAndTagsAndBpmAndDurationAndCreated_atAndAccessAndLimitAndOffsetAndLinked_partitioningAsync(string q, string ids, string genres, string tags, TracksGetByQAndIdsAndGenresAndTagsAndBpmAndDurationAndCreated_atAndAccessAndLimitAndOffsetAndLinked_partitioningBpm bpm, TracksGetByQAndIdsAndGenresAndTagsAndBpmAndDurationAndCreated_atAndAccessAndLimitAndOffsetAndLinked_partitioningDuration duration, TracksGetByQAndIdsAndGenresAndTagsAndBpmAndDurationAndCreated_atAndAccessAndLimitAndOffsetAndLinked_partitioningCreated_at created_at, string[] access, int limit, int offset, bool linked_partitioning, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "tracks?q=" + (q==null? "" : System.Uri.EscapeDataString(q))+"&ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids))+"&genres=" + (genres==null? "" : System.Uri.EscapeDataString(genres))+"&tags=" + (tags==null? "" : System.Uri.EscapeDataString(tags))+"&bpm=" + bpm+"&duration=" + duration+"&created_at=" + created_at+"&"+string.Join("&", access.Select(z => $"access={System.Uri.EscapeDataString(z.ToString())}"))+"&limit="+limit+"&offset="+offset+"&linked_partitioning="+linked_partitioning;
+			var requestUri = "tracks?q=" + (q==null? "" : System.Uri.EscapeDataString(q))+"&ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids))+"&genres=" + (genres==null? "" : System.Uri.EscapeDataString(genres))+"&tags=" + (tags==null? "" : System.Uri.EscapeDataString(tags))+"&bpm="+bpm+"&duration="+duration+"&created_at="+created_at+"&"+string.Join("&", access.Select(z => $"access={System.Uri.EscapeDataString(z.ToString())}"))+"&limit="+limit+"&offset="+offset+"&linked_partitioning="+linked_partitioning;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

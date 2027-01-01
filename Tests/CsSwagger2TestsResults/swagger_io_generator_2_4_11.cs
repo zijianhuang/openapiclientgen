@@ -69,7 +69,7 @@ namespace MyNS
 		public SecuritySchemeDefinition SecurityDefinition { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="spec")]
-		public string Spec { get; set; }
+		public object Spec { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="swaggerUrl")]
 		public string SwaggerUrl { get; set; }

@@ -360,9 +360,9 @@ namespace MyNS
 		/// <summary>
 		/// The type of the IoT Central resource to query.
 		/// </summary>
-		[System.ComponentModel.DefaultValue(IoTApps)]
+		[System.ComponentModel.DefaultValue("IoTApps")]
 		[System.Runtime.Serialization.DataMember(Name="type")]
-		public string Type { get; set; } = IoTApps;
+		public string Type { get; set; } = "IoTApps";
 	}
 	
 	/// <summary>

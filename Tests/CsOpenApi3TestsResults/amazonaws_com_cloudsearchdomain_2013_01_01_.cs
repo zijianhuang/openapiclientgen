@@ -108,7 +108,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Facets : System.Collections.Generic.Dictionary<string, System.String>
+	public class Facets : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -116,7 +116,7 @@ namespace MyNS
 	/// The statistics calculated in the request.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Stats : System.Collections.Generic.Dictionary<string, System.String>
+	public class Stats : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

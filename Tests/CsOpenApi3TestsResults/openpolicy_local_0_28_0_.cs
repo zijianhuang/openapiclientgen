@@ -1125,7 +1125,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task<_200Result> GetDocumentAsync(System.Collections.Generic.Dictionary<string, object> input, bool pretty, bool provenance, string explain, bool metrics, bool instrument, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "v1/data/{path}?input=" + input+"&pretty="+pretty+"&provenance="+provenance+"&explain=" + (explain==null? "" : System.Uri.EscapeDataString(explain))+"&metrics="+metrics+"&instrument="+instrument;
+			var requestUri = "v1/data/{path}?input="+input+"&pretty="+pretty+"&provenance="+provenance+"&explain=" + (explain==null? "" : System.Uri.EscapeDataString(explain))+"&metrics="+metrics+"&instrument="+instrument;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

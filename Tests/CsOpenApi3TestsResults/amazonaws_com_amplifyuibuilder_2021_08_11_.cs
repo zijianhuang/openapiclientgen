@@ -166,7 +166,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentEvents : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentEvents : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -190,17 +190,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentOverrides : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentOverrides : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentBindingProperties : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentBindingProperties : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentCollectionProperties : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentCollectionProperties : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -400,12 +400,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FieldsMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class FieldsMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SectionalElementMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SectionalElementMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -940,17 +940,17 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CodegenGenericDataModels : System.Collections.Generic.Dictionary<string, System.String>
+	public class CodegenGenericDataModels : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CodegenGenericDataEnums : System.Collections.Generic.Dictionary<string, System.String>
+	public class CodegenGenericDataEnums : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CodegenGenericDataNonModels : System.Collections.Generic.Dictionary<string, System.String>
+	public class CodegenGenericDataNonModels : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1391,7 +1391,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FormBindings : System.Collections.Generic.Dictionary<string, System.String>
+	public class FormBindings : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1425,7 +1425,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ComponentProperties : System.Collections.Generic.Dictionary<string, System.String>
+	public class ComponentProperties : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1668,7 +1668,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CodegenGenericDataFields : System.Collections.Generic.Dictionary<string, System.String>
+	public class CodegenGenericDataFields : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1698,7 +1698,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class CodegenGenericDataNonModelFields : System.Collections.Generic.Dictionary<string, System.String>
+	public class CodegenGenericDataNonModelFields : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2277,7 +2277,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FormInputBindingProperties : System.Collections.Generic.Dictionary<string, System.String>
+	public class FormInputBindingProperties : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

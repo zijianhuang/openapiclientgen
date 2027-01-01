@@ -76,7 +76,7 @@ namespace MyNS
 		/// Specify the `vbc` capability to enable zero-rated calls for VBC number programmability service applications. This is always an empty object.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vbc")]
-		public string Vbc { get; set; }
+		public object Vbc { get; set; }
 		
 		/// <summary>
 		/// Two factor authentication related configuration

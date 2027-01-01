@@ -3412,13 +3412,13 @@ namespace MyNS
 		/// parameters of the captured virtual machine
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public string Parameters { get; set; }
+		public object Parameters { get; set; }
 		
 		/// <summary>
 		/// a list of resource items of the captured virtual machine
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="resources")]
-		public string[] Resources { get; set; }
+		public object[] Resources { get; set; }
 	}
 	
 	/// <summary>
@@ -3546,7 +3546,7 @@ namespace MyNS
 		/// The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="protectedSettings")]
-		public string ProtectedSettings { get; set; }
+		public object ProtectedSettings { get; set; }
 		
 		/// <summary>
 		/// The provisioning state, which only appears in the response.
@@ -3564,7 +3564,7 @@ namespace MyNS
 		/// Json formatted public settings for the extension.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 		
 		/// <summary>
 		/// Specifies the type of the extension; an example is "CustomScriptExtension".
@@ -3616,7 +3616,7 @@ namespace MyNS
 		/// The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="protectedSettings")]
-		public string ProtectedSettings { get; set; }
+		public object ProtectedSettings { get; set; }
 		
 		/// <summary>
 		/// The name of the extension handler publisher.
@@ -3628,7 +3628,7 @@ namespace MyNS
 		/// Json formatted public settings for the extension.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 		
 		/// <summary>
 		/// Specifies the type of the extension; an example is "CustomScriptExtension".
@@ -4249,7 +4249,7 @@ namespace MyNS
 		/// The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="protectedSettings")]
-		public string ProtectedSettings { get; set; }
+		public object ProtectedSettings { get; set; }
 		
 		/// <summary>
 		/// Collection of extension names after which this extension needs to be provisioned.
@@ -4273,7 +4273,7 @@ namespace MyNS
 		/// Json formatted public settings for the extension.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="settings")]
-		public string Settings { get; set; }
+		public object Settings { get; set; }
 		
 		/// <summary>
 		/// Specifies the type of the extension; an example is "CustomScriptExtension".

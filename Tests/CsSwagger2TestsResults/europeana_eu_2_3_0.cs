@@ -156,10 +156,10 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Empty { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="model")]
-		public string Model { get; set; }
+		public object Model { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="modelMap")]
-		public System.Collections.Generic.Dictionary<string, string> ModelMap { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> ModelMap { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="reference")]
 		public System.Nullable<System.Boolean> Reference { get; set; }
@@ -180,7 +180,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ModelMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ModelMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

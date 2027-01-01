@@ -603,7 +603,7 @@ namespace MyNS
 		public string Vin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="vinDecode")]
-		public string VinDecode { get; set; }
+		public object VinDecode { get; set; }
 		
 		/// <summary>
 		/// Required

@@ -43,7 +43,7 @@ namespace MyNS
 		public string LastEventID { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="payload")]
-		public string Payload { get; set; }
+		public object Payload { get; set; }
 		
 		/// <summary>
 		/// Required

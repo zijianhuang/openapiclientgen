@@ -39,7 +39,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="$permissions")]
-		public string Permissions { get; set; }
+		public object Permissions { get; set; }
 		
 		/// <summary>
 		/// Collection creation date in Unix timestamp.
@@ -391,7 +391,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="$permissions")]
-		public string Permissions { get; set; }
+		public object Permissions { get; set; }
 	}
 	
 	/// <summary>
@@ -575,7 +575,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="$permissions")]
-		public string Permissions { get; set; }
+		public object Permissions { get; set; }
 		
 		/// <summary>
 		/// File creation date in Unix timestamp.
@@ -663,7 +663,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="$permissions")]
-		public string Permissions { get; set; }
+		public object Permissions { get; set; }
 		
 		/// <summary>
 		/// Function creation date in Unix timestamp.
@@ -1695,7 +1695,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="prefs")]
-		public string Prefs { get; set; }
+		public object Prefs { get; set; }
 		
 		/// <summary>
 		/// User registration date in Unix timestamp.
@@ -4520,7 +4520,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="prefs")]
-		public string Prefs { get; set; }
+		public object Prefs { get; set; }
 	}
 	
 	public class AccountCreateRecoveryPostBody
@@ -4686,7 +4686,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// Parent document unique ID. Use when you want your new document to be a child of a parent document.
@@ -4728,7 +4728,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="data")]
-		public string Data { get; set; }
+		public object Data { get; set; }
 		
 		/// <summary>
 		/// An array of strings with read permissions. By default inherits the existing read permissions. [learn more about permissions](/docs/permissions) and get a full list of available permissions.
@@ -4792,7 +4792,7 @@ namespace MyNS
 		/// Key-value JSON object.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vars")]
-		public string Vars { get; set; }
+		public object Vars { get; set; }
 	}
 	
 	public class FunctionsUpdatePutBody
@@ -4836,7 +4836,7 @@ namespace MyNS
 		/// Key-value JSON object.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vars")]
-		public string Vars { get; set; }
+		public object Vars { get; set; }
 	}
 	
 	public class FunctionsCreateExecutionPostBody
@@ -5012,7 +5012,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="prefs")]
-		public string Prefs { get; set; }
+		public object Prefs { get; set; }
 	}
 	
 	public class UsersUpdateStatusPatchBody

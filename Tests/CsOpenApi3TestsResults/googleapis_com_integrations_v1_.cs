@@ -1389,7 +1389,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="protoValues")]
-		public string[] ProtoValues { get; set; }
+		public object[] ProtoValues { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -4170,7 +4170,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="protoValues")]
-		public string[] ProtoValues { get; set; }
+		public object[] ProtoValues { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

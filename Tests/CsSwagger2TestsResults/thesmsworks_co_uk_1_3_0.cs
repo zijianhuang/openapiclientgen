@@ -206,7 +206,7 @@ namespace MyNS
 		public string Destination { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string[] Metadata { get; set; }
+		public object[] Metadata { get; set; }
 		
 		/// <summary>
 		/// An optional list of email addresses to forward responses to this specific message to. An SMS Works Reply Number is required to use this feature.
@@ -361,7 +361,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="messages")]
-		public string[] Messages { get; set; }
+		public object[] Messages { get; set; }
 	}
 	
 	/// <summary>
@@ -419,7 +419,7 @@ namespace MyNS
 		/// An array of objects containing metadata key/value pairs that have been saved on messages.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string[] Metadata { get; set; }
+		public object[] Metadata { get; set; }
 		
 		/// <summary>
 		/// The sender of the message (this can be the configured sender name for an outbound message or the senders phone number for an inbound message).

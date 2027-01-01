@@ -1341,7 +1341,7 @@ namespace MyNS
 		/// PortfolioAnalysisAlphaPost portfolio/analysis/alpha
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<PortfolioAnalysisAlphaPostReturn> PortfolioAnalysisAlphaPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PortfolioAnalysisAlphaPostReturn> PortfolioAnalysisAlphaPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "portfolio/analysis/alpha";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1380,7 +1380,7 @@ namespace MyNS
 		/// PortfolioAnalysisBetaPost portfolio/analysis/beta
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<PortfolioAnalysisBetaPostReturn> PortfolioAnalysisBetaPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PortfolioAnalysisBetaPostReturn> PortfolioAnalysisBetaPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "portfolio/analysis/beta";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1497,7 +1497,7 @@ namespace MyNS
 		/// PortfolioAnalysisCorrelation_spectrumPost portfolio/analysis/correlation-spectrum
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<PortfolioAnalysisCorrelation_spectrumPostReturn> PortfolioAnalysisCorrelation_spectrumPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PortfolioAnalysisCorrelation_spectrumPostReturn> PortfolioAnalysisCorrelation_spectrumPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "portfolio/analysis/correlation-spectrum";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1537,7 +1537,7 @@ namespace MyNS
 		/// PortfolioAnalysisDiversification_ratioPost portfolio/analysis/diversification-ratio
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<PortfolioAnalysisDiversification_ratioPostReturn> PortfolioAnalysisDiversification_ratioPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PortfolioAnalysisDiversification_ratioPostReturn> PortfolioAnalysisDiversification_ratioPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "portfolio/analysis/diversification-ratio";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1782,7 +1782,7 @@ namespace MyNS
 		/// PortfolioAnalysisReturnPost portfolio/analysis/return
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<PortfolioAnalysisReturnPostReturn> PortfolioAnalysisReturnPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PortfolioAnalysisReturnPostReturn> PortfolioAnalysisReturnPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "portfolio/analysis/return";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1863,7 +1863,7 @@ namespace MyNS
 		/// PortfolioAnalysisSharpe_ratioPost portfolio/analysis/sharpe-ratio
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<PortfolioAnalysisSharpe_ratioPostReturn> PortfolioAnalysisSharpe_ratioPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PortfolioAnalysisSharpe_ratioPostReturn> PortfolioAnalysisSharpe_ratioPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "portfolio/analysis/sharpe-ratio";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2501,7 +2501,7 @@ namespace MyNS
 		/// PortfolioAnalysisVolatilityPost portfolio/analysis/volatility
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<PortfolioAnalysisVolatilityPostReturn> PortfolioAnalysisVolatilityPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<PortfolioAnalysisVolatilityPostReturn> PortfolioAnalysisVolatilityPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "portfolio/analysis/volatility";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

@@ -734,7 +734,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MessageAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class MessageAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1712,7 +1712,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreatePlatformApplicationAsync(string Name, string Platform, System.Collections.Generic.Dictionary<string, string> Attributes, GET_CreatePlatformApplicationAction Action, GET_CreatePlatformApplicationVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreatePlatformApplication?Name=" + (Name==null? "" : System.Uri.EscapeDataString(Name))+"&Platform=" + (Platform==null? "" : System.Uri.EscapeDataString(Platform))+"&Attributes=" + Attributes+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreatePlatformApplication?Name=" + (Name==null? "" : System.Uri.EscapeDataString(Name))+"&Platform=" + (Platform==null? "" : System.Uri.EscapeDataString(Platform))+"&Attributes="+Attributes+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1741,7 +1741,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreatePlatformEndpointAsync(string PlatformApplicationArn, string Token, string CustomUserData, System.Collections.Generic.Dictionary<string, string> Attributes, GET_CreatePlatformEndpointAction Action, GET_CreatePlatformEndpointVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreatePlatformEndpoint?PlatformApplicationArn=" + (PlatformApplicationArn==null? "" : System.Uri.EscapeDataString(PlatformApplicationArn))+"&Token=" + (Token==null? "" : System.Uri.EscapeDataString(Token))+"&CustomUserData=" + (CustomUserData==null? "" : System.Uri.EscapeDataString(CustomUserData))+"&Attributes=" + Attributes+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreatePlatformEndpoint?PlatformApplicationArn=" + (PlatformApplicationArn==null? "" : System.Uri.EscapeDataString(PlatformApplicationArn))+"&Token=" + (Token==null? "" : System.Uri.EscapeDataString(Token))+"&CustomUserData=" + (CustomUserData==null? "" : System.Uri.EscapeDataString(CustomUserData))+"&Attributes="+Attributes+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -1799,7 +1799,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateTopicAsync(string Name, System.Collections.Generic.Dictionary<string, string> Attributes, Tag[] Tags, string DataProtectionPolicy, GET_CreateTopicAction Action, GET_CreateTopicVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateTopic?Name=" + (Name==null? "" : System.Uri.EscapeDataString(Name))+"&Attributes=" + Attributes+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&DataProtectionPolicy=" + (DataProtectionPolicy==null? "" : System.Uri.EscapeDataString(DataProtectionPolicy))+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateTopic?Name=" + (Name==null? "" : System.Uri.EscapeDataString(Name))+"&Attributes="+Attributes+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&DataProtectionPolicy=" + (DataProtectionPolicy==null? "" : System.Uri.EscapeDataString(DataProtectionPolicy))+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2393,7 +2393,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_PublishAsync(string TopicArn, string TargetArn, string PhoneNumber, string Message, string Subject, string MessageStructure, System.Collections.Generic.Dictionary<string, MessageAttributeValue> MessageAttributes, string MessageDeduplicationId, string MessageGroupId, GET_PublishAction Action, GET_PublishVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=Publish?TopicArn=" + (TopicArn==null? "" : System.Uri.EscapeDataString(TopicArn))+"&TargetArn=" + (TargetArn==null? "" : System.Uri.EscapeDataString(TargetArn))+"&PhoneNumber=" + (PhoneNumber==null? "" : System.Uri.EscapeDataString(PhoneNumber))+"&Message=" + (Message==null? "" : System.Uri.EscapeDataString(Message))+"&Subject=" + (Subject==null? "" : System.Uri.EscapeDataString(Subject))+"&MessageStructure=" + (MessageStructure==null? "" : System.Uri.EscapeDataString(MessageStructure))+"&MessageAttributes=" + MessageAttributes+"&MessageDeduplicationId=" + (MessageDeduplicationId==null? "" : System.Uri.EscapeDataString(MessageDeduplicationId))+"&MessageGroupId=" + (MessageGroupId==null? "" : System.Uri.EscapeDataString(MessageGroupId))+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=Publish?TopicArn=" + (TopicArn==null? "" : System.Uri.EscapeDataString(TopicArn))+"&TargetArn=" + (TargetArn==null? "" : System.Uri.EscapeDataString(TargetArn))+"&PhoneNumber=" + (PhoneNumber==null? "" : System.Uri.EscapeDataString(PhoneNumber))+"&Message=" + (Message==null? "" : System.Uri.EscapeDataString(Message))+"&Subject=" + (Subject==null? "" : System.Uri.EscapeDataString(Subject))+"&MessageStructure=" + (MessageStructure==null? "" : System.Uri.EscapeDataString(MessageStructure))+"&MessageAttributes="+MessageAttributes+"&MessageDeduplicationId=" + (MessageDeduplicationId==null? "" : System.Uri.EscapeDataString(MessageDeduplicationId))+"&MessageGroupId=" + (MessageGroupId==null? "" : System.Uri.EscapeDataString(MessageGroupId))+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2501,7 +2501,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SetEndpointAttributesAsync(string EndpointArn, System.Collections.Generic.Dictionary<string, string> Attributes, GET_SetEndpointAttributesAction Action, GET_SetEndpointAttributesVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=SetEndpointAttributes?EndpointArn=" + (EndpointArn==null? "" : System.Uri.EscapeDataString(EndpointArn))+"&Attributes=" + Attributes+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=SetEndpointAttributes?EndpointArn=" + (EndpointArn==null? "" : System.Uri.EscapeDataString(EndpointArn))+"&Attributes="+Attributes+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2528,7 +2528,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SetPlatformApplicationAttributesAsync(string PlatformApplicationArn, System.Collections.Generic.Dictionary<string, string> Attributes, GET_SetPlatformApplicationAttributesAction Action, GET_SetPlatformApplicationAttributesVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=SetPlatformApplicationAttributes?PlatformApplicationArn=" + (PlatformApplicationArn==null? "" : System.Uri.EscapeDataString(PlatformApplicationArn))+"&Attributes=" + Attributes+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=SetPlatformApplicationAttributes?PlatformApplicationArn=" + (PlatformApplicationArn==null? "" : System.Uri.EscapeDataString(PlatformApplicationArn))+"&Attributes="+Attributes+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2554,7 +2554,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SetSMSAttributesAsync(System.Collections.Generic.Dictionary<string, string> attributes, GET_SetSMSAttributesAction Action, GET_SetSMSAttributesVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=SetSMSAttributes?attributes=" + attributes+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=SetSMSAttributes?attributes="+attributes+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2640,7 +2640,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SubscribeAsync(string TopicArn, string Protocol, string Endpoint, System.Collections.Generic.Dictionary<string, string> Attributes, bool ReturnSubscriptionArn, GET_SubscribeAction Action, GET_SubscribeVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=Subscribe?TopicArn=" + (TopicArn==null? "" : System.Uri.EscapeDataString(TopicArn))+"&Protocol=" + (Protocol==null? "" : System.Uri.EscapeDataString(Protocol))+"&Endpoint=" + (Endpoint==null? "" : System.Uri.EscapeDataString(Endpoint))+"&Attributes=" + Attributes+"&ReturnSubscriptionArn="+ReturnSubscriptionArn+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=Subscribe?TopicArn=" + (TopicArn==null? "" : System.Uri.EscapeDataString(TopicArn))+"&Protocol=" + (Protocol==null? "" : System.Uri.EscapeDataString(Protocol))+"&Endpoint=" + (Endpoint==null? "" : System.Uri.EscapeDataString(Endpoint))+"&Attributes="+Attributes+"&ReturnSubscriptionArn="+ReturnSubscriptionArn+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

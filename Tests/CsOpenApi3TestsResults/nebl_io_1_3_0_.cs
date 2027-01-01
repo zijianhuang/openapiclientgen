@@ -189,7 +189,7 @@ namespace MyNS
 		/// Object representing the scruptPubKey of the UTXO
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="scriptPubKey")]
-		public string ScriptPubKey { get; set; }
+		public object ScriptPubKey { get; set; }
 		
 		/// <summary>
 		/// Array of NTP1 tokens in this UTXO.
@@ -799,7 +799,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="meta")]
-		public string[] Meta { get; set; }
+		public object[] Meta { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1685,7 +1685,7 @@ namespace MyNS
 		/// Object containing any error information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 		
 		/// <summary>
 		/// Identifier of RCP caller
@@ -1697,7 +1697,7 @@ namespace MyNS
 		/// Object containing the response output.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="result")]
-		public string Result { get; set; }
+		public object Result { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

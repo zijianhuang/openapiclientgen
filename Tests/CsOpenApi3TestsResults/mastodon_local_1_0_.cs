@@ -724,7 +724,7 @@ namespace MyNS
 		/// Metadata returned by Paperclip.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="meta")]
-		public string Meta { get; set; }
+		public object Meta { get; set; }
 		
 		/// <summary>
 		/// The location of a scaled-down preview of the attachment.
@@ -1468,7 +1468,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="stats")]
-		public string Stats { get; set; }
+		public object Stats { get; set; }
 		
 		/// <summary>
 		/// Banner image for the website.
@@ -1498,7 +1498,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="urls")]
-		public string Urls { get; set; }
+		public object Urls { get; set; }
 		
 		/// <summary>
 		/// The version of Mastodon installed on the instance.
@@ -1570,7 +1570,7 @@ namespace MyNS
 		/// Information about the user's position in the home timeline.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="home")]
-		public string Home { get; set; }
+		public object Home { get; set; }
 		
 		/// <summary>
 		/// The ID of the most recently viewed entity. Cast from integer but not guaranteed to be a number
@@ -1582,7 +1582,7 @@ namespace MyNS
 		/// Information about the user's position in their notifications.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="notifications")]
-		public string Notifications { get; set; }
+		public object Notifications { get; set; }
 		
 		/// <summary>
 		/// The timestamp of when the marker was set. ISO 8601 Datetime.
@@ -1829,7 +1829,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="alerts")]
-		public string Alerts { get; set; }
+		public object Alerts { get; set; }
 		
 		/// <summary>
 		/// Where push alerts will be sent to.
@@ -3103,7 +3103,7 @@ namespace MyNS
 		/// ApiV1Announcements_idDismissPost api/v1/announcements/{id}/dismiss
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> ApiV1Announcements_idDismissPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Announcements_idDismissPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/announcements/{id}/dismiss";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3113,7 +3113,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -3126,7 +3127,7 @@ namespace MyNS
 		/// ApiV1Announcements_idReactions_nameDelete api/v1/announcements/{id}/reactions/{name}
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> ApiV1Announcements_idReactions_nameDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Announcements_idReactions_nameDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/announcements/{id}/reactions/{name}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3141,7 +3142,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -3154,7 +3156,7 @@ namespace MyNS
 		/// ApiV1Announcements_idReactions_namePut api/v1/announcements/{id}/reactions/{name}
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> ApiV1Announcements_idReactions_namePutAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Announcements_idReactions_namePutAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/announcements/{id}/reactions/{name}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -3164,7 +3166,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -3297,7 +3300,7 @@ namespace MyNS
 		/// ApiV1Conversations_idDelete api/v1/conversations/{id}
 		/// </summary>
 		/// <returns>Success.</returns>
-		public async Task<string> ApiV1Conversations_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Conversations_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/conversations/{id}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3312,7 +3315,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -3412,7 +3416,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="domain">Domain to unblock.</param>
 		/// <returns>success</returns>
-		public async Task<string> ApiV1Domain_blocksDeleteByDomainAsync(string domain, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Domain_blocksDeleteByDomainAsync(string domain, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/domain_blocks?domain=" + (domain==null? "" : System.Uri.EscapeDataString(domain));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3427,7 +3431,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -3622,7 +3627,7 @@ namespace MyNS
 		/// ApiV1Featured_tags_idDelete api/v1/featured_tags/{id}
 		/// </summary>
 		/// <returns>An empty object will be returned if the featured tag was successfully deleted.</returns>
-		public async Task<string> ApiV1Featured_tags_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Featured_tags_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/featured_tags/{id}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3637,7 +3642,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -3897,7 +3903,7 @@ namespace MyNS
 		/// ApiV1ListsDelete api/v1/lists
 		/// </summary>
 		/// <returns>A list was deleted successfully</returns>
-		public async Task<string> ApiV1ListsDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1ListsDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/lists";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -3912,7 +3918,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -4052,7 +4059,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="account_ids">Array of account IDs to add to the list.</param>
 		/// <returns>Account was successfully removed from the list, or it was already not in the list.</returns>
-		public async Task<string> ApiV1Lists_idAccountsDeleteByAccount_idsAsync(string[] account_ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Lists_idAccountsDeleteByAccount_idsAsync(string[] account_ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/lists/{id}/accounts?"+string.Join("&", account_ids.Select(z => $"account_ids={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4067,7 +4074,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -4112,7 +4120,7 @@ namespace MyNS
 		/// ApiV1Lists_idAccountsPost api/v1/lists/{id}/accounts
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> ApiV1Lists_idAccountsPostAsync(ApiV1Lists_idAccountsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Lists_idAccountsPostAsync(ApiV1Lists_idAccountsPostPostBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/lists/{id}/accounts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4132,7 +4140,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -4146,9 +4155,9 @@ namespace MyNS
 		/// </summary>
 		/// <param name="timeline">Array of markers to fetch. String enum anyOf home, notifications. If not provided, an empty object will be returned.</param>
 		/// <returns>Account was successfully removed from the list, or it was already not in the list.</returns>
-		public async Task<string> ApiV1MarkersGetByTimelineAsync(string[] timeline, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1MarkersGetByTimelineAsync(object[] timeline, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "api/v1/markers?"+string.Join("&", timeline.Select(z => $"timeline={System.Uri.EscapeDataString(z.ToString())}"));
+			var requestUri = "api/v1/markers?"+string.Join("&", timeline.Select(z => $"timeline={z}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -4161,7 +4170,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -4174,7 +4184,7 @@ namespace MyNS
 		/// ApiV1MarkersPost api/v1/markers
 		/// </summary>
 		/// <returns>Account was successfully removed from the list, or it was already not in the list.</returns>
-		public async Task<string> ApiV1MarkersPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1MarkersPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/markers";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4194,7 +4204,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -4300,7 +4311,7 @@ namespace MyNS
 		/// ApiV1NotificationsClearPost api/v1/notifications/clear
 		/// </summary>
 		/// <returns>Success</returns>
-		public async Task<string> ApiV1NotificationsClearPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1NotificationsClearPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/notifications/clear";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -4310,7 +4321,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -4468,7 +4480,7 @@ namespace MyNS
 		/// ApiV1PushSubscriptionDelete api/v1/push/subscription
 		/// </summary>
 		/// <returns>Updating a PushSubscription to only receive mention alerts</returns>
-		public async Task<string> ApiV1PushSubscriptionDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1PushSubscriptionDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/push/subscription";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4483,7 +4495,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -4660,7 +4673,7 @@ namespace MyNS
 		/// ApiV1Scheduled_statuses_idDelete api/v1/scheduled_statuses/{id}
 		/// </summary>
 		/// <returns>Success.</returns>
-		public async Task<string> ApiV1Scheduled_statuses_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Scheduled_statuses_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/scheduled_statuses/{id}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -4675,7 +4688,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -5206,7 +5220,7 @@ namespace MyNS
 		/// ApiV1Suggestions_idDelete api/v1/suggestions/{id}
 		/// </summary>
 		/// <returns>Successfully removed</returns>
-		public async Task<string> ApiV1Suggestions_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> ApiV1Suggestions_idDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/suggestions/{id}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -5221,7 +5235,8 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				return jsonReader.ReadAsString();
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<object>(jsonReader);
 			}
 			finally
 			{
@@ -5688,7 +5703,7 @@ namespace MyNS
 		public string[] Media_ids { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="poll")]
-		public string[] Poll { get; set; }
+		public object[] Poll { get; set; }
 		
 		/// <summary>
 		/// ISO 8601 Datetime at which to schedule a status. Providing this paramter will cause ScheduledStatus to be returned instead of Status. Must be at least 5 minutes in the future.

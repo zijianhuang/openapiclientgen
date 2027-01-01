@@ -139,7 +139,7 @@ namespace MyNS
 		public ScanDefinitionAssets[] ScanDefinitionAssets { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="options")]
-		public string Options { get; set; }
+		public object Options { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="scan_id")]
 		public System.Nullable<System.Int32> Scan_id { get; set; }

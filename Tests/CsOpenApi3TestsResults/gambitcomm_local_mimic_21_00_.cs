@@ -1883,7 +1883,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the COAP argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_coap_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_coap_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/coap/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1897,7 +1897,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2050,7 +2050,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the DHCP argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_dhcp_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_dhcp_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/dhcp/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2064,7 +2064,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2166,7 +2166,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show DHCP DHCP-OFFER message</param>
 		/// <returns>successful operation</returns>
-		public async Task<string[]> Protocol_dhcp_paramsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> Protocol_dhcp_paramsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/dhcp/params";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2180,7 +2180,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2246,7 +2246,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the IPMI argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_ipmi_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_ipmi_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/ipmi/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2260,7 +2260,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3122,7 +3122,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the MQTT argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_mqtt_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_mqtt_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/mqtt/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3136,7 +3136,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3363,7 +3363,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show NETFLOW statistics</param>
 		/// <returns>successful operation</returns>
-		public async Task<string[]> Protocol_netflow_listAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> Protocol_netflow_listAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/netflow/flow/list";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3377,7 +3377,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3392,7 +3392,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the NETFLOW argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_netflow_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_netflow_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/netflow/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3406,7 +3406,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3681,7 +3681,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the PROXY argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_proxy_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_proxy_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/proxy/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3695,7 +3695,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4006,7 +4006,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the SFLOW argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_sflow_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_sflow_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/sflow/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4020,7 +4020,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4245,7 +4245,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the SNMPTCP argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_snmptcp_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_snmptcp_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/snmptcp/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -4259,7 +4259,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5256,7 +5256,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the SSH argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_ssh_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_ssh_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/ssh/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5270,7 +5270,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5529,7 +5529,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the SYSLOG argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_syslog_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_syslog_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/syslog/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5543,7 +5543,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5855,7 +5855,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the TELNET argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_telnet_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_telnet_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/telnet/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -5869,7 +5869,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6302,7 +6302,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the TFTP argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_tftp_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_tftp_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/tftp/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6316,7 +6316,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6657,7 +6657,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the TOD argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_tod_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_tod_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/tod/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6671,7 +6671,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6858,7 +6858,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="agentNum">Agent to show the WEB argument structure</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_web_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_web_get_argsAsync(int agentNum, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/msg/web/get/args";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -6872,7 +6872,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7188,7 +7188,7 @@ namespace MyNS
 		/// <param name="agentNum">Agent to show the protocol configuration</param>
 		/// <param name="prot">Protocol to show configuration</param>
 		/// <returns>successful operation</returns>
-		public async Task<string> Protocol_get_configAsync(int agentNum, string prot, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Protocol_get_configAsync(int agentNum, string prot, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/agent/"+agentNum+"/protocol/"+ (prot==null? "" : System.Uri.EscapeDataString(prot))+"/get/config";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -7202,7 +7202,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9428,7 +9428,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="infoArray">Multiple strings of info.</param>
 		/// <returns>successful operation</returns>
-		public async Task<string[]> Mget_infoAsync(string[] infoArray, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object[]> Mget_infoAsync(string[] infoArray, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "mimic/mget/{infoArray}"+string.Join("&", infoArray.Select(z => $"infoArray={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -9442,7 +9442,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string[]>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

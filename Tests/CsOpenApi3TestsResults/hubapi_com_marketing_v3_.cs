@@ -662,7 +662,7 @@ namespace MyNS
 		public string Status { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="subCategory")]
-		public string SubCategory { get; set; }
+		public object SubCategory { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

@@ -375,7 +375,7 @@ namespace MyNS
 		/// List of products
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="products")]
-		public string[] Products { get; set; }
+		public object[] Products { get; set; }
 		
 		/// <summary>
 		/// Total number of products.
@@ -691,7 +691,7 @@ namespace MyNS
 		/// <param name="locale">Indicates the target language as a BCP 47 language code. The Intelligent Search must have indexed the account in the target language.</param>
 		/// <param name="hideUnavailableItems">Whether the result should hide unavailable items (`true`), or not (`false`)</param>
 		/// <returns>List of products for the given query.</returns>
-		public async Task<ProductSearch> Product_search_facetsGetByQueryAndSimulationBehaviorAndCountAndPageAndSortAndLocaleAndHideUnavailableItemsAsync(string facets, string query, Product_search_facetsGetByQueryAndSimulationBehaviorAndCountAndPageAndSortAndLocaleAndHideUnavailableItemsSimulationBehavior simulationBehavior, string count, string page, Product_search_facetsGetByQueryAndSimulationBehaviorAndCountAndPageAndSortAndLocaleAndHideUnavailableItemsSort sort, string locale, bool hideUnavailableItems, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ProductSearch> Product_search_facetsGetByQueryAndSimulationBehaviorAndCountAndPageAndSortAndLocaleAndHideUnavailableItemsAsync(string facets, string query, Product_search_facetsGetByQueryAndSimulationBehaviorAndCountAndPageAndSortAndLocaleAndHideUnavailableItemsSimulationBehavior simulationBehavior, double count, double page, Product_search_facetsGetByQueryAndSimulationBehaviorAndCountAndPageAndSortAndLocaleAndHideUnavailableItemsSort sort, string locale, bool hideUnavailableItems, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "product_search/"+ (facets==null? "" : System.Uri.EscapeDataString(facets))+"&query=" + (query==null? "" : System.Uri.EscapeDataString(query))+"&simulationBehavior=" + simulationBehavior+"&count="+count+"&page="+page+"&sort=" + sort+"&locale=" + (locale==null? "" : System.Uri.EscapeDataString(locale))+"&hideUnavailableItems="+hideUnavailableItems;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);

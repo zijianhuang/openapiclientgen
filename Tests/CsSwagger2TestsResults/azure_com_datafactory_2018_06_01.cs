@@ -91,13 +91,13 @@ namespace MyNS
 		/// The error if any from the activity run.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 		
 		/// <summary>
 		/// The input for the activity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="input")]
-		public string Input { get; set; }
+		public object Input { get; set; }
 		
 		/// <summary>
 		/// The name of the compute linked service.
@@ -109,7 +109,7 @@ namespace MyNS
 		/// The output for the activity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="output")]
-		public string Output { get; set; }
+		public object Output { get; set; }
 		
 		/// <summary>
 		/// The name of the pipeline.
@@ -179,13 +179,13 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="secretName")]
-		public string SecretName { get; set; }
+		public object SecretName { get; set; }
 		
 		/// <summary>
 		/// The version of the secret in Azure Key Vault. The default value is the latest version of the secret. Type: string (or Expression with resultType string).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="secretVersion")]
-		public string SecretVersion { get; set; }
+		public object SecretVersion { get; set; }
 		
 		/// <summary>
 		/// Linked service reference type.
@@ -509,7 +509,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the Dataset.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Dataset description.
@@ -541,13 +541,13 @@ namespace MyNS
 		/// Columns that define the physical type schema of the dataset. Type: array (or Expression with resultType array), itemType: DatasetSchemaDataElement.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// Columns that define the structure of the dataset. Type: array (or Expression with resultType array), itemType: DatasetDataElement.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="structure")]
-		public string Structure { get; set; }
+		public object Structure { get; set; }
 		
 		/// <summary>
 		/// Type of dataset.
@@ -575,7 +575,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -619,7 +619,7 @@ namespace MyNS
 		/// Parameters for dataset.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="datasetParameters")]
-		public string DatasetParameters { get; set; }
+		public object DatasetParameters { get; set; }
 		
 		/// <summary>
 		/// An object mapping parameter names to argument values.
@@ -638,7 +638,7 @@ namespace MyNS
 	/// An object mapping parameter names to argument values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterValueSpecification : System.Collections.Generic.Dictionary<string, System.String>
+	public class ParameterValueSpecification : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -685,7 +685,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the linked service.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Integration runtime reference type.
@@ -721,7 +721,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -755,7 +755,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the data flow.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// The description of the data flow.
@@ -893,7 +893,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the data flow.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// The description of the data flow.
@@ -935,7 +935,7 @@ namespace MyNS
 		/// Reference data flow parameters from dataset.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="datasetParameters")]
-		public string DatasetParameters { get; set; }
+		public object DatasetParameters { get; set; }
 		
 		/// <summary>
 		/// Reference data flow name.
@@ -1027,7 +1027,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the Dataset.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Dataset description.
@@ -1059,13 +1059,13 @@ namespace MyNS
 		/// Columns that define the physical type schema of the dataset. Type: array (or Expression with resultType array), itemType: DatasetSchemaDataElement.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="schema")]
-		public string Schema { get; set; }
+		public object Schema { get; set; }
 		
 		/// <summary>
 		/// Columns that define the structure of the dataset. Type: array (or Expression with resultType array), itemType: DatasetDataElement.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="structure")]
-		public string Structure { get; set; }
+		public object Structure { get; set; }
 		
 		/// <summary>
 		/// Type of dataset.
@@ -1093,7 +1093,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -1652,7 +1652,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference integration runtime name.
@@ -1843,7 +1843,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the linked service.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Integration runtime reference type.
@@ -1879,7 +1879,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -1901,7 +1901,7 @@ namespace MyNS
 		/// An object mapping parameter names to argument values.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parameters")]
-		public System.Collections.Generic.Dictionary<string, string> Parameters { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Parameters { get; set; }
 		
 		/// <summary>
 		/// Reference LinkedService name.
@@ -2158,7 +2158,7 @@ namespace MyNS
 	/// Definition of all parameters for an entity.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.String>
+	public class ParameterDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2173,7 +2173,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -2235,7 +2235,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the Pipeline.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// The max number of concurrent runs for the pipeline.
@@ -2267,7 +2267,7 @@ namespace MyNS
 		/// Dimensions emitted by Pipeline.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="runDimensions")]
-		public System.Collections.Generic.Dictionary<string, string> RunDimensions { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> RunDimensions { get; set; }
 		
 		/// <summary>
 		/// Definition of variable for a Pipeline.
@@ -2351,7 +2351,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	public class PipelineResourcePropertiesFolder
@@ -2371,7 +2371,7 @@ namespace MyNS
 		/// Default value of parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Parameter type.
@@ -2389,7 +2389,7 @@ namespace MyNS
 		/// Default value of variable.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Variable type.
@@ -3089,7 +3089,7 @@ namespace MyNS
 		/// List of tags that can be used for describing the trigger.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="annotations")]
-		public string[] Annotations { get; set; }
+		public object[] Annotations { get; set; }
 		
 		/// <summary>
 		/// Trigger description.
@@ -3157,7 +3157,7 @@ namespace MyNS
 		/// Status of the upstream pipelines.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="dependencyStatus")]
-		public System.Collections.Generic.Dictionary<string, string> DependencyStatus { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> DependencyStatus { get; set; }
 		
 		/// <summary>
 		/// Trigger error message.
@@ -3379,7 +3379,7 @@ namespace MyNS
 	/// Definition of variable for a Pipeline.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class VariableDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.String>
+	public class VariableDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3394,7 +3394,7 @@ namespace MyNS
 		/// Default value of variable.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="defaultValue")]
-		public string DefaultValue { get; set; }
+		public object DefaultValue { get; set; }
 		
 		/// <summary>
 		/// Variable type.

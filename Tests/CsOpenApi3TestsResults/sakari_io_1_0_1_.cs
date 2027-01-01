@@ -257,7 +257,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string Attributes { get; set; }
+		public object Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="tags")]
 		public Tag[] Tags { get; set; }
@@ -631,7 +631,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="attributes")]
-		public string[] Attributes { get; set; }
+		public object[] Attributes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="tags")]
 		public string[] Tags { get; set; }

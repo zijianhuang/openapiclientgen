@@ -188,7 +188,7 @@ namespace MyNS
 		/// The number of service mock invocations per hour of the day (keys range from 0 to 23)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="hourlyCount")]
-		public string HourlyCount { get; set; }
+		public object HourlyCount { get; set; }
 		
 		/// <summary>
 		/// Unique identifier of this statistic object
@@ -202,7 +202,7 @@ namespace MyNS
 		/// The number of service mock invocations per minute of the day (keys range from 0 to 1439)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="minuteCount")]
-		public string MinuteCount { get; set; }
+		public object MinuteCount { get; set; }
 		
 		/// <summary>
 		/// The name of the service this statistic is related to
@@ -2621,7 +2621,7 @@ namespace MyNS
 		/// <returns>List of found Services (filtered according search criteria)</returns>
 		public async Task<Service[]> SearchServicesAsync(System.Collections.Generic.Dictionary<string, string> queryMap, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "services/search?queryMap=" + queryMap;
+			var requestUri = "services/search?queryMap="+queryMap;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

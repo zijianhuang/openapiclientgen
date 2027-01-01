@@ -557,7 +557,7 @@ namespace MyNS
 		public string Path { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -1150,7 +1150,7 @@ namespace MyNS
 		public string Path { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 }
 

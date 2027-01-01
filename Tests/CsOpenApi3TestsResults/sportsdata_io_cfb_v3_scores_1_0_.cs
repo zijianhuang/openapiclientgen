@@ -1231,7 +1231,7 @@ namespace MyNS
 		/// CurrentWeek {format}/CurrentWeek
 		/// </summary>
 		/// <param name="format">Desired response format. Valid entries are <code>xml</code> or <code>json</code>.</param>
-		public async Task<string> CurrentWeekAsync(AreGamesInProgressFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<int> CurrentWeekAsync(AreGamesInProgressFormat format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = ""+format+"/CurrentWeek";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -1245,7 +1245,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<int>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

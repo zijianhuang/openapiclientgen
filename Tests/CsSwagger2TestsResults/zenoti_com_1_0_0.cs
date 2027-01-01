@@ -774,7 +774,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public string Name { get; set; }
@@ -3695,7 +3695,7 @@ namespace MyNS
 		/// Tax Split
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string TS { get; set; }
+		public object TS { get; set; }
 		
 		/// <summary>
 		/// TotalTax
@@ -4098,7 +4098,7 @@ namespace MyNS
 		public string First_visit { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="gift_card_code")]
-		public string Gift_card_code { get; set; }
+		public object Gift_card_code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="guest")]
 		public CenterSalesReportResponseCenter_sales_reportGuest Guest { get; set; }
@@ -4188,7 +4188,7 @@ namespace MyNS
 		/// Dictionnary<string,Decimal>
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tax_break_up")]
-		public string Tax_break_up { get; set; }
+		public object Tax_break_up { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="tax_code")]
 		public string Tax_code { get; set; }
@@ -4249,7 +4249,7 @@ namespace MyNS
 		public string Code { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
+		public object Name { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="type")]
 		public System.Nullable<System.Double> Type { get; set; }
@@ -4886,7 +4886,7 @@ namespace MyNS
 		///Data Type: Dictionary<GUID,string>
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_data")]
-		public string Custom_data { get; set; }
+		public object Custom_data { get; set; }
 		
 		/// <summary>
 		/// GUID of the Disposition
@@ -6998,7 +6998,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> CanVoid { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string Credentials { get; set; }
+		public object Credentials { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public System.Nullable<System.Boolean> EnableAVS { get; set; }
@@ -7199,7 +7199,7 @@ namespace MyNS
 		public System.Nullable<System.Int64> Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public string[] InstructorList { get; set; }
@@ -8045,7 +8045,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="error")]
-		public string Error { get; set; }
+		public object Error { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="guests")]
 		public GetGuestsResponseV5Guests[] GetGuestsResponseV5Guests { get; set; }
@@ -8256,7 +8256,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public System.Nullable<System.Int32> IsAssociated { get; set; }
@@ -8304,7 +8304,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public System.Nullable<System.Int32> IsAssociated { get; set; }
@@ -8661,7 +8661,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public System.Nullable<System.Int32> Months { get; set; }
@@ -9238,7 +9238,7 @@ namespace MyNS
 		public string Therapist_id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ticket_id")]
-		public string Ticket_id { get; set; }
+		public object Ticket_id { get; set; }
 	}
 	
 	public class GetOpportunityDetailsResponseOppportunityCenter
@@ -11372,7 +11372,7 @@ namespace MyNS
 		public System.Nullable<System.Int64> Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public System.Nullable<System.Int64> LevelId { get; set; }
@@ -11411,7 +11411,7 @@ namespace MyNS
 		public string Id { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public string Name { get; set; }
@@ -13169,7 +13169,7 @@ namespace MyNS
 		public ApiResponseError Error { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string GatewaySettings { get; set; }
+		public object GatewaySettings { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public string OrderId { get; set; }
@@ -14911,7 +14911,7 @@ namespace MyNS
 		public ApiResponseError Error { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
 		public System.Nullable<System.Boolean> IsSuccess { get; set; }
@@ -15880,7 +15880,7 @@ namespace MyNS
 		///**Dictionary<Guid,string>**
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// Data Type : Unique Identifier(GUID)
@@ -16049,7 +16049,7 @@ namespace MyNS
 		public ApiResponseError Error { get; set; }
 		
 		[System.Runtime.Serialization.DataMember()]
-		public string ImagePaths { get; set; }
+		public object ImagePaths { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -17324,7 +17324,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="centerId">DataType: UniqueIdentifier(GUID)</param>
 		/// <returns>Status 200</returns>
-		public async Task<string> Packages_packageIdGetByCenterIdAsync(string centerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> Packages_packageIdGetByCenterIdAsync(string centerId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "packages/{packageId}?centerId=" + (centerId==null? "" : System.Uri.EscapeDataString(centerId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17338,7 +17338,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17386,7 +17386,7 @@ namespace MyNS
 		/// V1CatalogAppointmentsAvailableTimesPost v1/Catalog/Appointments/AvailableTimes
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointmentsAvailableTimesPostAsync(GetCatalogAvaliableSlotsRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointmentsAvailableTimesPostAsync(GetCatalogAvaliableSlotsRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/AvailableTimes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17402,7 +17402,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17429,7 +17429,7 @@ namespace MyNS
 		/// V1CatalogAppointmentsConfirmReservationPost v1/Catalog/Appointments/ConfirmReservation
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointmentsConfirmReservationPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointmentsConfirmReservationPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/ConfirmReservation";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17445,7 +17445,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17496,7 +17496,7 @@ namespace MyNS
 		/// V1CatalogAppointmentsReserveSlotsPost v1/Catalog/Appointments/ReserveSlots
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointmentsReserveSlotsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointmentsReserveSlotsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/ReserveSlots";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17512,7 +17512,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17526,7 +17526,7 @@ namespace MyNS
 		/// V1CatalogAppointments_AppointmentGroupIdFeedbackGet v1/Catalog/Appointments/{AppointmentGroupId}/Feedback
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointments_AppointmentGroupIdFeedbackGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointments_AppointmentGroupIdFeedbackGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/{AppointmentGroupId}/Feedback";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17540,7 +17540,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17554,7 +17554,7 @@ namespace MyNS
 		/// V1CatalogAppointments_AppointmentGroupIdFeedbackPost v1/Catalog/Appointments/{AppointmentGroupId}/Feedback
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointments_AppointmentGroupIdFeedbackPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointments_AppointmentGroupIdFeedbackPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/{AppointmentGroupId}/Feedback";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17570,7 +17570,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17584,7 +17584,7 @@ namespace MyNS
 		/// V1CatalogAppointments_AppointmentIdAddOnServicePost v1/Catalog/Appointments/{AppointmentId}/AddOnService
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointments_AppointmentIdAddOnServicePostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointments_AppointmentIdAddOnServicePostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/{AppointmentId}/AddOnService";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17600,7 +17600,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17629,7 +17629,7 @@ namespace MyNS
 		/// V1CatalogAppointments_AppointmentIdCancelPost v1/Catalog/Appointments/{AppointmentId}/Cancel
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointments_AppointmentIdCancelPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointments_AppointmentIdCancelPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/{AppointmentId}/Cancel";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17645,7 +17645,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17685,7 +17685,7 @@ namespace MyNS
 		/// V1CatalogAppointments_AppointmentIdHtmlCustomDataGet v1/Catalog/Appointments/{AppointmentId}/HtmlCustomData
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointments_AppointmentIdHtmlCustomDataGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointments_AppointmentIdHtmlCustomDataGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/{AppointmentId}/HtmlCustomData";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17699,7 +17699,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17713,7 +17713,7 @@ namespace MyNS
 		/// V1CatalogAppointments_AppointmentIdHtmlCustomDataPost v1/Catalog/Appointments/{AppointmentId}/HtmlCustomData
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointments_AppointmentIdHtmlCustomDataPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointments_AppointmentIdHtmlCustomDataPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/{AppointmentId}/HtmlCustomData";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17729,7 +17729,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17743,7 +17743,7 @@ namespace MyNS
 		/// V1CatalogAppointments_ReservationIdCancelReservationPost v1/Catalog/Appointments/{ReservationId}/CancelReservation
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogAppointments_ReservationIdCancelReservationPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogAppointments_ReservationIdCancelReservationPostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Appointments/{ReservationId}/CancelReservation";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17752,7 +17752,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17823,7 +17823,7 @@ namespace MyNS
 		/// V1CatalogGuestsCheckUserNameGetByUserName v1/Catalog/Guests/CheckUserName
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsCheckUserNameGetByUserNameAsync(string userName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsCheckUserNameGetByUserNameAsync(string userName, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/CheckUserName?userName=" + (userName==null? "" : System.Uri.EscapeDataString(userName));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17837,7 +17837,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17851,7 +17851,7 @@ namespace MyNS
 		/// V1CatalogGuestsForgottenPasswordPost v1/Catalog/Guests/ForgottenPassword
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsForgottenPasswordPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsForgottenPasswordPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/ForgottenPassword";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17867,7 +17867,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17919,7 +17919,7 @@ namespace MyNS
 		/// V1CatalogGuestsGuestsMemberships_UserMembershipIdGet v1/Catalog/Guests/Guests/Memberships/{UserMembershipId}
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsGuestsMemberships_UserMembershipIdGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsGuestsMemberships_UserMembershipIdGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/Guests/Memberships/{UserMembershipId}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -17933,7 +17933,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -17975,7 +17975,7 @@ namespace MyNS
 		/// V1CatalogGuestsLogoutPost v1/Catalog/Guests/Logout
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsLogoutPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsLogoutPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/Logout";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -17991,7 +17991,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18010,7 +18010,7 @@ namespace MyNS
 		/// V1CatalogGuestsLoyaltyProgramsGet v1/Catalog/Guests/LoyaltyPrograms
 		/// </summary>
 		/// <returns>Details of Loyalty Programs of a guest</returns>
-		public async Task<string> V1CatalogGuestsLoyaltyProgramsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsLoyaltyProgramsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/LoyaltyPrograms";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18024,7 +18024,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18050,7 +18050,7 @@ namespace MyNS
 		/// V1CatalogGuestsLoyaltyProgramsSummaryGet v1/Catalog/Guests/LoyaltyPrograms/Summary
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsLoyaltyProgramsSummaryGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsLoyaltyProgramsSummaryGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/LoyaltyPrograms/Summary";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18064,7 +18064,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18089,7 +18089,7 @@ namespace MyNS
 		/// V1CatalogGuestsLoyaltyPrograms_ProgramIdGet v1/Catalog/Guests/LoyaltyPrograms/{ProgramId}
 		/// </summary>
 		/// <returns>Details of Loyalty Programs of a guest</returns>
-		public async Task<string> V1CatalogGuestsLoyaltyPrograms_ProgramIdGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsLoyaltyPrograms_ProgramIdGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/LoyaltyPrograms/{ProgramId}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18103,7 +18103,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18219,7 +18219,7 @@ namespace MyNS
 		/// V1CatalogGuestsRegisterPost v1/Catalog/Guests/Register
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsRegisterPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsRegisterPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/Register";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18235,7 +18235,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18263,7 +18263,7 @@ namespace MyNS
 		/// V1CatalogGuestsSendOtpPost v1/Catalog/Guests/SendOtp
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsSendOtpPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsSendOtpPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/SendOtp";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18279,7 +18279,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18321,7 +18321,7 @@ namespace MyNS
 		/// V1CatalogGuestsUpdatePost v1/Catalog/Guests/Update
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsUpdatePostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsUpdatePostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/Update";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18337,7 +18337,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18361,7 +18361,7 @@ namespace MyNS
 		/// V1CatalogGuestsVerifyOtpPost v1/Catalog/Guests/VerifyOtp
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CatalogGuestsVerifyOtpPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CatalogGuestsVerifyOtpPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Guests/VerifyOtp";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18377,7 +18377,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18391,7 +18391,7 @@ namespace MyNS
 		/// V1CatalogInvoicesApplyCampaignPost v1/Catalog/Invoices/ApplyCampaign
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<AppointmentGroupModel> V1CatalogInvoicesApplyCampaignPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<AppointmentGroupModel> V1CatalogInvoicesApplyCampaignPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Catalog/Invoices/ApplyCampaign";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18732,7 +18732,7 @@ namespace MyNS
 		/// V1CollectionsPaymentGroupsGetByStartDateAndEndDateAndPage v1/Collections/PaymentGroups
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CollectionsPaymentGroupsGetByStartDateAndEndDateAndPageAsync(System.DateTimeOffset StartDate, System.DateTimeOffset EndDate, int Page, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CollectionsPaymentGroupsGetByStartDateAndEndDateAndPageAsync(System.DateTimeOffset StartDate, System.DateTimeOffset EndDate, int Page, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Collections/PaymentGroups?StartDate=" + StartDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&EndDate=" + EndDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")+"&Page="+Page;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18746,7 +18746,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18780,7 +18780,7 @@ namespace MyNS
 		/// V1CollectionsPaymentStatusPost v1/Collections/PaymentStatus
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1CollectionsPaymentStatusPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1CollectionsPaymentStatusPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Collections/PaymentStatus";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18796,7 +18796,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18839,7 +18839,7 @@ namespace MyNS
 		/// <param name="Notes">Any  notes to be required</param>
 		/// <param name="Invoice">Invoice model object</param>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1InvoicesAddPostByCenterIdAndGuestIdAndIsForcedAndNotesAndInvoiceAsync(string CenterId, string GuestId, bool IsForced, string Notes, string Invoice, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1InvoicesAddPostByCenterIdAndGuestIdAndIsForcedAndNotesAndInvoiceAsync(string CenterId, string GuestId, bool IsForced, string Notes, string Invoice, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Invoices/Add?CenterId=" + (CenterId==null? "" : System.Uri.EscapeDataString(CenterId))+"&GuestId=" + (GuestId==null? "" : System.Uri.EscapeDataString(GuestId))+"&IsForced="+IsForced+"&Notes=" + (Notes==null? "" : System.Uri.EscapeDataString(Notes))+"&Invoice=" + (Invoice==null? "" : System.Uri.EscapeDataString(Invoice));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18855,7 +18855,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18876,7 +18876,7 @@ namespace MyNS
 		/// V1InvoicesCheckoutPost v1/Invoices/Checkout
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1InvoicesCheckoutPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1InvoicesCheckoutPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Invoices/Checkout";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -18892,7 +18892,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -18906,7 +18906,7 @@ namespace MyNS
 		/// V1Invoices_InvoiceIdGet v1/Invoices/{InvoiceId}
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Invoices_InvoiceIdGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Invoices_InvoiceIdGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/Invoices/{InvoiceId}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -18920,7 +18920,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19009,7 +19009,7 @@ namespace MyNS
 		/// V1AppointmentsPost v1/appointments
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<string> V1AppointmentsPostAsync(ConfirmReservationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsPostAsync(ConfirmReservationRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19025,7 +19025,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19077,7 +19077,7 @@ namespace MyNS
 		/// V1AppointmentsAddFeedbackPost v1/appointments/AddFeedback
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsAddFeedbackPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsAddFeedbackPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/AddFeedback";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19093,7 +19093,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19117,7 +19117,7 @@ namespace MyNS
 		/// V1AppointmentsAddNotesPost v1/appointments/AddNotes
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsAddNotesPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsAddNotesPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/AddNotes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19133,7 +19133,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19157,7 +19157,7 @@ namespace MyNS
 		/// V1AppointmentsAdminSessionsGet v1/appointments/Admin/Sessions
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsAdminSessionsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsAdminSessionsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/Admin/Sessions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19171,7 +19171,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19184,7 +19184,7 @@ namespace MyNS
 		/// V1AppointmentsAdminSessionsPost v1/appointments/Admin/Sessions
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task V1AppointmentsAdminSessionsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task V1AppointmentsAdminSessionsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/Admin/Sessions";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19446,7 +19446,7 @@ namespace MyNS
 		/// V1AppointmentsConfirmReservationPost v1/appointments/ConfirmReservation
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<ConfirmReservationResponse> V1AppointmentsConfirmReservationPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ConfirmReservationResponse> V1AppointmentsConfirmReservationPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/ConfirmReservation";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19486,7 +19486,7 @@ namespace MyNS
 		/// V1AppointmentsCustomDataPost v1/appointments/CustomData
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsCustomDataPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsCustomDataPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/CustomData";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19502,7 +19502,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19526,7 +19526,7 @@ namespace MyNS
 		/// V1AppointmentsMonth_Year_MonthGet v1/appointments/Month/{Year}/{Month}
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsMonth_Year_MonthGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsMonth_Year_MonthGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/Month/{Year}/{Month}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -19540,7 +19540,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19573,7 +19573,7 @@ namespace MyNS
 		/// V1AppointmentsAddPost v1/appointments/add
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsAddPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsAddPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/add";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19589,7 +19589,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19641,7 +19641,7 @@ namespace MyNS
 		/// V1AppointmentsAvailabilityPost v1/appointments/availability
 		/// </summary>
 		/// <returns>OK</returns>
-		public async Task<GetAvailableSlotsV2Response> V1AppointmentsAvailabilityPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<GetAvailableSlotsV2Response> V1AppointmentsAvailabilityPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/availability";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19681,7 +19681,7 @@ namespace MyNS
 		/// V1AppointmentsAvailabletimesPost v1/appointments/availabletimes
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsAvailabletimesPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsAvailabletimesPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/availabletimes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19697,7 +19697,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19721,7 +19721,7 @@ namespace MyNS
 		/// V1AppointmentsBulkbookingGuestdetailsPost v1/appointments/bulkbookingGuestdetails
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsBulkbookingGuestdetailsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsBulkbookingGuestdetailsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/bulkbookingGuestdetails";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19737,7 +19737,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19761,7 +19761,7 @@ namespace MyNS
 		/// V1AppointmentsBulkbookingavailabletimesPost v1/appointments/bulkbookingavailabletimes
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsBulkbookingavailabletimesPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsBulkbookingavailabletimesPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/bulkbookingavailabletimes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19777,7 +19777,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19801,7 +19801,7 @@ namespace MyNS
 		/// V1AppointmentsBulkbookingconfirmreservationPost v1/appointments/bulkbookingconfirmreservation
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsBulkbookingconfirmreservationPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsBulkbookingconfirmreservationPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/bulkbookingconfirmreservation";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19817,7 +19817,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19841,7 +19841,7 @@ namespace MyNS
 		/// V1AppointmentsBulkbookingreserveslotsPost v1/appointments/bulkbookingreserveslots
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsBulkbookingreserveslotsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsBulkbookingreserveslotsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/bulkbookingreserveslots";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19857,7 +19857,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19938,7 +19938,7 @@ namespace MyNS
 		/// V1AppointmentsNoshowPost v1/appointments/noshow
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsNoshowPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsNoshowPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/noshow";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -19954,7 +19954,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -19988,7 +19988,7 @@ namespace MyNS
 		/// V1AppointmentsReebookPost v1/appointments/reebook
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsReebookPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsReebookPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/reebook";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20004,7 +20004,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20028,7 +20028,7 @@ namespace MyNS
 		/// V1AppointmentsReserveslotsPost v1/appointments/reserveslots
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsReserveslotsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsReserveslotsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/reserveslots";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20044,7 +20044,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20067,7 +20067,7 @@ namespace MyNS
 		/// V1AppointmentsSetstatusPost v1/appointments/setstatus
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsSetstatusPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsSetstatusPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/setstatus";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20083,7 +20083,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20154,7 +20154,7 @@ namespace MyNS
 		/// V1AppointmentsUpdatePost v1/appointments/update
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsUpdatePostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsUpdatePostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/update";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20170,7 +20170,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20194,7 +20194,7 @@ namespace MyNS
 		/// V1AppointmentsUpdatebulkbookingGuestdetailsPost v1/appointments/updatebulkbookingGuestdetails
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1AppointmentsUpdatebulkbookingGuestdetailsPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1AppointmentsUpdatebulkbookingGuestdetailsPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/updatebulkbookingGuestdetails";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20210,7 +20210,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20235,7 +20235,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="AppointmentId">GUID</param>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentFieldIdCustomDataFilePostByAppointmentIdAsync(string AppointmentId, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentFieldIdCustomDataFilePostByAppointmentIdAsync(string AppointmentId, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentFieldId}/CustomDataFile?AppointmentId=" + (AppointmentId==null? "" : System.Uri.EscapeDataString(AppointmentId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20251,7 +20251,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20276,7 +20276,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="AppointmentId">GUID</param>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentFieldValueCustomDataImageGetByAppointmentIdAsync(string AppointmentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentFieldValueCustomDataImageGetByAppointmentIdAsync(string AppointmentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentFieldValue}/CustomDataImage?AppointmentId=" + (AppointmentId==null? "" : System.Uri.EscapeDataString(AppointmentId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20290,7 +20290,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20303,7 +20303,7 @@ namespace MyNS
 		/// V1Appointments_AppointmentFieldValueCustomDataImagePost v1/appointments/{AppointmentFieldValue}/CustomDataImage
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentFieldValueCustomDataImagePostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentFieldValueCustomDataImagePostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentFieldValue}/CustomDataImage";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20312,7 +20312,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20325,7 +20325,7 @@ namespace MyNS
 		/// V1Appointments_AppointmentFieldValueUploadCustomDataImagePost v1/appointments/{AppointmentFieldValue}/UploadCustomDataImage
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentFieldValueUploadCustomDataImagePostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentFieldValueUploadCustomDataImagePostAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentFieldValue}/UploadCustomDataImage";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20334,7 +20334,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20356,7 +20356,7 @@ namespace MyNS
 		/// V1Appointments_AppointmentGroupIdSetprogressPost v1/appointments/{AppointmentGroupId}/setprogress
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentGroupIdSetprogressPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentGroupIdSetprogressPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentGroupId}/setprogress";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20372,7 +20372,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20396,7 +20396,7 @@ namespace MyNS
 		/// V1Appointments_AppointmentIdCustomDataGet v1/appointments/{AppointmentId}/CustomData
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentIdCustomDataGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentIdCustomDataGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentId}/CustomData";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20410,7 +20410,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20434,7 +20434,7 @@ namespace MyNS
 		/// V1Appointments_AppointmentIdCustomDataHistoryGet v1/appointments/{AppointmentId}/CustomData/History
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentIdCustomDataHistoryGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentIdCustomDataHistoryGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentId}/CustomData/History";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20448,7 +20448,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20472,7 +20472,7 @@ namespace MyNS
 		/// V1Appointments_AppointmentIdCustomData_AppointmentFieldIdAnnotationsGet v1/appointments/{AppointmentId}/CustomData/{AppointmentFieldId}/Annotations
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentIdCustomData_AppointmentFieldIdAnnotationsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentIdCustomData_AppointmentFieldIdAnnotationsGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentId}/CustomData/{AppointmentFieldId}/Annotations";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20486,7 +20486,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20511,7 +20511,7 @@ namespace MyNS
 		/// </summary>
 		/// <param name="AppointmentId">GUID</param>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_AppointmentIdSendMailPostByAppointmentIdAsync(string AppointmentId, string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_AppointmentIdSendMailPostByAppointmentIdAsync(string AppointmentId, object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{AppointmentId}/SendMail?AppointmentId=" + (AppointmentId==null? "" : System.Uri.EscapeDataString(AppointmentId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -20527,7 +20527,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -20568,7 +20568,7 @@ namespace MyNS
 		/// V1Appointments_appointmentgroupidInvoiceGet v1/appointments/{appointmentgroupid}/invoice
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1Appointments_appointmentgroupidInvoiceGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1Appointments_appointmentgroupidInvoiceGetAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/appointments/{appointmentgroupid}/invoice";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -20582,7 +20582,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21263,7 +21263,7 @@ namespace MyNS
 		/// V1OtpPost v1/otp
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1OtpPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1OtpPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/otp";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21279,7 +21279,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21303,7 +21303,7 @@ namespace MyNS
 		/// V1OtpPut v1/otp
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V1OtpPutAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V1OtpPutAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v1/otp";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -21319,7 +21319,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21455,7 +21455,7 @@ namespace MyNS
 		/// V2_0AppointmentsAvailabletimesPost v2.0/appointments/availabletimes
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V2_0AppointmentsAvailabletimesPostAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V2_0AppointmentsAvailabletimesPostAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2.0/appointments/availabletimes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21471,7 +21471,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21542,7 +21542,7 @@ namespace MyNS
 		/// <param name="guest_id">DataType: UniqueIdentifier(GUID)</param>
 		/// <param name="therapist_id">DataType: UniqueIdentifier(GUID)</param>
 		/// <returns>Status 200</returns>
-		public async Task<string> V2AppointmentsGetByCenter_idAndStart_dateAndEnd_dateAndStatusAndGuest_idAndTherapist_idAsync(string center_id, string start_date, string end_date, double status, string guest_id, string therapist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V2AppointmentsGetByCenter_idAndStart_dateAndEnd_dateAndStatusAndGuest_idAndTherapist_idAsync(string center_id, string start_date, string end_date, double status, string guest_id, string therapist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/appointments?center_id=" + (center_id==null? "" : System.Uri.EscapeDataString(center_id))+"&start_date=" + (start_date==null? "" : System.Uri.EscapeDataString(start_date))+"&end_date=" + (end_date==null? "" : System.Uri.EscapeDataString(end_date))+"&status="+status+"&guest_id=" + (guest_id==null? "" : System.Uri.EscapeDataString(guest_id))+"&therapist_id=" + (therapist_id==null? "" : System.Uri.EscapeDataString(therapist_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -21556,7 +21556,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21728,7 +21728,7 @@ namespace MyNS
 		/// V2OpportunitiesPost v2/opportunities
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V2OpportunitiesPostAsync(CreateOpportunityRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V2OpportunitiesPostAsync(CreateOpportunityRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/opportunities";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21744,7 +21744,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21800,7 +21800,7 @@ namespace MyNS
 		/// V2Opportunities_OpportunityIdDelete v2/opportunities/{OpportunityId}
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V2Opportunities_OpportunityIdDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V2Opportunities_OpportunityIdDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/opportunities/{OpportunityId}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
@@ -21814,7 +21814,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21885,7 +21885,7 @@ namespace MyNS
 		/// V2Opportunities_OpportunityIdPut v2/opportunities/{OpportunityId}
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V2Opportunities_OpportunityIdPutAsync(UpdateOpportunityRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V2Opportunities_OpportunityIdPutAsync(UpdateOpportunityRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/opportunities/{OpportunityId}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -21901,7 +21901,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -21948,7 +21948,7 @@ namespace MyNS
 		/// V2Opportunities_OpportunityIdNotesPost v2/opportunities/{OpportunityId}/notes
 		/// </summary>
 		/// <returns>Status 200</returns>
-		public async Task<string> V2Opportunities_OpportunityIdNotesPostAsync(AddOpportunityNotesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> V2Opportunities_OpportunityIdNotesPostAsync(AddOpportunityNotesRequest requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/opportunities/{OpportunityId}/notes";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -21964,7 +21964,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

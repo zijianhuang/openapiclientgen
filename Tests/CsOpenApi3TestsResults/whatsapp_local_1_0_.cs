@@ -1709,7 +1709,7 @@ namespace MyNS
 		public string To { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="ttl")]
-		public string Ttl { get; set; }
+		public object Ttl { get; set; }
 		
 		/// <summary>
 		/// type of the message
@@ -3059,7 +3059,7 @@ namespace MyNS
 		/// Get-Metrics (since v2.21.3)
 		/// GetMetrics metrics
 		/// </summary>
-		public async Task<string> GetMetricsAsync(string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetMetricsAsync(string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "metrics?format=" + (format==null? "" : System.Uri.EscapeDataString(format));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3073,7 +3073,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3499,7 +3499,7 @@ namespace MyNS
 		/// Get-App-Stats
 		/// GetAppStats stats/app
 		/// </summary>
-		public async Task<string> GetAppStatsAsync(string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetAppStatsAsync(string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stats/app?format=" + (format==null? "" : System.Uri.EscapeDataString(format));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3513,7 +3513,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3525,7 +3525,7 @@ namespace MyNS
 		/// Get-DB-Stats
 		/// GetDbStats stats/db
 		/// </summary>
-		public async Task<string> GetDbStatsAsync(string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetDbStatsAsync(string format, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "stats/db?format=" + (format==null? "" : System.Uri.EscapeDataString(format));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3539,7 +3539,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3551,7 +3551,7 @@ namespace MyNS
 		/// Get-Support-Info
 		/// GetSupportInfo support
 		/// </summary>
-		public async Task<string> GetSupportInfoAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<object> GetSupportInfoAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "support";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -3565,7 +3565,7 @@ namespace MyNS
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

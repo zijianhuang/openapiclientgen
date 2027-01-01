@@ -2209,7 +2209,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> Broadcast { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="canvas_entry_properties")]
-		public string Canvas_entry_properties { get; set; }
+		public object Canvas_entry_properties { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="canvas_id")]
 		public string Canvas_id { get; set; }
@@ -2252,7 +2252,7 @@ namespace MyNS
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="canvas_entry_properties")]
-		public string Canvas_entry_properties { get; set; }
+		public object Canvas_entry_properties { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="external_user_id")]
 		public string External_user_id { get; set; }

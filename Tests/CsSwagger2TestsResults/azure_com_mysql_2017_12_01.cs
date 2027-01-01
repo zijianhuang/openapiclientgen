@@ -433,7 +433,7 @@ namespace MyNS
 		/// Additional descriptions for the operation.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public System.Collections.Generic.Dictionary<string, string> Properties { get; set; }
+		public System.Collections.Generic.Dictionary<string, object> Properties { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]

@@ -277,7 +277,7 @@ namespace MyNS
 	/// A structure that map names of parameters used in the Amazon S3 path of a dataset to their definitions. A definition includes parameter type and conditions.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PathParametersMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class PathParametersMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

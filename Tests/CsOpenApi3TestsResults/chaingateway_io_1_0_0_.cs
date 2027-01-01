@@ -334,7 +334,7 @@ namespace MyNS
 		/// Createwalletaddress v2/bitcoin/wallets/{wallet_name}/addresses
 		/// </summary>
 		/// <returns>200</returns>
-		public async Task<CreatewalletaddressReturn> CreatewalletaddressAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<CreatewalletaddressReturn> CreatewalletaddressAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/bitcoin/wallets/{wallet_name}/addresses";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -479,7 +479,7 @@ namespace MyNS
 		/// Resendfailedipn4 v2/bitcoin/webhooks/notifications/failed/{notification_id}
 		/// </summary>
 		/// <returns>resendFailedIPN</returns>
-		public async Task<Resendfailedipn4Return> Resendfailedipn4Async(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Resendfailedipn4Return> Resendfailedipn4Async(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/bitcoin/webhooks/notifications/failed/{notification_id}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1216,7 +1216,7 @@ namespace MyNS
 		/// Resendfailedipn2 v2/bsc/webhooks/notifications/failed/{notification_id}
 		/// </summary>
 		/// <returns>resendFailedIPN</returns>
-		public async Task<Resendfailedipn2Return> Resendfailedipn2Async(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Resendfailedipn2Return> Resendfailedipn2Async(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/bsc/webhooks/notifications/failed/{notification_id}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -1935,7 +1935,7 @@ namespace MyNS
 		/// Resendfailedipn v2/ethereum/webhooks/notifications/failed/{notification}
 		/// </summary>
 		/// <returns>resendFailedIPN</returns>
-		public async Task<ResendfailedipnReturn> ResendfailedipnAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<ResendfailedipnReturn> ResendfailedipnAsync(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/ethereum/webhooks/notifications/failed/{notification}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2820,7 +2820,7 @@ namespace MyNS
 		/// Resendfailedipn1 v2/polygon/webhooks/notifications/failed/{notification_id}
 		/// </summary>
 		/// <returns>resendFailedIPN</returns>
-		public async Task<Resendfailedipn1Return> Resendfailedipn1Async(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Resendfailedipn1Return> Resendfailedipn1Async(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/polygon/webhooks/notifications/failed/{notification_id}";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -3444,7 +3444,7 @@ namespace MyNS
 		/// Resendfailedipn3 v2/tron/webhooks/notifications/failed/62640817eb594da78c7bee00
 		/// </summary>
 		/// <returns>resendFailedIPN</returns>
-		public async Task<Resendfailedipn3Return> Resendfailedipn3Async(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Resendfailedipn3Return> Resendfailedipn3Async(object requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "v2/tron/webhooks/notifications/failed/62640817eb594da78c7bee00";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);

@@ -918,7 +918,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DkimAttributes : System.Collections.Generic.Dictionary<string, System.String>
+	public class DkimAttributes : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -938,7 +938,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MailFromDomainAttributes : System.Collections.Generic.Dictionary<string, System.String>
+	public class MailFromDomainAttributes : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -958,7 +958,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class NotificationAttributes : System.Collections.Generic.Dictionary<string, System.String>
+	public class NotificationAttributes : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -998,7 +998,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VerificationAttributes : System.Collections.Generic.Dictionary<string, System.String>
+	public class VerificationAttributes : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3495,7 +3495,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateConfigurationSetAsync(GET_CreateConfigurationSetConfigurationSet ConfigurationSet, GET_CreateConfigurationSetAction Action, GET_CreateConfigurationSetVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateConfigurationSet?ConfigurationSet=" + ConfigurationSet+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateConfigurationSet?ConfigurationSet="+ConfigurationSet+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3522,7 +3522,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateConfigurationSetEventDestinationAsync(string ConfigurationSetName, GET_CreateConfigurationSetEventDestinationEventDestination EventDestination, GET_CreateConfigurationSetEventDestinationAction Action, GET_CreateConfigurationSetEventDestinationVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateConfigurationSetEventDestination?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&EventDestination=" + EventDestination+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateConfigurationSetEventDestination?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&EventDestination="+EventDestination+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3548,7 +3548,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateConfigurationSetTrackingOptionsAsync(string ConfigurationSetName, GET_CreateConfigurationSetTrackingOptionsTrackingOptions TrackingOptions, GET_CreateConfigurationSetTrackingOptionsAction Action, GET_CreateConfigurationSetTrackingOptionsVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateConfigurationSetTrackingOptions?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&TrackingOptions=" + TrackingOptions+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateConfigurationSetTrackingOptions?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&TrackingOptions="+TrackingOptions+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3605,7 +3605,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateReceiptFilterAsync(GET_CreateReceiptFilterFilter Filter, GET_CreateReceiptFilterAction Action, GET_CreateReceiptFilterVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateReceiptFilter?Filter=" + Filter+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateReceiptFilter?Filter="+Filter+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3633,7 +3633,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateReceiptRuleAsync(string RuleSetName, string After, GET_CreateReceiptRuleRule Rule, GET_CreateReceiptRuleAction Action, GET_CreateReceiptRuleVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateReceiptRule?RuleSetName=" + (RuleSetName==null? "" : System.Uri.EscapeDataString(RuleSetName))+"&After=" + (After==null? "" : System.Uri.EscapeDataString(After))+"&Rule=" + Rule+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateReceiptRule?RuleSetName=" + (RuleSetName==null? "" : System.Uri.EscapeDataString(RuleSetName))+"&After=" + (After==null? "" : System.Uri.EscapeDataString(After))+"&Rule="+Rule+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3685,7 +3685,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_CreateTemplateAsync(GET_CreateTemplateTemplate Template, GET_CreateTemplateAction Action, GET_CreateTemplateVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=CreateTemplate?Template=" + Template+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=CreateTemplate?Template="+Template+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -4661,7 +4661,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_PutConfigurationSetDeliveryOptionsAsync(string ConfigurationSetName, GET_PutConfigurationSetDeliveryOptionsDeliveryOptions DeliveryOptions, GET_PutConfigurationSetDeliveryOptionsAction Action, GET_PutConfigurationSetDeliveryOptionsVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=PutConfigurationSetDeliveryOptions?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&DeliveryOptions=" + DeliveryOptions+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=PutConfigurationSetDeliveryOptions?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&DeliveryOptions="+DeliveryOptions+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -4752,7 +4752,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SendBounceAsync(string OriginalMessageId, string BounceSender, string Explanation, GET_SendBounceMessageDsn MessageDsn, BouncedRecipientInfo[] BouncedRecipientInfoList, string BounceSenderArn, GET_SendBounceAction Action, GET_SendBounceVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=SendBounce?OriginalMessageId=" + (OriginalMessageId==null? "" : System.Uri.EscapeDataString(OriginalMessageId))+"&BounceSender=" + (BounceSender==null? "" : System.Uri.EscapeDataString(BounceSender))+"&Explanation=" + (Explanation==null? "" : System.Uri.EscapeDataString(Explanation))+"&MessageDsn=" + MessageDsn+"&"+string.Join("&", BouncedRecipientInfoList.Select(z => $"BouncedRecipientInfoList={z}"))+"&BounceSenderArn=" + (BounceSenderArn==null? "" : System.Uri.EscapeDataString(BounceSenderArn))+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=SendBounce?OriginalMessageId=" + (OriginalMessageId==null? "" : System.Uri.EscapeDataString(OriginalMessageId))+"&BounceSender=" + (BounceSender==null? "" : System.Uri.EscapeDataString(BounceSender))+"&Explanation=" + (Explanation==null? "" : System.Uri.EscapeDataString(Explanation))+"&MessageDsn="+MessageDsn+"&"+string.Join("&", BouncedRecipientInfoList.Select(z => $"BouncedRecipientInfoList={z}"))+"&BounceSenderArn=" + (BounceSenderArn==null? "" : System.Uri.EscapeDataString(BounceSenderArn))+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -4852,7 +4852,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SendEmailAsync(string Source, GET_SendEmailDestination Destination, GET_SendEmailMessage Message, string[] ReplyToAddresses, string ReturnPath, string SourceArn, string ReturnPathArn, MessageTag[] Tags, string ConfigurationSetName, GET_SendEmailAction Action, GET_SendEmailVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=SendEmail?Source=" + (Source==null? "" : System.Uri.EscapeDataString(Source))+"&Destination=" + Destination+"&Message=" + Message+"&"+string.Join("&", ReplyToAddresses.Select(z => $"ReplyToAddresses={System.Uri.EscapeDataString(z.ToString())}"))+"&ReturnPath=" + (ReturnPath==null? "" : System.Uri.EscapeDataString(ReturnPath))+"&SourceArn=" + (SourceArn==null? "" : System.Uri.EscapeDataString(SourceArn))+"&ReturnPathArn=" + (ReturnPathArn==null? "" : System.Uri.EscapeDataString(ReturnPathArn))+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=SendEmail?Source=" + (Source==null? "" : System.Uri.EscapeDataString(Source))+"&Destination="+Destination+"&Message="+Message+"&"+string.Join("&", ReplyToAddresses.Select(z => $"ReplyToAddresses={System.Uri.EscapeDataString(z.ToString())}"))+"&ReturnPath=" + (ReturnPath==null? "" : System.Uri.EscapeDataString(ReturnPath))+"&SourceArn=" + (SourceArn==null? "" : System.Uri.EscapeDataString(SourceArn))+"&ReturnPathArn=" + (ReturnPathArn==null? "" : System.Uri.EscapeDataString(ReturnPathArn))+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -4885,7 +4885,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SendRawEmailAsync(string Source, string[] Destinations, GET_SendRawEmailRawMessage RawMessage, string FromArn, string SourceArn, string ReturnPathArn, MessageTag[] Tags, string ConfigurationSetName, GET_SendRawEmailAction Action, GET_SendRawEmailVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=SendRawEmail?Source=" + (Source==null? "" : System.Uri.EscapeDataString(Source))+"&"+string.Join("&", Destinations.Select(z => $"Destinations={System.Uri.EscapeDataString(z.ToString())}"))+"&RawMessage=" + RawMessage+"&FromArn=" + (FromArn==null? "" : System.Uri.EscapeDataString(FromArn))+"&SourceArn=" + (SourceArn==null? "" : System.Uri.EscapeDataString(SourceArn))+"&ReturnPathArn=" + (ReturnPathArn==null? "" : System.Uri.EscapeDataString(ReturnPathArn))+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=SendRawEmail?Source=" + (Source==null? "" : System.Uri.EscapeDataString(Source))+"&"+string.Join("&", Destinations.Select(z => $"Destinations={System.Uri.EscapeDataString(z.ToString())}"))+"&RawMessage="+RawMessage+"&FromArn=" + (FromArn==null? "" : System.Uri.EscapeDataString(FromArn))+"&SourceArn=" + (SourceArn==null? "" : System.Uri.EscapeDataString(SourceArn))+"&ReturnPathArn=" + (ReturnPathArn==null? "" : System.Uri.EscapeDataString(ReturnPathArn))+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -4923,7 +4923,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_SendTemplatedEmailAsync(string Source, GET_SendTemplatedEmailDestination Destination, string[] ReplyToAddresses, string ReturnPath, string SourceArn, string ReturnPathArn, MessageTag[] Tags, string ConfigurationSetName, string Template, string TemplateArn, string TemplateData, GET_SendTemplatedEmailAction Action, GET_SendTemplatedEmailVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=SendTemplatedEmail?Source=" + (Source==null? "" : System.Uri.EscapeDataString(Source))+"&Destination=" + Destination+"&"+string.Join("&", ReplyToAddresses.Select(z => $"ReplyToAddresses={System.Uri.EscapeDataString(z.ToString())}"))+"&ReturnPath=" + (ReturnPath==null? "" : System.Uri.EscapeDataString(ReturnPath))+"&SourceArn=" + (SourceArn==null? "" : System.Uri.EscapeDataString(SourceArn))+"&ReturnPathArn=" + (ReturnPathArn==null? "" : System.Uri.EscapeDataString(ReturnPathArn))+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&Template=" + (Template==null? "" : System.Uri.EscapeDataString(Template))+"&TemplateArn=" + (TemplateArn==null? "" : System.Uri.EscapeDataString(TemplateArn))+"&TemplateData=" + (TemplateData==null? "" : System.Uri.EscapeDataString(TemplateData))+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=SendTemplatedEmail?Source=" + (Source==null? "" : System.Uri.EscapeDataString(Source))+"&Destination="+Destination+"&"+string.Join("&", ReplyToAddresses.Select(z => $"ReplyToAddresses={System.Uri.EscapeDataString(z.ToString())}"))+"&ReturnPath=" + (ReturnPath==null? "" : System.Uri.EscapeDataString(ReturnPath))+"&SourceArn=" + (SourceArn==null? "" : System.Uri.EscapeDataString(SourceArn))+"&ReturnPathArn=" + (ReturnPathArn==null? "" : System.Uri.EscapeDataString(ReturnPathArn))+"&"+string.Join("&", Tags.Select(z => $"Tags={z}"))+"&ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&Template=" + (Template==null? "" : System.Uri.EscapeDataString(Template))+"&TemplateArn=" + (TemplateArn==null? "" : System.Uri.EscapeDataString(TemplateArn))+"&TemplateData=" + (TemplateData==null? "" : System.Uri.EscapeDataString(TemplateData))+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5197,7 +5197,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_UpdateConfigurationSetEventDestinationAsync(string ConfigurationSetName, GET_UpdateConfigurationSetEventDestinationEventDestination EventDestination, GET_UpdateConfigurationSetEventDestinationAction Action, GET_UpdateConfigurationSetEventDestinationVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=UpdateConfigurationSetEventDestination?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&EventDestination=" + EventDestination+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=UpdateConfigurationSetEventDestination?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&EventDestination="+EventDestination+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5277,7 +5277,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_UpdateConfigurationSetTrackingOptionsAsync(string ConfigurationSetName, GET_UpdateConfigurationSetTrackingOptionsTrackingOptions TrackingOptions, GET_UpdateConfigurationSetTrackingOptionsAction Action, GET_UpdateConfigurationSetTrackingOptionsVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=UpdateConfigurationSetTrackingOptions?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&TrackingOptions=" + TrackingOptions+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=UpdateConfigurationSetTrackingOptions?ConfigurationSetName=" + (ConfigurationSetName==null? "" : System.Uri.EscapeDataString(ConfigurationSetName))+"&TrackingOptions="+TrackingOptions+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5335,7 +5335,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_UpdateReceiptRuleAsync(string RuleSetName, GET_UpdateReceiptRuleRule Rule, GET_UpdateReceiptRuleAction Action, GET_UpdateReceiptRuleVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=UpdateReceiptRule?RuleSetName=" + (RuleSetName==null? "" : System.Uri.EscapeDataString(RuleSetName))+"&Rule=" + Rule+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=UpdateReceiptRule?RuleSetName=" + (RuleSetName==null? "" : System.Uri.EscapeDataString(RuleSetName))+"&Rule="+Rule+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5360,7 +5360,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_UpdateTemplateAsync(GET_UpdateTemplateTemplate Template, GET_UpdateTemplateAction Action, GET_UpdateTemplateVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=UpdateTemplate?Template=" + Template+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=UpdateTemplate?Template="+Template+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

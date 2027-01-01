@@ -337,7 +337,7 @@ namespace MyNS
 		/// Specifies the tags that are assigned to the job.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 		
 		/// <summary>
 		/// Specifies the type of the job resource.
@@ -513,7 +513,7 @@ namespace MyNS
 		/// Specifies the tags that will be assigned to the job.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 	}
 	
 	/// <summary>
@@ -701,7 +701,7 @@ namespace MyNS
 		/// Specifies the tags that will be assigned to the job
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 	}
 	
 	public partial class Misc

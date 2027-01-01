@@ -2124,7 +2124,7 @@ namespace MyNS
 		/// Object containing typed error data specific to the API
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="content")]
-		public string Content { get; set; }
+		public object Content { get; set; }
 		
 		/// <summary>
 		/// The description of the error data content

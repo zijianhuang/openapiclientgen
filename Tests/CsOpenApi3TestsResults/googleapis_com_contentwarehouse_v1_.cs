@@ -88588,7 +88588,7 @@ namespace MyNS
 		/// Other metadata relating with the contact. This field is added so that the value can be copied to the corresponding field |additional_contact_metadata| in person.proto, that later will be logged to Assistant Interaction Event footprint from client side.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="additionalContactMetadata")]
-		public string[] AdditionalContactMetadata { get; set; }
+		public object[] AdditionalContactMetadata { get; set; }
 		
 		/// <summary>
 		/// Populated only if matched_name_type is GIVEN_NAME_ALIAS or FULL_NAME_ALIAS.
@@ -123963,7 +123963,7 @@ namespace MyNS
 		/// A list of messages that carry the error details. There is a common set of message types for APIs to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.

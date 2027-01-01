@@ -38,7 +38,7 @@ namespace MyNS
 		/// A valid JSON object with information detailing the context of the audit event.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="context")]
-		public string Context { get; set; }
+		public object Context { get; set; }
 		
 		/// <summary>
 		/// When the audit event was created.

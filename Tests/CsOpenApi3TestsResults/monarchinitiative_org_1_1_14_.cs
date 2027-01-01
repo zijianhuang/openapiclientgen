@@ -220,7 +220,7 @@ namespace MyNS
 		/// metadata about the Edge
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="meta")]
-		public string Meta { get; set; }
+		public object Meta { get; set; }
 		
 		/// <summary>
 		/// Object (target) Node ID
@@ -407,7 +407,7 @@ namespace MyNS
 		/// association counts
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="association_counts")]
-		public string Association_counts { get; set; }
+		public object Association_counts { get; set; }
 		
 		/// <summary>
 		/// Taxon to which the object belongs
@@ -805,19 +805,19 @@ namespace MyNS
 		/// solr docs
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="docs")]
-		public string[] Docs { get; set; }
+		public object[] Docs { get; set; }
 		
 		/// <summary>
 		/// Mapping between field names and association counts
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="facet_counts")]
-		public string Facet_counts { get; set; }
+		public object Facet_counts { get; set; }
 		
 		/// <summary>
 		/// Mapping between id and solr highlight
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="highlighting")]
-		public string Highlighting { get; set; }
+		public object Highlighting { get; set; }
 		
 		/// <summary>
 		/// total number of associations matching query

@@ -43,7 +43,7 @@ namespace MyNS
 		/// The additional info.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="info")]
-		public string Info { get; set; }
+		public object Info { get; set; }
 		
 		/// <summary>
 		/// The additional info type.

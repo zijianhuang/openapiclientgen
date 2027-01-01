@@ -93,7 +93,7 @@ namespace MyNS
 		/// The value of the parameter.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	/// <summary>
@@ -195,7 +195,7 @@ namespace MyNS
 		/// The policy assignment metadata. Metadata is an open ended object and is typically a collection of key value pairs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metadata")]
-		public string Metadata { get; set; }
+		public object Metadata { get; set; }
 		
 		/// <summary>
 		/// The policy's excluded scopes.

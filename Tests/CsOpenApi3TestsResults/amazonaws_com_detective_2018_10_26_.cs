@@ -72,7 +72,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DatasourcePackageIngestHistory : System.Collections.Generic.Dictionary<string, System.String>
+	public class DatasourcePackageIngestHistory : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -238,7 +238,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class VolumeUsageByDatasourcePackage : System.Collections.Generic.Dictionary<string, System.String>
+	public class VolumeUsageByDatasourcePackage : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -316,7 +316,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DatasourcePackageIngestDetails : System.Collections.Generic.Dictionary<string, System.String>
+	public class DatasourcePackageIngestDetails : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -523,7 +523,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LastIngestStateChangeDates : System.Collections.Generic.Dictionary<string, System.String>
+	public class LastIngestStateChangeDates : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

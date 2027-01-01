@@ -872,7 +872,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LogPublishingOptions : System.Collections.Generic.Dictionary<string, System.String>
+	public class LogPublishingOptions : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2196,7 +2196,7 @@ namespace MyNS
 	///  Map of Role of the Instance and Limits that are applicable. Role performed by given Instance in Elasticsearch can be one of the following: <ul> <li>data: If the given InstanceType is used as data node</li> <li>master: If the given InstanceType is used as master node</li> <li>ultra_warm: If the given InstanceType is used as warm node</li> </ul> 
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class LimitsByRole : System.Collections.Generic.Dictionary<string, System.String>
+	public class LimitsByRole : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

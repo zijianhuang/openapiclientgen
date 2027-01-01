@@ -309,7 +309,7 @@ namespace MyNS
 		/// The cluster configurations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="configurations")]
-		public string Configurations { get; set; }
+		public object Configurations { get; set; }
 		
 		/// <summary>
 		/// The type of cluster.

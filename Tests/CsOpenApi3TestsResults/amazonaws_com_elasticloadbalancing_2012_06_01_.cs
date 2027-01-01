@@ -1665,7 +1665,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_ConfigureHealthCheckAsync(string LoadBalancerName, GET_ConfigureHealthCheckHealthCheck HealthCheck, GET_ConfigureHealthCheckAction Action, GET_ConfigureHealthCheckVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=ConfigureHealthCheck?LoadBalancerName=" + (LoadBalancerName==null? "" : System.Uri.EscapeDataString(LoadBalancerName))+"&HealthCheck=" + HealthCheck+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=ConfigureHealthCheck?LoadBalancerName=" + (LoadBalancerName==null? "" : System.Uri.EscapeDataString(LoadBalancerName))+"&HealthCheck="+HealthCheck+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -2222,7 +2222,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_ModifyLoadBalancerAttributesAsync(string LoadBalancerName, GET_ModifyLoadBalancerAttributesLoadBalancerAttributes LoadBalancerAttributes, GET_ModifyLoadBalancerAttributesAction Action, GET_ModifyLoadBalancerAttributesVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=ModifyLoadBalancerAttributes?LoadBalancerName=" + (LoadBalancerName==null? "" : System.Uri.EscapeDataString(LoadBalancerName))+"&LoadBalancerAttributes=" + LoadBalancerAttributes+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=ModifyLoadBalancerAttributes?LoadBalancerName=" + (LoadBalancerName==null? "" : System.Uri.EscapeDataString(LoadBalancerName))+"&LoadBalancerAttributes="+LoadBalancerAttributes+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

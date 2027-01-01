@@ -1388,7 +1388,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="applyScope")]
-		public string[] ApplyScope { get; set; }
+		public String[] ApplyScope { get; set; }
 		
 		/// <summary>
 		/// A combined UTC date and time string that describes the created time of the snapshot. E.g. 2018-12-25T11:41:02.2331413Z.
@@ -1461,7 +1461,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="applyScope")]
-		public string[] ApplyScope { get; set; }
+		public String[] ApplyScope { get; set; }
 		
 		/// <summary>
 		/// User specified source object id to take snapshot from.
@@ -1578,7 +1578,7 @@ namespace MyNS
 		/// Array of the target Face subscription ids for the snapshot, specified by the user who created the snapshot when calling Snapshot - Take. For each snapshot, only subscriptions included in the applyScope of Snapshot - Take can apply it.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="applyScope")]
-		public string[] ApplyScope { get; set; }
+		public String[] ApplyScope { get; set; }
 		
 		/// <summary>
 		/// User specified data about the snapshot for any purpose. Length should not exceed 16KB.

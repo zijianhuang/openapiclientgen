@@ -688,7 +688,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_DeleteAttributesAsync(string DomainName, string ItemName, string[] Attributes, GET_DeleteAttributesExpected Expected, GET_DeleteAttributesAction Action, GET_DeleteAttributesVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=DeleteAttributes?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&ItemName=" + (ItemName==null? "" : System.Uri.EscapeDataString(ItemName))+"&"+string.Join("&", Attributes.Select(z => $"Attributes={System.Uri.EscapeDataString(z.ToString())}"))+"&Expected=" + Expected+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=DeleteAttributes?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&ItemName=" + (ItemName==null? "" : System.Uri.EscapeDataString(ItemName))+"&"+string.Join("&", Attributes.Select(z => $"Attributes={System.Uri.EscapeDataString(z.ToString())}"))+"&Expected="+Expected+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
@@ -825,7 +825,7 @@ namespace MyNS
 		/// <returns>Success</returns>
 		public async Task GET_PutAttributesAsync(string DomainName, string ItemName, string[] Attributes, GET_PutAttributesExpected Expected, GET_PutAttributesAction Action, GET_PutAttributesVersion Version, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "#Action=PutAttributes?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&ItemName=" + (ItemName==null? "" : System.Uri.EscapeDataString(ItemName))+"&"+string.Join("&", Attributes.Select(z => $"Attributes={System.Uri.EscapeDataString(z.ToString())}"))+"&Expected=" + Expected+"&Action=" + Action+"&Version=" + Version;
+			var requestUri = "#Action=PutAttributes?DomainName=" + (DomainName==null? "" : System.Uri.EscapeDataString(DomainName))+"&ItemName=" + (ItemName==null? "" : System.Uri.EscapeDataString(ItemName))+"&"+string.Join("&", Attributes.Select(z => $"Attributes={System.Uri.EscapeDataString(z.ToString())}"))+"&Expected="+Expected+"&Action=" + Action+"&Version=" + Version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{

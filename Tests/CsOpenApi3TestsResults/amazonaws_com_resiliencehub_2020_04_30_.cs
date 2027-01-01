@@ -923,7 +923,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class DisruptionPolicy : System.Collections.Generic.Dictionary<string, System.String>
+	public class DisruptionPolicy : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1255,7 +1255,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AssessmentCompliance : System.Collections.Generic.Dictionary<string, System.String>
+	public class AssessmentCompliance : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -2068,7 +2068,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RecommendationCompliance : System.Collections.Generic.Dictionary<string, System.String>
+	public class RecommendationCompliance : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

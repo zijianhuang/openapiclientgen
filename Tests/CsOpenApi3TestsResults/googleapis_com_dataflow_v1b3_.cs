@@ -2139,7 +2139,7 @@ namespace MyNS
 		/// While splitting, sources may specify the produced bundles as differences against another source, in order to save backend-side memory and allow bigger jobs. For details, see SourceSplitRequest. To support this use case, the full set of parameters of the source is logically obtained by taking the latest explicitly specified value of each parameter in the order: base_specs (later items win), spec (overrides anything in base_specs).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="baseSpecs")]
-		public string[] BaseSpecs { get; set; }
+		public object[] BaseSpecs { get; set; }
 		
 		/// <summary>
 		/// The codec to use to decode data read from the source.
@@ -3221,7 +3221,7 @@ namespace MyNS
 		/// A list of messages that carry the error details. There is a common set of message types for APIs to use.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="details")]
-		public string[] Details { get; set; }
+		public object[] Details { get; set; }
 		
 		/// <summary>
 		/// A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
@@ -6292,7 +6292,7 @@ namespace MyNS
 		/// The pods running on the worker. See: http://kubernetes.io/v1.1/docs/api-reference/v1/definitions.html#_v1_pod This field is used by the worker to send the status of the indvidual containers running on each worker.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pods")]
-		public string[] Pods { get; set; }
+		public object[] Pods { get; set; }
 		
 		/// <summary>
 		/// The interval at which the worker is sending health reports. The default value of 0 should be interpreted as the field is not being explicitly set by the worker.

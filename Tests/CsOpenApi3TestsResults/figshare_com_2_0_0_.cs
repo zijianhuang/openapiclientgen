@@ -763,7 +763,7 @@ namespace MyNS
 		/// List of authors to be associated with the article. The list can contain the following fields: id, name, first_name, last_name, email, orcid_id. If an id is supplied, it will take priority and everything else will be ignored. No more than 10 authors. For adding more authors use the specific authors endpoint.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authors")]
-		public string[] Authors { get; set; }
+		public object[] Authors { get; set; }
 		
 		/// <summary>
 		/// List of category ids to be associated with the article(e.g [1, 23, 33, 66])
@@ -781,7 +781,7 @@ namespace MyNS
 		/// List of key, values pairs to be associated with the article
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// List of custom fields values, supersedes custom_fields parameter
@@ -994,7 +994,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="embargo_options")]
-		public string[] Embargo_options { get; set; }
+		public object[] Embargo_options { get; set; }
 		
 		/// <summary>
 		/// Reason for embargo
@@ -1045,7 +1045,7 @@ namespace MyNS
 		/// List of embargo permissions to be associated with the article. The list must contain `id` and can also contain `group_ids`(a field that only applies to 'logged_in' permissions). The new list replaces old options in the database, and an empty list removes all permissions for this article. Administration permission has to be set up alone but logged in and IP range permissions can be set up together.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="embargo_options")]
-		public string[] Embargo_options { get; set; }
+		public object[] Embargo_options { get; set; }
 		
 		/// <summary>
 		/// Reason for setting embargo
@@ -1108,7 +1108,7 @@ namespace MyNS
 		/// List of authors to be associated with the article. The list can contain the following fields: id, name, first_name, last_name, email, orcid_id. If an id is supplied, it will take priority and everything else will be ignored. No more than 10 authors. For adding more authors use the specific authors endpoint.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authors")]
-		public string[] Authors { get; set; }
+		public object[] Authors { get; set; }
 		
 		/// <summary>
 		/// List of category ids to be associated with the article(e.g [1, 23, 33, 66])
@@ -1126,7 +1126,7 @@ namespace MyNS
 		/// List of key, values pairs to be associated with the article
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// List of custom fields values, supersedes custom_fields parameter
@@ -1301,7 +1301,7 @@ namespace MyNS
 		/// List of authors to be associated with the article. The list can contain the following fields: id, name, first_name, last_name, email, orcid_id. If an id is supplied, it will take priority and everything else will be ignored. No more than 10 authors. For adding more authors use the specific authors endpoint.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authors")]
-		public string[] Authors { get; set; }
+		public object[] Authors { get; set; }
 		
 		/// <summary>
 		/// List of category ids to be associated with the article(e.g [1, 23, 33, 66])
@@ -1319,7 +1319,7 @@ namespace MyNS
 		/// List of key, values pairs to be associated with the article
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// List of custom fields values, supersedes custom_fields parameter
@@ -1549,7 +1549,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="authors")]
-		public string[] Authors { get; set; }
+		public object[] Authors { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -2142,7 +2142,7 @@ namespace MyNS
 		/// List of authors to be associated with the collection. The list can contain the following fields: id, name, first_name, last_name, email, orcid_id. If an id is supplied, it will take priority and everything else will be ignored. No more than 10 authors. For adding more authors use the specific authors endpoint.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authors")]
-		public string[] Authors { get; set; }
+		public object[] Authors { get; set; }
 		
 		/// <summary>
 		/// List of category ids to be associated with the collection(e.g [1, 23, 33, 66])
@@ -2160,7 +2160,7 @@ namespace MyNS
 		/// List of key, values pairs to be associated with the collection
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// List of custom fields values, supersedes custom_fields parameter
@@ -2381,7 +2381,7 @@ namespace MyNS
 		/// List of authors to be associated with the collection. The list can contain the following fields: id, name, first_name, last_name, email, orcid_id. If an id is supplied, it will take priority and everything else will be ignored. No more than 10 authors. For adding more authors use the specific authors endpoint.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="authors")]
-		public string[] Authors { get; set; }
+		public object[] Authors { get; set; }
 		
 		/// <summary>
 		/// List of category ids to be associated with the collection (e.g [1, 23, 33, 66])
@@ -2399,7 +2399,7 @@ namespace MyNS
 		/// List of key, values pairs to be associated with the collection
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// List of custom fields values, supersedes custom_fields parameter
@@ -3950,7 +3950,7 @@ namespace MyNS
 		/// List of key, values pairs to be associated with the project
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// List of custom fields values, supersedes custom_fields parameter
@@ -4131,7 +4131,7 @@ namespace MyNS
 		/// List of key, values pairs to be associated with the project
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="custom_fields")]
-		public string Custom_fields { get; set; }
+		public object Custom_fields { get; set; }
 		
 		/// <summary>
 		/// List of custom fields values, supersedes custom_fields parameter
@@ -4634,7 +4634,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="authors")]
-		public string[] Authors { get; set; }
+		public object[] Authors { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]

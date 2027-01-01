@@ -102,7 +102,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class AttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -153,7 +153,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class SecondaryIndexesCapacityMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class SecondaryIndexesCapacityMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -238,7 +238,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class MapAttributeValue : System.Collections.Generic.Dictionary<string, System.String>
+	public class MapAttributeValue : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -300,7 +300,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class BatchGetRequestMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class BatchGetRequestMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1599,7 +1599,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ItemCollectionKeyAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ItemCollectionKeyAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1656,12 +1656,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class Key : System.Collections.Generic.Dictionary<string, System.String>
+	public class Key : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExpectedAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ExpectedAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -1702,7 +1702,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ExpressionAttributeValueMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class ExpressionAttributeValueMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3422,7 +3422,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class PutItemInputAttributeMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class PutItemInputAttributeMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -3533,12 +3533,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class KeyConditions : System.Collections.Generic.Dictionary<string, System.String>
+	public class KeyConditions : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class FilterConditionMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class FilterConditionMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -4459,7 +4459,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class AttributeUpdates : System.Collections.Generic.Dictionary<string, System.String>
+	public class AttributeUpdates : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

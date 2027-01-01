@@ -2032,7 +2032,7 @@ namespace MyNS
 		/// The progress - including completion status - of the active challenge.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="objective")]
-		public string Objective { get; set; }
+		public object Objective { get; set; }
 	}
 	
 	/// <summary>
@@ -2362,7 +2362,7 @@ namespace MyNS
 		/// The objective progress for the currently-selected metric definition, to be displayed on the emblem nameplate.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metricObjective")]
-		public string MetricObjective { get; set; }
+		public object MetricObjective { get; set; }
 		
 		/// <summary>
 		/// If populated, this is the hash of the item whose icon (and other secondary styles, but *not* the human readable strings) should override whatever icons/styles are on the item being sold.
@@ -2593,7 +2593,7 @@ namespace MyNS
 		/// I may regret naming it this way - but this represents when an item has an objective that doesn't serve a beneficial purpose, but rather is used for "flavor" or additional information. For instance, when Emblems track specific stats, those stats are represented as Objectives on the item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="flavorObjective")]
-		public string FlavorObjective { get; set; }
+		public object FlavorObjective { get; set; }
 		
 		/// <summary>
 		/// The index of the item in the related DestinyVendorDefintion's itemList property, representing the sale.
@@ -2760,7 +2760,7 @@ namespace MyNS
 		/// An optional property: presentation nodes MAY have objectives, which can be used to infer more human readable data about the progress. However, progressValue and completionValue ought to be considered the canonical values for progress on Progression Nodes.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="objective")]
-		public string Objective { get; set; }
+		public object Objective { get; set; }
 		
 		/// <summary>
 		/// How much of the presentation node is considered to be completed so far by the given character/profile.
@@ -2807,7 +2807,7 @@ namespace MyNS
 		/// Data related to your progress on the current season's artifact that is the same across characters.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="seasonalArtifact")]
-		public string SeasonalArtifact { get; set; }
+		public object SeasonalArtifact { get; set; }
 	}
 	
 	/// <summary>
@@ -2823,13 +2823,13 @@ namespace MyNS
 		/// If you are in an activity, this is some transitory info about the activity currently being played.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currentActivity")]
-		public string CurrentActivity { get; set; }
+		public object CurrentActivity { get; set; }
 		
 		/// <summary>
 		/// Information about whether and what might prevent you from joining this person on a fireteam.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="joinability")]
-		public string Joinability { get; set; }
+		public object Joinability { get; set; }
 		
 		/// <summary>
 		/// The hash identifier for the DestinyDestinationDefinition of the last location you were orbiting when in orbit.
@@ -3616,7 +3616,7 @@ namespace MyNS
 		/// Any basic display info we know about the Artifact. Currently sourced from a related inventory item, but the source of this data is subject to change.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -3647,7 +3647,7 @@ namespace MyNS
 		/// Any Geometry/3D info we know about the Artifact. Currently sourced from a related inventory item's gearset information, but the source of this data is subject to change.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="translationBlock")]
-		public string TranslationBlock { get; set; }
+		public object TranslationBlock { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -3816,7 +3816,7 @@ namespace MyNS
 		/// Even if no other associations exist, we will give you *something* for display properties. In cases where we have no associated entities, it may be as simple as a numerical identifier.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The identifier for this Checklist entry. Guaranteed unique only within this Checklist Definition, and not globally/for all checklists.
@@ -4095,13 +4095,13 @@ namespace MyNS
 		/// The title, subtitle, and icon for the activity. We do a little post-processing on this to try and account for Activities where the designers have left this data too minimal to determine what activity is actually being played.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// This block of data, if it exists, provides information about the guided game experience and restrictions for this activity. If it doesn't exist, the game is not able to be played as a guided game.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="guidedGame")]
-		public string GuidedGame { get; set; }
+		public object GuidedGame { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -4144,7 +4144,7 @@ namespace MyNS
 		/// This block of data provides information about the Activity's matchmaking attributes: how many people can join and such.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="matchmaking")]
-		public string Matchmaking { get; set; }
+		public object Matchmaking { get; set; }
 		
 		/// <summary>
 		/// Activities can have Modifiers, as defined in DestinyActivityModifierDefinition. These are references to the modifiers that *can* be applied to that activity, along with data that we use to determine if that modifier is actually active at any given point in time.
@@ -4162,7 +4162,7 @@ namespace MyNS
 		/// The unadulterated form of the display properties, as they ought to be shown in the Director (if the activity appears in the director).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="originalDisplayProperties")]
-		public string OriginalDisplayProperties { get; set; }
+		public object OriginalDisplayProperties { get; set; }
 		
 		/// <summary>
 		/// When Activities are completed, we generate a "Post-Game Carnage Report", or PGCR, with details about what happened in that activity (how many kills someone got, which team won, etc...) We use this image as the background when displaying PGCR information, and often use it when we refer to the Activity in general.
@@ -4210,7 +4210,7 @@ namespace MyNS
 		/// The title, subtitle, and icon for the activity as determined by Selection Screen data, if there is any for this activity. There won't be data in this field if the activity is never shown in a selection/options screen.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="selectionScreenDisplayProperties")]
-		public string SelectionScreenDisplayProperties { get; set; }
+		public object SelectionScreenDisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The difficulty tier of the activity.
@@ -5127,7 +5127,7 @@ namespace MyNS
 		/// The display properties of this bubble, so you don't have to look them up in a separate list anymore.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The identifier for the bubble: only guaranteed to be unique within the Destination.
@@ -5203,13 +5203,13 @@ namespace MyNS
 		/// A color associated with the damage type. The displayProperties icon is tinted with a color close to this.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="color")]
-		public string Color { get; set; }
+		public object Color { get; set; }
 		
 		/// <summary>
 		/// The description of the damage type, icon etc...
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// We have an enumeration for damage types for quick reference. This is the current definition's damage type enum value.
@@ -5431,7 +5431,7 @@ namespace MyNS
 		/// The items found that are matches/near matches for the searched-for term, sorted by something vaguely resembling "relevance". Hopefully this will get better in the future.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="results")]
-		public string Results { get; set; }
+		public object Results { get; set; }
 		
 		/// <summary>
 		/// A list of suggested words that might make for better search results, based on the text searched for.
@@ -5452,7 +5452,7 @@ namespace MyNS
 		/// Basic display properties on the entity, so you don't have to look up the definition to show basic results for the item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The type of entity, returned as a string matching the DestinyDefinition's contract class name. You'll have to have your own mapping from class names to actually looking up those definitions in the manifest databases.
@@ -5831,7 +5831,7 @@ namespace MyNS
 		/// If the item can be "used", this block will be non-null, and will have data related to the action performed when using the item. (Guess what? 99% of the time, this action is "dismantle". Shocker)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="action")]
-		public string Action { get; set; }
+		public object Action { get; set; }
 		
 		/// <summary>
 		/// BNet may forbid the execution of actions on this item via the API. If that is occurring, allowActions will be set to false.
@@ -5849,7 +5849,7 @@ namespace MyNS
 		/// Sometimes, an item will have a background color. Most notably this occurs with Emblems, who use the Background Color for small character nameplates such as the "friends" view you see in-game. There are almost certainly other items that have background color as well, though I have not bothered to investigate what items have it nor what purposes they serve: use it as you will.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="backgroundColor")]
-		public string BackgroundColor { get; set; }
+		public object BackgroundColor { get; set; }
 		
 		/// <summary>
 		/// Some weapons and plugs can have a "Breaker Type": a special ability that works sort of like damage type vulnerabilities. This is (almost?) always set on items by plugs.
@@ -5880,7 +5880,7 @@ namespace MyNS
 		/// Recipe items will have relevant crafting information available here.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="crafting")]
-		public string Crafting { get; set; }
+		public object Crafting { get; set; }
 		
 		/// <summary>
 		/// Theoretically, an item can have many possible damage types. In *practice*, this is not true, but just in case weapons start being made that have multiple (for instance, an item where a socket has reusable plugs for every possible damage type that you can choose from freely), this field will return all of the possible damage types that are available to the weapon by default.
@@ -5948,7 +5948,7 @@ namespace MyNS
 		/// If this item can be equipped, this block will be non-null and will be populated with the conditions under which it can be equipped.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="equippingBlock")]
-		public string EquippingBlock { get; set; }
+		public object EquippingBlock { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="flavorText")]
 		public string FlavorText { get; set; }
@@ -5957,7 +5957,7 @@ namespace MyNS
 		/// If this item has related items in a "Gear Set", this will be non-null and the relationships defined herein.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="gearset")]
-		public string Gearset { get; set; }
+		public object Gearset { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -5988,7 +5988,7 @@ namespace MyNS
 		/// If this item can exist in an inventory, this block will be non-null. In practice, every item that currently exists has one of these blocks. But note that it is not necessarily guaranteed.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="inventory")]
-		public string Inventory { get; set; }
+		public object Inventory { get; set; }
 		
 		/// <summary>
 		/// If the item has stats, this block will be defined. It has the "raw" investment stats for the item. These investment stats don't take into account the ways that the items can spawn, nor do they take into account any Stat Group transformations. I have retained them for debugging purposes, but I do not know how useful people will find them.
@@ -6051,7 +6051,7 @@ namespace MyNS
 		/// If this item has available metrics to be shown, this block will be non-null have the appropriate hashes defined.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metrics")]
-		public string Metrics { get; set; }
+		public object Metrics { get; set; }
 		
 		/// <summary>
 		/// The intrinsic transferability of an item.
@@ -6065,7 +6065,7 @@ namespace MyNS
 		/// If this item has Objectives (extra tasks that can be accomplished related to the item... most frequently when the item is a Quest Step and the Objectives need to be completed to move on to the next Quest Step), this block will be non-null and the objectives defined herein.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="objectives")]
-		public string Objectives { get; set; }
+		public object Objectives { get; set; }
 		
 		/// <summary>
 		/// If the item has any *intrinsic* Perks (Perks that it will provide regardless of Sockets, Talent Grid, and other transitory state), they will be defined here.
@@ -6077,19 +6077,19 @@ namespace MyNS
 		/// If this item *is* a Plug, this will be non-null and the info defined herein. See DestinyItemPlugDefinition for more information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="plug")]
-		public string Plug { get; set; }
+		public object Plug { get; set; }
 		
 		/// <summary>
 		/// If this item can be Used or Acquired to gain other items (for instance, how Eververse Boxes can be consumed to get items from the box), this block will be non-null and will give summary information for the items that can be acquired.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preview")]
-		public string Preview { get; set; }
+		public object Preview { get; set; }
 		
 		/// <summary>
 		/// If this item can have a level or stats, this block will be non-null and will be populated with default quality (item level, "quality", and infusion) data. See the block for more details, there's often less upfront information in D2 so you'll want to be aware of how you use quality and item level on the definition level now.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="quality")]
-		public string Quality { get; set; }
+		public object Quality { get; set; }
 		
 		/// <summary>
 		/// If this is true, then there is an entity with this identifier/type combination, but BNet is not yet allowed to show it. Sorry!
@@ -6101,7 +6101,7 @@ namespace MyNS
 		/// If this item is a "reward sack" that can be opened to provide other items, this will be non-null and the properties of the sack contained herein.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sack")]
-		public string Sack { get; set; }
+		public object Sack { get; set; }
 		
 		/// <summary>
 		/// If we were able to acquire an in-game screenshot for the item, the path to that screenshot will be returned here. Note that not all items have screenshots: particularly not any non-equippable items.
@@ -6137,19 +6137,19 @@ namespace MyNS
 		/// If this item is a quest, this block will be non-null. In practice, I wish I had called this the Quest block, but at the time it wasn't clear to me whether it would end up being used for purposes other than quests. It will contain data about the steps in the quest, and mechanics we can use for displaying and tracking the quest.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="setData")]
-		public string SetData { get; set; }
+		public object SetData { get; set; }
 		
 		/// <summary>
 		/// If this item has any Sockets, this will be non-null and the individual sockets on the item will be defined herein.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sockets")]
-		public string Sockets { get; set; }
+		public object Sockets { get; set; }
 		
 		/// <summary>
 		/// If this item has a known source, this block will be non-null and populated with source information. Unfortunately, at this time we are not generating sources: that is some aggressively manual work which we didn't have time for, and I'm hoping to get back to at some point in the future.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sourceData")]
-		public string SourceData { get; set; }
+		public object SourceData { get; set; }
 		
 		/// <summary>
 		/// In Destiny 1, we identified some items as having particular categories that we'd like to know about for various internal logic purposes. These are defined in SpecialItemType, and while these days the itemCategoryHashes are the preferred way of identifying types, we have retained this enum for its convenience.
@@ -6161,13 +6161,13 @@ namespace MyNS
 		/// If this item can have stats (such as a weapon, armor, or vehicle), this block will be non-null and populated with the stats found on the item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stats")]
-		public string Stats { get; set; }
+		public object Stats { get; set; }
 		
 		/// <summary>
 		/// Summary data about the item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="summary")]
-		public string Summary { get; set; }
+		public object Summary { get; set; }
 		
 		/// <summary>
 		/// There are times when the game will show you a "summary/vague" version of an item - such as a description of its type represented as a DestinyInventoryItemDefinition - rather than display the item itself.
@@ -6180,7 +6180,7 @@ namespace MyNS
 		/// If the item has a Talent Grid, this will be non-null and the properties of the grid defined herein. Note that, while many items still have talent grids, the only ones with meaningful Nodes still on them will be Subclass/"Build" items.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="talentGrid")]
-		public string TalentGrid { get; set; }
+		public object TalentGrid { get; set; }
 		
 		/// <summary>
 		/// Tooltips that only come up conditionally for the item. Check the live data DestinyItemComponent.tooltipNotificationIndexes property for which of these should be shown at runtime.
@@ -6210,7 +6210,7 @@ namespace MyNS
 		/// If this item can be rendered, this block will be non-null and will be populated with rendering information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="translationBlock")]
-		public string TranslationBlock { get; set; }
+		public object TranslationBlock { get; set; }
 		
 		/// <summary>
 		/// A string identifier that the game's UI uses to determine how the item should be rendered in inventory screens and the like. This could really be anything - at the moment, we don't have the time to really breakdown and maintain all the possible strings this could be, partly because new ones could be added ad hoc. But if you want to use it to dictate your own UI, or look for items with a certain display style, go for it!
@@ -6222,7 +6222,7 @@ namespace MyNS
 		/// The conceptual "Value" of an item, if any was defined. See the DestinyItemValueBlockDefinition for more details.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	/// <summary>
@@ -7753,7 +7753,7 @@ namespace MyNS
 		/// Sadly, these don't appear to be populated anymore (ever?)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="largeTransparentIcon")]
 		public string LargeTransparentIcon { get; set; }
@@ -7958,7 +7958,7 @@ namespace MyNS
 		/// If the step has requirements for activation (they almost always do, if nothing else than for the Talent Grid's Progression to have reached a certain level), they will be defined here.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="activationRequirement")]
-		public string ActivationRequirement { get; set; }
+		public object ActivationRequirement { get; set; }
 		
 		/// <summary>
 		/// If true, this step can affect the level of the item. See DestinyInventoryItemDefintion for more information about item levels and their effect on stats.
@@ -7995,7 +7995,7 @@ namespace MyNS
 		/// These are the display properties actually used to render the Talent Node. The currently active step's displayProperties are shown.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// If you can interact with this node in some way, this is the localized description of that interaction.
@@ -8051,7 +8051,7 @@ namespace MyNS
 		/// In Destiny 1, the Armory's Perk Filtering was driven by a concept of TalentNodeStepGroups: categorizations of talent nodes based on their functionality. While the Armory isn't a BNet-facing thing for now, and the new Armory will need to account for Sockets rather than Talent Nodes, this categorization capability feels useful enough to still keep around.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stepGroups")]
-		public string StepGroups { get; set; }
+		public object StepGroups { get; set; }
 		
 		/// <summary>
 		/// The index of this step in the list of Steps on the Talent Node.
@@ -8110,7 +8110,7 @@ namespace MyNS
 		/// Ideally, this should tell you what your task is. I'm not going to lie to you though. Sometimes this doesn't have useful information at all. Which sucks, but there's nothing either of us can do about it.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -8154,7 +8154,7 @@ namespace MyNS
 		/// If this objective enables Perks intrinsically, the conditions for that enabling are defined here.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="perks")]
-		public string Perks { get; set; }
+		public object Perks { get; set; }
 		
 		/// <summary>
 		/// Text to describe the progress bar.
@@ -8184,7 +8184,7 @@ namespace MyNS
 		/// If this objective enables modifications on a player's stats intrinsically, the conditions are defined here.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stats")]
-		public string Stats { get; set; }
+		public object Stats { get; set; }
 		
 		/// <summary>
 		/// Objectives can have arbitrary UI-defined identifiers that define the style applied to objectives. For convenience, known UI labels will be defined in the uiStyle enum value.
@@ -8240,7 +8240,7 @@ namespace MyNS
 		/// The stat being modified, and the value used.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stat")]
-		public string Stat { get; set; }
+		public object Stat { get; set; }
 		
 		/// <summary>
 		/// Whether it will be applied as long as the objective is active, when it's completed, or until it's completed.
@@ -8300,7 +8300,7 @@ namespace MyNS
 		/// The #RGB string value for the color related to this progression, if there is one.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="color")]
-		public string Color { get; set; }
+		public object Color { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
 		public DestinyDefinitionsDestinyProgressionDisplayPropertiesDefinition DisplayProperties { get; set; }
@@ -8506,7 +8506,7 @@ namespace MyNS
 		/// Infrequently defined in practice. Defer to the individual progressions' display properties.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The localized unit of measurement for progression across the progressions defined in this mapping. Unfortunately, this is very infrequently defined. Defer to the individual progressions' display units.
@@ -8724,7 +8724,7 @@ namespace MyNS
 		/// These display properties are by no means guaranteed to be populated. Usually when it is, it's only because we back-filled them with the displayProperties of some Talent Node or Plug item that happened to be uniquely providing that perk.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -8750,7 +8750,7 @@ namespace MyNS
 		///It is as yet unpopulated, and there will be quite a bit of work needed to restore it to its former working order.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="perkGroups")]
-		public string PerkGroups { get; set; }
+		public object PerkGroups { get; set; }
 		
 		/// <summary>
 		/// The string identifier for the perk.
@@ -8947,7 +8947,7 @@ namespace MyNS
 		/// The display properties to show instead of the base DestinyStatDefinition display properties.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The hash identifier of the stat whose display properties are being overridden.
@@ -9108,7 +9108,7 @@ namespace MyNS
 		/// Will contain at least the "name", which will be the title of the category. We will likely not have description and an icon yet, but I'm going to keep my options open.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// Mostly just for debug purposes, but if you find it useful you can have it. This is BNet's manually created identifier for this category.
@@ -9241,7 +9241,7 @@ namespace MyNS
 		///The system still exists to do this, as far as I know, so it may yet come back around!
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="randomActivationRequirement")]
-		public string RandomActivationRequirement { get; set; }
+		public object RandomActivationRequirement { get; set; }
 		
 		/// <summary>
 		/// If the node's step is randomly selected, this is the amount of the Talent Grid's progression experience at which the progression bar for the node should be shown.
@@ -9475,7 +9475,7 @@ namespace MyNS
 		/// Sometimes, but not frequently, these unlock flags also have human readable information: usually when they are being directly tested for some requirement, in which case the string is a localized description of why the requirement check failed.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -9666,7 +9666,7 @@ namespace MyNS
 		/// If this category has an overlay prompt that should appear, this contains the details of that prompt.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="overlay")]
-		public string Overlay { get; set; }
+		public object Overlay { get; set; }
 		
 		/// <summary>
 		/// The amount of items that will be available when this category is shown.
@@ -10087,7 +10087,7 @@ namespace MyNS
 		/// The header for the interaction dialog.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="headerDisplayProperties")]
-		public string HeaderDisplayProperties { get; set; }
+		public object HeaderDisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The localized text telling the player what to do when they see this dialog.
@@ -10208,7 +10208,7 @@ namespace MyNS
 		/// The title and other common properties of the flyout.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// If this flyout is meant to show you the contents of the player's equipment slot, this is the slot to show.
@@ -10274,7 +10274,7 @@ namespace MyNS
 		/// The action to be performed when purchasing the item, if it's not just "buy".
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="action")]
-		public string Action { get; set; }
+		public object Action { get; set; }
 		
 		/// <summary>
 		/// The index into the DestinyVendorDefinition.categories array, so you can find the category associated with this item.
@@ -10595,7 +10595,7 @@ namespace MyNS
 		/// The position on the map of the art element.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="position")]
-		public string Position { get; set; }
+		public object Position { get; set; }
 	}
 	
 	/// <summary>
@@ -10787,13 +10787,13 @@ namespace MyNS
 		/// The node *may* have display properties that override the active Activity's display properties.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="overrideDisplay")]
-		public string OverrideDisplay { get; set; }
+		public object OverrideDisplay { get; set; }
 		
 		/// <summary>
 		/// The position on the map for this node.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="position")]
-		public string Position { get; set; }
+		public object Position { get; set; }
 		
 		/// <summary>
 		/// Represents possible states that the graph node can be in. These are combined with some checking that happens in the game client and server to determine which state is actually active at any given time.
@@ -10874,7 +10874,7 @@ namespace MyNS
 		/// The description of the energy type, icon etc...
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// We have an enumeration for Energy types for quick reference. This is the current definition's Energy type enum value.
@@ -11137,13 +11137,13 @@ namespace MyNS
 		/// IF not null, this plug provides Energy capacity to the item in which it is socketed. In Armor 2.0 for example, is implemented in a similar way to Masterworks, where visually it's a single area of the UI being clicked on to "Upgrade" to higher energy levels, but it's actually socketing new plugs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="energyCapacity")]
-		public string EnergyCapacity { get; set; }
+		public object EnergyCapacity { get; set; }
 		
 		/// <summary>
 		/// IF not null, this plug has an energy cost. This contains the details of that cost.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="energyCost")]
-		public string EnergyCost { get; set; }
+		public object EnergyCost { get; set; }
 		
 		/// <summary>
 		/// If inserting this plug requires materials, this is the hash identifier for looking up the DestinyMaterialRequirementSetDefinition for those requirements.
@@ -11176,7 +11176,7 @@ namespace MyNS
 		///If this is populated, it will have the override data to be applied when this plug is applied to an item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="parentItemOverride")]
-		public string ParentItemOverride { get; set; }
+		public object ParentItemOverride { get; set; }
 		
 		/// <summary>
 		/// Indicates the rules about when this plug can be used. See the PlugAvailabilityMode enumeration for more information!
@@ -11260,7 +11260,7 @@ namespace MyNS
 		/// If this tier defines infusion properties, they will be contained here.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="infusionProcess")]
-		public string InfusionProcess { get; set; }
+		public object InfusionProcess { get; set; }
 		
 		/// <summary>
 		/// If this is true, then there is an entity with this identifier/type combination, but BNet is not yet allowed to show it. Sorry!
@@ -11836,7 +11836,7 @@ namespace MyNS
 		/// The individual quests may have different definitions from the overall milestone: if there's a specific active quest, use these displayProperties instead of that of the overall DestinyMilestoneDefinition.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// If populated, this image can be shown instead of the generic milestone's image when this quest is live, or it can be used to show a background image for the quest itself that differs from that of the Activity or the Milestone.
@@ -11854,7 +11854,7 @@ namespace MyNS
 		/// The rewards you will get for completing this quest, as best as we could extract them from our data. Sometimes, it'll be a decent amount of data. Sometimes, it's going to be sucky. Sorry.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="questRewards")]
-		public string QuestRewards { get; set; }
+		public object QuestRewards { get; set; }
 	}
 	
 	/// <summary>
@@ -11881,7 +11881,7 @@ namespace MyNS
 		/// Hopefully this is obvious by now.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// If you want to use BNet's recommended order for rendering categories programmatically, use this value and compare it to other categories to determine the order in which they should be rendered. I don't feel great about putting this here, I won't lie.
@@ -11908,7 +11908,7 @@ namespace MyNS
 		/// For us to bother returning this info, we should be able to return some kind of information about why these rewards are grouped together. This is ideally that information. Look at how confident I am that this will always remain true.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The items you will get as rewards, and how much of it you'll get.
@@ -12291,7 +12291,7 @@ namespace MyNS
 		/// The child entities contained by this presentation node.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="children")]
-		public string Children { get; set; }
+		public object Children { get; set; }
 		
 		/// <summary>
 		/// If this presentation node has an associated "Record" that you can accomplish for completing its children, this is the identifier of that Record.
@@ -12367,7 +12367,7 @@ namespace MyNS
 		/// The requirements for being able to interact with this presentation node and its children.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="requirements")]
-		public string Requirements { get; set; }
+		public object Requirements { get; set; }
 		
 		/// <summary>
 		/// Some presentation nodes are meant to be explicitly shown on the "root" or "entry" screens for the feature to which they are related. You should use this icon when showing them on such a view, if you have a similar "entry point" view in your UI. If you don't have a UI, then I guess it doesn't matter either way does it?
@@ -12553,7 +12553,7 @@ namespace MyNS
 		/// Some records have multiple 'interval' objectives, and the record may be claimed at each completed interval
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="intervalInfo")]
-		public string IntervalInfo { get; set; }
+		public object IntervalInfo { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="loreHash")]
 		public System.Nullable<System.UInt32> LoreHash { get; set; }
@@ -12921,7 +12921,7 @@ namespace MyNS
 		/// Optional - Defines the promotional text, images, and links to preview this season.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="preview")]
-		public string Preview { get; set; }
+		public object Preview { get; set; }
 		
 		/// <summary>
 		/// If this is true, then there is an entity with this identifier/type combination, but BNet is not yet allowed to show it. Sorry!
@@ -13122,7 +13122,7 @@ namespace MyNS
 		/// The color associated with this group of commendations.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="color")]
-		public string Color { get; set; }
+		public object Color { get; set; }
 		
 		/// <summary>
 		/// Many Destiny*Definition contracts - the "first order" entities of Destiny that have their own tables in the Manifest Database - also have displayable information. This is the base class for that display information.
@@ -13189,7 +13189,7 @@ namespace MyNS
 		/// If you want to show these plugs in isolation, these are the display properties for them.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -13331,7 +13331,7 @@ namespace MyNS
 		/// There are fields for this display data, but they appear to be unpopulated as of now. I am not sure where in the UI these would show if they even were populated, but I will continue to return this data in case it becomes useful.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="displayProperties")]
-		public string DisplayProperties { get; set; }
+		public object DisplayProperties { get; set; }
 		
 		/// <summary>
 		/// The unique identifier for this entity. Guaranteed to be unique for the type of entity, but not globally.
@@ -13353,7 +13353,7 @@ namespace MyNS
 		/// Defines what happens when a plug is inserted into sockets of this type.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="insertAction")]
-		public string InsertAction { get; set; }
+		public object InsertAction { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="isPreviewEnabled")]
 		public System.Nullable<System.Boolean> IsPreviewEnabled { get; set; }
@@ -14887,7 +14887,7 @@ namespace MyNS
 		/// This property has some history. A talent grid can provide stats on both the item it's related to and the character equipping the item. This returns data about those stat bonuses.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="nodeStatsBlock")]
-		public string NodeStatsBlock { get; set; }
+		public object NodeStatsBlock { get; set; }
 		
 		/// <summary>
 		/// If you want to show a progress bar or circle for how close this talent node is to being activate-able, this is the percentage to show. It follows the node's underlying rules about when the progress bar should first show up, and when it should be filled.
@@ -15594,7 +15594,7 @@ namespace MyNS
 		/// A shortcut for getting the background color of the user's currently equipped emblem without having to do a DestinyInventoryItemDefinition lookup.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="emblemColor")]
-		public string EmblemColor { get; set; }
+		public object EmblemColor { get; set; }
 		
 		/// <summary>
 		/// The hash of the currently equipped emblem for the user. Can be used to look up the DestinyInventoryItemDefinition.
@@ -15625,7 +15625,7 @@ namespace MyNS
 		/// The progression that indicates your character's level. Not their light level, but their character level: you know, the thing you max out a couple hours in and then ignore for the sake of light level.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="levelProgression")]
-		public string LevelProgression { get; set; }
+		public object LevelProgression { get; set; }
 		
 		/// <summary>
 		/// The user's calculated "Light Level". Light level is an indicator of your power that mostly matters in the end game, once you've reached the maximum character level: it's a level that's dependent on the average Attack/Defense power of your items.
@@ -15736,7 +15736,7 @@ namespace MyNS
 		/// Data related to your progress on the current season's artifact that can vary per character.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="seasonalArtifact")]
-		public string SeasonalArtifact { get; set; }
+		public object SeasonalArtifact { get; set; }
 		
 		/// <summary>
 		/// Sometimes, you have items in your inventory that don't have instances, but still have Objective information. This provides you that objective information for uninstanced items. 
@@ -16002,7 +16002,7 @@ namespace MyNS
 		/// *IF* the Milestone has an active Activity that can give you greater details about what you need to do, it will be returned here. Remember to associate this with the DestinyMilestoneDefinition's activities to get details about the activity, including what specific quest it is related to if you have multiple quests to choose from.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="activity")]
-		public string Activity { get; set; }
+		public object Activity { get; set; }
 		
 		/// <summary>
 		/// The activities referred to by this quest can have many associated challenges. They are all contained here, with activityHashes so that you can associate them with the specific activity variants in which they can be found. In retrospect, I probably should have put these under the specific Activity Variants, but it's too late to change it now. Theoretically, a quest without Activities can still have Challenges, which is why this is on a higher level than activity/variants, but it probably should have been in both places. That may come as a later revision.
@@ -16020,7 +16020,7 @@ namespace MyNS
 		/// The current status of the quest for the character making the request.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="status")]
-		public string Status { get; set; }
+		public object Status { get; set; }
 	}
 	
 	/// <summary>
@@ -16225,7 +16225,7 @@ namespace MyNS
 		/// This is actually something that Spasm.js *doesn't* do right now, and that we don't return assets for yet. This is the data about what character customization options you picked. You can combine this with DestinyCharacterCustomizationOptionDefinition to show some cool info, and hopefully someday to actually render a user's face in 3D. We'll see if we ever end up with time for that.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="customization")]
-		public string Customization { get; set; }
+		public object Customization { get; set; }
 		
 		/// <summary>
 		/// A minimal view of:
@@ -16234,7 +16234,7 @@ namespace MyNS
 		///Combined, that should be enough to render all of the items on the equipped character.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="peerView")]
-		public string PeerView { get; set; }
+		public object PeerView { get; set; }
 	}
 	
 	/// <summary>
@@ -16303,7 +16303,7 @@ namespace MyNS
 		/// IF populated, this item supports Energy mechanics (i.e. Armor 2.0), and these are the current details of its energy type and available capacity to spend energy points.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="energy")]
-		public string Energy { get; set; }
+		public object Energy { get; set; }
 		
 		/// <summary>
 		/// If the item cannot be equipped until you reach a certain level, that level will be reflected here.
@@ -16327,7 +16327,7 @@ namespace MyNS
 		/// The item stat that we consider to be "primary" for the item. For instance, this would be "Attack" for Weapons or "Defense" for armor.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="primaryStat")]
-		public string PrimaryStat { get; set; }
+		public object PrimaryStat { get; set; }
 		
 		/// <summary>
 		/// The "Quality" of the item has a lesser - but still impactful - bearing on stats like Light and Power.
@@ -16416,7 +16416,7 @@ namespace MyNS
 		/// I may regret naming it this way - but this represents when an item has an objective that doesn't serve a beneficial purpose, but rather is used for "flavor" or additional information. For instance, when Emblems track specific stats, those stats are represented as Objectives on the item.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="flavorObjective")]
-		public string FlavorObjective { get; set; }
+		public object FlavorObjective { get; set; }
 		
 		/// <summary>
 		/// If the item has a hard association with objectives, your progress on them will be defined here. 
@@ -16537,7 +16537,7 @@ namespace MyNS
 		/// If the item has a progression, it will be detailed here. A progression means that the item can gain experience. Thresholds of experience are what determines whether and when a talent node can be activated.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="gridProgression")]
-		public string GridProgression { get; set; }
+		public object GridProgression { get; set; }
 		
 		/// <summary>
 		/// Indicates whether the talent grid on this item is completed, and thus whether it should have a gold border around it.
@@ -16628,7 +16628,7 @@ namespace MyNS
 		/// If you need to render the Profile (their platform name, icon, etc...) somewhere, this property contains that information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="userInfo")]
-		public string UserInfo { get; set; }
+		public object UserInfo { get; set; }
 		
 		/// <summary>
 		/// If you want to know what expansions they own, this will contain that data.
@@ -16678,7 +16678,7 @@ namespace MyNS
 		/// The item that was received, and its quantity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="itemReceived")]
-		public string ItemReceived { get; set; }
+		public object ItemReceived { get; set; }
 		
 		/// <summary>
 		/// The unlock flag used to determine whether you still have the purchased item.
@@ -16782,7 +16782,7 @@ namespace MyNS
 		/// If the Vendor has a related Reputation, this is the Progression data that represents the character's Reputation level with this Vendor.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="progression")]
-		public string Progression { get; set; }
+		public object Progression { get; set; }
 		
 		/// <summary>
 		/// If this vendor has a seasonal rank, this will be the calculated value of that rank. How nice is that? I mean, that's pretty sweeet. It's a whole 32 bit integer.
@@ -17513,7 +17513,7 @@ namespace MyNS
 		/// If the period group is for a specific activity, this property will be set.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="activityDetails")]
-		public string ActivityDetails { get; set; }
+		public object ActivityDetails { get; set; }
 		
 		/// <summary>
 		/// Period for the group. If the stat periodType is day, then this will have a specific day. If the type is monthly, then this value will be the first day of the applicable month. This value is not set when the periodType is 'all time'.
@@ -17543,13 +17543,13 @@ namespace MyNS
 		/// Basic stat value.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="basic")]
-		public string Basic { get; set; }
+		public object Basic { get; set; }
 		
 		/// <summary>
 		/// Per game average for the statistic, if applicable
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="pga")]
-		public string Pga { get; set; }
+		public object Pga { get; set; }
 		
 		/// <summary>
 		/// Unique ID for this stat
@@ -17561,7 +17561,7 @@ namespace MyNS
 		/// Weighted value of the stat if a weight greater than 1 has been assigned.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="weighted")]
-		public string Weighted { get; set; }
+		public object Weighted { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -17615,7 +17615,7 @@ namespace MyNS
 		/// Value of the stat for this player
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -17741,7 +17741,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
 	[System.SerializableAttribute()]
-	public class DestinyHistoricalStatsDestinyHistoricalStatsResults : System.Collections.Generic.Dictionary<string, System.String>
+	public class DestinyHistoricalStatsDestinyHistoricalStatsResults : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -17820,7 +17820,7 @@ namespace MyNS
 		/// Identity details of the player
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="player")]
-		public string Player { get; set; }
+		public object Player { get; set; }
 		
 		/// <summary>
 		/// Where this player ranks on the leaderboard. A value of 1 is the top rank.
@@ -17832,7 +17832,7 @@ namespace MyNS
 		/// Value of the stat for this player
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
+		public object Value { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -17862,7 +17862,7 @@ namespace MyNS
 		/// Details about the player as they are known on BungieNet. This will be undefined if the player has marked their credential private, or does not have a BungieNet account.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bungieNetUserInfo")]
-		public string BungieNetUserInfo { get; set; }
+		public object BungieNetUserInfo { get; set; }
 		
 		/// <summary>
 		/// Class of the character if applicable and available.
@@ -17895,7 +17895,7 @@ namespace MyNS
 		/// Details about the player as they are known in game (platform display name, Destiny emblem)
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="destinyUserInfo")]
-		public string DestinyUserInfo { get; set; }
+		public object DestinyUserInfo { get; set; }
 		
 		/// <summary>
 		/// If we know the emblem's hash, this can be used to look up the player's emblem at the time of a match when receiving PGCR data, or otherwise their currently equipped emblem (if we are able to obtain it).
@@ -17925,7 +17925,7 @@ namespace MyNS
 		/// Details about the activity.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="activityDetails")]
-		public string ActivityDetails { get; set; }
+		public object ActivityDetails { get; set; }
 		
 		/// <summary>
 		/// True if the activity was started from the beginning, if that information is available and the activity was played post Witch Queen release.
@@ -17973,19 +17973,19 @@ namespace MyNS
 		/// Extended data extracted from the activity blob.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extended")]
-		public string Extended { get; set; }
+		public object Extended { get; set; }
 		
 		/// <summary>
 		/// Identity details of the player
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="player")]
-		public string Player { get; set; }
+		public object Player { get; set; }
 		
 		/// <summary>
 		/// Score of the player if available
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="score")]
-		public string Score { get; set; }
+		public object Score { get; set; }
 		
 		/// <summary>
 		/// Standing of the player
@@ -18009,13 +18009,13 @@ namespace MyNS
 		/// Score earned by the team
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="score")]
-		public string Score { get; set; }
+		public object Score { get; set; }
 		
 		/// <summary>
 		/// Team's standing relative to other teams.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="standing")]
-		public string Standing { get; set; }
+		public object Standing { get; set; }
 		
 		/// <summary>
 		/// Integer ID for the team.
@@ -18464,7 +18464,7 @@ namespace MyNS
 		/// An OPTIONAL component: if it makes sense to talk about this activity variant in terms of whether or not it has been completed or what progress you have made in it, this will be returned. Otherwise, this will be NULL.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="completionStatus")]
-		public string CompletionStatus { get; set; }
+		public object CompletionStatus { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -18898,7 +18898,7 @@ namespace MyNS
 		/// A milestone need not have an active activity, but if there is one it will be returned here, along with any variant and additional information.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="activity")]
-		public string Activity { get; set; }
+		public object Activity { get; set; }
 		
 		/// <summary>
 		/// For the given quest there could be 0-to-Many challenges: mini quests that you can perform in the course of doing this quest, that may grant you rewards and benefits.
@@ -19652,7 +19652,7 @@ namespace MyNS
 		/// The plugs being inserted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="plug")]
-		public string Plug { get; set; }
+		public object Plug { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -19676,7 +19676,7 @@ namespace MyNS
 		/// The plugs being inserted.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="plug")]
-		public string Plug { get; set; }
+		public object Plug { get; set; }
 	}
 	
 	/// <summary>
@@ -19888,62 +19888,62 @@ namespace MyNS
 		///COMPONENT TYPE: CharacterActivities
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="activities")]
-		public string Activities { get; set; }
+		public object Activities { get; set; }
 		
 		/// <summary>
 		/// Base information about the character in question.
 		///COMPONENT TYPE: Characters
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="character")]
-		public string Character { get; set; }
+		public object Character { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Collectibles
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="collectibles")]
-		public string Collectibles { get; set; }
+		public object Collectibles { get; set; }
 		
 		/// <summary>
 		/// A "lookup" convenience component that can be used to quickly check if the character has access to items that can be used for purchasing.
 		///COMPONENT TYPE: CurrencyLookups
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currencyLookups")]
-		public string CurrencyLookups { get; set; }
+		public object CurrencyLookups { get; set; }
 		
 		/// <summary>
 		/// Equipped items on the character.
 		///COMPONENT TYPE: CharacterEquipment
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="equipment")]
-		public string Equipment { get; set; }
+		public object Equipment { get; set; }
 		
 		/// <summary>
 		/// The character-level non-equipped inventory items.
 		///COMPONENT TYPE: CharacterInventories
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="inventory")]
-		public string Inventory { get; set; }
+		public object Inventory { get; set; }
 		
 		/// <summary>
 		/// The set of components belonging to the player's instanced items.
 		///COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="itemComponents")]
-		public string ItemComponents { get; set; }
+		public object ItemComponents { get; set; }
 		
 		/// <summary>
 		/// Items available from Kiosks that are available to this specific character. 
 		///COMPONENT TYPE: Kiosks
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="kiosks")]
-		public string Kiosks { get; set; }
+		public object Kiosks { get; set; }
 		
 		/// <summary>
 		/// The loadouts available to the character.
 		///COMPONENT TYPE: CharacterLoadouts
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="loadouts")]
-		public string Loadouts { get; set; }
+		public object Loadouts { get; set; }
 		
 		/// <summary>
 		/// When sockets refer to reusable Plug Sets (see DestinyPlugSetDefinition for more info), this is the set of plugs and their states that are scoped to this character.
@@ -19951,40 +19951,40 @@ namespace MyNS
 		///COMPONENT TYPE: ItemSockets
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="plugSets")]
-		public string PlugSets { get; set; }
+		public object PlugSets { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: PresentationNodes
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="presentationNodes")]
-		public string PresentationNodes { get; set; }
+		public object PresentationNodes { get; set; }
 		
 		/// <summary>
 		/// Character progression data, including Milestones.
 		///COMPONENT TYPE: CharacterProgressions
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="progressions")]
-		public string Progressions { get; set; }
+		public object Progressions { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Records
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="records")]
-		public string Records { get; set; }
+		public object Records { get; set; }
 		
 		/// <summary>
 		/// Character rendering data - a minimal set of information about equipment and dyes used for rendering.
 		///COMPONENT TYPE: CharacterRenderData
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="renderData")]
-		public string RenderData { get; set; }
+		public object RenderData { get; set; }
 		
 		/// <summary>
 		/// The set of components belonging to the player's UNinstanced items. Because apparently now those too can have information relevant to the character's state.
 		///COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="uninstancedItemComponents")]
-		public string UninstancedItemComponents { get; set; }
+		public object UninstancedItemComponents { get; set; }
 	}
 	
 	/// <summary>
@@ -20002,13 +20002,13 @@ namespace MyNS
 		///COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="collectibleItemComponents")]
-		public string CollectibleItemComponents { get; set; }
+		public object CollectibleItemComponents { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Collectibles
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="collectibles")]
-		public string Collectibles { get; set; }
+		public object Collectibles { get; set; }
 	}
 	
 	/// <summary>
@@ -20030,7 +20030,7 @@ namespace MyNS
 		/// Basic info about the account that failed. Don't expect anything other than membership ID, Membership Type, and displayName to be populated.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="infoCard")]
-		public string InfoCard { get; set; }
+		public object InfoCard { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -20076,42 +20076,42 @@ namespace MyNS
 		///COMPONENT TYPE: ItemInstances
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="instance")]
-		public string Instance { get; set; }
+		public object Instance { get; set; }
 		
 		/// <summary>
 		/// Common data for the item relevant to its non-instanced properties.
 		///COMPONENT TYPE: ItemCommonData
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="item")]
-		public string Item { get; set; }
+		public object Item { get; set; }
 		
 		/// <summary>
 		/// Information specifically about the item's objectives.
 		///COMPONENT TYPE: ItemObjectives
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="objectives")]
-		public string Objectives { get; set; }
+		public object Objectives { get; set; }
 		
 		/// <summary>
 		/// Information specifically about the perks currently active on the item.
 		///COMPONENT TYPE: ItemPerks
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="perks")]
-		public string Perks { get; set; }
+		public object Perks { get; set; }
 		
 		/// <summary>
 		/// Information about objectives on Plugs for a given item. See the component's documentation for more info.
 		///COMPONENT TYPE: ItemPlugObjectives
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="plugObjectives")]
-		public string PlugObjectives { get; set; }
+		public object PlugObjectives { get; set; }
 		
 		/// <summary>
 		/// Information about how to render the item in 3D.
 		///COMPONENT TYPE: ItemRenderData
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="renderData")]
-		public string RenderData { get; set; }
+		public object RenderData { get; set; }
 		
 		/// <summary>
 		/// Information about the Reusable Plugs for sockets on an item. These are plugs that you can insert into the given socket regardless of if you actually own an instance of that plug: they are logic-driven plugs rather than inventory-driven.
@@ -20119,28 +20119,28 @@ namespace MyNS
 		/// COMPONENT TYPE: ItemReusablePlugs
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="reusablePlugs")]
-		public string ReusablePlugs { get; set; }
+		public object ReusablePlugs { get; set; }
 		
 		/// <summary>
 		/// Information about the sockets of the item: which are currently active, what potential sockets you could have and the stats/abilities/perks you can gain from them.
 		///COMPONENT TYPE: ItemSockets
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sockets")]
-		public string Sockets { get; set; }
+		public object Sockets { get; set; }
 		
 		/// <summary>
 		/// Information about the computed stats of the item: power, defense, etc...
 		///COMPONENT TYPE: ItemStats
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stats")]
-		public string Stats { get; set; }
+		public object Stats { get; set; }
 		
 		/// <summary>
 		/// Information about the talent grid attached to the item. Talent nodes can provide a variety of benefits and abilities, and in Destiny 2 are used almost exclusively for the character's "Builds".
 		///COMPONENT TYPE: ItemTalentGrids
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="talentGrid")]
-		public string TalentGrid { get; set; }
+		public object TalentGrid { get; set; }
 	}
 	
 	/// <summary>
@@ -20157,7 +20157,7 @@ namespace MyNS
 		///I know, Tetron; I know this is mixing UserServices concerns with DestinyServices concerns. But it's so damn convenient! https://www.youtube.com/watch?v=X5R-bB-gKVI
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="bnetMembership")]
-		public string BnetMembership { get; set; }
+		public object BnetMembership { get; set; }
 		
 		/// <summary>
 		/// Any Destiny account for whom we could successfully pull characters will be returned here, as the Platform-level summary of user data. (no character data, no Destiny account data other than the Membership ID and Type so you can make further queries)
@@ -20252,7 +20252,7 @@ namespace MyNS
 		/// This is only available if you are requesting yourself.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="platformSilver")]
-		public string PlatformSilver { get; set; }
+		public object PlatformSilver { get; set; }
 		
 		/// <summary>
 		/// A platform specific additional display name - ex: psn Real Name, bnet Unique Name, etc.
@@ -20322,40 +20322,40 @@ namespace MyNS
 		///COMPONENT TYPE: CharacterActivities
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterActivities")]
-		public string CharacterActivities { get; set; }
+		public object CharacterActivities { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Collectibles
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterCollectibles")]
-		public string CharacterCollectibles { get; set; }
+		public object CharacterCollectibles { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Craftables
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterCraftables")]
-		public string CharacterCraftables { get; set; }
+		public object CharacterCraftables { get; set; }
 		
 		/// <summary>
 		/// A "lookup" convenience component that can be used to quickly check if the character has access to items that can be used for purchasing.
 		///COMPONENT TYPE: CurrencyLookups
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterCurrencyLookups")]
-		public string CharacterCurrencyLookups { get; set; }
+		public object CharacterCurrencyLookups { get; set; }
 		
 		/// <summary>
 		/// The character's equipped items, keyed by the Character's Id.
 		///COMPONENT TYPE: CharacterEquipment
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterEquipment")]
-		public string CharacterEquipment { get; set; }
+		public object CharacterEquipment { get; set; }
 		
 		/// <summary>
 		/// The character-level non-equipped inventory items, keyed by the Character's Id.
 		///COMPONENT TYPE: CharacterInventories
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterInventories")]
-		public string CharacterInventories { get; set; }
+		public object CharacterInventories { get; set; }
 		
 		/// <summary>
 		/// Items available from Kiosks that are available to a specific character as opposed to the account as a whole. It must be combined with data from the profileKiosks property to get a full picture of the character's available items to check out of a kiosk.
@@ -20363,14 +20363,14 @@ namespace MyNS
 		///COMPONENT TYPE: Kiosks
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterKiosks")]
-		public string CharacterKiosks { get; set; }
+		public object CharacterKiosks { get; set; }
 		
 		/// <summary>
 		/// The character loadouts, keyed by the Character's Id.
 		///COMPONENT TYPE: CharacterLoadouts
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterLoadouts")]
-		public string CharacterLoadouts { get; set; }
+		public object CharacterLoadouts { get; set; }
 		
 		/// <summary>
 		/// When sockets refer to reusable Plug Sets (see DestinyPlugSetDefinition for more info), this is the set of plugs and their states, per character, that are character-scoped.
@@ -20378,39 +20378,39 @@ namespace MyNS
 		///COMPONENT TYPE: ItemSockets
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterPlugSets")]
-		public string CharacterPlugSets { get; set; }
+		public object CharacterPlugSets { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: PresentationNodes
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterPresentationNodes")]
-		public string CharacterPresentationNodes { get; set; }
+		public object CharacterPresentationNodes { get; set; }
 		
 		/// <summary>
 		/// Character-level progression data, keyed by the Character's Id.
 		///COMPONENT TYPE: CharacterProgressions
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterProgressions")]
-		public string CharacterProgressions { get; set; }
+		public object CharacterProgressions { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Records
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterRecords")]
-		public string CharacterRecords { get; set; }
+		public object CharacterRecords { get; set; }
 		
 		/// <summary>
 		/// Character rendering data - a minimal set of info needed to render a character in 3D - keyed by the Character's Id.
 		///COMPONENT TYPE: CharacterRenderData
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterRenderData")]
-		public string CharacterRenderData { get; set; }
+		public object CharacterRenderData { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: StringVariables
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characterStringVariables")]
-		public string CharacterStringVariables { get; set; }
+		public object CharacterStringVariables { get; set; }
 		
 		/// <summary>
 		/// Do you ever get the feeling that a system was designed *too* flexibly? That it can be used in so many different ways that you end up being unable to provide an easy to use abstraction for the mess that's happening under the surface?
@@ -20429,60 +20429,60 @@ namespace MyNS
 		///COMPONENT TYPE: Characters
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="characters")]
-		public string Characters { get; set; }
+		public object Characters { get; set; }
 		
 		/// <summary>
 		/// Information about instanced items across all returned characters, keyed by the item's instance ID.
 		///COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="itemComponents")]
-		public string ItemComponents { get; set; }
+		public object ItemComponents { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Metrics
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="metrics")]
-		public string Metrics { get; set; }
+		public object Metrics { get; set; }
 		
 		/// <summary>
 		/// Silver quantities for any platform on which this Profile plays destiny.
 		/// COMPONENT TYPE: PlatformSilver
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="platformSilver")]
-		public string PlatformSilver { get; set; }
+		public object PlatformSilver { get; set; }
 		
 		/// <summary>
 		/// The basic information about the Destiny Profile (formerly "Account").
 		///COMPONENT TYPE: Profiles
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profile")]
-		public string Profile { get; set; }
+		public object Profile { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Collectibles
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileCollectibles")]
-		public string ProfileCollectibles { get; set; }
+		public object ProfileCollectibles { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: SocialCommendations
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileCommendations")]
-		public string ProfileCommendations { get; set; }
+		public object ProfileCommendations { get; set; }
 		
 		/// <summary>
 		/// The profile-level currencies owned by the Destiny Profile.
 		///COMPONENT TYPE: ProfileCurrencies
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileCurrencies")]
-		public string ProfileCurrencies { get; set; }
+		public object ProfileCurrencies { get; set; }
 		
 		/// <summary>
 		/// The profile-level inventory of the Destiny Profile.
 		///COMPONENT TYPE: ProfileInventories
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileInventory")]
-		public string ProfileInventory { get; set; }
+		public object ProfileInventory { get; set; }
 		
 		/// <summary>
 		/// Items available from Kiosks that are available Profile-wide (i.e. across all characters)
@@ -20490,7 +20490,7 @@ namespace MyNS
 		///COMPONENT TYPE: Kiosks
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileKiosks")]
-		public string ProfileKiosks { get; set; }
+		public object ProfileKiosks { get; set; }
 		
 		/// <summary>
 		/// When sockets refer to reusable Plug Sets (see DestinyPlugSetDefinition for more info), this is the set of plugs and their states that are profile-scoped.
@@ -20498,38 +20498,38 @@ namespace MyNS
 		///COMPONENT TYPE: ItemSockets
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profilePlugSets")]
-		public string ProfilePlugSets { get; set; }
+		public object ProfilePlugSets { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: PresentationNodes
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profilePresentationNodes")]
-		public string ProfilePresentationNodes { get; set; }
+		public object ProfilePresentationNodes { get; set; }
 		
 		/// <summary>
 		/// When we have progression information - such as Checklists - that may apply profile-wide, it will be returned here rather than in the per-character progression data.
 		///COMPONENT TYPE: ProfileProgression
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileProgression")]
-		public string ProfileProgression { get; set; }
+		public object ProfileProgression { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Records
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileRecords")]
-		public string ProfileRecords { get; set; }
+		public object ProfileRecords { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: StringVariables
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileStringVariables")]
-		public string ProfileStringVariables { get; set; }
+		public object ProfileStringVariables { get; set; }
 		
 		/// <summary>
 		/// COMPONENT TYPE: Transitory
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="profileTransitoryData")]
-		public string ProfileTransitoryData { get; set; }
+		public object ProfileTransitoryData { get; set; }
 		
 		/// <summary>
 		/// Records the timestamp of when most components were last generated from the world server source. Unless the component type is specified in the documentation for secondaryComponentsMintedTimestamp, this value is sufficient to do data freshness.
@@ -20550,7 +20550,7 @@ namespace MyNS
 		///COMPONENT TYPE: VendorReceipts
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vendorReceipts")]
-		public string VendorReceipts { get; set; }
+		public object VendorReceipts { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -20616,7 +20616,7 @@ namespace MyNS
 		///COMPONENT TYPE: VendorCategories
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="categories")]
-		public string Categories { get; set; }
+		public object Categories { get; set; }
 		
 		/// <summary>
 		/// Sales, keyed by the vendorItemIndex of the item being sold. These are keyed by the Vendor Hash, so you will get one Sale Item Set Component per vendor returned.
@@ -20624,28 +20624,28 @@ namespace MyNS
 		///COMPONENT TYPE: VendorSales
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sales")]
-		public string Sales { get; set; }
+		public object Sales { get; set; }
 		
 		/// <summary>
 		/// A set of string variable values by hash for a public vendors context.
 		///COMPONENT TYPE: StringVariables
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stringVariables")]
-		public string StringVariables { get; set; }
+		public object StringVariables { get; set; }
 		
 		/// <summary>
 		/// For Vendors being returned, this will give you the information you need to group them and order them in the same way that the Bungie Companion app performs grouping. It will automatically be returned if you request the Vendors component.
 		///COMPONENT TYPE: Vendors
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vendorGroups")]
-		public string VendorGroups { get; set; }
+		public object VendorGroups { get; set; }
 		
 		/// <summary>
 		/// The base properties of the vendor. These are keyed by the Vendor Hash, so you will get one Vendor Component per vendor returned.
 		///COMPONENT TYPE: Vendors
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vendors")]
-		public string Vendors { get; set; }
+		public object Vendors { get; set; }
 	}
 	
 	/// <summary>
@@ -20661,42 +20661,42 @@ namespace MyNS
 		///COMPONENT TYPE: VendorCategories
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="categories")]
-		public string Categories { get; set; }
+		public object Categories { get; set; }
 		
 		/// <summary>
 		/// A "lookup" convenience component that can be used to quickly check if the character has access to items that can be used for purchasing.
 		///COMPONENT TYPE: CurrencyLookups
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currencyLookups")]
-		public string CurrencyLookups { get; set; }
+		public object CurrencyLookups { get; set; }
 		
 		/// <summary>
 		/// Item components, keyed by the vendorItemIndex of the active sale items.
 		///COMPONENT TYPE: [See inside the DestinyItemComponentSet contract for component types.]
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="itemComponents")]
-		public string ItemComponents { get; set; }
+		public object ItemComponents { get; set; }
 		
 		/// <summary>
 		/// Sales, keyed by the vendorItemIndex of the item being sold.
 		///COMPONENT TYPE: VendorSales
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sales")]
-		public string Sales { get; set; }
+		public object Sales { get; set; }
 		
 		/// <summary>
 		/// A map of string variable values by hash for this character context.
 		///COMPONENT TYPE: StringVariables
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stringVariables")]
-		public string StringVariables { get; set; }
+		public object StringVariables { get; set; }
 		
 		/// <summary>
 		/// The base properties of the vendor.
 		///COMPONENT TYPE: Vendors
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vendor")]
-		public string Vendor { get; set; }
+		public object Vendor { get; set; }
 	}
 	
 	/// <summary>
@@ -20712,14 +20712,14 @@ namespace MyNS
 		///COMPONENT TYPE: VendorCategories
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="categories")]
-		public string Categories { get; set; }
+		public object Categories { get; set; }
 		
 		/// <summary>
 		/// A "lookup" convenience component that can be used to quickly check if the character has access to items that can be used for purchasing.
 		///COMPONENT TYPE: CurrencyLookups
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="currencyLookups")]
-		public string CurrencyLookups { get; set; }
+		public object CurrencyLookups { get; set; }
 		
 		/// <summary>
 		/// The set of item detail components, one set of item components per Vendor. These are keyed by the Vendor Hash, so you will get one Item Component Set per vendor returned.
@@ -20734,28 +20734,28 @@ namespace MyNS
 		///COMPONENT TYPE: VendorSales
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="sales")]
-		public string Sales { get; set; }
+		public object Sales { get; set; }
 		
 		/// <summary>
 		/// A map of string variable values by hash for this character context.
 		///COMPONENT TYPE: StringVariables
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="stringVariables")]
-		public string StringVariables { get; set; }
+		public object StringVariables { get; set; }
 		
 		/// <summary>
 		/// For Vendors being returned, this will give you the information you need to group them and order them in the same way that the Bungie Companion app performs grouping. It will automatically be returned if you request the Vendors component.
 		///COMPONENT TYPE: Vendors
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vendorGroups")]
-		public string VendorGroups { get; set; }
+		public object VendorGroups { get; set; }
 		
 		/// <summary>
 		/// The base properties of the vendor. These are keyed by the Vendor Hash, so you will get one Vendor Component per vendor returned.
 		///COMPONENT TYPE: Vendors
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="vendors")]
-		public string Vendors { get; set; }
+		public object Vendors { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="")]
@@ -28672,7 +28672,7 @@ namespace MyNS
 		/// A destiny event will not necessarily have milestone "custom content", but if it does the details will be here.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="eventContent")]
-		public string EventContent { get; set; }
+		public object EventContent { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="icon")]
 		public string Icon { get; set; }
@@ -28684,7 +28684,7 @@ namespace MyNS
 		/// A destiny event does not necessarily have a related Milestone, but if it does the details will be returned here.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="milestoneDetails")]
-		public string MilestoneDetails { get; set; }
+		public object MilestoneDetails { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="subtitle")]
 		public string Subtitle { get; set; }

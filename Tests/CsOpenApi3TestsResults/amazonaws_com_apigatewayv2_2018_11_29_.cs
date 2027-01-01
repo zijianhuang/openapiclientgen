@@ -545,7 +545,7 @@ namespace MyNS
 	/// Supported only for HTTP APIs. You use response parameters to transform the HTTP response from a backend integration before returning the response to clients.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class ResponseParameters : System.Collections.Generic.Dictionary<string, System.String>
+	public class ResponseParameters : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -679,7 +679,7 @@ namespace MyNS
 	/// The route parameters.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RouteParameters : System.Collections.Generic.Dictionary<string, System.String>
+	public class RouteParameters : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	
@@ -819,7 +819,7 @@ namespace MyNS
 	/// The route settings map.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
-	public class RouteSettingsMap : System.Collections.Generic.Dictionary<string, System.String>
+	public class RouteSettingsMap : System.Collections.Generic.Dictionary<string, System.Object>
 	{
 	}
 	

@@ -41,7 +41,7 @@ namespace MyNS
 		/// Application specific response metadata. Must be set in the first response for streaming APIs.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="extensions")]
-		public string[] Extensions { get; set; }
+		public object[] Extensions { get; set; }
 	}
 	
 	/// <summary>

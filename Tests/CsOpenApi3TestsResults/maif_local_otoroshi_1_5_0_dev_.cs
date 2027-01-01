@@ -846,13 +846,13 @@ namespace MyNS
 		/// Excluding pattern
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="exclude")]
-		public string[] Exclude { get; set; }
+		public object[] Exclude { get; set; }
 		
 		/// <summary>
 		/// Including pattern
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="include")]
-		public string[] Include { get; set; }
+		public object[] Include { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/04")]
@@ -865,7 +865,7 @@ namespace MyNS
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="teams")]
-		public string[] Teams { get; set; }
+		public object[] Teams { get; set; }
 		
 		/// <summary>
 		/// Tenant id

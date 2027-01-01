@@ -1224,7 +1224,7 @@ namespace MyNS
 		/// The employees' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The employees' middle name
@@ -1906,7 +1906,7 @@ namespace MyNS
 		/// The employee summarys' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The employee summarys' next pay day
@@ -2139,7 +2139,7 @@ namespace MyNS
 		/// The employers' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The employers' name
@@ -2666,7 +2666,7 @@ namespace MyNS
 		/// The employer summarys' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The employer summarys' name
@@ -3399,7 +3399,7 @@ namespace MyNS
 		/// The pay codes' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The pay codes' next revision date
@@ -3854,7 +3854,7 @@ namespace MyNS
 		/// The pay schedules' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The pay schedules' name
@@ -3962,7 +3962,7 @@ namespace MyNS
 		/// The pensions' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The pensions' next revision date
@@ -5171,7 +5171,7 @@ namespace MyNS
 		/// The sub contractors' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The sub contractors' middle name
@@ -5484,7 +5484,7 @@ namespace MyNS
 		/// The third party job instructions' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The third party job instructions' pay load
@@ -5658,7 +5658,7 @@ namespace MyNS
 		/// The users' meta data
 		/// </summary>
 		[System.Runtime.Serialization.DataMember()]
-		public string MetaData { get; set; }
+		public object MetaData { get; set; }
 		
 		/// <summary>
 		/// The users' permissions

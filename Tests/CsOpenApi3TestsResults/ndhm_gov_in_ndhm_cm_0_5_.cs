@@ -232,21 +232,21 @@ namespace MyNS
 		public HITypeEnum[] HiTypes { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="hip")]
-		public string Hip { get; set; }
+		public object Hip { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="hiu")]
-		public string Hiu { get; set; }
+		public object Hiu { get; set; }
 		
 		/// <summary>
 		/// Required
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="patient")]
-		public string Patient { get; set; }
+		public object Patient { get; set; }
 		
 		/// <summary>
 		/// Required

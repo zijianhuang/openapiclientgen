@@ -2717,7 +2717,7 @@ namespace MyNS
 		/// Tags provided by Azure Tagging service.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="tags")]
-		public string Tags { get; set; }
+		public object Tags { get; set; }
 		
 		/// <summary>
 		/// Type of the object = [Microsoft.Migrate/assessmentProjects].

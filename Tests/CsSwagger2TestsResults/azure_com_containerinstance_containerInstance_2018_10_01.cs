@@ -1368,7 +1368,7 @@ namespace MyNS
 		/// The additional properties.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 	
 	public class OperationDisplay

@@ -174,7 +174,7 @@ namespace MyNS
 		/// The chart configuration in Chart.js format (JSON or Javascript).
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="chart")]
-		public string Chart { get; set; }
+		public object Chart { get; set; }
 		
 		/// <summary>
 		/// The output format of the chart, 'png', 'jpg', 'svg', or 'webp'.

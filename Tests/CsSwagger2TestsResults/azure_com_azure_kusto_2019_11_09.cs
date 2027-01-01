@@ -1719,7 +1719,7 @@ namespace MyNS
 		public string Origin { get; set; }
 		
 		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public string Properties { get; set; }
+		public object Properties { get; set; }
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -1884,7 +1884,7 @@ namespace MyNS
 		/// The restrictions because of which SKU cannot be used
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="restrictions")]
-		public string[] Restrictions { get; set; }
+		public object[] Restrictions { get; set; }
 		
 		/// <summary>
 		/// The tier of the SKU
