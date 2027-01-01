@@ -42,7 +42,10 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			try
 			{
 				var refinedName = renamer.RefineParameterName(p.Name);
-				var pt = p.Schema?.Type?.GetJsonSchemaTypeString().ToLowerOrdinal();
+				if (p.Name== "last_offset"){
+					Console.WriteLine("debug");	
+				}
+				var pt = p.Schema?.Type?.ToJsonSchemaTypeString().ToLowerOrdinal();
 				var r = new ParameterDescription()
 				{
 					Name = refinedName, //azure.com\apimanagement-apimapis has $ in query parameter

@@ -65,7 +65,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				try
 				{
 					codeTypeReference = com2CodeDom.PropertySchemaToCodeTypeReference(content.Schema, actionName, "Return");
-					Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(content.Schema.Type?.GetJsonSchemaTypeString().ToLowerOrdinal(), content.Schema.Format);
+					Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(content.Schema.Type?.ToJsonSchemaTypeString().ToLowerOrdinal(), content.Schema.Format);
 					codeTypeReference.UserData[Fonlow.TypeScriptCodeDom.UserDataKeys.FieldTypeInfo] = new Fonlow.TypeScriptCodeDom.FieldTypeInfo
 					{
 						ClrType = simpleType, // client codes won't care about the other properties
@@ -88,7 +88,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					if (schemaType != null)
 					{
 						string schemaFormat = content.Schema.Format;
-						Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToString().ToLowerOrdinal(), schemaFormat);
+						Type type = TypeRefHelper.PrimitiveSwaggerTypeToClrType(schemaType.ToJsonSchemaTypeString().ToLowerOrdinal(), schemaFormat);
 						return Tuple.Create(new CodeTypeReference(type), type == typeOfString);
 					}
 				}

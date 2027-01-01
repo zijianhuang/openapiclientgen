@@ -253,7 +253,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 			//bool propertyNameAdjusted = propertyName != refId;
 
 			var primitivePropertyType = propertySchema.Type;
-			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType.GetJsonSchemaTypeString().ToLowerOrdinal());
+			bool isPrimitiveType = TypeRefHelper.IsPrimitiveTypeOfOA(primitivePropertyType.ToJsonSchemaTypeString().ToLowerOrdinal());
 			bool isRequired = schema.Required!= null && schema.Required.Contains(refId); //compare with the original key
 			CodeMemberField clientProperty;
 
@@ -363,7 +363,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if (propertySchema.Enum == null || propertySchema.Enum.Count == 0) // for primitive type
 				{
-					Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType.GetJsonSchemaTypeString().ToLowerOrdinal(), propertySchema.Format);
+					Type simpleType = TypeRefHelper.PrimitiveSwaggerTypeToClrType(primitivePropertyType.ToJsonSchemaTypeString().ToLowerOrdinal(), propertySchema.Format);
 					clientProperty = CreatePropertyOfType(propertyName, simpleType, isRequired);
 					SetClientPropertyTypeInfo(clientProperty, false, false, simpleType);
 				}
@@ -393,7 +393,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 					SetClientPropertyTypeInfo(clientProperty, false, false);
 				}
-				else if (primitivePropertyType != JsonSchemaType.String && TypeAliasDic.TryGet(primitivePropertyType.GetJsonSchemaTypeString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
+				else if (primitivePropertyType != JsonSchemaType.String && TypeAliasDic.TryGet(primitivePropertyType.ToJsonSchemaTypeString().ToLowerOrdinal(), out string aliasTypeName)) //check TypeAliasDic
 				{
 					var r = new CodeTypeReference(aliasTypeName);
 					clientProperty = CreateProperty(r, propertyName, isRequired);
