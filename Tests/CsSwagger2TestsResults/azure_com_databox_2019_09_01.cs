@@ -2775,6 +2775,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a job.
+		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/jobs/{jobName}
+		/// </summary>
+		/// <param name="subscriptionId">The Subscription Id</param>
+		/// <param name="resourceGroupName">The Resource Group Name</param>
+		/// <param name="jobName">The name of the job Resource within the specified resource group. job names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API Version</param>
+		public async Task Jobs_DeleteAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBox/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified job.
 		/// Jobs_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/jobs/{jobName}
 		/// </summary>
@@ -2805,64 +2831,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a new job with the specified parameters. Existing job cannot be updated with this API and should instead be updated with the Update job API.
-		/// Jobs_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/jobs/{jobName}
-		/// </summary>
-		/// <param name="subscriptionId">The Subscription Id</param>
-		/// <param name="resourceGroupName">The Resource Group Name</param>
-		/// <param name="jobName">The name of the job Resource within the specified resource group. job names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API Version</param>
-		/// <param name="requestBody">Job details from request body.</param>
-		/// <returns>Job object.</returns>
-		public async Task<JobResource> Jobs_CreateAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version, JobResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBox/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<JobResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a job.
-		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/jobs/{jobName}
-		/// </summary>
-		/// <param name="subscriptionId">The Subscription Id</param>
-		/// <param name="resourceGroupName">The Resource Group Name</param>
-		/// <param name="jobName">The name of the job Resource within the specified resource group. job names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API Version</param>
-		public async Task Jobs_DeleteAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBox/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates the properties of an existing job.
 		/// Jobs_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/jobs/{jobName}
 		/// </summary>
@@ -2879,6 +2847,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBox/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<JobResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new job with the specified parameters. Existing job cannot be updated with this API and should instead be updated with the Update job API.
+		/// Jobs_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/jobs/{jobName}
+		/// </summary>
+		/// <param name="subscriptionId">The Subscription Id</param>
+		/// <param name="resourceGroupName">The Resource Group Name</param>
+		/// <param name="jobName">The name of the job Resource within the specified resource group. job names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API Version</param>
+		/// <param name="requestBody">Job details from request body.</param>
+		/// <returns>Job object.</returns>
+		public async Task<JobResource> Jobs_CreateAsync(string subscriptionId, string resourceGroupName, string jobName, string api_version, JobResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBox/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

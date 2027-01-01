@@ -88,7 +88,7 @@ namespace MyNS
 	/// Information specific to the monitor service that gives more contextual details about the alert.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AlertContext
+	public class AlertContext : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -96,7 +96,7 @@ namespace MyNS
 	/// Config which would be used for displaying the data in portal.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class EgressConfig
+	public class EgressConfig : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

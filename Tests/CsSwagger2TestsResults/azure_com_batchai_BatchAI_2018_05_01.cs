@@ -2813,6 +2813,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Workspace.
+		/// Workspaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
+		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Specifies the version of API used for this request.</param>
+		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task Workspaces_DeleteAsync(string resourceGroupName, string workspaceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about a Workspace.
 		/// Workspaces_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}
 		/// </summary>
@@ -2828,6 +2855,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Workspace>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates properties of a Workspace.
+		/// Workspaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
+		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Specifies the version of API used for this request.</param>
+		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
+		/// <param name="requestBody">Additional parameters for workspace update.</param>
+		/// <returns>The operation was successful. The response contains the Workspace entity.</returns>
+		public async Task<Workspace> Workspaces_UpdateAsync(string resourceGroupName, string workspaceName, string api_version, string subscriptionId, WorkspaceUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2858,65 +2917,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Workspace>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Workspace.
-		/// Workspaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
-		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Specifies the version of API used for this request.</param>
-		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task Workspaces_DeleteAsync(string resourceGroupName, string workspaceName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates properties of a Workspace.
-		/// Workspaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
-		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Specifies the version of API used for this request.</param>
-		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
-		/// <param name="requestBody">Additional parameters for workspace update.</param>
-		/// <returns>The operation was successful. The response contains the Workspace entity.</returns>
-		public async Task<Workspace> Workspaces_UpdateAsync(string resourceGroupName, string workspaceName, string api_version, string subscriptionId, WorkspaceUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2966,6 +2966,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Cluster.
+		/// Clusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/clusters/{clusterName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
+		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="clusterName">The name of the cluster within the specified resource group. Cluster names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Specifies the version of API used for this request.</param>
+		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task Clusters_DeleteAsync(string resourceGroupName, string workspaceName, string clusterName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about a Cluster.
 		/// Clusters_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/clusters/{clusterName}
 		/// </summary>
@@ -2985,6 +3016,42 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Cluster>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates properties of a Cluster.
+		/// Clusters_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/clusters/{clusterName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
+		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="clusterName">The name of the cluster within the specified resource group. Cluster names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Specifies the version of API used for this request.</param>
+		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
+		/// <param name="requestBody">Additional parameters for cluster update.</param>
+		/// <returns>The operation was successful. The response contains the Cluster entity.</returns>
+		public async Task<Cluster> Clusters_UpdateAsync(string resourceGroupName, string workspaceName, string clusterName, string api_version, string subscriptionId, ClusterUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3019,73 +3086,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Cluster>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Cluster.
-		/// Clusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/clusters/{clusterName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
-		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="clusterName">The name of the cluster within the specified resource group. Cluster names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Specifies the version of API used for this request.</param>
-		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task Clusters_DeleteAsync(string resourceGroupName, string workspaceName, string clusterName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates properties of a Cluster.
-		/// Clusters_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/clusters/{clusterName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
-		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="clusterName">The name of the cluster within the specified resource group. Cluster names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Specifies the version of API used for this request.</param>
-		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
-		/// <param name="requestBody">Additional parameters for cluster update.</param>
-		/// <returns>The operation was successful. The response contains the Cluster entity.</returns>
-		public async Task<Cluster> Clusters_UpdateAsync(string resourceGroupName, string workspaceName, string clusterName, string api_version, string subscriptionId, ClusterUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3168,6 +3168,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an Experiment.
+		/// Experiments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/experiments/{experimentName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
+		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="experimentName">The name of the experiment. Experiment names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Specifies the version of API used for this request.</param>
+		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task Experiments_DeleteAsync(string resourceGroupName, string workspaceName, string experimentName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about an Experiment.
 		/// Experiments_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/experiments/{experimentName}
 		/// </summary>
@@ -3234,37 +3265,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an Experiment.
-		/// Experiments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/experiments/{experimentName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
-		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="experimentName">The name of the experiment. Experiment names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Specifies the version of API used for this request.</param>
-		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task Experiments_DeleteAsync(string resourceGroupName, string workspaceName, string experimentName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets a list of Jobs within the specified Experiment.
 		/// Jobs_ListByExperiment subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/experiments/{experimentName}/jobs
 		/// </summary>
@@ -3294,6 +3294,41 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<JobListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a Job.
+		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/experiments/{experimentName}/jobs/{jobName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
+		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="experimentName">The name of the experiment. Experiment names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="jobName">The name of the job within the specified resource group. Job names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Specifies the version of API used for this request.</param>
+		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task Jobs_DeleteAsync(string resourceGroupName, string workspaceName, string experimentName, string jobName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3371,41 +3406,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Job>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Job.
-		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/experiments/{experimentName}/jobs/{jobName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
-		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="experimentName">The name of the experiment. Experiment names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="jobName">The name of the job within the specified resource group. Job names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Specifies the version of API used for this request.</param>
-		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task Jobs_DeleteAsync(string resourceGroupName, string workspaceName, string experimentName, string jobName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3566,6 +3566,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a File Server.
+		/// FileServers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/fileServers/{fileServerName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
+		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="fileServerName">The name of the file server within the specified resource group. File server names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Specifies the version of API used for this request.</param>
+		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task FileServers_DeleteAsync(string resourceGroupName, string workspaceName, string fileServerName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/fileServers/"+ (fileServerName==null? "" : System.Uri.EscapeDataString(fileServerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about a File Server.
 		/// FileServers_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/fileServers/{fileServerName}
 		/// </summary>
@@ -3627,37 +3658,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<FileServer>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a File Server.
-		/// FileServers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BatchAI/workspaces/{workspaceName}/fileServers/{fileServerName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.</param>
-		/// <param name="workspaceName">The name of the workspace. Workspace names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="fileServerName">The name of the file server within the specified resource group. File server names can only contain a combination of alphanumeric characters along with dash (-) and underscore (_). The name must be from 1 through 64 characters long.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Specifies the version of API used for this request.</param>
-		/// <param name="subscriptionId">The subscriptionID for the Azure user.</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task FileServers_DeleteAsync(string resourceGroupName, string workspaceName, string fileServerName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BatchAI/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/fileServers/"+ (fileServerName==null? "" : System.Uri.EscapeDataString(fileServerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

@@ -377,7 +377,7 @@ namespace MyNS
 	/// The resource model definition for a ARM proxy resource. It will have everything other than required location and tags
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ProxyResource
+	public class ProxyResource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -646,6 +646,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// The Delete ManagedNetworks operation deletes a Managed Network Resource, specified by the  resource group and Managed Network name
+		/// ManagedNetworks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="managedNetworkName">The name of the Managed Network.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task ManagedNetworks_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// The Get ManagedNetworks operation gets a Managed Network Resource, specified by the resource group and Managed Network name
 		/// ManagedNetworks_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}
 		/// </summary>
@@ -658,6 +682,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ManagedNetwork>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the specified Managed Network resource tags.
+		/// ManagedNetworks_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="managedNetworkName">The name of the Managed Network.</param>
+		/// <param name="requestBody">Parameters supplied to update application gateway tags and/or scope.</param>
+		/// <returns>Update successful. The operation returns the updated Managed Network resource.</returns>
+		public async Task<ManagedNetwork> ManagedNetworks_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName, ManagedNetworkUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -701,59 +754,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// The Delete ManagedNetworks operation deletes a Managed Network Resource, specified by the  resource group and Managed Network name
-		/// ManagedNetworks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="managedNetworkName">The name of the Managed Network.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task ManagedNetworks_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the specified Managed Network resource tags.
-		/// ManagedNetworks_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="managedNetworkName">The name of the Managed Network.</param>
-		/// <param name="requestBody">Parameters supplied to update application gateway tags and/or scope.</param>
-		/// <returns>Update successful. The operation returns the updated Managed Network resource.</returns>
-		public async Task<ManagedNetwork> ManagedNetworks_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName, ManagedNetworkUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ManagedNetwork>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// The ListByManagedNetwork ManagedNetworkGroup operation retrieves all the Managed Network Groups in a specified Managed Networks in a paginated format.
 		/// ManagedNetworkGroups_ListByManagedNetwork subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}/managedNetworkGroups
 		/// </summary>
@@ -777,6 +777,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManagedNetworkGroupListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// The Delete ManagedNetworkGroups operation deletes a Managed Network Group specified by the resource group, Managed Network name, and group name
+		/// ManagedNetworkGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}/managedNetworkGroups/{managedNetworkGroupName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="managedNetworkName">The name of the Managed Network.</param>
+		/// <param name="managedNetworkGroupName">The name of the Managed Network Group.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task ManagedNetworkGroups_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName, string managedNetworkGroupName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"/managedNetworkGroups/"+ (managedNetworkGroupName==null? "" : System.Uri.EscapeDataString(managedNetworkGroupName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -842,31 +867,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// The Delete ManagedNetworkGroups operation deletes a Managed Network Group specified by the resource group, Managed Network name, and group name
-		/// ManagedNetworkGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}/managedNetworkGroups/{managedNetworkGroupName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="managedNetworkName">The name of the Managed Network.</param>
-		/// <param name="managedNetworkGroupName">The name of the Managed Network Group.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task ManagedNetworkGroups_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName, string managedNetworkGroupName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"/managedNetworkGroups/"+ (managedNetworkGroupName==null? "" : System.Uri.EscapeDataString(managedNetworkGroupName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// The ListByManagedNetwork PeeringPolicies operation retrieves all the Managed Network Peering Policies in a specified Managed Network, in a paginated format.
 		/// ManagedNetworkPeeringPolicies_ListByManagedNetwork subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}/managedNetworkPeeringPolicies
 		/// </summary>
@@ -890,6 +890,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManagedNetworkPeeringPolicyListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// The Delete ManagedNetworkPeeringPolicies operation deletes a Managed Network Peering Policy, specified by the  resource group, Managed Network name, and peering policy name
+		/// ManagedNetworkPeeringPolicies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}/managedNetworkPeeringPolicies/{managedNetworkPeeringPolicyName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="managedNetworkName">The name of the Managed Network.</param>
+		/// <param name="managedNetworkPeeringPolicyName">The name of the Managed Network Peering Policy.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task ManagedNetworkPeeringPolicies_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName, string managedNetworkPeeringPolicyName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"/managedNetworkPeeringPolicies/"+ (managedNetworkPeeringPolicyName==null? "" : System.Uri.EscapeDataString(managedNetworkPeeringPolicyName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -955,31 +980,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// The Delete ManagedNetworkPeeringPolicies operation deletes a Managed Network Peering Policy, specified by the  resource group, Managed Network name, and peering policy name
-		/// ManagedNetworkPeeringPolicies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedNetwork/managedNetworks/{managedNetworkName}/managedNetworkPeeringPolicies/{managedNetworkPeeringPolicyName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="managedNetworkName">The name of the Managed Network.</param>
-		/// <param name="managedNetworkPeeringPolicyName">The name of the Managed Network Peering Policy.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task ManagedNetworkPeeringPolicies_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string managedNetworkName, string managedNetworkPeeringPolicyName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ManagedNetwork/managedNetworks/"+ (managedNetworkName==null? "" : System.Uri.EscapeDataString(managedNetworkName))+"/managedNetworkPeeringPolicies/"+ (managedNetworkPeeringPolicyName==null? "" : System.Uri.EscapeDataString(managedNetworkPeeringPolicyName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get the specified scope assignment.
 		/// ScopeAssignments_List {scope}/providers/Microsoft.ManagedNetwork/scopeAssignments
 		/// </summary>
@@ -996,6 +996,29 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ScopeAssignmentListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a scope assignment.
+		/// ScopeAssignments_Delete {scope}/providers/Microsoft.ManagedNetwork/scopeAssignments/{scopeAssignmentName}
+		/// </summary>
+		/// <param name="scope">The scope of the scope assignment to delete.</param>
+		/// <param name="scopeAssignmentName">The name of the scope assignment to delete.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Delete Succeed.</returns>
+		public async Task ScopeAssignments_DeleteAsync(string scope, string scopeAssignmentName, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.ManagedNetwork/scopeAssignments/"+ (scopeAssignmentName==null? "" : System.Uri.EscapeDataString(scopeAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1049,29 +1072,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ScopeAssignment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a scope assignment.
-		/// ScopeAssignments_Delete {scope}/providers/Microsoft.ManagedNetwork/scopeAssignments/{scopeAssignmentName}
-		/// </summary>
-		/// <param name="scope">The scope of the scope assignment to delete.</param>
-		/// <param name="scopeAssignmentName">The name of the scope assignment to delete.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Delete Succeed.</returns>
-		public async Task ScopeAssignments_DeleteAsync(string scope, string scopeAssignmentName, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.ManagedNetwork/scopeAssignments/"+ (scopeAssignmentName==null? "" : System.Uri.EscapeDataString(scopeAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

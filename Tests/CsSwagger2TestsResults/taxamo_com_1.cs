@@ -4380,6 +4380,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete transaction
+		/// CancelTransaction api/v1/transactions/{key}
+		/// </summary>
+		/// <param name="key">Transaction key</param>
+		/// <returns>OK</returns>
+		public async Task<CancelTransactionOut> CancelTransactionAsync(string key)
+		{
+			var requestUri = "api/v1/transactions/"+ (key==null? "" : System.Uri.EscapeDataString(key));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CancelTransactionOut>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve transaction data.
 		/// GetTransaction api/v1/transactions/{key}
 		/// </summary>
@@ -4421,29 +4444,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<UpdateTransactionOut>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete transaction
-		/// CancelTransaction api/v1/transactions/{key}
-		/// </summary>
-		/// <param name="key">Transaction key</param>
-		/// <returns>OK</returns>
-		public async Task<CancelTransactionOut> CancelTransactionAsync(string key)
-		{
-			var requestUri = "api/v1/transactions/"+ (key==null? "" : System.Uri.EscapeDataString(key));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CancelTransactionOut>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

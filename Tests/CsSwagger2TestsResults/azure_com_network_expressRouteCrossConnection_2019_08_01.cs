@@ -455,19 +455,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Update the specified ExpressRouteCrossConnection.
-		/// ExpressRouteCrossConnections_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}
+		/// Updates an express route cross connection tags.
+		/// ExpressRouteCrossConnections_UpdateTags subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="crossConnectionName">The name of the ExpressRouteCrossConnection.</param>
+		/// <param name="crossConnectionName">The name of the cross connection.</param>
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters supplied to the update express route crossConnection operation.</param>
+		/// <param name="requestBody">Parameters supplied to update express route cross connection tags.</param>
 		/// <returns>Update successful. The operation returns the resulting ExpressRouteCrossConnection resource.</returns>
-		public async Task<ExpressRouteCrossConnection> ExpressRouteCrossConnections_CreateOrUpdateAsync(string resourceGroupName, string crossConnectionName, string api_version, string subscriptionId, ExpressRouteCrossConnection requestBody)
+		public async Task<ExpressRouteCrossConnection> ExpressRouteCrossConnections_UpdateTagsAsync(string resourceGroupName, string crossConnectionName, string api_version, string subscriptionId, object requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteCrossConnections/"+ (crossConnectionName==null? "" : System.Uri.EscapeDataString(crossConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -484,19 +484,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates an express route cross connection tags.
-		/// ExpressRouteCrossConnections_UpdateTags subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}
+		/// Update the specified ExpressRouteCrossConnection.
+		/// ExpressRouteCrossConnections_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="crossConnectionName">The name of the cross connection.</param>
+		/// <param name="crossConnectionName">The name of the ExpressRouteCrossConnection.</param>
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters supplied to update express route cross connection tags.</param>
+		/// <param name="requestBody">Parameters supplied to the update express route crossConnection operation.</param>
 		/// <returns>Update successful. The operation returns the resulting ExpressRouteCrossConnection resource.</returns>
-		public async Task<ExpressRouteCrossConnection> ExpressRouteCrossConnections_UpdateTagsAsync(string resourceGroupName, string crossConnectionName, string api_version, string subscriptionId, object requestBody)
+		public async Task<ExpressRouteCrossConnection> ExpressRouteCrossConnections_CreateOrUpdateAsync(string resourceGroupName, string crossConnectionName, string api_version, string subscriptionId, ExpressRouteCrossConnection requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteCrossConnections/"+ (crossConnectionName==null? "" : System.Uri.EscapeDataString(crossConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -531,6 +531,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ExpressRouteCrossConnectionPeeringList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the specified peering from the ExpressRouteCrossConnection.
+		/// ExpressRouteCrossConnectionPeerings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="crossConnectionName">The name of the ExpressRouteCrossConnection.</param>
+		/// <param name="peeringName">The name of the peering.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task ExpressRouteCrossConnectionPeerings_DeleteAsync(string resourceGroupName, string crossConnectionName, string peeringName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteCrossConnections/"+ (crossConnectionName==null? "" : System.Uri.EscapeDataString(crossConnectionName))+"/peerings/"+ (peeringName==null? "" : System.Uri.EscapeDataString(peeringName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -588,31 +613,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ExpressRouteCrossConnectionPeering>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified peering from the ExpressRouteCrossConnection.
-		/// ExpressRouteCrossConnectionPeerings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="crossConnectionName">The name of the ExpressRouteCrossConnection.</param>
-		/// <param name="peeringName">The name of the peering.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task ExpressRouteCrossConnectionPeerings_DeleteAsync(string resourceGroupName, string crossConnectionName, string peeringName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteCrossConnections/"+ (crossConnectionName==null? "" : System.Uri.EscapeDataString(crossConnectionName))+"/peerings/"+ (peeringName==null? "" : System.Uri.EscapeDataString(peeringName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

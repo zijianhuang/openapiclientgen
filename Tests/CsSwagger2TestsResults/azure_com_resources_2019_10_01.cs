@@ -679,7 +679,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ErrorResponse
+	public class ErrorResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1870,6 +1870,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a deployment from the deployment history.
+		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
+		/// Deployments_DeleteAtManagementGroupScope providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}
+		/// </summary>
+		/// <param name="groupId">The management group ID.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="deploymentName">The name of the deployment.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		public async Task Deployments_DeleteAtManagementGroupScopeAsync(string groupId, string deploymentName, string api_version)
+		{
+			var requestUri = "providers/Microsoft.Management/managementGroups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a deployment.
 		/// Deployments_GetAtManagementGroupScope providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}
 		/// </summary>
@@ -1928,35 +1957,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeploymentExtended>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a deployment from the deployment history.
-		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
-		/// Deployments_DeleteAtManagementGroupScope providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}
-		/// </summary>
-		/// <param name="groupId">The management group ID.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="deploymentName">The name of the deployment.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_DeleteAtManagementGroupScopeAsync(string groupId, string deploymentName, string api_version)
-		{
-			var requestUri = "providers/Microsoft.Management/managementGroups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2174,6 +2174,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a deployment from the deployment history.
+		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
+		/// Deployments_DeleteAtTenantScope providers/Microsoft.Resources/deployments/{deploymentName}
+		/// </summary>
+		/// <param name="deploymentName">The name of the deployment.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		public async Task Deployments_DeleteAtTenantScopeAsync(string deploymentName, string api_version)
+		{
+			var requestUri = "providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a deployment.
 		/// Deployments_GetAtTenantScope providers/Microsoft.Resources/deployments/{deploymentName}
 		/// </summary>
@@ -2224,31 +2249,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeploymentExtended>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a deployment from the deployment history.
-		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
-		/// Deployments_DeleteAtTenantScope providers/Microsoft.Resources/deployments/{deploymentName}
-		/// </summary>
-		/// <param name="deploymentName">The name of the deployment.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_DeleteAtTenantScopeAsync(string deploymentName, string api_version)
-		{
-			var requestUri = "providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2495,6 +2495,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a deployment from the deployment history.
+		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
+		/// Deployments_DeleteAtSubscriptionScope subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}
+		/// </summary>
+		/// <param name="deploymentName">The name of the deployment.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		public async Task Deployments_DeleteAtSubscriptionScopeAsync(string deploymentName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a deployment.
 		/// Deployments_GetAtSubscriptionScope subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}
 		/// </summary>
@@ -2547,32 +2573,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeploymentExtended>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a deployment from the deployment history.
-		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
-		/// Deployments_DeleteAtSubscriptionScope subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}
-		/// </summary>
-		/// <param name="deploymentName">The name of the deployment.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Deployments_DeleteAtSubscriptionScopeAsync(string deploymentName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2946,6 +2946,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a resource group.
+		/// When you delete a resource group, all of its resources are also deleted. Deleting a resource group deletes all of its template deployments and currently stored operations.
+		/// ResourceGroups_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group to delete. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task ResourceGroups_DeleteAsync(string resourceGroupName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a resource group.
 		/// ResourceGroups_Get subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}
 		/// </summary>
@@ -2960,6 +2987,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ResourceGroup>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a resource group.
+		/// Resource groups can be updated through a simple PATCH operation to a group address. The format of the request is the same as that for creating a resource group. If a field is unspecified, the current value is retained.
+		/// ResourceGroups_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group to update. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <param name="requestBody">Parameters supplied to update a resource group.</param>
+		/// <returns>OK - Returns information about the resource group.</returns>
+		public async Task<ResourceGroup> ResourceGroups_UpdateAsync(string resourceGroupName, string api_version, string subscriptionId, ResourceGroupPatchable requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2989,65 +3048,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ResourceGroup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a resource group.
-		/// When you delete a resource group, all of its resources are also deleted. Deleting a resource group deletes all of its template deployments and currently stored operations.
-		/// ResourceGroups_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group to delete. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task ResourceGroups_DeleteAsync(string resourceGroupName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a resource group.
-		/// Resource groups can be updated through a simple PATCH operation to a group address. The format of the request is the same as that for creating a resource group. If a field is unspecified, the current value is retained.
-		/// ResourceGroups_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group to update. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <param name="requestBody">Parameters supplied to update a resource group.</param>
-		/// <returns>OK - Returns information about the resource group.</returns>
-		public async Task<ResourceGroup> ResourceGroups_UpdateAsync(string resourceGroupName, string api_version, string subscriptionId, ResourceGroupPatchable requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3195,6 +3195,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a deployment from the deployment history.
+		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. Deleting a template deployment does not affect the state of the resource group. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
+		/// Deployments_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group with the deployment to delete. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="deploymentName">The name of the deployment.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		public async Task Deployments_DeleteAsync(string resourceGroupName, string deploymentName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a deployment.
 		/// Deployments_Get subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}
 		/// </summary>
@@ -3255,36 +3285,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeploymentExtended>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a deployment from the deployment history.
-		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. Deleting a template deployment does not affect the state of the resource group. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
-		/// Deployments_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group with the deployment to delete. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="deploymentName">The name of the deployment.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Deployments_DeleteAsync(string resourceGroupName, string deploymentName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3425,6 +3425,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a resource.
+		/// Resources_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource to delete. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="resourceProviderNamespace">The namespace of the resource provider.</param>
+		/// <param name="parentResourcePath">The parent resource identity.</param>
+		/// <param name="resourceType">The resource type.</param>
+		/// <param name="resourceName">The name of the resource to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task Resources_DeleteAsync(string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a resource.
 		/// Resources_Get subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}
 		/// </summary>
@@ -3443,6 +3473,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GenericResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a resource.
+		/// Resources_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group for the resource. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="resourceProviderNamespace">The namespace of the resource provider.</param>
+		/// <param name="parentResourcePath">The parent resource identity.</param>
+		/// <param name="resourceType">The resource type of the resource to update.</param>
+		/// <param name="resourceName">The name of the resource to update.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <param name="requestBody">Parameters for updating the resource.</param>
+		/// <returns>OK - Returns information about the resource.</returns>
+		public async Task<GenericResource> Resources_UpdateAsync(string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string api_version, string subscriptionId, GenericResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3476,71 +3541,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GenericResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a resource.
-		/// Resources_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource to delete. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="resourceProviderNamespace">The namespace of the resource provider.</param>
-		/// <param name="parentResourcePath">The parent resource identity.</param>
-		/// <param name="resourceType">The resource type.</param>
-		/// <param name="resourceName">The name of the resource to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task Resources_DeleteAsync(string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a resource.
-		/// Resources_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group for the resource. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="resourceProviderNamespace">The namespace of the resource provider.</param>
-		/// <param name="parentResourcePath">The parent resource identity.</param>
-		/// <param name="resourceType">The resource type of the resource to update.</param>
-		/// <param name="resourceName">The name of the resource to update.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <param name="requestBody">Parameters for updating the resource.</param>
-		/// <returns>OK - Returns information about the resource.</returns>
-		public async Task<GenericResource> Resources_UpdateAsync(string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string api_version, string subscriptionId, GenericResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3609,6 +3609,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a predefined tag name.
+		/// This operation allows deleting a name from the list of predefined tag names for the given subscription. The name being deleted must not be in use as a tag name for any resource. All predefined values for the given name must have already been deleted.
+		/// Tags_Delete subscriptions/{subscriptionId}/tagNames/{tagName}
+		/// </summary>
+		/// <param name="tagName">The name of the tag.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>Predefined tag name successfully deleted.</returns>
+		public async Task Tags_DeleteAsync(string tagName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/tagNames/"+ (tagName==null? "" : System.Uri.EscapeDataString(tagName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Creates a predefined tag name.
 		/// This operation allows adding a name to the list of predefined tag names for the given subscription. A tag name can have a maximum of 512 characters and is case-insensitive. Tag names cannot have the following prefixes which are reserved for Azure use: 'microsoft', 'azure', 'windows'.
 		/// Tags_CreateOrUpdate subscriptions/{subscriptionId}/tagNames/{tagName}
@@ -3635,17 +3659,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a predefined tag name.
-		/// This operation allows deleting a name from the list of predefined tag names for the given subscription. The name being deleted must not be in use as a tag name for any resource. All predefined values for the given name must have already been deleted.
-		/// Tags_Delete subscriptions/{subscriptionId}/tagNames/{tagName}
+		/// Deletes a predefined tag value for a predefined tag name.
+		/// This operation allows deleting a value from the list of predefined values for an existing predefined tag name. The value being deleted must not be in use as a tag value for the given tag name for any resource.
+		/// Tags_DeleteValue subscriptions/{subscriptionId}/tagNames/{tagName}/tagValues/{tagValue}
 		/// </summary>
 		/// <param name="tagName">The name of the tag.</param>
+		/// <param name="tagValue">The value of the tag to delete.</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
 		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>Predefined tag name successfully deleted.</returns>
-		public async Task Tags_DeleteAsync(string tagName, string api_version, string subscriptionId)
+		/// <returns>Predefined tag value successfully deleted.</returns>
+		public async Task Tags_DeleteValueAsync(string tagName, string tagValue, string api_version, string subscriptionId)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/tagNames/"+ (tagName==null? "" : System.Uri.EscapeDataString(tagName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/tagNames/"+ (tagName==null? "" : System.Uri.EscapeDataString(tagName))+"/tagValues/"+ (tagValue==null? "" : System.Uri.EscapeDataString(tagValue))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -3686,18 +3711,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a predefined tag value for a predefined tag name.
-		/// This operation allows deleting a value from the list of predefined values for an existing predefined tag name. The value being deleted must not be in use as a tag value for the given tag name for any resource.
-		/// Tags_DeleteValue subscriptions/{subscriptionId}/tagNames/{tagName}/tagValues/{tagValue}
+		/// Deletes a resource by ID.
+		/// Resources_DeleteById {resourceId}
 		/// </summary>
-		/// <param name="tagName">The name of the tag.</param>
-		/// <param name="tagValue">The value of the tag to delete.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>Predefined tag value successfully deleted.</returns>
-		public async Task Tags_DeleteValueAsync(string tagName, string tagValue, string api_version, string subscriptionId)
+		/// <param name="resourceId">The fully qualified ID of the resource, including the resource name and resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/{resource-provider-namespace}/{resource-type}/{resource-name}</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <returns>OK</returns>
+		public async Task Resources_DeleteByIdAsync(string resourceId, string api_version)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/tagNames/"+ (tagName==null? "" : System.Uri.EscapeDataString(tagName))+"/tagValues/"+ (tagValue==null? "" : System.Uri.EscapeDataString(tagValue))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (resourceId==null? "" : System.Uri.EscapeDataString(resourceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -3721,6 +3743,33 @@ namespace MyNS
 		{
 			var requestUri = ""+ (resourceId==null? "" : System.Uri.EscapeDataString(resourceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GenericResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a resource by ID.
+		/// Resources_UpdateById {resourceId}
+		/// </summary>
+		/// <param name="resourceId">The fully qualified ID of the resource, including the resource name and resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/{resource-provider-namespace}/{resource-type}/{resource-name}</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="requestBody">Update resource parameters.</param>
+		/// <returns>OK - Returns information about the resource.</returns>
+		public async Task<GenericResource> Resources_UpdateByIdAsync(string resourceId, string api_version, GenericResource requestBody)
+		{
+			var requestUri = ""+ (resourceId==null? "" : System.Uri.EscapeDataString(resourceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3762,55 +3811,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a resource by ID.
-		/// Resources_DeleteById {resourceId}
-		/// </summary>
-		/// <param name="resourceId">The fully qualified ID of the resource, including the resource name and resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/{resource-provider-namespace}/{resource-type}/{resource-name}</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <returns>OK</returns>
-		public async Task Resources_DeleteByIdAsync(string resourceId, string api_version)
-		{
-			var requestUri = ""+ (resourceId==null? "" : System.Uri.EscapeDataString(resourceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a resource by ID.
-		/// Resources_UpdateById {resourceId}
-		/// </summary>
-		/// <param name="resourceId">The fully qualified ID of the resource, including the resource name and resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/{resource-provider-namespace}/{resource-type}/{resource-name}</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="requestBody">Update resource parameters.</param>
-		/// <returns>OK - Returns information about the resource.</returns>
-		public async Task<GenericResource> Resources_UpdateByIdAsync(string resourceId, string api_version, GenericResource requestBody)
-		{
-			var requestUri = ""+ (resourceId==null? "" : System.Uri.EscapeDataString(resourceId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GenericResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get all the deployments at the given scope.
 		/// Deployments_ListAtScope {scope}/providers/Microsoft.Resources/deployments/
 		/// </summary>
@@ -3829,6 +3829,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeploymentListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a deployment from the deployment history.
+		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
+		/// Deployments_DeleteAtScope {scope}/providers/Microsoft.Resources/deployments/{deploymentName}
+		/// </summary>
+		/// <param name="scope">The resource scope.</param>
+		/// <param name="deploymentName">The name of the deployment.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		public async Task Deployments_DeleteAtScopeAsync(string scope, string deploymentName, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3889,32 +3915,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeploymentExtended>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a deployment from the deployment history.
-		/// A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
-		/// Deployments_DeleteAtScope {scope}/providers/Microsoft.Resources/deployments/{deploymentName}
-		/// </summary>
-		/// <param name="scope">The resource scope.</param>
-		/// <param name="deploymentName">The name of the deployment.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Deployments_DeleteAtScopeAsync(string scope, string deploymentName, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4066,6 +4066,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the entire set of tags on a resource or subscription.
+		/// Tags_DeleteAtScope {scope}/providers/Microsoft.Resources/tags/default
+		/// </summary>
+		/// <param name="scope">The resource scope.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <returns>Tags successfully deleted.</returns>
+		public async Task Tags_DeleteAtScopeAsync(string scope, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/tags/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the entire set of tags on a resource or subscription.
 		/// Tags_GetAtScope {scope}/providers/Microsoft.Resources/tags/default
 		/// </summary>
@@ -4076,6 +4098,33 @@ namespace MyNS
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/tags/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TagsResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Selectively updates the set of tags on a resource or subscription.
+		/// This operation allows replacing, merging or selectively deleting tags on the specified resource or subscription. The specified entity can have a maximum of 50 tags at the end of the operation. The 'replace' option replaces the entire set of existing tags with a new set. The 'merge' option allows adding tags with new names and updating the values of tags with existing names. The 'delete' option allows selectively deleting tags based on given names or name/value pairs.
+		/// Tags_UpdateAtScope {scope}/providers/Microsoft.Resources/tags/default
+		/// </summary>
+		/// <param name="scope">The resource scope.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <returns>Tags updated successfully. Returns tags from the specified object.</returns>
+		public async Task<TagsResource> Tags_UpdateAtScopeAsync(string scope, string api_version, TagsPatchResource requestBody)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/tags/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -4101,55 +4150,6 @@ namespace MyNS
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/tags/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<TagsResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the entire set of tags on a resource or subscription.
-		/// Tags_DeleteAtScope {scope}/providers/Microsoft.Resources/tags/default
-		/// </summary>
-		/// <param name="scope">The resource scope.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <returns>Tags successfully deleted.</returns>
-		public async Task Tags_DeleteAtScopeAsync(string scope, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/tags/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Selectively updates the set of tags on a resource or subscription.
-		/// This operation allows replacing, merging or selectively deleting tags on the specified resource or subscription. The specified entity can have a maximum of 50 tags at the end of the operation. The 'replace' option replaces the entire set of existing tags with a new set. The 'merge' option allows adding tags with new names and updating the values of tags with existing names. The 'delete' option allows selectively deleting tags based on given names or name/value pairs.
-		/// Tags_UpdateAtScope {scope}/providers/Microsoft.Resources/tags/default
-		/// </summary>
-		/// <param name="scope">The resource scope.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <returns>Tags updated successfully. Returns tags from the specified object.</returns>
-		public async Task<TagsResource> Tags_UpdateAtScopeAsync(string scope, string api_version, TagsPatchResource requestBody)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Resources/tags/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

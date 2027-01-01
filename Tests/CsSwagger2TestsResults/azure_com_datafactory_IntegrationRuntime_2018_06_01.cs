@@ -1542,7 +1542,7 @@ namespace MyNS
 	/// Ssis folder.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class SsisFolder
+	public class SsisFolder : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1759,26 +1759,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="version")]
 		public System.Nullable<System.Int64> Version { get; set; }
-	}
-	
-	public partial class Misc
-	{
-		
-		private System.Net.Http.HttpClient httpClient;
-		
-		private JsonSerializerOptions jsonSerializerSettings;
-		
-		public Misc(System.Net.Http.HttpClient httpClient, JsonSerializerOptions jsonSerializerSettings=null)
-		{
-			if (httpClient == null)
-				throw new ArgumentNullException("Null HttpClient.", "httpClient");
-
-			if (httpClient.BaseAddress == null)
-				throw new ArgumentNullException("HttpClient has no BaseAddress", "httpClient");
-
-			this.httpClient = httpClient;
-			this.jsonSerializerSettings = jsonSerializerSettings;
-		}
 	}
 }
 

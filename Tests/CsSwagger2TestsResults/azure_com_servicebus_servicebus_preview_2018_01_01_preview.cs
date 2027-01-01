@@ -625,6 +625,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing namespace. This operation also removes all associated resources under the namespace.
+		/// Namespaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Namespace successfully deleted.</returns>
+		public async Task Namespaces_DeleteAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a description for the specified namespace.
 		/// Namespaces_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}
 		/// </summary>
@@ -643,6 +673,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SBNamespace>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a service namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
+		/// Namespaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="requestBody">Parameters supplied to update a namespace resource.</param>
+		/// <returns>Namespace updated successfully.</returns>
+		public async Task<SBNamespace> Namespaces_UpdateAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId, SBNamespaceUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -689,71 +754,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing namespace. This operation also removes all associated resources under the namespace.
-		/// Namespaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Namespace successfully deleted.</returns>
-		public async Task Namespaces_DeleteAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a service namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
-		/// Namespaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters supplied to update a namespace resource.</param>
-		/// <returns>Namespace updated successfully.</returns>
-		public async Task<SBNamespace> Namespaces_UpdateAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId, SBNamespaceUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SBNamespace>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets a list of IP Filter rules for a Namespace.
 		/// Namespaces_ListIpFilterRules subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/ipfilterrules
 		/// </summary>
@@ -778,6 +778,39 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IpFilterRuleListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an IpFilterRule for a Namespace.
+		/// Namespaces_DeleteIpFilterRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/ipfilterrules/{ipFilterRuleName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="ipFilterRuleName">The IP Filter Rule name.
+		/// Min length: 1
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Namespace IpFilterRule successfully deleted.</returns>
+		public async Task Namespaces_DeleteIpFilterRuleAsync(string resourceGroupName, string namespaceName, string ipFilterRuleName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/ipfilterrules/"+ (ipFilterRuleName==null? "" : System.Uri.EscapeDataString(ipFilterRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -851,39 +884,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IpFilterRule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an IpFilterRule for a Namespace.
-		/// Namespaces_DeleteIpFilterRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/ipfilterrules/{ipFilterRuleName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="ipFilterRuleName">The IP Filter Rule name.
-		/// Min length: 1
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Namespace IpFilterRule successfully deleted.</returns>
-		public async Task Namespaces_DeleteIpFilterRuleAsync(string resourceGroupName, string namespaceName, string ipFilterRuleName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/ipfilterrules/"+ (ipFilterRuleName==null? "" : System.Uri.EscapeDataString(ipFilterRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -991,6 +991,39 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an VirtualNetworkRule for a Namespace.
+		/// Namespaces_DeleteVirtualNetworkRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/virtualnetworkrules/{virtualNetworkRuleName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="virtualNetworkRuleName">The Virtual Network Rule name.
+		/// Min length: 1
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Namespace VirtualNetworkRule successfully deleted.</returns>
+		public async Task Namespaces_DeleteVirtualNetworkRuleAsync(string resourceGroupName, string namespaceName, string virtualNetworkRuleName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/virtualnetworkrules/"+ (virtualNetworkRuleName==null? "" : System.Uri.EscapeDataString(virtualNetworkRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an VirtualNetworkRule for a Namespace by rule name.
 		/// Namespaces_GetVirtualNetworkRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/virtualnetworkrules/{virtualNetworkRuleName}
 		/// </summary>
@@ -1056,39 +1089,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<VirtualNetworkRule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an VirtualNetworkRule for a Namespace.
-		/// Namespaces_DeleteVirtualNetworkRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/virtualnetworkrules/{virtualNetworkRuleName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="virtualNetworkRuleName">The Virtual Network Rule name.
-		/// Min length: 1
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Namespace VirtualNetworkRule successfully deleted.</returns>
-		public async Task Namespaces_DeleteVirtualNetworkRuleAsync(string resourceGroupName, string namespaceName, string virtualNetworkRuleName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceBus/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/virtualnetworkrules/"+ (virtualNetworkRuleName==null? "" : System.Uri.EscapeDataString(virtualNetworkRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

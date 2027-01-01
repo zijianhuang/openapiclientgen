@@ -1041,6 +1041,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a blockchain member.
+		/// BlockchainMembers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}
+		/// </summary>
+		/// <param name="blockchainMemberName">Blockchain member name</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		public async Task BlockchainMembers_DeleteAsync(string blockchainMemberName, BlockchainMembers_DeleteApi_version api_version, string subscriptionId, string resourceGroupName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get details about a blockchain member.
 		/// BlockchainMembers_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}
 		/// </summary>
@@ -1053,6 +1076,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BlockchainMember>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a blockchain member.
+		/// BlockchainMembers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}
+		/// </summary>
+		/// <param name="blockchainMemberName">Blockchain member name.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="requestBody">Payload to update the blockchain member.</param>
+		/// <returns>Success</returns>
+		public async Task<BlockchainMember> BlockchainMembers_UpdateAsync(string blockchainMemberName, BlockchainMembers_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, BlockchainMemberUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1080,58 +1132,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<BlockchainMember>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a blockchain member.
-		/// BlockchainMembers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}
-		/// </summary>
-		/// <param name="blockchainMemberName">Blockchain member name</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		public async Task BlockchainMembers_DeleteAsync(string blockchainMemberName, BlockchainMembers_DeleteApi_version api_version, string subscriptionId, string resourceGroupName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a blockchain member.
-		/// BlockchainMembers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}
-		/// </summary>
-		/// <param name="blockchainMemberName">Blockchain member name.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="requestBody">Payload to update the blockchain member.</param>
-		/// <returns>Success</returns>
-		public async Task<BlockchainMember> BlockchainMembers_UpdateAsync(string blockchainMemberName, BlockchainMembers_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, BlockchainMemberUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1255,6 +1255,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete the transaction node.
+		/// TransactionNodes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}/transactionNodes/{transactionNodeName}
+		/// </summary>
+		/// <param name="blockchainMemberName">Blockchain member name.</param>
+		/// <param name="transactionNodeName">Transaction node name.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		public async Task TransactionNodes_DeleteAsync(string blockchainMemberName, string transactionNodeName, TransactionNodes_DeleteApi_version api_version, string subscriptionId, string resourceGroupName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"/transactionNodes/"+ (transactionNodeName==null? "" : System.Uri.EscapeDataString(transactionNodeName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get the details of the transaction node.
 		/// TransactionNodes_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}/transactionNodes/{transactionNodeName}
 		/// </summary>
@@ -1268,6 +1292,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"/transactionNodes/"+ (transactionNodeName==null? "" : System.Uri.EscapeDataString(transactionNodeName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TransactionNode>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update the transaction node.
+		/// TransactionNodes_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}/transactionNodes/{transactionNodeName}
+		/// </summary>
+		/// <param name="blockchainMemberName">Blockchain member name.</param>
+		/// <param name="transactionNodeName">Transaction node name.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="requestBody">Payload to create the transaction node.</param>
+		/// <returns>Success</returns>
+		public async Task<TransactionNode> TransactionNodes_UpdateAsync(string blockchainMemberName, string transactionNodeName, TransactionNodes_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, TransactionNodeUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"/transactionNodes/"+ (transactionNodeName==null? "" : System.Uri.EscapeDataString(transactionNodeName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1296,60 +1350,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"/transactionNodes/"+ (transactionNodeName==null? "" : System.Uri.EscapeDataString(transactionNodeName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<TransactionNode>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete the transaction node.
-		/// TransactionNodes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}/transactionNodes/{transactionNodeName}
-		/// </summary>
-		/// <param name="blockchainMemberName">Blockchain member name.</param>
-		/// <param name="transactionNodeName">Transaction node name.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		public async Task TransactionNodes_DeleteAsync(string blockchainMemberName, string transactionNodeName, TransactionNodes_DeleteApi_version api_version, string subscriptionId, string resourceGroupName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"/transactionNodes/"+ (transactionNodeName==null? "" : System.Uri.EscapeDataString(transactionNodeName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update the transaction node.
-		/// TransactionNodes_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Blockchain/blockchainMembers/{blockchainMemberName}/transactionNodes/{transactionNodeName}
-		/// </summary>
-		/// <param name="blockchainMemberName">Blockchain member name.</param>
-		/// <param name="transactionNodeName">Transaction node name.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="subscriptionId">Gets the subscription Id which uniquely identifies the Microsoft Azure subscription. The subscription ID is part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="requestBody">Payload to create the transaction node.</param>
-		/// <returns>Success</returns>
-		public async Task<TransactionNode> TransactionNodes_UpdateAsync(string blockchainMemberName, string transactionNodeName, TransactionNodes_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, TransactionNodeUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Blockchain/blockchainMembers/"+ (blockchainMemberName==null? "" : System.Uri.EscapeDataString(blockchainMemberName))+"/transactionNodes/"+ (transactionNodeName==null? "" : System.Uri.EscapeDataString(transactionNodeName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1472,20 +1472,6 @@ namespace MyNS
 		_2018Minus06Minus01Minuspreview = 0,
 	}
 	
-	public enum BlockchainMembers_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
-		_2018Minus06Minus01Minuspreview = 0,
-	}
-	
-	public enum BlockchainMembers_CreateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
-		_2018Minus06Minus01Minuspreview = 0,
-	}
-	
 	public enum BlockchainMembers_DeleteApi_version
 	{
 		
@@ -1493,7 +1479,21 @@ namespace MyNS
 		_2018Minus06Minus01Minuspreview = 0,
 	}
 	
+	public enum BlockchainMembers_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
+		_2018Minus06Minus01Minuspreview = 0,
+	}
+	
 	public enum BlockchainMembers_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
+		_2018Minus06Minus01Minuspreview = 0,
+	}
+	
+	public enum BlockchainMembers_CreateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
@@ -1528,20 +1528,6 @@ namespace MyNS
 		_2018Minus06Minus01Minuspreview = 0,
 	}
 	
-	public enum TransactionNodes_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
-		_2018Minus06Minus01Minuspreview = 0,
-	}
-	
-	public enum TransactionNodes_CreateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
-		_2018Minus06Minus01Minuspreview = 0,
-	}
-	
 	public enum TransactionNodes_DeleteApi_version
 	{
 		
@@ -1549,7 +1535,21 @@ namespace MyNS
 		_2018Minus06Minus01Minuspreview = 0,
 	}
 	
+	public enum TransactionNodes_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
+		_2018Minus06Minus01Minuspreview = 0,
+	}
+	
 	public enum TransactionNodes_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]
+		_2018Minus06Minus01Minuspreview = 0,
+	}
+	
+	public enum TransactionNodes_CreateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-06-01-preview")]

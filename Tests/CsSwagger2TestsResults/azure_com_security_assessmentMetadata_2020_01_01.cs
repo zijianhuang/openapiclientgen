@@ -291,6 +291,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete metadata information on an assessment type in a specific subscription, will cause the deletion of all the assessments of that type in that subscription
+		/// AssessmentsMetadataSubscription_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/assessmentMetadata/{assessmentMetadataName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="assessmentMetadataName">The Assessment Key - Unique key for the assessment type</param>
+		/// <param name="subscriptionId">Azure subscription ID</param>
+		/// <returns>OK</returns>
+		public async Task AssessmentsMetadataSubscription_DeleteAsync(string api_version, string assessmentMetadataName, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/assessmentMetadata/"+ (assessmentMetadataName==null? "" : System.Uri.EscapeDataString(assessmentMetadataName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get metadata information on an assessment type in a specific subscription
 		/// AssessmentsMetadataSubscription_Get subscriptions/{subscriptionId}/providers/Microsoft.Security/assessmentMetadata/{assessmentMetadataName}
 		/// </summary>
@@ -336,29 +359,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SecurityAssessmentMetadata>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete metadata information on an assessment type in a specific subscription, will cause the deletion of all the assessments of that type in that subscription
-		/// AssessmentsMetadataSubscription_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/assessmentMetadata/{assessmentMetadataName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="assessmentMetadataName">The Assessment Key - Unique key for the assessment type</param>
-		/// <param name="subscriptionId">Azure subscription ID</param>
-		/// <returns>OK</returns>
-		public async Task AssessmentsMetadataSubscription_DeleteAsync(string api_version, string assessmentMetadataName, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/assessmentMetadata/"+ (assessmentMetadataName==null? "" : System.Uri.EscapeDataString(assessmentMetadataName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

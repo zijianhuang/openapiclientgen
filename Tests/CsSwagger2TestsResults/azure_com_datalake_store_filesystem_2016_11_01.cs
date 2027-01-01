@@ -74,7 +74,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating that access is denied due to insufficient permissions. Thrown when a 403 error response code is returned (forbidden).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsAccessControlException
+	public class AdlsAccessControlException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -82,7 +82,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating the append or read is from a bad offset. Thrown when a 400 error response code is returned for append and open operations (Bad request).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsBadOffsetException
+	public class AdlsBadOffsetException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -104,7 +104,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating the file or folder already exists. Thrown when a 403 error response code is returned (forbidden).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsFileAlreadyExistsException
+	public class AdlsFileAlreadyExistsException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -112,7 +112,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating the file or folder could not be found. Thrown when a 404 error response code is returned (not found).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsFileNotFoundException
+	public class AdlsFileNotFoundException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -120,7 +120,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating there was an IO (read or write) error. Thrown when a 403 error response code is returned (forbidden).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsIOException
+	public class AdlsIOException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -128,7 +128,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating that one more arguments is incorrect. Thrown when a 400 error response code is returned (bad request).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsIllegalArgumentException
+	public class AdlsIllegalArgumentException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -164,7 +164,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown when an unexpected error occurs during an operation. Thrown when a 500 error response code is returned (Internal server error).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsRuntimeException
+	public class AdlsRuntimeException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -172,7 +172,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating that access is denied. Thrown when a 401 error response code is returned (Unauthorized).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsSecurityException
+	public class AdlsSecurityException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -180,7 +180,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating that the request is being throttled. Reducing the number of requests or request size helps to mitigate this error.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsThrottledException
+	public class AdlsThrottledException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -188,7 +188,7 @@ namespace MyNS
 	/// A WebHDFS exception thrown indicating that the requested operation is not supported. Thrown when a 400 error response code is returned (bad request).
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AdlsUnsupportedOperationException
+	public class AdlsUnsupportedOperationException : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -448,29 +448,6 @@ namespace MyNS
 		}
 	}
 	
-	public enum FileSystem_SetFileExpiryExpiryOption
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		NeverExpire = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RelativeToNow = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		RelativeToCreationDate = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		Absolute = 3,
-	}
-	
-	public enum FileSystem_SetFileExpiryOp
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		SETEXPIRY = 0,
-	}
-	
 	public enum FileSystem_ConcurrentAppendAppendMode
 	{
 		
@@ -503,6 +480,29 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		CLOSE = 2,
+	}
+	
+	public enum FileSystem_SetFileExpiryExpiryOption
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		NeverExpire = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RelativeToNow = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		RelativeToCreationDate = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		Absolute = 3,
+	}
+	
+	public enum FileSystem_SetFileExpiryOp
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		SETEXPIRY = 0,
 	}
 	
 	public enum FileSystem_CheckAccessOp

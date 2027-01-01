@@ -246,6 +246,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a long term retention backup.
+		/// LongTermRetentionBackups_Delete subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/longTermRetentionServers/{longTermRetentionServerName}/longTermRetentionDatabases/{longTermRetentionDatabaseName}/longTermRetentionBackups/{backupName}
+		/// </summary>
+		/// <param name="locationName">The location of the database</param>
+		/// <param name="longTermRetentionServerName">The name of the server</param>
+		/// <param name="longTermRetentionDatabaseName">The name of the database</param>
+		/// <param name="backupName">The backup name.</param>
+		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">The API version to use for the request.</param>
+		/// <returns>Successfully deleted the backup.</returns>
+		public async Task LongTermRetentionBackups_DeleteAsync(string locationName, string longTermRetentionServerName, string longTermRetentionDatabaseName, string backupName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Sql/locations/"+ (locationName==null? "" : System.Uri.EscapeDataString(locationName))+"/longTermRetentionServers/"+ (longTermRetentionServerName==null? "" : System.Uri.EscapeDataString(longTermRetentionServerName))+"/longTermRetentionDatabases/"+ (longTermRetentionDatabaseName==null? "" : System.Uri.EscapeDataString(longTermRetentionDatabaseName))+"/longTermRetentionBackups/"+ (backupName==null? "" : System.Uri.EscapeDataString(backupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a long term retention backup.
 		/// LongTermRetentionBackups_Get subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/longTermRetentionServers/{longTermRetentionServerName}/longTermRetentionDatabases/{longTermRetentionDatabaseName}/longTermRetentionBackups/{backupName}
 		/// </summary>
@@ -266,32 +292,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<LongTermRetentionBackup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a long term retention backup.
-		/// LongTermRetentionBackups_Delete subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/longTermRetentionServers/{longTermRetentionServerName}/longTermRetentionDatabases/{longTermRetentionDatabaseName}/longTermRetentionBackups/{backupName}
-		/// </summary>
-		/// <param name="locationName">The location of the database</param>
-		/// <param name="longTermRetentionServerName">The name of the server</param>
-		/// <param name="longTermRetentionDatabaseName">The name of the database</param>
-		/// <param name="backupName">The backup name.</param>
-		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">The API version to use for the request.</param>
-		/// <returns>Successfully deleted the backup.</returns>
-		public async Task LongTermRetentionBackups_DeleteAsync(string locationName, string longTermRetentionServerName, string longTermRetentionDatabaseName, string backupName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Sql/locations/"+ (locationName==null? "" : System.Uri.EscapeDataString(locationName))+"/longTermRetentionServers/"+ (longTermRetentionServerName==null? "" : System.Uri.EscapeDataString(longTermRetentionServerName))+"/longTermRetentionDatabases/"+ (longTermRetentionDatabaseName==null? "" : System.Uri.EscapeDataString(longTermRetentionDatabaseName))+"/longTermRetentionBackups/"+ (backupName==null? "" : System.Uri.EscapeDataString(backupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -387,6 +387,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a long term retention backup.
+		/// LongTermRetentionBackups_DeleteByResourceGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/locations/{locationName}/longTermRetentionServers/{longTermRetentionServerName}/longTermRetentionDatabases/{longTermRetentionDatabaseName}/longTermRetentionBackups/{backupName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="locationName">The location of the database</param>
+		/// <param name="longTermRetentionServerName">The name of the server</param>
+		/// <param name="longTermRetentionDatabaseName">The name of the database</param>
+		/// <param name="backupName">The backup name.</param>
+		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">The API version to use for the request.</param>
+		/// <returns>Successfully deleted the backup.</returns>
+		public async Task LongTermRetentionBackups_DeleteByResourceGroupAsync(string resourceGroupName, string locationName, string longTermRetentionServerName, string longTermRetentionDatabaseName, string backupName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/locations/"+ (locationName==null? "" : System.Uri.EscapeDataString(locationName))+"/longTermRetentionServers/"+ (longTermRetentionServerName==null? "" : System.Uri.EscapeDataString(longTermRetentionServerName))+"/longTermRetentionDatabases/"+ (longTermRetentionDatabaseName==null? "" : System.Uri.EscapeDataString(longTermRetentionDatabaseName))+"/longTermRetentionBackups/"+ (backupName==null? "" : System.Uri.EscapeDataString(backupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a long term retention backup.
 		/// LongTermRetentionBackups_GetByResourceGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/locations/{locationName}/longTermRetentionServers/{longTermRetentionServerName}/longTermRetentionDatabases/{longTermRetentionDatabaseName}/longTermRetentionBackups/{backupName}
 		/// </summary>
@@ -408,33 +435,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<LongTermRetentionBackup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a long term retention backup.
-		/// LongTermRetentionBackups_DeleteByResourceGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/locations/{locationName}/longTermRetentionServers/{longTermRetentionServerName}/longTermRetentionDatabases/{longTermRetentionDatabaseName}/longTermRetentionBackups/{backupName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="locationName">The location of the database</param>
-		/// <param name="longTermRetentionServerName">The name of the server</param>
-		/// <param name="longTermRetentionDatabaseName">The name of the database</param>
-		/// <param name="backupName">The backup name.</param>
-		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">The API version to use for the request.</param>
-		/// <returns>Successfully deleted the backup.</returns>
-		public async Task LongTermRetentionBackups_DeleteByResourceGroupAsync(string resourceGroupName, string locationName, string longTermRetentionServerName, string longTermRetentionDatabaseName, string backupName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/locations/"+ (locationName==null? "" : System.Uri.EscapeDataString(locationName))+"/longTermRetentionServers/"+ (longTermRetentionServerName==null? "" : System.Uri.EscapeDataString(longTermRetentionServerName))+"/longTermRetentionDatabases/"+ (longTermRetentionDatabaseName==null? "" : System.Uri.EscapeDataString(longTermRetentionDatabaseName))+"/longTermRetentionBackups/"+ (backupName==null? "" : System.Uri.EscapeDataString(backupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

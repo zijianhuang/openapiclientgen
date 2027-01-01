@@ -2073,6 +2073,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Kusto cluster.
+		/// Clusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <returns>OK -- cluster deleted successfully.</returns>
+		public async Task Clusters_DeleteAsync(string resourceGroupName, string clusterName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Kusto cluster.
 		/// Clusters_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}
 		/// </summary>
@@ -2085,6 +2109,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Cluster>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a Kusto cluster.
+		/// Clusters_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="requestBody">The Kusto cluster parameters supplied to the Update operation.</param>
+		/// <returns>Successfully updated the Cluster.</returns>
+		public async Task<Cluster> Clusters_UpdateAsync(string resourceGroupName, string clusterName, string subscriptionId, string api_version, ClusterUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2128,59 +2181,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a Kusto cluster.
-		/// Clusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <returns>OK -- cluster deleted successfully.</returns>
-		public async Task Clusters_DeleteAsync(string resourceGroupName, string clusterName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a Kusto cluster.
-		/// Clusters_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="requestBody">The Kusto cluster parameters supplied to the Update operation.</param>
-		/// <returns>Successfully updated the Cluster.</returns>
-		public async Task<Cluster> Clusters_UpdateAsync(string resourceGroupName, string clusterName, string subscriptionId, string api_version, ClusterUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Cluster>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Returns the list of attached database configurations of the given Kusto cluster.
 		/// AttachedDatabaseConfigurations_ListByCluster subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/attachedDatabaseConfigurations
 		/// </summary>
@@ -2199,6 +2199,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AttachedDatabaseConfigurationListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the attached database configuration with the given name.
+		/// AttachedDatabaseConfigurations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/attachedDatabaseConfigurations/{attachedDatabaseConfigurationName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="attachedDatabaseConfigurationName">The name of the attached database configuration.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <returns>Successfully deleted the database.</returns>
+		public async Task AttachedDatabaseConfigurations_DeleteAsync(string resourceGroupName, string clusterName, string attachedDatabaseConfigurationName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/attachedDatabaseConfigurations/"+ (attachedDatabaseConfigurationName==null? "" : System.Uri.EscapeDataString(attachedDatabaseConfigurationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2256,31 +2281,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AttachedDatabaseConfiguration>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the attached database configuration with the given name.
-		/// AttachedDatabaseConfigurations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/attachedDatabaseConfigurations/{attachedDatabaseConfigurationName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="attachedDatabaseConfigurationName">The name of the attached database configuration.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <returns>Successfully deleted the database.</returns>
-		public async Task AttachedDatabaseConfigurations_DeleteAsync(string resourceGroupName, string clusterName, string attachedDatabaseConfigurationName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/attachedDatabaseConfigurations/"+ (attachedDatabaseConfigurationName==null? "" : System.Uri.EscapeDataString(attachedDatabaseConfigurationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2373,6 +2373,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the database with the given name.
+		/// Databases_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <returns>Successfully deleted the database.</returns>
+		public async Task Databases_DeleteAsync(string resourceGroupName, string clusterName, string databaseName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a database.
 		/// Databases_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}
 		/// </summary>
@@ -2386,6 +2411,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Database>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a database.
+		/// Databases_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="requestBody">The database parameters supplied to the Update operation.</param>
+		/// <returns>Successfully updated the database.</returns>
+		public async Task<Database> Databases_UpdateAsync(string resourceGroupName, string clusterName, string databaseName, string subscriptionId, string api_version, Database requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2414,61 +2469,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Database>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the database with the given name.
-		/// Databases_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <returns>Successfully deleted the database.</returns>
-		public async Task Databases_DeleteAsync(string resourceGroupName, string clusterName, string databaseName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a database.
-		/// Databases_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="requestBody">The database parameters supplied to the Update operation.</param>
-		/// <returns>Successfully updated the database.</returns>
-		public async Task<Database> Databases_UpdateAsync(string resourceGroupName, string clusterName, string databaseName, string subscriptionId, string api_version, Database requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2632,6 +2632,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the data connection with the given name.
+		/// DataConnections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
+		/// <param name="dataConnectionName">The name of the data connection.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <returns>Successfully deleted the data connection.</returns>
+		public async Task DataConnections_DeleteAsync(string resourceGroupName, string clusterName, string databaseName, string dataConnectionName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/dataConnections/"+ (dataConnectionName==null? "" : System.Uri.EscapeDataString(dataConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a data connection.
 		/// DataConnections_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}
 		/// </summary>
@@ -2646,6 +2672,37 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/dataConnections/"+ (dataConnectionName==null? "" : System.Uri.EscapeDataString(dataConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DataConnection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a data connection.
+		/// DataConnections_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
+		/// <param name="dataConnectionName">The name of the data connection.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="requestBody">The data connection parameters supplied to the Update operation.</param>
+		/// <returns>Successfully updated the data connection.</returns>
+		public async Task<DataConnection> DataConnections_UpdateAsync(string resourceGroupName, string clusterName, string databaseName, string dataConnectionName, string subscriptionId, string api_version, DataConnection requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/dataConnections/"+ (dataConnectionName==null? "" : System.Uri.EscapeDataString(dataConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2675,63 +2732,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/dataConnections/"+ (dataConnectionName==null? "" : System.Uri.EscapeDataString(dataConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DataConnection>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the data connection with the given name.
-		/// DataConnections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
-		/// <param name="dataConnectionName">The name of the data connection.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <returns>Successfully deleted the data connection.</returns>
-		public async Task DataConnections_DeleteAsync(string resourceGroupName, string clusterName, string databaseName, string dataConnectionName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/dataConnections/"+ (dataConnectionName==null? "" : System.Uri.EscapeDataString(dataConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a data connection.
-		/// DataConnections_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
-		/// <param name="dataConnectionName">The name of the data connection.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="requestBody">The data connection parameters supplied to the Update operation.</param>
-		/// <returns>Successfully updated the data connection.</returns>
-		public async Task<DataConnection> DataConnections_UpdateAsync(string resourceGroupName, string clusterName, string databaseName, string dataConnectionName, string subscriptionId, string api_version, DataConnection requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/dataConnections/"+ (dataConnectionName==null? "" : System.Uri.EscapeDataString(dataConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2802,6 +2802,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Kusto principalAssignment.
+		/// DatabasePrincipalAssignments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/principalAssignments/{principalAssignmentName}
+		/// </summary>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
+		/// <param name="principalAssignmentName">The name of the Kusto principalAssignment.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <returns>OK -- principalAssignments deleted successfully.</returns>
+		public async Task DatabasePrincipalAssignments_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string databaseName, string principalAssignmentName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/principalAssignments/"+ (principalAssignmentName==null? "" : System.Uri.EscapeDataString(principalAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Kusto cluster database principalAssignment.
 		/// DatabasePrincipalAssignments_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/principalAssignments/{principalAssignmentName}
 		/// </summary>
@@ -2853,32 +2879,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DatabasePrincipalAssignment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Kusto principalAssignment.
-		/// DatabasePrincipalAssignments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/principalAssignments/{principalAssignmentName}
-		/// </summary>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="databaseName">The name of the database in the Kusto cluster.</param>
-		/// <param name="principalAssignmentName">The name of the Kusto principalAssignment.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <returns>OK -- principalAssignments deleted successfully.</returns>
-		public async Task DatabasePrincipalAssignments_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string databaseName, string principalAssignmentName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/principalAssignments/"+ (principalAssignmentName==null? "" : System.Uri.EscapeDataString(principalAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3022,6 +3022,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Kusto cluster principalAssignment.
+		/// ClusterPrincipalAssignments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/principalAssignments/{principalAssignmentName}
+		/// </summary>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
+		/// <param name="clusterName">The name of the Kusto cluster.</param>
+		/// <param name="principalAssignmentName">The name of the Kusto principalAssignment.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <returns>OK -- principalAssignments deleted successfully.</returns>
+		public async Task ClusterPrincipalAssignments_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string principalAssignmentName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/principalAssignments/"+ (principalAssignmentName==null? "" : System.Uri.EscapeDataString(principalAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Kusto cluster principalAssignment.
 		/// ClusterPrincipalAssignments_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/principalAssignments/{principalAssignmentName}
 		/// </summary>
@@ -3071,31 +3096,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ClusterPrincipalAssignment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Kusto cluster principalAssignment.
-		/// ClusterPrincipalAssignments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Kusto/clusters/{clusterName}/principalAssignments/{principalAssignmentName}
-		/// </summary>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group containing the Kusto cluster.</param>
-		/// <param name="clusterName">The name of the Kusto cluster.</param>
-		/// <param name="principalAssignmentName">The name of the Kusto principalAssignment.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <returns>OK -- principalAssignments deleted successfully.</returns>
-		public async Task ClusterPrincipalAssignments_DeleteAsync(string subscriptionId, string resourceGroupName, string clusterName, string principalAssignmentName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Kusto/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"/principalAssignments/"+ (principalAssignmentName==null? "" : System.Uri.EscapeDataString(principalAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

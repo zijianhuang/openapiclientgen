@@ -1150,6 +1150,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a job collection.
+		/// JobCollections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="jobCollectionName">The job collection name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>The job collection has been successfully deleted.</returns>
+		public async Task JobCollections_DeleteAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a job collection.
 		/// JobCollections_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}
 		/// </summary>
@@ -1162,6 +1186,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<JobCollectionDefinition>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Patches an existing job collection.
+		/// JobCollections_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="jobCollectionName">The job collection name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The job collection definition.</param>
+		/// <returns>The job collection has been successfully patched.</returns>
+		public async Task<JobCollectionDefinition> JobCollections_PatchAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string api_version, JobCollectionDefinition requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1189,59 +1242,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<JobCollectionDefinition>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a job collection.
-		/// JobCollections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="jobCollectionName">The job collection name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>The job collection has been successfully deleted.</returns>
-		public async Task JobCollections_DeleteAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Patches an existing job collection.
-		/// JobCollections_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="jobCollectionName">The job collection name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The job collection definition.</param>
-		/// <returns>The job collection has been successfully patched.</returns>
-		public async Task<JobCollectionDefinition> JobCollections_PatchAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string api_version, JobCollectionDefinition requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1338,6 +1338,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a job.
+		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}/jobs/{jobName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="jobCollectionName">The job collection name.</param>
+		/// <param name="jobName">The job name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>The job has been successfully deleted.</returns>
+		public async Task Jobs_DeleteAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string jobName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a job.
 		/// Jobs_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}/jobs/{jobName}
 		/// </summary>
@@ -1351,6 +1376,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<JobDefinition>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Patches an existing job.
+		/// Jobs_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}/jobs/{jobName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="jobCollectionName">The job collection name.</param>
+		/// <param name="jobName">The job name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The job definition.</param>
+		/// <returns>The job has been successfully patched.</returns>
+		public async Task<JobDefinition> Jobs_PatchAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string jobName, string api_version, JobDefinition requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1379,61 +1434,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<JobDefinition>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a job.
-		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}/jobs/{jobName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="jobCollectionName">The job collection name.</param>
-		/// <param name="jobName">The job name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>The job has been successfully deleted.</returns>
-		public async Task Jobs_DeleteAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string jobName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Patches an existing job.
-		/// Jobs_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Scheduler/jobCollections/{jobCollectionName}/jobs/{jobName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="jobCollectionName">The job collection name.</param>
-		/// <param name="jobName">The job name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The job definition.</param>
-		/// <returns>The job has been successfully patched.</returns>
-		public async Task<JobDefinition> Jobs_PatchAsync(string subscriptionId, string resourceGroupName, string jobCollectionName, string jobName, string api_version, JobDefinition requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Scheduler/jobCollections/"+ (jobCollectionName==null? "" : System.Uri.EscapeDataString(jobCollectionName))+"/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

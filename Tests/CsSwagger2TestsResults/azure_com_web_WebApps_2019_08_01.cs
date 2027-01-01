@@ -1921,7 +1921,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ErrorEntity
+	public class ErrorEntity : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4368,69 +4368,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Gets the details of a web, mobile, or API app.
-		/// Description for Gets the details of a web, mobile, or API app.
-		/// WebApps_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>OK.</returns>
-		public async Task<WebApps_GetReturn> WebApps_GetAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_GetReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
-		/// Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
-		/// WebApps_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Unique name of the app to create or update. To create or update a deployment slot, use the {slot} parameter.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">A JSON representation of the app properties. See example.</param>
-		/// <returns>OK.</returns>
-		public async Task<WebApps_CreateOrUpdateReturn> WebApps_CreateOrUpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, WebApps_CreateOrUpdatePutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Deletes a web, mobile, or API app, or one of the deployment slots.
 		/// Description for Deletes a web, mobile, or API app, or one of the deployment slots.
 		/// WebApps_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}
@@ -4453,6 +4390,36 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Gets the details of a web, mobile, or API app.
+		/// Description for Gets the details of a web, mobile, or API app.
+		/// WebApps_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>OK.</returns>
+		public async Task<WebApps_GetReturn> WebApps_GetAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_GetReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4486,6 +4453,39 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
+		/// Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
+		/// WebApps_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Unique name of the app to create or update. To create or update a deployment slot, use the {slot} parameter.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">A JSON representation of the app properties. See example.</param>
+		/// <returns>OK.</returns>
+		public async Task<WebApps_CreateOrUpdateReturn> WebApps_CreateOrUpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, WebApps_CreateOrUpdatePutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4619,6 +4619,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a backup of an app by its ID.
+		/// Description for Deletes a backup of an app by its ID.
+		/// WebApps_DeleteBackup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/backups/{backupId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="backupId">ID of the backup.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted web app backup item.</returns>
+		public async Task WebApps_DeleteBackupAsync(string resourceGroupName, string name, string backupId, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/backups/"+ (backupId==null? "" : System.Uri.EscapeDataString(backupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a backup of an app by its ID.
 		/// Description for Gets a backup of an app by its ID.
 		/// WebApps_GetBackupStatus subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/backups/{backupId}
@@ -4642,35 +4671,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<BackupItem>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a backup of an app by its ID.
-		/// Description for Deletes a backup of an app by its ID.
-		/// WebApps_DeleteBackup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/backups/{backupId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="backupId">ID of the backup.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted web app backup item.</returns>
-		public async Task WebApps_DeleteBackupAsync(string resourceGroupName, string name, string backupId, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/backups/"+ (backupId==null? "" : System.Uri.EscapeDataString(backupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4964,6 +4964,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the backup configuration of an app.
+		/// Description for Deletes the backup configuration of an app.
+		/// WebApps_DeleteBackupConfiguration subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/config/backup
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted backup configuration.</returns>
+		public async Task WebApps_DeleteBackupConfigurationAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/config/backup&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Updates the backup configuration of an app.
 		/// Description for Updates the backup configuration of an app.
 		/// WebApps_UpdateBackupConfiguration subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/config/backup
@@ -4989,34 +5017,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<BackupRequest>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the backup configuration of an app.
-		/// Description for Deletes the backup configuration of an app.
-		/// WebApps_DeleteBackupConfiguration subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/config/backup
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted backup configuration.</returns>
-		public async Task WebApps_DeleteBackupConfigurationAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/config/backup&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5493,7 +5493,7 @@ namespace MyNS
 		/// <summary>
 		/// Updates the configuration of an app.
 		/// Description for Updates the configuration of an app.
-		/// WebApps_CreateOrUpdateConfiguration subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/config/web
+		/// WebApps_UpdateConfiguration subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/config/web
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -5504,10 +5504,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">JSON representation of a SiteConfig object. See example.</param>
 		/// <returns>OK</returns>
-		public async Task<SiteConfigResource> WebApps_CreateOrUpdateConfigurationAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteConfigResource requestBody)
+		public async Task<SiteConfigResource> WebApps_UpdateConfigurationAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteConfigResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/config/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -5526,7 +5526,7 @@ namespace MyNS
 		/// <summary>
 		/// Updates the configuration of an app.
 		/// Description for Updates the configuration of an app.
-		/// WebApps_UpdateConfiguration subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/config/web
+		/// WebApps_CreateOrUpdateConfiguration subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/config/web
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -5537,10 +5537,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">JSON representation of a SiteConfig object. See example.</param>
 		/// <returns>OK</returns>
-		public async Task<SiteConfigResource> WebApps_UpdateConfigurationAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteConfigResource requestBody)
+		public async Task<SiteConfigResource> WebApps_CreateOrUpdateConfigurationAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteConfigResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/config/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -5732,6 +5732,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a continuous web job by its ID for an app, or a deployment slot.
+		/// Description for Delete a continuous web job by its ID for an app, or a deployment slot.
+		/// WebApps_DeleteContinuousWebJob subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/continuouswebjobs/{webJobName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="webJobName">Name of Web Job.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted continuous web job.</returns>
+		public async Task WebApps_DeleteContinuousWebJobAsync(string resourceGroupName, string name, string webJobName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/continuouswebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a continuous web job by its ID for an app, or a deployment slot.
 		/// Description for Gets a continuous web job by its ID for an app, or a deployment slot.
 		/// WebApps_GetContinuousWebJob subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/continuouswebjobs/{webJobName}
@@ -5755,35 +5784,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ContinuousWebJob>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a continuous web job by its ID for an app, or a deployment slot.
-		/// Description for Delete a continuous web job by its ID for an app, or a deployment slot.
-		/// WebApps_DeleteContinuousWebJob subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/continuouswebjobs/{webJobName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="webJobName">Name of Web Job.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted continuous web job.</returns>
-		public async Task WebApps_DeleteContinuousWebJobAsync(string resourceGroupName, string name, string webJobName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/continuouswebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5880,6 +5880,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a deployment by its ID for an app, or a deployment slot.
+		/// Description for Delete a deployment by its ID for an app, or a deployment slot.
+		/// WebApps_DeleteDeployment subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/deployments/{id}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="id">Deployment ID.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted deployment.</returns>
+		public async Task WebApps_DeleteDeploymentAsync(string resourceGroupName, string name, string id, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/deployments/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a deployment by its ID for an app, or a deployment slot.
 		/// Description for Get a deployment by its ID for an app, or a deployment slot.
 		/// WebApps_GetDeployment subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/deployments/{id}
@@ -5937,35 +5966,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Deployment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a deployment by its ID for an app, or a deployment slot.
-		/// Description for Delete a deployment by its ID for an app, or a deployment slot.
-		/// WebApps_DeleteDeployment subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/deployments/{id}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="id">Deployment ID.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted deployment.</returns>
-		public async Task WebApps_DeleteDeploymentAsync(string resourceGroupName, string name, string id, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/deployments/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6068,6 +6068,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a domain ownership identifier for a web app.
+		/// Description for Deletes a domain ownership identifier for a web app.
+		/// WebApps_DeleteDomainOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted domain ownership identifier.</returns>
+		public async Task WebApps_DeleteDomainOwnershipIdentifierAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get domain ownership identifier for web app.
 		/// Description for Get domain ownership identifier for web app.
 		/// WebApps_GetDomainOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
@@ -6091,69 +6120,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_GetDomainOwnershipIdentifierReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
-		/// Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
-		/// WebApps_CreateOrUpdateDomainOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">A JSON representation of the domain ownership properties.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateDomainOwnershipIdentifierReturn> WebApps_CreateOrUpdateDomainOwnershipIdentifierAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string subscriptionId, string api_version, WebApps_CreateOrUpdateDomainOwnershipIdentifierPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateDomainOwnershipIdentifierReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a domain ownership identifier for a web app.
-		/// Description for Deletes a domain ownership identifier for a web app.
-		/// WebApps_DeleteDomainOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted domain ownership identifier.</returns>
-		public async Task WebApps_DeleteDomainOwnershipIdentifierAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6188,6 +6154,40 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateDomainOwnershipIdentifierReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
+		/// Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
+		/// WebApps_CreateOrUpdateDomainOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">A JSON representation of the domain ownership properties.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateDomainOwnershipIdentifierReturn> WebApps_CreateOrUpdateDomainOwnershipIdentifierAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string subscriptionId, string api_version, WebApps_CreateOrUpdateDomainOwnershipIdentifierPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateDomainOwnershipIdentifierReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6346,6 +6346,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a function for web site, or a deployment slot.
+		/// Description for Delete a function for web site, or a deployment slot.
+		/// WebApps_DeleteFunction subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="functionName">Function name.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteFunctionAsync(string resourceGroupName, string name, string functionName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get function information by its ID for web site, or a deployment slot.
 		/// Description for Get function information by its ID for web site, or a deployment slot.
 		/// WebApps_GetFunction subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}
@@ -6408,21 +6436,22 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a function for web site, or a deployment slot.
-		/// Description for Delete a function for web site, or a deployment slot.
-		/// WebApps_DeleteFunction subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}
+		/// Delete a function secret.
+		/// Description for Delete a function secret.
+		/// WebApps_DeleteFunctionSecret subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}/keys/{keyName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
 		/// Max length: 90
 		// </param>
 		/// <param name="name">Site name.</param>
-		/// <param name="functionName">Function name.</param>
+		/// <param name="functionName">The name of the function.</param>
+		/// <param name="keyName">The name of the key.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteFunctionAsync(string resourceGroupName, string name, string functionName, string subscriptionId, string api_version)
+		public async Task WebApps_DeleteFunctionSecretAsync(string resourceGroupName, string name, string functionName, string keyName, string subscriptionId, string api_version)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"/keys/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -6463,35 +6492,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<KeyInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a function secret.
-		/// Description for Delete a function secret.
-		/// WebApps_DeleteFunctionSecret subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}/keys/{keyName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="functionName">The name of the function.</param>
-		/// <param name="keyName">The name of the key.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteFunctionSecretAsync(string resourceGroupName, string name, string functionName, string keyName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"/keys/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6646,6 +6646,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a host level secret.
+		/// Description for Delete a host level secret.
+		/// WebApps_DeleteHostSecret subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="keyType">The type of host key.</param>
+		/// <param name="keyName">The name of the key.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteHostSecretAsync(string resourceGroupName, string name, string keyType, string keyName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/host/default/"+ (keyType==null? "" : System.Uri.EscapeDataString(keyType))+"/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Add or update a host level secret.
 		/// Description for Add or update a host level secret.
 		/// WebApps_CreateOrUpdateHostSecret subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}
@@ -6681,35 +6710,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a host level secret.
-		/// Description for Delete a host level secret.
-		/// WebApps_DeleteHostSecret subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="keyType">The type of host key.</param>
-		/// <param name="keyName">The name of the key.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteHostSecretAsync(string resourceGroupName, string name, string keyType, string keyName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/host/default/"+ (keyType==null? "" : System.Uri.EscapeDataString(keyType))+"/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get hostname bindings for an app or a deployment slot.
 		/// Description for Get hostname bindings for an app or a deployment slot.
 		/// WebApps_ListHostNameBindings subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hostNameBindings
@@ -6732,6 +6732,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<HostNameBindingCollection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a hostname binding for an app.
+		/// Description for Deletes a hostname binding for an app.
+		/// WebApps_DeleteHostNameBinding subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hostNameBindings/{hostName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="hostName">Hostname in the hostname binding.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted hostname binding.</returns>
+		public async Task WebApps_DeleteHostNameBindingAsync(string resourceGroupName, string name, string hostName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hostNameBindings/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6805,22 +6834,23 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a hostname binding for an app.
-		/// Description for Deletes a hostname binding for an app.
-		/// WebApps_DeleteHostNameBinding subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hostNameBindings/{hostName}
+		/// Removes a Hybrid Connection from this site.
+		/// Description for Removes a Hybrid Connection from this site.
+		/// WebApps_DeleteHybridConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
 		/// Max length: 90
 		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="hostName">Hostname in the hostname binding.</param>
+		/// <param name="name">The name of the web app.</param>
+		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
+		/// <param name="relayName">The relay name for this hybrid connection.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted hostname binding.</returns>
-		public async Task WebApps_DeleteHostNameBindingAsync(string resourceGroupName, string name, string hostName, string subscriptionId, string api_version)
+		/// <returns>Successfully deleted hybrid connection.</returns>
+		public async Task WebApps_DeleteHybridConnectionAsync(string resourceGroupName, string name, string namespaceName, string relayName, string subscriptionId, string api_version)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hostNameBindings/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -6868,71 +6898,6 @@ namespace MyNS
 		/// <summary>
 		/// Creates a new Hybrid Connection using a Service Bus relay.
 		/// Description for Creates a new Hybrid Connection using a Service Bus relay.
-		/// WebApps_CreateOrUpdateHybridConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">The name of the web app.</param>
-		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
-		/// <param name="relayName">The relay name for this hybrid connection.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">The details of the hybrid connection.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateHybridConnectionReturn> WebApps_CreateOrUpdateHybridConnectionAsync(string resourceGroupName, string name, string namespaceName, string relayName, string subscriptionId, string api_version, WebApps_CreateOrUpdateHybridConnectionPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateHybridConnectionReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Removes a Hybrid Connection from this site.
-		/// Description for Removes a Hybrid Connection from this site.
-		/// WebApps_DeleteHybridConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">The name of the web app.</param>
-		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
-		/// <param name="relayName">The relay name for this hybrid connection.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted hybrid connection.</returns>
-		public async Task WebApps_DeleteHybridConnectionAsync(string resourceGroupName, string name, string namespaceName, string relayName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a new Hybrid Connection using a Service Bus relay.
-		/// Description for Creates a new Hybrid Connection using a Service Bus relay.
 		/// WebApps_UpdateHybridConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -6958,6 +6923,41 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateHybridConnectionReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new Hybrid Connection using a Service Bus relay.
+		/// Description for Creates a new Hybrid Connection using a Service Bus relay.
+		/// WebApps_CreateOrUpdateHybridConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">The name of the web app.</param>
+		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
+		/// <param name="relayName">The relay name for this hybrid connection.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">The details of the hybrid connection.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateHybridConnectionReturn> WebApps_CreateOrUpdateHybridConnectionAsync(string resourceGroupName, string name, string namespaceName, string relayName, string subscriptionId, string api_version, WebApps_CreateOrUpdateHybridConnectionPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateHybridConnectionReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7026,6 +7026,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a relay service connection by its name.
+		/// Description for Deletes a relay service connection by its name.
+		/// WebApps_DeleteRelayServiceConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridconnection/{entityName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="entityName">Name of the hybrid connection configuration.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted relay service connection.</returns>
+		public async Task WebApps_DeleteRelayServiceConnectionAsync(string resourceGroupName, string name, string entityName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a hybrid connection configuration by its name.
 		/// Description for Gets a hybrid connection configuration by its name.
 		/// WebApps_GetRelayServiceConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridconnection/{entityName}
@@ -7059,69 +7088,6 @@ namespace MyNS
 		/// <summary>
 		/// Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
 		/// Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
-		/// WebApps_CreateOrUpdateRelayServiceConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridconnection/{entityName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="entityName">Name of the hybrid connection configuration.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Details of the hybrid connection configuration.</param>
-		/// <returns>OK</returns>
-		public async Task<RelayServiceConnectionEntity> WebApps_CreateOrUpdateRelayServiceConnectionAsync(string resourceGroupName, string name, string entityName, string subscriptionId, string api_version, RelayServiceConnectionEntity requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RelayServiceConnectionEntity>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a relay service connection by its name.
-		/// Description for Deletes a relay service connection by its name.
-		/// WebApps_DeleteRelayServiceConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridconnection/{entityName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="entityName">Name of the hybrid connection configuration.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted relay service connection.</returns>
-		public async Task WebApps_DeleteRelayServiceConnectionAsync(string resourceGroupName, string name, string entityName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
-		/// Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
 		/// WebApps_UpdateRelayServiceConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridconnection/{entityName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -7138,6 +7104,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RelayServiceConnectionEntity>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
+		/// Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
+		/// WebApps_CreateOrUpdateRelayServiceConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/hybridconnection/{entityName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="entityName">Name of the hybrid connection configuration.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Details of the hybrid connection configuration.</param>
+		/// <returns>OK</returns>
+		public async Task<RelayServiceConnectionEntity> WebApps_CreateOrUpdateRelayServiceConnectionAsync(string resourceGroupName, string name, string entityName, string subscriptionId, string api_version, RelayServiceConnectionEntity requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7338,6 +7338,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// WebApps_DeleteInstanceProcess subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/instances/{instanceId}/processes/{processId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="processId">PID.</param>
+		/// <param name="instanceId">ID of a specific scaled-out instance. This is the value of the name property in the JSON response from "GET api/sites/{siteName}/instances".</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteInstanceProcessAsync(string resourceGroupName, string name, string processId, string instanceId, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/instances/"+ (instanceId==null? "" : System.Uri.EscapeDataString(instanceId))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get process information by its ID for a specific scaled-out instance in a web site.
 		/// Description for Get process information by its ID for a specific scaled-out instance in a web site.
 		/// WebApps_GetInstanceProcess subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/instances/{instanceId}/processes/{processId}
@@ -7362,35 +7391,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ProcessInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// WebApps_DeleteInstanceProcess subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/instances/{instanceId}/processes/{processId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="processId">PID.</param>
-		/// <param name="instanceId">ID of a specific scaled-out instance. This is the value of the name property in the JSON response from "GET api/sites/{siteName}/instances".</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteInstanceProcessAsync(string resourceGroupName, string name, string processId, string instanceId, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/instances/"+ (instanceId==null? "" : System.Uri.EscapeDataString(instanceId))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -7715,6 +7715,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Swift Virtual Network connection from an app (or deployment slot).
+		/// Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
+		/// WebApps_DeleteSwiftVirtualNetwork subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkConfig/virtualNetwork
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted virtual network.</returns>
+		public async Task WebApps_DeleteSwiftVirtualNetworkAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Swift Virtual Network connection.
 		/// Description for Gets a Swift Virtual Network connection.
 		/// WebApps_GetSwiftVirtualNetworkConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkConfig/virtualNetwork
@@ -7749,7 +7777,7 @@ namespace MyNS
 		/// in use by another App Service Plan other than the one this App is in.
 		/// Description for Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
 		/// in use by another App Service Plan other than the one this App is in.
-		/// WebApps_CreateOrUpdateSwiftVirtualNetworkConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkConfig/virtualNetwork
+		/// WebApps_UpdateSwiftVirtualNetworkConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkConfig/virtualNetwork
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -7760,10 +7788,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
 		/// <returns>OK</returns>
-		public async Task<SwiftVirtualNetwork> WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SwiftVirtualNetwork requestBody)
+		public async Task<SwiftVirtualNetwork> WebApps_UpdateSwiftVirtualNetworkConnectionAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SwiftVirtualNetwork requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7780,39 +7808,11 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a Swift Virtual Network connection from an app (or deployment slot).
-		/// Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
-		/// WebApps_DeleteSwiftVirtualNetwork subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkConfig/virtualNetwork
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted virtual network.</returns>
-		public async Task WebApps_DeleteSwiftVirtualNetworkAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
 		/// in use by another App Service Plan other than the one this App is in.
 		/// Description for Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
 		/// in use by another App Service Plan other than the one this App is in.
-		/// WebApps_UpdateSwiftVirtualNetworkConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkConfig/virtualNetwork
+		/// WebApps_CreateOrUpdateSwiftVirtualNetworkConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkConfig/virtualNetwork
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -7823,10 +7823,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
 		/// <returns>OK</returns>
-		public async Task<SwiftVirtualNetwork> WebApps_UpdateSwiftVirtualNetworkConnectionAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SwiftVirtualNetwork requestBody)
+		public async Task<SwiftVirtualNetwork> WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SwiftVirtualNetwork requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8211,6 +8211,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a premier add-on from an app.
+		/// Description for Delete a premier add-on from an app.
+		/// WebApps_DeletePremierAddOn subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/premieraddons/{premierAddOnName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="premierAddOnName">Add-on name.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted premier add-on.</returns>
+		public async Task WebApps_DeletePremierAddOnAsync(string resourceGroupName, string name, string premierAddOnName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a named add-on of an app.
 		/// Description for Gets a named add-on of an app.
 		/// WebApps_GetPremierAddOn subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/premieraddons/{premierAddOnName}
@@ -8244,69 +8273,6 @@ namespace MyNS
 		/// <summary>
 		/// Updates a named add-on of an app.
 		/// Description for Updates a named add-on of an app.
-		/// WebApps_AddPremierAddOn subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/premieraddons/{premierAddOnName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="premierAddOnName">Add-on name.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">A JSON representation of the edited premier add-on.</param>
-		/// <returns>OK</returns>
-		public async Task<PremierAddOn> WebApps_AddPremierAddOnAsync(string resourceGroupName, string name, string premierAddOnName, string subscriptionId, string api_version, PremierAddOn requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PremierAddOn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a premier add-on from an app.
-		/// Description for Delete a premier add-on from an app.
-		/// WebApps_DeletePremierAddOn subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/premieraddons/{premierAddOnName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="premierAddOnName">Add-on name.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted premier add-on.</returns>
-		public async Task WebApps_DeletePremierAddOnAsync(string resourceGroupName, string name, string premierAddOnName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a named add-on of an app.
-		/// Description for Updates a named add-on of an app.
 		/// WebApps_UpdatePremierAddOn subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/premieraddons/{premierAddOnName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -8323,6 +8289,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PremierAddOn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a named add-on of an app.
+		/// Description for Updates a named add-on of an app.
+		/// WebApps_AddPremierAddOn subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/premieraddons/{premierAddOnName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="premierAddOnName">Add-on name.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">A JSON representation of the edited premier add-on.</param>
+		/// <returns>OK</returns>
+		public async Task<PremierAddOn> WebApps_AddPremierAddOnAsync(string resourceGroupName, string name, string premierAddOnName, string subscriptionId, string api_version, PremierAddOn requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8432,6 +8432,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// WebApps_DeleteProcess subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/processes/{processId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="processId">PID.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteProcessAsync(string resourceGroupName, string name, string processId, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get process information by its ID for a specific scaled-out instance in a web site.
 		/// Description for Get process information by its ID for a specific scaled-out instance in a web site.
 		/// WebApps_GetProcess subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/processes/{processId}
@@ -8455,34 +8483,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ProcessInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// WebApps_DeleteProcess subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/processes/{processId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="processId">PID.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteProcessAsync(string resourceGroupName, string name, string processId, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -8646,6 +8646,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a hostname binding for an app.
+		/// Description for Deletes a hostname binding for an app.
+		/// WebApps_DeletePublicCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/publicCertificates/{publicCertificateName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="publicCertificateName">Public certificate name.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted hostname binding.</returns>
+		public async Task WebApps_DeletePublicCertificateAsync(string resourceGroupName, string name, string publicCertificateName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/publicCertificates/"+ (publicCertificateName==null? "" : System.Uri.EscapeDataString(publicCertificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get the named public certificate for an app (or deployment slot, if specified).
 		/// Description for Get the named public certificate for an app (or deployment slot, if specified).
 		/// WebApps_GetPublicCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/publicCertificates/{publicCertificateName}
@@ -8703,35 +8732,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PublicCertificate>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a hostname binding for an app.
-		/// Description for Deletes a hostname binding for an app.
-		/// WebApps_DeletePublicCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/publicCertificates/{publicCertificateName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="publicCertificateName">Public certificate name.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted hostname binding.</returns>
-		public async Task WebApps_DeletePublicCertificateAsync(string resourceGroupName, string name, string publicCertificateName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/publicCertificates/"+ (publicCertificateName==null? "" : System.Uri.EscapeDataString(publicCertificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -8952,6 +8952,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Remove a site extension from a web site, or a deployment slot.
+		/// Description for Remove a site extension from a web site, or a deployment slot.
+		/// WebApps_DeleteSiteExtension subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/siteextensions/{siteExtensionId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="siteExtensionId">Site extension name.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteSiteExtensionAsync(string resourceGroupName, string name, string siteExtensionId, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/siteextensions/"+ (siteExtensionId==null? "" : System.Uri.EscapeDataString(siteExtensionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get site extension information by its ID for a web site, or a deployment slot.
 		/// Description for Get site extension information by its ID for a web site, or a deployment slot.
 		/// WebApps_GetSiteExtension subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/siteextensions/{siteExtensionId}
@@ -9006,34 +9034,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SiteExtensionInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove a site extension from a web site, or a deployment slot.
-		/// Description for Remove a site extension from a web site, or a deployment slot.
-		/// WebApps_DeleteSiteExtension subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/siteextensions/{siteExtensionId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="siteExtensionId">Site extension name.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteSiteExtensionAsync(string resourceGroupName, string name, string siteExtensionId, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/siteextensions/"+ (siteExtensionId==null? "" : System.Uri.EscapeDataString(siteExtensionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9103,71 +9103,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Gets the details of a web, mobile, or API app.
-		/// Description for Gets the details of a web, mobile, or API app.
-		/// WebApps_GetSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. By default, this API returns the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>OK.</returns>
-		public async Task<WebApps_GetSlotReturn> WebApps_GetSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_GetSlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
-		/// Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
-		/// WebApps_CreateOrUpdateSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Unique name of the app to create or update. To create or update a deployment slot, use the {slot} parameter.</param>
-		/// <param name="slot">Name of the deployment slot to create or update. By default, this API attempts to create or modify the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">A JSON representation of the app properties. See example.</param>
-		/// <returns>OK.</returns>
-		public async Task<WebApps_CreateOrUpdateSlotReturn> WebApps_CreateOrUpdateSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateSlotPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateSlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Deletes a web, mobile, or API app, or one of the deployment slots.
 		/// Description for Deletes a web, mobile, or API app, or one of the deployment slots.
 		/// WebApps_DeleteSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}
@@ -9191,6 +9126,37 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Gets the details of a web, mobile, or API app.
+		/// Description for Gets the details of a web, mobile, or API app.
+		/// WebApps_GetSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. By default, this API returns the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>OK.</returns>
+		public async Task<WebApps_GetSlotReturn> WebApps_GetSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_GetSlotReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9225,6 +9191,40 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateSlotReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
+		/// Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
+		/// WebApps_CreateOrUpdateSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Unique name of the app to create or update. To create or update a deployment slot, use the {slot} parameter.</param>
+		/// <param name="slot">Name of the deployment slot to create or update. By default, this API attempts to create or modify the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">A JSON representation of the app properties. See example.</param>
+		/// <returns>OK.</returns>
+		public async Task<WebApps_CreateOrUpdateSlotReturn> WebApps_CreateOrUpdateSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateSlotPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateSlotReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -9362,6 +9362,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a backup of an app by its ID.
+		/// Description for Deletes a backup of an app by its ID.
+		/// WebApps_DeleteBackupSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/backups/{backupId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="backupId">ID of the backup.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete a backup of the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted web app backup item.</returns>
+		public async Task WebApps_DeleteBackupSlotAsync(string resourceGroupName, string name, string backupId, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/backups/"+ (backupId==null? "" : System.Uri.EscapeDataString(backupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a backup of an app by its ID.
 		/// Description for Gets a backup of an app by its ID.
 		/// WebApps_GetBackupStatusSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/backups/{backupId}
@@ -9386,36 +9416,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<BackupItem>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a backup of an app by its ID.
-		/// Description for Deletes a backup of an app by its ID.
-		/// WebApps_DeleteBackupSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/backups/{backupId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="backupId">ID of the backup.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete a backup of the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted web app backup item.</returns>
-		public async Task WebApps_DeleteBackupSlotAsync(string resourceGroupName, string name, string backupId, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/backups/"+ (backupId==null? "" : System.Uri.EscapeDataString(backupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9718,6 +9718,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the backup configuration of an app.
+		/// Description for Deletes the backup configuration of an app.
+		/// WebApps_DeleteBackupConfigurationSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/config/backup
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the backup configuration for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted backup configuration.</returns>
+		public async Task WebApps_DeleteBackupConfigurationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/config/backup&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Updates the backup configuration of an app.
 		/// Description for Updates the backup configuration of an app.
 		/// WebApps_UpdateBackupConfigurationSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/config/backup
@@ -9744,35 +9773,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<BackupRequest>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the backup configuration of an app.
-		/// Description for Deletes the backup configuration of an app.
-		/// WebApps_DeleteBackupConfigurationSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/config/backup
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the backup configuration for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted backup configuration.</returns>
-		public async Task WebApps_DeleteBackupConfigurationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/config/backup&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -10136,7 +10136,7 @@ namespace MyNS
 		/// <summary>
 		/// Updates the configuration of an app.
 		/// Description for Updates the configuration of an app.
-		/// WebApps_CreateOrUpdateConfigurationSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/config/web
+		/// WebApps_UpdateConfigurationSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/config/web
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -10148,10 +10148,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">JSON representation of a SiteConfig object. See example.</param>
 		/// <returns>OK</returns>
-		public async Task<SiteConfigResource> WebApps_CreateOrUpdateConfigurationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SiteConfigResource requestBody)
+		public async Task<SiteConfigResource> WebApps_UpdateConfigurationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SiteConfigResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/config/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -10170,7 +10170,7 @@ namespace MyNS
 		/// <summary>
 		/// Updates the configuration of an app.
 		/// Description for Updates the configuration of an app.
-		/// WebApps_UpdateConfigurationSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/config/web
+		/// WebApps_CreateOrUpdateConfigurationSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/config/web
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -10182,10 +10182,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">JSON representation of a SiteConfig object. See example.</param>
 		/// <returns>OK</returns>
-		public async Task<SiteConfigResource> WebApps_UpdateConfigurationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SiteConfigResource requestBody)
+		public async Task<SiteConfigResource> WebApps_CreateOrUpdateConfigurationSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SiteConfigResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/config/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -10383,6 +10383,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a continuous web job by its ID for an app, or a deployment slot.
+		/// Description for Delete a continuous web job by its ID for an app, or a deployment slot.
+		/// WebApps_DeleteContinuousWebJobSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/continuouswebjobs/{webJobName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="webJobName">Name of Web Job.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes a deployment for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted continuous web job.</returns>
+		public async Task WebApps_DeleteContinuousWebJobSlotAsync(string resourceGroupName, string name, string webJobName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/continuouswebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a continuous web job by its ID for an app, or a deployment slot.
 		/// Description for Gets a continuous web job by its ID for an app, or a deployment slot.
 		/// WebApps_GetContinuousWebJobSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/continuouswebjobs/{webJobName}
@@ -10407,36 +10437,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ContinuousWebJob>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a continuous web job by its ID for an app, or a deployment slot.
-		/// Description for Delete a continuous web job by its ID for an app, or a deployment slot.
-		/// WebApps_DeleteContinuousWebJobSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/continuouswebjobs/{webJobName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="webJobName">Name of Web Job.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes a deployment for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted continuous web job.</returns>
-		public async Task WebApps_DeleteContinuousWebJobSlotAsync(string resourceGroupName, string name, string webJobName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/continuouswebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -10536,6 +10536,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a deployment by its ID for an app, or a deployment slot.
+		/// Description for Delete a deployment by its ID for an app, or a deployment slot.
+		/// WebApps_DeleteDeploymentSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/deployments/{id}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="id">Deployment ID.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes a deployment for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted deployment.</returns>
+		public async Task WebApps_DeleteDeploymentSlotAsync(string resourceGroupName, string name, string id, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/deployments/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a deployment by its ID for an app, or a deployment slot.
 		/// Description for Get a deployment by its ID for an app, or a deployment slot.
 		/// WebApps_GetDeploymentSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/deployments/{id}
@@ -10595,36 +10625,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Deployment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a deployment by its ID for an app, or a deployment slot.
-		/// Description for Delete a deployment by its ID for an app, or a deployment slot.
-		/// WebApps_DeleteDeploymentSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/deployments/{id}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="id">Deployment ID.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes a deployment for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted deployment.</returns>
-		public async Task WebApps_DeleteDeploymentSlotAsync(string resourceGroupName, string name, string id, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/deployments/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -10730,6 +10730,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a domain ownership identifier for a web app.
+		/// Description for Deletes a domain ownership identifier for a web app.
+		/// WebApps_DeleteDomainOwnershipIdentifierSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted domain ownership identifier.</returns>
+		public async Task WebApps_DeleteDomainOwnershipIdentifierSlotAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get domain ownership identifier for web app.
 		/// Description for Get domain ownership identifier for web app.
 		/// WebApps_GetDomainOwnershipIdentifierSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
@@ -10754,71 +10784,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_GetDomainOwnershipIdentifierSlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
-		/// Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
-		/// WebApps_CreateOrUpdateDomainOwnershipIdentifierSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">A JSON representation of the domain ownership properties.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotReturn> WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a domain ownership identifier for a web app.
-		/// Description for Deletes a domain ownership identifier for a web app.
-		/// WebApps_DeleteDomainOwnershipIdentifierSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted domain ownership identifier.</returns>
-		public async Task WebApps_DeleteDomainOwnershipIdentifierSlotAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -10854,6 +10819,41 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateDomainOwnershipIdentifierSlotReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
+		/// Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
+		/// WebApps_CreateOrUpdateDomainOwnershipIdentifierSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/domainOwnershipIdentifiers/{domainOwnershipIdentifierName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="domainOwnershipIdentifierName">Name of domain ownership identifier.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">A JSON representation of the domain ownership properties.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotReturn> WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotAsync(string resourceGroupName, string name, string domainOwnershipIdentifierName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/domainOwnershipIdentifiers/"+ (domainOwnershipIdentifierName==null? "" : System.Uri.EscapeDataString(domainOwnershipIdentifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11017,6 +11017,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a function for web site, or a deployment slot.
+		/// Description for Delete a function for web site, or a deployment slot.
+		/// WebApps_DeleteInstanceFunctionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/functions/{functionName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="functionName">Function name.</param>
+		/// <param name="slot">Name of the deployment slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteInstanceFunctionSlotAsync(string resourceGroupName, string name, string functionName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get function information by its ID for web site, or a deployment slot.
 		/// Description for Get function information by its ID for web site, or a deployment slot.
 		/// WebApps_GetInstanceFunctionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/functions/{functionName}
@@ -11081,22 +11110,23 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a function for web site, or a deployment slot.
-		/// Description for Delete a function for web site, or a deployment slot.
-		/// WebApps_DeleteInstanceFunctionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/functions/{functionName}
+		/// Delete a function secret.
+		/// Description for Delete a function secret.
+		/// WebApps_DeleteFunctionSecretSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/functions/{functionName}/keys/{keyName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
 		/// Max length: 90
 		// </param>
 		/// <param name="name">Site name.</param>
-		/// <param name="functionName">Function name.</param>
+		/// <param name="functionName">The name of the function.</param>
+		/// <param name="keyName">The name of the key.</param>
 		/// <param name="slot">Name of the deployment slot.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteInstanceFunctionSlotAsync(string resourceGroupName, string name, string functionName, string slot, string subscriptionId, string api_version)
+		public async Task WebApps_DeleteFunctionSecretSlotAsync(string resourceGroupName, string name, string functionName, string keyName, string slot, string subscriptionId, string api_version)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"/keys/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -11138,36 +11168,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<KeyInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a function secret.
-		/// Description for Delete a function secret.
-		/// WebApps_DeleteFunctionSecretSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/functions/{functionName}/keys/{keyName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="functionName">The name of the function.</param>
-		/// <param name="keyName">The name of the key.</param>
-		/// <param name="slot">Name of the deployment slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteFunctionSecretSlotAsync(string resourceGroupName, string name, string functionName, string keyName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/functions/"+ (functionName==null? "" : System.Uri.EscapeDataString(functionName))+"/keys/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -11327,6 +11327,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a host level secret.
+		/// Description for Delete a host level secret.
+		/// WebApps_DeleteHostSecretSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="keyType">The type of host key.</param>
+		/// <param name="keyName">The name of the key.</param>
+		/// <param name="slot">Name of the deployment slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteHostSecretSlotAsync(string resourceGroupName, string name, string keyType, string keyName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/host/default/"+ (keyType==null? "" : System.Uri.EscapeDataString(keyType))+"/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Add or update a host level secret.
 		/// Description for Add or update a host level secret.
 		/// WebApps_CreateOrUpdateHostSecretSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}
@@ -11363,36 +11393,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a host level secret.
-		/// Description for Delete a host level secret.
-		/// WebApps_DeleteHostSecretSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="keyType">The type of host key.</param>
-		/// <param name="keyName">The name of the key.</param>
-		/// <param name="slot">Name of the deployment slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteHostSecretSlotAsync(string resourceGroupName, string name, string keyType, string keyName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/host/default/"+ (keyType==null? "" : System.Uri.EscapeDataString(keyType))+"/"+ (keyName==null? "" : System.Uri.EscapeDataString(keyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get hostname bindings for an app or a deployment slot.
 		/// Description for Get hostname bindings for an app or a deployment slot.
 		/// WebApps_ListHostNameBindingsSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hostNameBindings
@@ -11416,6 +11416,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<HostNameBindingCollection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a hostname binding for an app.
+		/// Description for Deletes a hostname binding for an app.
+		/// WebApps_DeleteHostNameBindingSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hostNameBindings/{hostName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
+		/// <param name="hostName">Hostname in the hostname binding.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted hostname binding.</returns>
+		public async Task WebApps_DeleteHostNameBindingSlotAsync(string resourceGroupName, string name, string slot, string hostName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hostNameBindings/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -11491,23 +11521,24 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a hostname binding for an app.
-		/// Description for Deletes a hostname binding for an app.
-		/// WebApps_DeleteHostNameBindingSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hostNameBindings/{hostName}
+		/// Removes a Hybrid Connection from this site.
+		/// Description for Removes a Hybrid Connection from this site.
+		/// WebApps_DeleteHybridConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
 		/// Max length: 90
 		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
-		/// <param name="hostName">Hostname in the hostname binding.</param>
+		/// <param name="name">The name of the web app.</param>
+		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
+		/// <param name="relayName">The relay name for this hybrid connection.</param>
+		/// <param name="slot">The name of the slot for the web app.</param>
 		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
 		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted hostname binding.</returns>
-		public async Task WebApps_DeleteHostNameBindingSlotAsync(string resourceGroupName, string name, string slot, string hostName, string subscriptionId, string api_version)
+		/// <returns>Successfully deleted hybrid connection.</returns>
+		public async Task WebApps_DeleteHybridConnectionSlotAsync(string resourceGroupName, string name, string namespaceName, string relayName, string slot, string subscriptionId, string api_version)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hostNameBindings/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -11556,73 +11587,6 @@ namespace MyNS
 		/// <summary>
 		/// Creates a new Hybrid Connection using a Service Bus relay.
 		/// Description for Creates a new Hybrid Connection using a Service Bus relay.
-		/// WebApps_CreateOrUpdateHybridConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">The name of the web app.</param>
-		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
-		/// <param name="relayName">The relay name for this hybrid connection.</param>
-		/// <param name="slot">The name of the slot for the web app.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">The details of the hybrid connection.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateHybridConnectionSlotReturn> WebApps_CreateOrUpdateHybridConnectionSlotAsync(string resourceGroupName, string name, string namespaceName, string relayName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateHybridConnectionSlotPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateHybridConnectionSlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Removes a Hybrid Connection from this site.
-		/// Description for Removes a Hybrid Connection from this site.
-		/// WebApps_DeleteHybridConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">The name of the web app.</param>
-		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
-		/// <param name="relayName">The relay name for this hybrid connection.</param>
-		/// <param name="slot">The name of the slot for the web app.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted hybrid connection.</returns>
-		public async Task WebApps_DeleteHybridConnectionSlotAsync(string resourceGroupName, string name, string namespaceName, string relayName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a new Hybrid Connection using a Service Bus relay.
-		/// Description for Creates a new Hybrid Connection using a Service Bus relay.
 		/// WebApps_UpdateHybridConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -11649,6 +11613,42 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateHybridConnectionSlotReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new Hybrid Connection using a Service Bus relay.
+		/// Description for Creates a new Hybrid Connection using a Service Bus relay.
+		/// WebApps_CreateOrUpdateHybridConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">The name of the web app.</param>
+		/// <param name="namespaceName">The namespace for this hybrid connection.</param>
+		/// <param name="relayName">The relay name for this hybrid connection.</param>
+		/// <param name="slot">The name of the slot for the web app.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">The details of the hybrid connection.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateHybridConnectionSlotReturn> WebApps_CreateOrUpdateHybridConnectionSlotAsync(string resourceGroupName, string name, string namespaceName, string relayName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateHybridConnectionSlotPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateHybridConnectionSlotReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11719,6 +11719,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a relay service connection by its name.
+		/// Description for Deletes a relay service connection by its name.
+		/// WebApps_DeleteRelayServiceConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridconnection/{entityName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="entityName">Name of the hybrid connection configuration.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete a hybrid connection for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted relay service connection.</returns>
+		public async Task WebApps_DeleteRelayServiceConnectionSlotAsync(string resourceGroupName, string name, string entityName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a hybrid connection configuration by its name.
 		/// Description for Gets a hybrid connection configuration by its name.
 		/// WebApps_GetRelayServiceConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridconnection/{entityName}
@@ -11753,71 +11783,6 @@ namespace MyNS
 		/// <summary>
 		/// Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
 		/// Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
-		/// WebApps_CreateOrUpdateRelayServiceConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridconnection/{entityName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="entityName">Name of the hybrid connection configuration.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will create or update a hybrid connection for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Details of the hybrid connection configuration.</param>
-		/// <returns>OK</returns>
-		public async Task<RelayServiceConnectionEntity> WebApps_CreateOrUpdateRelayServiceConnectionSlotAsync(string resourceGroupName, string name, string entityName, string slot, string subscriptionId, string api_version, RelayServiceConnectionEntity requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RelayServiceConnectionEntity>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a relay service connection by its name.
-		/// Description for Deletes a relay service connection by its name.
-		/// WebApps_DeleteRelayServiceConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridconnection/{entityName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="entityName">Name of the hybrid connection configuration.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete a hybrid connection for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted relay service connection.</returns>
-		public async Task WebApps_DeleteRelayServiceConnectionSlotAsync(string resourceGroupName, string name, string entityName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
-		/// Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
 		/// WebApps_UpdateRelayServiceConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridconnection/{entityName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -11835,6 +11800,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RelayServiceConnectionEntity>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
+		/// Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
+		/// WebApps_CreateOrUpdateRelayServiceConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/hybridconnection/{entityName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="entityName">Name of the hybrid connection configuration.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will create or update a hybrid connection for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Details of the hybrid connection configuration.</param>
+		/// <returns>OK</returns>
+		public async Task<RelayServiceConnectionEntity> WebApps_CreateOrUpdateRelayServiceConnectionSlotAsync(string resourceGroupName, string name, string entityName, string slot, string subscriptionId, string api_version, RelayServiceConnectionEntity requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/hybridconnection/"+ (entityName==null? "" : System.Uri.EscapeDataString(entityName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -12041,6 +12041,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// WebApps_DeleteInstanceProcessSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/instances/{instanceId}/processes/{processId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="processId">PID.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API returns deployments for the production slot.</param>
+		/// <param name="instanceId">ID of a specific scaled-out instance. This is the value of the name property in the JSON response from "GET api/sites/{siteName}/instances".</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteInstanceProcessSlotAsync(string resourceGroupName, string name, string processId, string slot, string instanceId, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/instances/"+ (instanceId==null? "" : System.Uri.EscapeDataString(instanceId))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get process information by its ID for a specific scaled-out instance in a web site.
 		/// Description for Get process information by its ID for a specific scaled-out instance in a web site.
 		/// WebApps_GetInstanceProcessSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/instances/{instanceId}/processes/{processId}
@@ -12066,36 +12096,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ProcessInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// WebApps_DeleteInstanceProcessSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/instances/{instanceId}/processes/{processId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="processId">PID.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API returns deployments for the production slot.</param>
-		/// <param name="instanceId">ID of a specific scaled-out instance. This is the value of the name property in the JSON response from "GET api/sites/{siteName}/instances".</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteInstanceProcessSlotAsync(string resourceGroupName, string name, string processId, string slot, string instanceId, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/instances/"+ (instanceId==null? "" : System.Uri.EscapeDataString(instanceId))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -12361,6 +12361,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Swift Virtual Network connection from an app (or deployment slot).
+		/// Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
+		/// WebApps_DeleteSwiftVirtualNetworkSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkConfig/virtualNetwork
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the connection for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted virtual network.</returns>
+		public async Task WebApps_DeleteSwiftVirtualNetworkSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Swift Virtual Network connection.
 		/// Description for Gets a Swift Virtual Network connection.
 		/// WebApps_GetSwiftVirtualNetworkConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkConfig/virtualNetwork
@@ -12396,71 +12425,6 @@ namespace MyNS
 		/// in use by another App Service Plan other than the one this App is in.
 		/// Description for Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
 		/// in use by another App Service Plan other than the one this App is in.
-		/// WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkConfig/virtualNetwork
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will add or update connections for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
-		/// <returns>OK</returns>
-		public async Task<SwiftVirtualNetwork> WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SwiftVirtualNetwork requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SwiftVirtualNetwork>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Swift Virtual Network connection from an app (or deployment slot).
-		/// Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
-		/// WebApps_DeleteSwiftVirtualNetworkSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkConfig/virtualNetwork
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the connection for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted virtual network.</returns>
-		public async Task WebApps_DeleteSwiftVirtualNetworkSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
-		/// in use by another App Service Plan other than the one this App is in.
-		/// Description for Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
-		/// in use by another App Service Plan other than the one this App is in.
 		/// WebApps_UpdateSwiftVirtualNetworkConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkConfig/virtualNetwork
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -12477,6 +12441,42 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SwiftVirtualNetwork>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
+		/// in use by another App Service Plan other than the one this App is in.
+		/// Description for Integrates this Web App with a Virtual Network. This requires that 1) "swiftSupported" is true when doing a GET against this resource, and 2) that the target Subnet has already been delegated, and is not
+		/// in use by another App Service Plan other than the one this App is in.
+		/// WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkConfig/virtualNetwork
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will add or update connections for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
+		/// <returns>OK</returns>
+		public async Task<SwiftVirtualNetwork> WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SwiftVirtualNetwork requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/networkConfig/virtualNetwork&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -12873,6 +12873,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a premier add-on from an app.
+		/// Description for Delete a premier add-on from an app.
+		/// WebApps_DeletePremierAddOnSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/premieraddons/{premierAddOnName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="premierAddOnName">Add-on name.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the named add-on for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted premier add-on.</returns>
+		public async Task WebApps_DeletePremierAddOnSlotAsync(string resourceGroupName, string name, string premierAddOnName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a named add-on of an app.
 		/// Description for Gets a named add-on of an app.
 		/// WebApps_GetPremierAddOnSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/premieraddons/{premierAddOnName}
@@ -12907,71 +12937,6 @@ namespace MyNS
 		/// <summary>
 		/// Updates a named add-on of an app.
 		/// Description for Updates a named add-on of an app.
-		/// WebApps_AddPremierAddOnSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/premieraddons/{premierAddOnName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="premierAddOnName">Add-on name.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will update the named add-on for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">A JSON representation of the edited premier add-on.</param>
-		/// <returns>OK</returns>
-		public async Task<PremierAddOn> WebApps_AddPremierAddOnSlotAsync(string resourceGroupName, string name, string premierAddOnName, string slot, string subscriptionId, string api_version, PremierAddOn requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PremierAddOn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a premier add-on from an app.
-		/// Description for Delete a premier add-on from an app.
-		/// WebApps_DeletePremierAddOnSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/premieraddons/{premierAddOnName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="premierAddOnName">Add-on name.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the named add-on for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted premier add-on.</returns>
-		public async Task WebApps_DeletePremierAddOnSlotAsync(string resourceGroupName, string name, string premierAddOnName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a named add-on of an app.
-		/// Description for Updates a named add-on of an app.
 		/// WebApps_UpdatePremierAddOnSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/premieraddons/{premierAddOnName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -12989,6 +12954,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PremierAddOn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a named add-on of an app.
+		/// Description for Updates a named add-on of an app.
+		/// WebApps_AddPremierAddOnSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/premieraddons/{premierAddOnName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="premierAddOnName">Add-on name.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will update the named add-on for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">A JSON representation of the edited premier add-on.</param>
+		/// <returns>OK</returns>
+		public async Task<PremierAddOn> WebApps_AddPremierAddOnSlotAsync(string resourceGroupName, string name, string premierAddOnName, string slot, string subscriptionId, string api_version, PremierAddOn requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/premieraddons/"+ (premierAddOnName==null? "" : System.Uri.EscapeDataString(premierAddOnName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -13101,6 +13101,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
+		/// WebApps_DeleteProcessSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/processes/{processId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="processId">PID.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API returns deployments for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteProcessSlotAsync(string resourceGroupName, string name, string processId, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get process information by its ID for a specific scaled-out instance in a web site.
 		/// Description for Get process information by its ID for a specific scaled-out instance in a web site.
 		/// WebApps_GetProcessSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/processes/{processId}
@@ -13125,35 +13154,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ProcessInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
-		/// WebApps_DeleteProcessSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/processes/{processId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="processId">PID.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API returns deployments for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteProcessSlotAsync(string resourceGroupName, string name, string processId, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/processes/"+ (processId==null? "" : System.Uri.EscapeDataString(processId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -13322,6 +13322,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a hostname binding for an app.
+		/// Description for Deletes a hostname binding for an app.
+		/// WebApps_DeletePublicCertificateSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/publicCertificates/{publicCertificateName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
+		/// <param name="publicCertificateName">Public certificate name.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted hostname binding.</returns>
+		public async Task WebApps_DeletePublicCertificateSlotAsync(string resourceGroupName, string name, string slot, string publicCertificateName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/publicCertificates/"+ (publicCertificateName==null? "" : System.Uri.EscapeDataString(publicCertificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get the named public certificate for an app (or deployment slot, if specified).
 		/// Description for Get the named public certificate for an app (or deployment slot, if specified).
 		/// WebApps_GetPublicCertificateSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/publicCertificates/{publicCertificateName}
@@ -13381,36 +13411,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PublicCertificate>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a hostname binding for an app.
-		/// Description for Deletes a hostname binding for an app.
-		/// WebApps_DeletePublicCertificateSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/publicCertificates/{publicCertificateName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the binding for the production slot.</param>
-		/// <param name="publicCertificateName">Public certificate name.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted hostname binding.</returns>
-		public async Task WebApps_DeletePublicCertificateSlotAsync(string resourceGroupName, string name, string slot, string publicCertificateName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/publicCertificates/"+ (publicCertificateName==null? "" : System.Uri.EscapeDataString(publicCertificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -13638,6 +13638,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Remove a site extension from a web site, or a deployment slot.
+		/// Description for Remove a site extension from a web site, or a deployment slot.
+		/// WebApps_DeleteSiteExtensionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/siteextensions/{siteExtensionId}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="siteExtensionId">Site extension name.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes a deployment for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task WebApps_DeleteSiteExtensionSlotAsync(string resourceGroupName, string name, string siteExtensionId, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/siteextensions/"+ (siteExtensionId==null? "" : System.Uri.EscapeDataString(siteExtensionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get site extension information by its ID for a web site, or a deployment slot.
 		/// Description for Get site extension information by its ID for a web site, or a deployment slot.
 		/// WebApps_GetSiteExtensionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/siteextensions/{siteExtensionId}
@@ -13694,35 +13723,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SiteExtensionInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove a site extension from a web site, or a deployment slot.
-		/// Description for Remove a site extension from a web site, or a deployment slot.
-		/// WebApps_DeleteSiteExtensionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/siteextensions/{siteExtensionId}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="siteExtensionId">Site extension name.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes a deployment for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task WebApps_DeleteSiteExtensionSlotAsync(string resourceGroupName, string name, string siteExtensionId, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/siteextensions/"+ (siteExtensionId==null? "" : System.Uri.EscapeDataString(siteExtensionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -13891,6 +13891,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the source control configuration of an app.
+		/// Description for Deletes the source control configuration of an app.
+		/// WebApps_DeleteSourceControlSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/sourcecontrols/web
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the source control configuration for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted source control for web app.</returns>
+		public async Task WebApps_DeleteSourceControlSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the source control configuration of an app.
 		/// Description for Gets the source control configuration of an app.
 		/// WebApps_GetSourceControlSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/sourcecontrols/web
@@ -13924,69 +13953,6 @@ namespace MyNS
 		/// <summary>
 		/// Updates the source control configuration of an app.
 		/// Description for Updates the source control configuration of an app.
-		/// WebApps_CreateOrUpdateSourceControlSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/sourcecontrols/web
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will update the source control configuration for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">JSON representation of a SiteSourceControl object. See example.</param>
-		/// <returns>Successfully created or updated source control for web app.</returns>
-		public async Task<SiteSourceControl> WebApps_CreateOrUpdateSourceControlSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SiteSourceControl requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SiteSourceControl>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the source control configuration of an app.
-		/// Description for Deletes the source control configuration of an app.
-		/// WebApps_DeleteSourceControlSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/sourcecontrols/web
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the source control configuration for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted source control for web app.</returns>
-		public async Task WebApps_DeleteSourceControlSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the source control configuration of an app.
-		/// Description for Updates the source control configuration of an app.
 		/// WebApps_UpdateSourceControlSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/sourcecontrols/web
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -14003,6 +13969,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SiteSourceControl>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the source control configuration of an app.
+		/// Description for Updates the source control configuration of an app.
+		/// WebApps_CreateOrUpdateSourceControlSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/sourcecontrols/web
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will update the source control configuration for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">JSON representation of a SiteSourceControl object. See example.</param>
+		/// <returns>Successfully created or updated source control for web app.</returns>
+		public async Task<SiteSourceControl> WebApps_CreateOrUpdateSourceControlSlotAsync(string resourceGroupName, string name, string slot, string subscriptionId, string api_version, SiteSourceControl requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -14228,6 +14228,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a triggered web job by its ID for an app, or a deployment slot.
+		/// Description for Delete a triggered web job by its ID for an app, or a deployment slot.
+		/// WebApps_DeleteTriggeredWebJobSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/triggeredwebjobs/{webJobName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="webJobName">Name of Web Job.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes web job for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted continuous web job.</returns>
+		public async Task WebApps_DeleteTriggeredWebJobSlotAsync(string resourceGroupName, string name, string webJobName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/triggeredwebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a triggered web job by its ID for an app, or a deployment slot.
 		/// Description for Gets a triggered web job by its ID for an app, or a deployment slot.
 		/// WebApps_GetTriggeredWebJobSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/triggeredwebjobs/{webJobName}
@@ -14252,36 +14282,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TriggeredWebJob>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a triggered web job by its ID for an app, or a deployment slot.
-		/// Description for Delete a triggered web job by its ID for an app, or a deployment slot.
-		/// WebApps_DeleteTriggeredWebJobSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/triggeredwebjobs/{webJobName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="webJobName">Name of Web Job.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API deletes web job for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted continuous web job.</returns>
-		public async Task WebApps_DeleteTriggeredWebJobSlotAsync(string resourceGroupName, string name, string webJobName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/triggeredwebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -14448,6 +14448,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a connection from an app (or deployment slot to a named virtual network.
+		/// Description for Deletes a connection from an app (or deployment slot to a named virtual network.
+		/// WebApps_DeleteVnetConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="vnetName">Name of the virtual network.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the connection for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted virtual network.</returns>
+		public async Task WebApps_DeleteVnetConnectionSlotAsync(string resourceGroupName, string name, string vnetName, string slot, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a virtual network the app (or deployment slot) is connected to by name.
 		/// Description for Gets a virtual network the app (or deployment slot) is connected to by name.
 		/// WebApps_GetVnetConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}
@@ -14472,71 +14502,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_GetVnetConnectionSlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
-		/// Description for Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
-		/// WebApps_CreateOrUpdateVnetConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="vnetName">Name of an existing Virtual Network.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will add or update connections for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateVnetConnectionSlotReturn> WebApps_CreateOrUpdateVnetConnectionSlotAsync(string resourceGroupName, string name, string vnetName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionSlotPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionSlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a connection from an app (or deployment slot to a named virtual network.
-		/// Description for Deletes a connection from an app (or deployment slot to a named virtual network.
-		/// WebApps_DeleteVnetConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="vnetName">Name of the virtual network.</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will delete the connection for the production slot.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted virtual network.</returns>
-		public async Task WebApps_DeleteVnetConnectionSlotAsync(string resourceGroupName, string name, string vnetName, string slot, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -14580,6 +14545,41 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
+		/// Description for Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
+		/// WebApps_CreateOrUpdateVnetConnectionSlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="vnetName">Name of an existing Virtual Network.</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will add or update connections for the production slot.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateVnetConnectionSlotReturn> WebApps_CreateOrUpdateVnetConnectionSlotAsync(string resourceGroupName, string name, string vnetName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionSlotPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionSlotReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an app's Virtual Network gateway.
 		/// Description for Gets an app's Virtual Network gateway.
 		/// WebApps_GetVnetConnectionGatewaySlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}/gateways/{gatewayName}
@@ -14605,42 +14605,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_GetVnetConnectionGatewaySlotReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
-		/// Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
-		/// WebApps_CreateOrUpdateVnetConnectionGatewaySlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}/gateways/{gatewayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="vnetName">Name of the Virtual Network.</param>
-		/// <param name="gatewayName">Name of the gateway. Currently, the only supported string is "primary".</param>
-		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will add or update a gateway for the production slot's Virtual Network.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">The properties to update this gateway with.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateVnetConnectionGatewaySlotReturn> WebApps_CreateOrUpdateVnetConnectionGatewaySlotAsync(string resourceGroupName, string name, string vnetName, string gatewayName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionGatewaySlotPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionGatewaySlotReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14677,6 +14641,42 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateVnetConnectionGatewaySlotReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
+		/// Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
+		/// WebApps_CreateOrUpdateVnetConnectionGatewaySlot subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/virtualNetworkConnections/{vnetName}/gateways/{gatewayName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="vnetName">Name of the Virtual Network.</param>
+		/// <param name="gatewayName">Name of the gateway. Currently, the only supported string is "primary".</param>
+		/// <param name="slot">Name of the deployment slot. If a slot is not specified, the API will add or update a gateway for the production slot's Virtual Network.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">The properties to update this gateway with.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateVnetConnectionGatewaySlotReturn> WebApps_CreateOrUpdateVnetConnectionGatewaySlotAsync(string resourceGroupName, string name, string vnetName, string gatewayName, string slot, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionGatewaySlotPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/slots/"+ (slot==null? "" : System.Uri.EscapeDataString(slot))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionGatewaySlotReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -14872,6 +14872,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the source control configuration of an app.
+		/// Description for Deletes the source control configuration of an app.
+		/// WebApps_DeleteSourceControl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/sourcecontrols/web
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted source control for web app.</returns>
+		public async Task WebApps_DeleteSourceControlAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the source control configuration of an app.
 		/// Description for Gets the source control configuration of an app.
 		/// WebApps_GetSourceControl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/sourcecontrols/web
@@ -14904,7 +14932,7 @@ namespace MyNS
 		/// <summary>
 		/// Updates the source control configuration of an app.
 		/// Description for Updates the source control configuration of an app.
-		/// WebApps_CreateOrUpdateSourceControl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/sourcecontrols/web
+		/// WebApps_UpdateSourceControl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/sourcecontrols/web
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -14915,10 +14943,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">JSON representation of a SiteSourceControl object. See example.</param>
 		/// <returns>Successfully created or updated source control for web app.</returns>
-		public async Task<SiteSourceControl> WebApps_CreateOrUpdateSourceControlAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteSourceControl requestBody)
+		public async Task<SiteSourceControl> WebApps_UpdateSourceControlAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteSourceControl requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -14935,37 +14963,9 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the source control configuration of an app.
-		/// Description for Deletes the source control configuration of an app.
-		/// WebApps_DeleteSourceControl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/sourcecontrols/web
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted source control for web app.</returns>
-		public async Task WebApps_DeleteSourceControlAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates the source control configuration of an app.
 		/// Description for Updates the source control configuration of an app.
-		/// WebApps_UpdateSourceControl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/sourcecontrols/web
+		/// WebApps_CreateOrUpdateSourceControl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/sourcecontrols/web
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -14976,10 +14976,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">JSON representation of a SiteSourceControl object. See example.</param>
 		/// <returns>Successfully created or updated source control for web app.</returns>
-		public async Task<SiteSourceControl> WebApps_UpdateSourceControlAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteSourceControl requestBody)
+		public async Task<SiteSourceControl> WebApps_CreateOrUpdateSourceControlAsync(string resourceGroupName, string name, string subscriptionId, string api_version, SiteSourceControl requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/sourcecontrols/web&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -15198,6 +15198,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a triggered web job by its ID for an app, or a deployment slot.
+		/// Description for Delete a triggered web job by its ID for an app, or a deployment slot.
+		/// WebApps_DeleteTriggeredWebJob subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/triggeredwebjobs/{webJobName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Site name.</param>
+		/// <param name="webJobName">Name of Web Job.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted continuous web job.</returns>
+		public async Task WebApps_DeleteTriggeredWebJobAsync(string resourceGroupName, string name, string webJobName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/triggeredwebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a triggered web job by its ID for an app, or a deployment slot.
 		/// Description for Gets a triggered web job by its ID for an app, or a deployment slot.
 		/// WebApps_GetTriggeredWebJob subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/triggeredwebjobs/{webJobName}
@@ -15221,35 +15250,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TriggeredWebJob>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a triggered web job by its ID for an app, or a deployment slot.
-		/// Description for Delete a triggered web job by its ID for an app, or a deployment slot.
-		/// WebApps_DeleteTriggeredWebJob subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/triggeredwebjobs/{webJobName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Site name.</param>
-		/// <param name="webJobName">Name of Web Job.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted continuous web job.</returns>
-		public async Task WebApps_DeleteTriggeredWebJobAsync(string resourceGroupName, string name, string webJobName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/triggeredwebjobs/"+ (webJobName==null? "" : System.Uri.EscapeDataString(webJobName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -15411,6 +15411,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a connection from an app (or deployment slot to a named virtual network.
+		/// Description for Deletes a connection from an app (or deployment slot to a named virtual network.
+		/// WebApps_DeleteVnetConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="vnetName">Name of the virtual network.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted virtual network.</returns>
+		public async Task WebApps_DeleteVnetConnectionAsync(string resourceGroupName, string name, string vnetName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a virtual network the app (or deployment slot) is connected to by name.
 		/// Description for Gets a virtual network the app (or deployment slot) is connected to by name.
 		/// WebApps_GetVnetConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}
@@ -15434,69 +15463,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_GetVnetConnectionReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
-		/// Description for Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
-		/// WebApps_CreateOrUpdateVnetConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="vnetName">Name of an existing Virtual Network.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateVnetConnectionReturn> WebApps_CreateOrUpdateVnetConnectionAsync(string resourceGroupName, string name, string vnetName, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a connection from an app (or deployment slot to a named virtual network.
-		/// Description for Deletes a connection from an app (or deployment slot to a named virtual network.
-		/// WebApps_DeleteVnetConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="vnetName">Name of the virtual network.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted virtual network.</returns>
-		public async Task WebApps_DeleteVnetConnectionAsync(string resourceGroupName, string name, string vnetName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -15539,6 +15505,40 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
+		/// Description for Adds a Virtual Network connection to an app or slot (PUT) or updates the connection properties (PATCH).
+		/// WebApps_CreateOrUpdateVnetConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="vnetName">Name of an existing Virtual Network.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Properties of the Virtual Network connection. See example.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateVnetConnectionReturn> WebApps_CreateOrUpdateVnetConnectionAsync(string resourceGroupName, string name, string vnetName, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an app's Virtual Network gateway.
 		/// Description for Gets an app's Virtual Network gateway.
 		/// WebApps_GetVnetConnectionGateway subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}/gateways/{gatewayName}
@@ -15563,41 +15563,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_GetVnetConnectionGatewayReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
-		/// Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
-		/// WebApps_CreateOrUpdateVnetConnectionGateway subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}/gateways/{gatewayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the app.</param>
-		/// <param name="vnetName">Name of the Virtual Network.</param>
-		/// <param name="gatewayName">Name of the gateway. Currently, the only supported string is "primary".</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">The properties to update this gateway with.</param>
-		/// <returns>OK</returns>
-		public async Task<WebApps_CreateOrUpdateVnetConnectionGatewayReturn> WebApps_CreateOrUpdateVnetConnectionGatewayAsync(string resourceGroupName, string name, string vnetName, string gatewayName, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionGatewayPutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionGatewayReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15633,6 +15598,41 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApps_UpdateVnetConnectionGatewayReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
+		/// Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
+		/// WebApps_CreateOrUpdateVnetConnectionGateway subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/virtualNetworkConnections/{vnetName}/gateways/{gatewayName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the app.</param>
+		/// <param name="vnetName">Name of the Virtual Network.</param>
+		/// <param name="gatewayName">Name of the gateway. Currently, the only supported string is "primary".</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">The properties to update this gateway with.</param>
+		/// <returns>OK</returns>
+		public async Task<WebApps_CreateOrUpdateVnetConnectionGatewayReturn> WebApps_CreateOrUpdateVnetConnectionGatewayAsync(string resourceGroupName, string name, string vnetName, string gatewayName, string subscriptionId, string api_version, WebApps_CreateOrUpdateVnetConnectionGatewayPutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/sites/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebApps_CreateOrUpdateVnetConnectionGatewayReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -15918,6 +15918,66 @@ namespace MyNS
 		public string PrincipalId { get; set; }
 	}
 	
+	public class WebApps_UpdateReturn
+	{
+		
+		/// <summary>
+		/// Managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="identity")]
+		public WebApps_UpdateReturnIdentity Identity { get; set; }
+		
+		/// <summary>
+		/// Site resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_UpdateReturnIdentity
+	{
+		
+		/// <summary>
+		/// Principal Id of managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="principalId")]
+		public string PrincipalId { get; set; }
+		
+		/// <summary>
+		/// Tenant of managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="tenantId")]
+		public string TenantId { get; set; }
+		
+		/// <summary>
+		/// Type of managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public ApiKVReferenceIdentityType Type { get; set; }
+		
+		/// <summary>
+		/// The list of user assigned identities associated with the resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="userAssignedIdentities")]
+		public System.Collections.Generic.Dictionary<string, WebApps_UpdateReturnIdentityUserAssignedIdentities> UserAssignedIdentities { get; set; }
+	}
+	
+	public class WebApps_UpdateReturnIdentityUserAssignedIdentities
+	{
+		
+		/// <summary>
+		/// Client Id of user assigned identity
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="clientId")]
+		public string ClientId { get; set; }
+		
+		/// <summary>
+		/// Principal Id of user assigned identity
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="principalId")]
+		public string PrincipalId { get; set; }
+	}
+	
 	public class WebApps_CreateOrUpdatePutBody
 	{
 		
@@ -16038,66 +16098,6 @@ namespace MyNS
 		public string PrincipalId { get; set; }
 	}
 	
-	public class WebApps_UpdateReturn
-	{
-		
-		/// <summary>
-		/// Managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="identity")]
-		public WebApps_UpdateReturnIdentity Identity { get; set; }
-		
-		/// <summary>
-		/// Site resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_UpdateReturnIdentity
-	{
-		
-		/// <summary>
-		/// Principal Id of managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="principalId")]
-		public string PrincipalId { get; set; }
-		
-		/// <summary>
-		/// Tenant of managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="tenantId")]
-		public string TenantId { get; set; }
-		
-		/// <summary>
-		/// Type of managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="type")]
-		public ApiKVReferenceIdentityType Type { get; set; }
-		
-		/// <summary>
-		/// The list of user assigned identities associated with the resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="userAssignedIdentities")]
-		public System.Collections.Generic.Dictionary<string, WebApps_UpdateReturnIdentityUserAssignedIdentities> UserAssignedIdentities { get; set; }
-	}
-	
-	public class WebApps_UpdateReturnIdentityUserAssignedIdentities
-	{
-		
-		/// <summary>
-		/// Client Id of user assigned identity
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
-		
-		/// <summary>
-		/// Principal Id of user assigned identity
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="principalId")]
-		public string PrincipalId { get; set; }
-	}
-	
 	public class WebApps_ListPublishingCredentialsReturn
 	{
 		
@@ -16176,26 +16176,6 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
-	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierPutBody
-	{
-		
-		/// <summary>
-		/// Identifier resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierReturn
-	{
-		
-		/// <summary>
-		/// Identifier resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
 	public class WebApps_UpdateDomainOwnershipIdentifierPatchBody
 	{
 		
@@ -16216,27 +16196,27 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
+	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierPutBody
+	{
+		
+		/// <summary>
+		/// Identifier resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierReturn
+	{
+		
+		/// <summary>
+		/// Identifier resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
 	public class WebApps_GetHybridConnectionReturn
-	{
-		
-		/// <summary>
-		/// HybridConnection resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateHybridConnectionPutBody
-	{
-		
-		/// <summary>
-		/// HybridConnection resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateHybridConnectionReturn
 	{
 		
 		/// <summary>
@@ -16257,6 +16237,26 @@ namespace MyNS
 	}
 	
 	public class WebApps_UpdateHybridConnectionReturn
+	{
+		
+		/// <summary>
+		/// HybridConnection resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateHybridConnectionPutBody
+	{
+		
+		/// <summary>
+		/// HybridConnection resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateHybridConnectionReturn
 	{
 		
 		/// <summary>
@@ -16526,6 +16526,66 @@ namespace MyNS
 		public string PrincipalId { get; set; }
 	}
 	
+	public class WebApps_UpdateSlotReturn
+	{
+		
+		/// <summary>
+		/// Managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="identity")]
+		public WebApps_UpdateSlotReturnIdentity Identity { get; set; }
+		
+		/// <summary>
+		/// Site resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_UpdateSlotReturnIdentity
+	{
+		
+		/// <summary>
+		/// Principal Id of managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="principalId")]
+		public string PrincipalId { get; set; }
+		
+		/// <summary>
+		/// Tenant of managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="tenantId")]
+		public string TenantId { get; set; }
+		
+		/// <summary>
+		/// Type of managed service identity.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="type")]
+		public ApiKVReferenceIdentityType Type { get; set; }
+		
+		/// <summary>
+		/// The list of user assigned identities associated with the resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="userAssignedIdentities")]
+		public System.Collections.Generic.Dictionary<string, WebApps_UpdateSlotReturnIdentityUserAssignedIdentities> UserAssignedIdentities { get; set; }
+	}
+	
+	public class WebApps_UpdateSlotReturnIdentityUserAssignedIdentities
+	{
+		
+		/// <summary>
+		/// Client Id of user assigned identity
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="clientId")]
+		public string ClientId { get; set; }
+		
+		/// <summary>
+		/// Principal Id of user assigned identity
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="principalId")]
+		public string PrincipalId { get; set; }
+	}
+	
 	public class WebApps_CreateOrUpdateSlotPutBody
 	{
 		
@@ -16646,66 +16706,6 @@ namespace MyNS
 		public string PrincipalId { get; set; }
 	}
 	
-	public class WebApps_UpdateSlotReturn
-	{
-		
-		/// <summary>
-		/// Managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="identity")]
-		public WebApps_UpdateSlotReturnIdentity Identity { get; set; }
-		
-		/// <summary>
-		/// Site resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_UpdateSlotReturnIdentity
-	{
-		
-		/// <summary>
-		/// Principal Id of managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="principalId")]
-		public string PrincipalId { get; set; }
-		
-		/// <summary>
-		/// Tenant of managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="tenantId")]
-		public string TenantId { get; set; }
-		
-		/// <summary>
-		/// Type of managed service identity.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="type")]
-		public ApiKVReferenceIdentityType Type { get; set; }
-		
-		/// <summary>
-		/// The list of user assigned identities associated with the resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="userAssignedIdentities")]
-		public System.Collections.Generic.Dictionary<string, WebApps_UpdateSlotReturnIdentityUserAssignedIdentities> UserAssignedIdentities { get; set; }
-	}
-	
-	public class WebApps_UpdateSlotReturnIdentityUserAssignedIdentities
-	{
-		
-		/// <summary>
-		/// Client Id of user assigned identity
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="clientId")]
-		public string ClientId { get; set; }
-		
-		/// <summary>
-		/// Principal Id of user assigned identity
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="principalId")]
-		public string PrincipalId { get; set; }
-	}
-	
 	public class WebApps_ListPublishingCredentialsSlotReturn
 	{
 		
@@ -16784,26 +16784,6 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
-	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotPutBody
-	{
-		
-		/// <summary>
-		/// Identifier resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotReturn
-	{
-		
-		/// <summary>
-		/// Identifier resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
 	public class WebApps_UpdateDomainOwnershipIdentifierSlotPatchBody
 	{
 		
@@ -16824,27 +16804,27 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
+	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotPutBody
+	{
+		
+		/// <summary>
+		/// Identifier resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateDomainOwnershipIdentifierSlotReturn
+	{
+		
+		/// <summary>
+		/// Identifier resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
 	public class WebApps_GetHybridConnectionSlotReturn
-	{
-		
-		/// <summary>
-		/// HybridConnection resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateHybridConnectionSlotPutBody
-	{
-		
-		/// <summary>
-		/// HybridConnection resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateHybridConnectionSlotReturn
 	{
 		
 		/// <summary>
@@ -16865,6 +16845,26 @@ namespace MyNS
 	}
 	
 	public class WebApps_UpdateHybridConnectionSlotReturn
+	{
+		
+		/// <summary>
+		/// HybridConnection resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateHybridConnectionSlotPutBody
+	{
+		
+		/// <summary>
+		/// HybridConnection resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateHybridConnectionSlotReturn
 	{
 		
 		/// <summary>
@@ -16972,26 +16972,6 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
-	public class WebApps_CreateOrUpdateVnetConnectionSlotPutBody
-	{
-		
-		/// <summary>
-		/// VnetInfo resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateVnetConnectionSlotReturn
-	{
-		
-		/// <summary>
-		/// VnetInfo resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
 	public class WebApps_UpdateVnetConnectionSlotPatchBody
 	{
 		
@@ -17012,27 +16992,27 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
+	public class WebApps_CreateOrUpdateVnetConnectionSlotPutBody
+	{
+		
+		/// <summary>
+		/// VnetInfo resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateVnetConnectionSlotReturn
+	{
+		
+		/// <summary>
+		/// VnetInfo resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
 	public class WebApps_GetVnetConnectionGatewaySlotReturn
-	{
-		
-		/// <summary>
-		/// VnetGateway resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateVnetConnectionGatewaySlotPutBody
-	{
-		
-		/// <summary>
-		/// VnetGateway resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateVnetConnectionGatewaySlotReturn
 	{
 		
 		/// <summary>
@@ -17053,6 +17033,26 @@ namespace MyNS
 	}
 	
 	public class WebApps_UpdateVnetConnectionGatewaySlotReturn
+	{
+		
+		/// <summary>
+		/// VnetGateway resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateVnetConnectionGatewaySlotPutBody
+	{
+		
+		/// <summary>
+		/// VnetGateway resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateVnetConnectionGatewaySlotReturn
 	{
 		
 		/// <summary>
@@ -17150,26 +17150,6 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
-	public class WebApps_CreateOrUpdateVnetConnectionPutBody
-	{
-		
-		/// <summary>
-		/// VnetInfo resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateVnetConnectionReturn
-	{
-		
-		/// <summary>
-		/// VnetInfo resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
 	public class WebApps_UpdateVnetConnectionPatchBody
 	{
 		
@@ -17190,27 +17170,27 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
+	public class WebApps_CreateOrUpdateVnetConnectionPutBody
+	{
+		
+		/// <summary>
+		/// VnetInfo resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateVnetConnectionReturn
+	{
+		
+		/// <summary>
+		/// VnetInfo resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
 	public class WebApps_GetVnetConnectionGatewayReturn
-	{
-		
-		/// <summary>
-		/// VnetGateway resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateVnetConnectionGatewayPutBody
-	{
-		
-		/// <summary>
-		/// VnetGateway resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class WebApps_CreateOrUpdateVnetConnectionGatewayReturn
 	{
 		
 		/// <summary>
@@ -17231,6 +17211,26 @@ namespace MyNS
 	}
 	
 	public class WebApps_UpdateVnetConnectionGatewayReturn
+	{
+		
+		/// <summary>
+		/// VnetGateway resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateVnetConnectionGatewayPutBody
+	{
+		
+		/// <summary>
+		/// VnetGateway resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class WebApps_CreateOrUpdateVnetConnectionGatewayReturn
 	{
 		
 		/// <summary>

@@ -1031,7 +1031,7 @@ namespace MyNS
 	/// Defines an entity action.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ImageEntityAction
+	public class ImageEntityAction : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1363,7 +1363,7 @@ namespace MyNS
 	/// A utility class that serves as the umbrella for a number of 'intangible' things such as quantities, structured values, etc.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Intangible
+	public class Intangible : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1526,7 +1526,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class StructuredValue
+	public class StructuredValue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -1164,7 +1164,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ErrorEntity
+	public class ErrorEntity : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1896,6 +1896,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an App Service Environment.
+		/// Description for Delete an App Service Environment.
+		/// AppServiceEnvironments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the App Service Environment.</param>
+		/// <param name="forceDelete">Specify <code>true</code> to force the deletion even if the App Service Environment contains resources. The default is <code>false</code>.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		public async Task AppServiceEnvironments_DeleteAsync(string resourceGroupName, string name, bool forceDelete, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&forceDelete="+forceDelete+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get the properties of an App Service Environment.
 		/// Description for Get the properties of an App Service Environment.
 		/// AppServiceEnvironments_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}
@@ -1928,7 +1956,7 @@ namespace MyNS
 		/// <summary>
 		/// Create or update an App Service Environment.
 		/// Description for Create or update an App Service Environment.
-		/// AppServiceEnvironments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}
+		/// AppServiceEnvironments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -1939,10 +1967,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Configuration details of the App Service Environment.</param>
 		/// <returns>OK</returns>
-		public async Task<AppServiceEnvironmentResource> AppServiceEnvironments_CreateOrUpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, AppServiceEnvironmentResource requestBody)
+		public async Task<AppServiceEnvironmentResource> AppServiceEnvironments_UpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, AppServiceEnvironmentPatchResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1959,37 +1987,9 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete an App Service Environment.
-		/// Description for Delete an App Service Environment.
-		/// AppServiceEnvironments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the App Service Environment.</param>
-		/// <param name="forceDelete">Specify <code>true</code> to force the deletion even if the App Service Environment contains resources. The default is <code>false</code>.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		public async Task AppServiceEnvironments_DeleteAsync(string resourceGroupName, string name, bool forceDelete, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&forceDelete="+forceDelete+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update an App Service Environment.
 		/// Description for Create or update an App Service Environment.
-		/// AppServiceEnvironments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}
+		/// AppServiceEnvironments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -2000,10 +2000,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Configuration details of the App Service Environment.</param>
 		/// <returns>OK</returns>
-		public async Task<AppServiceEnvironmentResource> AppServiceEnvironments_UpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, AppServiceEnvironmentPatchResource requestBody)
+		public async Task<AppServiceEnvironmentResource> AppServiceEnvironments_CreateOrUpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, AppServiceEnvironmentResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2266,7 +2266,7 @@ namespace MyNS
 		/// <summary>
 		/// Create or update a multi-role pool.
 		/// Description for Create or update a multi-role pool.
-		/// AppServiceEnvironments_CreateOrUpdateMultiRolePool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/multiRolePools/default
+		/// AppServiceEnvironments_UpdateMultiRolePool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/multiRolePools/default
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -2277,10 +2277,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Properties of the multi-role pool.</param>
 		/// <returns>OK.</returns>
-		public async Task<WorkerPoolResource> AppServiceEnvironments_CreateOrUpdateMultiRolePoolAsync(string resourceGroupName, string name, string subscriptionId, string api_version, WorkerPoolResource requestBody)
+		public async Task<WorkerPoolResource> AppServiceEnvironments_UpdateMultiRolePoolAsync(string resourceGroupName, string name, string subscriptionId, string api_version, WorkerPoolResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/multiRolePools/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2299,7 +2299,7 @@ namespace MyNS
 		/// <summary>
 		/// Create or update a multi-role pool.
 		/// Description for Create or update a multi-role pool.
-		/// AppServiceEnvironments_UpdateMultiRolePool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/multiRolePools/default
+		/// AppServiceEnvironments_CreateOrUpdateMultiRolePool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/multiRolePools/default
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -2310,10 +2310,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Properties of the multi-role pool.</param>
 		/// <returns>OK.</returns>
-		public async Task<WorkerPoolResource> AppServiceEnvironments_UpdateMultiRolePoolAsync(string resourceGroupName, string name, string subscriptionId, string api_version, WorkerPoolResource requestBody)
+		public async Task<WorkerPoolResource> AppServiceEnvironments_CreateOrUpdateMultiRolePoolAsync(string resourceGroupName, string name, string subscriptionId, string api_version, WorkerPoolResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/multiRolePools/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2753,7 +2753,7 @@ namespace MyNS
 		/// <summary>
 		/// Create or update a worker pool.
 		/// Description for Create or update a worker pool.
-		/// AppServiceEnvironments_CreateOrUpdateWorkerPool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/workerPools/{workerPoolName}
+		/// AppServiceEnvironments_UpdateWorkerPool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/workerPools/{workerPoolName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -2765,10 +2765,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Properties of the worker pool.</param>
 		/// <returns>OK.</returns>
-		public async Task<WorkerPoolResource> AppServiceEnvironments_CreateOrUpdateWorkerPoolAsync(string resourceGroupName, string name, string workerPoolName, string subscriptionId, string api_version, WorkerPoolResource requestBody)
+		public async Task<WorkerPoolResource> AppServiceEnvironments_UpdateWorkerPoolAsync(string resourceGroupName, string name, string workerPoolName, string subscriptionId, string api_version, WorkerPoolResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/workerPools/"+ (workerPoolName==null? "" : System.Uri.EscapeDataString(workerPoolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2787,7 +2787,7 @@ namespace MyNS
 		/// <summary>
 		/// Create or update a worker pool.
 		/// Description for Create or update a worker pool.
-		/// AppServiceEnvironments_UpdateWorkerPool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/workerPools/{workerPoolName}
+		/// AppServiceEnvironments_CreateOrUpdateWorkerPool subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/workerPools/{workerPoolName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
 		/// Min length: 1
@@ -2799,10 +2799,10 @@ namespace MyNS
 		/// <param name="api_version">API Version</param>
 		/// <param name="requestBody">Properties of the worker pool.</param>
 		/// <returns>OK.</returns>
-		public async Task<WorkerPoolResource> AppServiceEnvironments_UpdateWorkerPoolAsync(string resourceGroupName, string name, string workerPoolName, string subscriptionId, string api_version, WorkerPoolResource requestBody)
+		public async Task<WorkerPoolResource> AppServiceEnvironments_CreateOrUpdateWorkerPoolAsync(string resourceGroupName, string name, string workerPoolName, string subscriptionId, string api_version, WorkerPoolResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/hostingEnvironments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/workerPools/"+ (workerPoolName==null? "" : System.Uri.EscapeDataString(workerPoolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

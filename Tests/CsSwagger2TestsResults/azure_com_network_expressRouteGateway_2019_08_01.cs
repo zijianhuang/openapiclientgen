@@ -250,6 +250,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified ExpressRoute gateway in a resource group. An ExpressRoute gateway resource can only be deleted when there are no connection subresources.
+		/// ExpressRouteGateways_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="expressRouteGatewayName">The name of the ExpressRoute gateway.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task ExpressRouteGateways_DeleteAsync(string resourceGroupName, string expressRouteGatewayName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteGateways/"+ (expressRouteGatewayName==null? "" : System.Uri.EscapeDataString(expressRouteGatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Fetches the details of a ExpressRoute gateway in a resource group.
 		/// ExpressRouteGateways_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}
 		/// </summary>
@@ -305,30 +329,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified ExpressRoute gateway in a resource group. An ExpressRoute gateway resource can only be deleted when there are no connection subresources.
-		/// ExpressRouteGateways_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="expressRouteGatewayName">The name of the ExpressRoute gateway.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task ExpressRouteGateways_DeleteAsync(string resourceGroupName, string expressRouteGatewayName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteGateways/"+ (expressRouteGatewayName==null? "" : System.Uri.EscapeDataString(expressRouteGatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists ExpressRouteConnections.
 		/// ExpressRouteConnections_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections
 		/// </summary>
@@ -347,6 +347,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ExpressRouteConnectionList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a connection to a ExpressRoute circuit.
+		/// ExpressRouteConnections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="expressRouteGatewayName">The name of the ExpressRoute gateway.</param>
+		/// <param name="connectionName">The name of the connection subresource.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task ExpressRouteConnections_DeleteAsync(string resourceGroupName, string expressRouteGatewayName, string connectionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteGateways/"+ (expressRouteGatewayName==null? "" : System.Uri.EscapeDataString(expressRouteGatewayName))+"/expressRouteConnections/"+ (connectionName==null? "" : System.Uri.EscapeDataString(connectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -404,31 +429,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ExpressRouteConnection>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a connection to a ExpressRoute circuit.
-		/// ExpressRouteConnections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="expressRouteGatewayName">The name of the ExpressRoute gateway.</param>
-		/// <param name="connectionName">The name of the connection subresource.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task ExpressRouteConnections_DeleteAsync(string resourceGroupName, string expressRouteGatewayName, string connectionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/expressRouteGateways/"+ (expressRouteGatewayName==null? "" : System.Uri.EscapeDataString(expressRouteGatewayName))+"/expressRouteConnections/"+ (connectionName==null? "" : System.Uri.EscapeDataString(connectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

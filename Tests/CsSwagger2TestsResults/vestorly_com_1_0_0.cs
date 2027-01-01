@@ -2004,6 +2004,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the Category's filter
+		/// DeleteCustomFeedFilter custom_feed_filters/{id}
+		/// </summary>
+		/// <param name="vestorly_auth">Vestorly Auth Token</param>
+		/// <param name="access_token">OAuth Token</param>
+		/// <param name="id">id of category filter to delete</param>
+		/// <returns>Custom Feed Filter response</returns>
+		public async Task<CustomFeedFilterresponse> DeleteCustomFeedFilterAsync(string vestorly_auth, string access_token, string id)
+		{
+			var requestUri = "custom_feed_filters/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomFeedFilterresponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a single Category's filter
 		/// FindCustomFeedFilterByID custom_feed_filters/{id}
 		/// </summary>
@@ -2041,31 +2066,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CustomFeedFilterresponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the Category's filter
-		/// DeleteCustomFeedFilter custom_feed_filters/{id}
-		/// </summary>
-		/// <param name="vestorly_auth">Vestorly Auth Token</param>
-		/// <param name="access_token">OAuth Token</param>
-		/// <param name="id">id of category filter to delete</param>
-		/// <returns>Custom Feed Filter response</returns>
-		public async Task<CustomFeedFilterresponse> DeleteCustomFeedFilterAsync(string vestorly_auth, string access_token, string id)
-		{
-			var requestUri = "custom_feed_filters/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2129,6 +2129,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a new Category
+		/// DeleteCustomFeed custom_feeds/{id}
+		/// </summary>
+		/// <param name="vestorly_auth">Vestorly Auth Token</param>
+		/// <param name="access_token">OAuth Token</param>
+		/// <param name="id">id of category to delete</param>
+		/// <returns>Custom Feed response</returns>
+		public async Task<CustomFeedresponse> DeleteCustomFeedAsync(string vestorly_auth, string access_token, string id)
+		{
+			var requestUri = "custom_feeds/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomFeedresponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a single Category
 		/// FindCustomFeedByID custom_feeds/{id}
 		/// </summary>
@@ -2166,31 +2191,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CustomFeedresponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a new Category
-		/// DeleteCustomFeed custom_feeds/{id}
-		/// </summary>
-		/// <param name="vestorly_auth">Vestorly Auth Token</param>
-		/// <param name="access_token">OAuth Token</param>
-		/// <param name="id">id of category to delete</param>
-		/// <returns>Custom Feed response</returns>
-		public async Task<CustomFeedresponse> DeleteCustomFeedAsync(string vestorly_auth, string access_token, string id)
-		{
-			var requestUri = "custom_feeds/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2375,6 +2375,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Group
+		/// DeleteGroup groups/{id}
+		/// </summary>
+		/// <param name="vestorly_auth">Vestorly Auth Token</param>
+		/// <param name="access_token">OAuth Token</param>
+		/// <param name="id">id of group to delete</param>
+		/// <returns>group response</returns>
+		public async Task<Groupresponse> DeleteGroupAsync(string vestorly_auth, string access_token, string id)
+		{
+			var requestUri = "groups/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Groupresponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a single group if user has access
 		/// FindGroupByID groups/{id}
 		/// </summary>
@@ -2412,31 +2437,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Groupresponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Group
-		/// DeleteGroup groups/{id}
-		/// </summary>
-		/// <param name="vestorly_auth">Vestorly Auth Token</param>
-		/// <param name="access_token">OAuth Token</param>
-		/// <param name="id">id of group to delete</param>
-		/// <returns>group response</returns>
-		public async Task<Groupresponse> DeleteGroupAsync(string vestorly_auth, string access_token, string id)
-		{
-			var requestUri = "groups/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2883,6 +2883,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Category keywords
+		/// DeleteSeedCustomFeed seed_custom_feeds/{id}
+		/// </summary>
+		/// <param name="vestorly_auth">Vestorly Auth Token</param>
+		/// <param name="access_token">OAuth Token</param>
+		/// <param name="id">id of seed category to delete</param>
+		/// <returns>Seed Custom Feed response</returns>
+		public async Task<SeedCustomFeedresponse> DeleteSeedCustomFeedAsync(string vestorly_auth, string access_token, string id)
+		{
+			var requestUri = "seed_custom_feeds/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SeedCustomFeedresponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a single Category keyword
 		/// FindSeedCustomFeedByID seed_custom_feeds/{id}
 		/// </summary>
@@ -2920,31 +2945,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SeedCustomFeedresponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Category keywords
-		/// DeleteSeedCustomFeed seed_custom_feeds/{id}
-		/// </summary>
-		/// <param name="vestorly_auth">Vestorly Auth Token</param>
-		/// <param name="access_token">OAuth Token</param>
-		/// <param name="id">id of seed category to delete</param>
-		/// <returns>Seed Custom Feed response</returns>
-		public async Task<SeedCustomFeedresponse> DeleteSeedCustomFeedAsync(string vestorly_auth, string access_token, string id)
-		{
-			var requestUri = "seed_custom_feeds/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?vestorly_auth=" + (vestorly_auth==null? "" : System.Uri.EscapeDataString(vestorly_auth))+"&access_token=" + (access_token==null? "" : System.Uri.EscapeDataString(access_token));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

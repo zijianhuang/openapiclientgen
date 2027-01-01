@@ -518,7 +518,7 @@ namespace MyNS
 	/// Reference to a client group.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ClientGroupReference
+	public class ClientGroupReference : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1241,7 +1241,7 @@ namespace MyNS
 	/// Reference to a machine.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class MachineReference
+	public class MachineReference : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2175,7 +2175,7 @@ namespace MyNS
 	/// Base for all resource summaries.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Summary
+	public class Summary : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2563,6 +2563,39 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified Machine Group.
+		/// MachineGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/features/serviceMap/machineGroups/{machineGroupName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription identifier.</param>
+		/// <param name="resourceGroupName">Resource group name within the specified subscriptionId.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="workspaceName">OMS workspace containing the resources of interest.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="api_version">API version.</param>
+		/// <param name="machineGroupName">Machine Group resource name.
+		/// Min length: 36
+		/// Max length: 36
+		// </param>
+		public async Task MachineGroups_DeleteAsync(string subscriptionId, string resourceGroupName, string workspaceName, string api_version, string machineGroupName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.OperationalInsights/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/features/serviceMap/machineGroups/"+ (machineGroupName==null? "" : System.Uri.EscapeDataString(machineGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns the specified machine group as it existed during the specified time interval.
 		/// MachineGroups_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/features/serviceMap/machineGroups/{machineGroupName}
 		/// </summary>
@@ -2632,39 +2665,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<MachineGroup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified Machine Group.
-		/// MachineGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/features/serviceMap/machineGroups/{machineGroupName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription identifier.</param>
-		/// <param name="resourceGroupName">Resource group name within the specified subscriptionId.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="workspaceName">OMS workspace containing the resources of interest.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="api_version">API version.</param>
-		/// <param name="machineGroupName">Machine Group resource name.
-		/// Min length: 36
-		/// Max length: 36
-		// </param>
-		public async Task MachineGroups_DeleteAsync(string subscriptionId, string resourceGroupName, string workspaceName, string api_version, string machineGroupName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.OperationalInsights/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/features/serviceMap/machineGroups/"+ (machineGroupName==null? "" : System.Uri.EscapeDataString(machineGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

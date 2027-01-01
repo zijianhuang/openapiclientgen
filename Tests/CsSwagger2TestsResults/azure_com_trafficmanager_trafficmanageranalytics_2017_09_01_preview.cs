@@ -210,7 +210,7 @@ namespace MyNS
 	/// The resource model definition for a ARM proxy resource. It will have everything other than required location and tags
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ProxyResource
+	public class ProxyResource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -312,6 +312,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a subscription-level key used for Real User Metrics collection.
+		/// TrafficManagerUserMetricsKeys_Delete subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>The Traffic Manager Real User Metrics key was deleted successfully.</returns>
+		public async Task<DeleteOperationResult> TrafficManagerUserMetricsKeys_DeleteAsync(string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Network/trafficManagerUserMetricsKeys?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get the subscription-level key used for Real User Metrics collection.
 		/// TrafficManagerUserMetricsKeys_Get subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys
 		/// </summary>
@@ -349,30 +373,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a subscription-level key used for Real User Metrics collection.
-		/// TrafficManagerUserMetricsKeys_Delete subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>The Traffic Manager Real User Metrics key was deleted successfully.</returns>
-		public async Task<DeleteOperationResult> TrafficManagerUserMetricsKeys_DeleteAsync(string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Network/trafficManagerUserMetricsKeys?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -1777,6 +1777,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a specified face list.
+		/// FaceList_Delete facelists/{faceListId}
+		/// </summary>
+		/// <param name="faceListId">Id referencing a particular face list.
+		/// Max length: 64
+		// </param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task FaceList_DeleteAsync(string faceListId)
+		{
+			var requestUri = "facelists/"+ (faceListId==null? "" : System.Uri.EscapeDataString(faceListId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve a face list’s faceListId, name, userData, recognitionModel and faces in the face list.
 		/// 
 		/// FaceList_Get facelists/{faceListId}
@@ -1804,6 +1827,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Update information of a face list.
+		/// FaceList_Update facelists/{faceListId}
+		/// </summary>
+		/// <param name="faceListId">Id referencing a particular face list.
+		/// Max length: 64
+		// </param>
+		/// <param name="requestBody">Request body for updating a face list.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task FaceList_UpdateAsync(string faceListId, NameAndUserDataContract requestBody)
+		{
+			var requestUri = "facelists/"+ (faceListId==null? "" : System.Uri.EscapeDataString(faceListId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Create an empty face list with user-specified faceListId, name, an optional userData and recognitionModel. Up to 64 face lists are allowed in one subscription.
 		/// <br /> Face list is a list of faces, up to 1,000 faces, and used by [Face - Find Similar](/docs/services/563879b61984550e40cbbe8d/operations/563879b61984550f30395237).
 		/// <br /> After creation, user should use [FaceList - Add Face](/docs/services/563879b61984550e40cbbe8d/operations/563879b61984550f30395250) to import the faces. No image will be stored. Only the extracted face features are stored on server until [FaceList - Delete](/docs/services/563879b61984550e40cbbe8d/operations/563879b61984550f3039524f) is called.
@@ -1823,55 +1872,6 @@ namespace MyNS
 		{
 			var requestUri = "facelists/"+ (faceListId==null? "" : System.Uri.EscapeDataString(faceListId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a specified face list.
-		/// FaceList_Delete facelists/{faceListId}
-		/// </summary>
-		/// <param name="faceListId">Id referencing a particular face list.
-		/// Max length: 64
-		// </param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task FaceList_DeleteAsync(string faceListId)
-		{
-			var requestUri = "facelists/"+ (faceListId==null? "" : System.Uri.EscapeDataString(faceListId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update information of a face list.
-		/// FaceList_Update facelists/{faceListId}
-		/// </summary>
-		/// <param name="faceListId">Id referencing a particular face list.
-		/// Max length: 64
-		// </param>
-		/// <param name="requestBody">Request body for updating a face list.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task FaceList_UpdateAsync(string faceListId, NameAndUserDataContract requestBody)
-		{
-			var requestUri = "facelists/"+ (faceListId==null? "" : System.Uri.EscapeDataString(faceListId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2084,6 +2084,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a specified large face list.
+		/// LargeFaceList_Delete largefacelists/{largeFaceListId}
+		/// </summary>
+		/// <param name="largeFaceListId">Id referencing a particular large face list.
+		/// Max length: 64
+		// </param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task LargeFaceList_DeleteAsync(string largeFaceListId)
+		{
+			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve a large face list’s largeFaceListId, name, userData and recognitionModel.
 		/// LargeFaceList_Get largefacelists/{largeFaceListId}
 		/// </summary>
@@ -2102,6 +2125,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<LargeFaceList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update information of a large face list.
+		/// LargeFaceList_Update largefacelists/{largeFaceListId}
+		/// </summary>
+		/// <param name="largeFaceListId">Id referencing a particular large face list.
+		/// Max length: 64
+		// </param>
+		/// <param name="requestBody">Request body for updating a large face list.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task LargeFaceList_UpdateAsync(string largeFaceListId, NameAndUserDataContract requestBody)
+		{
+			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2132,55 +2181,6 @@ namespace MyNS
 		{
 			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a specified large face list.
-		/// LargeFaceList_Delete largefacelists/{largeFaceListId}
-		/// </summary>
-		/// <param name="largeFaceListId">Id referencing a particular large face list.
-		/// Max length: 64
-		// </param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task LargeFaceList_DeleteAsync(string largeFaceListId)
-		{
-			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update information of a large face list.
-		/// LargeFaceList_Update largefacelists/{largeFaceListId}
-		/// </summary>
-		/// <param name="largeFaceListId">Id referencing a particular large face list.
-		/// Max length: 64
-		// </param>
-		/// <param name="requestBody">Request body for updating a large face list.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task LargeFaceList_UpdateAsync(string largeFaceListId, NameAndUserDataContract requestBody)
-		{
-			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2275,6 +2275,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a face from a large face list by specified largeFaceListId and persistedFaceId.
+		/// <br /> Adding/deleting faces to/from a same large face list are processed sequentially and to/from different large face lists are in parallel.
+		/// LargeFaceList_DeleteFace largefacelists/{largeFaceListId}/persistedfaces/{persistedFaceId}
+		/// </summary>
+		/// <param name="largeFaceListId">Id referencing a particular large face list.
+		/// Max length: 64
+		// </param>
+		/// <param name="persistedFaceId">Id referencing a particular persistedFaceId of an existing face.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task LargeFaceList_DeleteFaceAsync(string largeFaceListId, string persistedFaceId)
+		{
+			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId))+"/persistedfaces/"+ (persistedFaceId==null? "" : System.Uri.EscapeDataString(persistedFaceId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve information about a persisted face (specified by persistedFaceId and its belonging largeFaceListId).
 		/// LargeFaceList_GetFace largefacelists/{largeFaceListId}/persistedfaces/{persistedFaceId}
 		/// </summary>
@@ -2293,31 +2318,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersistedFace>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a face from a large face list by specified largeFaceListId and persistedFaceId.
-		/// <br /> Adding/deleting faces to/from a same large face list are processed sequentially and to/from different large face lists are in parallel.
-		/// LargeFaceList_DeleteFace largefacelists/{largeFaceListId}/persistedfaces/{persistedFaceId}
-		/// </summary>
-		/// <param name="largeFaceListId">Id referencing a particular large face list.
-		/// Max length: 64
-		// </param>
-		/// <param name="persistedFaceId">Id referencing a particular persistedFaceId of an existing face.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task LargeFaceList_DeleteFaceAsync(string largeFaceListId, string persistedFaceId)
-		{
-			var requestUri = "largefacelists/"+ (largeFaceListId==null? "" : System.Uri.EscapeDataString(largeFaceListId))+"/persistedfaces/"+ (persistedFaceId==null? "" : System.Uri.EscapeDataString(persistedFaceId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2439,6 +2439,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an existing large person group. Persisted face features of all people in the large person group will also be deleted.
+		/// LargePersonGroup_Delete largepersongroups/{largePersonGroupId}
+		/// </summary>
+		/// <param name="largePersonGroupId">Id referencing a particular large person group.
+		/// Max length: 64
+		// </param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task LargePersonGroup_DeleteAsync(string largePersonGroupId)
+		{
+			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve the information of a large person group, including its name, userData and recognitionModel. This API returns large person group information only, use [LargePersonGroup Person - List](/docs/services/563879b61984550e40cbbe8d/operations/599adda06ac60f11b48b5aa1) instead to retrieve person information under the large person group.
 		/// 
 		/// LargePersonGroup_Get largepersongroups/{largePersonGroupId}
@@ -2458,6 +2481,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<LargePersonGroup>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update an existing large person group's display name and userData. The properties which does not appear in request body will not be updated.
+		/// LargePersonGroup_Update largepersongroups/{largePersonGroupId}
+		/// </summary>
+		/// <param name="largePersonGroupId">Id referencing a particular large person group.
+		/// Max length: 64
+		// </param>
+		/// <param name="requestBody">Request body for updating large person group.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task LargePersonGroup_UpdateAsync(string largePersonGroupId, NameAndUserDataContract requestBody)
+		{
+			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2489,55 +2538,6 @@ namespace MyNS
 		{
 			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an existing large person group. Persisted face features of all people in the large person group will also be deleted.
-		/// LargePersonGroup_Delete largepersongroups/{largePersonGroupId}
-		/// </summary>
-		/// <param name="largePersonGroupId">Id referencing a particular large person group.
-		/// Max length: 64
-		// </param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task LargePersonGroup_DeleteAsync(string largePersonGroupId)
-		{
-			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update an existing large person group's display name and userData. The properties which does not appear in request body will not be updated.
-		/// LargePersonGroup_Update largepersongroups/{largePersonGroupId}
-		/// </summary>
-		/// <param name="largePersonGroupId">Id referencing a particular large person group.
-		/// Max length: 64
-		// </param>
-		/// <param name="requestBody">Request body for updating large person group.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task LargePersonGroup_UpdateAsync(string largePersonGroupId, NameAndUserDataContract requestBody)
-		{
-			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2610,6 +2610,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an existing person from a large person group. The persistedFaceId, userData, person name and face feature in the person entry will all be deleted.
+		/// LargePersonGroupPerson_Delete largepersongroups/{largePersonGroupId}/persons/{personId}
+		/// </summary>
+		/// <param name="largePersonGroupId">Id referencing a particular large person group.
+		/// Max length: 64
+		// </param>
+		/// <param name="personId">Id referencing a particular person.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task LargePersonGroupPerson_DeleteAsync(string largePersonGroupId, string personId)
+		{
+			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve a person's name and userData, and the persisted faceIds representing the registered person face feature.
 		/// LargePersonGroupPerson_Get largepersongroups/{largePersonGroupId}/persons/{personId}
 		/// </summary>
@@ -2628,30 +2652,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Person>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an existing person from a large person group. The persistedFaceId, userData, person name and face feature in the person entry will all be deleted.
-		/// LargePersonGroupPerson_Delete largepersongroups/{largePersonGroupId}/persons/{personId}
-		/// </summary>
-		/// <param name="largePersonGroupId">Id referencing a particular large person group.
-		/// Max length: 64
-		// </param>
-		/// <param name="personId">Id referencing a particular person.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task LargePersonGroupPerson_DeleteAsync(string largePersonGroupId, string personId)
-		{
-			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2734,6 +2734,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a face from a person in a large person group by specified largePersonGroupId, personId and persistedFaceId.
+		/// <br /> Adding/deleting faces to/from a same person will be processed sequentially. Adding/deleting faces to/from different persons are processed in parallel.
+		/// LargePersonGroupPerson_DeleteFace largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}
+		/// </summary>
+		/// <param name="largePersonGroupId">Id referencing a particular large person group.
+		/// Max length: 64
+		// </param>
+		/// <param name="personId">Id referencing a particular person.</param>
+		/// <param name="persistedFaceId">Id referencing a particular persistedFaceId of an existing face.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task LargePersonGroupPerson_DeleteFaceAsync(string largePersonGroupId, string personId, string persistedFaceId)
+		{
+			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId))+"/persistedfaces/"+ (persistedFaceId==null? "" : System.Uri.EscapeDataString(persistedFaceId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve information about a persisted face (specified by persistedFaceId, personId and its belonging largePersonGroupId).
 		/// LargePersonGroupPerson_GetFace largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}
 		/// </summary>
@@ -2753,32 +2779,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersistedFace>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a face from a person in a large person group by specified largePersonGroupId, personId and persistedFaceId.
-		/// <br /> Adding/deleting faces to/from a same person will be processed sequentially. Adding/deleting faces to/from different persons are processed in parallel.
-		/// LargePersonGroupPerson_DeleteFace largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}
-		/// </summary>
-		/// <param name="largePersonGroupId">Id referencing a particular large person group.
-		/// Max length: 64
-		// </param>
-		/// <param name="personId">Id referencing a particular person.</param>
-		/// <param name="persistedFaceId">Id referencing a particular persistedFaceId of an existing face.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task LargePersonGroupPerson_DeleteFaceAsync(string largePersonGroupId, string personId, string persistedFaceId)
-		{
-			var requestUri = "largepersongroups/"+ (largePersonGroupId==null? "" : System.Uri.EscapeDataString(largePersonGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId))+"/persistedfaces/"+ (persistedFaceId==null? "" : System.Uri.EscapeDataString(persistedFaceId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2924,6 +2924,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an existing person group. Persisted face features of all people in the person group will also be deleted.
+		/// PersonGroup_Delete persongroups/{personGroupId}
+		/// </summary>
+		/// <param name="personGroupId">Id referencing a particular person group.
+		/// Max length: 64
+		// </param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task PersonGroup_DeleteAsync(string personGroupId)
+		{
+			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve person group name, userData and recognitionModel. To get person information under this personGroup, use [PersonGroup Person - List](/docs/services/563879b61984550e40cbbe8d/operations/563879b61984550f30395241).
 		/// PersonGroup_Get persongroups/{personGroupId}
 		/// </summary>
@@ -2942,6 +2965,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersonGroup>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update an existing person group's display name and userData. The properties which does not appear in request body will not be updated.
+		/// PersonGroup_Update persongroups/{personGroupId}
+		/// </summary>
+		/// <param name="personGroupId">Id referencing a particular person group.
+		/// Max length: 64
+		// </param>
+		/// <param name="requestBody">Request body for updating person group.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task PersonGroup_UpdateAsync(string personGroupId, NameAndUserDataContract requestBody)
+		{
+			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2973,55 +3022,6 @@ namespace MyNS
 		{
 			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an existing person group. Persisted face features of all people in the person group will also be deleted.
-		/// PersonGroup_Delete persongroups/{personGroupId}
-		/// </summary>
-		/// <param name="personGroupId">Id referencing a particular person group.
-		/// Max length: 64
-		// </param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task PersonGroup_DeleteAsync(string personGroupId)
-		{
-			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update an existing person group's display name and userData. The properties which does not appear in request body will not be updated.
-		/// PersonGroup_Update persongroups/{personGroupId}
-		/// </summary>
-		/// <param name="personGroupId">Id referencing a particular person group.
-		/// Max length: 64
-		// </param>
-		/// <param name="requestBody">Request body for updating person group.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task PersonGroup_UpdateAsync(string personGroupId, NameAndUserDataContract requestBody)
-		{
-			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3094,6 +3094,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an existing person from a person group. The persistedFaceId, userData, person name and face feature in the person entry will all be deleted.
+		/// PersonGroupPerson_Delete persongroups/{personGroupId}/persons/{personId}
+		/// </summary>
+		/// <param name="personGroupId">Id referencing a particular person group.
+		/// Max length: 64
+		// </param>
+		/// <param name="personId">Id referencing a particular person.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task PersonGroupPerson_DeleteAsync(string personGroupId, string personId)
+		{
+			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve a person's information, including registered persisted faces, name and userData.
 		/// PersonGroupPerson_Get persongroups/{personGroupId}/persons/{personId}
 		/// </summary>
@@ -3112,30 +3136,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Person>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an existing person from a person group. The persistedFaceId, userData, person name and face feature in the person entry will all be deleted.
-		/// PersonGroupPerson_Delete persongroups/{personGroupId}/persons/{personId}
-		/// </summary>
-		/// <param name="personGroupId">Id referencing a particular person group.
-		/// Max length: 64
-		// </param>
-		/// <param name="personId">Id referencing a particular person.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task PersonGroupPerson_DeleteAsync(string personGroupId, string personId)
-		{
-			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3218,6 +3218,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a face from a person in a person group by specified personGroupId, personId and persistedFaceId.
+		/// <br /> Adding/deleting faces to/from a same person will be processed sequentially. Adding/deleting faces to/from different persons are processed in parallel.
+		/// PersonGroupPerson_DeleteFace persongroups/{personGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}
+		/// </summary>
+		/// <param name="personGroupId">Id referencing a particular person group.
+		/// Max length: 64
+		// </param>
+		/// <param name="personId">Id referencing a particular person.</param>
+		/// <param name="persistedFaceId">Id referencing a particular persistedFaceId of an existing face.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task PersonGroupPerson_DeleteFaceAsync(string personGroupId, string personId, string persistedFaceId)
+		{
+			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId))+"/persistedfaces/"+ (persistedFaceId==null? "" : System.Uri.EscapeDataString(persistedFaceId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve information about a persisted face (specified by persistedFaceId, personId and its belonging personGroupId).
 		/// PersonGroupPerson_GetFace persongroups/{personGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}
 		/// </summary>
@@ -3237,32 +3263,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersistedFace>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a face from a person in a person group by specified personGroupId, personId and persistedFaceId.
-		/// <br /> Adding/deleting faces to/from a same person will be processed sequentially. Adding/deleting faces to/from different persons are processed in parallel.
-		/// PersonGroupPerson_DeleteFace persongroups/{personGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}
-		/// </summary>
-		/// <param name="personGroupId">Id referencing a particular person group.
-		/// Max length: 64
-		// </param>
-		/// <param name="personId">Id referencing a particular person.</param>
-		/// <param name="persistedFaceId">Id referencing a particular persistedFaceId of an existing face.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task PersonGroupPerson_DeleteFaceAsync(string personGroupId, string personId, string persistedFaceId)
-		{
-			var requestUri = "persongroups/"+ (personGroupId==null? "" : System.Uri.EscapeDataString(personGroupId))+"/persons/"+ (personId==null? "" : System.Uri.EscapeDataString(personId))+"/persistedfaces/"+ (persistedFaceId==null? "" : System.Uri.EscapeDataString(persistedFaceId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3406,6 +3406,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an existing snapshot according to the snapshotId. All object data and information in the snapshot will also be deleted. Only the source subscription who took the snapshot can delete the snapshot. If the user does not delete a snapshot with this API, the snapshot will still be automatically deleted in 48 hours after creation.
+		/// Snapshot_Delete snapshots/{snapshotId}
+		/// </summary>
+		/// <param name="snapshotId">Id referencing a particular snapshot.</param>
+		/// <returns>A successful call returns an empty response body.</returns>
+		public async Task Snapshot_DeleteAsync(string snapshotId)
+		{
+			var requestUri = "snapshots/"+ (snapshotId==null? "" : System.Uri.EscapeDataString(snapshotId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve information about a snapshot. Snapshot is only accessible to the source subscription who took it, and target subscriptions included in the applyScope in Snapshot - Take.
 		/// Snapshot_Get snapshots/{snapshotId}
 		/// </summary>
@@ -3421,27 +3442,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Snapshot>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an existing snapshot according to the snapshotId. All object data and information in the snapshot will also be deleted. Only the source subscription who took the snapshot can delete the snapshot. If the user does not delete a snapshot with this API, the snapshot will still be automatically deleted in 48 hours after creation.
-		/// Snapshot_Delete snapshots/{snapshotId}
-		/// </summary>
-		/// <param name="snapshotId">Id referencing a particular snapshot.</param>
-		/// <returns>A successful call returns an empty response body.</returns>
-		public async Task Snapshot_DeleteAsync(string snapshotId)
-		{
-			var requestUri = "snapshots/"+ (snapshotId==null? "" : System.Uri.EscapeDataString(snapshotId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

@@ -2401,6 +2401,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified Batch account.
+		/// BatchAccount_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task BatchAccount_DeleteAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified Batch account.
 		/// BatchAccount_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}
 		/// </summary>
@@ -2416,6 +2443,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BatchAccount>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the properties of an existing Batch account.
+		/// BatchAccount_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <param name="requestBody">Additional parameters for account update.</param>
+		/// <returns>The operation was successful. The response contains the Batch account entity.</returns>
+		public async Task<BatchAccount> BatchAccount_UpdateAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId, BatchAccountUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2462,65 +2521,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified Batch account.
-		/// BatchAccount_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task BatchAccount_DeleteAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the properties of an existing Batch account.
-		/// BatchAccount_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <param name="requestBody">Additional parameters for account update.</param>
-		/// <returns>The operation was successful. The response contains the Batch account entity.</returns>
-		public async Task<BatchAccount> BatchAccount_UpdateAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId, BatchAccountUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<BatchAccount>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists all of the applications in the specified account.
 		/// Application_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications
 		/// </summary>
@@ -2551,6 +2551,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an application.
+		/// Application_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="applicationName">The name of the application. This must be unique within the account.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task Application_DeleteAsync(string resourceGroupName, string accountName, string applicationName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified application.
 		/// Application_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}
 		/// </summary>
@@ -2570,6 +2601,42 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Application>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates settings for the specified application.
+		/// Application_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="applicationName">The name of the application. This must be unique within the account.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <param name="requestBody">The parameters for the request.</param>
+		/// <returns>The operation was successful. The response contains the application entity.</returns>
+		public async Task<Application> Application_UpdateAsync(string resourceGroupName, string accountName, string applicationName, string api_version, string subscriptionId, Application requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2620,73 +2687,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an application.
-		/// Application_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="applicationName">The name of the application. This must be unique within the account.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task Application_DeleteAsync(string resourceGroupName, string accountName, string applicationName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates settings for the specified application.
-		/// Application_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="applicationName">The name of the application. This must be unique within the account.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <param name="requestBody">The parameters for the request.</param>
-		/// <returns>The operation was successful. The response contains the application entity.</returns>
-		public async Task<Application> Application_UpdateAsync(string resourceGroupName, string accountName, string applicationName, string api_version, string subscriptionId, Application requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Application>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists all of the application packages in the specified application.
 		/// ApplicationPackage_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}/versions
 		/// </summary>
@@ -2713,6 +2713,41 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ListApplicationPackagesResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an application package record and its associated binary file.
+		/// ApplicationPackage_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}/versions/{versionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="applicationName">The name of the application. This must be unique within the account.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="versionName">The version of the application.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task ApplicationPackage_DeleteAsync(string resourceGroupName, string accountName, string applicationName, string versionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"/versions/"+ (versionName==null? "" : System.Uri.EscapeDataString(versionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2798,41 +2833,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an application package record and its associated binary file.
-		/// ApplicationPackage_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}/versions/{versionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="applicationName">The name of the application. This must be unique within the account.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="versionName">The version of the application.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task ApplicationPackage_DeleteAsync(string resourceGroupName, string accountName, string applicationName, string versionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"/versions/"+ (versionName==null? "" : System.Uri.EscapeDataString(versionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Activates the specified application package. This should be done after the `ApplicationPackage` was created and uploaded. This needs to be done before an `ApplicationPackage` can be used on Pools or Tasks
 		/// ApplicationPackage_Activate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/applications/{applicationName}/versions/{versionName}/activate
 		/// </summary>
@@ -2905,6 +2905,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified certificate.
+		/// Certificate_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/certificates/{certificateName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="certificateName">The identifier for the certificate. This must be made up of algorithm and thumbprint separated by a dash, and must match the certificate data in the request. For example SHA1-a3d1c5.
+		/// Min length: 5
+		/// Max length: 45
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task Certificate_DeleteAsync(string resourceGroupName, string accountName, string certificateName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified certificate.
 		/// Certificate_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/certificates/{certificateName}
 		/// </summary>
@@ -2924,6 +2955,42 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Certificate>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the properties of an existing certificate.
+		/// Certificate_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/certificates/{certificateName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="certificateName">The identifier for the certificate. This must be made up of algorithm and thumbprint separated by a dash, and must match the certificate data in the request. For example SHA1-a3d1c5.
+		/// Min length: 5
+		/// Max length: 45
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <param name="requestBody">Certificate entity to update.</param>
+		/// <returns>The operation was successful. The response contains the certificate entity.</returns>
+		public async Task<Certificate> Certificate_UpdateAsync(string resourceGroupName, string accountName, string certificateName, string api_version, string subscriptionId, CertificateCreateOrUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2958,73 +3025,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Certificate>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified certificate.
-		/// Certificate_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/certificates/{certificateName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="certificateName">The identifier for the certificate. This must be made up of algorithm and thumbprint separated by a dash, and must match the certificate data in the request. For example SHA1-a3d1c5.
-		/// Min length: 5
-		/// Max length: 45
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task Certificate_DeleteAsync(string resourceGroupName, string accountName, string certificateName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the properties of an existing certificate.
-		/// Certificate_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/certificates/{certificateName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="certificateName">The identifier for the certificate. This must be made up of algorithm and thumbprint separated by a dash, and must match the certificate data in the request. For example SHA1-a3d1c5.
-		/// Min length: 5
-		/// Max length: 45
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <param name="requestBody">Certificate entity to update.</param>
-		/// <returns>The operation was successful. The response contains the certificate entity.</returns>
-		public async Task<Certificate> Certificate_UpdateAsync(string resourceGroupName, string accountName, string certificateName, string api_version, string subscriptionId, CertificateCreateOrUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3149,6 +3149,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified pool.
+		/// Pool_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="poolName">The pool name. This must be unique within the account.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <returns>The operation was successful.</returns>
+		public async Task Pool_DeleteAsync(string resourceGroupName, string accountName, string poolName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/pools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified pool.
 		/// Pool_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}
 		/// </summary>
@@ -3168,6 +3199,42 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/pools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Pool>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the properties of an existing pool.
+		/// Pool_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
+		/// <param name="accountName">The name of the Batch account.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="poolName">The pool name. This must be unique within the account.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <param name="requestBody">Pool properties that should be updated. Properties that are supplied will be updated, any property not supplied will be unchanged.</param>
+		/// <returns>The operation was successful. The response contains the pool entity.</returns>
+		public async Task<Pool> Pool_UpdateAsync(string resourceGroupName, string accountName, string poolName, string api_version, string subscriptionId, Pool requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/pools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3202,73 +3269,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/pools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Pool>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified pool.
-		/// Pool_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="poolName">The pool name. This must be unique within the account.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <returns>The operation was successful.</returns>
-		public async Task Pool_DeleteAsync(string resourceGroupName, string accountName, string poolName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/pools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the properties of an existing pool.
-		/// Pool_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Batch account.</param>
-		/// <param name="accountName">The name of the Batch account.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="poolName">The pool name. This must be unique within the account.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <param name="requestBody">Pool properties that should be updated. Properties that are supplied will be updated, any property not supplied will be unchanged.</param>
-		/// <returns>The operation was successful. The response contains the pool entity.</returns>
-		public async Task<Pool> Pool_UpdateAsync(string resourceGroupName, string accountName, string poolName, string api_version, string subscriptionId, Pool requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Batch/batchAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/pools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

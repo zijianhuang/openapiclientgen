@@ -9998,6 +9998,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a timecard. Deleted timecards are still accessible from Connect API endpoints, but the value of their deleted field is set to true. See Handling deleted timecards for more information.
+		/// Deletes a timecard. Deleted timecards are still accessible from Connect API endpoints, but the value of their deleted field is set to true. See Handling deleted timecards for more information.
+		/// DeleteTimecard v1/me/timecards/{timecard_id}
+		/// </summary>
+		/// <param name="timecard_id">The ID of the timecard to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<string> DeleteTimecardAsync(string timecard_id)
+		{
+			var requestUri = "v1/me/timecards/"+ (timecard_id==null? "" : System.Uri.EscapeDataString(timecard_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Provides the details for a single timecard.
 		/// Provides the details for a single timecard.
 		/// RetrieveTimecard v1/me/timecards/{timecard_id}
@@ -10043,30 +10067,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<V1Timecard>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a timecard. Deleted timecards are still accessible from Connect API endpoints, but the value of their deleted field is set to true. See Handling deleted timecards for more information.
-		/// Deletes a timecard. Deleted timecards are still accessible from Connect API endpoints, but the value of their deleted field is set to true. See Handling deleted timecards for more information.
-		/// DeleteTimecard v1/me/timecards/{timecard_id}
-		/// </summary>
-		/// <param name="timecard_id">The ID of the timecard to delete.</param>
-		/// <returns>Success</returns>
-		public async Task<string> DeleteTimecardAsync(string timecard_id)
-		{
-			var requestUri = "v1/me/timecards/"+ (timecard_id==null? "" : System.Uri.EscapeDataString(timecard_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10253,6 +10253,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing item category.
+		/// Deletes an existing item category.
+		/// DeleteCategory v1/{location_id}/categories/{category_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the item's associated location.</param>
+		/// <param name="category_id">The ID of the category to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<V1Category> DeleteCategoryAsync(string location_id, string category_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/categories/"+ (category_id==null? "" : System.Uri.EscapeDataString(category_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1Category>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Modifies the details of an existing item category.
 		/// Modifies the details of an existing item category.
 		/// UpdateCategory v1/{location_id}/categories/{category_id}
@@ -10269,31 +10294,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1Category>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing item category.
-		/// Deletes an existing item category.
-		/// DeleteCategory v1/{location_id}/categories/{category_id}
-		/// </summary>
-		/// <param name="location_id">The ID of the item's associated location.</param>
-		/// <param name="category_id">The ID of the category to delete.</param>
-		/// <returns>Success</returns>
-		public async Task<V1Category> DeleteCategoryAsync(string location_id, string category_id)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/categories/"+ (category_id==null? "" : System.Uri.EscapeDataString(category_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -10361,6 +10361,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing discount.
+		/// Deletes an existing discount.
+		/// DeleteDiscount v1/{location_id}/discounts/{discount_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the item's associated location.</param>
+		/// <param name="discount_id">The ID of the discount to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<V1Discount> DeleteDiscountAsync(string location_id, string discount_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/discounts/"+ (discount_id==null? "" : System.Uri.EscapeDataString(discount_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1Discount>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Modifies the details of an existing discount.
 		/// Modifies the details of an existing discount.
 		/// UpdateDiscount v1/{location_id}/discounts/{discount_id}
@@ -10377,31 +10402,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1Discount>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing discount.
-		/// Deletes an existing discount.
-		/// DeleteDiscount v1/{location_id}/discounts/{discount_id}
-		/// </summary>
-		/// <param name="location_id">The ID of the item's associated location.</param>
-		/// <param name="discount_id">The ID of the discount to delete.</param>
-		/// <returns>Success</returns>
-		public async Task<V1Discount> DeleteDiscountAsync(string location_id, string discount_id)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/discounts/"+ (discount_id==null? "" : System.Uri.EscapeDataString(discount_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -10469,6 +10469,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing fee (tax).
+		/// Deletes an existing fee (tax).
+		/// DeleteFee v1/{location_id}/fees/{fee_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the fee's associated location.</param>
+		/// <param name="fee_id">The ID of the fee to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<V1Fee> DeleteFeeAsync(string location_id, string fee_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/fees/"+ (fee_id==null? "" : System.Uri.EscapeDataString(fee_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1Fee>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Modifies the details of an existing fee (tax).
 		/// Modifies the details of an existing fee (tax).
 		/// UpdateFee v1/{location_id}/fees/{fee_id}
@@ -10485,31 +10510,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1Fee>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing fee (tax).
-		/// Deletes an existing fee (tax).
-		/// DeleteFee v1/{location_id}/fees/{fee_id}
-		/// </summary>
-		/// <param name="location_id">The ID of the fee's associated location.</param>
-		/// <param name="fee_id">The ID of the fee to delete.</param>
-		/// <returns>Success</returns>
-		public async Task<V1Fee> DeleteFeeAsync(string location_id, string fee_id)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/fees/"+ (fee_id==null? "" : System.Uri.EscapeDataString(fee_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -10638,6 +10638,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing item and all item variations associated with it.
+		/// Deletes an existing item and all item variations associated with it.
+		/// DeleteItem v1/{location_id}/items/{item_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the item's associated location.</param>
+		/// <param name="item_id">The ID of the item to modify.</param>
+		/// <returns>Success</returns>
+		public async Task<V1Item> DeleteItemAsync(string location_id, string item_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1Item>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Provides the details for a single item, including associated modifier lists and fees.
 		/// Provides the details for a single item, including associated modifier lists and fees.
 		/// RetrieveItem v1/{location_id}/items/{item_id}
@@ -10693,16 +10718,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing item and all item variations associated with it.
-		/// Deletes an existing item and all item variations associated with it.
-		/// DeleteItem v1/{location_id}/items/{item_id}
+		/// Removes a fee assocation from an item, meaning the fee is no longer automatically applied to the item in Square Register.
+		/// Removes a fee assocation from an item, meaning the fee is no longer automatically applied to the item in Square Register.
+		/// RemoveFee v1/{location_id}/items/{item_id}/fees/{fee_id}
 		/// </summary>
-		/// <param name="location_id">The ID of the item's associated location.</param>
-		/// <param name="item_id">The ID of the item to modify.</param>
+		/// <param name="location_id">The ID of the fee's associated location.</param>
+		/// <param name="item_id">The ID of the item to add the fee to.</param>
+		/// <param name="fee_id">The ID of the fee to apply.</param>
 		/// <returns>Success</returns>
-		public async Task<V1Item> DeleteItemAsync(string location_id, string item_id)
+		public async Task<V1Item> RemoveFeeAsync(string location_id, string item_id, string fee_id)
 		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id));
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id))+"/fees/"+ (fee_id==null? "" : System.Uri.EscapeDataString(fee_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -10744,17 +10770,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Removes a fee assocation from an item, meaning the fee is no longer automatically applied to the item in Square Register.
-		/// Removes a fee assocation from an item, meaning the fee is no longer automatically applied to the item in Square Register.
-		/// RemoveFee v1/{location_id}/items/{item_id}/fees/{fee_id}
+		/// Removes a modifier list association from an item, meaning modifier options from the list can no longer be applied to the item.
+		/// Removes a modifier list association from an item, meaning modifier options from the list can no longer be applied to the item.
+		/// RemoveModifierList v1/{location_id}/items/{item_id}/modifier-lists/{modifier_list_id}
 		/// </summary>
-		/// <param name="location_id">The ID of the fee's associated location.</param>
-		/// <param name="item_id">The ID of the item to add the fee to.</param>
-		/// <param name="fee_id">The ID of the fee to apply.</param>
+		/// <param name="location_id">The ID of the item's associated location.</param>
+		/// <param name="modifier_list_id">The ID of the modifier list to remove.</param>
+		/// <param name="item_id">The ID of the item to remove the modifier list from.</param>
 		/// <returns>Success</returns>
-		public async Task<V1Item> RemoveFeeAsync(string location_id, string item_id, string fee_id)
+		public async Task<V1Item> RemoveModifierListAsync(string location_id, string modifier_list_id, string item_id)
 		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id))+"/fees/"+ (fee_id==null? "" : System.Uri.EscapeDataString(fee_id));
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id))+"/modifier-lists/"+ (modifier_list_id==null? "" : System.Uri.EscapeDataString(modifier_list_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -10782,32 +10808,6 @@ namespace MyNS
 		{
 			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id))+"/modifier-lists/"+ (modifier_list_id==null? "" : System.Uri.EscapeDataString(modifier_list_id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1Item>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Removes a modifier list association from an item, meaning modifier options from the list can no longer be applied to the item.
-		/// Removes a modifier list association from an item, meaning modifier options from the list can no longer be applied to the item.
-		/// RemoveModifierList v1/{location_id}/items/{item_id}/modifier-lists/{modifier_list_id}
-		/// </summary>
-		/// <param name="location_id">The ID of the item's associated location.</param>
-		/// <param name="modifier_list_id">The ID of the modifier list to remove.</param>
-		/// <param name="item_id">The ID of the item to remove the modifier list from.</param>
-		/// <returns>Success</returns>
-		public async Task<V1Item> RemoveModifierListAsync(string location_id, string modifier_list_id, string item_id)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id))+"/modifier-lists/"+ (modifier_list_id==null? "" : System.Uri.EscapeDataString(modifier_list_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -10852,6 +10852,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing item variation from an item.
+		/// Deletes an existing item variation from an item.
+		/// DeleteVariation v1/{location_id}/items/{item_id}/variations/{variation_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the item's associated location.</param>
+		/// <param name="item_id">The ID of the item to delete.</param>
+		/// <param name="variation_id">The ID of the variation to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<V1Variation> DeleteVariationAsync(string location_id, string item_id, string variation_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id))+"/variations/"+ (variation_id==null? "" : System.Uri.EscapeDataString(variation_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1Variation>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Modifies the details of an existing item variation.
 		/// Modifies the details of an existing item variation.
 		/// UpdateVariation v1/{location_id}/items/{item_id}/variations/{variation_id}
@@ -10869,32 +10895,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1Variation>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing item variation from an item.
-		/// Deletes an existing item variation from an item.
-		/// DeleteVariation v1/{location_id}/items/{item_id}/variations/{variation_id}
-		/// </summary>
-		/// <param name="location_id">The ID of the item's associated location.</param>
-		/// <param name="item_id">The ID of the item to delete.</param>
-		/// <param name="variation_id">The ID of the variation to delete.</param>
-		/// <returns>Success</returns>
-		public async Task<V1Variation> DeleteVariationAsync(string location_id, string item_id, string variation_id)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/items/"+ (item_id==null? "" : System.Uri.EscapeDataString(item_id))+"/variations/"+ (variation_id==null? "" : System.Uri.EscapeDataString(variation_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -10948,6 +10948,31 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1ModifierList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing item modifier list and all modifier options associated with it.
+		/// Deletes an existing item modifier list and all modifier options associated with it.
+		/// DeleteModifierList v1/{location_id}/modifier-lists/{modifier_list_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the item's associated location.</param>
+		/// <param name="modifier_list_id">The ID of the modifier list to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<V1ModifierList> DeleteModifierListAsync(string location_id, string modifier_list_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/modifier-lists/"+ (modifier_list_id==null? "" : System.Uri.EscapeDataString(modifier_list_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -11017,31 +11042,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing item modifier list and all modifier options associated with it.
-		/// Deletes an existing item modifier list and all modifier options associated with it.
-		/// DeleteModifierList v1/{location_id}/modifier-lists/{modifier_list_id}
-		/// </summary>
-		/// <param name="location_id">The ID of the item's associated location.</param>
-		/// <param name="modifier_list_id">The ID of the modifier list to delete.</param>
-		/// <returns>Success</returns>
-		public async Task<V1ModifierList> DeleteModifierListAsync(string location_id, string modifier_list_id)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/modifier-lists/"+ (modifier_list_id==null? "" : System.Uri.EscapeDataString(modifier_list_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1ModifierList>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Creates an item modifier option and adds it to a modifier list.
 		/// Creates an item modifier option and adds it to a modifier list.
 		/// CreateModifierOption v1/{location_id}/modifier-lists/{modifier_list_id}/modifier-options
@@ -11058,6 +11058,32 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1ModifierOption>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing item modifier option from a modifier list.
+		/// Deletes an existing item modifier option from a modifier list.
+		/// DeleteModifierOption v1/{location_id}/modifier-lists/{modifier_list_id}/modifier-options/{modifier_option_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the item's associated location.</param>
+		/// <param name="modifier_list_id">The ID of the modifier list to delete.</param>
+		/// <param name="modifier_option_id">The ID of the modifier list to edit.</param>
+		/// <returns>Success</returns>
+		public async Task<V1ModifierOption> DeleteModifierOptionAsync(string location_id, string modifier_list_id, string modifier_option_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/modifier-lists/"+ (modifier_list_id==null? "" : System.Uri.EscapeDataString(modifier_list_id))+"/modifier-options/"+ (modifier_option_id==null? "" : System.Uri.EscapeDataString(modifier_option_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -11089,32 +11115,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1ModifierOption>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing item modifier option from a modifier list.
-		/// Deletes an existing item modifier option from a modifier list.
-		/// DeleteModifierOption v1/{location_id}/modifier-lists/{modifier_list_id}/modifier-options/{modifier_option_id}
-		/// </summary>
-		/// <param name="location_id">The ID of the item's associated location.</param>
-		/// <param name="modifier_list_id">The ID of the modifier list to delete.</param>
-		/// <param name="modifier_option_id">The ID of the modifier list to edit.</param>
-		/// <returns>Success</returns>
-		public async Task<V1ModifierOption> DeleteModifierOptionAsync(string location_id, string modifier_list_id, string modifier_option_id)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/modifier-lists/"+ (modifier_list_id==null? "" : System.Uri.EscapeDataString(modifier_list_id))+"/modifier-options/"+ (modifier_option_id==null? "" : System.Uri.EscapeDataString(modifier_option_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -11267,6 +11267,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing Favorites page and all of its cells.
+		/// Deletes an existing Favorites page and all of its cells.
+		/// DeletePage v1/{location_id}/pages/{page_id}
+		/// </summary>
+		/// <param name="location_id">The ID of the Favorites page's associated location.</param>
+		/// <param name="page_id">The ID of the page to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<V1Page> DeletePageAsync(string location_id, string page_id)
+		{
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/pages/"+ (page_id==null? "" : System.Uri.EscapeDataString(page_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<V1Page>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Modifies the details of a Favorites page in Square Register.
 		/// Modifies the details of a Favorites page in Square Register.
 		/// UpdatePage v1/{location_id}/pages/{page_id}
@@ -11297,16 +11322,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Favorites page and all of its cells.
-		/// Deletes an existing Favorites page and all of its cells.
-		/// DeletePage v1/{location_id}/pages/{page_id}
+		/// Deletes a cell from a Favorites page in Square Register.
+		/// Deletes a cell from a Favorites page in Square Register.
+		/// DeletePageCell v1/{location_id}/pages/{page_id}/cells
 		/// </summary>
 		/// <param name="location_id">The ID of the Favorites page's associated location.</param>
 		/// <param name="page_id">The ID of the page to delete.</param>
+		/// <param name="row">The row of the cell to clear. Always an integer between 0 and 4, inclusive. Row 0 is the top row.</param>
+		/// <param name="column">The column of the cell to clear. Always an integer between 0 and 4, inclusive. Column 0 is the leftmost column.</param>
 		/// <returns>Success</returns>
-		public async Task<V1Page> DeletePageAsync(string location_id, string page_id)
+		public async Task<V1Page> DeletePageCellAsync(string location_id, string page_id, string row, string column)
 		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/pages/"+ (page_id==null? "" : System.Uri.EscapeDataString(page_id));
+			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/pages/"+ (page_id==null? "" : System.Uri.EscapeDataString(page_id))+"/cells&row=" + (row==null? "" : System.Uri.EscapeDataString(row))+"&column=" + (column==null? "" : System.Uri.EscapeDataString(column));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -11338,33 +11365,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<V1Page>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a cell from a Favorites page in Square Register.
-		/// Deletes a cell from a Favorites page in Square Register.
-		/// DeletePageCell v1/{location_id}/pages/{page_id}/cells
-		/// </summary>
-		/// <param name="location_id">The ID of the Favorites page's associated location.</param>
-		/// <param name="page_id">The ID of the page to delete.</param>
-		/// <param name="row">The row of the cell to clear. Always an integer between 0 and 4, inclusive. Row 0 is the top row.</param>
-		/// <param name="column">The column of the cell to clear. Always an integer between 0 and 4, inclusive. Column 0 is the leftmost column.</param>
-		/// <returns>Success</returns>
-		public async Task<V1Page> DeletePageCellAsync(string location_id, string page_id, string row, string column)
-		{
-			var requestUri = "v1/"+ (location_id==null? "" : System.Uri.EscapeDataString(location_id))+"/pages/"+ (page_id==null? "" : System.Uri.EscapeDataString(page_id))+"/cells&row=" + (row==null? "" : System.Uri.EscapeDataString(row))+"&column=" + (column==null? "" : System.Uri.EscapeDataString(column));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -11748,6 +11748,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// DeleteCatalogObject
+		/// Deletes a single [CatalogObject](#type-catalogobject) based on the
+		/// provided ID and returns the set of successfully deleted IDs in the response.
+		/// Deletion is a cascading event such that all children of the targeted object
+		/// are also deleted. For example, deleting a [CatalogItem](#type-catalogitem)
+		/// will also delete all of its
+		/// [CatalogItemVariation](#type-catalogitemvariation) children.
+		/// DeleteCatalogObject v2/catalog/object/{object_id}
+		/// </summary>
+		/// <param name="object_id">The ID of the [CatalogObject](#type-catalogobject) to be deleted. When an object is deleted, other
+		///objects in the graph that depend on that object will be deleted as well (for example, deleting a
+		///[CatalogItem](#type-catalogitem) will delete its [CatalogItemVariation](#type-catalogitemvariation)s).</param>
+		/// <returns>Success</returns>
+		public async Task<DeleteCatalogObjectResponse> DeleteCatalogObjectAsync(string object_id)
+		{
+			var requestUri = "v2/catalog/object/"+ (object_id==null? "" : System.Uri.EscapeDataString(object_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteCatalogObjectResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// RetrieveCatalogObject
 		/// Returns a single [CatalogItem](#type-catalogitem) as a
 		/// [CatalogObject](#type-catalogobject) based on the provided ID. The returned
@@ -11781,37 +11812,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<RetrieveCatalogObjectResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// DeleteCatalogObject
-		/// Deletes a single [CatalogObject](#type-catalogobject) based on the
-		/// provided ID and returns the set of successfully deleted IDs in the response.
-		/// Deletion is a cascading event such that all children of the targeted object
-		/// are also deleted. For example, deleting a [CatalogItem](#type-catalogitem)
-		/// will also delete all of its
-		/// [CatalogItemVariation](#type-catalogitemvariation) children.
-		/// DeleteCatalogObject v2/catalog/object/{object_id}
-		/// </summary>
-		/// <param name="object_id">The ID of the [CatalogObject](#type-catalogobject) to be deleted. When an object is deleted, other
-		///objects in the graph that depend on that object will be deleted as well (for example, deleting a
-		///[CatalogItem](#type-catalogitem) will delete its [CatalogItemVariation](#type-catalogitemvariation)s).</param>
-		/// <returns>Success</returns>
-		public async Task<DeleteCatalogObjectResponse> DeleteCatalogObjectAsync(string object_id)
-		{
-			var requestUri = "v2/catalog/object/"+ (object_id==null? "" : System.Uri.EscapeDataString(object_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeleteCatalogObjectResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -11982,6 +11982,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// DeleteCustomer
+		/// Deletes a customer from a business, along with any linked cards on file.
+		/// DeleteCustomer v2/customers/{customer_id}
+		/// </summary>
+		/// <param name="customer_id">The ID of the customer to delete.</param>
+		/// <returns>Success</returns>
+		public async Task<DeleteCustomerResponse> DeleteCustomerAsync(string customer_id)
+		{
+			var requestUri = "v2/customers/"+ (customer_id==null? "" : System.Uri.EscapeDataString(customer_id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteCustomerResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// RetrieveCustomer
 		/// Returns details for a single customer.
 		/// RetrieveCustomer v2/customers/{customer_id}
@@ -12033,30 +12057,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<UpdateCustomerResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// DeleteCustomer
-		/// Deletes a customer from a business, along with any linked cards on file.
-		/// DeleteCustomer v2/customers/{customer_id}
-		/// </summary>
-		/// <param name="customer_id">The ID of the customer to delete.</param>
-		/// <returns>Success</returns>
-		public async Task<DeleteCustomerResponse> DeleteCustomerAsync(string customer_id)
-		{
-			var requestUri = "v2/customers/"+ (customer_id==null? "" : System.Uri.EscapeDataString(customer_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeleteCustomerResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

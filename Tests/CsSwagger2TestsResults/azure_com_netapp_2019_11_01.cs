@@ -467,7 +467,7 @@ namespace MyNS
 	/// Tags are a list of key-value pairs that describe the resource
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceTags
+	public class ResourceTags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1211,10 +1211,11 @@ namespace MyNS
 		/// Minimum: 107374182400
 		/// Maximum: 109951162777600
 		/// </summary>
+		[System.ComponentModel.DefaultValue(107374182400)]
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="usageThreshold")]
 		[System.ComponentModel.DataAnnotations.Range(107374182400, 109951162777600)]
-		public long UsageThreshold { get; set; }
+		public long UsageThreshold { get; set; } = 107374182400;
 		
 		/// <summary>
 		/// What type of volume is this
@@ -1456,6 +1457,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a NetApp account
+		/// Delete the specified NetApp account
+		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		public async Task Accounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Describe a NetApp Account
 		/// Get the NetApp account
 		/// Accounts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}
@@ -1472,6 +1500,39 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<NetAppAccount>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a NetApp account
+		/// Patch the specified NetApp account
+		/// Accounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="requestBody">NetApp Account object supplied in the body of the operation.</param>
+		/// <returns>OK - account updated</returns>
+		public async Task<NetAppAccount> Accounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, NetAppAccountPatch requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1519,66 +1580,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a NetApp account
-		/// Delete the specified NetApp account
-		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		public async Task Accounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a NetApp account
-		/// Patch the specified NetApp account
-		/// Accounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">NetApp Account object supplied in the body of the operation.</param>
-		/// <returns>OK - account updated</returns>
-		public async Task<NetAppAccount> Accounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, NetAppAccountPatch requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<NetAppAccount>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Describe all Capacity Pools
 		/// List all capacity pools in the NetApp Account
 		/// Pools_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools
@@ -1609,6 +1610,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a capacity pool
+		/// Delete the specified capacity pool
+		/// Pools_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="poolName">The name of the capacity pool
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		public async Task Pools_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Describe a Capacity Pool
 		/// Get details of the specified capacity pool
 		/// Pools_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}
@@ -1629,6 +1661,43 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CapacityPool>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a capacity pool
+		/// Patch the specified capacity pool
+		/// Pools_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="poolName">The name of the capacity pool
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="requestBody">Capacity pool object supplied in the body of the operation.</param>
+		/// <returns>OK</returns>
+		public async Task<CapacityPool> Pools_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string api_version, CapacityPoolPatch requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1680,74 +1749,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a capacity pool
-		/// Delete the specified capacity pool
-		/// Pools_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="poolName">The name of the capacity pool
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		public async Task Pools_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a capacity pool
-		/// Patch the specified capacity pool
-		/// Pools_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="poolName">The name of the capacity pool
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Capacity pool object supplied in the body of the operation.</param>
-		/// <returns>OK</returns>
-		public async Task<CapacityPool> Pools_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string api_version, CapacityPoolPatch requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CapacityPool>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Describe all volumes
 		/// List all volumes within the capacity pool
 		/// Volumes_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes
@@ -1774,6 +1775,41 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<VolumeList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a volume
+		/// Delete the specified volume
+		/// Volumes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="poolName">The name of the capacity pool
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="volumeName">The name of the volume
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		public async Task Volumes_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1820,82 +1856,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or Update a volume
-		/// Create or update the specified volume within the capacity pool
-		/// Volumes_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="poolName">The name of the capacity pool
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="volumeName">The name of the volume
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Volume object supplied in the body of the operation.</param>
-		/// <returns>Ok - volume updated</returns>
-		public async Task<Volume> Volumes_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string api_version, Volume requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Volume>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a volume
-		/// Delete the specified volume
-		/// Volumes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="poolName">The name of the capacity pool
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="volumeName">The name of the volume
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		public async Task Volumes_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Update a volume
 		/// Patch the specified volume
 		/// Volumes_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}
@@ -1921,6 +1881,47 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Volume>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or Update a volume
+		/// Create or update the specified volume within the capacity pool
+		/// Volumes_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="poolName">The name of the capacity pool
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="volumeName">The name of the volume
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="requestBody">Volume object supplied in the body of the operation.</param>
+		/// <returns>Ok - volume updated</returns>
+		public async Task<Volume> Volumes_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string api_version, Volume requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2199,6 +2200,43 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a snapshot
+		/// Delete snapshot
+		/// Snapshots_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}/snapshots/{snapshotName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="poolName">The name of the capacity pool
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="volumeName">The name of the volume
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="snapshotName">The name of the mount target</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>OK</returns>
+		public async Task Snapshots_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string snapshotName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"/snapshots/"+ (snapshotName==null? "" : System.Uri.EscapeDataString(snapshotName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Describe a snapshot
 		/// Get details of the specified snapshot
 		/// Snapshots_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}/snapshots/{snapshotName}
@@ -2224,6 +2262,48 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"/snapshots/"+ (snapshotName==null? "" : System.Uri.EscapeDataString(snapshotName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Snapshot>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a snapshot
+		/// Patch a snapshot
+		/// Snapshots_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}/snapshots/{snapshotName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the NetApp account</param>
+		/// <param name="poolName">The name of the capacity pool
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="volumeName">The name of the volume
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="snapshotName">The name of the mount target</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="requestBody">Snapshot object supplied in the body of the operation.</param>
+		/// <returns>OK</returns>
+		public async Task<Snapshot> Snapshots_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string snapshotName, string api_version, SnapshotPatch requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"/snapshots/"+ (snapshotName==null? "" : System.Uri.EscapeDataString(snapshotName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2269,85 +2349,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a snapshot
-		/// Delete snapshot
-		/// Snapshots_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}/snapshots/{snapshotName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="poolName">The name of the capacity pool
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="volumeName">The name of the volume
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="snapshotName">The name of the mount target</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <returns>OK</returns>
-		public async Task Snapshots_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string snapshotName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"/snapshots/"+ (snapshotName==null? "" : System.Uri.EscapeDataString(snapshotName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a snapshot
-		/// Patch a snapshot
-		/// Snapshots_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/capacityPools/{poolName}/volumes/{volumeName}/snapshots/{snapshotName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the NetApp account</param>
-		/// <param name="poolName">The name of the capacity pool
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="volumeName">The name of the volume
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="snapshotName">The name of the mount target</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Snapshot object supplied in the body of the operation.</param>
-		/// <returns>OK</returns>
-		public async Task<Snapshot> Snapshots_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName, string snapshotName, string api_version, SnapshotPatch requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.NetApp/netAppAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/capacityPools/"+ (poolName==null? "" : System.Uri.EscapeDataString(poolName))+"/volumes/"+ (volumeName==null? "" : System.Uri.EscapeDataString(volumeName))+"/snapshots/"+ (snapshotName==null? "" : System.Uri.EscapeDataString(snapshotName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Snapshot>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

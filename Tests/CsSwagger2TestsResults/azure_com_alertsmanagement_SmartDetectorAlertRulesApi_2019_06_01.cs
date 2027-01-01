@@ -455,6 +455,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an existing Smart Detector alert rule.
+		/// SmartDetectorAlertRules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}
+		/// </summary>
+		/// <param name="subscriptionId">The ID of the target subscription.
+		/// Min length: 1
+		// </param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="alertRuleName">The name of the alert rule.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Successful request to delete a Smart Detector alert rule.</returns>
+		public async Task SmartDetectorAlertRules_DeleteAsync(string subscriptionId, string resourceGroupName, string alertRuleName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.alertsManagement/smartDetectorAlertRules/"+ (alertRuleName==null? "" : System.Uri.EscapeDataString(alertRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a specific Smart Detector alert rule.
 		/// SmartDetectorAlertRules_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}
 		/// </summary>
@@ -484,8 +510,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update a Smart Detector alert rule.
-		/// SmartDetectorAlertRules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}
+		/// Patch a specific Smart Detector alert rule.
+		/// SmartDetectorAlertRules_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}
 		/// </summary>
 		/// <param name="subscriptionId">The ID of the target subscription.
 		/// Min length: 1
@@ -494,11 +520,11 @@ namespace MyNS
 		/// <param name="alertRuleName">The name of the alert rule.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>Successful request to update a Smart Detector alert rule.</returns>
-		public async Task<AlertRule> SmartDetectorAlertRules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string alertRuleName, string api_version, AlertRule requestBody)
+		/// <returns>Successful request to patch Smart Detector alert rule.</returns>
+		public async Task<AlertRule> SmartDetectorAlertRules_PatchAsync(string subscriptionId, string resourceGroupName, string alertRuleName, string api_version, AlertRulePatchObject requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.alertsManagement/smartDetectorAlertRules/"+ (alertRuleName==null? "" : System.Uri.EscapeDataString(alertRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -515,34 +541,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete an existing Smart Detector alert rule.
-		/// SmartDetectorAlertRules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}
-		/// </summary>
-		/// <param name="subscriptionId">The ID of the target subscription.
-		/// Min length: 1
-		// </param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="alertRuleName">The name of the alert rule.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Successful request to delete a Smart Detector alert rule.</returns>
-		public async Task SmartDetectorAlertRules_DeleteAsync(string subscriptionId, string resourceGroupName, string alertRuleName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.alertsManagement/smartDetectorAlertRules/"+ (alertRuleName==null? "" : System.Uri.EscapeDataString(alertRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Patch a specific Smart Detector alert rule.
-		/// SmartDetectorAlertRules_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}
+		/// Create or update a Smart Detector alert rule.
+		/// SmartDetectorAlertRules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}
 		/// </summary>
 		/// <param name="subscriptionId">The ID of the target subscription.
 		/// Min length: 1
@@ -551,11 +551,11 @@ namespace MyNS
 		/// <param name="alertRuleName">The name of the alert rule.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>Successful request to patch Smart Detector alert rule.</returns>
-		public async Task<AlertRule> SmartDetectorAlertRules_PatchAsync(string subscriptionId, string resourceGroupName, string alertRuleName, string api_version, AlertRulePatchObject requestBody)
+		/// <returns>Successful request to update a Smart Detector alert rule.</returns>
+		public async Task<AlertRule> SmartDetectorAlertRules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string alertRuleName, string api_version, AlertRule requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.alertsManagement/smartDetectorAlertRules/"+ (alertRuleName==null? "" : System.Uri.EscapeDataString(alertRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -1174,7 +1174,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Empty
+	public class Empty : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -4466,6 +4466,25 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Unfollow category
+		/// Personalised_CategoriesDelete my/categories/follows
+		/// </summary>
+		public async Task Personalised_CategoriesDeleteAsync()
+		{
+			var requestUri = "my/categories/follows";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// List of followed categories
 		/// List of followed categories for a given user.
 		/// 
@@ -4501,25 +4520,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unfollow category
-		/// Personalised_CategoriesDelete my/categories/follows
-		/// </summary>
-		public async Task Personalised_CategoriesDeleteAsync()
-		{
-			var requestUri = "my/categories/follows";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -4670,35 +4670,6 @@ namespace MyNS
 		
 		/// <summary>
 		/// Favourite Tracks or Clips
-		/// Update tracks or clips from a BBC Music user favourites.
-		/// 
-		/// N.B. Any HTML tags submitted in metadata will be removed
-		/// 
-		/// PutPersonalisedMusicFavouritesBatch my/music/favourites
-		/// </summary>
-		/// <param name="requestBody">Action favourited or unfavourited</param>
-		/// <returns>OK</returns>
-		public async Task<PersonalisedMusicSuccess> PutPersonalisedMusicFavouritesBatchAsync(PersonalisedMusicBatchRequest[] requestBody)
-		{
-			var requestUri = "my/music/favourites";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PersonalisedMusicSuccess>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Favourite Tracks or Clips
 		/// Add multiple tracks and/or clips to a BBC Music user's favourites.
 		/// 
 		/// N.B. Any HTML tags submitted in metadata will be removed
@@ -4719,6 +4690,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersonalisedMusicResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Favourite Tracks or Clips
+		/// Update tracks or clips from a BBC Music user favourites.
+		/// 
+		/// N.B. Any HTML tags submitted in metadata will be removed
+		/// 
+		/// PutPersonalisedMusicFavouritesBatch my/music/favourites
+		/// </summary>
+		/// <param name="requestBody">Action favourited or unfavourited</param>
+		/// <returns>OK</returns>
+		public async Task<PersonalisedMusicSuccess> PutPersonalisedMusicFavouritesBatchAsync(PersonalisedMusicBatchRequest[] requestBody)
+		{
+			var requestUri = "my/music/favourites";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PersonalisedMusicSuccess>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4756,6 +4756,32 @@ namespace MyNS
 		
 		/// <summary>
 		/// Favourite Track or Clip
+		/// Delete track or clip from a BBC Music user favourites.
+		/// 
+		/// DeletePersonalisedMusicFavouritesByTypeById my/music/favourites/{type}/{id}
+		/// </summary>
+		/// <param name="type">Supported Music favourite types: Clips or Tracks</param>
+		/// <param name="id">Clip PID or Track ID</param>
+		/// <returns>OK</returns>
+		public async Task<PersonalisedMusicSuccess> DeletePersonalisedMusicFavouritesByTypeByIdAsync(GetPersonalisedMusicFavouritesByTypeType type, string id)
+		{
+			var requestUri = "my/music/favourites/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PersonalisedMusicSuccess>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Favourite Track or Clip
 		/// Check to see if a single track or clip entity is in a users favourites - determines UX of add button.
 		/// 
 		/// GetPersonalisedMusicFavouritesByTypeById my/music/favourites/{type}/{id}
@@ -4767,6 +4793,37 @@ namespace MyNS
 		{
 			var requestUri = "my/music/favourites/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PersonalisedMusicResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Favourite Track or Clip
+		/// Add track or clip to a BBC Music user favourites.
+		/// 
+		/// N.B. Any HTML tags submitted in metadata will be removed
+		/// 
+		/// PostPersonalisedMusicFavouritesByTypeById my/music/favourites/{type}/{id}
+		/// </summary>
+		/// <param name="type">Supported Music favourite types: Clips or Tracks</param>
+		/// <param name="id">Clip PID or Track ID</param>
+		/// <param name="requestBody">Action favourited or unfavourited</param>
+		/// <returns>OK</returns>
+		public async Task<PersonalisedMusicResponse> PostPersonalisedMusicFavouritesByTypeByIdAsync(GetPersonalisedMusicFavouritesByTypeType type, string id, PersonalisedMusicRequest requestBody)
+		{
+			var requestUri = "my/music/favourites/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -4812,63 +4869,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Favourite Track or Clip
-		/// Add track or clip to a BBC Music user favourites.
-		/// 
-		/// N.B. Any HTML tags submitted in metadata will be removed
-		/// 
-		/// PostPersonalisedMusicFavouritesByTypeById my/music/favourites/{type}/{id}
-		/// </summary>
-		/// <param name="type">Supported Music favourite types: Clips or Tracks</param>
-		/// <param name="id">Clip PID or Track ID</param>
-		/// <param name="requestBody">Action favourited or unfavourited</param>
-		/// <returns>OK</returns>
-		public async Task<PersonalisedMusicResponse> PostPersonalisedMusicFavouritesByTypeByIdAsync(GetPersonalisedMusicFavouritesByTypeType type, string id, PersonalisedMusicRequest requestBody)
-		{
-			var requestUri = "my/music/favourites/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PersonalisedMusicResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Favourite Track or Clip
-		/// Delete track or clip from a BBC Music user favourites.
-		/// 
-		/// DeletePersonalisedMusicFavouritesByTypeById my/music/favourites/{type}/{id}
-		/// </summary>
-		/// <param name="type">Supported Music favourite types: Clips or Tracks</param>
-		/// <param name="id">Clip PID or Track ID</param>
-		/// <returns>OK</returns>
-		public async Task<PersonalisedMusicSuccess> DeletePersonalisedMusicFavouritesByTypeByIdAsync(GetPersonalisedMusicFavouritesByTypeType type, string id)
-		{
-			var requestUri = "my/music/favourites/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PersonalisedMusicSuccess>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Followed Networks, Categories, Artists, Playlists and Genres
 		/// List of followed networks, categories, artists, playlists and genres for a given user for BBC Music.
 		/// 
@@ -4900,11 +4900,11 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Networks, Categories, Artists, Playlists and Genres
-		/// Update networks, categories, artists, playlists, networks, genres or services in a users follows
+		/// Add networks, categories, artists, playlists, networks, genres or services in a users follows
 		/// 
 		/// N.B. Any HTML tags submitted in metadata will be removed
 		/// 
-		/// PutPersonalisedMusicFollowsBatch my/music/follows
+		/// PostPersonalisedMusicFollowsBatch my/music/follows
 		/// </summary>
 		/// <param name="action">Filters activities based on the type of action</param>
 		/// <param name="music_data">Omits music data from the response, defaults to true</param>
@@ -4912,10 +4912,10 @@ namespace MyNS
 		/// <param name="music_within_uk">Specify location to be passed to Music API</param>
 		/// <param name="requestBody">Action followed or unfollowed</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedMusicSuccess> PutPersonalisedMusicFollowsBatchAsync(GetPersonalisedMusicFollowsAction action, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk, PersonalisedMusicBatchRequest[] requestBody)
+		public async Task<PersonalisedMusicSuccess> PostPersonalisedMusicFollowsBatchAsync(GetPersonalisedMusicFollowsAction action, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk, PersonalisedMusicBatchRequest[] requestBody)
 		{
 			var requestUri = "my/music/follows?action=" + action+"&music-data="+music_data+"&music_context=" + music_context+"&music_within_uk="+music_within_uk;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -4933,11 +4933,11 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Networks, Categories, Artists, Playlists and Genres
-		/// Add networks, categories, artists, playlists, networks, genres or services in a users follows
+		/// Update networks, categories, artists, playlists, networks, genres or services in a users follows
 		/// 
 		/// N.B. Any HTML tags submitted in metadata will be removed
 		/// 
-		/// PostPersonalisedMusicFollowsBatch my/music/follows
+		/// PutPersonalisedMusicFollowsBatch my/music/follows
 		/// </summary>
 		/// <param name="action">Filters activities based on the type of action</param>
 		/// <param name="music_data">Omits music data from the response, defaults to true</param>
@@ -4945,10 +4945,10 @@ namespace MyNS
 		/// <param name="music_within_uk">Specify location to be passed to Music API</param>
 		/// <param name="requestBody">Action followed or unfollowed</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedMusicSuccess> PostPersonalisedMusicFollowsBatchAsync(GetPersonalisedMusicFollowsAction action, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk, PersonalisedMusicBatchRequest[] requestBody)
+		public async Task<PersonalisedMusicSuccess> PutPersonalisedMusicFollowsBatchAsync(GetPersonalisedMusicFollowsAction action, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk, PersonalisedMusicBatchRequest[] requestBody)
 		{
 			var requestUri = "my/music/follows?action=" + action+"&music-data="+music_data+"&music_context=" + music_context+"&music_within_uk="+music_within_uk;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -4997,6 +4997,35 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Network, Category, Artist, Playlist and Genre
+		/// Remove a single network, category, artist, playlist, network, genre or service entity is in a users follows
+		/// 
+		/// DeletePersonalisedMusicFollowsByTypeById my/music/follows/{type}/{id}
+		/// </summary>
+		/// <param name="type">Supported Music follows types: Playlists, Services, Genres & Artists</param>
+		/// <param name="id">Playlists, Services, Networks, Genres, Categories or Artists ID</param>
+		/// <param name="music_data">Omits music data from the response, defaults to true</param>
+		/// <param name="music_context">Specify context to be passed to Music API</param>
+		/// <param name="music_within_uk">Specify location to be passed to Music API</param>
+		/// <returns>OK</returns>
+		public async Task<PersonalisedMusicSuccess> DeletePersonalisedMusicFollowsByTypeByIdAsync(GetPersonalisedMusicFollowsByTypeType type, string id, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk)
+		{
+			var requestUri = "my/music/follows/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&music-data="+music_data+"&music_context=" + music_context+"&music_within_uk="+music_within_uk;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PersonalisedMusicSuccess>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Followed Network, Category, Artist, Playlist and Genre
 		/// Check to see if a single network, category, artist, playlist, network, genre or service entity is in a users follows - determines UX of add button.
 		/// 
 		/// GetPersonalisedMusicFollowsByTypeById my/music/follows/{type}/{id}
@@ -5017,40 +5046,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersonalisedMusicResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Followed Network, Category, Artist, Playlist and Genre
-		/// Update a single network, category, artist, playlist, network, genre or service entity is in a users follows
-		/// 
-		/// N.B. Any HTML tags submitted in metadata will be removed
-		/// 
-		/// PutPersonalisedMusicFollowsByTypeById my/music/follows/{type}/{id}
-		/// </summary>
-		/// <param name="type">Supported Music follows types: Playlists, Services, Genres & Artists</param>
-		/// <param name="id">Playlists, Services, Networks, Genres, Categories or Artists ID</param>
-		/// <param name="music_data">Omits music data from the response, defaults to true</param>
-		/// <param name="music_context">Specify context to be passed to Music API</param>
-		/// <param name="music_within_uk">Specify location to be passed to Music API</param>
-		/// <param name="requestBody">Action followed or unfollowed</param>
-		/// <returns>OK</returns>
-		public async Task<PersonalisedMusicSuccess> PutPersonalisedMusicFollowsByTypeByIdAsync(GetPersonalisedMusicFollowsByTypeType type, string id, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk, PersonalisedMusicRequest requestBody)
-		{
-			var requestUri = "my/music/follows/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&music-data="+music_data+"&music_context=" + music_context+"&music_within_uk="+music_within_uk;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PersonalisedMusicSuccess>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5094,26 +5089,55 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Network, Category, Artist, Playlist and Genre
-		/// Remove a single network, category, artist, playlist, network, genre or service entity is in a users follows
+		/// Update a single network, category, artist, playlist, network, genre or service entity is in a users follows
 		/// 
-		/// DeletePersonalisedMusicFollowsByTypeById my/music/follows/{type}/{id}
+		/// N.B. Any HTML tags submitted in metadata will be removed
+		/// 
+		/// PutPersonalisedMusicFollowsByTypeById my/music/follows/{type}/{id}
 		/// </summary>
 		/// <param name="type">Supported Music follows types: Playlists, Services, Genres & Artists</param>
 		/// <param name="id">Playlists, Services, Networks, Genres, Categories or Artists ID</param>
 		/// <param name="music_data">Omits music data from the response, defaults to true</param>
 		/// <param name="music_context">Specify context to be passed to Music API</param>
 		/// <param name="music_within_uk">Specify location to be passed to Music API</param>
+		/// <param name="requestBody">Action followed or unfollowed</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedMusicSuccess> DeletePersonalisedMusicFollowsByTypeByIdAsync(GetPersonalisedMusicFollowsByTypeType type, string id, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk)
+		public async Task<PersonalisedMusicSuccess> PutPersonalisedMusicFollowsByTypeByIdAsync(GetPersonalisedMusicFollowsByTypeType type, string id, bool music_data, GetPersonalisedMusicFollowsMusic_context music_context, bool music_within_uk, PersonalisedMusicRequest requestBody)
 		{
 			var requestUri = "my/music/follows/"+type+"/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"&music-data="+music_data+"&music_context=" + music_context+"&music_within_uk="+music_within_uk;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersonalisedMusicSuccess>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Music Export Preferences
+		/// Remove export preferences (e.g. 3rd party vendors, partner id's) for a given BBC Music user.
+		/// 
+		/// DeleteMusicPreferencesExport my/music/preferences/export
+		/// </summary>
+		/// <returns>OK</returns>
+		public async Task<MusicExportSuccess> DeleteMusicPreferencesExportAsync()
+		{
+			var requestUri = "my/music/preferences/export";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MusicExportSuccess>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5172,22 +5196,21 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Music Export Preferences
-		/// Remove export preferences (e.g. 3rd party vendors, partner id's) for a given BBC Music user.
+		/// Music Export Vendor Preferences
+		/// Remove Vendor specific export preferences (e.g. 3rd party vendors, partner id's) for a given BBC Music user.
 		/// 
-		/// DeleteMusicPreferencesExport my/music/preferences/export
+		/// DeleteMusicPreferencesExportVendor my/music/preferences/export/{vendor}
 		/// </summary>
+		/// <param name="vendor">Supported 3rd Party Vendor</param>
 		/// <returns>OK</returns>
-		public async Task<MusicExportSuccess> DeleteMusicPreferencesExportAsync()
+		public async Task DeleteMusicPreferencesExportVendorAsync(GetMusicExportJobsVendor vendor)
 		{
-			var requestUri = "my/music/preferences/export";
+			var requestUri = "my/music/preferences/export/"+vendor;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<MusicExportSuccess>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5222,31 +5245,6 @@ namespace MyNS
 		
 		/// <summary>
 		/// Music Export Vendor Preferences
-		/// Update vendor specific export preferences for a given BBC Music user.
-		/// 
-		/// PutMusicPreferencesExportVendor my/music/preferences/export/{vendor}
-		/// </summary>
-		/// <param name="vendor">Supported 3rd Party Vendor</param>
-		/// <returns>OK</returns>
-		public async Task PutMusicPreferencesExportVendorAsync(GetMusicExportJobsVendor vendor, MusicExportPreferences requestBody)
-		{
-			var requestUri = "my/music/preferences/export/"+vendor;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Music Export Vendor Preferences
 		/// Create Vendor specific export preferences (e.g. 3rd party vendors, partner id's) for a given BBC Music user.
 		/// 
 		/// PostMusicPreferencesExportVendor my/music/preferences/export/{vendor}
@@ -5272,15 +5270,38 @@ namespace MyNS
 		
 		/// <summary>
 		/// Music Export Vendor Preferences
-		/// Remove Vendor specific export preferences (e.g. 3rd party vendors, partner id's) for a given BBC Music user.
+		/// Update vendor specific export preferences for a given BBC Music user.
 		/// 
-		/// DeleteMusicPreferencesExportVendor my/music/preferences/export/{vendor}
+		/// PutMusicPreferencesExportVendor my/music/preferences/export/{vendor}
 		/// </summary>
 		/// <param name="vendor">Supported 3rd Party Vendor</param>
 		/// <returns>OK</returns>
-		public async Task DeleteMusicPreferencesExportVendorAsync(GetMusicExportJobsVendor vendor)
+		public async Task PutMusicPreferencesExportVendorAsync(GetMusicExportJobsVendor vendor, MusicExportPreferences requestBody)
 		{
 			var requestUri = "my/music/preferences/export/"+vendor;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Unfollow network
+		/// Personalised_NetworksDeleteByOffsetAndLimit my/networks/follows
+		/// </summary>
+		/// <param name="offset">Paginated results offset</param>
+		/// <param name="limit">Paginated results limit</param>
+		public async Task Personalised_NetworksDeleteByOffsetAndLimitAsync(int offset, int limit)
+		{
+			var requestUri = "my/networks/follows?offset="+offset+"&limit="+limit;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -5331,27 +5352,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unfollow network
-		/// Personalised_NetworksDeleteByOffsetAndLimit my/networks/follows
-		/// </summary>
-		/// <param name="offset">Paginated results offset</param>
-		/// <param name="limit">Paginated results limit</param>
-		public async Task Personalised_NetworksDeleteByOffsetAndLimitAsync(int offset, int limit)
-		{
-			var requestUri = "my/networks/follows?offset="+offset+"&limit="+limit;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5496,18 +5496,18 @@ namespace MyNS
 		
 		/// <summary>
 		/// Favourite Episodes and Clips
-		/// Update user favourites
+		/// Add User favourites
 		/// 
 		/// N.B. Any HTML tags submitted in metadata will be removed
 		/// 
-		/// PutPersonalisedRadioBatch my/radio/favourites
+		/// PostPersonalisedRadioBatch my/radio/favourites
 		/// </summary>
 		/// <param name="requestBody">Action favourited or unfavourited</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
+		public async Task<PersonalisedRadioSuccessResponse> PostPersonalisedRadioBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
 		{
 			var requestUri = "my/radio/favourites";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -5525,18 +5525,18 @@ namespace MyNS
 		
 		/// <summary>
 		/// Favourite Episodes and Clips
-		/// Add User favourites
+		/// Update user favourites
 		/// 
 		/// N.B. Any HTML tags submitted in metadata will be removed
 		/// 
-		/// PostPersonalisedRadioBatch my/radio/favourites
+		/// PutPersonalisedRadioBatch my/radio/favourites
 		/// </summary>
 		/// <param name="requestBody">Action favourited or unfavourited</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> PostPersonalisedRadioBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
+		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
 		{
 			var requestUri = "my/radio/favourites";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -5587,6 +5587,32 @@ namespace MyNS
 		
 		/// <summary>
 		/// Favourite Episode or Clip
+		/// Remove User favourite
+		/// 
+		/// DeletePersonalisedRadioByActivityTypeById my/radio/favourites/{type}/{pid}
+		/// </summary>
+		/// <param name="type">Supported Radio favourite types: Clips or Episodes</param>
+		/// <param name="pid">pid</param>
+		/// <returns>OK</returns>
+		public async Task<PersonalisedRadioSuccessResponse> DeletePersonalisedRadioByActivityTypeByIdAsync(GetPersonalisedRadioFavouritesByTypeType type, string pid)
+		{
+			var requestUri = "my/radio/favourites/"+type+"/"+ (pid==null? "" : System.Uri.EscapeDataString(pid));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PersonalisedRadioSuccessResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Favourite Episode or Clip
 		/// Check to see if a single clip or episode entity is in a users favourites - determines UX of add button.
 		/// 
 		/// N.B.  Swagger schemas cannot currently handle multiple combinations of object in an array i.e. a mix of Episode
@@ -5609,37 +5635,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersonalisedRadioResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Favourite Episode or Clip
-		/// Update user favourite
-		/// 
-		/// N.B. Any HTML tags submitted in metadata will be removed
-		/// 
-		/// PutPersonalisedRadioByActivityTypeById my/radio/favourites/{type}/{pid}
-		/// </summary>
-		/// <param name="type">Supported Radio favourite types: Clips or Episodes</param>
-		/// <param name="pid">pid</param>
-		/// <param name="requestBody">Action favourited or unfavourited</param>
-		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioByActivityTypeByIdAsync(GetPersonalisedRadioFavouritesByTypeType type, string pid, PersonalisedRadioRequest requestBody)
-		{
-			var requestUri = "my/radio/favourites/"+type+"/"+ (pid==null? "" : System.Uri.EscapeDataString(pid));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PersonalisedRadioSuccessResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5680,17 +5675,22 @@ namespace MyNS
 		
 		/// <summary>
 		/// Favourite Episode or Clip
-		/// Remove User favourite
+		/// Update user favourite
 		/// 
-		/// DeletePersonalisedRadioByActivityTypeById my/radio/favourites/{type}/{pid}
+		/// N.B. Any HTML tags submitted in metadata will be removed
+		/// 
+		/// PutPersonalisedRadioByActivityTypeById my/radio/favourites/{type}/{pid}
 		/// </summary>
 		/// <param name="type">Supported Radio favourite types: Clips or Episodes</param>
 		/// <param name="pid">pid</param>
+		/// <param name="requestBody">Action favourited or unfavourited</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> DeletePersonalisedRadioByActivityTypeByIdAsync(GetPersonalisedRadioFavouritesByTypeType type, string pid)
+		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioByActivityTypeByIdAsync(GetPersonalisedRadioFavouritesByTypeType type, string pid, PersonalisedRadioRequest requestBody)
 		{
 			var requestUri = "my/radio/favourites/"+type+"/"+ (pid==null? "" : System.Uri.EscapeDataString(pid));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5738,18 +5738,18 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Brands and Series
-		/// Update 'brands' or 'series' items from a users iPlayer Radio follows
+		/// Add 'brand' or 'series' items to a users iPlayer Radio follows
 		/// 
 		/// N.B. Any HTML tags submitted in metadata will be removed
 		/// 
-		/// PutPersonalisedRadioFollowsBatch my/radio/follows
+		/// PostPersonalisedRadioFollowsBatch my/radio/follows
 		/// </summary>
 		/// <param name="requestBody">Action followed or unfollowed</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioFollowsBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
+		public async Task<PersonalisedRadioSuccessResponse> PostPersonalisedRadioFollowsBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
 		{
 			var requestUri = "my/radio/follows";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -5767,18 +5767,18 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Brands and Series
-		/// Add 'brand' or 'series' items to a users iPlayer Radio follows
+		/// Update 'brands' or 'series' items from a users iPlayer Radio follows
 		/// 
 		/// N.B. Any HTML tags submitted in metadata will be removed
 		/// 
-		/// PostPersonalisedRadioFollowsBatch my/radio/follows
+		/// PutPersonalisedRadioFollowsBatch my/radio/follows
 		/// </summary>
 		/// <param name="requestBody">Action followed or unfollowed</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> PostPersonalisedRadioFollowsBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
+		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioFollowsBatchAsync(PersonalisedRadioBatchRequest[] requestBody)
 		{
 			var requestUri = "my/radio/follows";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -5829,6 +5829,32 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Brand or Series
+		/// Remove 'brand' or 'series' items from a users iPlayer Radio follows
+		/// 
+		/// DeletePersonalisedRadioFollowsByTypeById my/radio/follows/{type}/{pid}
+		/// </summary>
+		/// <param name="type">Supported Radio follows types: Brands or Series</param>
+		/// <param name="pid">pid</param>
+		/// <returns>OK</returns>
+		public async Task<PersonalisedRadioSuccessResponse> DeletePersonalisedRadioFollowsByTypeByIdAsync(GetPersonalisedRadioFollowsByTypeType type, string pid)
+		{
+			var requestUri = "my/radio/follows/"+type+"/"+ (pid==null? "" : System.Uri.EscapeDataString(pid));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PersonalisedRadioSuccessResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Followed Brand or Series
 		/// Check to see if a single brand or series entity is in a users follows - determines UX of add button.
 		/// 
 		/// GetPersonalisedRadioFollowsByTypeById my/radio/follows/{type}/{pid}
@@ -5846,37 +5872,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PersonalisedRadioResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Followed Brand or Series
-		/// Update 'brand' or 'series' items from a users iPlayer Radio follows
-		/// 
-		/// N.B. Any HTML tags submitted in metadata will be removed
-		/// 
-		/// PutPersonalisedRadioFollowsByTypeById my/radio/follows/{type}/{pid}
-		/// </summary>
-		/// <param name="type">Supported Radio follows types: Brands or Series</param>
-		/// <param name="pid">pid</param>
-		/// <param name="requestBody">Action followed or unfollowed</param>
-		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioFollowsByTypeByIdAsync(GetPersonalisedRadioFollowsByTypeType type, string pid, PersonalisedRadioRequest requestBody)
-		{
-			var requestUri = "my/radio/follows/"+type+"/"+ (pid==null? "" : System.Uri.EscapeDataString(pid));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PersonalisedRadioSuccessResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5917,17 +5912,22 @@ namespace MyNS
 		
 		/// <summary>
 		/// Followed Brand or Series
-		/// Remove 'brand' or 'series' items from a users iPlayer Radio follows
+		/// Update 'brand' or 'series' items from a users iPlayer Radio follows
 		/// 
-		/// DeletePersonalisedRadioFollowsByTypeById my/radio/follows/{type}/{pid}
+		/// N.B. Any HTML tags submitted in metadata will be removed
+		/// 
+		/// PutPersonalisedRadioFollowsByTypeById my/radio/follows/{type}/{pid}
 		/// </summary>
 		/// <param name="type">Supported Radio follows types: Brands or Series</param>
 		/// <param name="pid">pid</param>
+		/// <param name="requestBody">Action followed or unfollowed</param>
 		/// <returns>OK</returns>
-		public async Task<PersonalisedRadioSuccessResponse> DeletePersonalisedRadioFollowsByTypeByIdAsync(GetPersonalisedRadioFollowsByTypeType type, string pid)
+		public async Task<PersonalisedRadioSuccessResponse> PutPersonalisedRadioFollowsByTypeByIdAsync(GetPersonalisedRadioFollowsByTypeType type, string pid, PersonalisedRadioRequest requestBody)
 		{
 			var requestUri = "my/radio/follows/"+type+"/"+ (pid==null? "" : System.Uri.EscapeDataString(pid));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

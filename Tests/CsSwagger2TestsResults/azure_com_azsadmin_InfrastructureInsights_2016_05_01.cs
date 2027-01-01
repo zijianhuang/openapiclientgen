@@ -80,7 +80,7 @@ namespace MyNS
 	/// Dictionary of string key-value pairs.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Dictionary
+	public class Dictionary : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

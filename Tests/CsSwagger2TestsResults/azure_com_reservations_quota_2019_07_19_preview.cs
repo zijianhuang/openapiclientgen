@@ -95,13 +95,13 @@ namespace MyNS
 		/// The actions for auto quota increase.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="onFailure")]
-		public Actions OnFailure { get; set; }
+		public OnFailure OnFailure { get; set; }
 		
 		/// <summary>
 		/// The actions for auto quota increase.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="onSuccess")]
-		public Actions OnSuccess { get; set; }
+		public OnSuccess OnSuccess { get; set; }
 		
 		/// <summary>
 		/// Settings for auto quota increase.
@@ -114,6 +114,46 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="supportTicketAction")]
 		public SupportRequestAction SupportTicketAction { get; set; }
+	}
+	
+	/// <summary>
+	/// The actions for auto quota increase.
+	/// </summary>
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
+	public class OnFailure
+	{
+		
+		/// <summary>
+		/// The email actions for auto quota increase.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="emailActions")]
+		public object EmailActions { get; set; }
+		
+		/// <summary>
+		/// The phone actions for auto quota increase.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="phoneActions")]
+		public object PhoneActions { get; set; }
+	}
+	
+	/// <summary>
+	/// The actions for auto quota increase.
+	/// </summary>
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
+	public class OnSuccess
+	{
+		
+		/// <summary>
+		/// The email actions for auto quota increase.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="emailActions")]
+		public object EmailActions { get; set; }
+		
+		/// <summary>
+		/// The phone actions for auto quota increase.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="phoneActions")]
+		public object PhoneActions { get; set; }
 	}
 	
 	/// <summary>
@@ -402,46 +442,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="message")]
 		public string Message { get; set; }
-	}
-	
-	/// <summary>
-	/// The actions for auto quota increase.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class OnFailure
-	{
-		
-		/// <summary>
-		/// The email actions for auto quota increase.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="emailActions")]
-		public object EmailActions { get; set; }
-		
-		/// <summary>
-		/// The phone actions for auto quota increase.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="phoneActions")]
-		public object PhoneActions { get; set; }
-	}
-	
-	/// <summary>
-	/// The actions for auto quota increase.
-	/// </summary>
-	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class OnSuccess
-	{
-		
-		/// <summary>
-		/// The email actions for auto quota increase.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="emailActions")]
-		public object EmailActions { get; set; }
-		
-		/// <summary>
-		/// The phone actions for auto quota increase.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="phoneActions")]
-		public object PhoneActions { get; set; }
 	}
 	
 	/// <summary>
@@ -973,7 +973,7 @@ namespace MyNS
 		/// <summary>
 		/// Submits a Quota Request for a resource provider at the specified location for the specific resource in the parameter.
 		/// Submits Quota change request for a resource provider for the specified location for the specific resource in the parameter. To use, first make a Get request to get quota information. This information consists of a list of resources and information regarding those resources. For all the resources in that list which require an update to their quotas, update their limit fields in the response from the Get request to their new values. Then, submit this updated JSON object to this quota request API. This will update the quota to the values specified. The location header in the response will be used to track the status of the quota request. Please check the provisioningState field in the response.
-		/// QuotaRequest_Create subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimits/{resourceName}
+		/// QuotaRequest_Update subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimits/{resourceName}
 		/// </summary>
 		/// <param name="subscriptionId">Azure subscription id.</param>
 		/// <param name="providerId">Azure resource Provider id.</param>
@@ -982,10 +982,10 @@ namespace MyNS
 		/// <param name="api_version">Api version.</param>
 		/// <param name="requestBody">Quota requests payload.</param>
 		/// <returns>OK. Returns Quota requests details.</returns>
-		public async Task<QuotaRequestOneResourceSubmitResponse> QuotaRequest_CreateAsync(string subscriptionId, string providerId, string location, string resourceName, string api_version, CurrentQuotaLimitBase requestBody)
+		public async Task<QuotaRequestOneResourceSubmitResponse> QuotaRequest_UpdateAsync(string subscriptionId, string providerId, string location, string resourceName, string api_version, CurrentQuotaLimitBase requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Capacity/resourceProviders/"+ (providerId==null? "" : System.Uri.EscapeDataString(providerId))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/serviceLimits/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1004,7 +1004,7 @@ namespace MyNS
 		/// <summary>
 		/// Submits a Quota Request for a resource provider at the specified location for the specific resource in the parameter.
 		/// Submits Quota change request for a resource provider for the specified location for the specific resource in the parameter. To use, first make a Get request to get quota information. This information consists of a list of resources and information regarding those resources. For all the resources in that list which require an update to their quotas, update their limit fields in the response from the Get request to their new values. Then, submit this updated JSON object to this quota request API. This will update the quota to the values specified. The location header in the response will be used to track the status of the quota request. Please check the provisioningState field in the response.
-		/// QuotaRequest_Update subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimits/{resourceName}
+		/// QuotaRequest_Create subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimits/{resourceName}
 		/// </summary>
 		/// <param name="subscriptionId">Azure subscription id.</param>
 		/// <param name="providerId">Azure resource Provider id.</param>
@@ -1013,10 +1013,10 @@ namespace MyNS
 		/// <param name="api_version">Api version.</param>
 		/// <param name="requestBody">Quota requests payload.</param>
 		/// <returns>OK. Returns Quota requests details.</returns>
-		public async Task<QuotaRequestOneResourceSubmitResponse> QuotaRequest_UpdateAsync(string subscriptionId, string providerId, string location, string resourceName, string api_version, CurrentQuotaLimitBase requestBody)
+		public async Task<QuotaRequestOneResourceSubmitResponse> QuotaRequest_CreateAsync(string subscriptionId, string providerId, string location, string resourceName, string api_version, CurrentQuotaLimitBase requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Capacity/resourceProviders/"+ (providerId==null? "" : System.Uri.EscapeDataString(providerId))+"/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/serviceLimits/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -279,6 +279,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a role definition.
+		/// RoleDefinitions_Delete {scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}
+		/// </summary>
+		/// <param name="scope">The scope of the role definition.</param>
+		/// <param name="roleDefinitionId">The ID of the role definition to delete.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <returns>OK - Returns information about the role definition.</returns>
+		public async Task<RoleDefinition> RoleDefinitions_DeleteAsync(string scope, string roleDefinitionId, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleDefinitions/"+ (roleDefinitionId==null? "" : System.Uri.EscapeDataString(roleDefinitionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleDefinition>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get role definition by name (GUID).
 		/// RoleDefinitions_Get {scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}
 		/// </summary>
@@ -321,31 +346,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a role definition.
-		/// RoleDefinitions_Delete {scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}
-		/// </summary>
-		/// <param name="scope">The scope of the role definition.</param>
-		/// <param name="roleDefinitionId">The ID of the role definition to delete.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <returns>OK - Returns information about the role definition.</returns>
-		public async Task<RoleDefinition> RoleDefinitions_DeleteAsync(string scope, string roleDefinitionId, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleDefinitions/"+ (roleDefinitionId==null? "" : System.Uri.EscapeDataString(roleDefinitionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RoleDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

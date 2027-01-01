@@ -52,7 +52,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ErrorResponse
+	public class ErrorResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -704,6 +704,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// The operation to remove a hybrid machine identity in Azure.
+		/// Machines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}
+		/// </summary>
+		/// <param name="api_version">The API version to use for this operation.
+		/// Min length: 1
+		// </param>
+		/// <param name="subscriptionId">The ID of the target subscription.
+		/// Min length: 1
+		// </param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="name">The name of the hybrid machine.</param>
+		/// <returns>OK</returns>
+		public async Task Machines_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string name)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves information about the model view or the instance view of a hybrid machine.
 		/// Machines_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}
 		/// </summary>
@@ -721,6 +749,39 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version))+"&$expand=" + expand;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Machine>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// The operation to update a hybrid machine.
+		/// Machines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}
+		/// </summary>
+		/// <param name="api_version">The API version to use for this operation.
+		/// Min length: 1
+		// </param>
+		/// <param name="subscriptionId">The ID of the target subscription.
+		/// Min length: 1
+		// </param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="name">The name of the hybrid machine.</param>
+		/// <param name="requestBody">Parameters supplied to the Update hybrid machine operation.</param>
+		/// <returns>OK</returns>
+		public async Task<Machine> Machines_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string name, MachineUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -768,67 +829,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// The operation to remove a hybrid machine identity in Azure.
-		/// Machines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}
-		/// </summary>
-		/// <param name="api_version">The API version to use for this operation.
-		/// Min length: 1
-		// </param>
-		/// <param name="subscriptionId">The ID of the target subscription.
-		/// Min length: 1
-		// </param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="name">The name of the hybrid machine.</param>
-		/// <returns>OK</returns>
-		public async Task Machines_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string name)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// The operation to update a hybrid machine.
-		/// Machines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}
-		/// </summary>
-		/// <param name="api_version">The API version to use for this operation.
-		/// Min length: 1
-		// </param>
-		/// <param name="subscriptionId">The ID of the target subscription.
-		/// Min length: 1
-		// </param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="name">The name of the hybrid machine.</param>
-		/// <param name="requestBody">Parameters supplied to the Update hybrid machine operation.</param>
-		/// <returns>OK</returns>
-		public async Task<Machine> Machines_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string name, MachineUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Machine>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// The operation to get all extensions of a non-Azure machine
 		/// MachineExtensions_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}/extensions
 		/// </summary>
@@ -852,6 +852,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<MachineExtensionsListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// The operation to delete the extension.
+		/// MachineExtensions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}/extensions/{extensionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="name">The name of the machine where the extension should be deleted.</param>
+		/// <param name="extensionName">The name of the machine extension.</param>
+		/// <param name="api_version">The API version to use for this operation.
+		/// Min length: 1
+		// </param>
+		/// <param name="subscriptionId">The ID of the target subscription.
+		/// Min length: 1
+		// </param>
+		/// <returns>OK</returns>
+		public async Task MachineExtensions_DeleteAsync(string resourceGroupName, string name, string extensionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/extensions/"+ (extensionName==null? "" : System.Uri.EscapeDataString(extensionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -892,69 +921,6 @@ namespace MyNS
 		
 		/// <summary>
 		/// The operation to create or update the extension.
-		/// MachineExtensions_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}/extensions/{extensionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="name">The name of the machine where the extension should be created or updated.</param>
-		/// <param name="extensionName">The name of the machine extension.</param>
-		/// <param name="api_version">The API version to use for this operation.
-		/// Min length: 1
-		// </param>
-		/// <param name="subscriptionId">The ID of the target subscription.
-		/// Min length: 1
-		// </param>
-		/// <param name="requestBody">Parameters supplied to the Create Machine Extension operation.</param>
-		/// <returns>OK</returns>
-		public async Task<MachineExtension> MachineExtensions_CreateOrUpdateAsync(string resourceGroupName, string name, string extensionName, string api_version, string subscriptionId, MachineExtension requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/extensions/"+ (extensionName==null? "" : System.Uri.EscapeDataString(extensionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<MachineExtension>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// The operation to delete the extension.
-		/// MachineExtensions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}/extensions/{extensionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="name">The name of the machine where the extension should be deleted.</param>
-		/// <param name="extensionName">The name of the machine extension.</param>
-		/// <param name="api_version">The API version to use for this operation.
-		/// Min length: 1
-		// </param>
-		/// <param name="subscriptionId">The ID of the target subscription.
-		/// Min length: 1
-		// </param>
-		/// <returns>OK</returns>
-		public async Task MachineExtensions_DeleteAsync(string resourceGroupName, string name, string extensionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/extensions/"+ (extensionName==null? "" : System.Uri.EscapeDataString(extensionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// The operation to create or update the extension.
 		/// MachineExtensions_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}/extensions/{extensionName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -972,6 +938,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/extensions/"+ (extensionName==null? "" : System.Uri.EscapeDataString(extensionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MachineExtension>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// The operation to create or update the extension.
+		/// MachineExtensions_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{name}/extensions/{extensionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="name">The name of the machine where the extension should be created or updated.</param>
+		/// <param name="extensionName">The name of the machine extension.</param>
+		/// <param name="api_version">The API version to use for this operation.
+		/// Min length: 1
+		// </param>
+		/// <param name="subscriptionId">The ID of the target subscription.
+		/// Min length: 1
+		// </param>
+		/// <param name="requestBody">Parameters supplied to the Create Machine Extension operation.</param>
+		/// <returns>OK</returns>
+		public async Task<MachineExtension> MachineExtensions_CreateOrUpdateAsync(string resourceGroupName, string name, string extensionName, string api_version, string subscriptionId, MachineExtension requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridCompute/machines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/extensions/"+ (extensionName==null? "" : System.Uri.EscapeDataString(extensionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

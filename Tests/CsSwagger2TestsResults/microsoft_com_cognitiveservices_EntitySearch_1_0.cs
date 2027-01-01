@@ -35,7 +35,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class CivicStructure
+	public class CivicStructure : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -92,7 +92,7 @@ namespace MyNS
 	/// Defines the license under which the text or photo may be used.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class License
+	public class License : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -281,7 +281,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class EntertainmentBusiness
+	public class EntertainmentBusiness : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -454,7 +454,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class FoodEstablishment
+	public class FoodEstablishment : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -484,7 +484,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Intangible
+	public class Intangible : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -509,7 +509,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class LodgingBusiness
+	public class LodgingBusiness : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -786,12 +786,12 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class StructuredValue
+	public class StructuredValue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class TouristAttraction
+	public class TouristAttraction : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -510,6 +510,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an Azure Dev Spaces Controller.
+		/// Deletes an existing Azure Dev Spaces Controller.
+		/// Controllers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevSpaces/controllers/{name}
+		/// </summary>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the resource.
+		/// Min length: 1
+		/// Max length: 63
+		// </param>
+		/// <returns>The request was successful; the Azure Dev Spaces Controller is deleted.</returns>
+		public async Task Controllers_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string name)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevSpaces/controllers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an Azure Dev Spaces Controller.
 		/// Gets the properties for an Azure Dev Spaces Controller.
 		/// Controllers_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevSpaces/controllers/{name}
@@ -529,6 +560,42 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevSpaces/controllers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Controller>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an Azure Dev Spaces Controller.
+		/// Updates the properties of an existing Azure Dev Spaces Controller with the specified update parameters.
+		/// Controllers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevSpaces/controllers/{name}
+		/// </summary>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the resource.
+		/// Min length: 1
+		/// Max length: 63
+		// </param>
+		/// <param name="requestBody">Parameters for updating the Azure Dev Spaces Controller.</param>
+		/// <returns>The request was successful; response contains the updated Azure Dev Spaces Controller .</returns>
+		public async Task<Controller> Controllers_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string name, ControllerUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevSpaces/controllers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -563,73 +630,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevSpaces/controllers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Controller>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an Azure Dev Spaces Controller.
-		/// Deletes an existing Azure Dev Spaces Controller.
-		/// Controllers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevSpaces/controllers/{name}
-		/// </summary>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the resource.
-		/// Min length: 1
-		/// Max length: 63
-		// </param>
-		/// <returns>The request was successful; the Azure Dev Spaces Controller is deleted.</returns>
-		public async Task Controllers_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string name)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevSpaces/controllers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an Azure Dev Spaces Controller.
-		/// Updates the properties of an existing Azure Dev Spaces Controller with the specified update parameters.
-		/// Controllers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevSpaces/controllers/{name}
-		/// </summary>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the resource.
-		/// Min length: 1
-		/// Max length: 63
-		// </param>
-		/// <param name="requestBody">Parameters for updating the Azure Dev Spaces Controller.</param>
-		/// <returns>The request was successful; response contains the updated Azure Dev Spaces Controller .</returns>
-		public async Task<Controller> Controllers_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string name, ControllerUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevSpaces/controllers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

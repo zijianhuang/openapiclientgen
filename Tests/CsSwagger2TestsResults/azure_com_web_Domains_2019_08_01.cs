@@ -602,6 +602,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a domain.
+		/// Description for Delete a domain.
+		/// Domains_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="domainName">Name of the domain.</param>
+		/// <param name="forceHardDeleteDomain">Specify <code>true</code> to delete the domain immediately. The default is <code>false</code> which deletes the domain after 24 hours.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted domain.</returns>
+		public async Task Domains_DeleteAsync(string resourceGroupName, string domainName, bool forceHardDeleteDomain, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&forceHardDeleteDomain="+forceHardDeleteDomain+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a domain.
 		/// Description for Get a domain.
 		/// Domains_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}
@@ -618,6 +647,39 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Domain>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates or updates a domain.
+		/// Description for Creates or updates a domain.
+		/// Domains_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="domainName">Name of the domain.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Domain registration information.</param>
+		/// <returns>Domain purchase was successful.</returns>
+		public async Task<Domain> Domains_UpdateAsync(string resourceGroupName, string domainName, string subscriptionId, string api_version, DomainPatchResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -665,68 +727,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a domain.
-		/// Description for Delete a domain.
-		/// Domains_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="domainName">Name of the domain.</param>
-		/// <param name="forceHardDeleteDomain">Specify <code>true</code> to delete the domain immediately. The default is <code>false</code> which deletes the domain after 24 hours.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted domain.</returns>
-		public async Task Domains_DeleteAsync(string resourceGroupName, string domainName, bool forceHardDeleteDomain, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&forceHardDeleteDomain="+forceHardDeleteDomain+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates or updates a domain.
-		/// Description for Creates or updates a domain.
-		/// Domains_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="domainName">Name of the domain.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Domain registration information.</param>
-		/// <returns>Domain purchase was successful.</returns>
-		public async Task<Domain> Domains_UpdateAsync(string resourceGroupName, string domainName, string subscriptionId, string api_version, DomainPatchResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Domain>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists domain ownership identifiers.
 		/// Description for Lists domain ownership identifiers.
 		/// Domains_ListOwnershipIdentifiers subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/domainOwnershipIdentifiers
@@ -749,6 +749,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DomainOwnershipIdentifierCollection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete ownership identifier for domain
+		/// Description for Delete ownership identifier for domain
+		/// Domains_DeleteOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/domainOwnershipIdentifiers/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="domainName">Name of domain.</param>
+		/// <param name="name">Name of identifier.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted domain ownership identifier.</returns>
+		public async Task Domains_DeleteOwnershipIdentifierAsync(string resourceGroupName, string domainName, string name, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/domainOwnershipIdentifiers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -790,69 +819,6 @@ namespace MyNS
 		/// <summary>
 		/// Creates an ownership identifier for a domain or updates identifier details for an existing identifer
 		/// Description for Creates an ownership identifier for a domain or updates identifier details for an existing identifer
-		/// Domains_CreateOrUpdateOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/domainOwnershipIdentifiers/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="domainName">Name of domain.</param>
-		/// <param name="name">Name of identifier.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">A JSON representation of the domain ownership properties.</param>
-		/// <returns>OK</returns>
-		public async Task<DomainOwnershipIdentifier> Domains_CreateOrUpdateOwnershipIdentifierAsync(string resourceGroupName, string domainName, string name, string subscriptionId, string api_version, DomainOwnershipIdentifier requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/domainOwnershipIdentifiers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DomainOwnershipIdentifier>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete ownership identifier for domain
-		/// Description for Delete ownership identifier for domain
-		/// Domains_DeleteOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/domainOwnershipIdentifiers/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="domainName">Name of domain.</param>
-		/// <param name="name">Name of identifier.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted domain ownership identifier.</returns>
-		public async Task Domains_DeleteOwnershipIdentifierAsync(string resourceGroupName, string domainName, string name, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/domainOwnershipIdentifiers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates an ownership identifier for a domain or updates identifier details for an existing identifer
-		/// Description for Creates an ownership identifier for a domain or updates identifier details for an existing identifer
 		/// Domains_UpdateOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/domainOwnershipIdentifiers/{name}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -869,6 +835,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/domainOwnershipIdentifiers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DomainOwnershipIdentifier>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates an ownership identifier for a domain or updates identifier details for an existing identifer
+		/// Description for Creates an ownership identifier for a domain or updates identifier details for an existing identifer
+		/// Domains_CreateOrUpdateOwnershipIdentifier subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/domainOwnershipIdentifiers/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="domainName">Name of domain.</param>
+		/// <param name="name">Name of identifier.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">A JSON representation of the domain ownership properties.</param>
+		/// <returns>OK</returns>
+		public async Task<DomainOwnershipIdentifier> Domains_CreateOrUpdateOwnershipIdentifierAsync(string resourceGroupName, string domainName, string name, string subscriptionId, string api_version, DomainOwnershipIdentifier requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DomainRegistration/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/domainOwnershipIdentifiers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

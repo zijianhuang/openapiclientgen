@@ -335,6 +335,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an activity log alert.
+		/// ActivityLogAlerts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/activityLogAlerts/{activityLogAlertName}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="activityLogAlertName">The name of the activity log alert.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>The activity log alert was successfully deleted.</returns>
+		public async Task ActivityLogAlerts_DeleteAsync(string subscriptionId, string resourceGroupName, string activityLogAlertName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/activityLogAlerts/"+ (activityLogAlertName==null? "" : System.Uri.EscapeDataString(activityLogAlertName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get an activity log alert.
 		/// ActivityLogAlerts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/activityLogAlerts/{activityLogAlertName}
 		/// </summary>
@@ -347,6 +371,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/activityLogAlerts/"+ (activityLogAlertName==null? "" : System.Uri.EscapeDataString(activityLogAlertName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ActivityLogAlertResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an existing ActivityLogAlertResource's tags. To update other fields use the CreateOrUpdate method.
+		/// ActivityLogAlerts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/activityLogAlerts/{activityLogAlertName}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="activityLogAlertName">The name of the activity log alert.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the operation.</param>
+		/// <returns>An existing activity log alert was successfully updated.</returns>
+		public async Task<ActivityLogAlertResource> ActivityLogAlerts_UpdateAsync(string subscriptionId, string resourceGroupName, string activityLogAlertName, string api_version, ActivityLogAlertPatchBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/activityLogAlerts/"+ (activityLogAlertName==null? "" : System.Uri.EscapeDataString(activityLogAlertName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -374,59 +427,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/activityLogAlerts/"+ (activityLogAlertName==null? "" : System.Uri.EscapeDataString(activityLogAlertName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ActivityLogAlertResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an activity log alert.
-		/// ActivityLogAlerts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/activityLogAlerts/{activityLogAlertName}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="activityLogAlertName">The name of the activity log alert.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>The activity log alert was successfully deleted.</returns>
-		public async Task ActivityLogAlerts_DeleteAsync(string subscriptionId, string resourceGroupName, string activityLogAlertName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/activityLogAlerts/"+ (activityLogAlertName==null? "" : System.Uri.EscapeDataString(activityLogAlertName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an existing ActivityLogAlertResource's tags. To update other fields use the CreateOrUpdate method.
-		/// ActivityLogAlerts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/activityLogAlerts/{activityLogAlertName}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="activityLogAlertName">The name of the activity log alert.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>An existing activity log alert was successfully updated.</returns>
-		public async Task<ActivityLogAlertResource> ActivityLogAlerts_UpdateAsync(string subscriptionId, string resourceGroupName, string activityLogAlertName, string api_version, ActivityLogAlertPatchBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/activityLogAlerts/"+ (activityLogAlertName==null? "" : System.Uri.EscapeDataString(activityLogAlertName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

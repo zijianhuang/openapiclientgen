@@ -3706,6 +3706,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the Data Box Edge/Data Box Gateway device.
+		/// Devices_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the resource.</returns>
+		public async Task Devices_DeleteAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the properties of the Data Box Edge/Data Box Gateway device.
 		/// Devices_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}
 		/// </summary>
@@ -3718,6 +3742,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DataBoxEdgeDevice>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Modifies a Data Box Edge/Data Box Gateway resource.
+		/// Devices_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The resource parameters.</param>
+		/// <returns>Successfully updated the resource.</returns>
+		public async Task<DataBoxEdgeDevice> Devices_UpdateAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version, DataBoxEdgeDevicePatch requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3745,59 +3798,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DataBoxEdgeDevice>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the Data Box Edge/Data Box Gateway device.
-		/// Devices_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the resource.</returns>
-		public async Task Devices_DeleteAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Modifies a Data Box Edge/Data Box Gateway resource.
-		/// Devices_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The resource parameters.</param>
-		/// <returns>Successfully updated the resource.</returns>
-		public async Task<DataBoxEdgeDevice> Devices_UpdateAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version, DataBoxEdgeDevicePatch requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3893,6 +3893,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified bandwidth schedule.
+		/// BandwidthSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/bandwidthSchedules/{name}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="name">The bandwidth schedule name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the bandwidth schedule.</returns>
+		public async Task BandwidthSchedules_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/bandwidthSchedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the properties of the specified bandwidth schedule.
 		/// BandwidthSchedules_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/bandwidthSchedules/{name}
 		/// </summary>
@@ -3942,31 +3967,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<BandwidthSchedule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified bandwidth schedule.
-		/// BandwidthSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/bandwidthSchedules/{name}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="name">The bandwidth schedule name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the bandwidth schedule.</returns>
-		public async Task BandwidthSchedules_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/bandwidthSchedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4181,6 +4181,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the order related to the device.
+		/// Orders_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders/default
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the order.</returns>
+		public async Task Orders_DeleteAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/orders/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a specific order by name.
 		/// Orders_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders/default
 		/// </summary>
@@ -4236,30 +4260,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the order related to the device.
-		/// Orders_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders/default
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the order.</returns>
-		public async Task Orders_DeleteAsync(string deviceName, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/orders/default&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists all the roles configured in a Data Box Edge/Data Box Gateway device.
 		/// Roles_ListByDataBoxEdgeDevice subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles
 		/// </summary>
@@ -4278,6 +4278,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<RoleList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the role on the device.
+		/// Roles_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{name}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="name">The role name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the role.</returns>
+		public async Task Roles_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/roles/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4335,31 +4360,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Role>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the role on the device.
-		/// Roles_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{name}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="name">The role name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the role.</returns>
-		public async Task Roles_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/roles/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4444,6 +4444,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the share on the Data Box Edge/Data Box Gateway device.
+		/// Shares_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="name">The share name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the share.</returns>
+		public async Task Shares_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/shares/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a share by name.
 		/// Shares_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}
 		/// </summary>
@@ -4501,31 +4526,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the share on the Data Box Edge/Data Box Gateway device.
-		/// Shares_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="name">The share name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the share.</returns>
-		public async Task Shares_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/shares/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Refreshes the share metadata with the data from the cloud.
 		/// Shares_Refresh subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}/refresh
 		/// </summary>
@@ -4569,6 +4569,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<StorageAccountCredentialList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the storage account credential.
+		/// StorageAccountCredentials_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccountCredentials/{name}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="name">The storage account credential name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the storage account credential.</returns>
+		public async Task StorageAccountCredentials_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccountCredentials/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4634,31 +4659,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the storage account credential.
-		/// StorageAccountCredentials_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccountCredentials/{name}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="name">The storage account credential name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the storage account credential.</returns>
-		public async Task StorageAccountCredentials_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccountCredentials/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists all the storage accounts in a Data Box Edge/Data Box Gateway device.
 		/// StorageAccounts_ListByDataBoxEdgeDevice subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts
 		/// </summary>
@@ -4677,6 +4677,30 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<StorageAccountList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the StorageAccount on the Data Box Edge/Data Box Gateway device.
+		/// StorageAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="storageAccountName">The StorageAccount name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		public async Task StorageAccounts_DeleteAsync(string deviceName, string storageAccountName, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4742,30 +4766,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the StorageAccount on the Data Box Edge/Data Box Gateway device.
-		/// StorageAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="storageAccountName">The StorageAccount name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		public async Task StorageAccounts_DeleteAsync(string deviceName, string storageAccountName, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists all the containers of a storage Account in a Data Box Edge/Data Box Gateway device.
 		/// Containers_ListByStorageAccount subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers
 		/// </summary>
@@ -4785,6 +4785,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ContainerList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the container on the Data Box Edge/Data Box Gateway device.
+		/// Containers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers/{containerName}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="storageAccountName">The Storage Account Name</param>
+		/// <param name="containerName">The container name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		public async Task Containers_DeleteAsync(string deviceName, string storageAccountName, string containerName, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4852,31 +4877,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the container on the Data Box Edge/Data Box Gateway device.
-		/// Containers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers/{containerName}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="storageAccountName">The Storage Account Name</param>
-		/// <param name="containerName">The container name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		public async Task Containers_DeleteAsync(string deviceName, string storageAccountName, string containerName, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Refreshes the container metadata with the data from the cloud.
 		/// Containers_Refresh subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers/{containerName}/refresh
 		/// </summary>
@@ -4922,6 +4922,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TriggerList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the trigger on the gateway device.
+		/// Triggers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/triggers/{name}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="name">The trigger name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the trigger.</returns>
+		public async Task Triggers_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/triggers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4979,31 +5004,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Trigger>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the trigger on the gateway device.
-		/// Triggers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/triggers/{name}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="name">The trigger name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the trigger.</returns>
-		public async Task Triggers_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/triggers/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5094,6 +5094,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the user on a databox edge/gateway device.
+		/// Users_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/users/{name}
+		/// </summary>
+		/// <param name="deviceName">The device name.</param>
+		/// <param name="name">The user name.</param>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>Successfully deleted the user.</returns>
+		public async Task Users_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/users/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the properties of the specified user.
 		/// Users_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/users/{name}
 		/// </summary>
@@ -5143,31 +5168,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<User>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the user on a databox edge/gateway device.
-		/// Users_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/users/{name}
-		/// </summary>
-		/// <param name="deviceName">The device name.</param>
-		/// <param name="name">The user name.</param>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>Successfully deleted the user.</returns>
-		public async Task Users_DeleteAsync(string deviceName, string name, string subscriptionId, string resourceGroupName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"/users/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

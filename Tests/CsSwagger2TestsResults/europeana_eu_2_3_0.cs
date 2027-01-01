@@ -136,7 +136,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ChannelImage
+	public class ChannelImage : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -180,7 +180,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ModelMap
+	public class ModelMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

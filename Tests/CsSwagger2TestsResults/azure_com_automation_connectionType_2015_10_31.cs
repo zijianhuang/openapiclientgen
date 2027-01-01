@@ -231,6 +231,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete the connection type.
+		/// ConnectionType_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/connectionTypes/{connectionTypeName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of an Azure Resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="automationAccountName">The name of the automation account.</param>
+		/// <param name="connectionTypeName">The name of connection type.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>OK</returns>
+		public async Task ConnectionType_DeleteAsync(string resourceGroupName, string automationAccountName, string connectionTypeName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/connectionTypes/"+ (connectionTypeName==null? "" : System.Uri.EscapeDataString(connectionTypeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve the connection type identified by connection type name.
 		/// ConnectionType_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/connectionTypes/{connectionTypeName}
 		/// </summary>
@@ -279,34 +307,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete the connection type.
-		/// ConnectionType_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/connectionTypes/{connectionTypeName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of an Azure Resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="automationAccountName">The name of the automation account.</param>
-		/// <param name="connectionTypeName">The name of connection type.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>OK</returns>
-		public async Task ConnectionType_DeleteAsync(string resourceGroupName, string automationAccountName, string connectionTypeName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/connectionTypes/"+ (connectionTypeName==null? "" : System.Uri.EscapeDataString(connectionTypeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

@@ -1636,6 +1636,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the managed application definition.
+		/// ApplicationDefinitions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="applicationDefinitionName">The name of the managed application definition to delete.
+		/// Min length: 3
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task ApplicationDefinitions_DeleteAsync(string resourceGroupName, string applicationDefinitionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applicationDefinitions/"+ (applicationDefinitionName==null? "" : System.Uri.EscapeDataString(applicationDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the managed application definition.
 		/// ApplicationDefinitions_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}
 		/// </summary>
@@ -1703,36 +1733,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the managed application definition.
-		/// ApplicationDefinitions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="applicationDefinitionName">The name of the managed application definition to delete.
-		/// Min length: 3
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task ApplicationDefinitions_DeleteAsync(string resourceGroupName, string applicationDefinitionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applicationDefinitions/"+ (applicationDefinitionName==null? "" : System.Uri.EscapeDataString(applicationDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets all the applications within a resource group.
 		/// Applications_ListByResourceGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applications
 		/// </summary>
@@ -1753,6 +1753,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ApplicationListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the managed application.
+		/// Applications_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applications/{applicationName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="applicationName">The name of the managed application.
+		/// Min length: 3
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		public async Task Applications_DeleteAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1793,70 +1822,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a new managed application.
-		/// Applications_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applications/{applicationName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="applicationName">The name of the managed application.
-		/// Min length: 3
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <param name="requestBody">Parameters supplied to the create or update a managed application.</param>
-		/// <returns>Created - Returns information about the managed application, including provisioning status.</returns>
-		public async Task<Application> Applications_CreateOrUpdateAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId, Application requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Application>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the managed application.
-		/// Applications_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applications/{applicationName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="applicationName">The name of the managed application.
-		/// Min length: 3
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		public async Task Applications_DeleteAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates an existing managed application. The only value that can be updated via PATCH currently is the tags.
 		/// Applications_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applications/{applicationName}
 		/// </summary>
@@ -1876,6 +1841,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Application>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a new managed application.
+		/// Applications_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/applications/{applicationName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="applicationName">The name of the managed application.
+		/// Min length: 3
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <param name="requestBody">Parameters supplied to the create or update a managed application.</param>
+		/// <returns>Created - Returns information about the managed application, including provisioning status.</returns>
+		public async Task<Application> Applications_CreateOrUpdateAsync(string resourceGroupName, string applicationName, string api_version, string subscriptionId, Application requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/applications/"+ (applicationName==null? "" : System.Uri.EscapeDataString(applicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1949,6 +1949,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the JIT request.
+		/// JitRequests_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/jitRequests/{jitRequestName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="jitRequestName">The name of the JIT request.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task JitRequests_DeleteAsync(string resourceGroupName, string jitRequestName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/jitRequests/"+ (jitRequestName==null? "" : System.Uri.EscapeDataString(jitRequestName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the JIT request.
 		/// JitRequests_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/jitRequests/{jitRequestName}
 		/// </summary>
@@ -1964,6 +1991,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/jitRequests/"+ (jitRequestName==null? "" : System.Uri.EscapeDataString(jitRequestName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<JitRequestDefinition>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the JIT request.
+		/// JitRequests_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/jitRequests/{jitRequestName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="jitRequestName">The name of the JIT request.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <param name="requestBody">Parameters supplied to the update JIT request.</param>
+		/// <returns>Ok - Returns information about the JIT request.</returns>
+		public async Task<JitRequestDefinition> JitRequests_UpdateAsync(string resourceGroupName, string jitRequestName, string api_version, string subscriptionId, JitRequestPatchable requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/jitRequests/"+ (jitRequestName==null? "" : System.Uri.EscapeDataString(jitRequestName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2010,57 +2069,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the JIT request.
-		/// JitRequests_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/jitRequests/{jitRequestName}
+		/// Deletes the managed application.
+		/// Applications_DeleteById {applicationId}
 		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="jitRequestName">The name of the JIT request.</param>
+		/// <param name="applicationId">The fully qualified ID of the managed application, including the managed application name and the managed application resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/Microsoft.Solutions/applications/{application-name}</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task JitRequests_DeleteAsync(string resourceGroupName, string jitRequestName, string api_version, string subscriptionId)
+		public async Task Applications_DeleteByIdAsync(string applicationId, string api_version)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/jitRequests/"+ (jitRequestName==null? "" : System.Uri.EscapeDataString(jitRequestName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the JIT request.
-		/// JitRequests_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Solutions/jitRequests/{jitRequestName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="jitRequestName">The name of the JIT request.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <param name="requestBody">Parameters supplied to the update JIT request.</param>
-		/// <returns>Ok - Returns information about the JIT request.</returns>
-		public async Task<JitRequestDefinition> JitRequests_UpdateAsync(string resourceGroupName, string jitRequestName, string api_version, string subscriptionId, JitRequestPatchable requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Solutions/jitRequests/"+ (jitRequestName==null? "" : System.Uri.EscapeDataString(jitRequestName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<JitRequestDefinition>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -2093,17 +2114,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a new managed application.
-		/// Applications_CreateOrUpdateById {applicationId}
+		/// Updates an existing managed application. The only value that can be updated via PATCH currently is the tags.
+		/// Applications_UpdateById {applicationId}
 		/// </summary>
 		/// <param name="applicationId">The fully qualified ID of the managed application, including the managed application name and the managed application resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/Microsoft.Solutions/applications/{application-name}</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="requestBody">Parameters supplied to the create or update a managed application.</param>
+		/// <param name="requestBody">Parameters supplied to update an existing managed application.</param>
 		/// <returns>Created - Returns information about the managed application, including provisioning status.</returns>
-		public async Task<Application> Applications_CreateOrUpdateByIdAsync(string applicationId, string api_version, Application requestBody)
+		public async Task<Application> Applications_UpdateByIdAsync(string applicationId, string api_version, Application requestBody)
 		{
 			var requestUri = ""+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2120,38 +2141,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the managed application.
-		/// Applications_DeleteById {applicationId}
+		/// Creates a new managed application.
+		/// Applications_CreateOrUpdateById {applicationId}
 		/// </summary>
 		/// <param name="applicationId">The fully qualified ID of the managed application, including the managed application name and the managed application resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/Microsoft.Solutions/applications/{application-name}</param>
 		/// <param name="api_version">The API version to use for this operation.</param>
-		public async Task Applications_DeleteByIdAsync(string applicationId, string api_version)
-		{
-			var requestUri = ""+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an existing managed application. The only value that can be updated via PATCH currently is the tags.
-		/// Applications_UpdateById {applicationId}
-		/// </summary>
-		/// <param name="applicationId">The fully qualified ID of the managed application, including the managed application name and the managed application resource type. Use the format, /subscriptions/{guid}/resourceGroups/{resource-group-name}/Microsoft.Solutions/applications/{application-name}</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="requestBody">Parameters supplied to update an existing managed application.</param>
+		/// <param name="requestBody">Parameters supplied to the create or update a managed application.</param>
 		/// <returns>Created - Returns information about the managed application, including provisioning status.</returns>
-		public async Task<Application> Applications_UpdateByIdAsync(string applicationId, string api_version, Application requestBody)
+		public async Task<Application> Applications_CreateOrUpdateByIdAsync(string applicationId, string api_version, Application requestBody)
 		{
 			var requestUri = ""+ (applicationId==null? "" : System.Uri.EscapeDataString(applicationId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

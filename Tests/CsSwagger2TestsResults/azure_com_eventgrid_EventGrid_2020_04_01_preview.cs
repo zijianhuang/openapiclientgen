@@ -1973,6 +1973,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a domain.
+		/// Delete existing domain.
+		/// Domains_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
+		/// <param name="domainName">Name of the domain.</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		public async Task Domains_DeleteAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a domain.
 		/// Get properties of a domain.
 		/// Domains_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}
@@ -2000,19 +2024,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update a domain.
-		/// Asynchronously creates or updates a new domain with the specified parameters.
-		/// Domains_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}
+		/// Update a domain.
+		/// Asynchronously updates a domain with the specified parameters.
+		/// Domains_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
 		/// <param name="domainName">Name of the domain.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Domain information.</param>
-		public async Task Domains_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, Domain requestBody)
+		/// <param name="requestBody">Domain update information.</param>
+		public async Task Domains_UpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, DomainUpdateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2027,43 +2051,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a domain.
-		/// Delete existing domain.
-		/// Domains_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}
+		/// Create or update a domain.
+		/// Asynchronously creates or updates a new domain with the specified parameters.
+		/// Domains_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
 		/// <param name="domainName">Name of the domain.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		public async Task Domains_DeleteAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version)
+		/// <param name="requestBody">Domain information.</param>
+		public async Task Domains_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, Domain requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a domain.
-		/// Asynchronously updates a domain with the specified parameters.
-		/// Domains_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
-		/// <param name="domainName">Name of the domain.</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Domain update information.</param>
-		public async Task Domains_UpdateAsync(string subscriptionId, string resourceGroupName, string domainName, string api_version, DomainUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2164,6 +2164,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a domain topic.
+		/// Delete existing domain topic.
+		/// DomainTopics_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}/topics/{domainTopicName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
+		/// <param name="domainName">Name of the domain.</param>
+		/// <param name="domainTopicName">Name of the domain topic.</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		public async Task DomainTopics_DeleteAsync(string subscriptionId, string resourceGroupName, string domainName, string domainTopicName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/topics/"+ (domainTopicName==null? "" : System.Uri.EscapeDataString(domainTopicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a domain topic.
 		/// Get properties of a domain topic.
 		/// DomainTopics_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}/topics/{domainTopicName}
@@ -2205,31 +2230,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/topics/"+ (domainTopicName==null? "" : System.Uri.EscapeDataString(domainTopicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a domain topic.
-		/// Delete existing domain topic.
-		/// DomainTopics_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}/topics/{domainTopicName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
-		/// <param name="domainName">Name of the domain.</param>
-		/// <param name="domainTopicName">Name of the domain topic.</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		public async Task DomainTopics_DeleteAsync(string subscriptionId, string resourceGroupName, string domainName, string domainTopicName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/domains/"+ (domainName==null? "" : System.Uri.EscapeDataString(domainName))+"/topics/"+ (domainTopicName==null? "" : System.Uri.EscapeDataString(domainTopicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2416,6 +2416,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a topic.
+		/// Delete existing topic.
+		/// Topics_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
+		/// <param name="topicName">Name of the topic.</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		public async Task Topics_DeleteAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/topics/"+ (topicName==null? "" : System.Uri.EscapeDataString(topicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a topic.
 		/// Get properties of a topic.
 		/// Topics_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}
@@ -2443,19 +2467,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a topic.
-		/// Asynchronously creates a new topic with the specified parameters.
-		/// Topics_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}
+		/// Update a topic.
+		/// Asynchronously updates a topic with the specified parameters.
+		/// Topics_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
 		/// <param name="topicName">Name of the topic.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Topic information.</param>
-		public async Task Topics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, Topic requestBody)
+		/// <param name="requestBody">Topic update information.</param>
+		public async Task Topics_UpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, TopicUpdateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/topics/"+ (topicName==null? "" : System.Uri.EscapeDataString(topicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2470,43 +2494,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a topic.
-		/// Delete existing topic.
-		/// Topics_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}
+		/// Create a topic.
+		/// Asynchronously creates a new topic with the specified parameters.
+		/// Topics_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
 		/// <param name="topicName">Name of the topic.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		public async Task Topics_DeleteAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version)
+		/// <param name="requestBody">Topic information.</param>
+		public async Task Topics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, Topic requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/topics/"+ (topicName==null? "" : System.Uri.EscapeDataString(topicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a topic.
-		/// Asynchronously updates a topic with the specified parameters.
-		/// Topics_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
-		/// <param name="topicName">Name of the topic.</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Topic update information.</param>
-		public async Task Topics_UpdateAsync(string subscriptionId, string resourceGroupName, string topicName, string api_version, TopicUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EventGrid/topics/"+ (topicName==null? "" : System.Uri.EscapeDataString(topicName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2638,6 +2638,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an event subscription.
+		/// Delete an existing event subscription.
+		/// EventSubscriptions_Delete {scope}/providers/Microsoft.EventGrid/eventSubscriptions/{eventSubscriptionName}
+		/// </summary>
+		/// <param name="scope">The scope of the event subscription. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.</param>
+		/// <param name="eventSubscriptionName">Name of the event subscription.</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <returns>OK</returns>
+		public async Task EventSubscriptions_DeleteAsync(string scope, string eventSubscriptionName, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.EventGrid/eventSubscriptions/"+ (eventSubscriptionName==null? "" : System.Uri.EscapeDataString(eventSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get an event subscription.
 		/// Get properties of an event subscription.
 		/// EventSubscriptions_Get {scope}/providers/Microsoft.EventGrid/eventSubscriptions/{eventSubscriptionName}
@@ -2664,18 +2688,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update an event subscription.
-		/// Asynchronously creates a new event subscription or updates an existing event subscription based on the specified scope.
-		/// EventSubscriptions_CreateOrUpdate {scope}/providers/Microsoft.EventGrid/eventSubscriptions/{eventSubscriptionName}
+		/// Update an event subscription.
+		/// Asynchronously updates an existing event subscription.
+		/// EventSubscriptions_Update {scope}/providers/Microsoft.EventGrid/eventSubscriptions/{eventSubscriptionName}
 		/// </summary>
-		/// <param name="scope">The identifier of the resource to which the event subscription needs to be created or updated. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.</param>
-		/// <param name="eventSubscriptionName">Name of the event subscription. Event subscription names must be between 3 and 64 characters in length and should use alphanumeric letters only.</param>
+		/// <param name="scope">The scope of existing event subscription. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.</param>
+		/// <param name="eventSubscriptionName">Name of the event subscription to be updated.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Event subscription properties containing the destination and filter information.</param>
-		public async Task EventSubscriptions_CreateOrUpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscription requestBody)
+		/// <param name="requestBody">Updated event subscription information.</param>
+		public async Task EventSubscriptions_UpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscriptionUpdateParameters requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.EventGrid/eventSubscriptions/"+ (eventSubscriptionName==null? "" : System.Uri.EscapeDataString(eventSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2690,42 +2714,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete an event subscription.
-		/// Delete an existing event subscription.
-		/// EventSubscriptions_Delete {scope}/providers/Microsoft.EventGrid/eventSubscriptions/{eventSubscriptionName}
+		/// Create or update an event subscription.
+		/// Asynchronously creates a new event subscription or updates an existing event subscription based on the specified scope.
+		/// EventSubscriptions_CreateOrUpdate {scope}/providers/Microsoft.EventGrid/eventSubscriptions/{eventSubscriptionName}
 		/// </summary>
-		/// <param name="scope">The scope of the event subscription. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.</param>
-		/// <param name="eventSubscriptionName">Name of the event subscription.</param>
+		/// <param name="scope">The identifier of the resource to which the event subscription needs to be created or updated. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.</param>
+		/// <param name="eventSubscriptionName">Name of the event subscription. Event subscription names must be between 3 and 64 characters in length and should use alphanumeric letters only.</param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <returns>OK</returns>
-		public async Task EventSubscriptions_DeleteAsync(string scope, string eventSubscriptionName, string api_version)
+		/// <param name="requestBody">Event subscription properties containing the destination and filter information.</param>
+		public async Task EventSubscriptions_CreateOrUpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscription requestBody)
 		{
 			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.EventGrid/eventSubscriptions/"+ (eventSubscriptionName==null? "" : System.Uri.EscapeDataString(eventSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update an event subscription.
-		/// Asynchronously updates an existing event subscription.
-		/// EventSubscriptions_Update {scope}/providers/Microsoft.EventGrid/eventSubscriptions/{eventSubscriptionName}
-		/// </summary>
-		/// <param name="scope">The scope of existing event subscription. The scope can be a subscription, or a resource group, or a top level resource belonging to a resource provider namespace, or an EventGrid topic. For example, use '/subscriptions/{subscriptionId}/' for a subscription, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for a resource group, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}' for a resource, and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topics/{topicName}' for an EventGrid topic.</param>
-		/// <param name="eventSubscriptionName">Name of the event subscription to be updated.</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="requestBody">Updated event subscription information.</param>
-		public async Task EventSubscriptions_UpdateAsync(string scope, string eventSubscriptionName, string api_version, EventSubscriptionUpdateParameters requestBody)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.EventGrid/eventSubscriptions/"+ (eventSubscriptionName==null? "" : System.Uri.EscapeDataString(eventSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

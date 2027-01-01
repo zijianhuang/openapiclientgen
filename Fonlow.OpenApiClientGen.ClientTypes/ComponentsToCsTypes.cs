@@ -210,7 +210,13 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 				}
 				else if ((type & JsonSchemaType.Object) == JsonSchemaType.Object || !type.HasValue)//object alias without properties
 				{
+					var baseClassText = (schema.Properties == null || schema.Properties.Count==0 && schema.AdditionalProperties?.Type != null) ? $"System.Collections.Generic.Dictionary<string, {TypeRefHelper.PrimitiveSwaggerTypeToClrType(schema.AdditionalProperties?.Type.GetJsonSchemaTypeString().ToLowerOrdinal(), null)}>" : null;
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
+					if (baseClassText!=null)
+					{
+						typeDeclaration.BaseTypes.Add(baseClassText);
+					};
+
 					CreateTypeDocComment(refId, schema, typeDeclaration);
 
 					if (settings.DecorateDataModelWithDataContract)

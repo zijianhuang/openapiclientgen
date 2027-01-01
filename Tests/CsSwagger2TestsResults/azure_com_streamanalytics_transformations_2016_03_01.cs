@@ -131,20 +131,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a transformation or replaces an already existing transformation under an existing streaming job.
-		/// Transformations_CreateOrReplace subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/transformations/{transformationName}
+		/// Updates an existing transformation under an existing streaming job. This can be used to partially update (ie. update one or two properties) a transformation without affecting the rest the job or transformation definition.
+		/// Transformations_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/transformations/{transformationName}
 		/// </summary>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="subscriptionId">GUID which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="jobName">The name of the streaming job.</param>
 		/// <param name="transformationName">The name of the transformation.</param>
-		/// <param name="requestBody">The definition of the transformation that will be used to create a new transformation or replace the existing one under the streaming job.</param>
-		/// <returns>The transformation was successfully created or replaced.</returns>
-		public async Task<Transformation> Transformations_CreateOrReplaceAsync(string api_version, string subscriptionId, string resourceGroupName, string jobName, string transformationName, Transformation requestBody)
+		/// <param name="requestBody">A Transformation object. The properties specified here will overwrite the corresponding properties in the existing transformation (ie. Those properties will be updated). Any properties that are set to null here will mean that the corresponding property in the existing transformation will remain the same and not change as a result of this PATCH operation.</param>
+		/// <returns>The transformation was successfully updated.</returns>
+		public async Task<Transformation> Transformations_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string jobName, string transformationName, Transformation requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.StreamAnalytics/streamingjobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"/transformations/"+ (transformationName==null? "" : System.Uri.EscapeDataString(transformationName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -161,20 +161,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates an existing transformation under an existing streaming job. This can be used to partially update (ie. update one or two properties) a transformation without affecting the rest the job or transformation definition.
-		/// Transformations_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/transformations/{transformationName}
+		/// Creates a transformation or replaces an already existing transformation under an existing streaming job.
+		/// Transformations_CreateOrReplace subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/transformations/{transformationName}
 		/// </summary>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="subscriptionId">GUID which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="jobName">The name of the streaming job.</param>
 		/// <param name="transformationName">The name of the transformation.</param>
-		/// <param name="requestBody">A Transformation object. The properties specified here will overwrite the corresponding properties in the existing transformation (ie. Those properties will be updated). Any properties that are set to null here will mean that the corresponding property in the existing transformation will remain the same and not change as a result of this PATCH operation.</param>
-		/// <returns>The transformation was successfully updated.</returns>
-		public async Task<Transformation> Transformations_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string jobName, string transformationName, Transformation requestBody)
+		/// <param name="requestBody">The definition of the transformation that will be used to create a new transformation or replace the existing one under the streaming job.</param>
+		/// <returns>The transformation was successfully created or replaced.</returns>
+		public async Task<Transformation> Transformations_CreateOrReplaceAsync(string api_version, string subscriptionId, string resourceGroupName, string jobName, string transformationName, Transformation requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.StreamAnalytics/streamingjobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"/transformations/"+ (transformationName==null? "" : System.Uri.EscapeDataString(transformationName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

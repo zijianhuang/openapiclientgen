@@ -990,12 +990,9 @@ namespace MyNS
 		/// <summary>
 		/// domain tax rate
 		/// Required
-		/// Minimum: 0
-		/// Maximum: 1
 		/// </summary>
 		[System.ComponentModel.DataAnnotations.Required()]
 		[System.Runtime.Serialization.DataMember(Name="taxRate")]
-		[System.ComponentModel.DataAnnotations.Range(0, 1)]
 		public double TaxRate { get; set; }
 	}
 	

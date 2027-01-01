@@ -37,37 +37,37 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Existing_Folder
+	public class Existing_Folder : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Existing_Order
+	public class Existing_Order : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Existing_Recipe
+	public class Existing_Recipe : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Existing_Source
+	public class Existing_Source : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Folder_Request
+	public class Folder_Request : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Order_Request
+	public class Order_Request : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Source_Request
+	public class Source_Request : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -137,6 +137,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Folder
+		/// Deletes the specified Folder and all contained Sources from the Data Inventory.
+		/// DeleteFolder folders/{id}
+		/// </summary>
+		/// <param name="id">Folder ID of the Folder to delete, including any Sources contained</param>
+		public async Task DeleteFolderAsync(string id)
+		{
+			var requestUri = "folders/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve Folder
 		/// Retrieves the specified Folder.
 		/// RetrieveFolder folders/{id}
@@ -186,14 +207,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete Folder
-		/// Deletes the specified Folder and all contained Sources from the Data Inventory.
-		/// DeleteFolder folders/{id}
+		/// Delete Sources
+		/// Deletes all Sources in the specified Folder.
+		/// DeleteFolderSources folders/{id}/sources
 		/// </summary>
-		/// <param name="id">Folder ID of the Folder to delete, including any Sources contained</param>
-		public async Task DeleteFolderAsync(string id)
+		/// <param name="id">Folder ID of the Folder to delete all Sources from</param>
+		public async Task DeleteFolderSourcesAsync(string id)
 		{
-			var requestUri = "folders/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			var requestUri = "folders/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/sources";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -223,27 +244,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Existing_Source>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete Sources
-		/// Deletes all Sources in the specified Folder.
-		/// DeleteFolderSources folders/{id}/sources
-		/// </summary>
-		/// <param name="id">Folder ID of the Folder to delete all Sources from</param>
-		public async Task DeleteFolderSourcesAsync(string id)
-		{
-			var requestUri = "folders/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"/sources";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -346,6 +346,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Order
+		/// Deletes the specified Order.
+		/// DeleteOrder orders/{id}
+		/// </summary>
+		/// <param name="id">Order ID of the order to delete</param>
+		public async Task DeleteOrderAsync(string id)
+		{
+			var requestUri = "orders/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve Order
 		/// Retrieves the specified Order.
 		/// RetrieveOrder orders/{id}
@@ -383,27 +404,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete Order
-		/// Deletes the specified Order.
-		/// DeleteOrder orders/{id}
-		/// </summary>
-		/// <param name="id">Order ID of the order to delete</param>
-		public async Task DeleteOrderAsync(string id)
-		{
-			var requestUri = "orders/"+ (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -604,6 +604,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Source
+		/// Deletes the specified Source.
+		/// DeleteSource sources/{id}
+		/// </summary>
+		/// <param name="id">Source ID of the Source to delete</param>
+		public async Task DeleteSourceAsync(string id)
+		{
+			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve Source
 		/// Retrieves the specified Source.
 		/// RetrieveSource sources/{id}
@@ -641,27 +662,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete Source
-		/// Deletes the specified Source.
-		/// DeleteSource sources/{id}
-		/// </summary>
-		/// <param name="id">Source ID of the Source to delete</param>
-		public async Task DeleteSourceAsync(string id)
-		{
-			var requestUri = "sources/"+ (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

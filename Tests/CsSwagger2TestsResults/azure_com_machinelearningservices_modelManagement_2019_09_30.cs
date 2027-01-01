@@ -1826,6 +1826,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an Asset.
+		/// Delete the specified Asset.
+		/// Assets_Delete modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/assets/{id}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure Subscription ID.</param>
+		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
+		/// <param name="workspace">The name of the workspace.</param>
+		/// <param name="id">The Id of the Asset to delete.</param>
+		/// <returns>The resource exists and was deleted successfully.</returns>
+		public async Task Assets_DeleteAsync(string subscriptionId, string resourceGroup, string workspace, string id)
+		{
+			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/assets/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get an Asset.
 		/// Get an Asset by Id.
 		/// Assets_QueryById modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/assets/{id}
@@ -1845,31 +1870,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Asset>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an Asset.
-		/// Delete the specified Asset.
-		/// Assets_Delete modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/assets/{id}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure Subscription ID.</param>
-		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
-		/// <param name="workspace">The name of the workspace.</param>
-		/// <param name="id">The Id of the Asset to delete.</param>
-		/// <returns>The resource exists and was deleted successfully.</returns>
-		public async Task Assets_DeleteAsync(string subscriptionId, string resourceGroup, string workspace, string id)
-		{
-			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/assets/"+ (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2039,6 +2039,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete the specified Model.
+		/// Deletes a model if it exists.
+		/// MLModels_Delete modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/models/{id}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure Subscription ID.</param>
+		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
+		/// <param name="workspace">The name of the workspace.</param>
+		/// <param name="id">The model id.</param>
+		/// <returns>The resource exists and was deleted successfully.</returns>
+		public async Task MLModels_DeleteAsync(string subscriptionId, string resourceGroup, string workspace, string id)
+		{
+			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/models/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a model.
 		/// Gets a model by model id.
 		/// MLModels_QueryById modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/models/{id}
@@ -2058,31 +2083,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Model>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete the specified Model.
-		/// Deletes a model if it exists.
-		/// MLModels_Delete modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/models/{id}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure Subscription ID.</param>
-		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
-		/// <param name="workspace">The name of the workspace.</param>
-		/// <param name="id">The model id.</param>
-		/// <returns>The resource exists and was deleted successfully.</returns>
-		public async Task MLModels_DeleteAsync(string subscriptionId, string resourceGroup, string workspace, string id)
-		{
-			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/models/"+ (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2215,6 +2215,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a Service.
+		/// Delete a specific Service.
+		/// Services_Delete modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/services/{id}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure Subscription ID.</param>
+		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
+		/// <param name="workspace">The name of the workspace.</param>
+		/// <param name="id">The Service Id.</param>
+		/// <returns>The resource exists and was deleted successfully.</returns>
+		public async Task Services_DeleteAsync(string subscriptionId, string resourceGroup, string workspace, string id)
+		{
+			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/services/"+ (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a Service.
 		/// Get a Service by Id.
 		/// Services_QueryById modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/services/{id}
@@ -2235,31 +2260,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ServiceResponseBase>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a Service.
-		/// Delete a specific Service.
-		/// Services_Delete modelmanagement/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.MachineLearningServices/workspaces/{workspace}/services/{id}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure Subscription ID.</param>
-		/// <param name="resourceGroup">The Name of the resource group in which the workspace is located.</param>
-		/// <param name="workspace">The name of the workspace.</param>
-		/// <param name="id">The Service Id.</param>
-		/// <returns>The resource exists and was deleted successfully.</returns>
-		public async Task Services_DeleteAsync(string subscriptionId, string resourceGroup, string workspace, string id)
-		{
-			var requestUri = "modelmanagement/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspace==null? "" : System.Uri.EscapeDataString(workspace))+"/services/"+ (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

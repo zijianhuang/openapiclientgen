@@ -586,6 +586,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a deployment script. When operation completes, status code 200 returned without content.
+		/// DeploymentScripts_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription Id which forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="scriptName">Name of the deployment script.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="api_version">Client Api version.</param>
+		/// <returns>OK -- Deployment script deleted.</returns>
+		public async Task DeploymentScripts_DeleteAsync(string subscriptionId, string resourceGroupName, string scriptName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deploymentScripts/"+ (scriptName==null? "" : System.Uri.EscapeDataString(scriptName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a deployment script with a given name.
 		/// DeploymentScripts_Get subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}
 		/// </summary>
@@ -604,6 +634,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deploymentScripts/"+ (scriptName==null? "" : System.Uri.EscapeDataString(scriptName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeploymentScript>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates deployment script tags with specified values.
+		/// DeploymentScripts_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription Id which forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="scriptName">Name of the deployment script.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="api_version">Client Api version.</param>
+		/// <param name="requestBody">Deployment script resource with the tags to be updated.</param>
+		/// <returns>OK -- Deployment script tags are updated.</returns>
+		public async Task<DeploymentScript> DeploymentScripts_UpdateAsync(string subscriptionId, string resourceGroupName, string scriptName, string api_version, DeploymentScriptUpdateParameter requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deploymentScripts/"+ (scriptName==null? "" : System.Uri.EscapeDataString(scriptName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -637,71 +702,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deploymentScripts/"+ (scriptName==null? "" : System.Uri.EscapeDataString(scriptName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeploymentScript>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a deployment script. When operation completes, status code 200 returned without content.
-		/// DeploymentScripts_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription Id which forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="scriptName">Name of the deployment script.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="api_version">Client Api version.</param>
-		/// <returns>OK -- Deployment script deleted.</returns>
-		public async Task DeploymentScripts_DeleteAsync(string subscriptionId, string resourceGroupName, string scriptName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deploymentScripts/"+ (scriptName==null? "" : System.Uri.EscapeDataString(scriptName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates deployment script tags with specified values.
-		/// DeploymentScripts_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription Id which forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="scriptName">Name of the deployment script.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="api_version">Client Api version.</param>
-		/// <param name="requestBody">Deployment script resource with the tags to be updated.</param>
-		/// <returns>OK -- Deployment script tags are updated.</returns>
-		public async Task<DeploymentScript> DeploymentScripts_UpdateAsync(string subscriptionId, string resourceGroupName, string scriptName, string api_version, DeploymentScriptUpdateParameter requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Resources/deploymentScripts/"+ (scriptName==null? "" : System.Uri.EscapeDataString(scriptName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

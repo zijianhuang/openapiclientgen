@@ -161,42 +161,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Replace current pricing plan for an Application Insights component.
-		/// ComponentCurrentPricingPlan_CreateAndUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/pricingPlans/current
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.
-		/// Min length: 1
-		// </param>
-		/// <param name="subscriptionId">The ID of the target subscription.
-		/// Min length: 1
-		// </param>
-		/// <param name="resourceName">The name of the Application Insights component resource.</param>
-		/// <param name="requestBody">Properties that need to be specified to update current pricing plan for an Application Insights component.</param>
-		/// <returns>Successful request when updating billing features for an Application Insights component. The updated current billing features are returned.</returns>
-		public async Task<ApplicationInsightsComponentPricingPlan> ComponentCurrentPricingPlan_CreateAndUpdateAsync(string resourceGroupName, string api_version, string subscriptionId, string resourceName, ApplicationInsightsComponentPricingPlan requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/components/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/pricingPlans/current&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ApplicationInsightsComponentPricingPlan>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Update current pricing plan for an Application Insights component.
 		/// ComponentCurrentPricingPlan_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/pricingPlans/current
 		/// </summary>
@@ -217,6 +181,42 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/components/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/pricingPlans/current&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ApplicationInsightsComponentPricingPlan>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Replace current pricing plan for an Application Insights component.
+		/// ComponentCurrentPricingPlan_CreateAndUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/pricingPlans/current
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.
+		/// Min length: 1
+		// </param>
+		/// <param name="subscriptionId">The ID of the target subscription.
+		/// Min length: 1
+		// </param>
+		/// <param name="resourceName">The name of the Application Insights component resource.</param>
+		/// <param name="requestBody">Properties that need to be specified to update current pricing plan for an Application Insights component.</param>
+		/// <returns>Successful request when updating billing features for an Application Insights component. The updated current billing features are returned.</returns>
+		public async Task<ApplicationInsightsComponentPricingPlan> ComponentCurrentPricingPlan_CreateAndUpdateAsync(string resourceGroupName, string api_version, string subscriptionId, string resourceName, ApplicationInsightsComponentPricingPlan requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/components/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/pricingPlans/current&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

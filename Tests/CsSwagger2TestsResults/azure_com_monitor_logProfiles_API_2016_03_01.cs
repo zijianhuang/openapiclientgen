@@ -244,6 +244,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the log profile.
+		/// LogProfiles_Delete subscriptions/{subscriptionId}/providers/microsoft.insights/logprofiles/{logProfileName}
+		/// </summary>
+		/// <param name="logProfileName">The name of the log profile.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <returns>Successful request to delete a log profile</returns>
+		public async Task LogProfiles_DeleteAsync(string logProfileName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/logprofiles/"+ (logProfileName==null? "" : System.Uri.EscapeDataString(logProfileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the log profile.
 		/// LogProfiles_Get subscriptions/{subscriptionId}/providers/microsoft.insights/logprofiles/{logProfileName}
 		/// </summary>
@@ -255,6 +278,34 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/logprofiles/"+ (logProfileName==null? "" : System.Uri.EscapeDataString(logProfileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LogProfileResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an existing LogProfilesResource. To update other fields use the CreateOrUpdate method.
+		/// LogProfiles_Update subscriptions/{subscriptionId}/providers/microsoft.insights/logprofiles/{logProfileName}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <param name="logProfileName">The name of the log profile.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the operation.</param>
+		/// <returns>An existing log profile was successfully updated.</returns>
+		public async Task<LogProfileResource> LogProfiles_UpdateAsync(string subscriptionId, string logProfileName, string api_version, LogProfileResourcePatch requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/logprofiles/"+ (logProfileName==null? "" : System.Uri.EscapeDataString(logProfileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -281,57 +332,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/logprofiles/"+ (logProfileName==null? "" : System.Uri.EscapeDataString(logProfileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<LogProfileResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the log profile.
-		/// LogProfiles_Delete subscriptions/{subscriptionId}/providers/microsoft.insights/logprofiles/{logProfileName}
-		/// </summary>
-		/// <param name="logProfileName">The name of the log profile.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <returns>Successful request to delete a log profile</returns>
-		public async Task LogProfiles_DeleteAsync(string logProfileName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/logprofiles/"+ (logProfileName==null? "" : System.Uri.EscapeDataString(logProfileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an existing LogProfilesResource. To update other fields use the CreateOrUpdate method.
-		/// LogProfiles_Update subscriptions/{subscriptionId}/providers/microsoft.insights/logprofiles/{logProfileName}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <param name="logProfileName">The name of the log profile.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>An existing log profile was successfully updated.</returns>
-		public async Task<LogProfileResource> LogProfiles_UpdateAsync(string subscriptionId, string logProfileName, string api_version, LogProfileResourcePatch requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/logprofiles/"+ (logProfileName==null? "" : System.Uri.EscapeDataString(logProfileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

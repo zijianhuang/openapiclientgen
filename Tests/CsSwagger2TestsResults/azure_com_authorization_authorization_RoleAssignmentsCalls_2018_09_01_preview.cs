@@ -316,6 +316,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a role assignment.
+		/// RoleAssignments_DeleteById {roleId}
+		/// </summary>
+		/// <param name="roleId">The ID of the role assignment to delete.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <returns>OK - Returns information about the role assignment.</returns>
+		public async Task<RoleAssignment> RoleAssignments_DeleteByIdAsync(string roleId, string api_version)
+		{
+			var requestUri = ""+ (roleId==null? "" : System.Uri.EscapeDataString(roleId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a role assignment by ID.
 		/// RoleAssignments_GetById {roleId}
 		/// </summary>
@@ -364,30 +388,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a role assignment.
-		/// RoleAssignments_DeleteById {roleId}
-		/// </summary>
-		/// <param name="roleId">The ID of the role assignment to delete.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <returns>OK - Returns information about the role assignment.</returns>
-		public async Task<RoleAssignment> RoleAssignments_DeleteByIdAsync(string roleId, string api_version)
-		{
-			var requestUri = ""+ (roleId==null? "" : System.Uri.EscapeDataString(roleId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets role assignments for a scope.
 		/// RoleAssignments_ListForScope {scope}/providers/Microsoft.Authorization/roleAssignments
 		/// </summary>
@@ -405,6 +405,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<RoleAssignmentListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a role assignment.
+		/// RoleAssignments_Delete {scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}
+		/// </summary>
+		/// <param name="scope">The scope of the role assignment to delete.</param>
+		/// <param name="roleAssignmentName">The name of the role assignment to delete.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <returns>OK - Returns information about the role assignment.</returns>
+		public async Task<RoleAssignment> RoleAssignments_DeleteAsync(string scope, string roleAssignmentName, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleAssignments/"+ (roleAssignmentName==null? "" : System.Uri.EscapeDataString(roleAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -455,31 +480,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a role assignment.
-		/// RoleAssignments_Delete {scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}
-		/// </summary>
-		/// <param name="scope">The scope of the role assignment to delete.</param>
-		/// <param name="roleAssignmentName">The name of the role assignment to delete.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <returns>OK - Returns information about the role assignment.</returns>
-		public async Task<RoleAssignment> RoleAssignments_DeleteAsync(string scope, string roleAssignmentName, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/roleAssignments/"+ (roleAssignmentName==null? "" : System.Uri.EscapeDataString(roleAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RoleAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

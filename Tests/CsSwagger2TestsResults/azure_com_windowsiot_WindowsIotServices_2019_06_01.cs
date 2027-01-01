@@ -257,7 +257,7 @@ namespace MyNS
 	/// The resource model definition for a ARM proxy resource. It will have everything other than required location and tags
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ProxyResource
+	public class ProxyResource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -426,62 +426,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the non-security related metadata of a Windows IoT Device Service.
-		/// Services_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.WindowsIoT/deviceServices/{deviceName}
-		/// </summary>
-		/// <param name="api_version">The version of the API.</param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Windows IoT Device Service.</param>
-		/// <param name="deviceName">The name of the Windows IoT Device Service.</param>
-		/// <returns>OK. The request has succeeded.</returns>
-		public async Task<DeviceService> Services_GetAsync(string api_version, string subscriptionId, string resourceGroupName, string deviceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.WindowsIoT/deviceServices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeviceService>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create or update the metadata of a Windows IoT Device Service.
-		/// Create or update the metadata of a Windows IoT Device Service. The usual pattern to modify a property is to retrieve the Windows IoT Device Service metadata and security metadata, and then combine them with the modified values in a new body to update the Windows IoT Device Service.
-		/// Services_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.WindowsIoT/deviceServices/{deviceName}
-		/// </summary>
-		/// <param name="api_version">The version of the API.</param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the Windows IoT Device Service.</param>
-		/// <param name="deviceName">The name of the Windows IoT Device Service.</param>
-		/// <param name="requestBody">The Windows IoT Device Service metadata and security metadata.</param>
-		/// <returns>OK. The request has succeeded.</returns>
-		public async Task<DeviceService> Services_CreateOrUpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string deviceName, DeviceServiceProperties requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.WindowsIoT/deviceServices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeviceService>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Delete a Windows IoT Device Service.
 		/// Services_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.WindowsIoT/deviceServices/{deviceName}
 		/// </summary>
@@ -494,6 +438,32 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.WindowsIoT/deviceServices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeviceService>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get the non-security related metadata of a Windows IoT Device Service.
+		/// Services_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.WindowsIoT/deviceServices/{deviceName}
+		/// </summary>
+		/// <param name="api_version">The version of the API.</param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Windows IoT Device Service.</param>
+		/// <param name="deviceName">The name of the Windows IoT Device Service.</param>
+		/// <returns>OK. The request has succeeded.</returns>
+		public async Task<DeviceService> Services_GetAsync(string api_version, string subscriptionId, string resourceGroupName, string deviceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.WindowsIoT/deviceServices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -522,6 +492,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.WindowsIoT/deviceServices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeviceService>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or update the metadata of a Windows IoT Device Service.
+		/// Create or update the metadata of a Windows IoT Device Service. The usual pattern to modify a property is to retrieve the Windows IoT Device Service metadata and security metadata, and then combine them with the modified values in a new body to update the Windows IoT Device Service.
+		/// Services_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.WindowsIoT/deviceServices/{deviceName}
+		/// </summary>
+		/// <param name="api_version">The version of the API.</param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the Windows IoT Device Service.</param>
+		/// <param name="deviceName">The name of the Windows IoT Device Service.</param>
+		/// <param name="requestBody">The Windows IoT Device Service metadata and security metadata.</param>
+		/// <returns>OK. The request has succeeded.</returns>
+		public async Task<DeviceService> Services_CreateOrUpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string deviceName, DeviceServiceProperties requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.WindowsIoT/deviceServices/"+ (deviceName==null? "" : System.Uri.EscapeDataString(deviceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -84,6 +84,41 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the data policy rules associated with the specified storage account.
+		/// ManagementPolicies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/managementPolicies/{managementPolicyName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group within the user's subscription. The name is case insensitive.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API version to use for this operation.
+		/// Min length: 1
+		// </param>
+		/// <param name="subscriptionId">The ID of the target subscription.
+		/// Min length: 1
+		// </param>
+		/// <param name="managementPolicyName">The name of the Storage Account Management Policy. It should always be 'default'</param>
+		/// <returns>OK -- Delete management policies successfully.</returns>
+		public async Task ManagementPolicies_DeleteAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId, ManagementPolicies_DeleteManagementPolicyName managementPolicyName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Storage/storageAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/managementPolicies/"+managementPolicyName+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the data policy rules associated with the specified storage account.
 		/// ManagementPolicies_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/managementPolicies/{managementPolicyName}
 		/// </summary>
@@ -159,41 +194,13 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
+	}
+	
+	public enum ManagementPolicies_DeleteManagementPolicyName
+	{
 		
-		/// <summary>
-		/// Deletes the data policy rules associated with the specified storage account.
-		/// ManagementPolicies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/managementPolicies/{managementPolicyName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group within the user's subscription. The name is case insensitive.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API version to use for this operation.
-		/// Min length: 1
-		// </param>
-		/// <param name="subscriptionId">The ID of the target subscription.
-		/// Min length: 1
-		// </param>
-		/// <param name="managementPolicyName">The name of the Storage Account Management Policy. It should always be 'default'</param>
-		/// <returns>OK -- Delete management policies successfully.</returns>
-		public async Task ManagementPolicies_DeleteAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId, ManagementPolicies_DeleteManagementPolicyName managementPolicyName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Storage/storageAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/managementPolicies/"+managementPolicyName+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="default")]
+		_default = 0,
 	}
 	
 	public enum ManagementPolicies_GetManagementPolicyName
@@ -204,13 +211,6 @@ namespace MyNS
 	}
 	
 	public enum ManagementPolicies_CreateOrUpdateManagementPolicyName
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="default")]
-		_default = 0,
-	}
-	
-	public enum ManagementPolicies_DeleteManagementPolicyName
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="default")]

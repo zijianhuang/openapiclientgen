@@ -178,6 +178,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing server Active Directory Administrator.
+		/// ServerAzureADAdministrators_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/administrators/{administratorName}
+		/// </summary>
+		/// <param name="api_version">The API version to use for the request.</param>
+		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serverName">The name of the server.</param>
+		/// <param name="administratorName">The name of server active directory administrator.</param>
+		/// <returns>Successfully deleted the Azure Active Directory administrator.</returns>
+		public async Task ServerAzureADAdministrators_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string serverName, AdministratorPropertiesAdministratorType administratorName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/administrators/"+administratorName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a server Administrator.
 		/// ServerAzureADAdministrators_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/administrators/{administratorName}
 		/// </summary>
@@ -226,31 +251,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ServerAzureADAdministrator>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing server Active Directory Administrator.
-		/// ServerAzureADAdministrators_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/administrators/{administratorName}
-		/// </summary>
-		/// <param name="api_version">The API version to use for the request.</param>
-		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serverName">The name of the server.</param>
-		/// <param name="administratorName">The name of server active directory administrator.</param>
-		/// <returns>Successfully deleted the Azure Active Directory administrator.</returns>
-		public async Task ServerAzureADAdministrators_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string serverName, AdministratorPropertiesAdministratorType administratorName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/administrators/"+administratorName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

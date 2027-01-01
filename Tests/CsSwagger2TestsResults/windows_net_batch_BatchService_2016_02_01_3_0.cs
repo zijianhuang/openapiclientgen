@@ -4676,6 +4676,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a certificate from the specified account.
+		/// Certificate_Delete certificates(thumbprintAlgorithm={thumbprintAlgorithm},thumbprint={thumbprint})
+		/// </summary>
+		/// <param name="thumbprintAlgorithm">The algorithm used to derive the thumbprint parameter. This must be sha1.</param>
+		/// <param name="thumbprint">The thumbprint of the certificate to be deleted.</param>
+		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
+		/// <param name="api_version">Client API Version.</param>
+		public async Task Certificate_DeleteAsync(string thumbprintAlgorithm, string thumbprint, int timeout, string api_version)
+		{
+			var requestUri = "certificates(thumbprintAlgorithm="+ (thumbprintAlgorithm==null? "" : System.Uri.EscapeDataString(thumbprintAlgorithm))+",thumbprint="+ (thumbprint==null? "" : System.Uri.EscapeDataString(thumbprint))+")&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified certificate.
 		/// Certificate_Get certificates(thumbprintAlgorithm={thumbprintAlgorithm},thumbprint={thumbprint})
 		/// </summary>
@@ -4694,29 +4717,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Certificate>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a certificate from the specified account.
-		/// Certificate_Delete certificates(thumbprintAlgorithm={thumbprintAlgorithm},thumbprint={thumbprint})
-		/// </summary>
-		/// <param name="thumbprintAlgorithm">The algorithm used to derive the thumbprint parameter. This must be sha1.</param>
-		/// <param name="thumbprint">The thumbprint of the certificate to be deleted.</param>
-		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
-		/// <param name="api_version">Client API Version.</param>
-		public async Task Certificate_DeleteAsync(string thumbprintAlgorithm, string thumbprint, int timeout, string api_version)
-		{
-			var requestUri = "certificates(thumbprintAlgorithm="+ (thumbprintAlgorithm==null? "" : System.Uri.EscapeDataString(thumbprintAlgorithm))+",thumbprint="+ (thumbprint==null? "" : System.Uri.EscapeDataString(thumbprint))+")&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4775,6 +4775,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a job.
+		/// Job_Delete jobs/{jobId}
+		/// </summary>
+		/// <param name="jobId">The id of the job to delete.</param>
+		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
+		/// <param name="api_version">Client API Version.</param>
+		public async Task Job_DeleteAsync(string jobId, int timeout, string api_version)
+		{
+			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified job.
 		/// Job_Get jobs/{jobId}
 		/// </summary>
@@ -4793,28 +4815,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CloudJob>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a job.
-		/// Job_Delete jobs/{jobId}
-		/// </summary>
-		/// <param name="jobId">The id of the job to delete.</param>
-		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
-		/// <param name="api_version">Client API Version.</param>
-		public async Task Job_DeleteAsync(string jobId, int timeout, string api_version)
-		{
-			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4900,6 +4900,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a task from the specified job.
+		/// Task_Delete jobs/{jobId}/tasks/{taskId}
+		/// </summary>
+		/// <param name="jobId">The id of the job from which to delete the task.</param>
+		/// <param name="taskId">The id of the task to delete.</param>
+		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
+		/// <param name="api_version">Client API Version.</param>
+		public async Task Task_DeleteAsync(string jobId, string taskId, int timeout, string api_version)
+		{
+			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"/tasks/"+ (taskId==null? "" : System.Uri.EscapeDataString(taskId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified task.
 		/// Task_Get jobs/{jobId}/tasks/{taskId}
 		/// </summary>
@@ -4919,29 +4942,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CloudTask>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a task from the specified job.
-		/// Task_Delete jobs/{jobId}/tasks/{taskId}
-		/// </summary>
-		/// <param name="jobId">The id of the job from which to delete the task.</param>
-		/// <param name="taskId">The id of the task to delete.</param>
-		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
-		/// <param name="api_version">Client API Version.</param>
-		public async Task Task_DeleteAsync(string jobId, string taskId, int timeout, string api_version)
-		{
-			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"/tasks/"+ (taskId==null? "" : System.Uri.EscapeDataString(taskId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4978,6 +4978,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified task file from the compute node where the task ran.
+		/// File_DeleteFromTask jobs/{jobId}/tasks/{taskId}/files/{fileName}
+		/// </summary>
+		/// <param name="jobId">The id of the job that contains the task.</param>
+		/// <param name="taskId">The id of the task whose file you want to delete.</param>
+		/// <param name="fileName">The path to the task file that you want to delete.</param>
+		/// <param name="recursive">Whether to delete children of a directory. If the fileName parameter represents a directory instead of a file, you can set Recursive to true to delete the directory and all of the files and subdirectories in it. If Recursive is false then the directory must be empty or deletion will fail.</param>
+		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
+		/// <param name="api_version">Client API Version.</param>
+		public async Task File_DeleteFromTaskAsync(string jobId, string taskId, string fileName, bool recursive, int timeout, string api_version)
+		{
+			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"/tasks/"+ (taskId==null? "" : System.Uri.EscapeDataString(taskId))+"/files/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&recursive="+recursive+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns the content of the specified task file.
 		/// File_GetFromTask jobs/{jobId}/tasks/{taskId}/files/{fileName}
 		/// </summary>
@@ -4996,31 +5021,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified task file from the compute node where the task ran.
-		/// File_DeleteFromTask jobs/{jobId}/tasks/{taskId}/files/{fileName}
-		/// </summary>
-		/// <param name="jobId">The id of the job that contains the task.</param>
-		/// <param name="taskId">The id of the task whose file you want to delete.</param>
-		/// <param name="fileName">The path to the task file that you want to delete.</param>
-		/// <param name="recursive">Whether to delete children of a directory. If the fileName parameter represents a directory instead of a file, you can set Recursive to true to delete the directory and all of the files and subdirectories in it. If Recursive is false then the directory must be empty or deletion will fail.</param>
-		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
-		/// <param name="api_version">Client API Version.</param>
-		public async Task File_DeleteFromTaskAsync(string jobId, string taskId, string fileName, bool recursive, int timeout, string api_version)
-		{
-			var requestUri = "jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"/tasks/"+ (taskId==null? "" : System.Uri.EscapeDataString(taskId))+"/files/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&recursive="+recursive+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5105,6 +5105,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a job schedule from the specified account.
+		/// JobSchedule_Delete jobschedules/{jobScheduleId}
+		/// </summary>
+		/// <param name="jobScheduleId">The id of the job schedule to delete.</param>
+		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
+		/// <param name="api_version">Client API Version.</param>
+		public async Task JobSchedule_DeleteAsync(string jobScheduleId, int timeout, string api_version)
+		{
+			var requestUri = "jobschedules/"+ (jobScheduleId==null? "" : System.Uri.EscapeDataString(jobScheduleId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified job schedule.
 		/// JobSchedule_Get jobschedules/{jobScheduleId}
 		/// </summary>
@@ -5123,28 +5145,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CloudJobSchedule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a job schedule from the specified account.
-		/// JobSchedule_Delete jobschedules/{jobScheduleId}
-		/// </summary>
-		/// <param name="jobScheduleId">The id of the job schedule to delete.</param>
-		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
-		/// <param name="api_version">Client API Version.</param>
-		public async Task JobSchedule_DeleteAsync(string jobScheduleId, int timeout, string api_version)
-		{
-			var requestUri = "jobschedules/"+ (jobScheduleId==null? "" : System.Uri.EscapeDataString(jobScheduleId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5345,6 +5345,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a pool from the specified account.
+		/// Pool_Delete pools/{poolId}
+		/// </summary>
+		/// <param name="poolId">The id of the pool to delete.</param>
+		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
+		/// <param name="api_version">Client API Version.</param>
+		public async Task Pool_DeleteAsync(string poolId, int timeout, string api_version)
+		{
+			var requestUri = "pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified pool.
 		/// Pool_Get pools/{poolId}
 		/// </summary>
@@ -5363,28 +5385,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CloudPool>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a pool from the specified account.
-		/// Pool_Delete pools/{poolId}
-		/// </summary>
-		/// <param name="poolId">The id of the pool to delete.</param>
-		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
-		/// <param name="api_version">Client API Version.</param>
-		public async Task Pool_DeleteAsync(string poolId, int timeout, string api_version)
-		{
-			var requestUri = "pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5519,6 +5519,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified task file from the compute node.
+		/// File_DeleteFromComputeNode pools/{poolId}/nodes/{nodeId}/files/{fileName}
+		/// </summary>
+		/// <param name="poolId">The id of the pool that contains the compute node.</param>
+		/// <param name="nodeId">The id of the compute node from which you want to delete the file.</param>
+		/// <param name="fileName">The path to the file that you want to delete.</param>
+		/// <param name="recursive">Whether to delete children of a directory. If the fileName parameter represents a directory instead of a file, you can set Recursive to true to delete the directory and all of the files and subdirectories in it. If Recursive is false then the directory must be empty or deletion will fail.</param>
+		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
+		/// <param name="api_version">Client API Version.</param>
+		public async Task File_DeleteFromComputeNodeAsync(string poolId, string nodeId, string fileName, bool recursive, int timeout, string api_version)
+		{
+			var requestUri = "pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"/nodes/"+ (nodeId==null? "" : System.Uri.EscapeDataString(nodeId))+"/files/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&recursive="+recursive+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns the content of the specified task file.
 		/// File_GetFromComputeNode pools/{poolId}/nodes/{nodeId}/files/{fileName}
 		/// </summary>
@@ -5537,31 +5562,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified task file from the compute node.
-		/// File_DeleteFromComputeNode pools/{poolId}/nodes/{nodeId}/files/{fileName}
-		/// </summary>
-		/// <param name="poolId">The id of the pool that contains the compute node.</param>
-		/// <param name="nodeId">The id of the compute node from which you want to delete the file.</param>
-		/// <param name="fileName">The path to the file that you want to delete.</param>
-		/// <param name="recursive">Whether to delete children of a directory. If the fileName parameter represents a directory instead of a file, you can set Recursive to true to delete the directory and all of the files and subdirectories in it. If Recursive is false then the directory must be empty or deletion will fail.</param>
-		/// <param name="timeout">The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds.</param>
-		/// <param name="api_version">Client API Version.</param>
-		public async Task File_DeleteFromComputeNodeAsync(string poolId, string nodeId, string fileName, bool recursive, int timeout, string api_version)
-		{
-			var requestUri = "pools/"+ (poolId==null? "" : System.Uri.EscapeDataString(poolId))+"/nodes/"+ (nodeId==null? "" : System.Uri.EscapeDataString(nodeId))+"/files/"+ (fileName==null? "" : System.Uri.EscapeDataString(fileName))+"&recursive="+recursive+"&timeout="+timeout+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

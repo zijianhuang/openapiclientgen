@@ -815,7 +815,7 @@ namespace MyNS
 	/// The publishing profile of a gallery Image Version.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class GalleryImageVersionPublishingProfile
+	public class GalleryImageVersionPublishingProfile : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -885,7 +885,7 @@ namespace MyNS
 	/// This is the OS disk image.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class GalleryOSDiskImage
+	public class GalleryOSDiskImage : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1282,6 +1282,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a Shared Image Gallery.
+		/// Galleries_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Image Gallery to be deleted.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>OK</returns>
+		public async Task Galleries_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves information about a Shared Image Gallery.
 		/// Galleries_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}
 		/// </summary>
@@ -1294,6 +1318,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Gallery>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a Shared Image Gallery.
+		/// Galleries_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Image Gallery. The allowed characters are alphabets and numbers with dots and periods allowed in the middle. The maximum length is 80 characters.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the update Shared Image Gallery operation.</param>
+		/// <returns>OK</returns>
+		public async Task<Gallery> Galleries_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string api_version, GalleryUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1337,59 +1390,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a Shared Image Gallery.
-		/// Galleries_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Image Gallery to be deleted.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>OK</returns>
-		public async Task Galleries_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a Shared Image Gallery.
-		/// Galleries_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Image Gallery. The allowed characters are alphabets and numbers with dots and periods allowed in the middle. The maximum length is 80 characters.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the update Shared Image Gallery operation.</param>
-		/// <returns>OK</returns>
-		public async Task<Gallery> Galleries_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string api_version, GalleryUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Gallery>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List gallery Application Definitions in a gallery.
 		/// GalleryApplications_ListByGallery subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications
 		/// </summary>
@@ -1416,6 +1416,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a gallery Application.
+		/// GalleryApplications_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition is to be deleted.</param>
+		/// <param name="galleryApplicationName">The name of the gallery Application Definition to be deleted.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>OK</returns>
+		public async Task GalleryApplications_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves information about a gallery Application Definition.
 		/// GalleryApplications_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}
 		/// </summary>
@@ -1429,6 +1454,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GalleryApplication>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a gallery Application Definition.
+		/// GalleryApplications_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition is to be updated.</param>
+		/// <param name="galleryApplicationName">The name of the gallery Application Definition to be updated. The allowed characters are alphabets and numbers with dots, dashes, and periods allowed in the middle. The maximum length is 80 characters.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the update gallery Application operation.</param>
+		/// <returns>OK</returns>
+		public async Task<GalleryApplication> GalleryApplications_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string api_version, GalleryApplicationUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1473,61 +1528,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a gallery Application.
-		/// GalleryApplications_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition is to be deleted.</param>
-		/// <param name="galleryApplicationName">The name of the gallery Application Definition to be deleted.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>OK</returns>
-		public async Task GalleryApplications_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a gallery Application Definition.
-		/// GalleryApplications_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition is to be updated.</param>
-		/// <param name="galleryApplicationName">The name of the gallery Application Definition to be updated. The allowed characters are alphabets and numbers with dots, dashes, and periods allowed in the middle. The maximum length is 80 characters.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the update gallery Application operation.</param>
-		/// <returns>OK</returns>
-		public async Task<GalleryApplication> GalleryApplications_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string api_version, GalleryApplicationUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GalleryApplication>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List gallery Application Versions in a gallery Application Definition.
 		/// GalleryApplicationVersions_ListByGalleryApplication subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}/versions
 		/// </summary>
@@ -1555,6 +1555,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a gallery Application Version.
+		/// GalleryApplicationVersions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}/versions/{galleryApplicationVersionName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition resides.</param>
+		/// <param name="galleryApplicationName">The name of the gallery Application Definition in which the Application Version resides.</param>
+		/// <param name="galleryApplicationVersionName">The name of the gallery Application Version to be deleted.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>OK</returns>
+		public async Task GalleryApplicationVersions_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string galleryApplicationVersionName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"/versions/"+ (galleryApplicationVersionName==null? "" : System.Uri.EscapeDataString(galleryApplicationVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves information about a gallery Application Version.
 		/// GalleryApplicationVersions_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}/versions/{galleryApplicationVersionName}
 		/// </summary>
@@ -1570,6 +1596,37 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"/versions/"+ (galleryApplicationVersionName==null? "" : System.Uri.EscapeDataString(galleryApplicationVersionName))+"&$expand=" + expand+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GalleryApplicationVersion>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a gallery Application Version.
+		/// GalleryApplicationVersions_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}/versions/{galleryApplicationVersionName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition resides.</param>
+		/// <param name="galleryApplicationName">The name of the gallery Application Definition in which the Application Version is to be updated.</param>
+		/// <param name="galleryApplicationVersionName">The name of the gallery Application Version to be updated. Needs to follow semantic version name pattern: The allowed characters are digit and period. Digits must be within the range of a 32-bit integer. Format: <MajorVersion>.<MinorVersion>.<Patch></param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the update gallery Application Version operation.</param>
+		/// <returns>OK</returns>
+		public async Task<GalleryApplicationVersion> GalleryApplicationVersions_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string galleryApplicationVersionName, string api_version, GalleryApplicationVersionUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"/versions/"+ (galleryApplicationVersionName==null? "" : System.Uri.EscapeDataString(galleryApplicationVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1615,63 +1672,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a gallery Application Version.
-		/// GalleryApplicationVersions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}/versions/{galleryApplicationVersionName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition resides.</param>
-		/// <param name="galleryApplicationName">The name of the gallery Application Definition in which the Application Version resides.</param>
-		/// <param name="galleryApplicationVersionName">The name of the gallery Application Version to be deleted.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>OK</returns>
-		public async Task GalleryApplicationVersions_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string galleryApplicationVersionName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"/versions/"+ (galleryApplicationVersionName==null? "" : System.Uri.EscapeDataString(galleryApplicationVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a gallery Application Version.
-		/// GalleryApplicationVersions_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{galleryApplicationName}/versions/{galleryApplicationVersionName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Application Gallery in which the Application Definition resides.</param>
-		/// <param name="galleryApplicationName">The name of the gallery Application Definition in which the Application Version is to be updated.</param>
-		/// <param name="galleryApplicationVersionName">The name of the gallery Application Version to be updated. Needs to follow semantic version name pattern: The allowed characters are digit and period. Digits must be within the range of a 32-bit integer. Format: <MajorVersion>.<MinorVersion>.<Patch></param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the update gallery Application Version operation.</param>
-		/// <returns>OK</returns>
-		public async Task<GalleryApplicationVersion> GalleryApplicationVersions_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryApplicationName, string galleryApplicationVersionName, string api_version, GalleryApplicationVersionUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/applications/"+ (galleryApplicationName==null? "" : System.Uri.EscapeDataString(galleryApplicationName))+"/versions/"+ (galleryApplicationVersionName==null? "" : System.Uri.EscapeDataString(galleryApplicationVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GalleryApplicationVersion>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List gallery Image Definitions in a gallery.
 		/// GalleryImages_ListByGallery subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images
 		/// </summary>
@@ -1698,6 +1698,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a gallery image.
+		/// GalleryImages_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition is to be deleted.</param>
+		/// <param name="galleryImageName">The name of the gallery Image Definition to be deleted.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>OK</returns>
+		public async Task GalleryImages_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves information about a gallery Image Definition.
 		/// GalleryImages_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}
 		/// </summary>
@@ -1711,6 +1736,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GalleryImage>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a gallery Image Definition.
+		/// GalleryImages_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition is to be updated.</param>
+		/// <param name="galleryImageName">The name of the gallery Image Definition to be updated. The allowed characters are alphabets and numbers with dots, dashes, and periods allowed in the middle. The maximum length is 80 characters.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the update gallery image operation.</param>
+		/// <returns>OK</returns>
+		public async Task<GalleryImage> GalleryImages_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string api_version, GalleryImageUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1755,61 +1810,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a gallery image.
-		/// GalleryImages_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition is to be deleted.</param>
-		/// <param name="galleryImageName">The name of the gallery Image Definition to be deleted.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>OK</returns>
-		public async Task GalleryImages_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a gallery Image Definition.
-		/// GalleryImages_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition is to be updated.</param>
-		/// <param name="galleryImageName">The name of the gallery Image Definition to be updated. The allowed characters are alphabets and numbers with dots, dashes, and periods allowed in the middle. The maximum length is 80 characters.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the update gallery image operation.</param>
-		/// <returns>OK</returns>
-		public async Task<GalleryImage> GalleryImages_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string api_version, GalleryImageUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GalleryImage>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List gallery Image Versions in a gallery Image Definition.
 		/// GalleryImageVersions_ListByGalleryImage subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}/versions
 		/// </summary>
@@ -1829,6 +1829,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<GalleryImageVersionList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a gallery Image Version.
+		/// GalleryImageVersions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition resides.</param>
+		/// <param name="galleryImageName">The name of the gallery Image Definition in which the Image Version resides.</param>
+		/// <param name="galleryImageVersionName">The name of the gallery Image Version to be deleted.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>OK</returns>
+		public async Task GalleryImageVersions_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string galleryImageVersionName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"/versions/"+ (galleryImageVersionName==null? "" : System.Uri.EscapeDataString(galleryImageVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1866,21 +1892,21 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update a gallery Image Version.
-		/// GalleryImageVersions_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}
+		/// Update a gallery Image Version.
+		/// GalleryImageVersions_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition resides.</param>
-		/// <param name="galleryImageName">The name of the gallery Image Definition in which the Image Version is to be created.</param>
-		/// <param name="galleryImageVersionName">The name of the gallery Image Version to be created. Needs to follow semantic version name pattern: The allowed characters are digit and period. Digits must be within the range of a 32-bit integer. Format: <MajorVersion>.<MinorVersion>.<Patch></param>
+		/// <param name="galleryImageName">The name of the gallery Image Definition in which the Image Version is to be updated.</param>
+		/// <param name="galleryImageVersionName">The name of the gallery Image Version to be updated. Needs to follow semantic version name pattern: The allowed characters are digit and period. Digits must be within the range of a 32-bit integer. Format: <MajorVersion>.<MinorVersion>.<Patch></param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the create or update gallery Image Version operation.</param>
+		/// <param name="requestBody">Parameters supplied to the update gallery Image Version operation.</param>
 		/// <returns>OK</returns>
-		public async Task<GalleryImageVersion> GalleryImageVersions_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string galleryImageVersionName, string api_version, GalleryImageVersion requestBody)
+		public async Task<GalleryImageVersion> GalleryImageVersions_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string galleryImageVersionName, string api_version, GalleryImageVersionUpdate requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"/versions/"+ (galleryImageVersionName==null? "" : System.Uri.EscapeDataString(galleryImageVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1897,47 +1923,21 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a gallery Image Version.
-		/// GalleryImageVersions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}
+		/// Create or update a gallery Image Version.
+		/// GalleryImageVersions_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition resides.</param>
-		/// <param name="galleryImageName">The name of the gallery Image Definition in which the Image Version resides.</param>
-		/// <param name="galleryImageVersionName">The name of the gallery Image Version to be deleted.</param>
+		/// <param name="galleryImageName">The name of the gallery Image Definition in which the Image Version is to be created.</param>
+		/// <param name="galleryImageVersionName">The name of the gallery Image Version to be created. Needs to follow semantic version name pattern: The allowed characters are digit and period. Digits must be within the range of a 32-bit integer. Format: <MajorVersion>.<MinorVersion>.<Patch></param>
 		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the create or update gallery Image Version operation.</param>
 		/// <returns>OK</returns>
-		public async Task GalleryImageVersions_DeleteAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string galleryImageVersionName, string api_version)
+		public async Task<GalleryImageVersion> GalleryImageVersions_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string galleryImageVersionName, string api_version, GalleryImageVersion requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"/versions/"+ (galleryImageVersionName==null? "" : System.Uri.EscapeDataString(galleryImageVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a gallery Image Version.
-		/// GalleryImageVersions_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="galleryName">The name of the Shared Image Gallery in which the Image Definition resides.</param>
-		/// <param name="galleryImageName">The name of the gallery Image Definition in which the Image Version is to be updated.</param>
-		/// <param name="galleryImageVersionName">The name of the gallery Image Version to be updated. Needs to follow semantic version name pattern: The allowed characters are digit and period. Digits must be within the range of a 32-bit integer. Format: <MajorVersion>.<MinorVersion>.<Patch></param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the update gallery Image Version operation.</param>
-		/// <returns>OK</returns>
-		public async Task<GalleryImageVersion> GalleryImageVersions_UpdateAsync(string subscriptionId, string resourceGroupName, string galleryName, string galleryImageName, string galleryImageVersionName, string api_version, GalleryImageVersionUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Compute/galleries/"+ (galleryName==null? "" : System.Uri.EscapeDataString(galleryName))+"/images/"+ (galleryImageName==null? "" : System.Uri.EscapeDataString(galleryImageName))+"/versions/"+ (galleryImageVersionName==null? "" : System.Uri.EscapeDataString(galleryImageVersionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

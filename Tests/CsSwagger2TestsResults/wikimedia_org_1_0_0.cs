@@ -279,7 +279,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class Cx_list_pairs_for_tool
+	public class Cx_list_pairs_for_tool : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

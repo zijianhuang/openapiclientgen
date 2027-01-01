@@ -219,6 +219,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete guest diagnostics association settings.
+		/// GuestDiagnosticsSettingsAssociation_Delete {resourceUri}/providers/microsoft.insights/guestDiagnosticSettingsAssociation/{associationName}
+		/// </summary>
+		/// <param name="resourceUri">The fully qualified ID of the resource, including the resource name and resource type.</param>
+		/// <param name="associationName">The name of the diagnostic settings association.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>The diagnostic settings association was successfully deleted.</returns>
+		public async Task GuestDiagnosticsSettingsAssociation_DeleteAsync(string resourceUri, string associationName, string api_version)
+		{
+			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/guestDiagnosticSettingsAssociation/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets guest diagnostics association settings.
 		/// GuestDiagnosticsSettingsAssociation_Get {resourceUri}/providers/microsoft.insights/guestDiagnosticSettingsAssociation/{associationName}
 		/// </summary>
@@ -230,6 +253,34 @@ namespace MyNS
 		{
 			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/guestDiagnosticSettingsAssociation/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GuestDiagnosticSettingsAssociationResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an existing guestDiagnosticsSettingsAssociation Resource. To update other fields use the CreateOrUpdate method
+		/// GuestDiagnosticsSettingsAssociation_Update {resourceUri}/providers/microsoft.insights/guestDiagnosticSettingsAssociation/{associationName}
+		/// </summary>
+		/// <param name="resourceUri">The fully qualified ID of the resource, including the resource name and resource type.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="associationName">The name of the diagnostic settings association.</param>
+		/// <param name="requestBody">Parameters supplied to the operation.</param>
+		/// <returns>An existing guest diagnostics setting resource was successfully updated.</returns>
+		public async Task<GuestDiagnosticSettingsAssociationResource> GuestDiagnosticsSettingsAssociation_UpdateAsync(string resourceUri, string api_version, string associationName, GuestDiagnosticSettingsAssociationResourcePatch requestBody)
+		{
+			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/guestDiagnosticSettingsAssociation/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -256,57 +307,6 @@ namespace MyNS
 		{
 			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/guestDiagnosticSettingsAssociation/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GuestDiagnosticSettingsAssociationResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete guest diagnostics association settings.
-		/// GuestDiagnosticsSettingsAssociation_Delete {resourceUri}/providers/microsoft.insights/guestDiagnosticSettingsAssociation/{associationName}
-		/// </summary>
-		/// <param name="resourceUri">The fully qualified ID of the resource, including the resource name and resource type.</param>
-		/// <param name="associationName">The name of the diagnostic settings association.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>The diagnostic settings association was successfully deleted.</returns>
-		public async Task GuestDiagnosticsSettingsAssociation_DeleteAsync(string resourceUri, string associationName, string api_version)
-		{
-			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/guestDiagnosticSettingsAssociation/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an existing guestDiagnosticsSettingsAssociation Resource. To update other fields use the CreateOrUpdate method
-		/// GuestDiagnosticsSettingsAssociation_Update {resourceUri}/providers/microsoft.insights/guestDiagnosticSettingsAssociation/{associationName}
-		/// </summary>
-		/// <param name="resourceUri">The fully qualified ID of the resource, including the resource name and resource type.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="associationName">The name of the diagnostic settings association.</param>
-		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>An existing guest diagnostics setting resource was successfully updated.</returns>
-		public async Task<GuestDiagnosticSettingsAssociationResource> GuestDiagnosticsSettingsAssociation_UpdateAsync(string resourceUri, string api_version, string associationName, GuestDiagnosticSettingsAssociationResourcePatch requestBody)
-		{
-			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/guestDiagnosticSettingsAssociation/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

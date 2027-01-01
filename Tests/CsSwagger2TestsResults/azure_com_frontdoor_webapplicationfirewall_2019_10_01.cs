@@ -848,6 +848,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes Policy
+		/// Policies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/FrontDoorWebApplicationFirewallPolicies/{policyName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 80
+		// </param>
+		/// <param name="policyName">The name of the Web Application Firewall Policy.
+		/// Max length: 128
+		// </param>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task Policies_DeleteAsync(string resourceGroupName, string policyName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/FrontDoorWebApplicationFirewallPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve protection policy with specified name within a resource group.
 		/// Policies_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/FrontDoorWebApplicationFirewallPolicies/{policyName}
 		/// </summary>
@@ -905,35 +934,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebApplicationFirewallPolicy>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes Policy
-		/// Policies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/FrontDoorWebApplicationFirewallPolicies/{policyName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 80
-		// </param>
-		/// <param name="policyName">The name of the Web Application Firewall Policy.
-		/// Max length: 128
-		// </param>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task Policies_DeleteAsync(string resourceGroupName, string policyName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/FrontDoorWebApplicationFirewallPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

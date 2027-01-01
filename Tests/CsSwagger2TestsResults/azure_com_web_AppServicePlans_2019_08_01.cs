@@ -190,6 +190,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an App Service plan.
+		/// Description for Delete an App Service plan.
+		/// AppServicePlans_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the App Service plan.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>OK.</returns>
+		public async Task AppServicePlans_DeleteAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get an App Service plan.
 		/// Description for Get an App Service plan.
 		/// AppServicePlans_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}
@@ -212,67 +240,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AppServicePlans_GetReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates or updates an App Service Plan.
-		/// Description for Creates or updates an App Service Plan.
-		/// AppServicePlans_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the App Service plan.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Details of the App Service plan.</param>
-		/// <returns>OK.</returns>
-		public async Task<AppServicePlans_CreateOrUpdateReturn> AppServicePlans_CreateOrUpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, AppServicePlans_CreateOrUpdatePutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AppServicePlans_CreateOrUpdateReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an App Service plan.
-		/// Description for Delete an App Service plan.
-		/// AppServicePlans_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the App Service plan.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>OK.</returns>
-		public async Task AppServicePlans_DeleteAsync(string resourceGroupName, string name, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -314,6 +281,39 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Creates or updates an App Service Plan.
+		/// Description for Creates or updates an App Service Plan.
+		/// AppServicePlans_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the App Service plan.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Details of the App Service plan.</param>
+		/// <returns>OK.</returns>
+		public async Task<AppServicePlans_CreateOrUpdateReturn> AppServicePlans_CreateOrUpdateAsync(string resourceGroupName, string name, string subscriptionId, string api_version, AppServicePlans_CreateOrUpdatePutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServicePlans_CreateOrUpdateReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// List all capabilities of an App Service plan.
 		/// Description for List all capabilities of an App Service plan.
 		/// AppServicePlans_ListCapabilities subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/capabilities
@@ -336,6 +336,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AppServicePlans_ListCapabilitiesReturn[]>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a Hybrid Connection in use in an App Service plan.
+		/// Description for Delete a Hybrid Connection in use in an App Service plan.
+		/// AppServicePlans_DeleteHybridConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the App Service plan.</param>
+		/// <param name="namespaceName">Name of the Service Bus namespace.</param>
+		/// <param name="relayName">Name of the Service Bus relay.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted hybrid connection</returns>
+		public async Task AppServicePlans_DeleteHybridConnectionAsync(string resourceGroupName, string name, string namespaceName, string relayName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -368,36 +398,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AppServicePlans_GetHybridConnectionReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a Hybrid Connection in use in an App Service plan.
-		/// Description for Delete a Hybrid Connection in use in an App Service plan.
-		/// AppServicePlans_DeleteHybridConnection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/hybridConnectionNamespaces/{namespaceName}/relays/{relayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the App Service plan.</param>
-		/// <param name="namespaceName">Name of the Service Bus namespace.</param>
-		/// <param name="relayName">Name of the Service Bus relay.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted hybrid connection</returns>
-		public async Task AppServicePlans_DeleteHybridConnectionAsync(string resourceGroupName, string name, string namespaceName, string relayName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/hybridConnectionNamespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/relays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -811,6 +811,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a Virtual Network route in an App Service plan.
+		/// Description for Delete a Virtual Network route in an App Service plan.
+		/// AppServicePlans_DeleteVnetRoute subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/virtualNetworkConnections/{vnetName}/routes/{routeName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the App Service plan.</param>
+		/// <param name="vnetName">Name of the Virtual Network.</param>
+		/// <param name="routeName">Name of the Virtual Network route.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted Virtual Network route.</returns>
+		public async Task AppServicePlans_DeleteVnetRouteAsync(string resourceGroupName, string name, string vnetName, string routeName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/routes/"+ (routeName==null? "" : System.Uri.EscapeDataString(routeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a Virtual Network route in an App Service plan.
 		/// Description for Get a Virtual Network route in an App Service plan.
 		/// AppServicePlans_GetRouteForVnet subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/virtualNetworkConnections/{vnetName}/routes/{routeName}
@@ -835,71 +865,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AppServicePlans_GetRouteForVnetReturn[]>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create or update a Virtual Network route in an App Service plan.
-		/// Description for Create or update a Virtual Network route in an App Service plan.
-		/// AppServicePlans_CreateOrUpdateVnetRoute subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/virtualNetworkConnections/{vnetName}/routes/{routeName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the App Service plan.</param>
-		/// <param name="vnetName">Name of the Virtual Network.</param>
-		/// <param name="routeName">Name of the Virtual Network route.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Definition of the Virtual Network route.</param>
-		/// <returns>OK.</returns>
-		public async Task<AppServicePlans_CreateOrUpdateVnetRouteReturn> AppServicePlans_CreateOrUpdateVnetRouteAsync(string resourceGroupName, string name, string vnetName, string routeName, string subscriptionId, string api_version, AppServicePlans_CreateOrUpdateVnetRoutePutBody requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/routes/"+ (routeName==null? "" : System.Uri.EscapeDataString(routeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AppServicePlans_CreateOrUpdateVnetRouteReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a Virtual Network route in an App Service plan.
-		/// Description for Delete a Virtual Network route in an App Service plan.
-		/// AppServicePlans_DeleteVnetRoute subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/virtualNetworkConnections/{vnetName}/routes/{routeName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="name">Name of the App Service plan.</param>
-		/// <param name="vnetName">Name of the Virtual Network.</param>
-		/// <param name="routeName">Name of the Virtual Network route.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted Virtual Network route.</returns>
-		public async Task AppServicePlans_DeleteVnetRouteAsync(string resourceGroupName, string name, string vnetName, string routeName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/routes/"+ (routeName==null? "" : System.Uri.EscapeDataString(routeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -935,6 +900,41 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AppServicePlans_UpdateVnetRouteReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or update a Virtual Network route in an App Service plan.
+		/// Description for Create or update a Virtual Network route in an App Service plan.
+		/// AppServicePlans_CreateOrUpdateVnetRoute subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/virtualNetworkConnections/{vnetName}/routes/{routeName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="name">Name of the App Service plan.</param>
+		/// <param name="vnetName">Name of the Virtual Network.</param>
+		/// <param name="routeName">Name of the Virtual Network route.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Definition of the Virtual Network route.</param>
+		/// <returns>OK.</returns>
+		public async Task<AppServicePlans_CreateOrUpdateVnetRouteReturn> AppServicePlans_CreateOrUpdateVnetRouteAsync(string resourceGroupName, string name, string vnetName, string routeName, string subscriptionId, string api_version, AppServicePlans_CreateOrUpdateVnetRoutePutBody requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Web/serverfarms/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"/virtualNetworkConnections/"+ (vnetName==null? "" : System.Uri.EscapeDataString(vnetName))+"/routes/"+ (routeName==null? "" : System.Uri.EscapeDataString(routeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServicePlans_CreateOrUpdateVnetRouteReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1361,6 +1361,124 @@ namespace MyNS
 		public string ScaleType { get; set; }
 	}
 	
+	public class AppServicePlans_UpdateReturn
+	{
+		
+		/// <summary>
+		/// AppServicePlan resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+		
+		/// <summary>
+		/// Description of a SKU for a scalable resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="sku")]
+		public AppServicePlans_UpdateReturnSku Sku { get; set; }
+	}
+	
+	public class AppServicePlans_UpdateReturnSku
+	{
+		
+		/// <summary>
+		/// Capabilities of the SKU, e.g., is traffic manager enabled?
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="capabilities")]
+		public AppServicePlans_UpdateReturnSkuCapabilities[] AppServicePlans_UpdateReturnSkuCapabilities { get; set; }
+		
+		/// <summary>
+		/// Current number of instances assigned to the resource.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="capacity")]
+		public System.Nullable<System.Int32> Capacity { get; set; }
+		
+		/// <summary>
+		/// Family code of the resource SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="family")]
+		public string Family { get; set; }
+		
+		/// <summary>
+		/// Locations of the SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="locations")]
+		public string[] Locations { get; set; }
+		
+		/// <summary>
+		/// Name of the resource SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Size specifier of the resource SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="size")]
+		public string Size { get; set; }
+		
+		/// <summary>
+		/// Description of the App Service plan scale options.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="skuCapacity")]
+		public AppServicePlans_UpdateReturnSkuSkuCapacity SkuCapacity { get; set; }
+		
+		/// <summary>
+		/// Service tier of the resource SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="tier")]
+		public string Tier { get; set; }
+	}
+	
+	public class AppServicePlans_UpdateReturnSkuCapabilities
+	{
+		
+		/// <summary>
+		/// Name of the SKU capability.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="name")]
+		public string Name { get; set; }
+		
+		/// <summary>
+		/// Reason of the SKU capability.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="reason")]
+		public string Reason { get; set; }
+		
+		/// <summary>
+		/// Value of the SKU capability.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="value")]
+		public string Value { get; set; }
+	}
+	
+	public class AppServicePlans_UpdateReturnSkuSkuCapacity
+	{
+		
+		/// <summary>
+		/// Default number of workers for this App Service plan SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="default")]
+		public System.Nullable<System.Int32> Default { get; set; }
+		
+		/// <summary>
+		/// Maximum number of workers for this App Service plan SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="maximum")]
+		public System.Nullable<System.Int32> Maximum { get; set; }
+		
+		/// <summary>
+		/// Minimum number of workers for this App Service plan SKU.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="minimum")]
+		public System.Nullable<System.Int32> Minimum { get; set; }
+		
+		/// <summary>
+		/// Available scale configurations for an App Service plan.
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="scaleType")]
+		public string ScaleType { get; set; }
+	}
+	
 	public class AppServicePlans_CreateOrUpdatePutBody
 	{
 		
@@ -1570,124 +1688,6 @@ namespace MyNS
 	}
 	
 	public class AppServicePlans_CreateOrUpdateReturnSkuSkuCapacity
-	{
-		
-		/// <summary>
-		/// Default number of workers for this App Service plan SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="default")]
-		public System.Nullable<System.Int32> Default { get; set; }
-		
-		/// <summary>
-		/// Maximum number of workers for this App Service plan SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="maximum")]
-		public System.Nullable<System.Int32> Maximum { get; set; }
-		
-		/// <summary>
-		/// Minimum number of workers for this App Service plan SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="minimum")]
-		public System.Nullable<System.Int32> Minimum { get; set; }
-		
-		/// <summary>
-		/// Available scale configurations for an App Service plan.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="scaleType")]
-		public string ScaleType { get; set; }
-	}
-	
-	public class AppServicePlans_UpdateReturn
-	{
-		
-		/// <summary>
-		/// AppServicePlan resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-		
-		/// <summary>
-		/// Description of a SKU for a scalable resource.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="sku")]
-		public AppServicePlans_UpdateReturnSku Sku { get; set; }
-	}
-	
-	public class AppServicePlans_UpdateReturnSku
-	{
-		
-		/// <summary>
-		/// Capabilities of the SKU, e.g., is traffic manager enabled?
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="capabilities")]
-		public AppServicePlans_UpdateReturnSkuCapabilities[] AppServicePlans_UpdateReturnSkuCapabilities { get; set; }
-		
-		/// <summary>
-		/// Current number of instances assigned to the resource.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="capacity")]
-		public System.Nullable<System.Int32> Capacity { get; set; }
-		
-		/// <summary>
-		/// Family code of the resource SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="family")]
-		public string Family { get; set; }
-		
-		/// <summary>
-		/// Locations of the SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="locations")]
-		public string[] Locations { get; set; }
-		
-		/// <summary>
-		/// Name of the resource SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// Size specifier of the resource SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="size")]
-		public string Size { get; set; }
-		
-		/// <summary>
-		/// Description of the App Service plan scale options.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="skuCapacity")]
-		public AppServicePlans_UpdateReturnSkuSkuCapacity SkuCapacity { get; set; }
-		
-		/// <summary>
-		/// Service tier of the resource SKU.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="tier")]
-		public string Tier { get; set; }
-	}
-	
-	public class AppServicePlans_UpdateReturnSkuCapabilities
-	{
-		
-		/// <summary>
-		/// Name of the SKU capability.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="name")]
-		public string Name { get; set; }
-		
-		/// <summary>
-		/// Reason of the SKU capability.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="reason")]
-		public string Reason { get; set; }
-		
-		/// <summary>
-		/// Value of the SKU capability.
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="value")]
-		public string Value { get; set; }
-	}
-	
-	public class AppServicePlans_UpdateReturnSkuSkuCapacity
 	{
 		
 		/// <summary>
@@ -1977,26 +1977,6 @@ namespace MyNS
 		public object Properties { get; set; }
 	}
 	
-	public class AppServicePlans_CreateOrUpdateVnetRoutePutBody
-	{
-		
-		/// <summary>
-		/// VnetRoute resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
-	public class AppServicePlans_CreateOrUpdateVnetRouteReturn
-	{
-		
-		/// <summary>
-		/// VnetRoute resource specific properties
-		/// </summary>
-		[System.Runtime.Serialization.DataMember(Name="properties")]
-		public object Properties { get; set; }
-	}
-	
 	public class AppServicePlans_UpdateVnetRoutePatchBody
 	{
 		
@@ -2008,6 +1988,26 @@ namespace MyNS
 	}
 	
 	public class AppServicePlans_UpdateVnetRouteReturn
+	{
+		
+		/// <summary>
+		/// VnetRoute resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class AppServicePlans_CreateOrUpdateVnetRoutePutBody
+	{
+		
+		/// <summary>
+		/// VnetRoute resource specific properties
+		/// </summary>
+		[System.Runtime.Serialization.DataMember(Name="properties")]
+		public object Properties { get; set; }
+	}
+	
+	public class AppServicePlans_CreateOrUpdateVnetRouteReturn
 	{
 		
 		/// <summary>

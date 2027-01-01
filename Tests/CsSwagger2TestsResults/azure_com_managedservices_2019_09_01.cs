@@ -549,6 +549,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified registration assignment.
+		/// RegistrationAssignments_Delete {scope}/providers/Microsoft.ManagedServices/registrationAssignments/{registrationAssignmentId}
+		/// </summary>
+		/// <param name="scope">Scope of the resource.</param>
+		/// <param name="registrationAssignmentId">Guid of the registration assignment.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <returns>OK - The registration assignment is deleted.</returns>
+		public async Task RegistrationAssignments_DeleteAsync(string scope, string registrationAssignmentId, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.ManagedServices/registrationAssignments/"+ (registrationAssignmentId==null? "" : System.Uri.EscapeDataString(registrationAssignmentId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the details of specified registration assignment.
 		/// RegistrationAssignments_Get {scope}/providers/Microsoft.ManagedServices/registrationAssignments/{registrationAssignmentId}
 		/// </summary>
@@ -603,29 +626,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified registration assignment.
-		/// RegistrationAssignments_Delete {scope}/providers/Microsoft.ManagedServices/registrationAssignments/{registrationAssignmentId}
-		/// </summary>
-		/// <param name="scope">Scope of the resource.</param>
-		/// <param name="registrationAssignmentId">Guid of the registration assignment.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <returns>OK - The registration assignment is deleted.</returns>
-		public async Task RegistrationAssignments_DeleteAsync(string scope, string registrationAssignmentId, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.ManagedServices/registrationAssignments/"+ (registrationAssignmentId==null? "" : System.Uri.EscapeDataString(registrationAssignmentId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets a list of the registration definitions.
 		/// RegistrationDefinitions_List {scope}/providers/Microsoft.ManagedServices/registrationDefinitions
 		/// </summary>
@@ -642,6 +642,29 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<RegistrationDefinitionList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the registration definition.
+		/// RegistrationDefinitions_Delete {scope}/providers/Microsoft.ManagedServices/registrationDefinitions/{registrationDefinitionId}
+		/// </summary>
+		/// <param name="registrationDefinitionId">Guid of the registration definition.</param>
+		/// <param name="api_version">The API version to use for this operation.</param>
+		/// <param name="scope">Scope of the resource.</param>
+		/// <returns>OK - The registration definition is deleted.</returns>
+		public async Task RegistrationDefinitions_DeleteAsync(string registrationDefinitionId, string api_version, string scope)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.ManagedServices/registrationDefinitions/"+ (registrationDefinitionId==null? "" : System.Uri.EscapeDataString(registrationDefinitionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -695,29 +718,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<RegistrationDefinition>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the registration definition.
-		/// RegistrationDefinitions_Delete {scope}/providers/Microsoft.ManagedServices/registrationDefinitions/{registrationDefinitionId}
-		/// </summary>
-		/// <param name="registrationDefinitionId">Guid of the registration definition.</param>
-		/// <param name="api_version">The API version to use for this operation.</param>
-		/// <param name="scope">Scope of the resource.</param>
-		/// <returns>OK - The registration definition is deleted.</returns>
-		public async Task RegistrationDefinitions_DeleteAsync(string registrationDefinitionId, string api_version, string scope)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.ManagedServices/registrationDefinitions/"+ (registrationDefinitionId==null? "" : System.Uri.EscapeDataString(registrationDefinitionId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

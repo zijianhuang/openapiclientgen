@@ -1786,6 +1786,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a container registry.
+		/// Registries_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
+		/// Min length: 1
+		// </param>
+		/// <param name="registryName">The name of the container registry.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task Registries_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the properties of the specified container registry.
 		/// Registries_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}
 		/// </summary>
@@ -1803,6 +1832,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Registry>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a container registry with the specified parameters.
+		/// Registries_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
+		/// Min length: 1
+		// </param>
+		/// <param name="registryName">The name of the container registry.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="requestBody">The parameters for updating a container registry.</param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task<Registry> Registries_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, RegistryUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1835,69 +1898,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Registry>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a container registry.
-		/// Registries_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
-		/// Min length: 1
-		// </param>
-		/// <param name="registryName">The name of the container registry.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task Registries_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a container registry with the specified parameters.
-		/// Registries_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
-		/// Min length: 1
-		// </param>
-		/// <param name="registryName">The name of the container registry.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="requestBody">The parameters for updating a container registry.</param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task<Registry> Registries_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, RegistryUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2073,6 +2073,39 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a replication from a container registry.
+		/// Replications_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
+		/// Min length: 1
+		// </param>
+		/// <param name="registryName">The name of the container registry.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="replicationName">The name of the replication.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task Replications_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string replicationName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/replications/"+ (replicationName==null? "" : System.Uri.EscapeDataString(replicationName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the properties of the specified replication.
 		/// Replications_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}
 		/// </summary>
@@ -2094,6 +2127,44 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/replications/"+ (replicationName==null? "" : System.Uri.EscapeDataString(replicationName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Replication>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a replication for a container registry with the specified parameters.
+		/// Replications_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
+		/// Min length: 1
+		// </param>
+		/// <param name="registryName">The name of the container registry.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="replicationName">The name of the replication.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="requestBody">The parameters for updating a replication.</param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task<Replication> Replications_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string replicationName, ReplicationUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/replications/"+ (replicationName==null? "" : System.Uri.EscapeDataString(replicationName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2146,77 +2217,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a replication from a container registry.
-		/// Replications_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
-		/// Min length: 1
-		// </param>
-		/// <param name="registryName">The name of the container registry.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="replicationName">The name of the replication.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task Replications_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string replicationName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/replications/"+ (replicationName==null? "" : System.Uri.EscapeDataString(replicationName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a replication for a container registry with the specified parameters.
-		/// Replications_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
-		/// Min length: 1
-		// </param>
-		/// <param name="registryName">The name of the container registry.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="replicationName">The name of the replication.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="requestBody">The parameters for updating a replication.</param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task<Replication> Replications_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string replicationName, ReplicationUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/replications/"+ (replicationName==null? "" : System.Uri.EscapeDataString(replicationName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Replication>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists all the webhooks for the specified container registry.
 		/// Webhooks_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks
 		/// </summary>
@@ -2240,6 +2240,39 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebhookListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a webhook from a container registry.
+		/// Webhooks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
+		/// Min length: 1
+		// </param>
+		/// <param name="registryName">The name of the container registry.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="webhookName">The name of the webhook.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task Webhooks_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string webhookName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/webhooks/"+ (webhookName==null? "" : System.Uri.EscapeDataString(webhookName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2283,77 +2316,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a webhook for a container registry with the specified parameters.
-		/// Webhooks_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
-		/// Min length: 1
-		// </param>
-		/// <param name="registryName">The name of the container registry.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="webhookName">The name of the webhook.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="requestBody">The parameters for creating a webhook.</param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task<Webhook> Webhooks_CreateAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string webhookName, WebhookCreateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/webhooks/"+ (webhookName==null? "" : System.Uri.EscapeDataString(webhookName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Webhook>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a webhook from a container registry.
-		/// Webhooks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
-		/// Min length: 1
-		// </param>
-		/// <param name="registryName">The name of the container registry.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="webhookName">The name of the webhook.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task Webhooks_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string webhookName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/webhooks/"+ (webhookName==null? "" : System.Uri.EscapeDataString(webhookName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates a webhook with the specified parameters.
 		/// Webhooks_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}
 		/// </summary>
@@ -2376,6 +2338,44 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/webhooks/"+ (webhookName==null? "" : System.Uri.EscapeDataString(webhookName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Webhook>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a webhook for a container registry with the specified parameters.
+		/// Webhooks_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.
+		/// Min length: 1
+		// </param>
+		/// <param name="registryName">The name of the container registry.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="webhookName">The name of the webhook.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="requestBody">The parameters for creating a webhook.</param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task<Webhook> Webhooks_CreateAsync(string api_version, string subscriptionId, string resourceGroupName, string registryName, string webhookName, WebhookCreateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ContainerRegistry/registries/"+ (registryName==null? "" : System.Uri.EscapeDataString(registryName))+"/webhooks/"+ (webhookName==null? "" : System.Uri.EscapeDataString(webhookName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -440,6 +440,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a machine learning workspace.
+		/// Workspaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/workspaces/{workspaceName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the machine learning workspace belongs.</param>
+		/// <param name="workspaceName">The name of the machine learning workspace.</param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task Workspaces_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string workspaceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the properties of the specified machine learning workspace.
 		/// Workspaces_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/workspaces/{workspaceName}
 		/// </summary>
@@ -452,6 +476,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Workspace>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a machine learning workspace with the specified parameters.
+		/// Workspaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/workspaces/{workspaceName}
+		/// </summary>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the machine learning workspace belongs.</param>
+		/// <param name="workspaceName">The name of the machine learning workspace.</param>
+		/// <param name="requestBody">The parameters for updating a machine learning workspace.</param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task<Workspace> Workspaces_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string workspaceName, WorkspaceUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -479,59 +532,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Workspace>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a machine learning workspace.
-		/// Workspaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/workspaces/{workspaceName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the machine learning workspace belongs.</param>
-		/// <param name="workspaceName">The name of the machine learning workspace.</param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task Workspaces_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string workspaceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a machine learning workspace with the specified parameters.
-		/// Workspaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/workspaces/{workspaceName}
-		/// </summary>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the machine learning workspace belongs.</param>
-		/// <param name="workspaceName">The name of the machine learning workspace.</param>
-		/// <param name="requestBody">The parameters for updating a machine learning workspace.</param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task<Workspace> Workspaces_UpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string workspaceName, WorkspaceUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -3033,6 +3033,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete the group
+		/// Delete the group from the project. The machines remain in the project. Deleting a non-existent group results in a no-operation.
+		/// 
+		/// A group is an aggregation mechanism for machines in a project. Therefore, deleting group does not delete machines in it.
+		/// 
+		/// Groups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/groups/{groupName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
+		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
+		/// <param name="projectName">Name of the Azure Migrate project.</param>
+		/// <param name="groupName">Unique name of a group within a project.</param>
+		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
+		/// <returns>OK. Deleted the group.</returns>
+		public async Task Groups_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string groupName, Groups_DeleteApi_version api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/groups/"+ (groupName==null? "" : System.Uri.EscapeDataString(groupName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a specific group.
 		/// Get information related to a specific group in the project. Returns a json object of type 'group' as specified in the models section.
 		/// Groups_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/groups/{groupName}
@@ -3095,35 +3124,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete the group
-		/// Delete the group from the project. The machines remain in the project. Deleting a non-existent group results in a no-operation.
-		/// 
-		/// A group is an aggregation mechanism for machines in a project. Therefore, deleting group does not delete machines in it.
-		/// 
-		/// Groups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/groups/{groupName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
-		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
-		/// <param name="projectName">Name of the Azure Migrate project.</param>
-		/// <param name="groupName">Unique name of a group within a project.</param>
-		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
-		/// <returns>OK. Deleted the group.</returns>
-		public async Task Groups_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string groupName, Groups_DeleteApi_version api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/groups/"+ (groupName==null? "" : System.Uri.EscapeDataString(groupName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get all assessments created for the specified group.
 		/// Get all assessments created for the specified group.
 		/// 
@@ -3147,6 +3147,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AssessmentResultList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an assessment from the project.
+		/// Delete an assessment from the project. The machines remain in the assessment. Deleting a non-existent assessment results in a no-operation.
+		/// 
+		/// When an assessment is under computation, as indicated by the 'computationState' field, it cannot be deleted. Any such attempt will return a 400 - Bad Request.
+		/// 
+		/// Assessments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/groups/{groupName}/assessments/{assessmentName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
+		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
+		/// <param name="projectName">Name of the Azure Migrate project.</param>
+		/// <param name="groupName">Unique name of a group within a project.</param>
+		/// <param name="assessmentName">Unique name of an assessment within a project.</param>
+		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
+		/// <returns>OK. Deleted the assessment.</returns>
+		public async Task Assessments_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string groupName, string assessmentName, Assessments_DeleteApi_version api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/groups/"+ (groupName==null? "" : System.Uri.EscapeDataString(groupName))+"/assessments/"+ (assessmentName==null? "" : System.Uri.EscapeDataString(assessmentName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3213,36 +3243,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Assessment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an assessment from the project.
-		/// Delete an assessment from the project. The machines remain in the assessment. Deleting a non-existent assessment results in a no-operation.
-		/// 
-		/// When an assessment is under computation, as indicated by the 'computationState' field, it cannot be deleted. Any such attempt will return a 400 - Bad Request.
-		/// 
-		/// Assessments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/groups/{groupName}/assessments/{assessmentName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
-		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
-		/// <param name="projectName">Name of the Azure Migrate project.</param>
-		/// <param name="groupName">Unique name of a group within a project.</param>
-		/// <param name="assessmentName">Unique name of an assessment within a project.</param>
-		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
-		/// <returns>OK. Deleted the assessment.</returns>
-		public async Task Assessments_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string groupName, string assessmentName, Assessments_DeleteApi_version api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/groups/"+ (groupName==null? "" : System.Uri.EscapeDataString(groupName))+"/assessments/"+ (assessmentName==null? "" : System.Uri.EscapeDataString(assessmentName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3401,6 +3401,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes Hyper-V collector from the project.
+		/// Delete a Hyper-V collector from the project.
+		/// HyperVCollectors_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/hypervcollectors/{hyperVCollectorName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
+		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
+		/// <param name="projectName">Name of the Azure Migrate project.</param>
+		/// <param name="hyperVCollectorName">Unique name of a Hyper-V collector within a project.</param>
+		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
+		/// <returns>OK. Deleted the Hyper-V collector.</returns>
+		public async Task HyperVCollectors_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string hyperVCollectorName, HyperVCollectors_DeleteApi_version api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/hypervcollectors/"+ (hyperVCollectorName==null? "" : System.Uri.EscapeDataString(hyperVCollectorName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a Hyper-V collector.
 		/// Get a Hyper-V collector.
 		/// HyperVCollectors_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/hypervcollectors/{hyperVCollectorName}
@@ -3452,32 +3478,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<HyperVCollector>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes Hyper-V collector from the project.
-		/// Delete a Hyper-V collector from the project.
-		/// HyperVCollectors_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/hypervcollectors/{hyperVCollectorName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
-		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
-		/// <param name="projectName">Name of the Azure Migrate project.</param>
-		/// <param name="hyperVCollectorName">Unique name of a Hyper-V collector within a project.</param>
-		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
-		/// <returns>OK. Deleted the Hyper-V collector.</returns>
-		public async Task HyperVCollectors_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string hyperVCollectorName, HyperVCollectors_DeleteApi_version api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/hypervcollectors/"+ (hyperVCollectorName==null? "" : System.Uri.EscapeDataString(hyperVCollectorName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3568,6 +3568,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes VMware collector from the project.
+		/// Delete a VMware collector from the project.
+		/// VMwareCollectors_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/vmwarecollectors/{vmWareCollectorName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
+		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
+		/// <param name="projectName">Name of the Azure Migrate project.</param>
+		/// <param name="vmWareCollectorName">Unique name of a VMware collector within a project.</param>
+		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
+		/// <returns>OK. Deleted the VMware collector.</returns>
+		public async Task VMwareCollectors_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string vmWareCollectorName, VMwareCollectors_DeleteApi_version api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/vmwarecollectors/"+ (vmWareCollectorName==null? "" : System.Uri.EscapeDataString(vmWareCollectorName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a VMware collector.
 		/// Get a VMware collector.
 		/// VMwareCollectors_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/vmwarecollectors/{vmWareCollectorName}
@@ -3627,32 +3653,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes VMware collector from the project.
-		/// Delete a VMware collector from the project.
-		/// VMwareCollectors_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}/vmwarecollectors/{vmWareCollectorName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
-		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
-		/// <param name="projectName">Name of the Azure Migrate project.</param>
-		/// <param name="vmWareCollectorName">Unique name of a VMware collector within a project.</param>
-		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
-		/// <returns>OK. Deleted the VMware collector.</returns>
-		public async Task VMwareCollectors_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, string vmWareCollectorName, VMwareCollectors_DeleteApi_version api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"/vmwarecollectors/"+ (vmWareCollectorName==null? "" : System.Uri.EscapeDataString(vmWareCollectorName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get all projects.
 		/// Get all the projects in the resource group.
 		/// Projects_List subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects
@@ -3671,6 +3671,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ProjectResultList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete the project
+		/// Delete the project. Deleting non-existent project is a no-operation.
+		/// Projects_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
+		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
+		/// <param name="projectName">Name of the Azure Migrate project.</param>
+		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
+		/// <returns>OK. Deleted the group.</returns>
+		public async Task Projects_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, Projects_DeleteApi_version api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3706,20 +3731,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update project.
-		/// Create a project with specified name. If a project already exists, update it.
-		/// Projects_Create subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}
+		/// Update project.
+		/// Update a project with specified name. Supports partial updates, for example only tags can be provided.
+		/// Projects_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}
 		/// </summary>
 		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
 		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
 		/// <param name="projectName">Name of the Azure Migrate project.</param>
 		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
-		/// <param name="requestBody">New or Updated project object.</param>
+		/// <param name="requestBody">Updated project object.</param>
 		/// <returns>OK. Existing project updated.</returns>
-		public async Task<Project> Projects_CreateAsync(string subscriptionId, string resourceGroupName, string projectName, Projects_CreateApi_version api_version, Project requestBody)
+		public async Task<Project> Projects_UpdateAsync(string subscriptionId, string resourceGroupName, string projectName, Projects_UpdateApi_version api_version, Project requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3736,45 +3761,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete the project
-		/// Delete the project. Deleting non-existent project is a no-operation.
-		/// Projects_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}
+		/// Create or update project.
+		/// Create a project with specified name. If a project already exists, update it.
+		/// Projects_Create subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}
 		/// </summary>
 		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
 		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
 		/// <param name="projectName">Name of the Azure Migrate project.</param>
 		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
-		/// <returns>OK. Deleted the group.</returns>
-		public async Task Projects_DeleteAsync(string subscriptionId, string resourceGroupName, string projectName, Projects_DeleteApi_version api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update project.
-		/// Update a project with specified name. Supports partial updates, for example only tags can be provided.
-		/// Projects_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Migrate/assessmentProjects/{projectName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure Subscription Id in which project was created.</param>
-		/// <param name="resourceGroupName">Name of the Azure Resource Group that project is part of.</param>
-		/// <param name="projectName">Name of the Azure Migrate project.</param>
-		/// <param name="api_version">Standard request header. Used by service to identify API version used by client.</param>
-		/// <param name="requestBody">Updated project object.</param>
+		/// <param name="requestBody">New or Updated project object.</param>
 		/// <returns>OK. Existing project updated.</returns>
-		public async Task<Project> Projects_UpdateAsync(string subscriptionId, string resourceGroupName, string projectName, Projects_UpdateApi_version api_version, Project requestBody)
+		public async Task<Project> Projects_CreateAsync(string subscriptionId, string resourceGroupName, string projectName, Projects_CreateApi_version api_version, Project requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Migrate/assessmentProjects/"+ (projectName==null? "" : System.Uri.EscapeDataString(projectName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3867,6 +3867,13 @@ namespace MyNS
 		_2019Minus10Minus01 = 0,
 	}
 	
+	public enum Groups_DeleteApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
+		_2019Minus10Minus01 = 0,
+	}
+	
 	public enum Groups_GetApi_version
 	{
 		
@@ -3881,14 +3888,14 @@ namespace MyNS
 		_2019Minus10Minus01 = 0,
 	}
 	
-	public enum Groups_DeleteApi_version
+	public enum Assessments_ListByGroupApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
 		_2019Minus10Minus01 = 0,
 	}
 	
-	public enum Assessments_ListByGroupApi_version
+	public enum Assessments_DeleteApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
@@ -3903,13 +3910,6 @@ namespace MyNS
 	}
 	
 	public enum Assessments_CreateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
-		_2019Minus10Minus01 = 0,
-	}
-	
-	public enum Assessments_DeleteApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
@@ -3951,6 +3951,13 @@ namespace MyNS
 		_2019Minus10Minus01 = 0,
 	}
 	
+	public enum HyperVCollectors_DeleteApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
+		_2019Minus10Minus01 = 0,
+	}
+	
 	public enum HyperVCollectors_GetApi_version
 	{
 		
@@ -3959,13 +3966,6 @@ namespace MyNS
 	}
 	
 	public enum HyperVCollectors_CreateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
-		_2019Minus10Minus01 = 0,
-	}
-	
-	public enum HyperVCollectors_DeleteApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
@@ -3993,6 +3993,13 @@ namespace MyNS
 		_2019Minus10Minus01 = 0,
 	}
 	
+	public enum VMwareCollectors_DeleteApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
+		_2019Minus10Minus01 = 0,
+	}
+	
 	public enum VMwareCollectors_GetApi_version
 	{
 		
@@ -4007,28 +4014,7 @@ namespace MyNS
 		_2019Minus10Minus01 = 0,
 	}
 	
-	public enum VMwareCollectors_DeleteApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
-		_2019Minus10Minus01 = 0,
-	}
-	
 	public enum Projects_ListApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
-		_2019Minus10Minus01 = 0,
-	}
-	
-	public enum Projects_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
-		_2019Minus10Minus01 = 0,
-	}
-	
-	public enum Projects_CreateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
@@ -4042,7 +4028,21 @@ namespace MyNS
 		_2019Minus10Minus01 = 0,
 	}
 	
+	public enum Projects_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
+		_2019Minus10Minus01 = 0,
+	}
+	
 	public enum Projects_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]
+		_2019Minus10Minus01 = 0,
+	}
+	
+	public enum Projects_CreateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-10-01")]

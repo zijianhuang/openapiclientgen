@@ -33,7 +33,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ErrorResponse
+	public class ErrorResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -326,6 +326,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a policy set definition.
+		/// This operation deletes the policy set definition in the given management group with the given name.
+		/// PolicySetDefinitions_DeleteAtManagementGroup providers/Microsoft.Management/managementgroups/{managementGroupId}/providers/Microsoft.Authorization/policySetDefinitions/{policySetDefinitionName}
+		/// </summary>
+		/// <param name="policySetDefinitionName">The name of the policy set definition to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="managementGroupId">The ID of the management group.</param>
+		/// <returns>OK</returns>
+		public async Task PolicySetDefinitions_DeleteAtManagementGroupAsync(string policySetDefinitionName, string api_version, string managementGroupId)
+		{
+			var requestUri = "providers/Microsoft.Management/managementgroups/"+ (managementGroupId==null? "" : System.Uri.EscapeDataString(managementGroupId))+"/providers/Microsoft.Authorization/policySetDefinitions/"+ (policySetDefinitionName==null? "" : System.Uri.EscapeDataString(policySetDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves a policy set definition.
 		/// This operation retrieves the policy set definition in the given management group with the given name.
 		/// PolicySetDefinitions_GetAtManagementGroup providers/Microsoft.Management/managementgroups/{managementGroupId}/providers/Microsoft.Authorization/policySetDefinitions/{policySetDefinitionName}
@@ -381,30 +405,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a policy set definition.
-		/// This operation deletes the policy set definition in the given management group with the given name.
-		/// PolicySetDefinitions_DeleteAtManagementGroup providers/Microsoft.Management/managementgroups/{managementGroupId}/providers/Microsoft.Authorization/policySetDefinitions/{policySetDefinitionName}
-		/// </summary>
-		/// <param name="policySetDefinitionName">The name of the policy set definition to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="managementGroupId">The ID of the management group.</param>
-		/// <returns>OK</returns>
-		public async Task PolicySetDefinitions_DeleteAtManagementGroupAsync(string policySetDefinitionName, string api_version, string managementGroupId)
-		{
-			var requestUri = "providers/Microsoft.Management/managementgroups/"+ (managementGroupId==null? "" : System.Uri.EscapeDataString(managementGroupId))+"/providers/Microsoft.Authorization/policySetDefinitions/"+ (policySetDefinitionName==null? "" : System.Uri.EscapeDataString(policySetDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Retrieves the policy set definitions for a subscription.
 		/// This operation retrieves a list of all the policy set definitions in the given subscription.
 		/// PolicySetDefinitions_List subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policySetDefinitions
@@ -422,6 +422,30 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PolicySetDefinitionListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a policy set definition.
+		/// This operation deletes the policy set definition in the given subscription with the given name.
+		/// PolicySetDefinitions_Delete subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policySetDefinitions/{policySetDefinitionName}
+		/// </summary>
+		/// <param name="policySetDefinitionName">The name of the policy set definition to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task PolicySetDefinitions_DeleteAsync(string policySetDefinitionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/policySetDefinitions/"+ (policySetDefinitionName==null? "" : System.Uri.EscapeDataString(policySetDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -477,30 +501,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PolicySetDefinition>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a policy set definition.
-		/// This operation deletes the policy set definition in the given subscription with the given name.
-		/// PolicySetDefinitions_Delete subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policySetDefinitions/{policySetDefinitionName}
-		/// </summary>
-		/// <param name="policySetDefinitionName">The name of the policy set definition to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task PolicySetDefinitions_DeleteAsync(string policySetDefinitionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/policySetDefinitions/"+ (policySetDefinitionName==null? "" : System.Uri.EscapeDataString(policySetDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

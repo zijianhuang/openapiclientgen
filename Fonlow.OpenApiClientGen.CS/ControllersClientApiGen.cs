@@ -101,7 +101,7 @@ namespace Fonlow.OpenApiClientGen.CS
 			string s = streamReader.ReadToEnd();
 			if (settings.UseEnsureSuccessStatusCodeEx && settings.IncludeEnsureSuccessStatusCodeExBlock)
 			{
-				textWriter.Write(s.Replace("//;", "").Replace(dummyBlock, System.OperatingSystem.IsWindows()? blockOfEnsureSuccessStatusCodeEx : GetBlockOfEnsureSuccessStatusCodeExForLinux()));
+				textWriter.Write(s.Replace("//;", "").Replace(dummyBlock, System.OperatingSystem.IsWindows() ? blockOfEnsureSuccessStatusCodeEx : GetBlockOfEnsureSuccessStatusCodeExForLinux()));
 			}
 			else
 			{
@@ -159,37 +159,40 @@ namespace Fonlow.OpenApiClientGen.CS
 				clientNamespace.Imports.Add(new CodeNamespaceImport("Fonlow.Net.Http"));
 			}
 
-			string[] containerClassNames = paths.Count==0 ? Array.Empty<string>() : GetContainerClassNames(paths);
+			string[] containerClassNames = paths.Count == 0 ? Array.Empty<string>() : GetContainerClassNames(paths);
 
 			CodeTypeDeclaration[] newClassesCreated = containerClassNames.Select(d => CreateControllerClientClass(clientNamespace, d)).ToArray();
 
 			foreach (KeyValuePair<string, IOpenApiPathItem> p in paths)
 			{
-				foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
+				if (p.Value.Operations != null)
 				{
-					ClientApiFunctionGen apiFunctionGen = new();
-					CodeMemberMethod apiFunction = apiFunctionGen.CreateApiFunction(settings, p.Key, op.Key, op.Value, componentsToCsTypes, true, settings.UseEnsureSuccessStatusCodeEx);
-					if (apiFunction == null)
+					foreach (KeyValuePair<HttpMethod, OpenApiOperation> op in p.Value.Operations)
 					{
-						System.Diagnostics.Trace.TraceWarning($"Not to generate C# for {p.Key} {op.Key}.");
-						continue;
-					}
+						ClientApiFunctionGen apiFunctionGen = new();
+						CodeMemberMethod apiFunction = apiFunctionGen.CreateApiFunction(settings, p.Key, op.Key, op.Value, componentsToCsTypes, true, settings.UseEnsureSuccessStatusCodeEx);
+						if (apiFunction == null)
+						{
+							System.Diagnostics.Trace.TraceWarning($"Not to generate C# for {p.Key} {op.Key}.");
+							continue;
+						}
 
-					string containerClassName = nameComposer.GetContainerName(op.Value, p.Key);
-					CodeTypeDeclaration existingClass = LookupExistingClass(containerClassName);
-					if (settings.SortTypesMembersAndMethods)
-					{
-						existingClass.Members.InsertIntoSortedList(apiFunction);
-					}
-					else
-					{
-						existingClass.Members.Add(apiFunction);
-					}
+						string containerClassName = nameComposer.GetContainerName(op.Value, p.Key);
+						CodeTypeDeclaration existingClass = LookupExistingClass(containerClassName);
+						if (settings.SortTypesMembersAndMethods)
+						{
+							existingClass.Members.InsertIntoSortedList(apiFunction);
+						}
+						else
+						{
+							existingClass.Members.Add(apiFunction);
+						}
 
-					if (settings.GenerateBothAsyncAndSync)
-					{
-						ClientApiFunctionGen functionGen2 = new();
-						existingClass.Members.Add(functionGen2.CreateApiFunction(settings, p.Key, op.Key, op.Value, componentsToCsTypes, false, settings.UseEnsureSuccessStatusCodeEx));
+						if (settings.GenerateBothAsyncAndSync)
+						{
+							ClientApiFunctionGen functionGen2 = new();
+							existingClass.Members.Add(functionGen2.CreateApiFunction(settings, p.Key, op.Key, op.Value, componentsToCsTypes, false, settings.UseEnsureSuccessStatusCodeEx));
+						}
 					}
 				}
 			}

@@ -721,6 +721,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified Azure Firewall.
+		/// AzureFirewalls_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/azureFirewalls/{azureFirewallName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="azureFirewallName">The name of the Azure Firewall.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task AzureFirewalls_DeleteAsync(string resourceGroupName, string azureFirewallName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/azureFirewalls/"+ (azureFirewallName==null? "" : System.Uri.EscapeDataString(azureFirewallName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the specified Azure Firewall.
 		/// AzureFirewalls_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/azureFirewalls/{azureFirewallName}
 		/// </summary>
@@ -733,6 +757,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/azureFirewalls/"+ (azureFirewallName==null? "" : System.Uri.EscapeDataString(azureFirewallName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AzureFirewall>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates tags for an Azure Firewall resource.
+		/// AzureFirewalls_UpdateTags subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/azureFirewalls/{azureFirewallName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="azureFirewallName">The name of the Azure Firewall.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="requestBody">Parameters supplied to the create or update Azure Firewall operation.</param>
+		/// <returns>Update successful. The operation returns the resulting AzureFirewall resource.</returns>
+		public async Task<AzureFirewall> AzureFirewalls_UpdateTagsAsync(string resourceGroupName, string azureFirewallName, string api_version, string subscriptionId, AzureFirewall requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/azureFirewalls/"+ (azureFirewallName==null? "" : System.Uri.EscapeDataString(azureFirewallName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -760,59 +813,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/azureFirewalls/"+ (azureFirewallName==null? "" : System.Uri.EscapeDataString(azureFirewallName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AzureFirewall>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified Azure Firewall.
-		/// AzureFirewalls_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/azureFirewalls/{azureFirewallName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="azureFirewallName">The name of the Azure Firewall.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task AzureFirewalls_DeleteAsync(string resourceGroupName, string azureFirewallName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/azureFirewalls/"+ (azureFirewallName==null? "" : System.Uri.EscapeDataString(azureFirewallName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates tags for an Azure Firewall resource.
-		/// AzureFirewalls_UpdateTags subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/azureFirewalls/{azureFirewallName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="azureFirewallName">The name of the Azure Firewall.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters supplied to the create or update Azure Firewall operation.</param>
-		/// <returns>Update successful. The operation returns the resulting AzureFirewall resource.</returns>
-		public async Task<AzureFirewall> AzureFirewalls_UpdateTagsAsync(string resourceGroupName, string azureFirewallName, string api_version, string subscriptionId, AzureFirewall requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/azureFirewalls/"+ (azureFirewallName==null? "" : System.Uri.EscapeDataString(azureFirewallName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

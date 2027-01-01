@@ -140,6 +140,26 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Filesystem
+		/// Marks the filesystem for deletion.  When a filesystem is deleted, a filesystem with the same identifier cannot be created for at least 30 seconds. While the filesystem is being deleted, attempts to create a filesystem with the same identifier will fail with status code 409 (Conflict), with the service returning additional error information indicating that the filesystem is being deleted. All other operations, including operations on any files or directories within the filesystem, will fail with status code 404 (Not Found) while the filesystem is being deleted. This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).
+		/// Filesystem_Delete {filesystem}
+		/// </summary>
+		public async Task Filesystem_DeleteAsync()
+		{
+			var requestUri = "{filesystem}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// List Paths
 		/// List filesystem paths and their properties.
 		/// Path_List {filesystem}
@@ -170,6 +190,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Set Filesystem Properties
+		/// Set properties for the filesystem.  This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).
+		/// Filesystem_SetProperties {filesystem}
+		/// </summary>
+		/// <returns>Ok</returns>
+		public async Task Filesystem_SetPropertiesAsync()
+		{
+			var requestUri = "{filesystem}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Create Filesystem
 		/// Create a filesystem rooted at the specified location. If the filesystem already exists, the operation fails.  This operation does not support conditional HTTP requests.
 		/// Filesystem_Create {filesystem}
@@ -190,35 +231,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete Filesystem
-		/// Marks the filesystem for deletion.  When a filesystem is deleted, a filesystem with the same identifier cannot be created for at least 30 seconds. While the filesystem is being deleted, attempts to create a filesystem with the same identifier will fail with status code 409 (Conflict), with the service returning additional error information indicating that the filesystem is being deleted. All other operations, including operations on any files or directories within the filesystem, will fail with status code 404 (Not Found) while the filesystem is being deleted. This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).
-		/// Filesystem_Delete {filesystem}
+		/// Delete File | Delete Directory
+		/// Delete the file or directory. This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).
+		/// Path_Delete {filesystem}/{path}
 		/// </summary>
-		public async Task Filesystem_DeleteAsync()
+		/// <param name="recursive">Required and valid only when the resource is a directory.  If "true", all paths beneath the directory will be deleted. If "false" and the directory is non-empty, an error occurs.</param>
+		/// <param name="continuation">Optional.  When deleting a directory, the number of paths that are deleted with each invocation is limited.  If the number of paths to be deleted exceeds this limit, a continuation token is returned in this response header.  When a continuation token is returned in the response, it must be specified in a subsequent invocation of the delete operation to continue deleting the directory.</param>
+		/// <returns>The file was deleted.</returns>
+		public async Task Path_DeleteAsync(bool recursive, string continuation)
 		{
-			var requestUri = "{filesystem}";
+			var requestUri = "{filesystem}/{path}?recursive="+recursive+"&continuation=" + (continuation==null? "" : System.Uri.EscapeDataString(continuation));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Set Filesystem Properties
-		/// Set properties for the filesystem.  This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).
-		/// Filesystem_SetProperties {filesystem}
-		/// </summary>
-		/// <returns>Ok</returns>
-		public async Task Filesystem_SetPropertiesAsync()
-		{
-			var requestUri = "{filesystem}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -254,29 +277,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create File | Create Directory | Rename File | Rename Directory
-		/// Create or rename a file or directory.    By default, the destination is overwritten and if the destination already exists and has a lease the lease is broken.  This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).  To fail if the destination already exists, use a conditional request with If-None-Match: "*".
-		/// Path_Create {filesystem}/{path}
-		/// </summary>
-		/// <param name="resource">Required only for Create File and Create Directory. The value must be "file" or "directory".</param>
-		/// <param name="continuation">Optional.  When renaming a directory, the number of paths that are renamed with each invocation is limited.  If the number of paths to be renamed exceeds this limit, a continuation token is returned in this response header.  When a continuation token is returned in the response, it must be specified in a subsequent invocation of the rename operation to continue renaming the directory.</param>
-		/// <param name="mode">Optional. Valid only when namespace is enabled. This parameter determines the behavior of the rename operation. The value must be "legacy" or "posix", and the default value will be "posix". </param>
-		public async Task Path_CreateAsync(Path_CreateResource resource, string continuation, Path_CreateMode mode)
-		{
-			var requestUri = "{filesystem}/{path}?resource=" + resource+"&continuation=" + (continuation==null? "" : System.Uri.EscapeDataString(continuation))+"&mode=" + mode;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lease Path
 		/// Create and manage a lease to restrict write and delete access to the path. This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).
 		/// Path_Lease {filesystem}/{path}
@@ -298,17 +298,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete File | Delete Directory
-		/// Delete the file or directory. This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).
-		/// Path_Delete {filesystem}/{path}
+		/// Create File | Create Directory | Rename File | Rename Directory
+		/// Create or rename a file or directory.    By default, the destination is overwritten and if the destination already exists and has a lease the lease is broken.  This operation supports conditional HTTP requests.  For more information, see [Specifying Conditional Headers for Blob Service Operations](https://docs.microsoft.com/en-us/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations).  To fail if the destination already exists, use a conditional request with If-None-Match: "*".
+		/// Path_Create {filesystem}/{path}
 		/// </summary>
-		/// <param name="recursive">Required and valid only when the resource is a directory.  If "true", all paths beneath the directory will be deleted. If "false" and the directory is non-empty, an error occurs.</param>
-		/// <param name="continuation">Optional.  When deleting a directory, the number of paths that are deleted with each invocation is limited.  If the number of paths to be deleted exceeds this limit, a continuation token is returned in this response header.  When a continuation token is returned in the response, it must be specified in a subsequent invocation of the delete operation to continue deleting the directory.</param>
-		/// <returns>The file was deleted.</returns>
-		public async Task Path_DeleteAsync(bool recursive, string continuation)
+		/// <param name="resource">Required only for Create File and Create Directory. The value must be "file" or "directory".</param>
+		/// <param name="continuation">Optional.  When renaming a directory, the number of paths that are renamed with each invocation is limited.  If the number of paths to be renamed exceeds this limit, a continuation token is returned in this response header.  When a continuation token is returned in the response, it must be specified in a subsequent invocation of the rename operation to continue renaming the directory.</param>
+		/// <param name="mode">Optional. Valid only when namespace is enabled. This parameter determines the behavior of the rename operation. The value must be "legacy" or "posix", and the default value will be "posix". </param>
+		public async Task Path_CreateAsync(Path_CreateResource resource, string continuation, Path_CreateMode mode)
 		{
-			var requestUri = "{filesystem}/{path}?recursive="+recursive+"&continuation=" + (continuation==null? "" : System.Uri.EscapeDataString(continuation));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var requestUri = "{filesystem}/{path}?resource=" + resource+"&continuation=" + (continuation==null? "" : System.Uri.EscapeDataString(continuation))+"&mode=" + mode;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -328,24 +328,20 @@ namespace MyNS
 		account = 0,
 	}
 	
-	public enum Path_CreateResource
+	public enum Path_UpdateAction
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		directory = 0,
+		append = 0,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		file = 1,
-	}
-	
-	public enum Path_CreateMode
-	{
+		flush = 1,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		legacy = 0,
+		setProperties = 2,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		posix = 1,
+		setAccessControl = 3,
 	}
 	
 	public enum Path_LeaseX_ms_lease_action
@@ -367,20 +363,24 @@ namespace MyNS
 		release = 4,
 	}
 	
-	public enum Path_UpdateAction
+	public enum Path_CreateResource
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		append = 0,
+		directory = 0,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		flush = 1,
+		file = 1,
+	}
+	
+	public enum Path_CreateMode
+	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		setProperties = 2,
+		legacy = 0,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		setAccessControl = 3,
+		posix = 1,
 	}
 }
 

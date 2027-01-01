@@ -676,6 +676,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing namespace. This operation also removes all associated resources under the namespace.
+		/// Namespaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Namespace delete request succeeded.</returns>
+		public async Task Namespaces_DeleteAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns the description for the specified namespace.
 		/// Namespaces_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}
 		/// </summary>
@@ -694,6 +724,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RelayNamespace>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates or updates a namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
+		/// Namespaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="requestBody">Parameters for updating a namespace resource.</param>
+		/// <returns>Namespace successfuly updated.</returns>
+		public async Task<RelayNamespace> Namespaces_UpdateAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId, RelayUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -743,71 +808,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing namespace. This operation also removes all associated resources under the namespace.
-		/// Namespaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Namespace delete request succeeded.</returns>
-		public async Task Namespaces_DeleteAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates or updates a namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
-		/// Namespaces_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters for updating a namespace resource.</param>
-		/// <returns>Namespace successfuly updated.</returns>
-		public async Task<RelayNamespace> Namespaces_UpdateAsync(string resourceGroupName, string namespaceName, string api_version, string subscriptionId, RelayUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RelayNamespace>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Authorization rules for a namespace.
 		/// Namespaces_ListAuthorizationRules subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules
 		/// </summary>
@@ -832,6 +832,39 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AuthorizationRuleListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a namespace authorization rule.
+		/// Namespaces_DeleteAuthorizationRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="authorizationRuleName">The authorization rule name.
+		/// Min length: 1
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Request to delete namespace authorization rule succeeded.</returns>
+		public async Task Namespaces_DeleteAuthorizationRuleAsync(string resourceGroupName, string namespaceName, string authorizationRuleName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/authorizationRules/"+ (authorizationRuleName==null? "" : System.Uri.EscapeDataString(authorizationRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -905,39 +938,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AuthorizationRule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a namespace authorization rule.
-		/// Namespaces_DeleteAuthorizationRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="authorizationRuleName">The authorization rule name.
-		/// Min length: 1
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Request to delete namespace authorization rule succeeded.</returns>
-		public async Task Namespaces_DeleteAuthorizationRuleAsync(string resourceGroupName, string namespaceName, string authorizationRuleName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/authorizationRules/"+ (authorizationRuleName==null? "" : System.Uri.EscapeDataString(authorizationRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1051,6 +1051,39 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a hybrid connection.
+		/// HybridConnections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="hybridConnectionName">The hybrid connection name.
+		/// Min length: 1
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Request to delete hybrid connection succeeded.</returns>
+		public async Task HybridConnections_DeleteAsync(string resourceGroupName, string namespaceName, string hybridConnectionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/hybridConnections/"+ (hybridConnectionName==null? "" : System.Uri.EscapeDataString(hybridConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns the description for the specified hybrid connection.
 		/// HybridConnections_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}
 		/// </summary>
@@ -1124,39 +1157,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a hybrid connection.
-		/// HybridConnections_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="hybridConnectionName">The hybrid connection name.
-		/// Min length: 1
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Request to delete hybrid connection succeeded.</returns>
-		public async Task HybridConnections_DeleteAsync(string resourceGroupName, string namespaceName, string hybridConnectionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/hybridConnections/"+ (hybridConnectionName==null? "" : System.Uri.EscapeDataString(hybridConnectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Authorization rules for a hybrid connection.
 		/// HybridConnections_ListAuthorizationRules subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules
 		/// </summary>
@@ -1184,6 +1184,42 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AuthorizationRuleListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a hybrid connection authorization rule.
+		/// HybridConnections_DeleteAuthorizationRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules/{authorizationRuleName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="hybridConnectionName">The hybrid connection name.
+		/// Min length: 1
+		// </param>
+		/// <param name="authorizationRuleName">The authorization rule name.
+		/// Min length: 1
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Hybrid connection authorization rule deleted.</returns>
+		public async Task HybridConnections_DeleteAuthorizationRuleAsync(string resourceGroupName, string namespaceName, string hybridConnectionName, string authorizationRuleName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/hybridConnections/"+ (hybridConnectionName==null? "" : System.Uri.EscapeDataString(hybridConnectionName))+"/authorizationRules/"+ (authorizationRuleName==null? "" : System.Uri.EscapeDataString(authorizationRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1263,42 +1299,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AuthorizationRule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a hybrid connection authorization rule.
-		/// HybridConnections_DeleteAuthorizationRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules/{authorizationRuleName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="hybridConnectionName">The hybrid connection name.
-		/// Min length: 1
-		// </param>
-		/// <param name="authorizationRuleName">The authorization rule name.
-		/// Min length: 1
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Hybrid connection authorization rule deleted.</returns>
-		public async Task HybridConnections_DeleteAuthorizationRuleAsync(string resourceGroupName, string namespaceName, string hybridConnectionName, string authorizationRuleName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/hybridConnections/"+ (hybridConnectionName==null? "" : System.Uri.EscapeDataString(hybridConnectionName))+"/authorizationRules/"+ (authorizationRuleName==null? "" : System.Uri.EscapeDataString(authorizationRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1418,6 +1418,39 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a WCF relay.
+		/// WCFRelays_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="relayName">The relay name.
+		/// Min length: 1
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>WCF relay deleted.</returns>
+		public async Task WCFRelays_DeleteAsync(string resourceGroupName, string namespaceName, string relayName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/wcfRelays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns the description for the specified WCF relay.
 		/// WCFRelays_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}
 		/// </summary>
@@ -1491,39 +1524,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a WCF relay.
-		/// WCFRelays_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="relayName">The relay name.
-		/// Min length: 1
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>WCF relay deleted.</returns>
-		public async Task WCFRelays_DeleteAsync(string resourceGroupName, string namespaceName, string relayName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/wcfRelays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Authorization rules for a WCF relay.
 		/// WCFRelays_ListAuthorizationRules subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules
 		/// </summary>
@@ -1551,6 +1551,42 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AuthorizationRuleListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a WCF relay authorization rule.
+		/// WCFRelays_DeleteAuthorizationRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules/{authorizationRuleName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="namespaceName">The namespace name
+		/// Min length: 6
+		/// Max length: 50
+		// </param>
+		/// <param name="relayName">The relay name.
+		/// Min length: 1
+		// </param>
+		/// <param name="authorizationRuleName">The authorization rule name.
+		/// Min length: 1
+		// </param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Request to delete WCF relay authorization rule succeeded.</returns>
+		public async Task WCFRelays_DeleteAuthorizationRuleAsync(string resourceGroupName, string namespaceName, string relayName, string authorizationRuleName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/wcfRelays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"/authorizationRules/"+ (authorizationRuleName==null? "" : System.Uri.EscapeDataString(authorizationRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1630,42 +1666,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AuthorizationRule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a WCF relay authorization rule.
-		/// WCFRelays_DeleteAuthorizationRule subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules/{authorizationRuleName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="namespaceName">The namespace name
-		/// Min length: 6
-		/// Max length: 50
-		// </param>
-		/// <param name="relayName">The relay name.
-		/// Min length: 1
-		// </param>
-		/// <param name="authorizationRuleName">The authorization rule name.
-		/// Min length: 1
-		// </param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Request to delete WCF relay authorization rule succeeded.</returns>
-		public async Task WCFRelays_DeleteAuthorizationRuleAsync(string resourceGroupName, string namespaceName, string relayName, string authorizationRuleName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Relay/namespaces/"+ (namespaceName==null? "" : System.Uri.EscapeDataString(namespaceName))+"/wcfRelays/"+ (relayName==null? "" : System.Uri.EscapeDataString(relayName))+"/authorizationRules/"+ (authorizationRuleName==null? "" : System.Uri.EscapeDataString(authorizationRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

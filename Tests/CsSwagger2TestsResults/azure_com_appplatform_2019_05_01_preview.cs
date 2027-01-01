@@ -1532,6 +1532,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Operation to delete a Service.
+		/// Services_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serviceName">The name of the Service resource.</param>
+		public async Task Services_DeleteAsync(Services_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a Service and its properties.
 		/// Services_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}
 		/// </summary>
@@ -1544,6 +1567,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ServiceResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Operation to update an exiting Service.
+		/// Services_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serviceName">The name of the Service resource.</param>
+		/// <param name="requestBody">Parameters for the update operation</param>
+		/// <returns>Success. The response describes the updated Service.</returns>
+		public async Task<ServiceResource> Services_UpdateAsync(Services_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, ServiceResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1587,58 +1639,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Operation to delete a Service.
-		/// Services_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serviceName">The name of the Service resource.</param>
-		public async Task Services_DeleteAsync(Services_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Operation to update an exiting Service.
-		/// Services_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serviceName">The name of the Service resource.</param>
-		/// <param name="requestBody">Parameters for the update operation</param>
-		/// <returns>Success. The response describes the updated Service.</returns>
-		public async Task<ServiceResource> Services_UpdateAsync(Services_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, ServiceResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ServiceResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Handles requests to list all resources in a Service.
 		/// Apps_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps
 		/// </summary>
@@ -1665,6 +1665,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Operation to delete an App.
+		/// Apps_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serviceName">The name of the Service resource.</param>
+		/// <param name="appName">The name of the App resource.</param>
+		/// <returns>Success. The response indicates the resource is deleted.</returns>
+		public async Task Apps_DeleteAsync(Apps_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get an App and its properties.
 		/// Apps_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}
 		/// </summary>
@@ -1679,6 +1704,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"?syncStatus=" + (syncStatus==null? "" : System.Uri.EscapeDataString(syncStatus))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Operation to update an exiting App.
+		/// Apps_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serviceName">The name of the Service resource.</param>
+		/// <param name="appName">The name of the App resource.</param>
+		/// <param name="requestBody">Parameters for the update operation</param>
+		/// <returns>Success. The response describes the updated App.</returns>
+		public async Task<AppResource> Apps_UpdateAsync(Apps_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, AppResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1723,61 +1778,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Operation to delete an App.
-		/// Apps_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serviceName">The name of the Service resource.</param>
-		/// <param name="appName">The name of the App resource.</param>
-		/// <returns>Success. The response indicates the resource is deleted.</returns>
-		public async Task Apps_DeleteAsync(Apps_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Operation to update an exiting App.
-		/// Apps_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serviceName">The name of the Service resource.</param>
-		/// <param name="appName">The name of the App resource.</param>
-		/// <param name="requestBody">Parameters for the update operation</param>
-		/// <returns>Success. The response describes the updated App.</returns>
-		public async Task<AppResource> Apps_UpdateAsync(Apps_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, AppResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AppResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Handles requests to list all resources in an App.
 		/// Bindings_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/bindings
 		/// </summary>
@@ -1805,6 +1805,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Operation to delete a Binding.
+		/// Bindings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/bindings/{bindingName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serviceName">The name of the Service resource.</param>
+		/// <param name="appName">The name of the App resource.</param>
+		/// <param name="bindingName">The name of the Binding resource.</param>
+		/// <returns>Success. The response indicates the resource is deleted.</returns>
+		public async Task Bindings_DeleteAsync(Bindings_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string bindingName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/bindings/"+ (bindingName==null? "" : System.Uri.EscapeDataString(bindingName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a Binding and its properties.
 		/// Bindings_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/bindings/{bindingName}
 		/// </summary>
@@ -1819,6 +1845,37 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/bindings/"+ (bindingName==null? "" : System.Uri.EscapeDataString(bindingName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BindingResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Operation to update an exiting Binding.
+		/// Bindings_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/bindings/{bindingName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serviceName">The name of the Service resource.</param>
+		/// <param name="appName">The name of the App resource.</param>
+		/// <param name="bindingName">The name of the Binding resource.</param>
+		/// <param name="requestBody">Parameters for the update operation</param>
+		/// <returns>Success. The response describes the updated Binding.</returns>
+		public async Task<BindingResource> Bindings_UpdateAsync(Bindings_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string bindingName, BindingResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/bindings/"+ (bindingName==null? "" : System.Uri.EscapeDataString(bindingName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1864,63 +1921,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Operation to delete a Binding.
-		/// Bindings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/bindings/{bindingName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serviceName">The name of the Service resource.</param>
-		/// <param name="appName">The name of the App resource.</param>
-		/// <param name="bindingName">The name of the Binding resource.</param>
-		/// <returns>Success. The response indicates the resource is deleted.</returns>
-		public async Task Bindings_DeleteAsync(Bindings_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string bindingName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/bindings/"+ (bindingName==null? "" : System.Uri.EscapeDataString(bindingName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Operation to update an exiting Binding.
-		/// Bindings_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/bindings/{bindingName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serviceName">The name of the Service resource.</param>
-		/// <param name="appName">The name of the App resource.</param>
-		/// <param name="bindingName">The name of the Binding resource.</param>
-		/// <param name="requestBody">Parameters for the update operation</param>
-		/// <returns>Success. The response describes the updated Binding.</returns>
-		public async Task<BindingResource> Bindings_UpdateAsync(Bindings_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string bindingName, BindingResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/bindings/"+ (bindingName==null? "" : System.Uri.EscapeDataString(bindingName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<BindingResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Handles requests to list all resources in an App.
 		/// Deployments_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/deployments
 		/// </summary>
@@ -1941,6 +1941,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeploymentResourceCollection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Operation to delete a Deployment.
+		/// Deployments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/deployments/{deploymentName}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serviceName">The name of the Service resource.</param>
+		/// <param name="appName">The name of the App resource.</param>
+		/// <param name="deploymentName">The name of the Deployment resource.</param>
+		/// <returns>Success. The response indicates the resource is deleted.</returns>
+		public async Task Deployments_DeleteAsync(Deployments_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string deploymentName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1977,8 +2003,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a new Deployment or update an exiting Deployment.
-		/// Deployments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/deployments/{deploymentName}
+		/// Operation to update an exiting Deployment.
+		/// Deployments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/deployments/{deploymentName}
 		/// </summary>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
@@ -1986,12 +2012,12 @@ namespace MyNS
 		/// <param name="serviceName">The name of the Service resource.</param>
 		/// <param name="appName">The name of the App resource.</param>
 		/// <param name="deploymentName">The name of the Deployment resource.</param>
-		/// <param name="requestBody">Parameters for the create or update operation</param>
+		/// <param name="requestBody">Parameters for the update operation</param>
 		/// <returns>Success. The response describes the updated Deployment.</returns>
-		public async Task<DeploymentResource> Deployments_CreateOrUpdateAsync(Deployments_CreateOrUpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string deploymentName, DeploymentResource requestBody)
+		public async Task<DeploymentResource> Deployments_UpdateAsync(Deployments_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string deploymentName, DeploymentResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2008,8 +2034,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Operation to delete a Deployment.
-		/// Deployments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/deployments/{deploymentName}
+		/// Create a new Deployment or update an exiting Deployment.
+		/// Deployments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/deployments/{deploymentName}
 		/// </summary>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
@@ -2017,38 +2043,12 @@ namespace MyNS
 		/// <param name="serviceName">The name of the Service resource.</param>
 		/// <param name="appName">The name of the App resource.</param>
 		/// <param name="deploymentName">The name of the Deployment resource.</param>
-		/// <returns>Success. The response indicates the resource is deleted.</returns>
-		public async Task Deployments_DeleteAsync(Deployments_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string deploymentName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Operation to update an exiting Deployment.
-		/// Deployments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppPlatform/Spring/{serviceName}/apps/{appName}/deployments/{deploymentName}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription ID which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serviceName">The name of the Service resource.</param>
-		/// <param name="appName">The name of the App resource.</param>
-		/// <param name="deploymentName">The name of the Deployment resource.</param>
-		/// <param name="requestBody">Parameters for the update operation</param>
+		/// <param name="requestBody">Parameters for the create or update operation</param>
 		/// <returns>Success. The response describes the updated Deployment.</returns>
-		public async Task<DeploymentResource> Deployments_UpdateAsync(Deployments_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string deploymentName, DeploymentResource requestBody)
+		public async Task<DeploymentResource> Deployments_CreateOrUpdateAsync(Deployments_CreateOrUpdateApi_version api_version, string subscriptionId, string resourceGroupName, string serviceName, string appName, string deploymentName, DeploymentResource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppPlatform/Spring/"+ (serviceName==null? "" : System.Uri.EscapeDataString(serviceName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"/deployments/"+ (deploymentName==null? "" : System.Uri.EscapeDataString(deploymentName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2356,21 +2356,14 @@ namespace MyNS
 		_2019Minus05Minus01Minuspreview = 0,
 	}
 	
-	public enum Services_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
-	public enum Services_CreateOrUpdateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
 	public enum Services_DeleteApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
+	public enum Services_GetApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
@@ -2384,21 +2377,14 @@ namespace MyNS
 		_2019Minus05Minus01Minuspreview = 0,
 	}
 	
+	public enum Services_CreateOrUpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
 	public enum Apps_ListApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
-	public enum Apps_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
-	public enum Apps_CreateOrUpdateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
@@ -2412,7 +2398,21 @@ namespace MyNS
 		_2019Minus05Minus01Minuspreview = 0,
 	}
 	
+	public enum Apps_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
 	public enum Apps_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
+	public enum Apps_CreateOrUpdateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
@@ -2426,21 +2426,14 @@ namespace MyNS
 		_2019Minus05Minus01Minuspreview = 0,
 	}
 	
-	public enum Bindings_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
-	public enum Bindings_CreateOrUpdateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
 	public enum Bindings_DeleteApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
+	public enum Bindings_GetApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
@@ -2454,21 +2447,14 @@ namespace MyNS
 		_2019Minus05Minus01Minuspreview = 0,
 	}
 	
+	public enum Bindings_CreateOrUpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
 	public enum Deployments_ListApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
-	public enum Deployments_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
-		_2019Minus05Minus01Minuspreview = 0,
-	}
-	
-	public enum Deployments_CreateOrUpdateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
@@ -2482,7 +2468,21 @@ namespace MyNS
 		_2019Minus05Minus01Minuspreview = 0,
 	}
 	
+	public enum Deployments_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
 	public enum Deployments_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]
+		_2019Minus05Minus01Minuspreview = 0,
+	}
+	
+	public enum Deployments_CreateOrUpdateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-05-01-preview")]

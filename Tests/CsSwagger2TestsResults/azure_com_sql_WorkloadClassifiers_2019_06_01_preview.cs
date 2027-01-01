@@ -180,6 +180,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a workload classifier.
+		/// WorkloadClassifiers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/workloadGroups/{workloadGroupName}/workloadClassifiers/{workloadClassifierName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serverName">The name of the server.</param>
+		/// <param name="databaseName">The name of the database.</param>
+		/// <param name="workloadGroupName">The name of the workload group from which to receive the classifier from.</param>
+		/// <param name="workloadClassifierName">The name of the workload classifier to delete.</param>
+		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">The API version to use for the request.</param>
+		/// <returns>Successfully deleted the workload classifier.</returns>
+		public async Task WorkloadClassifiers_DeleteAsync(string resourceGroupName, string serverName, string databaseName, string workloadGroupName, string workloadClassifierName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/workloadGroups/"+ (workloadGroupName==null? "" : System.Uri.EscapeDataString(workloadGroupName))+"/workloadClassifiers/"+ (workloadClassifierName==null? "" : System.Uri.EscapeDataString(workloadClassifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a workload classifier
 		/// WorkloadClassifiers_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/workloadGroups/{workloadGroupName}/workloadClassifiers/{workloadClassifierName}
 		/// </summary>
@@ -233,33 +260,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WorkloadClassifier>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a workload classifier.
-		/// WorkloadClassifiers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/workloadGroups/{workloadGroupName}/workloadClassifiers/{workloadClassifierName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serverName">The name of the server.</param>
-		/// <param name="databaseName">The name of the database.</param>
-		/// <param name="workloadGroupName">The name of the workload group from which to receive the classifier from.</param>
-		/// <param name="workloadClassifierName">The name of the workload classifier to delete.</param>
-		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">The API version to use for the request.</param>
-		/// <returns>Successfully deleted the workload classifier.</returns>
-		public async Task WorkloadClassifiers_DeleteAsync(string resourceGroupName, string serverName, string databaseName, string workloadGroupName, string workloadClassifierName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/workloadGroups/"+ (workloadGroupName==null? "" : System.Uri.EscapeDataString(workloadGroupName))+"/workloadClassifiers/"+ (workloadClassifierName==null? "" : System.Uri.EscapeDataString(workloadClassifierName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

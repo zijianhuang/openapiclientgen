@@ -1328,6 +1328,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a data manager resource in Microsoft Azure.
+		/// DataManagers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}
+		/// </summary>
+		/// <param name="subscriptionId">The Subscription Id</param>
+		/// <param name="resourceGroupName">The Resource Group Name</param>
+		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API Version</param>
+		public async Task DataManagers_DeleteAsync(string subscriptionId, string resourceGroupName, string dataManagerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about the specified data manager resource.
 		/// DataManagers_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}
 		/// </summary>
@@ -1343,6 +1369,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DataManager>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the properties of an existing data manager resource.
+		/// DataManagers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}
+		/// </summary>
+		/// <param name="subscriptionId">The Subscription Id</param>
+		/// <param name="resourceGroupName">The Resource Group Name</param>
+		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API Version</param>
+		/// <param name="requestBody">Data manager resource details from request body.</param>
+		/// <returns>Data Manager Resource object.</returns>
+		public async Task<DataManager> DataManagers_UpdateAsync(string subscriptionId, string resourceGroupName, string dataManagerName, string api_version, DataManagerUpdateParameter requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1374,64 +1432,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DataManager>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a data manager resource in Microsoft Azure.
-		/// DataManagers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}
-		/// </summary>
-		/// <param name="subscriptionId">The Subscription Id</param>
-		/// <param name="resourceGroupName">The Resource Group Name</param>
-		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API Version</param>
-		public async Task DataManagers_DeleteAsync(string subscriptionId, string resourceGroupName, string dataManagerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the properties of an existing data manager resource.
-		/// DataManagers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}
-		/// </summary>
-		/// <param name="subscriptionId">The Subscription Id</param>
-		/// <param name="resourceGroupName">The Resource Group Name</param>
-		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API Version</param>
-		/// <param name="requestBody">Data manager resource details from request body.</param>
-		/// <returns>Data Manager Resource object.</returns>
-		public async Task<DataManager> DataManagers_UpdateAsync(string subscriptionId, string resourceGroupName, string dataManagerName, string api_version, DataManagerUpdateParameter requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1538,6 +1538,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// This method deletes the given job definition.
+		/// JobDefinitions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}/dataServices/{dataServiceName}/jobDefinitions/{jobDefinitionName}
+		/// </summary>
+		/// <param name="dataServiceName">The data service type of the job definition.</param>
+		/// <param name="jobDefinitionName">The job definition name to be deleted.</param>
+		/// <param name="subscriptionId">The Subscription Id</param>
+		/// <param name="resourceGroupName">The Resource Group Name</param>
+		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API Version</param>
+		public async Task JobDefinitions_DeleteAsync(string dataServiceName, string jobDefinitionName, string subscriptionId, string resourceGroupName, string dataManagerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"/dataServices/"+ (dataServiceName==null? "" : System.Uri.EscapeDataString(dataServiceName))+"/jobDefinitions/"+ (jobDefinitionName==null? "" : System.Uri.EscapeDataString(jobDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// This method gets job definition object by name.
 		/// JobDefinitions_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}/dataServices/{dataServiceName}/jobDefinitions/{jobDefinitionName}
 		/// </summary>
@@ -1595,34 +1623,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<JobDefinition>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// This method deletes the given job definition.
-		/// JobDefinitions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}/dataServices/{dataServiceName}/jobDefinitions/{jobDefinitionName}
-		/// </summary>
-		/// <param name="dataServiceName">The data service type of the job definition.</param>
-		/// <param name="jobDefinitionName">The job definition name to be deleted.</param>
-		/// <param name="subscriptionId">The Subscription Id</param>
-		/// <param name="resourceGroupName">The Resource Group Name</param>
-		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API Version</param>
-		public async Task JobDefinitions_DeleteAsync(string dataServiceName, string jobDefinitionName, string subscriptionId, string resourceGroupName, string dataManagerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"/dataServices/"+ (dataServiceName==null? "" : System.Uri.EscapeDataString(dataServiceName))+"/jobDefinitions/"+ (jobDefinitionName==null? "" : System.Uri.EscapeDataString(jobDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1905,6 +1905,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// This method deletes the given data store/repository.
+		/// DataStores_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}/dataStores/{dataStoreName}
+		/// </summary>
+		/// <param name="dataStoreName">The data store/repository name to be deleted.</param>
+		/// <param name="subscriptionId">The Subscription Id</param>
+		/// <param name="resourceGroupName">The Resource Group Name</param>
+		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="api_version">The API Version</param>
+		public async Task DataStores_DeleteAsync(string dataStoreName, string subscriptionId, string resourceGroupName, string dataManagerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"/dataStores/"+ (dataStoreName==null? "" : System.Uri.EscapeDataString(dataStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// This method gets the data store/repository by name.
 		/// DataStores_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}/dataStores/{dataStoreName}
 		/// </summary>
@@ -1960,33 +1987,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DataStore>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// This method deletes the given data store/repository.
-		/// DataStores_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridData/dataManagers/{dataManagerName}/dataStores/{dataStoreName}
-		/// </summary>
-		/// <param name="dataStoreName">The data store/repository name to be deleted.</param>
-		/// <param name="subscriptionId">The Subscription Id</param>
-		/// <param name="resourceGroupName">The Resource Group Name</param>
-		/// <param name="dataManagerName">The name of the DataManager Resource within the specified resource group. DataManager names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="api_version">The API Version</param>
-		public async Task DataStores_DeleteAsync(string dataStoreName, string subscriptionId, string resourceGroupName, string dataManagerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.HybridData/dataManagers/"+ (dataManagerName==null? "" : System.Uri.EscapeDataString(dataManagerName))+"/dataStores/"+ (dataStoreName==null? "" : System.Uri.EscapeDataString(dataStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

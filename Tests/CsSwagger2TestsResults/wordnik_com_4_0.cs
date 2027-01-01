@@ -1155,6 +1155,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing WordList
+		/// DeleteWordList wordList.json/{permalink}
+		/// </summary>
+		/// <param name="permalink">ID of WordList to delete</param>
+		/// <returns>No response was specified</returns>
+		public async Task DeleteWordListAsync(string permalink)
+		{
+			var requestUri = "wordList.json/"+ (permalink==null? "" : System.Uri.EscapeDataString(permalink));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Fetches a WordList by ID
 		/// GetWordListByPermalink wordList.json/{permalink}
 		/// </summary>
@@ -1188,27 +1209,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing WordList
-		/// DeleteWordList wordList.json/{permalink}
-		/// </summary>
-		/// <param name="permalink">ID of WordList to delete</param>
-		/// <returns>No response was specified</returns>
-		public async Task DeleteWordListAsync(string permalink)
-		{
-			var requestUri = "wordList.json/"+ (permalink==null? "" : System.Uri.EscapeDataString(permalink));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

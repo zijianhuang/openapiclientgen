@@ -215,6 +215,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a virtual cluster.
+		/// VirtualClusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/virtualClusters/{virtualClusterName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="virtualClusterName">The name of the virtual cluster.</param>
+		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">The API version to use for the request.</param>
+		/// <returns>Successfully deleted the virtual cluster.</returns>
+		public async Task VirtualClusters_DeleteAsync(string resourceGroupName, string virtualClusterName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/virtualClusters/"+ (virtualClusterName==null? "" : System.Uri.EscapeDataString(virtualClusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a virtual cluster.
 		/// VirtualClusters_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/virtualClusters/{virtualClusterName}
 		/// </summary>
@@ -233,30 +257,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<VirtualCluster>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a virtual cluster.
-		/// VirtualClusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/virtualClusters/{virtualClusterName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="virtualClusterName">The name of the virtual cluster.</param>
-		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">The API version to use for the request.</param>
-		/// <returns>Successfully deleted the virtual cluster.</returns>
-		public async Task VirtualClusters_DeleteAsync(string resourceGroupName, string virtualClusterName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/virtualClusters/"+ (virtualClusterName==null? "" : System.Uri.EscapeDataString(virtualClusterName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

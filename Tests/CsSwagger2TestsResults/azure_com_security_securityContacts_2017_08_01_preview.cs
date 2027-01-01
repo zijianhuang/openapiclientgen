@@ -146,6 +146,28 @@ namespace MyNS
 		
 		/// <summary>
 		/// Security contact configurations for the subscription
+		/// SecurityContacts_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="subscriptionId">Azure subscription ID</param>
+		/// <param name="securityContactName">Name of the security contact object</param>
+		public async Task SecurityContacts_DeleteAsync(string api_version, string subscriptionId, string securityContactName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Security contact configurations for the subscription
 		/// SecurityContacts_Get subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
 		/// </summary>
 		/// <param name="api_version">API version for the operation</param>
@@ -156,6 +178,34 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SecurityContact>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Security contact configurations for the subscription
+		/// SecurityContacts_Update subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="subscriptionId">Azure subscription ID</param>
+		/// <param name="securityContactName">Name of the security contact object</param>
+		/// <param name="requestBody">Security contact object</param>
+		/// <returns>OK</returns>
+		public async Task<SecurityContact> SecurityContacts_UpdateAsync(string api_version, string subscriptionId, string securityContactName, SecurityContact requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -182,56 +232,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SecurityContact>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Security contact configurations for the subscription
-		/// SecurityContacts_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="subscriptionId">Azure subscription ID</param>
-		/// <param name="securityContactName">Name of the security contact object</param>
-		public async Task SecurityContacts_DeleteAsync(string api_version, string subscriptionId, string securityContactName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Security contact configurations for the subscription
-		/// SecurityContacts_Update subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="subscriptionId">Azure subscription ID</param>
-		/// <param name="securityContactName">Name of the security contact object</param>
-		/// <param name="requestBody">Security contact object</param>
-		/// <returns>OK</returns>
-		public async Task<SecurityContact> SecurityContacts_UpdateAsync(string api_version, string subscriptionId, string securityContactName, SecurityContact requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

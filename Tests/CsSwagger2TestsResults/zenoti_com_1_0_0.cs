@@ -2056,7 +2056,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class Object
+	public class Object : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3148,7 +3148,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class CancelReservationRequest
+	public class CancelReservationRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6313,7 +6313,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class GUID
+	public class GUID : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6778,7 +6778,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class GetCatalogAvaliableSlotsRequest
+	public class GetCatalogAvaliableSlotsRequest : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -13084,7 +13084,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class Guid
+	public class Guid : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -17207,7 +17207,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class Payroll
+	public class Payroll : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -18997,34 +18997,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Update the appointment
-		/// API is used to update the existing appointment.
-		/// V1AppointmentsPut v1/appointments
-		/// </summary>
-		/// <returns>Status 200</returns>
-		public async Task V1AppointmentsPutAsync(Appointment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "v1/appointments";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Creates a confirmed Appointment
 		/// API is used to create a confirmed appointment. It is expected that following information is sent as the request body.
 		/// 
@@ -19054,6 +19026,34 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update the appointment
+		/// API is used to update the existing appointment.
+		/// V1AppointmentsPut v1/appointments
+		/// </summary>
+		/// <returns>Status 200</returns>
+		public async Task V1AppointmentsPutAsync(Appointment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "v1/appointments";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -21232,46 +21232,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Verify an OTP
-		/// API can be used to check if the provided OTP matches with the issued OTP to a given email address or phone number.
-		/// 
-		/// PUT method has been used for security reasons. Following request has to be sent in the body.
-		/// 
-		/// ```
-		/// {
-		/// "VerificationId": "4d0cf94f-be9a-43b1-9b7b-8aab57fbc7e2",
-		/// "OTP": "234954",
-		/// "CenterId": "3ECC3E05-8AAF-4792-BA0A-EC3D822FA6C5"
-		/// }
-		/// ```
-		/// V1OtpPut v1/otp
-		/// </summary>
-		/// <returns>Status 200</returns>
-		public async Task<string> V1OtpPutAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "v1/otp";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create an OTP
 		/// API is used to create an OTP associated with a provided email address or phone number.  Below are the samples. The user has to pass either email or phone number (but not both) in the  request body.
 		/// 
@@ -21307,6 +21267,46 @@ namespace MyNS
 		{
 			var requestUri = "v1/otp";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Verify an OTP
+		/// API can be used to check if the provided OTP matches with the issued OTP to a given email address or phone number.
+		/// 
+		/// PUT method has been used for security reasons. Following request has to be sent in the body.
+		/// 
+		/// ```
+		/// {
+		/// "VerificationId": "4d0cf94f-be9a-43b1-9b7b-8aab57fbc7e2",
+		/// "OTP": "234954",
+		/// "CenterId": "3ECC3E05-8AAF-4792-BA0A-EC3D822FA6C5"
+		/// }
+		/// ```
+		/// V1OtpPut v1/otp
+		/// </summary>
+		/// <returns>Status 200</returns>
+		public async Task<string> V1OtpPutAsync(string requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "v1/otp";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
@@ -21796,6 +21796,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an Opportunity
+		/// V2Opportunities_OpportunityIdDelete v2/opportunities/{OpportunityId}
+		/// </summary>
+		/// <returns>Status 200</returns>
+		public async Task<string> V2Opportunities_OpportunityIdDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "v2/opportunities/{OpportunityId}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets Details of an opportunity
 		/// V2Opportunities_OpportunityIdGet v2/opportunities/{OpportunityId}
 		/// </summary>
@@ -21864,33 +21891,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an Opportunity
-		/// V2Opportunities_OpportunityIdDelete v2/opportunities/{OpportunityId}
-		/// </summary>
-		/// <returns>Status 200</returns>
-		public async Task<string> V2Opportunities_OpportunityIdDeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "v2/opportunities/{OpportunityId}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);

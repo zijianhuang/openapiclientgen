@@ -1118,6 +1118,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Cognitive Services account from the resource group.
+		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
+		/// <param name="accountName">The name of Cognitive Services account.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request. Current version is 2017-04-18</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
+		public async Task Accounts_DeleteAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CognitiveServices/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a Cognitive Services account specified by the parameters.
 		/// Accounts_GetProperties subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}
 		/// </summary>
@@ -1160,65 +1187,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create Cognitive Services Account. Accounts is a resource group wide resource type. It holds the keys for developer to access intelligent APIs. It's also the resource type for billing.
-		/// Accounts_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
-		/// <param name="accountName">The name of Cognitive Services account.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request. Current version is 2017-04-18</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <param name="requestBody">The parameters to provide for the created account.</param>
-		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
-		public async Task<CognitiveServicesAccount> Accounts_CreateAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId, CognitiveServicesAccount requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CognitiveServices/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CognitiveServicesAccount>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Cognitive Services account from the resource group.
-		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
-		/// <param name="accountName">The name of Cognitive Services account.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request. Current version is 2017-04-18</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
-		public async Task Accounts_DeleteAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CognitiveServices/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates a Cognitive Services account
 		/// Accounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}
 		/// </summary>
@@ -1235,6 +1203,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CognitiveServices/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CognitiveServicesAccount>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create Cognitive Services Account. Accounts is a resource group wide resource type. It holds the keys for developer to access intelligent APIs. It's also the resource type for billing.
+		/// Accounts_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group within the user's subscription.</param>
+		/// <param name="accountName">The name of Cognitive Services account.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request. Current version is 2017-04-18</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <param name="requestBody">The parameters to provide for the created account.</param>
+		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
+		public async Task<CognitiveServicesAccount> Accounts_CreateAsync(string resourceGroupName, string accountName, string api_version, string subscriptionId, CognitiveServicesAccount requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CognitiveServices/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

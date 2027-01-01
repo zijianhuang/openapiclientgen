@@ -91,7 +91,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ServiceTypeDeltaHealthPolicyMap
+	public class ServiceTypeDeltaHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -103,7 +103,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ApplicationDeltaHealthPolicyMap
+	public class ApplicationDeltaHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -166,7 +166,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ServiceTypeHealthPolicyMap
+	public class ServiceTypeHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -178,7 +178,7 @@ namespace MyNS
 	///
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ApplicationHealthPolicyMap
+	public class ApplicationHealthPolicyMap : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1760,6 +1760,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Service Fabric cluster resource.
+		/// Delete a Service Fabric cluster resource with the specified name.
+		/// Clusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="clusterName">The name of the cluster resource.</param>
+		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
+		/// <param name="subscriptionId">The customer subscription identifier.</param>
+		/// <returns>The operation completed successfully.</returns>
+		public async Task Clusters_DeleteAsync(string resourceGroupName, string clusterName, Clusters_DeleteApi_version api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Service Fabric cluster resource.
 		/// Get a Service Fabric cluster resource created or in the process of being created in the specified resource group.
 		/// Clusters_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}
@@ -1773,6 +1798,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Cluster>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the configuration of a Service Fabric cluster resource.
+		/// Update the configuration of a Service Fabric cluster resource with the specified name.
+		/// Clusters_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="clusterName">The name of the cluster resource.</param>
+		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
+		/// <param name="subscriptionId">The customer subscription identifier.</param>
+		/// <param name="requestBody">The parameters which contains the property value and property name which used to update the cluster configuration.</param>
+		/// <returns>The operation completed successfully.</returns>
+		public async Task<Cluster> Clusters_UpdateAsync(string resourceGroupName, string clusterName, Clusters_UpdateApi_version api_version, string subscriptionId, ClusterUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1801,61 +1856,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Cluster>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Service Fabric cluster resource.
-		/// Delete a Service Fabric cluster resource with the specified name.
-		/// Clusters_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="clusterName">The name of the cluster resource.</param>
-		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
-		/// <param name="subscriptionId">The customer subscription identifier.</param>
-		/// <returns>The operation completed successfully.</returns>
-		public async Task Clusters_DeleteAsync(string resourceGroupName, string clusterName, Clusters_DeleteApi_version api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the configuration of a Service Fabric cluster resource.
-		/// Update the configuration of a Service Fabric cluster resource with the specified name.
-		/// Clusters_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="clusterName">The name of the cluster resource.</param>
-		/// <param name="api_version">The version of the Service Fabric resource provider API. This is a required parameter and it's value must be "2019-03-01" for this specification.</param>
-		/// <param name="subscriptionId">The customer subscription identifier.</param>
-		/// <param name="requestBody">The parameters which contains the property value and property name which used to update the cluster configuration.</param>
-		/// <returns>The operation completed successfully.</returns>
-		public async Task<Cluster> Clusters_UpdateAsync(string resourceGroupName, string clusterName, Clusters_UpdateApi_version api_version, string subscriptionId, ClusterUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServiceFabric/clusters/"+ (clusterName==null? "" : System.Uri.EscapeDataString(clusterName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1933,20 +1933,6 @@ namespace MyNS
 		_2019Minus03Minus01 = 0,
 	}
 	
-	public enum Clusters_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-03-01")]
-		_2019Minus03Minus01 = 0,
-	}
-	
-	public enum Clusters_CreateOrUpdateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-03-01")]
-		_2019Minus03Minus01 = 0,
-	}
-	
 	public enum Clusters_DeleteApi_version
 	{
 		
@@ -1954,7 +1940,21 @@ namespace MyNS
 		_2019Minus03Minus01 = 0,
 	}
 	
+	public enum Clusters_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-03-01")]
+		_2019Minus03Minus01 = 0,
+	}
+	
 	public enum Clusters_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-03-01")]
+		_2019Minus03Minus01 = 0,
+	}
+	
+	public enum Clusters_CreateOrUpdateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2019-03-01")]

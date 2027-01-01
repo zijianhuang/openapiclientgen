@@ -340,6 +340,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// User this method to deletes the device security group.
+		/// DeviceSecurityGroups_Delete {resourceId}/providers/Microsoft.Security/deviceSecurityGroups/{deviceSecurityGroupName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="resourceId">The identifier of the resource.</param>
+		/// <param name="deviceSecurityGroupName">The name of the device security group. Note that the name of the device security group is case insensitive.</param>
+		/// <returns>Device security group has been deleted.</returns>
+		public async Task DeviceSecurityGroups_DeleteAsync(string api_version, string resourceId, string deviceSecurityGroupName)
+		{
+			var requestUri = ""+ (resourceId==null? "" : System.Uri.EscapeDataString(resourceId))+"/providers/Microsoft.Security/deviceSecurityGroups/"+ (deviceSecurityGroupName==null? "" : System.Uri.EscapeDataString(deviceSecurityGroupName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Use this method to get the device security group for the specified IoT Hub resource.
 		/// DeviceSecurityGroups_Get {resourceId}/providers/Microsoft.Security/deviceSecurityGroups/{deviceSecurityGroupName}
 		/// </summary>
@@ -385,29 +408,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DeviceSecurityGroup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// User this method to deletes the device security group.
-		/// DeviceSecurityGroups_Delete {resourceId}/providers/Microsoft.Security/deviceSecurityGroups/{deviceSecurityGroupName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="resourceId">The identifier of the resource.</param>
-		/// <param name="deviceSecurityGroupName">The name of the device security group. Note that the name of the device security group is case insensitive.</param>
-		/// <returns>Device security group has been deleted.</returns>
-		public async Task DeviceSecurityGroups_DeleteAsync(string api_version, string resourceId, string deviceSecurityGroupName)
-		{
-			var requestUri = ""+ (resourceId==null? "" : System.Uri.EscapeDataString(resourceId))+"/providers/Microsoft.Security/deviceSecurityGroups/"+ (deviceSecurityGroupName==null? "" : System.Uri.EscapeDataString(deviceSecurityGroupName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

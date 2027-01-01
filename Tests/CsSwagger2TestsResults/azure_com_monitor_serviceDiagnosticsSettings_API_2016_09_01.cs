@@ -284,17 +284,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update new diagnostic settings for the specified resource. **WARNING**: This method will be deprecated in future releases.
-		/// ServiceDiagnosticSettings_CreateOrUpdate {resourceUri}/providers/microsoft.insights/diagnosticSettings/service
+		/// Updates an existing ServiceDiagnosticSettingsResource. To update other fields use the CreateOrUpdate method. **WARNING**: This method will be deprecated in future releases.
+		/// ServiceDiagnosticSettings_Update {resourceUri}/providers/microsoft.insights/diagnosticSettings/service
 		/// </summary>
 		/// <param name="resourceUri">The identifier of the resource.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>Successful request to create a service diagnostic setting</returns>
-		public async Task<ServiceDiagnosticSettingsResource> ServiceDiagnosticSettings_CreateOrUpdateAsync(string resourceUri, string api_version, ServiceDiagnosticSettingsResource requestBody)
+		/// <returns>An existing service diagnostics setting resource was successfully updated.</returns>
+		public async Task<ServiceDiagnosticSettingsResource> ServiceDiagnosticSettings_UpdateAsync(string resourceUri, string api_version, ServiceDiagnosticSettingsResourcePatch requestBody)
 		{
 			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/diagnosticSettings/service&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -311,17 +311,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates an existing ServiceDiagnosticSettingsResource. To update other fields use the CreateOrUpdate method. **WARNING**: This method will be deprecated in future releases.
-		/// ServiceDiagnosticSettings_Update {resourceUri}/providers/microsoft.insights/diagnosticSettings/service
+		/// Create or update new diagnostic settings for the specified resource. **WARNING**: This method will be deprecated in future releases.
+		/// ServiceDiagnosticSettings_CreateOrUpdate {resourceUri}/providers/microsoft.insights/diagnosticSettings/service
 		/// </summary>
 		/// <param name="resourceUri">The identifier of the resource.</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>An existing service diagnostics setting resource was successfully updated.</returns>
-		public async Task<ServiceDiagnosticSettingsResource> ServiceDiagnosticSettings_UpdateAsync(string resourceUri, string api_version, ServiceDiagnosticSettingsResourcePatch requestBody)
+		/// <returns>Successful request to create a service diagnostic setting</returns>
+		public async Task<ServiceDiagnosticSettingsResource> ServiceDiagnosticSettings_CreateOrUpdateAsync(string resourceUri, string api_version, ServiceDiagnosticSettingsResource requestBody)
 		{
 			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/microsoft.insights/diagnosticSettings/service&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

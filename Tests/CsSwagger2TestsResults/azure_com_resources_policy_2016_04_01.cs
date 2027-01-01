@@ -258,6 +258,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a policy definition.
+		/// PolicyDefinitions_Delete subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policydefinitions/{policyDefinitionName}
+		/// </summary>
+		/// <param name="policyDefinitionName">The name of the policy definition to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task PolicyDefinitions_DeleteAsync(string policyDefinitionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/policydefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the policy definition.
 		/// PolicyDefinitions_Get subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policydefinitions/{policyDefinitionName}
 		/// </summary>
@@ -296,29 +319,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a policy definition.
-		/// PolicyDefinitions_Delete subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policydefinitions/{policyDefinitionName}
-		/// </summary>
-		/// <param name="policyDefinitionName">The name of the policy definition to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task PolicyDefinitions_DeleteAsync(string policyDefinitionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/policydefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -393,6 +393,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a policy assignment by ID.
+		/// When providing a scope for the assignment, use '/subscriptions/{subscription-id}/' for subscriptions, '/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}' for resource groups, and '/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/{resource-provider-namespace}/{resource-type}/{resource-name}' for resources.
+		/// PolicyAssignments_DeleteById {policyAssignmentId}
+		/// </summary>
+		/// <param name="policyAssignmentId">The ID of the policy assignment to delete. Use the format '/{scope}/providers/Microsoft.Authorization/policyAssignments/{policy-assignment-name}'.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <returns>OK - Returns information about the policy assignment.</returns>
+		public async Task<PolicyAssignment> PolicyAssignments_DeleteByIdAsync(string policyAssignmentId, string api_version)
+		{
+			var requestUri = ""+ (policyAssignmentId==null? "" : System.Uri.EscapeDataString(policyAssignmentId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PolicyAssignment>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a policy assignment by ID.
 		/// When providing a scope for the assignment, use '/subscriptions/{subscription-id}/' for subscriptions, '/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}' for resource groups, and '/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/{resource-provider-namespace}/{resource-type}/{resource-name}' for resources.
 		/// PolicyAssignments_GetById {policyAssignmentId}
@@ -443,16 +468,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a policy assignment by ID.
-		/// When providing a scope for the assignment, use '/subscriptions/{subscription-id}/' for subscriptions, '/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}' for resource groups, and '/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/{resource-provider-namespace}/{resource-type}/{resource-name}' for resources.
-		/// PolicyAssignments_DeleteById {policyAssignmentId}
+		/// Deletes a policy assignment.
+		/// PolicyAssignments_Delete {scope}/providers/Microsoft.Authorization/policyassignments/{policyAssignmentName}
 		/// </summary>
-		/// <param name="policyAssignmentId">The ID of the policy assignment to delete. Use the format '/{scope}/providers/Microsoft.Authorization/policyAssignments/{policy-assignment-name}'.</param>
+		/// <param name="scope">The scope of the policy assignment.</param>
+		/// <param name="policyAssignmentName">The name of the policy assignment to delete.</param>
 		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <returns>OK - Returns information about the policy assignment.</returns>
-		public async Task<PolicyAssignment> PolicyAssignments_DeleteByIdAsync(string policyAssignmentId, string api_version)
+		/// <returns>OK - Returns information about the deleted assignment.</returns>
+		public async Task<PolicyAssignment> PolicyAssignments_DeleteAsync(string scope, string policyAssignmentName, string api_version)
 		{
-			var requestUri = ""+ (policyAssignmentId==null? "" : System.Uri.EscapeDataString(policyAssignmentId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/policyassignments/"+ (policyAssignmentName==null? "" : System.Uri.EscapeDataString(policyAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -511,31 +536,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a policy assignment.
-		/// PolicyAssignments_Delete {scope}/providers/Microsoft.Authorization/policyassignments/{policyAssignmentName}
-		/// </summary>
-		/// <param name="scope">The scope of the policy assignment.</param>
-		/// <param name="policyAssignmentName">The name of the policy assignment to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <returns>OK - Returns information about the deleted assignment.</returns>
-		public async Task<PolicyAssignment> PolicyAssignments_DeleteAsync(string scope, string policyAssignmentName, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/policyassignments/"+ (policyAssignmentName==null? "" : System.Uri.EscapeDataString(policyAssignmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PolicyAssignment>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

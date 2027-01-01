@@ -437,19 +437,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a new storage farm.
-		/// Farms_Create subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Storage.Admin/farms/{farmId}
+		/// Update an existing storage farm.
+		/// Farms_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Storage.Admin/farms/{farmId}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription Id.</param>
+		/// <param name="api_version">REST Api Version.</param>
 		/// <param name="resourceGroupName">Resource group name.</param>
 		/// <param name="farmId">Farm Id.</param>
-		/// <param name="api_version">REST Api Version.</param>
-		/// <param name="requestBody">Parameters used to create a farm</param>
-		/// <returns>OK -- The new storage farm has been created.</returns>
-		public async Task<Farm> Farms_CreateAsync(string subscriptionId, string resourceGroupName, string farmId, string api_version, FarmCreationProperties requestBody)
+		/// <param name="requestBody">Farm to update.</param>
+		/// <returns>OK -- The properties and settings of storage farm have been updated.</returns>
+		public async Task<Farm> Farms_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string farmId, Farm requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Storage.Admin/farms/"+ (farmId==null? "" : System.Uri.EscapeDataString(farmId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -466,19 +466,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Update an existing storage farm.
-		/// Farms_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Storage.Admin/farms/{farmId}
+		/// Create a new storage farm.
+		/// Farms_Create subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Storage.Admin/farms/{farmId}
 		/// </summary>
 		/// <param name="subscriptionId">Subscription Id.</param>
-		/// <param name="api_version">REST Api Version.</param>
 		/// <param name="resourceGroupName">Resource group name.</param>
 		/// <param name="farmId">Farm Id.</param>
-		/// <param name="requestBody">Farm to update.</param>
-		/// <returns>OK -- The properties and settings of storage farm have been updated.</returns>
-		public async Task<Farm> Farms_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string farmId, Farm requestBody)
+		/// <param name="api_version">REST Api Version.</param>
+		/// <param name="requestBody">Parameters used to create a farm</param>
+		/// <returns>OK -- The new storage farm has been created.</returns>
+		public async Task<Farm> Farms_CreateAsync(string subscriptionId, string resourceGroupName, string farmId, string api_version, FarmCreationProperties requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Storage.Admin/farms/"+ (farmId==null? "" : System.Uri.EscapeDataString(farmId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

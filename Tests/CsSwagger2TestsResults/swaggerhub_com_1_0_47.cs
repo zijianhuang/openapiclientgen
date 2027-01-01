@@ -365,6 +365,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified API
+		/// DeleteApi apis/{owner}/{api}
+		/// </summary>
+		/// <param name="owner">API owner (user or organization, case-sensitive)</param>
+		/// <param name="api">API name (case-sensitive)</param>
+		/// <returns>The API was successfully deleted</returns>
+		public async Task DeleteApiAsync(string owner, string api)
+		{
+			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves an APIs.json listing for all API versions for this owner and API
 		/// GetApiVersions apis/{owner}/{api}
 		/// </summary>
@@ -423,15 +445,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified API
-		/// DeleteApi apis/{owner}/{api}
+		/// Deletes API's collaboration
+		/// DeleteCollaboration apis/{owner}/{api}/.collaboration
 		/// </summary>
 		/// <param name="owner">API owner (user or organization, case-sensitive)</param>
 		/// <param name="api">API name (case-sensitive)</param>
-		/// <returns>The API was successfully deleted</returns>
-		public async Task DeleteApiAsync(string owner, string api)
+		public async Task DeleteCollaborationAsync(string owner, string api)
 		{
-			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api));
+			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/.collaboration";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -492,14 +513,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes API's collaboration
-		/// DeleteCollaboration apis/{owner}/{api}/.collaboration
+		/// Deletes a particular version of the specified API
+		/// DeleteApiVersion apis/{owner}/{api}/{version}
 		/// </summary>
 		/// <param name="owner">API owner (user or organization, case-sensitive)</param>
 		/// <param name="api">API name (case-sensitive)</param>
-		public async Task DeleteCollaborationAsync(string owner, string api)
+		/// <param name="version">Version identifier (case-sensitive)</param>
+		/// <returns>The API version was successfully deleted</returns>
+		public async Task DeleteApiVersionAsync(string owner, string api, string version)
 		{
-			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/.collaboration";
+			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -530,29 +553,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a particular version of the specified API
-		/// DeleteApiVersion apis/{owner}/{api}/{version}
-		/// </summary>
-		/// <param name="owner">API owner (user or organization, case-sensitive)</param>
-		/// <param name="api">API name (case-sensitive)</param>
-		/// <param name="version">Version identifier (case-sensitive)</param>
-		/// <returns>The API version was successfully deleted</returns>
-		public async Task DeleteApiVersionAsync(string owner, string api, string version)
-		{
-			var requestUri = "apis/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (api==null? "" : System.Uri.EscapeDataString(api))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -703,6 +703,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified domain
+		/// DeleteDomain domains/{owner}/{domain}
+		/// </summary>
+		/// <param name="owner">Domain owner (user or organization, case-sensitive)</param>
+		/// <param name="domain">Domain name (case-sensitive)</param>
+		/// <param name="force">Force update</param>
+		/// <returns>The domain was successfully deleted</returns>
+		public async Task DeleteDomainAsync(string owner, string domain, bool force)
+		{
+			var requestUri = "domains/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (domain==null? "" : System.Uri.EscapeDataString(domain))+"&force="+force;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves an APIs.json listing for all domain versions for this owner and domain
 		/// GetDomainVersions domains/{owner}/{domain}
 		/// </summary>
@@ -755,16 +778,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified domain
-		/// DeleteDomain domains/{owner}/{domain}
+		/// Deletes a particular version of the specified domain
+		/// DeleteDomainVersion domains/{owner}/{domain}/{version}
 		/// </summary>
 		/// <param name="owner">Domain owner (user or organization, case-sensitive)</param>
 		/// <param name="domain">Domain name (case-sensitive)</param>
+		/// <param name="version">Version identifier (case-sensitive)</param>
 		/// <param name="force">Force update</param>
-		/// <returns>The domain was successfully deleted</returns>
-		public async Task DeleteDomainAsync(string owner, string domain, bool force)
+		/// <returns>The domain version was successfully deleted</returns>
+		public async Task DeleteDomainVersionAsync(string owner, string domain, string version, bool force)
 		{
-			var requestUri = "domains/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (domain==null? "" : System.Uri.EscapeDataString(domain))+"&force="+force;
+			var requestUri = "domains/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (domain==null? "" : System.Uri.EscapeDataString(domain))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"&force="+force;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -795,30 +819,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<string>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a particular version of the specified domain
-		/// DeleteDomainVersion domains/{owner}/{domain}/{version}
-		/// </summary>
-		/// <param name="owner">Domain owner (user or organization, case-sensitive)</param>
-		/// <param name="domain">Domain name (case-sensitive)</param>
-		/// <param name="version">Version identifier (case-sensitive)</param>
-		/// <param name="force">Force update</param>
-		/// <returns>The domain version was successfully deleted</returns>
-		public async Task DeleteDomainVersionAsync(string owner, string domain, string version, bool force)
-		{
-			var requestUri = "domains/"+ (owner==null? "" : System.Uri.EscapeDataString(owner))+"/"+ (domain==null? "" : System.Uri.EscapeDataString(domain))+"/"+ (version==null? "" : System.Uri.EscapeDataString(version))+"&force="+force;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

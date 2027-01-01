@@ -783,6 +783,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a DNS zone. WARNING: All DNS records in the zone will also be deleted. This operation cannot be undone.
+		/// Zones_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
+		/// <param name="api_version">Specifies the API version.</param>
+		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
+		/// <returns>The DNS zone has been deleted.</returns>
+		public async Task Zones_DeleteAsync(string resourceGroupName, string zoneName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a DNS zone. Retrieves the zone properties, but not the record sets within the zone.
 		/// Zones_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}
 		/// </summary>
@@ -795,6 +819,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Zone>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a DNS zone. Does not modify DNS records within the zone.
+		/// Zones_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
+		/// <param name="api_version">Specifies the API version.</param>
+		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
+		/// <param name="requestBody">Parameters supplied to the Update operation.</param>
+		/// <returns>The DNS zone has been updated.</returns>
+		public async Task<Zone> Zones_UpdateAsync(string resourceGroupName, string zoneName, string api_version, string subscriptionId, ZoneUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -822,59 +875,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Zone>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a DNS zone. WARNING: All DNS records in the zone will also be deleted. This operation cannot be undone.
-		/// Zones_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
-		/// <param name="api_version">Specifies the API version.</param>
-		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
-		/// <returns>The DNS zone has been deleted.</returns>
-		public async Task Zones_DeleteAsync(string resourceGroupName, string zoneName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a DNS zone. Does not modify DNS records within the zone.
-		/// Zones_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
-		/// <param name="api_version">Specifies the API version.</param>
-		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
-		/// <param name="requestBody">Parameters supplied to the Update operation.</param>
-		/// <returns>The DNS zone has been updated.</returns>
-		public async Task<Zone> Zones_UpdateAsync(string resourceGroupName, string zoneName, string api_version, string subscriptionId, ZoneUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -976,6 +976,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a record set from a DNS zone. This operation cannot be undone.
+		/// RecordSets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
+		/// <param name="relativeRecordSetName">The name of the record set, relative to the name of the zone.</param>
+		/// <param name="recordType">The type of DNS record in this record set. Record sets of type SOA cannot be deleted (they are deleted when the DNS zone is deleted).</param>
+		/// <param name="api_version">Specifies the API version.</param>
+		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
+		/// <returns>The record set has been deleted.</returns>
+		public async Task RecordSets_DeleteAsync(string resourceGroupName, string zoneName, string relativeRecordSetName, RecordSets_ListByTypeRecordType recordType, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"/"+recordType+"/"+ (relativeRecordSetName==null? "" : System.Uri.EscapeDataString(relativeRecordSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a record set.
 		/// RecordSets_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}
 		/// </summary>
@@ -990,6 +1016,37 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"/"+recordType+"/"+ (relativeRecordSetName==null? "" : System.Uri.EscapeDataString(relativeRecordSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RecordSet>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a record set within a DNS zone.
+		/// RecordSets_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
+		/// <param name="relativeRecordSetName">The name of the record set, relative to the name of the zone.</param>
+		/// <param name="recordType">The type of DNS record in this record set.</param>
+		/// <param name="api_version">Specifies the API version.</param>
+		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
+		/// <param name="requestBody">Parameters supplied to the Update operation.</param>
+		/// <returns>The record set has been updated.</returns>
+		public async Task<RecordSet> RecordSets_UpdateAsync(string resourceGroupName, string zoneName, string relativeRecordSetName, RecordSets_ListByTypeRecordType recordType, string api_version, string subscriptionId, RecordSet requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"/"+recordType+"/"+ (relativeRecordSetName==null? "" : System.Uri.EscapeDataString(relativeRecordSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1019,63 +1076,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"/"+recordType+"/"+ (relativeRecordSetName==null? "" : System.Uri.EscapeDataString(relativeRecordSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RecordSet>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a record set from a DNS zone. This operation cannot be undone.
-		/// RecordSets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
-		/// <param name="relativeRecordSetName">The name of the record set, relative to the name of the zone.</param>
-		/// <param name="recordType">The type of DNS record in this record set. Record sets of type SOA cannot be deleted (they are deleted when the DNS zone is deleted).</param>
-		/// <param name="api_version">Specifies the API version.</param>
-		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
-		/// <returns>The record set has been deleted.</returns>
-		public async Task RecordSets_DeleteAsync(string resourceGroupName, string zoneName, string relativeRecordSetName, RecordSets_ListByTypeRecordType recordType, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"/"+recordType+"/"+ (relativeRecordSetName==null? "" : System.Uri.EscapeDataString(relativeRecordSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a record set within a DNS zone.
-		/// RecordSets_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="zoneName">The name of the DNS zone (without a terminating dot).</param>
-		/// <param name="relativeRecordSetName">The name of the record set, relative to the name of the zone.</param>
-		/// <param name="recordType">The type of DNS record in this record set.</param>
-		/// <param name="api_version">Specifies the API version.</param>
-		/// <param name="subscriptionId">Specifies the Azure subscription ID, which uniquely identifies the Microsoft Azure subscription.</param>
-		/// <param name="requestBody">Parameters supplied to the Update operation.</param>
-		/// <returns>The record set has been updated.</returns>
-		public async Task<RecordSet> RecordSets_UpdateAsync(string resourceGroupName, string zoneName, string relativeRecordSetName, RecordSets_ListByTypeRecordType recordType, string api_version, string subscriptionId, RecordSet requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/dnsZones/"+ (zoneName==null? "" : System.Uri.EscapeDataString(zoneName))+"/"+recordType+"/"+ (relativeRecordSetName==null? "" : System.Uri.EscapeDataString(relativeRecordSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

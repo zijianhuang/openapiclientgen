@@ -197,6 +197,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a hybrid runbook worker group.
+		/// HybridRunbookWorkerGroup_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/hybridRunbookWorkerGroups/{hybridRunbookWorkerGroupName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of an Azure Resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="automationAccountName">The name of the automation account.</param>
+		/// <param name="hybridRunbookWorkerGroupName">The hybrid runbook worker group name</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>OK</returns>
+		public async Task HybridRunbookWorkerGroup_DeleteAsync(string resourceGroupName, string automationAccountName, string hybridRunbookWorkerGroupName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/hybridRunbookWorkerGroups/"+ (hybridRunbookWorkerGroupName==null? "" : System.Uri.EscapeDataString(hybridRunbookWorkerGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve a hybrid runbook worker group.
 		/// HybridRunbookWorkerGroup_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/hybridRunbookWorkerGroups/{hybridRunbookWorkerGroupName}
 		/// </summary>
@@ -219,34 +247,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<HybridRunbookWorkerGroup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a hybrid runbook worker group.
-		/// HybridRunbookWorkerGroup_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/hybridRunbookWorkerGroups/{hybridRunbookWorkerGroupName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of an Azure Resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="automationAccountName">The name of the automation account.</param>
-		/// <param name="hybridRunbookWorkerGroupName">The hybrid runbook worker group name</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>OK</returns>
-		public async Task HybridRunbookWorkerGroup_DeleteAsync(string resourceGroupName, string automationAccountName, string hybridRunbookWorkerGroupName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Automation/automationAccounts/"+ (automationAccountName==null? "" : System.Uri.EscapeDataString(automationAccountName))+"/hybridRunbookWorkerGroups/"+ (hybridRunbookWorkerGroupName==null? "" : System.Uri.EscapeDataString(hybridRunbookWorkerGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

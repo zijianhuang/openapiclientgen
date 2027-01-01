@@ -22,7 +22,7 @@ namespace MyNS
 	/// The configuration object for the specified configuration for the specified cluster.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ClusterConfiguration
+	public class ClusterConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

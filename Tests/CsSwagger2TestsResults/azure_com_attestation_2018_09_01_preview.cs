@@ -176,14 +176,14 @@ namespace MyNS
 		AzureGuest = 3,
 	}
 	
-	public enum Policy_SetApi_version
+	public enum Policy_ResetApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-09-01-preview")]
 		_2018Minus09Minus01Minuspreview = 0,
 	}
 	
-	public enum Policy_ResetApi_version
+	public enum Policy_SetApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2018-09-01-preview")]

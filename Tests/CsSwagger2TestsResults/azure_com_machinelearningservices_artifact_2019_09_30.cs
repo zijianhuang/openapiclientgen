@@ -827,6 +827,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Artifact Metadata.
+		/// Delete an Artifact Metadata.
+		/// Artifacts_DeleteMetaData artifact/v2.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/artifacts/{origin}/{container}/metadata
+		/// </summary>
+		/// <param name="subscriptionId">The Azure Subscription ID.</param>
+		/// <param name="resourceGroupName">The Name of the resource group in which the workspace is located.</param>
+		/// <param name="workspaceName">The name of the workspace.</param>
+		/// <param name="origin">The origin of the Artifact.</param>
+		/// <param name="container">The container name.</param>
+		/// <param name="path">The Artifact Path.</param>
+		/// <param name="hardDelete">If set to true. The delete cannot be revert at later time.</param>
+		/// <returns>The Artifact metadata deleted successfully.</returns>
+		public async Task Artifacts_DeleteMetaDataAsync(string subscriptionId, string resourceGroupName, string workspaceName, string origin, string container, string path, bool hardDelete)
+		{
+			var requestUri = "artifact/v2.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/artifacts/"+ (origin==null? "" : System.Uri.EscapeDataString(origin))+"/"+ (container==null? "" : System.Uri.EscapeDataString(container))+"/metadata&path=" + (path==null? "" : System.Uri.EscapeDataString(path))+"&hardDelete="+hardDelete;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get Artifact metadata by Id.
 		/// Get Artifact metadata for a specific Id.
 		/// Artifacts_Get artifact/v2.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/artifacts/{origin}/{container}/metadata
@@ -848,34 +876,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Artifact>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete Artifact Metadata.
-		/// Delete an Artifact Metadata.
-		/// Artifacts_DeleteMetaData artifact/v2.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/artifacts/{origin}/{container}/metadata
-		/// </summary>
-		/// <param name="subscriptionId">The Azure Subscription ID.</param>
-		/// <param name="resourceGroupName">The Name of the resource group in which the workspace is located.</param>
-		/// <param name="workspaceName">The name of the workspace.</param>
-		/// <param name="origin">The origin of the Artifact.</param>
-		/// <param name="container">The container name.</param>
-		/// <param name="path">The Artifact Path.</param>
-		/// <param name="hardDelete">If set to true. The delete cannot be revert at later time.</param>
-		/// <returns>The Artifact metadata deleted successfully.</returns>
-		public async Task Artifacts_DeleteMetaDataAsync(string subscriptionId, string resourceGroupName, string workspaceName, string origin, string container, string path, bool hardDelete)
-		{
-			var requestUri = "artifact/v2.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/artifacts/"+ (origin==null? "" : System.Uri.EscapeDataString(origin))+"/"+ (container==null? "" : System.Uri.EscapeDataString(container))+"/metadata&path=" + (path==null? "" : System.Uri.EscapeDataString(path))+"&hardDelete="+hardDelete;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

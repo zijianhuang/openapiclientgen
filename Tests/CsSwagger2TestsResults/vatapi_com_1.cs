@@ -1193,6 +1193,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an invoice
+		/// Invoice_delete invoice/{id}
+		/// </summary>
+		/// <param name="id">Enter an invoice id</param>
+		/// <returns>No response was specified</returns>
+		public async Task Invoice_deleteAsync(int id)
+		{
+			var requestUri = "invoice/"+id;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve an invoice
 		/// Get_invoice invoice/{id}
 		/// </summary>
@@ -1226,27 +1247,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an invoice
-		/// Invoice_delete invoice/{id}
-		/// </summary>
-		/// <param name="id">Enter an invoice id</param>
-		/// <returns>No response was specified</returns>
-		public async Task Invoice_deleteAsync(int id)
-		{
-			var requestUri = "invoice/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

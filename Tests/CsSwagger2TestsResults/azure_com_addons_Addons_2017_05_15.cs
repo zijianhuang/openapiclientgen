@@ -283,6 +283,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Cancels the Canonical support plan of type {type} for the subscription.
+		/// SupportPlanTypes_Delete subscriptions/{subscriptionId}/providers/Microsoft.Addons/supportProviders/{providerName}/supportPlanTypes/{planTypeName}
+		/// </summary>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="providerName">The support plan type. For now the only valid type is "canonical".</param>
+		/// <param name="planTypeName">The Canonical support plan type.</param>
+		public async Task SupportPlanTypes_DeleteAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_DeletePlanTypeName planTypeName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Addons/supportProviders/"+ (providerName==null? "" : System.Uri.EscapeDataString(providerName))+"/supportPlanTypes/"+planTypeName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns whether or not the canonical support plan of type {type} is enabled for the subscription.
 		/// SupportPlanTypes_Get subscriptions/{subscriptionId}/providers/Microsoft.Addons/supportProviders/{providerName}/supportPlanTypes/{planTypeName}
 		/// </summary>
@@ -291,7 +314,7 @@ namespace MyNS
 		/// <param name="providerName">The support plan type. For now the only valid type is "canonical".</param>
 		/// <param name="planTypeName">The Canonical support plan type.</param>
 		/// <returns>OK</returns>
-		public async Task<CanonicalSupportPlanResponseEnvelope> SupportPlanTypes_GetAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_GetPlanTypeName planTypeName)
+		public async Task<CanonicalSupportPlanResponseEnvelope> SupportPlanTypes_GetAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_DeletePlanTypeName planTypeName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Addons/supportProviders/"+ (providerName==null? "" : System.Uri.EscapeDataString(providerName))+"/supportPlanTypes/"+planTypeName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -317,7 +340,7 @@ namespace MyNS
 		/// <param name="providerName">The support plan type. For now the only valid type is "canonical".</param>
 		/// <param name="planTypeName">The Canonical support plan type.</param>
 		/// <returns>OK</returns>
-		public async Task<CanonicalSupportPlanResponseEnvelope> SupportPlanTypes_CreateOrUpdateAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_GetPlanTypeName planTypeName)
+		public async Task<CanonicalSupportPlanResponseEnvelope> SupportPlanTypes_CreateOrUpdateAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_DeletePlanTypeName planTypeName)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Addons/supportProviders/"+ (providerName==null? "" : System.Uri.EscapeDataString(providerName))+"/supportPlanTypes/"+planTypeName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -327,29 +350,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CanonicalSupportPlanResponseEnvelope>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Cancels the Canonical support plan of type {type} for the subscription.
-		/// SupportPlanTypes_Delete subscriptions/{subscriptionId}/providers/Microsoft.Addons/supportProviders/{providerName}/supportPlanTypes/{planTypeName}
-		/// </summary>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="providerName">The support plan type. For now the only valid type is "canonical".</param>
-		/// <param name="planTypeName">The Canonical support plan type.</param>
-		public async Task SupportPlanTypes_DeleteAsync(string api_version, string subscriptionId, string providerName, SupportPlanTypes_GetPlanTypeName planTypeName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Addons/supportProviders/"+ (providerName==null? "" : System.Uri.EscapeDataString(providerName))+"/supportPlanTypes/"+planTypeName+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -386,7 +386,7 @@ namespace MyNS
 		public System.Nullable<System.Boolean> WillEmitOneTimeChargeWhenEnabled { get; set; }
 	}
 	
-	public enum SupportPlanTypes_GetPlanTypeName
+	public enum SupportPlanTypes_DeletePlanTypeName
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]

@@ -33,7 +33,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class StreamingResponseBody
+	public class StreamingResponseBody : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -316,6 +316,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete existing classifier
+		/// RemoveClassiferUsingDELETE rest/v1.1/classifier/svm
+		/// </summary>
+		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
+		/// <param name="secretKey">The secretKey or readOnlyKey provided by VisageCloud</param>
+		/// <param name="id">The id of the classifier that will be removed</param>
+		/// <returns>OK</returns>
+		public async Task<RestResponse> RemoveClassiferUsingDELETEAsync(string accessKey, string secretKey, string id)
+		{
+			var requestUri = "rest/v1.1/classifier/svm?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&id=" + (id==null? "" : System.Uri.EscapeDataString(id));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get classifier full
 		/// GetClassiferFullUsingGET rest/v1.1/classifier/svm
 		/// </summary>
@@ -383,31 +408,6 @@ namespace MyNS
 		{
 			var requestUri = "rest/v1.1/classifier/svm?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&"+string.Join("&", collectionIds.Select(z => $"collectionIds={System.Uri.EscapeDataString(z.ToString())}"))+"&preprocessor=" + (preprocessor==null? "" : System.Uri.EscapeDataString(preprocessor))+"&classificationAttributeName=" + (classificationAttributeName==null? "" : System.Uri.EscapeDataString(classificationAttributeName))+"&considerViewPoints="+considerViewPoints+"&seed="+seed+"&trainingRatio="+trainingRatio+"&probabilityParameter="+probabilityParameter+"&gammaParameter="+gammaParameter+"&nuParameter="+nuParameter+"&cParameter="+cParameter+"&svmTypeParameter="+svmTypeParameter+"&kernelTypeParameter="+kernelTypeParameter+"&cacheSizeParameter="+cacheSizeParameter+"&epsParameter="+epsParameter;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete existing classifier
-		/// RemoveClassiferUsingDELETE rest/v1.1/classifier/svm
-		/// </summary>
-		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
-		/// <param name="secretKey">The secretKey or readOnlyKey provided by VisageCloud</param>
-		/// <param name="id">The id of the classifier that will be removed</param>
-		/// <returns>OK</returns>
-		public async Task<RestResponse> RemoveClassiferUsingDELETEAsync(string accessKey, string secretKey, string id)
-		{
-			var requestUri = "rest/v1.1/classifier/svm?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&id=" + (id==null? "" : System.Uri.EscapeDataString(id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -495,6 +495,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete existing collection with associated profiles and faces.
+		/// DeleteCollection2UsingDELETE rest/v1.1/collection/collection
+		/// </summary>
+		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
+		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
+		/// <param name="collectionId">The id of the collection that will be removed</param>
+		/// <returns>OK</returns>
+		public async Task<RestResponse> DeleteCollection2UsingDELETEAsync(string accessKey, string secretKey, string collectionId)
+		{
+			var requestUri = "rest/v1.1/collection/collection?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve existing collection content
 		/// GetCollection2UsingGET rest/v1.1/collection/collection
 		/// </summary>
@@ -534,31 +559,6 @@ namespace MyNS
 		{
 			var requestUri = "rest/v1.1/collection/collection?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionName=" + (collectionName==null? "" : System.Uri.EscapeDataString(collectionName))+"&preload="+preload+"&evictable="+evictable+"&"+string.Join("&", purposes.Select(z => $"purposes={System.Uri.EscapeDataString(z.ToString())}"));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete existing collection with associated profiles and faces.
-		/// DeleteCollection2UsingDELETE rest/v1.1/collection/collection
-		/// </summary>
-		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
-		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
-		/// <param name="collectionId">The id of the collection that will be removed</param>
-		/// <returns>OK</returns>
-		public async Task<RestResponse> DeleteCollection2UsingDELETEAsync(string accessKey, string secretKey, string collectionId)
-		{
-			var requestUri = "rest/v1.1/collection/collection?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -624,58 +624,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Retrieve existing collection content
-		/// GetCollectionUsingGET rest/v1.1/collection/{id}
-		/// </summary>
-		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
-		/// <param name="secretKey">The secretKey or readOnlyKey provided by VisageCloud</param>
-		/// <param name="id">The id of the collection for which the data will be retrieved</param>
-		/// <returns>OK</returns>
-		public async Task<RestResponse> GetCollectionUsingGETAsync(string accessKey, string secretKey, string id)
-		{
-			var requestUri = "rest/v1.1/collection/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update an existing collection with a given id
-		/// UpdateCollection2UsingPOST rest/v1.1/collection/{id}
-		/// </summary>
-		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
-		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
-		/// <param name="name">The name of the collection that will be updated</param>
-		/// <param name="purposes">The newly declared purposes of the collection</param>
-		/// <param name="id">The id of the collection that will be updated</param>
-		/// <returns>OK</returns>
-		public async Task<RestResponse> UpdateCollection2UsingPOSTAsync(string accessKey, string secretKey, string name, string[] purposes, string id)
-		{
-			var requestUri = "rest/v1.1/collection/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&"+string.Join("&", purposes.Select(z => $"purposes={System.Uri.EscapeDataString(z.ToString())}"));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Delete existing collection with associated profiles and faces.
 		/// DeleteCollectionUsingDELETE rest/v1.1/collection/{id}
 		/// </summary>
@@ -687,6 +635,31 @@ namespace MyNS
 		{
 			var requestUri = "rest/v1.1/collection/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Retrieve existing collection content
+		/// GetCollectionUsingGET rest/v1.1/collection/{id}
+		/// </summary>
+		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
+		/// <param name="secretKey">The secretKey or readOnlyKey provided by VisageCloud</param>
+		/// <param name="id">The id of the collection for which the data will be retrieved</param>
+		/// <returns>OK</returns>
+		public async Task<RestResponse> GetCollectionUsingGETAsync(string accessKey, string secretKey, string id)
+		{
+			var requestUri = "rest/v1.1/collection/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -728,6 +701,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Update an existing collection with a given id
+		/// UpdateCollection2UsingPOST rest/v1.1/collection/{id}
+		/// </summary>
+		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
+		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
+		/// <param name="name">The name of the collection that will be updated</param>
+		/// <param name="purposes">The newly declared purposes of the collection</param>
+		/// <param name="id">The id of the collection that will be updated</param>
+		/// <returns>OK</returns>
+		public async Task<RestResponse> UpdateCollection2UsingPOSTAsync(string accessKey, string secretKey, string name, string[] purposes, string id)
+		{
+			var requestUri = "rest/v1.1/collection/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&"+string.Join("&", purposes.Select(z => $"purposes={System.Uri.EscapeDataString(z.ToString())}"));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets all the profiles associated to a collection
 		/// GetAllCollectionProfilesUsingGET rest/v1.1/collection/{id}/profile
 		/// </summary>
@@ -745,6 +745,30 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Removes classification attributes from a profile
+		/// RemoveClassificationAttributesFromProfileUsingDELETE rest/v1.1/profile/classificationAttributes
+		/// </summary>
+		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
+		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
+		/// <param name="profileId">The profile associated with the classification attributes</param>
+		/// <param name="collectionId">The collection that contains the profile</param>
+		/// <returns>OK</returns>
+		public async Task RemoveClassificationAttributesFromProfileUsingDELETEAsync(string accessKey, string secretKey, string profileId, string collectionId)
+		{
+			var requestUri = "rest/v1.1/profile/classificationAttributes?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&profileId=" + (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -802,30 +826,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Removes classification attributes from a profile
-		/// RemoveClassificationAttributesFromProfileUsingDELETE rest/v1.1/profile/classificationAttributes
-		/// </summary>
-		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
-		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
-		/// <param name="profileId">The profile associated with the classification attributes</param>
-		/// <param name="collectionId">The collection that contains the profile</param>
-		/// <returns>OK</returns>
-		public async Task RemoveClassificationAttributesFromProfileUsingDELETEAsync(string accessKey, string secretKey, string profileId, string collectionId)
-		{
-			var requestUri = "rest/v1.1/profile/classificationAttributes?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&profileId=" + (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets the enrollment status of a profile: information on whether it is suitable for authentication.
 		/// GetProfileEnrollmentStatusUsingGET rest/v1.1/profile/enrollmentStatus
 		/// </summary>
@@ -838,6 +838,33 @@ namespace MyNS
 		{
 			var requestUri = "rest/v1.1/profile/enrollmentStatus?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&profileId=" + (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Removes (unmaps) a list of faces, identified by faceHashes, from a profile, identified by profileId
+		/// RemoveFacesFromProfileUsingDELETE rest/v1.1/profile/map
+		/// </summary>
+		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
+		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
+		/// <param name="faceHashes">Comma separated face hashes, that will be removed from a profile</param>
+		/// <param name="profileId">The profile that contains the face</param>
+		/// <param name="collectionId">The collection that contains the profile</param>
+		/// <returns>OK</returns>
+		public async Task<RestResponse> RemoveFacesFromProfileUsingDELETEAsync(string accessKey, string secretKey, string faceHashes, string profileId, string collectionId)
+		{
+			var requestUri = "rest/v1.1/profile/map?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&faceHashes=" + (faceHashes==null? "" : System.Uri.EscapeDataString(faceHashes))+"&profileId=" + (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -905,18 +932,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Removes (unmaps) a list of faces, identified by faceHashes, from a profile, identified by profileId
-		/// RemoveFacesFromProfileUsingDELETE rest/v1.1/profile/map
+		/// Deletes a profile and unmaps all its faces
+		/// DeleteProfile2UsingDELETE rest/v1.1/profile/profile
 		/// </summary>
 		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
 		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
-		/// <param name="faceHashes">Comma separated face hashes, that will be removed from a profile</param>
-		/// <param name="profileId">The profile that contains the face</param>
-		/// <param name="collectionId">The collection that contains the profile</param>
+		/// <param name="collectionId">Uniquely identified collection that can store multiple profiles</param>
+		/// <param name="profileId">The profile id (provide this if you don't have the externalId</param>
 		/// <returns>OK</returns>
-		public async Task<RestResponse> RemoveFacesFromProfileUsingDELETEAsync(string accessKey, string secretKey, string faceHashes, string profileId, string collectionId)
+		public async Task<RestResponse> DeleteProfile2UsingDELETEAsync(string accessKey, string secretKey, string collectionId, string profileId)
 		{
-			var requestUri = "rest/v1.1/profile/map?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&faceHashes=" + (faceHashes==null? "" : System.Uri.EscapeDataString(faceHashes))+"&profileId=" + (profileId==null? "" : System.Uri.EscapeDataString(profileId))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
+			var requestUri = "rest/v1.1/profile/profile?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId))+"&profileId=" + (profileId==null? "" : System.Uri.EscapeDataString(profileId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -963,16 +989,16 @@ namespace MyNS
 		
 		/// <summary>
 		/// Deletes a profile and unmaps all its faces
-		/// DeleteProfile2UsingDELETE rest/v1.1/profile/profile
+		/// DeleteProfileUsingDELETE rest/v1.1/profile/{id}
 		/// </summary>
 		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
 		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
 		/// <param name="collectionId">Uniquely identified collection that can store multiple profiles</param>
-		/// <param name="profileId">The profile id (provide this if you don't have the externalId</param>
+		/// <param name="id">The profile id (provide this if you don't have the externalId</param>
 		/// <returns>OK</returns>
-		public async Task<RestResponse> DeleteProfile2UsingDELETEAsync(string accessKey, string secretKey, string collectionId, string profileId)
+		public async Task<RestResponse> DeleteProfileUsingDELETEAsync(string accessKey, string secretKey, string collectionId, string id)
 		{
-			var requestUri = "rest/v1.1/profile/profile?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId))+"&profileId=" + (profileId==null? "" : System.Uri.EscapeDataString(profileId));
+			var requestUri = "rest/v1.1/profile/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -1001,32 +1027,6 @@ namespace MyNS
 		{
 			var requestUri = "rest/v1.1/profile/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId))+"&withFaces=" + (withFaces==null? "" : System.Uri.EscapeDataString(withFaces));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<RestResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a profile and unmaps all its faces
-		/// DeleteProfileUsingDELETE rest/v1.1/profile/{id}
-		/// </summary>
-		/// <param name="accessKey">The accessKey provided by VisageCloud</param>
-		/// <param name="secretKey">The secretKey provided by VisageCloud</param>
-		/// <param name="collectionId">Uniquely identified collection that can store multiple profiles</param>
-		/// <param name="id">The profile id (provide this if you don't have the externalId</param>
-		/// <returns>OK</returns>
-		public async Task<RestResponse> DeleteProfileUsingDELETEAsync(string accessKey, string secretKey, string collectionId, string id)
-		{
-			var requestUri = "rest/v1.1/profile/"+ (id==null? "" : System.Uri.EscapeDataString(id))+"?accessKey=" + (accessKey==null? "" : System.Uri.EscapeDataString(accessKey))+"&secretKey=" + (secretKey==null? "" : System.Uri.EscapeDataString(secretKey))+"&collectionId=" + (collectionId==null? "" : System.Uri.EscapeDataString(collectionId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

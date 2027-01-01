@@ -1125,18 +1125,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a new support ticket for Quota increase, Technical, Billing, and Subscription Management issues for the specified subscription. <br/><br/>A paid technical support plan is required to create a support ticket using this API. <a href='https://aka.ms/supportticketAPI'>Learn more</a> <br/><br/> Use the Services API to map the right Service Id to the issue type. For example: For billing tickets set *serviceId* to *'/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc'*. <br/> For Technical issues, the Service id will map to the Azure service you want to raise a support ticket for. <br/><br/>Always call the Services and ProblemClassifications API to get the most recent set of services and problem categories required for support ticket creation.
-		/// SupportTickets_Create subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}
+		/// This API allows you to update the severity level or your contact information in the support ticket. <br/><br/> Note: The severity levels cannot be changed if a support ticket is actively being worked upon by an Azure support engineer. In such a case, contact your support engineer to request severity update by adding a new communication using the Communications API.
+		/// SupportTickets_Update subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}
 		/// </summary>
-		/// <param name="supportTicketName">Support ticket name.</param>
+		/// <param name="supportTicketName">Support ticket name</param>
 		/// <param name="subscriptionId">Azure subscription id</param>
 		/// <param name="api_version">Api version</param>
-		/// <param name="requestBody">Support ticket request payload.</param>
-		/// <returns>OK - SupportTicket created successfully</returns>
-		public async Task<SupportTicketDetails> SupportTickets_CreateAsync(string supportTicketName, string subscriptionId, string api_version, SupportTicketDetails requestBody)
+		/// <param name="requestBody">UpdateSupportTicket object</param>
+		/// <returns>Successfully updated support ticket.</returns>
+		public async Task<SupportTicketDetails> SupportTickets_UpdateAsync(string supportTicketName, string subscriptionId, string api_version, UpdateSupportTicket requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Support/supportTickets/"+ (supportTicketName==null? "" : System.Uri.EscapeDataString(supportTicketName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1153,18 +1153,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// This API allows you to update the severity level or your contact information in the support ticket. <br/><br/> Note: The severity levels cannot be changed if a support ticket is actively being worked upon by an Azure support engineer. In such a case, contact your support engineer to request severity update by adding a new communication using the Communications API.
-		/// SupportTickets_Update subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}
+		/// Creates a new support ticket for Quota increase, Technical, Billing, and Subscription Management issues for the specified subscription. <br/><br/>A paid technical support plan is required to create a support ticket using this API. <a href='https://aka.ms/supportticketAPI'>Learn more</a> <br/><br/> Use the Services API to map the right Service Id to the issue type. For example: For billing tickets set *serviceId* to *'/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc'*. <br/> For Technical issues, the Service id will map to the Azure service you want to raise a support ticket for. <br/><br/>Always call the Services and ProblemClassifications API to get the most recent set of services and problem categories required for support ticket creation.
+		/// SupportTickets_Create subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}
 		/// </summary>
-		/// <param name="supportTicketName">Support ticket name</param>
+		/// <param name="supportTicketName">Support ticket name.</param>
 		/// <param name="subscriptionId">Azure subscription id</param>
 		/// <param name="api_version">Api version</param>
-		/// <param name="requestBody">UpdateSupportTicket object</param>
-		/// <returns>Successfully updated support ticket.</returns>
-		public async Task<SupportTicketDetails> SupportTickets_UpdateAsync(string supportTicketName, string subscriptionId, string api_version, UpdateSupportTicket requestBody)
+		/// <param name="requestBody">Support ticket request payload.</param>
+		/// <returns>OK - SupportTicket created successfully</returns>
+		public async Task<SupportTicketDetails> SupportTickets_CreateAsync(string supportTicketName, string subscriptionId, string api_version, SupportTicketDetails requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Support/supportTickets/"+ (supportTicketName==null? "" : System.Uri.EscapeDataString(supportTicketName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

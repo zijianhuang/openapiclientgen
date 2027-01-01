@@ -530,26 +530,6 @@ namespace MyNS
 		[System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@"((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9]))")]
 		public string Size { get; set; }
 	}
-	
-	public partial class Misc
-	{
-		
-		private System.Net.Http.HttpClient httpClient;
-		
-		private JsonSerializerOptions jsonSerializerSettings;
-		
-		public Misc(System.Net.Http.HttpClient httpClient, JsonSerializerOptions jsonSerializerSettings=null)
-		{
-			if (httpClient == null)
-				throw new ArgumentNullException("Null HttpClient.", "httpClient");
-
-			if (httpClient.BaseAddress == null)
-				throw new ArgumentNullException("HttpClient has no BaseAddress", "httpClient");
-
-			this.httpClient = httpClient;
-			this.jsonSerializerSettings = jsonSerializerSettings;
-		}
-	}
 }
 
 namespace Fonlow.Net.Http

@@ -303,7 +303,7 @@ namespace MyNS
 	/// The data stored in Avro format.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AvroFormat
+	public class AvroFormat : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -525,7 +525,7 @@ namespace MyNS
 	/// The location of azure data lake store dataset.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AzureDataLakeStoreLocation
+	public class AzureDataLakeStoreLocation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -533,7 +533,7 @@ namespace MyNS
 	/// The location of file server dataset.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AzureFileStorageLocation
+	public class AzureFileStorageLocation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1555,7 +1555,7 @@ namespace MyNS
 	/// The location of file server dataset.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class FileServerLocation
+	public class FileServerLocation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1627,7 +1627,7 @@ namespace MyNS
 	/// The location of ftp server dataset.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class FtpServerLocation
+	public class FtpServerLocation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1777,7 +1777,7 @@ namespace MyNS
 	/// The location of HDFS.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class HdfsLocation
+	public class HdfsLocation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2486,7 +2486,7 @@ namespace MyNS
 	/// The data stored in Optimized Row Columnar (ORC) format.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class OrcFormat
+	public class OrcFormat : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2544,7 +2544,7 @@ namespace MyNS
 	/// The data stored in Parquet format.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParquetFormat
+	public class ParquetFormat : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3060,7 +3060,7 @@ namespace MyNS
 	/// The location of SFTP dataset.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class SftpLocation
+	public class SftpLocation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3400,26 +3400,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="typeProperties")]
 		public GenericDatasetTypeProperties TypeProperties { get; set; }
-	}
-	
-	public partial class Misc
-	{
-		
-		private System.Net.Http.HttpClient httpClient;
-		
-		private JsonSerializerOptions jsonSerializerSettings;
-		
-		public Misc(System.Net.Http.HttpClient httpClient, JsonSerializerOptions jsonSerializerSettings=null)
-		{
-			if (httpClient == null)
-				throw new ArgumentNullException("Null HttpClient.", "httpClient");
-
-			if (httpClient.BaseAddress == null)
-				throw new ArgumentNullException("HttpClient has no BaseAddress", "httpClient");
-
-			this.httpClient = httpClient;
-			this.jsonSerializerSettings = jsonSerializerSettings;
-		}
 	}
 }
 

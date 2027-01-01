@@ -754,6 +754,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes and autoscale setting
+		/// AutoscaleSettings_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/autoscalesettings/{autoscaleSettingName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="autoscaleSettingName">The autoscale setting name.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <returns>Successful request to delete an autoscale setting</returns>
+		public async Task AutoscaleSettings_DeleteAsync(string resourceGroupName, string autoscaleSettingName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/autoscalesettings/"+ (autoscaleSettingName==null? "" : System.Uri.EscapeDataString(autoscaleSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an autoscale setting
 		/// AutoscaleSettings_Get subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/autoscalesettings/{autoscaleSettingName}
 		/// </summary>
@@ -766,6 +790,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/autoscalesettings/"+ (autoscaleSettingName==null? "" : System.Uri.EscapeDataString(autoscaleSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AutoscaleSettingResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an existing AutoscaleSettingsResource. To update other fields use the CreateOrUpdate method.
+		/// AutoscaleSettings_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/autoscalesettings/{autoscaleSettingName}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="autoscaleSettingName">The autoscale setting name.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the operation.</param>
+		/// <returns>An existing autoscale setting resource was successfully updated.</returns>
+		public async Task<AutoscaleSettingResource> AutoscaleSettings_UpdateAsync(string subscriptionId, string resourceGroupName, string autoscaleSettingName, string api_version, AutoscaleSettingResourcePatch requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/autoscalesettings/"+ (autoscaleSettingName==null? "" : System.Uri.EscapeDataString(autoscaleSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -793,59 +846,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/autoscalesettings/"+ (autoscaleSettingName==null? "" : System.Uri.EscapeDataString(autoscaleSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AutoscaleSettingResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes and autoscale setting
-		/// AutoscaleSettings_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/autoscalesettings/{autoscaleSettingName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="autoscaleSettingName">The autoscale setting name.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <returns>Successful request to delete an autoscale setting</returns>
-		public async Task AutoscaleSettings_DeleteAsync(string resourceGroupName, string autoscaleSettingName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/autoscalesettings/"+ (autoscaleSettingName==null? "" : System.Uri.EscapeDataString(autoscaleSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an existing AutoscaleSettingsResource. To update other fields use the CreateOrUpdate method.
-		/// AutoscaleSettings_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/autoscalesettings/{autoscaleSettingName}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="autoscaleSettingName">The autoscale setting name.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the operation.</param>
-		/// <returns>An existing autoscale setting resource was successfully updated.</returns>
-		public async Task<AutoscaleSettingResource> AutoscaleSettings_UpdateAsync(string subscriptionId, string resourceGroupName, string autoscaleSettingName, string api_version, AutoscaleSettingResourcePatch requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/autoscalesettings/"+ (autoscaleSettingName==null? "" : System.Uri.EscapeDataString(autoscaleSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

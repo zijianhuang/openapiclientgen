@@ -487,6 +487,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified ExpressRoutePort resource.
+		/// ExpressRoutePorts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ExpressRoutePorts/{expressRoutePortName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="expressRoutePortName">The name of the ExpressRoutePort resource.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task ExpressRoutePorts_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string expressRoutePortName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ExpressRoutePorts/"+ (expressRoutePortName==null? "" : System.Uri.EscapeDataString(expressRoutePortName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves the requested ExpressRoutePort resource.
 		/// ExpressRoutePorts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ExpressRoutePorts/{expressRoutePortName}
 		/// </summary>
@@ -499,6 +523,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ExpressRoutePorts/"+ (expressRoutePortName==null? "" : System.Uri.EscapeDataString(expressRoutePortName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExpressRoutePort>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update ExpressRoutePort tags.
+		/// ExpressRoutePorts_UpdateTags subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ExpressRoutePorts/{expressRoutePortName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="expressRoutePortName">The name of the ExpressRoutePort resource.</param>
+		/// <param name="requestBody">Parameters supplied to update ExpressRoutePort resource tags.</param>
+		/// <returns>Update successful. The operation returns the resulting ExpressRoutePort resource.</returns>
+		public async Task<ExpressRoutePort> ExpressRoutePorts_UpdateTagsAsync(string subscriptionId, string api_version, string resourceGroupName, string expressRoutePortName, object requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ExpressRoutePorts/"+ (expressRoutePortName==null? "" : System.Uri.EscapeDataString(expressRoutePortName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -526,59 +579,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ExpressRoutePorts/"+ (expressRoutePortName==null? "" : System.Uri.EscapeDataString(expressRoutePortName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ExpressRoutePort>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified ExpressRoutePort resource.
-		/// ExpressRoutePorts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ExpressRoutePorts/{expressRoutePortName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="expressRoutePortName">The name of the ExpressRoutePort resource.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task ExpressRoutePorts_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string expressRoutePortName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ExpressRoutePorts/"+ (expressRoutePortName==null? "" : System.Uri.EscapeDataString(expressRoutePortName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update ExpressRoutePort tags.
-		/// ExpressRoutePorts_UpdateTags subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ExpressRoutePorts/{expressRoutePortName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="expressRoutePortName">The name of the ExpressRoutePort resource.</param>
-		/// <param name="requestBody">Parameters supplied to update ExpressRoutePort resource tags.</param>
-		/// <returns>Update successful. The operation returns the resulting ExpressRoutePort resource.</returns>
-		public async Task<ExpressRoutePort> ExpressRoutePorts_UpdateTagsAsync(string subscriptionId, string api_version, string resourceGroupName, string expressRoutePortName, object requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ExpressRoutePorts/"+ (expressRoutePortName==null? "" : System.Uri.EscapeDataString(expressRoutePortName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

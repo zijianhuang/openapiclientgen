@@ -164,6 +164,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified ipGroups.
+		/// IpGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ipGroups/{ipGroupsName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="ipGroupsName">The name of the ipGroups.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>Delete successful.</returns>
+		public async Task IpGroups_DeleteAsync(string resourceGroupName, string ipGroupsName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ipGroups/"+ (ipGroupsName==null? "" : System.Uri.EscapeDataString(ipGroupsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the specified ipGroups.
 		/// IpGroups_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ipGroups/{ipGroupsName}
 		/// </summary>
@@ -191,19 +215,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates or updates an ipGroups in a specified resource group.
-		/// IpGroups_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ipGroups/{ipGroupsName}
+		/// Updates tags of an IpGroups resource.
+		/// IpGroups_UpdateGroups subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ipGroups/{ipGroupsName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="ipGroupsName">The name of the ipGroups.</param>
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters supplied to the create or update IpGroups operation.</param>
+		/// <param name="requestBody">Parameters supplied to the update ipGroups operation.</param>
 		/// <returns>Request successful. The operation returns the resulting ipGroups resource.</returns>
-		public async Task<IpGroup> IpGroups_CreateOrUpdateAsync(string resourceGroupName, string ipGroupsName, string api_version, string subscriptionId, IpGroup requestBody)
+		public async Task<IpGroup> IpGroups_UpdateGroupsAsync(string resourceGroupName, string ipGroupsName, string api_version, string subscriptionId, object requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ipGroups/"+ (ipGroupsName==null? "" : System.Uri.EscapeDataString(ipGroupsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -220,43 +244,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified ipGroups.
-		/// IpGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ipGroups/{ipGroupsName}
+		/// Creates or updates an ipGroups in a specified resource group.
+		/// IpGroups_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ipGroups/{ipGroupsName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
 		/// <param name="ipGroupsName">The name of the ipGroups.</param>
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>Delete successful.</returns>
-		public async Task IpGroups_DeleteAsync(string resourceGroupName, string ipGroupsName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ipGroups/"+ (ipGroupsName==null? "" : System.Uri.EscapeDataString(ipGroupsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates tags of an IpGroups resource.
-		/// IpGroups_UpdateGroups subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ipGroups/{ipGroupsName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="ipGroupsName">The name of the ipGroups.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters supplied to the update ipGroups operation.</param>
+		/// <param name="requestBody">Parameters supplied to the create or update IpGroups operation.</param>
 		/// <returns>Request successful. The operation returns the resulting ipGroups resource.</returns>
-		public async Task<IpGroup> IpGroups_UpdateGroupsAsync(string resourceGroupName, string ipGroupsName, string api_version, string subscriptionId, object requestBody)
+		public async Task<IpGroup> IpGroups_CreateOrUpdateAsync(string resourceGroupName, string ipGroupsName, string api_version, string subscriptionId, IpGroup requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/ipGroups/"+ (ipGroupsName==null? "" : System.Uri.EscapeDataString(ipGroupsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

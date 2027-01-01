@@ -336,7 +336,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Intangible
+	public class Intangible : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -914,7 +914,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class StructuredValue
+	public class StructuredValue : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

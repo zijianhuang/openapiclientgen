@@ -148,26 +148,6 @@ namespace MyNS
 		[System.Runtime.Serialization.DataMember(Name="tags")]
 		public System.Collections.Generic.Dictionary<string, string> Tags { get; set; }
 	}
-	
-	public partial class Misc
-	{
-		
-		private System.Net.Http.HttpClient httpClient;
-		
-		private JsonSerializerOptions jsonSerializerSettings;
-		
-		public Misc(System.Net.Http.HttpClient httpClient, JsonSerializerOptions jsonSerializerSettings=null)
-		{
-			if (httpClient == null)
-				throw new ArgumentNullException("Null HttpClient.", "httpClient");
-
-			if (httpClient.BaseAddress == null)
-				throw new ArgumentNullException("HttpClient has no BaseAddress", "httpClient");
-
-			this.httpClient = httpClient;
-			this.jsonSerializerSettings = jsonSerializerSettings;
-		}
-	}
 }
 
 namespace Fonlow.Net.Http

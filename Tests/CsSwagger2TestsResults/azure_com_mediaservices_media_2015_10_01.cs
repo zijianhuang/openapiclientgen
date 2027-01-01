@@ -486,6 +486,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Media Service.
+		/// MediaService_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Media/mediaservices/{mediaServiceName}
+		/// </summary>
+		/// <param name="subscriptionId">The unique identifier for a Microsoft Azure subscription.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2015-10-01.</param>
+		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
+		/// <param name="mediaServiceName">Name of the Media Service.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <returns>Success. The Media Services account was deleted.</returns>
+		public async Task MediaService_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string mediaServiceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Media/mediaservices/"+ (mediaServiceName==null? "" : System.Uri.EscapeDataString(mediaServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Media Service.
 		/// MediaService_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Media/mediaservices/{mediaServiceName}
 		/// </summary>
@@ -501,6 +528,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Media/mediaservices/"+ (mediaServiceName==null? "" : System.Uri.EscapeDataString(mediaServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MediaService>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a Media Service.
+		/// MediaService_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Media/mediaservices/{mediaServiceName}
+		/// </summary>
+		/// <param name="subscriptionId">The unique identifier for a Microsoft Azure subscription.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2015-10-01.</param>
+		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
+		/// <param name="mediaServiceName">Name of the Media Service.
+		/// Min length: 3
+		/// Max length: 24
+		// </param>
+		/// <param name="requestBody">Media Service properties needed for update.</param>
+		/// <returns>Success. The Media Services account was updated.</returns>
+		public async Task<MediaService> MediaService_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string mediaServiceName, MediaService requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Media/mediaservices/"+ (mediaServiceName==null? "" : System.Uri.EscapeDataString(mediaServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -536,65 +595,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Media Service.
-		/// MediaService_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Media/mediaservices/{mediaServiceName}
-		/// </summary>
-		/// <param name="subscriptionId">The unique identifier for a Microsoft Azure subscription.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2015-10-01.</param>
-		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
-		/// <param name="mediaServiceName">Name of the Media Service.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <returns>Success. The Media Services account was deleted.</returns>
-		public async Task MediaService_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string mediaServiceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Media/mediaservices/"+ (mediaServiceName==null? "" : System.Uri.EscapeDataString(mediaServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a Media Service.
-		/// MediaService_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Media/mediaservices/{mediaServiceName}
-		/// </summary>
-		/// <param name="subscriptionId">The unique identifier for a Microsoft Azure subscription.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2015-10-01.</param>
-		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
-		/// <param name="mediaServiceName">Name of the Media Service.
-		/// Min length: 3
-		/// Max length: 24
-		// </param>
-		/// <param name="requestBody">Media Service properties needed for update.</param>
-		/// <returns>Success. The Media Services account was updated.</returns>
-		public async Task<MediaService> MediaService_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string mediaServiceName, MediaService requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Media/mediaservices/"+ (mediaServiceName==null? "" : System.Uri.EscapeDataString(mediaServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<MediaService>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

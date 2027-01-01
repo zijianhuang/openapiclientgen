@@ -86,7 +86,7 @@ namespace MyNS
 	/// Tags are a list of key-value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. For example, the default experience for a template type is set with "defaultExperience": "Cassandra". Current "defaultExperience" values also include "Table", "Graph", "DocumentDB", and "MongoDB".
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Tags
+	public class Tags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -148,7 +148,7 @@ namespace MyNS
 	/// CreateUpdateOptions are a list of key-value pairs that describe the resource. Supported keys are "If-Match", "If-None-Match", "Session-Token" and "Throughput"
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class CreateUpdateOptions
+	public class CreateUpdateOptions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2035,7 +2035,7 @@ namespace MyNS
 	/// The shard key and partition kind pair, only support "Hash" partition kind
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ShardKeys
+	public class ShardKeys : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3327,6 +3327,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing Azure Cosmos DB database account.
+		/// DatabaseAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task DatabaseAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieves the properties of an existing Azure Cosmos DB database account.
 		/// DatabaseAccounts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}
 		/// </summary>
@@ -3345,6 +3374,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DatabaseAccountGetResults>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the properties of an existing Azure Cosmos DB database account.
+		/// DatabaseAccounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		/// <param name="requestBody">The parameters to provide for the current database account.</param>
+		/// <returns>The database account update operation will complete asynchronously.</returns>
+		public async Task<DatabaseAccountGetResults> DatabaseAccounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, DatabaseAccountUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3394,70 +3458,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Azure Cosmos DB database account.
-		/// DatabaseAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task DatabaseAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the properties of an existing Azure Cosmos DB database account.
-		/// DatabaseAccounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		/// <param name="requestBody">The parameters to provide for the current database account.</param>
-		/// <returns>The database account update operation will complete asynchronously.</returns>
-		public async Task<DatabaseAccountGetResults> DatabaseAccounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, DatabaseAccountUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DatabaseAccountGetResults>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the Cassandra keyspaces under an existing Azure Cosmos DB database account.
 		/// CassandraResources_ListCassandraKeyspaces subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces
 		/// </summary>
@@ -3482,6 +3482,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CassandraKeyspaceListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing Azure Cosmos DB Cassandra keyspace.
+		/// CassandraResources_DeleteCassandraKeyspace subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="keyspaceName">Cosmos DB keyspace name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task CassandraResources_DeleteCassandraKeyspaceAsync(string subscriptionId, string resourceGroupName, string accountName, string keyspaceName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/cassandraKeyspaces/"+ (keyspaceName==null? "" : System.Uri.EscapeDataString(keyspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3559,36 +3589,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Azure Cosmos DB Cassandra keyspace.
-		/// CassandraResources_DeleteCassandraKeyspace subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="keyspaceName">Cosmos DB keyspace name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task CassandraResources_DeleteCassandraKeyspaceAsync(string subscriptionId, string resourceGroupName, string accountName, string keyspaceName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/cassandraKeyspaces/"+ (keyspaceName==null? "" : System.Uri.EscapeDataString(keyspaceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the Cassandra table under an existing Azure Cosmos DB database account.
 		/// CassandraResources_ListCassandraTables subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables
 		/// </summary>
@@ -3614,6 +3614,37 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CassandraTableListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing Azure Cosmos DB Cassandra table.
+		/// CassandraResources_DeleteCassandraTable subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables/{tableName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="keyspaceName">Cosmos DB keyspace name.</param>
+		/// <param name="tableName">Cosmos DB table name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task CassandraResources_DeleteCassandraTableAsync(string subscriptionId, string resourceGroupName, string accountName, string keyspaceName, string tableName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/cassandraKeyspaces/"+ (keyspaceName==null? "" : System.Uri.EscapeDataString(keyspaceName))+"/tables/"+ (tableName==null? "" : System.Uri.EscapeDataString(tableName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3685,37 +3716,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CassandraTableGetResults>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing Azure Cosmos DB Cassandra table.
-		/// CassandraResources_DeleteCassandraTable subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables/{tableName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="keyspaceName">Cosmos DB keyspace name.</param>
-		/// <param name="tableName">Cosmos DB table name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task CassandraResources_DeleteCassandraTableAsync(string subscriptionId, string resourceGroupName, string accountName, string keyspaceName, string tableName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/cassandraKeyspaces/"+ (keyspaceName==null? "" : System.Uri.EscapeDataString(keyspaceName))+"/tables/"+ (tableName==null? "" : System.Uri.EscapeDataString(tableName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4239,6 +4239,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing Azure Cosmos DB Gremlin database.
+		/// GremlinResources_DeleteGremlinDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task GremlinResources_DeleteGremlinDatabaseAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/gremlinDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the Gremlin databases under an existing Azure Cosmos DB database account with the provided name.
 		/// GremlinResources_GetGremlinDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}
 		/// </summary>
@@ -4308,36 +4338,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Azure Cosmos DB Gremlin database.
-		/// GremlinResources_DeleteGremlinDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task GremlinResources_DeleteGremlinDatabaseAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/gremlinDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the Gremlin graph under an existing Azure Cosmos DB database account.
 		/// GremlinResources_ListGremlinGraphs subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs
 		/// </summary>
@@ -4363,6 +4363,37 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<GremlinGraphListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing Azure Cosmos DB Gremlin graph.
+		/// GremlinResources_DeleteGremlinGraph subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs/{graphName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="graphName">Cosmos DB graph name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task GremlinResources_DeleteGremlinGraphAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string graphName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/gremlinDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/graphs/"+ (graphName==null? "" : System.Uri.EscapeDataString(graphName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4434,37 +4465,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<GremlinGraphGetResults>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing Azure Cosmos DB Gremlin graph.
-		/// GremlinResources_DeleteGremlinGraph subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs/{graphName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="graphName">Cosmos DB graph name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task GremlinResources_DeleteGremlinGraphAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string graphName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/gremlinDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/graphs/"+ (graphName==null? "" : System.Uri.EscapeDataString(graphName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4774,6 +4774,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing Azure Cosmos DB MongoDB database.
+		/// MongoDBResources_DeleteMongoDBDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task MongoDBResources_DeleteMongoDBDatabaseAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/mongodbDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the MongoDB databases under an existing Azure Cosmos DB database account with the provided name.
 		/// MongoDBResources_GetMongoDBDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}
 		/// </summary>
@@ -4843,36 +4873,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Azure Cosmos DB MongoDB database.
-		/// MongoDBResources_DeleteMongoDBDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task MongoDBResources_DeleteMongoDBDatabaseAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/mongodbDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the MongoDB collection under an existing Azure Cosmos DB database account.
 		/// MongoDBResources_ListMongoDBCollections subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections
 		/// </summary>
@@ -4898,6 +4898,37 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<MongoDBCollectionListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing Azure Cosmos DB MongoDB Collection.
+		/// MongoDBResources_DeleteMongoDBCollection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="collectionName">Cosmos DB collection name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task MongoDBResources_DeleteMongoDBCollectionAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string collectionName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/mongodbDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/collections/"+ (collectionName==null? "" : System.Uri.EscapeDataString(collectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4969,37 +5000,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<MongoDBCollectionGetResults>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing Azure Cosmos DB MongoDB Collection.
-		/// MongoDBResources_DeleteMongoDBCollection subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="collectionName">Cosmos DB collection name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task MongoDBResources_DeleteMongoDBCollectionAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string collectionName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/mongodbDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/collections/"+ (collectionName==null? "" : System.Uri.EscapeDataString(collectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5554,6 +5554,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing Azure Cosmos DB SQL database.
+		/// SqlResources_DeleteSqlDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task SqlResources_DeleteSqlDatabaseAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the SQL database under an existing Azure Cosmos DB database account with the provided name.
 		/// SqlResources_GetSqlDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}
 		/// </summary>
@@ -5623,36 +5653,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Azure Cosmos DB SQL database.
-		/// SqlResources_DeleteSqlDatabase subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task SqlResources_DeleteSqlDatabaseAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the SQL container under an existing Azure Cosmos DB database account.
 		/// SqlResources_ListSqlContainers subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers
 		/// </summary>
@@ -5678,6 +5678,37 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SqlContainerListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing Azure Cosmos DB SQL container.
+		/// SqlResources_DeleteSqlContainer subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="containerName">Cosmos DB container name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task SqlResources_DeleteSqlContainerAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5757,37 +5788,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Azure Cosmos DB SQL container.
-		/// SqlResources_DeleteSqlContainer subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="containerName">Cosmos DB container name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task SqlResources_DeleteSqlContainerAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the SQL storedProcedure under an existing Azure Cosmos DB database account.
 		/// SqlResources_ListSqlStoredProcedures subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/storedProcedures
 		/// </summary>
@@ -5814,6 +5814,38 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SqlStoredProcedureListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing Azure Cosmos DB SQL storedProcedure.
+		/// SqlResources_DeleteSqlStoredProcedure subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/storedProcedures/{storedProcedureName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="containerName">Cosmos DB container name.</param>
+		/// <param name="storedProcedureName">Cosmos DB storedProcedure name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task SqlResources_DeleteSqlStoredProcedureAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string storedProcedureName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"/storedProcedures/"+ (storedProcedureName==null? "" : System.Uri.EscapeDataString(storedProcedureName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5887,38 +5919,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SqlStoredProcedureGetResults>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing Azure Cosmos DB SQL storedProcedure.
-		/// SqlResources_DeleteSqlStoredProcedure subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/storedProcedures/{storedProcedureName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="containerName">Cosmos DB container name.</param>
-		/// <param name="storedProcedureName">Cosmos DB storedProcedure name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task SqlResources_DeleteSqlStoredProcedureAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string storedProcedureName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"/storedProcedures/"+ (storedProcedureName==null? "" : System.Uri.EscapeDataString(storedProcedureName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6032,6 +6032,38 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing Azure Cosmos DB SQL trigger.
+		/// SqlResources_DeleteSqlTrigger subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/triggers/{triggerName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="containerName">Cosmos DB container name.</param>
+		/// <param name="triggerName">Cosmos DB trigger name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task SqlResources_DeleteSqlTriggerAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string triggerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the SQL trigger under an existing Azure Cosmos DB database account.
 		/// SqlResources_GetSqlTrigger subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/triggers/{triggerName}
 		/// </summary>
@@ -6105,38 +6137,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an existing Azure Cosmos DB SQL trigger.
-		/// SqlResources_DeleteSqlTrigger subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/triggers/{triggerName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="containerName">Cosmos DB container name.</param>
-		/// <param name="triggerName">Cosmos DB trigger name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task SqlResources_DeleteSqlTriggerAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string triggerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the SQL userDefinedFunction under an existing Azure Cosmos DB database account.
 		/// SqlResources_ListSqlUserDefinedFunctions subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/userDefinedFunctions
 		/// </summary>
@@ -6163,6 +6163,38 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SqlUserDefinedFunctionListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an existing Azure Cosmos DB SQL userDefinedFunction.
+		/// SqlResources_DeleteSqlUserDefinedFunction subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/userDefinedFunctions/{userDefinedFunctionName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="databaseName">Cosmos DB database name.</param>
+		/// <param name="containerName">Cosmos DB container name.</param>
+		/// <param name="userDefinedFunctionName">Cosmos DB userDefinedFunction name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task SqlResources_DeleteSqlUserDefinedFunctionAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string userDefinedFunctionName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"/userDefinedFunctions/"+ (userDefinedFunctionName==null? "" : System.Uri.EscapeDataString(userDefinedFunctionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6236,38 +6268,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SqlUserDefinedFunctionGetResults>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing Azure Cosmos DB SQL userDefinedFunction.
-		/// SqlResources_DeleteSqlUserDefinedFunction subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/userDefinedFunctions/{userDefinedFunctionName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="databaseName">Cosmos DB database name.</param>
-		/// <param name="containerName">Cosmos DB container name.</param>
-		/// <param name="userDefinedFunctionName">Cosmos DB userDefinedFunction name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task SqlResources_DeleteSqlUserDefinedFunctionAsync(string subscriptionId, string resourceGroupName, string accountName, string databaseName, string containerName, string userDefinedFunctionName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/sqlDatabases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/containers/"+ (containerName==null? "" : System.Uri.EscapeDataString(containerName))+"/userDefinedFunctions/"+ (userDefinedFunctionName==null? "" : System.Uri.EscapeDataString(userDefinedFunctionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6377,6 +6377,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing Azure Cosmos DB Table.
+		/// TableResources_DeleteTable subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}
+		/// </summary>
+		/// <param name="subscriptionId">Azure subscription ID.</param>
+		/// <param name="resourceGroupName">Name of an Azure resource group.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="accountName">Cosmos DB database account name.
+		/// Min length: 3
+		/// Max length: 50
+		// </param>
+		/// <param name="tableName">Cosmos DB table name.</param>
+		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
+		public async Task TableResources_DeleteTableAsync(string subscriptionId, string resourceGroupName, string accountName, string tableName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/tables/"+ (tableName==null? "" : System.Uri.EscapeDataString(tableName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the Tables under an existing Azure Cosmos DB database account with the provided name.
 		/// TableResources_GetTable subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}
 		/// </summary>
@@ -6438,36 +6468,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TableGetResults>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing Azure Cosmos DB Table.
-		/// TableResources_DeleteTable subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}
-		/// </summary>
-		/// <param name="subscriptionId">Azure subscription ID.</param>
-		/// <param name="resourceGroupName">Name of an Azure resource group.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="accountName">Cosmos DB database account name.
-		/// Min length: 3
-		/// Max length: 50
-		// </param>
-		/// <param name="tableName">Cosmos DB table name.</param>
-		/// <param name="api_version">Version of the API to be used with the client request. The current version is 2019-08-01.</param>
-		public async Task TableResources_DeleteTableAsync(string subscriptionId, string resourceGroupName, string accountName, string tableName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DocumentDB/databaseAccounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/tables/"+ (tableName==null? "" : System.Uri.EscapeDataString(tableName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

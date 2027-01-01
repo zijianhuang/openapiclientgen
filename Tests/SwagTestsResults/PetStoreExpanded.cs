@@ -81,7 +81,7 @@ namespace MyNS
 	///with a maximum length of 512 characters.
 	///
 	/// </summary>
-	public class Metadata
+	public class Metadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

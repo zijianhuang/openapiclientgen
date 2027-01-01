@@ -312,7 +312,7 @@ namespace MyNS
 	/// A dictionary hold parameter name and its metadata.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterDefinitionCollection
+	public class ParameterDefinitionCollection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -386,7 +386,7 @@ namespace MyNS
 	/// A dictionary for parameters and their corresponding values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterValueCollection
+	public class ParameterValueCollection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -541,7 +541,7 @@ namespace MyNS
 	/// A dictionary of resource group tag values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceGroupTagCollection
+	public class ResourceGroupTagCollection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -549,7 +549,7 @@ namespace MyNS
 	/// A dictionary which maps resource group placeholders to the resource groups which will be created.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceGroupDefinitionCollection
+	public class ResourceGroupDefinitionCollection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -580,7 +580,7 @@ namespace MyNS
 	/// A dictionary which maps resource group placeholders to the resource groups which will be created.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceGroupValueCollection
+	public class ResourceGroupValueCollection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -797,6 +797,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a blueprint definition.
+		/// Blueprints_Delete {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}
+		/// </summary>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
+		/// <param name="blueprintName">Name of the blueprint definition.</param>
+		/// <returns>OK -- blueprint definition deleted.</returns>
+		public async Task<Blueprint> Blueprints_DeleteAsync(string api_version, string scope, string blueprintName)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Blueprint>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a blueprint definition.
 		/// Blueprints_Get {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}
 		/// </summary>
@@ -847,31 +872,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a blueprint definition.
-		/// Blueprints_Delete {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}
-		/// </summary>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
-		/// <param name="blueprintName">Name of the blueprint definition.</param>
-		/// <returns>OK -- blueprint definition deleted.</returns>
-		public async Task<Blueprint> Blueprints_DeleteAsync(string api_version, string scope, string blueprintName)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Blueprint>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List artifacts for a given blueprint definition.
 		/// Artifacts_List {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}/artifacts
 		/// </summary>
@@ -889,6 +889,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ArtifactList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a blueprint artifact.
+		/// Artifacts_Delete {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}/artifacts/{artifactName}
+		/// </summary>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
+		/// <param name="blueprintName">Name of the blueprint definition.</param>
+		/// <param name="artifactName">Name of the blueprint artifact.</param>
+		/// <returns>OK -- blueprint artifact deleted.</returns>
+		public async Task<Artifact> Artifacts_DeleteAsync(string api_version, string scope, string blueprintName, string artifactName)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"/artifacts/"+ (artifactName==null? "" : System.Uri.EscapeDataString(artifactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Artifact>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -949,32 +975,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a blueprint artifact.
-		/// Artifacts_Delete {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}/artifacts/{artifactName}
-		/// </summary>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
-		/// <param name="blueprintName">Name of the blueprint definition.</param>
-		/// <param name="artifactName">Name of the blueprint artifact.</param>
-		/// <returns>OK -- blueprint artifact deleted.</returns>
-		public async Task<Artifact> Artifacts_DeleteAsync(string api_version, string scope, string blueprintName, string artifactName)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"/artifacts/"+ (artifactName==null? "" : System.Uri.EscapeDataString(artifactName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Artifact>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List published versions of given blueprint definition.
 		/// PublishedBlueprints_List {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}/versions
 		/// </summary>
@@ -992,6 +992,32 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PublishedBlueprintList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a published version of a blueprint definition.
+		/// PublishedBlueprints_Delete {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}/versions/{versionId}
+		/// </summary>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
+		/// <param name="blueprintName">Name of the blueprint definition.</param>
+		/// <param name="versionId">Version of the published blueprint definition.</param>
+		/// <returns>OK -- published version of blueprint definition deleted.</returns>
+		public async Task<PublishedBlueprint> PublishedBlueprints_DeleteAsync(string api_version, string scope, string blueprintName, string versionId)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"/versions/"+ (versionId==null? "" : System.Uri.EscapeDataString(versionId))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PublishedBlueprint>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1044,32 +1070,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a published version of a blueprint definition.
-		/// PublishedBlueprints_Delete {scope}/providers/Microsoft.Blueprint/blueprints/{blueprintName}/versions/{versionId}
-		/// </summary>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
-		/// <param name="blueprintName">Name of the blueprint definition.</param>
-		/// <param name="versionId">Version of the published blueprint definition.</param>
-		/// <returns>OK -- published version of blueprint definition deleted.</returns>
-		public async Task<PublishedBlueprint> PublishedBlueprints_DeleteAsync(string api_version, string scope, string blueprintName, string versionId)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprints/"+ (blueprintName==null? "" : System.Uri.EscapeDataString(blueprintName))+"/versions/"+ (versionId==null? "" : System.Uri.EscapeDataString(versionId))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PublishedBlueprint>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

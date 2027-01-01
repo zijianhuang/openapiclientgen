@@ -6276,7 +6276,7 @@ namespace MyNS
 	/// The integration service environment network health of all the subnets.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class IntegrationServiceEnvironmentNetworkHealth
+	public class IntegrationServiceEnvironmentNetworkHealth : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -8985,6 +8985,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an integration account.
+		/// IntegrationAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an integration account.
 		/// IntegrationAccounts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}
 		/// </summary>
@@ -8997,6 +9021,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IntegrationAccount>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an integration account.
+		/// IntegrationAccounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The integration account.</param>
+		/// <returns>OK</returns>
+		public async Task<IntegrationAccount> IntegrationAccounts_UpdateAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string api_version, IntegrationAccount requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -9040,59 +9093,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an integration account.
-		/// IntegrationAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an integration account.
-		/// IntegrationAccounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The integration account.</param>
-		/// <returns>OK</returns>
-		public async Task<IntegrationAccount> IntegrationAccounts_UpdateAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string api_version, IntegrationAccount requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<IntegrationAccount>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets a list of integration account agreements.
 		/// IntegrationAccountAgreements_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements
 		/// </summary>
@@ -9113,6 +9113,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IntegrationAccountAgreementListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an integration account agreement.
+		/// IntegrationAccountAgreements_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements/{agreementName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="agreementName">The integration account agreement name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountAgreements_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string agreementName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/agreements/"+ (agreementName==null? "" : System.Uri.EscapeDataString(agreementName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9178,31 +9203,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an integration account agreement.
-		/// IntegrationAccountAgreements_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements/{agreementName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="agreementName">The integration account agreement name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountAgreements_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string agreementName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/agreements/"+ (agreementName==null? "" : System.Uri.EscapeDataString(agreementName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get the content callback url.
 		/// IntegrationAccountAgreements_ListContentCallbackUrl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements/{agreementName}/listContentCallbackUrl
 		/// </summary>
@@ -9250,6 +9250,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AssemblyCollection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete an assembly for an integration account.
+		/// IntegrationAccountAssemblies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies/{assemblyArtifactName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="assemblyArtifactName">The assembly artifact name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountAssemblies_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string assemblyArtifactName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/assemblies/"+ (assemblyArtifactName==null? "" : System.Uri.EscapeDataString(assemblyArtifactName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9315,31 +9340,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete an assembly for an integration account.
-		/// IntegrationAccountAssemblies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies/{assemblyArtifactName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="assemblyArtifactName">The assembly artifact name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountAssemblies_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string assemblyArtifactName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/assemblies/"+ (assemblyArtifactName==null? "" : System.Uri.EscapeDataString(assemblyArtifactName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get the content callback url for an integration account assembly.
 		/// IntegrationAccountAssemblies_ListContentCallbackUrl subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies/{assemblyArtifactName}/listContentCallbackUrl
 		/// </summary>
@@ -9385,6 +9385,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<BatchConfigurationCollection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a batch configuration for an integration account.
+		/// IntegrationAccountBatchConfigurations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/batchConfigurations/{batchConfigurationName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="batchConfigurationName">The batch configuration name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountBatchConfigurations_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string batchConfigurationName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/batchConfigurations/"+ (batchConfigurationName==null? "" : System.Uri.EscapeDataString(batchConfigurationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9450,31 +9475,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a batch configuration for an integration account.
-		/// IntegrationAccountBatchConfigurations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/batchConfigurations/{batchConfigurationName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="batchConfigurationName">The batch configuration name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountBatchConfigurations_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string batchConfigurationName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/batchConfigurations/"+ (batchConfigurationName==null? "" : System.Uri.EscapeDataString(batchConfigurationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets a list of integration account certificates.
 		/// IntegrationAccountCertificates_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/certificates
 		/// </summary>
@@ -9494,6 +9494,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IntegrationAccountCertificateListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an integration account certificate.
+		/// IntegrationAccountCertificates_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/certificates/{certificateName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="certificateName">The integration account certificate name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountCertificates_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string certificateName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9551,31 +9576,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IntegrationAccountCertificate>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an integration account certificate.
-		/// IntegrationAccountCertificates_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/certificates/{certificateName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="certificateName">The integration account certificate name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountCertificates_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string certificateName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9697,6 +9697,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an integration account map.
+		/// IntegrationAccountMaps_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps/{mapName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="mapName">The integration account map name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountMaps_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string mapName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/maps/"+ (mapName==null? "" : System.Uri.EscapeDataString(mapName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an integration account map.
 		/// IntegrationAccountMaps_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps/{mapName}
 		/// </summary>
@@ -9746,31 +9771,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IntegrationAccountMap>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an integration account map.
-		/// IntegrationAccountMaps_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps/{mapName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="mapName">The integration account map name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountMaps_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string mapName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/maps/"+ (mapName==null? "" : System.Uri.EscapeDataString(mapName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -9836,6 +9836,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an integration account partner.
+		/// IntegrationAccountPartners_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners/{partnerName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="partnerName">The integration account partner name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountPartners_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string partnerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/partners/"+ (partnerName==null? "" : System.Uri.EscapeDataString(partnerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an integration account partner.
 		/// IntegrationAccountPartners_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners/{partnerName}
 		/// </summary>
@@ -9885,31 +9910,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IntegrationAccountPartner>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an integration account partner.
-		/// IntegrationAccountPartners_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners/{partnerName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="partnerName">The integration account partner name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountPartners_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string partnerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/partners/"+ (partnerName==null? "" : System.Uri.EscapeDataString(partnerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -10004,6 +10004,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an integration account schema.
+		/// IntegrationAccountSchemas_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas/{schemaName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="schemaName">The integration account schema name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountSchemas_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string schemaName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/schemas/"+ (schemaName==null? "" : System.Uri.EscapeDataString(schemaName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an integration account schema.
 		/// IntegrationAccountSchemas_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas/{schemaName}
 		/// </summary>
@@ -10053,31 +10078,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IntegrationAccountSchema>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an integration account schema.
-		/// IntegrationAccountSchemas_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas/{schemaName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="schemaName">The integration account schema name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountSchemas_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string schemaName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/schemas/"+ (schemaName==null? "" : System.Uri.EscapeDataString(schemaName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -10143,6 +10143,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an integration account session.
+		/// IntegrationAccountSessions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/sessions/{sessionName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="integrationAccountName">The integration account name.</param>
+		/// <param name="sessionName">The integration account session name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationAccountSessions_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string sessionName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/sessions/"+ (sessionName==null? "" : System.Uri.EscapeDataString(sessionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an integration account session.
 		/// IntegrationAccountSessions_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/sessions/{sessionName}
 		/// </summary>
@@ -10192,31 +10217,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<IntegrationAccountSession>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an integration account session.
-		/// IntegrationAccountSessions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/sessions/{sessionName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="integrationAccountName">The integration account name.</param>
-		/// <param name="sessionName">The integration account session name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationAccountSessions_DeleteAsync(string subscriptionId, string resourceGroupName, string integrationAccountName, string sessionName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/integrationAccounts/"+ (integrationAccountName==null? "" : System.Uri.EscapeDataString(integrationAccountName))+"/sessions/"+ (sessionName==null? "" : System.Uri.EscapeDataString(sessionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -10277,6 +10277,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a workflow.
+		/// Workflows_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="workflowName">The workflow name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task Workflows_DeleteAsync(string subscriptionId, string resourceGroupName, string workflowName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a workflow.
 		/// Workflows_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}
 		/// </summary>
@@ -10289,6 +10313,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Workflow>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a workflow.
+		/// Workflows_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="workflowName">The workflow name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The workflow.</param>
+		/// <returns>OK</returns>
+		public async Task<Workflow> Workflows_UpdateAsync(string subscriptionId, string resourceGroupName, string workflowName, string api_version, Workflow requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -10316,59 +10369,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Workflow>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a workflow.
-		/// Workflows_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="workflowName">The workflow name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task Workflows_DeleteAsync(string subscriptionId, string resourceGroupName, string workflowName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a workflow.
-		/// Workflows_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="workflowName">The workflow name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The workflow.</param>
-		/// <returns>OK</returns>
-		public async Task<Workflow> Workflows_UpdateAsync(string subscriptionId, string resourceGroupName, string workflowName, string api_version, Workflow requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Logic/workflows/"+ (workflowName==null? "" : System.Uri.EscapeDataString(workflowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -11429,6 +11429,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an integration service environment.
+		/// IntegrationServiceEnvironments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroup">The resource group.</param>
+		/// <param name="integrationServiceEnvironmentName">The integration service environment name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK</returns>
+		public async Task IntegrationServiceEnvironments_DeleteAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an integration service environment.
 		/// IntegrationServiceEnvironments_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}
 		/// </summary>
@@ -11441,6 +11465,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IntegrationServiceEnvironment>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an integration service environment.
+		/// IntegrationServiceEnvironments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroup">The resource group.</param>
+		/// <param name="integrationServiceEnvironmentName">The integration service environment name.</param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The integration service environment.</param>
+		/// <returns>OK</returns>
+		public async Task<IntegrationServiceEnvironment> IntegrationServiceEnvironments_UpdateAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string api_version, IntegrationServiceEnvironment requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -11468,59 +11521,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<IntegrationServiceEnvironment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an integration service environment.
-		/// IntegrationServiceEnvironments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroup">The resource group.</param>
-		/// <param name="integrationServiceEnvironmentName">The integration service environment name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK</returns>
-		public async Task IntegrationServiceEnvironments_DeleteAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an integration service environment.
-		/// IntegrationServiceEnvironments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroup">The resource group.</param>
-		/// <param name="integrationServiceEnvironmentName">The integration service environment name.</param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The integration service environment.</param>
-		/// <returns>OK</returns>
-		public async Task<IntegrationServiceEnvironment> IntegrationServiceEnvironments_UpdateAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string api_version, IntegrationServiceEnvironment requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -11589,6 +11589,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the integration service environment managed Api.
+		/// IntegrationServiceEnvironmentManagedApis_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis/{apiName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="resourceGroup">The resource group.</param>
+		/// <param name="integrationServiceEnvironmentName">The integration service environment name.</param>
+		/// <param name="apiName">The api name.</param>
+		/// <param name="api_version">The API version.</param>
+		public async Task IntegrationServiceEnvironmentManagedApis_DeleteAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string apiName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"/managedApis/"+ (apiName==null? "" : System.Uri.EscapeDataString(apiName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the integration service environment managed Api.
 		/// IntegrationServiceEnvironmentManagedApis_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis/{apiName}
 		/// </summary>
@@ -11635,30 +11659,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManagedApi>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the integration service environment managed Api.
-		/// IntegrationServiceEnvironmentManagedApis_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis/{apiName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="resourceGroup">The resource group.</param>
-		/// <param name="integrationServiceEnvironmentName">The integration service environment name.</param>
-		/// <param name="apiName">The api name.</param>
-		/// <param name="api_version">The API version.</param>
-		public async Task IntegrationServiceEnvironmentManagedApis_DeleteAsync(string subscriptionId, string resourceGroup, string integrationServiceEnvironmentName, string apiName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroup==null? "" : System.Uri.EscapeDataString(resourceGroup))+"/providers/Microsoft.Logic/integrationServiceEnvironments/"+ (integrationServiceEnvironmentName==null? "" : System.Uri.EscapeDataString(integrationServiceEnvironmentName))+"/managedApis/"+ (apiName==null? "" : System.Uri.EscapeDataString(apiName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

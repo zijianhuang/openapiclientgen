@@ -177,7 +177,7 @@ namespace MyNS
 	/// A database schema resource.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class DatabaseSchema
+	public class DatabaseSchema : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -205,7 +205,7 @@ namespace MyNS
 	/// A database table resource.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class DatabaseTable
+	public class DatabaseTable : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

@@ -196,7 +196,7 @@ namespace MyNS
 	/// Properties of a server table auditing policy.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ServerTableAuditingPolicyProperties
+	public class ServerTableAuditingPolicyProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

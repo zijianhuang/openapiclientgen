@@ -659,7 +659,7 @@ namespace MyNS
 	/// The resource model definition for a ARM proxy resource. It will have everything other than required location and tags
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ProxyResource
+	public class ProxyResource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -884,6 +884,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a subscription-level key used for Real User Metrics collection.
+		/// TrafficManagerUserMetricsKeys_Delete subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>The Traffic Manager Real User Metrics key was deleted successfully.</returns>
+		public async Task<DeleteOperationResult> TrafficManagerUserMetricsKeys_DeleteAsync(string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get the subscription-level key used for Real User Metrics collection.
 		/// TrafficManagerUserMetricsKeys_Get subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default
 		/// </summary>
@@ -921,30 +945,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a subscription-level key used for Real User Metrics collection.
-		/// TrafficManagerUserMetricsKeys_Delete subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>The Traffic Manager Real User Metrics key was deleted successfully.</returns>
-		public async Task<DeleteOperationResult> TrafficManagerUserMetricsKeys_DeleteAsync(string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1002,6 +1002,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Traffic Manager profile.
+		/// Profiles_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager profile to be deleted.</param>
+		/// <param name="profileName">The name of the Traffic Manager profile to be deleted.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>The Traffic Manager Profile was deleted successfully.</returns>
+		public async Task<DeleteOperationResult> Profiles_DeleteAsync(string resourceGroupName, string profileName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Traffic Manager profile.
 		/// Profiles_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}
 		/// </summary>
@@ -1014,6 +1040,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Profile>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a Traffic Manager profile.
+		/// Profiles_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager profile.</param>
+		/// <param name="profileName">The name of the Traffic Manager profile.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="requestBody">The Traffic Manager profile parameters supplied to the Update operation.</param>
+		/// <returns>The updated Traffic Manager profile.</returns>
+		public async Task<Profile> Profiles_UpdateAsync(string resourceGroupName, string profileName, string api_version, string subscriptionId, Profile requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1041,61 +1096,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Profile>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Traffic Manager profile.
-		/// Profiles_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager profile to be deleted.</param>
-		/// <param name="profileName">The name of the Traffic Manager profile to be deleted.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>The Traffic Manager Profile was deleted successfully.</returns>
-		public async Task<DeleteOperationResult> Profiles_DeleteAsync(string resourceGroupName, string profileName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a Traffic Manager profile.
-		/// Profiles_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager profile.</param>
-		/// <param name="profileName">The name of the Traffic Manager profile.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">The Traffic Manager profile parameters supplied to the Update operation.</param>
-		/// <returns>The updated Traffic Manager profile.</returns>
-		public async Task<Profile> Profiles_UpdateAsync(string resourceGroupName, string profileName, string api_version, string subscriptionId, Profile requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1141,6 +1141,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Traffic Manager endpoint.
+		/// Endpoints_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager endpoint to be deleted.</param>
+		/// <param name="profileName">The name of the Traffic Manager profile.</param>
+		/// <param name="endpointType">The type of the Traffic Manager endpoint to be deleted.</param>
+		/// <param name="endpointName">The name of the Traffic Manager endpoint to be deleted.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>The Traffic Manager Endpoint was deleted successfully.</returns>
+		public async Task<DeleteOperationResult> Endpoints_DeleteAsync(string resourceGroupName, string profileName, string endpointType, string endpointName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/"+ (endpointType==null? "" : System.Uri.EscapeDataString(endpointType))+"/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a Traffic Manager endpoint.
 		/// Endpoints_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}
 		/// </summary>
@@ -1155,6 +1183,37 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/"+ (endpointType==null? "" : System.Uri.EscapeDataString(endpointType))+"/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Endpoint>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update a Traffic Manager endpoint.
+		/// Endpoints_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager endpoint to be updated.</param>
+		/// <param name="profileName">The name of the Traffic Manager profile.</param>
+		/// <param name="endpointType">The type of the Traffic Manager endpoint to be updated.</param>
+		/// <param name="endpointName">The name of the Traffic Manager endpoint to be updated.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="requestBody">The Traffic Manager endpoint parameters supplied to the Update operation.</param>
+		/// <returns>The updated Traffic Manager endpoint.</returns>
+		public async Task<Endpoint> Endpoints_UpdateAsync(string resourceGroupName, string profileName, string endpointType, string endpointName, string api_version, string subscriptionId, Endpoint requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/"+ (endpointType==null? "" : System.Uri.EscapeDataString(endpointType))+"/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1184,65 +1243,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/"+ (endpointType==null? "" : System.Uri.EscapeDataString(endpointType))+"/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Endpoint>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Traffic Manager endpoint.
-		/// Endpoints_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager endpoint to be deleted.</param>
-		/// <param name="profileName">The name of the Traffic Manager profile.</param>
-		/// <param name="endpointType">The type of the Traffic Manager endpoint to be deleted.</param>
-		/// <param name="endpointName">The name of the Traffic Manager endpoint to be deleted.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>The Traffic Manager Endpoint was deleted successfully.</returns>
-		public async Task<DeleteOperationResult> Endpoints_DeleteAsync(string resourceGroupName, string profileName, string endpointType, string endpointName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/"+ (endpointType==null? "" : System.Uri.EscapeDataString(endpointType))+"/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DeleteOperationResult>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a Traffic Manager endpoint.
-		/// Endpoints_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the Traffic Manager endpoint to be updated.</param>
-		/// <param name="profileName">The name of the Traffic Manager profile.</param>
-		/// <param name="endpointType">The type of the Traffic Manager endpoint to be updated.</param>
-		/// <param name="endpointName">The name of the Traffic Manager endpoint to be updated.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">The Traffic Manager endpoint parameters supplied to the Update operation.</param>
-		/// <returns>The updated Traffic Manager endpoint.</returns>
-		public async Task<Endpoint> Endpoints_UpdateAsync(string resourceGroupName, string profileName, string endpointType, string endpointName, string api_version, string subscriptionId, Endpoint requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/trafficmanagerprofiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/"+ (endpointType==null? "" : System.Uri.EscapeDataString(endpointType))+"/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

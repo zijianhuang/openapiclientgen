@@ -66,7 +66,7 @@ namespace MyNS
 	}
 	
 	[System.SerializableAttribute()]
-	public class Network
+	public class Network : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -86,7 +86,7 @@ namespace MyNS
 	}
 	
 	[System.SerializableAttribute()]
-	public class Person
+	public class Person : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -106,7 +106,7 @@ namespace MyNS
 	}
 	
 	[System.SerializableAttribute()]
-	public class Show
+	public class Show : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -170,7 +170,7 @@ namespace MyNS
 	}
 	
 	[System.SerializableAttribute()]
-	public class Webchannel
+	public class Webchannel : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -259,6 +259,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Unmark an episode
+		/// Delete user/episodes/{episode_id}
+		/// </summary>
+		/// <returns>the episode is now unmarked</returns>
+		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/episodes/{episode_id}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Check if an episode is marked
 		/// Get user/episodes/{episode_id}
 		/// </summary>
@@ -315,31 +340,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<MarkedEpisode>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unmark an episode
-		/// Delete user/episodes/{episode_id}
-		/// </summary>
-		/// <returns>the episode is now unmarked</returns>
-		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/episodes/{episode_id}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -418,6 +418,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Unfollow a network
+		/// Delete user/follows/networks/{network_id}
+		/// </summary>
+		/// <returns>the network is now unfollowed</returns>
+		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/follows/networks/{network_id}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Check if a network is followed
 		/// Get user/follows/networks/{network_id}
 		/// </summary>
@@ -463,31 +488,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<NetworkFollow>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unfollow a network
-		/// Delete user/follows/networks/{network_id}
-		/// </summary>
-		/// <returns>the network is now unfollowed</returns>
-		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/follows/networks/{network_id}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -566,6 +566,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Unfollow a person
+		/// Delete user/follows/people/{person_id}
+		/// </summary>
+		/// <returns>the person is now unfollowed</returns>
+		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/follows/people/{person_id}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Check if a person is followed
 		/// Get user/follows/people/{person_id}
 		/// </summary>
@@ -611,31 +636,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<PersonFollow>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unfollow a person
-		/// Delete user/follows/people/{person_id}
-		/// </summary>
-		/// <returns>the person is now unfollowed</returns>
-		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/follows/people/{person_id}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -714,6 +714,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Unfollow a show
+		/// Delete user/follows/shows/{show_id}
+		/// </summary>
+		/// <returns>The show is now unfollowed</returns>
+		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/follows/shows/{show_id}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Check if a show is followed
 		/// Get user/follows/shows/{show_id}
 		/// </summary>
@@ -759,31 +784,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<ShowFollow>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unfollow a show
-		/// Delete user/follows/shows/{show_id}
-		/// </summary>
-		/// <returns>The show is now unfollowed</returns>
-		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/follows/shows/{show_id}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -862,6 +862,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Unfollow a webchannel
+		/// Delete user/follows/webchannels/{webchannel_id}
+		/// </summary>
+		/// <returns>the webchannel is now unfollowed</returns>
+		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/follows/webchannels/{webchannel_id}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Check if a webchannel is followed
 		/// Get user/follows/webchannels/{webchannel_id}
 		/// </summary>
@@ -907,31 +932,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<WebchannelFollow>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unfollow a webchannel
-		/// Delete user/follows/webchannels/{webchannel_id}
-		/// </summary>
-		/// <returns>the webchannel is now unfollowed</returns>
-		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/follows/webchannels/{webchannel_id}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1172,30 +1172,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Tag a show
-		/// PutByTag_idAndShow_id user/tags/{tag_id}/shows/{show_id}
-		/// </summary>
-		/// <returns>The show was tagged</returns>
-		public async Task<TagInstance> PutByTag_idAndShow_idAsync(int tag_id, int show_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/tags/"+tag_id+"/shows/"+show_id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<TagInstance>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Untag a show
 		/// DeleteByTag_idAndShow_id user/tags/{tag_id}/shows/{show_id}
 		/// </summary>
@@ -1213,6 +1189,30 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Tag a show
+		/// PutByTag_idAndShow_id user/tags/{tag_id}/shows/{show_id}
+		/// </summary>
+		/// <returns>The show was tagged</returns>
+		public async Task<TagInstance> PutByTag_idAndShow_idAsync(int tag_id, int show_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/tags/"+tag_id+"/shows/"+show_id;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
+				var serializer = JsonSerializer.Create(jsonSerializerSettings);
+				return serializer.Deserialize<TagInstance>(jsonReader);
 			}
 			finally
 			{
@@ -1290,6 +1290,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Remove an episode vote
+		/// Delete user/votes/episodes/{episode_id}
+		/// </summary>
+		/// <returns>The episode vote is now removed</returns>
+		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/votes/episodes/{episode_id}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Check if an episode is voted for
 		/// Get user/votes/episodes/{episode_id}
 		/// </summary>
@@ -1345,31 +1370,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<EpisodeVote>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove an episode vote
-		/// Delete user/votes/episodes/{episode_id}
-		/// </summary>
-		/// <returns>The episode vote is now removed</returns>
-		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/votes/episodes/{episode_id}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1448,6 +1448,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Remove a show vote
+		/// Delete user/votes/shows/{show_id}
+		/// </summary>
+		/// <returns>The show vote is now removed</returns>
+		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/votes/shows/{show_id}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Check if a show is voted for
 		/// Get user/votes/shows/{show_id}
 		/// </summary>
@@ -1504,31 +1529,6 @@ namespace MyNS
 				using JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(streamContent));
 				var serializer = JsonSerializer.Create(jsonSerializerSettings);
 				return serializer.Deserialize<ShowVote>(jsonReader);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove a show vote
-		/// Delete user/votes/shows/{show_id}
-		/// </summary>
-		/// <returns>The show vote is now removed</returns>
-		public async Task DeleteAsync(Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/votes/shows/{show_id}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

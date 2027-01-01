@@ -1772,18 +1772,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates the specified credential for use with external data sources in the specified database.
-		/// Catalog_CreateCredential catalog/usql/databases/{databaseName}/credentials/{credentialName}
+		/// Modifies the specified credential for use with external data sources in the specified database
+		/// Catalog_UpdateCredential catalog/usql/databases/{databaseName}/credentials/{credentialName}
 		/// </summary>
-		/// <param name="databaseName">The name of the database in which to create the credential. Note: This is NOT an external database name, but the name of an existing U-SQL database that should contain the new credential object.</param>
+		/// <param name="databaseName">The name of the database containing the credential.</param>
 		/// <param name="credentialName">The name of the credential.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">The parameters required to create the credential (name and password)</param>
-		/// <returns>Successfully created the credential within the specified database.</returns>
-		public async Task Catalog_CreateCredentialAsync(string databaseName, string credentialName, string api_version, DataLakeAnalyticsCatalogCredentialCreateParameters requestBody)
+		/// <param name="requestBody">The parameters required to modify the credential (name and password)</param>
+		/// <returns>Successfully updated the specified credential's password in the specified database</returns>
+		public async Task Catalog_UpdateCredentialAsync(string databaseName, string credentialName, string api_version, DataLakeAnalyticsCatalogCredentialUpdateParameters requestBody)
 		{
 			var requestUri = "catalog/usql/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/credentials/"+ (credentialName==null? "" : System.Uri.EscapeDataString(credentialName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1825,18 +1825,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Modifies the specified credential for use with external data sources in the specified database
-		/// Catalog_UpdateCredential catalog/usql/databases/{databaseName}/credentials/{credentialName}
+		/// Creates the specified credential for use with external data sources in the specified database.
+		/// Catalog_CreateCredential catalog/usql/databases/{databaseName}/credentials/{credentialName}
 		/// </summary>
-		/// <param name="databaseName">The name of the database containing the credential.</param>
+		/// <param name="databaseName">The name of the database in which to create the credential. Note: This is NOT an external database name, but the name of an existing U-SQL database that should contain the new credential object.</param>
 		/// <param name="credentialName">The name of the credential.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">The parameters required to modify the credential (name and password)</param>
-		/// <returns>Successfully updated the specified credential's password in the specified database</returns>
-		public async Task Catalog_UpdateCredentialAsync(string databaseName, string credentialName, string api_version, DataLakeAnalyticsCatalogCredentialUpdateParameters requestBody)
+		/// <param name="requestBody">The parameters required to create the credential (name and password)</param>
+		/// <returns>Successfully created the credential within the specified database.</returns>
+		public async Task Catalog_CreateCredentialAsync(string databaseName, string credentialName, string api_version, DataLakeAnalyticsCatalogCredentialCreateParameters requestBody)
 		{
 			var requestUri = "catalog/usql/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/credentials/"+ (credentialName==null? "" : System.Uri.EscapeDataString(credentialName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2647,6 +2647,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified secret in the specified database. This is deprecated and will be removed in the next release. Please use DeleteCredential instead.
+		/// Catalog_DeleteSecret catalog/usql/databases/{databaseName}/secrets/{secretName}
+		/// </summary>
+		/// <param name="databaseName">The name of the database containing the secret.</param>
+		/// <param name="secretName">The name of the secret to delete</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Successfully deleted the specified secret from the specified database.</returns>
+		public async Task Catalog_DeleteSecretAsync(string databaseName, string secretName, string api_version)
+		{
+			var requestUri = "catalog/usql/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/secrets/"+ (secretName==null? "" : System.Uri.EscapeDataString(secretName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the specified secret in the specified database. This is deprecated and will be removed in the next release. Please use GetCredential instead.
 		/// Catalog_GetSecret catalog/usql/databases/{databaseName}/secrets/{secretName}
 		/// </summary>
@@ -2672,18 +2695,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates the specified secret for use with external data sources in the specified database. This is deprecated and will be removed in the next release. Please use CreateCredential instead.
-		/// Catalog_CreateSecret catalog/usql/databases/{databaseName}/secrets/{secretName}
+		/// Modifies the specified secret for use with external data sources in the specified database. This is deprecated and will be removed in the next release. Please use UpdateCredential instead.
+		/// Catalog_UpdateSecret catalog/usql/databases/{databaseName}/secrets/{secretName}
 		/// </summary>
-		/// <param name="databaseName">The name of the database in which to create the secret.</param>
+		/// <param name="databaseName">The name of the database containing the secret.</param>
 		/// <param name="secretName">The name of the secret.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">The parameters required to create the secret (name and password)</param>
-		/// <returns>Successfully created the specified secret in the specified database.</returns>
-		public async Task Catalog_CreateSecretAsync(string databaseName, string secretName, string api_version, DataLakeAnalyticsCatalogSecretCreateOrUpdateParameters requestBody)
+		/// <param name="requestBody">The parameters required to modify the secret (name and password)</param>
+		/// <returns>Successfully updated the details of the specified secret in the specified database.</returns>
+		public async Task Catalog_UpdateSecretAsync(string databaseName, string secretName, string api_version, DataLakeAnalyticsCatalogSecretCreateOrUpdateParameters requestBody)
 		{
 			var requestUri = "catalog/usql/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/secrets/"+ (secretName==null? "" : System.Uri.EscapeDataString(secretName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2698,41 +2721,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified secret in the specified database. This is deprecated and will be removed in the next release. Please use DeleteCredential instead.
-		/// Catalog_DeleteSecret catalog/usql/databases/{databaseName}/secrets/{secretName}
+		/// Creates the specified secret for use with external data sources in the specified database. This is deprecated and will be removed in the next release. Please use CreateCredential instead.
+		/// Catalog_CreateSecret catalog/usql/databases/{databaseName}/secrets/{secretName}
 		/// </summary>
-		/// <param name="databaseName">The name of the database containing the secret.</param>
-		/// <param name="secretName">The name of the secret to delete</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Successfully deleted the specified secret from the specified database.</returns>
-		public async Task Catalog_DeleteSecretAsync(string databaseName, string secretName, string api_version)
-		{
-			var requestUri = "catalog/usql/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/secrets/"+ (secretName==null? "" : System.Uri.EscapeDataString(secretName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Modifies the specified secret for use with external data sources in the specified database. This is deprecated and will be removed in the next release. Please use UpdateCredential instead.
-		/// Catalog_UpdateSecret catalog/usql/databases/{databaseName}/secrets/{secretName}
-		/// </summary>
-		/// <param name="databaseName">The name of the database containing the secret.</param>
+		/// <param name="databaseName">The name of the database in which to create the secret.</param>
 		/// <param name="secretName">The name of the secret.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">The parameters required to modify the secret (name and password)</param>
-		/// <returns>Successfully updated the details of the specified secret in the specified database.</returns>
-		public async Task Catalog_UpdateSecretAsync(string databaseName, string secretName, string api_version, DataLakeAnalyticsCatalogSecretCreateOrUpdateParameters requestBody)
+		/// <param name="requestBody">The parameters required to create the secret (name and password)</param>
+		/// <returns>Successfully created the specified secret in the specified database.</returns>
+		public async Task Catalog_CreateSecretAsync(string databaseName, string secretName, string api_version, DataLakeAnalyticsCatalogSecretCreateOrUpdateParameters requestBody)
 		{
 			var requestUri = "catalog/usql/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/secrets/"+ (secretName==null? "" : System.Uri.EscapeDataString(secretName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

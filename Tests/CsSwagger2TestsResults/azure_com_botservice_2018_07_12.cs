@@ -1746,6 +1746,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Bot Service from the resource group.
+		/// Bots_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
+		public async Task Bots_DeleteAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a BotService specified by the parameters.
 		/// Bots_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}
 		/// </summary>
@@ -1764,6 +1794,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Bot>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a Bot Service
+		/// Bots_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <param name="requestBody">The parameters to provide for the created bot.</param>
+		/// <returns>The resource provider should return 200 (OK) to indicate that the operation completed successfully. </returns>
+		public async Task<Bot> Bots_UpdateAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId, Bot requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1813,63 +1878,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a Bot Service from the resource group.
-		/// Bots_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}
+		/// Deletes a Connection Setting registration for a Bot Service
+		/// BotConnection_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/Connections/{connectionName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
 		/// Min length: 2
 		/// Max length: 64
 		// </param>
 		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="connectionName">The name of the Bot Service Connection Setting resource
 		/// Min length: 2
 		/// Max length: 64
 		// </param>
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="subscriptionId">Azure Subscription ID.</param>
 		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
-		public async Task Bots_DeleteAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId)
+		public async Task BotConnection_DeleteAsync(string resourceGroupName, string resourceName, string connectionName, string api_version, string subscriptionId)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/Connections/"+ (connectionName==null? "" : System.Uri.EscapeDataString(connectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a Bot Service
-		/// Bots_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <param name="requestBody">The parameters to provide for the created bot.</param>
-		/// <returns>The resource provider should return 200 (OK) to indicate that the operation completed successfully. </returns>
-		public async Task<Bot> Bots_UpdateAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId, Bot requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Bot>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1914,79 +1948,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Register a new Auth Connection for a Bot Service
-		/// BotConnection_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/Connections/{connectionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="connectionName">The name of the Bot Service Connection Setting resource
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <param name="requestBody">The parameters to provide for creating the Connection Setting.</param>
-		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
-		public async Task<ConnectionSetting> BotConnection_CreateAsync(string resourceGroupName, string resourceName, string connectionName, string api_version, string subscriptionId, ConnectionSetting requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/Connections/"+ (connectionName==null? "" : System.Uri.EscapeDataString(connectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ConnectionSetting>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Connection Setting registration for a Bot Service
-		/// BotConnection_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/Connections/{connectionName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="connectionName">The name of the Bot Service Connection Setting resource
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
-		public async Task BotConnection_DeleteAsync(string resourceGroupName, string resourceName, string connectionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/Connections/"+ (connectionName==null? "" : System.Uri.EscapeDataString(connectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates a Connection Setting registration for a Bot Service
 		/// BotConnection_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/Connections/{connectionName}
 		/// </summary>
@@ -2010,6 +1971,45 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/Connections/"+ (connectionName==null? "" : System.Uri.EscapeDataString(connectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ConnectionSetting>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Register a new Auth Connection for a Bot Service
+		/// BotConnection_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/Connections/{connectionName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="connectionName">The name of the Bot Service Connection Setting resource
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <param name="requestBody">The parameters to provide for creating the Connection Setting.</param>
+		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
+		public async Task<ConnectionSetting> BotConnection_CreateAsync(string resourceGroupName, string resourceName, string connectionName, string api_version, string subscriptionId, ConnectionSetting requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/Connections/"+ (connectionName==null? "" : System.Uri.EscapeDataString(connectionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2102,6 +2102,40 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a Channel registration from a Bot Service
+		/// Channels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/channels/{channelName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="channelName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
+		public async Task Channels_DeleteAsync(string resourceGroupName, string resourceName, string channelName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/channels/"+ (channelName==null? "" : System.Uri.EscapeDataString(channelName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a BotService Channel registration specified by the parameters.
 		/// Channels_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/channels/{channelName}
 		/// </summary>
@@ -2138,76 +2172,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a Channel registration for a Bot Service
-		/// Channels_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/channels/{channelName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="channelName">The name of the Channel resource.</param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <param name="requestBody">The parameters to provide for the created bot.</param>
-		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
-		public async Task<BotChannel> Channels_CreateAsync(string resourceGroupName, string resourceName, Channels_CreateChannelName channelName, string api_version, string subscriptionId, BotChannel requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/channels/"+channelName+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<BotChannel>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a Channel registration from a Bot Service
-		/// Channels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/channels/{channelName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="channelName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
-		public async Task Channels_DeleteAsync(string resourceGroupName, string resourceName, string channelName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/channels/"+ (channelName==null? "" : System.Uri.EscapeDataString(channelName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates a Channel registration for a Bot Service
 		/// Channels_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/channels/{channelName}
 		/// </summary>
@@ -2224,10 +2188,46 @@ namespace MyNS
 		/// <param name="subscriptionId">Azure Subscription ID.</param>
 		/// <param name="requestBody">The parameters to provide for the created bot.</param>
 		/// <returns>The resource provider should return 200 (OK) to indicate that the operation completed successfully. </returns>
-		public async Task<BotChannel> Channels_UpdateAsync(string resourceGroupName, string resourceName, Channels_CreateChannelName channelName, string api_version, string subscriptionId, BotChannel requestBody)
+		public async Task<BotChannel> Channels_UpdateAsync(string resourceGroupName, string resourceName, Channels_UpdateChannelName channelName, string api_version, string subscriptionId, BotChannel requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/channels/"+channelName+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BotChannel>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a Channel registration for a Bot Service
+		/// Channels_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/channels/{channelName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="channelName">The name of the Channel resource.</param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <param name="requestBody">The parameters to provide for the created bot.</param>
+		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
+		public async Task<BotChannel> Channels_CreateAsync(string resourceGroupName, string resourceName, Channels_UpdateChannelName channelName, string api_version, string subscriptionId, BotChannel requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/channels/"+channelName+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2259,7 +2259,7 @@ namespace MyNS
 		/// <param name="api_version">Version of the API to be used with the client request.</param>
 		/// <param name="subscriptionId">Azure Subscription ID.</param>
 		/// <returns>If resource is retrieved successfully, the service should return 200 (OK).</returns>
-		public async Task<BotChannel> Channels_ListWithKeysAsync(string resourceGroupName, string resourceName, Channels_CreateChannelName channelName, string api_version, string subscriptionId)
+		public async Task<BotChannel> Channels_ListWithKeysAsync(string resourceGroupName, string resourceName, Channels_UpdateChannelName channelName, string api_version, string subscriptionId)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/botServices/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/channels/"+channelName+"/listChannelWithKeys&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
@@ -2353,6 +2353,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an Enterprise Channel from the resource group
+		/// EnterpriseChannels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/enterpriseChannels/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
+		public async Task EnterpriseChannels_DeleteAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/enterpriseChannels/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns an Enterprise Channel specified by the parameters.
 		/// EnterpriseChannels_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/enterpriseChannels/{resourceName}
 		/// </summary>
@@ -2371,6 +2401,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/enterpriseChannels/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EnterpriseChannel>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an Enterprise Channel.
+		/// EnterpriseChannels_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/enterpriseChannels/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the Bot resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <param name="requestBody">The parameters to provide to update the Enterprise Channel.</param>
+		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
+		public async Task<EnterpriseChannel> EnterpriseChannels_UpdateAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId, EnterpriseChannel requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/enterpriseChannels/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2418,74 +2483,9 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
-		
-		/// <summary>
-		/// Deletes an Enterprise Channel from the resource group
-		/// EnterpriseChannels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/enterpriseChannels/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
-		public async Task EnterpriseChannels_DeleteAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/enterpriseChannels/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an Enterprise Channel.
-		/// EnterpriseChannels_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/enterpriseChannels/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Bot resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the Bot resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <param name="requestBody">The parameters to provide to update the Enterprise Channel.</param>
-		/// <returns>If resource is created successfully or already existed, the service should return 200 (OK).</returns>
-		public async Task<EnterpriseChannel> EnterpriseChannels_UpdateAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId, EnterpriseChannel requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.BotService/enterpriseChannels/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<EnterpriseChannel>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
 	}
 	
-	public enum Channels_CreateChannelName
+	public enum Channels_UpdateChannelName
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]

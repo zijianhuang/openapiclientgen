@@ -78,14 +78,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Return single layer
-		/// GET_layers__layer___format_ layers/{layer}
+		/// Delete a layer
+		/// DELETE_layers__layer___format_ layers/{layer}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task GET_layers__layer___format_Async(string layer)
+		public async Task DELETE_layers__layer___format_Async(string layer)
 		{
 			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -98,14 +98,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a layer
-		/// DELETE_layers__layer___format_ layers/{layer}
+		/// Return single layer
+		/// GET_layers__layer___format_ layers/{layer}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task DELETE_layers__layer___format_Async(string layer)
+		public async Task GET_layers__layer___format_Async(string layer)
 		{
 			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -218,46 +218,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Return single field of single layer
-		/// GET_layers__layer_fields__field___format_ layers/{layer}/fields/{field}
-		/// </summary>
-		/// <returns>No response was specified</returns>
-		public async Task GET_layers__layer_fields__field___format_Async(string layer, string field)
-		{
-			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/fields/"+ (field==null? "" : System.Uri.EscapeDataString(field));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Overwrite single field on single layer
-		/// PUT_layers__layer_fields__field___format_ layers/{layer}/fields/{field}
-		/// </summary>
-		/// <returns>No response was specified</returns>
-		public async Task PUT_layers__layer_fields__field___format_Async(string layer, string field)
-		{
-			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/fields/"+ (field==null? "" : System.Uri.EscapeDataString(field));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Delete a single field on single layer
 		/// DELETE_layers__layer_fields__field___format_ layers/{layer}/fields/{field}
 		/// </summary>
@@ -266,6 +226,26 @@ namespace MyNS
 		{
 			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/fields/"+ (field==null? "" : System.Uri.EscapeDataString(field));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Return single field of single layer
+		/// GET_layers__layer_fields__field___format_ layers/{layer}/fields/{field}
+		/// </summary>
+		/// <returns>No response was specified</returns>
+		public async Task GET_layers__layer_fields__field___format_Async(string layer, string field)
+		{
+			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/fields/"+ (field==null? "" : System.Uri.EscapeDataString(field));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -298,34 +278,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Return all objects with data on single layer
-		/// GET_layers__layer_objects___format_ layers/{layer}/objects
+		/// Overwrite single field on single layer
+		/// PUT_layers__layer_fields__field___format_ layers/{layer}/fields/{field}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task GET_layers__layer_objects___format_Async(string layer)
+		public async Task PUT_layers__layer_fields__field___format_Async(string layer, string field)
 		{
-			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/objects";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create one or more objects with data on single layer, or add data to existing objects (or a combination thereof)
-		/// POST_layers__layer_objects___format_ layers/{layer}/objects
-		/// </summary>
-		/// <returns>No response was specified</returns>
-		public async Task POST_layers__layer_objects___format_Async(string layer)
-		{
-			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/objects";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/fields/"+ (field==null? "" : System.Uri.EscapeDataString(field));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -358,6 +318,26 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Return all objects with data on single layer
+		/// GET_layers__layer_objects___format_ layers/{layer}/objects
+		/// </summary>
+		/// <returns>No response was specified</returns>
+		public async Task GET_layers__layer_objects___format_Async(string layer)
+		{
+			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/objects";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Edit one or more objects and data on single layer
 		/// PATCH_layers__layer_objects___format_ layers/{layer}/objects
 		/// </summary>
@@ -366,6 +346,26 @@ namespace MyNS
 		{
 			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/objects";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create one or more objects with data on single layer, or add data to existing objects (or a combination thereof)
+		/// POST_layers__layer_objects___format_ layers/{layer}/objects
+		/// </summary>
+		/// <returns>No response was specified</returns>
+		public async Task POST_layers__layer_objects___format_Async(string layer)
+		{
+			var requestUri = "layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer))+"/objects";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -638,14 +638,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get a single object
-		/// GET_objects__cdk_id___format_ objects/{cdk_id}
+		/// Delete a single object
+		/// DELETE_objects__cdk_id___format_ objects/{cdk_id}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task GET_objects__cdk_id___format_Async(string cdk_id)
+		public async Task DELETE_objects__cdk_id___format_Async(string cdk_id)
 		{
 			var requestUri = "objects/"+ (cdk_id==null? "" : System.Uri.EscapeDataString(cdk_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -658,14 +658,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a single object
-		/// DELETE_objects__cdk_id___format_ objects/{cdk_id}
+		/// Get a single object
+		/// GET_objects__cdk_id___format_ objects/{cdk_id}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task DELETE_objects__cdk_id___format_Async(string cdk_id)
+		public async Task GET_objects__cdk_id___format_Async(string cdk_id)
 		{
 			var requestUri = "objects/"+ (cdk_id==null? "" : System.Uri.EscapeDataString(cdk_id));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -718,6 +718,26 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Remove data on layer from single object
+		/// DELETE_objects__cdk_id_layers__layer___format_ objects/{cdk_id}/layers/{layer}
+		/// </summary>
+		/// <returns>No response was specified</returns>
+		public async Task DELETE_objects__cdk_id_layers__layer___format_Async(string cdk_id, string layer)
+		{
+			var requestUri = "objects/"+ (cdk_id==null? "" : System.Uri.EscapeDataString(cdk_id))+"/layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Return all data on single layer of single object
 		/// GET_objects__cdk_id_layers__layer___format_ objects/{cdk_id}/layers/{layer}
 		/// </summary>
@@ -738,14 +758,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Overwrite data on layer to single object
-		/// PUT_objects__cdk_id_layers__layer___format_ objects/{cdk_id}/layers/{layer}
+		/// Update data on layer to single object
+		/// PATCH_objects__cdk_id_layers__layer___format_ objects/{cdk_id}/layers/{layer}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task PUT_objects__cdk_id_layers__layer___format_Async(string cdk_id, string layer)
+		public async Task PATCH_objects__cdk_id_layers__layer___format_Async(string cdk_id, string layer)
 		{
 			var requestUri = "objects/"+ (cdk_id==null? "" : System.Uri.EscapeDataString(cdk_id))+"/layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -778,34 +798,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Remove data on layer from single object
-		/// DELETE_objects__cdk_id_layers__layer___format_ objects/{cdk_id}/layers/{layer}
+		/// Overwrite data on layer to single object
+		/// PUT_objects__cdk_id_layers__layer___format_ objects/{cdk_id}/layers/{layer}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task DELETE_objects__cdk_id_layers__layer___format_Async(string cdk_id, string layer)
+		public async Task PUT_objects__cdk_id_layers__layer___format_Async(string cdk_id, string layer)
 		{
 			var requestUri = "objects/"+ (cdk_id==null? "" : System.Uri.EscapeDataString(cdk_id))+"/layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update data on layer to single object
-		/// PATCH_objects__cdk_id_layers__layer___format_ objects/{cdk_id}/layers/{layer}
-		/// </summary>
-		/// <returns>No response was specified</returns>
-		public async Task PATCH_objects__cdk_id_layers__layer___format_Async(string cdk_id, string layer)
-		{
-			var requestUri = "objects/"+ (cdk_id==null? "" : System.Uri.EscapeDataString(cdk_id))+"/layers/"+ (layer==null? "" : System.Uri.EscapeDataString(layer));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -858,14 +858,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get a single owner
-		/// GET_owners__owner___format_ owners/{owner}
+		/// Delete owner - and all layers and data belonging to this owner
+		/// DELETE_owners__owner___format_ owners/{owner}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task GET_owners__owner___format_Async(string owner)
+		public async Task DELETE_owners__owner___format_Async(string owner)
 		{
 			var requestUri = "owners/"+ (owner==null? "" : System.Uri.EscapeDataString(owner));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -878,14 +878,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete owner - and all layers and data belonging to this owner
-		/// DELETE_owners__owner___format_ owners/{owner}
+		/// Get a single owner
+		/// GET_owners__owner___format_ owners/{owner}
 		/// </summary>
 		/// <returns>No response was specified</returns>
-		public async Task DELETE_owners__owner___format_Async(string owner)
+		public async Task GET_owners__owner___format_Async(string owner)
 		{
 			var requestUri = "owners/"+ (owner==null? "" : System.Uri.EscapeDataString(owner));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -938,16 +938,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Return a session key
-		/// GET_session___format_ session
+		/// Close session
+		/// DELETE_session___format_ session
 		/// </summary>
-		/// <param name="name">Login name.</param>
-		/// <param name="password">Login password.</param>
 		/// <returns>No response was specified</returns>
-		public async Task GET_session___format_Async(string name, string password)
+		public async Task DELETE_session___format_Async()
 		{
-			var requestUri = "session?name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&password=" + (password==null? "" : System.Uri.EscapeDataString(password));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var requestUri = "session";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -960,14 +958,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Close session
-		/// DELETE_session___format_ session
+		/// Return a session key
+		/// GET_session___format_ session
 		/// </summary>
+		/// <param name="name">Login name.</param>
+		/// <param name="password">Login password.</param>
 		/// <returns>No response was specified</returns>
-		public async Task DELETE_session___format_Async()
+		public async Task GET_session___format_Async(string name, string password)
 		{
-			var requestUri = "session";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var requestUri = "session?name=" + (name==null? "" : System.Uri.EscapeDataString(name))+"&password=" + (password==null? "" : System.Uri.EscapeDataString(password));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

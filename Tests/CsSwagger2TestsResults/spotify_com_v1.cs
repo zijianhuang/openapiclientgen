@@ -2053,6 +2053,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// [Unfollow Artists or Users](https://developer.spotify.com/web-api/unfollow-artists-users/)
+		/// 
+		/// MeFollowingDeleteByTypeAndIds me/following
+		/// </summary>
+		/// <param name="type">The type to unfollow.</param>
+		/// <param name="ids">A comma-separated list of the artists or users ids</param>
+		public async Task MeFollowingDeleteByTypeAndIdsAsync(MeFollowingDeleteByTypeAndIdsType type, string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "me/following?type=" + type+"&ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// [Get User's Followed Artists](https://developer.spotify.com/web-api/get-followed-artists/)
 		/// 
 		/// MeFollowingGetByTypeAndLimitAndAfter me/following
@@ -2093,37 +2120,10 @@ namespace MyNS
 		/// </summary>
 		/// <param name="type">The type to follow.</param>
 		/// <param name="ids">A comma-separated list of the artists or users ids</param>
-		public async Task MeFollowingPutByTypeAndIdsAsync(MeFollowingPutByTypeAndIdsType type, string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task MeFollowingPutByTypeAndIdsAsync(MeFollowingDeleteByTypeAndIdsType type, string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/following?type=" + type+"&ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// [Unfollow Artists or Users](https://developer.spotify.com/web-api/unfollow-artists-users/)
-		/// 
-		/// MeFollowingDeleteByTypeAndIds me/following
-		/// </summary>
-		/// <param name="type">The type to unfollow.</param>
-		/// <param name="ids">A comma-separated list of the artists or users ids</param>
-		public async Task MeFollowingDeleteByTypeAndIdsAsync(MeFollowingPutByTypeAndIdsType type, string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "me/following?type=" + type+"&ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2143,7 +2143,7 @@ namespace MyNS
 		/// <param name="type">The type to follow.</param>
 		/// <param name="ids">A comma-separated string of the artists or users ids.</param>
 		/// <returns>OK</returns>
-		public async Task<bool[]> MeFollowingContainsGetByTypeAndIdsAsync(MeFollowingPutByTypeAndIdsType type, string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<bool[]> MeFollowingContainsGetByTypeAndIdsAsync(MeFollowingDeleteByTypeAndIdsType type, string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "me/following/contains?type=" + type+"&ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
@@ -2158,6 +2158,33 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<bool[]>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// [Remove Tracks for Current User](https://developer.spotify.com/web-api/remove-tracks-user/)
+		/// 
+		/// MeTracksDeleteByIds me/tracks
+		/// </summary>
+		/// <param name="ids">A comma-separated list of IDs</param>
+		/// <returns>OK</returns>
+		public async Task MeTracksDeleteByIdsAsync(string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "me/tracks?ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2210,33 +2237,6 @@ namespace MyNS
 		{
 			var requestUri = "me/tracks?ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// [Remove Tracks for Current User](https://developer.spotify.com/web-api/remove-tracks-user/)
-		/// 
-		/// MeTracksDeleteByIds me/tracks
-		/// </summary>
-		/// <param name="ids">A comma-separated list of IDs</param>
-		/// <returns>OK</returns>
-		public async Task MeTracksDeleteByIdsAsync(string ids, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "me/tracks?ids=" + (ids==null? "" : System.Uri.EscapeDataString(ids));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2526,19 +2526,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// [Follow a Playlist](https://developer.spotify.com/web-api/follow-playlist/)
+		/// [Unfollow a Playlist](https://developer.spotify.com/web-api/unfollow-playlist/)
 		/// 
-		/// Users_user_idPlaylists_playlist_idFollowersPut users/{user_id}/playlists/{playlist_id}/followers
+		/// Users_user_idPlaylists_playlist_idFollowersDelete users/{user_id}/playlists/{playlist_id}/followers
 		/// </summary>
 		/// <param name="user_id">The user's Spotify user ID.</param>
 		/// <param name="playlist_id">The Spotify playlist ID.</param>
 		/// <returns>OK</returns>
-		public async Task Users_user_idPlaylists_playlist_idFollowersPutAsync(string user_id, string playlist_id, Users_user_idPlaylists_playlist_idFollowersPutPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Users_user_idPlaylists_playlist_idFollowersDeleteAsync(string user_id, string playlist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (user_id==null? "" : System.Uri.EscapeDataString(user_id))+"/playlists/"+ (playlist_id==null? "" : System.Uri.EscapeDataString(playlist_id))+"/followers";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -2556,17 +2554,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// [Unfollow a Playlist](https://developer.spotify.com/web-api/unfollow-playlist/)
+		/// [Follow a Playlist](https://developer.spotify.com/web-api/follow-playlist/)
 		/// 
-		/// Users_user_idPlaylists_playlist_idFollowersDelete users/{user_id}/playlists/{playlist_id}/followers
+		/// Users_user_idPlaylists_playlist_idFollowersPut users/{user_id}/playlists/{playlist_id}/followers
 		/// </summary>
 		/// <param name="user_id">The user's Spotify user ID.</param>
 		/// <param name="playlist_id">The Spotify playlist ID.</param>
 		/// <returns>OK</returns>
-		public async Task Users_user_idPlaylists_playlist_idFollowersDeleteAsync(string user_id, string playlist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Users_user_idPlaylists_playlist_idFollowersPutAsync(string user_id, string playlist_id, Users_user_idPlaylists_playlist_idFollowersPutPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (user_id==null? "" : System.Uri.EscapeDataString(user_id))+"/playlists/"+ (playlist_id==null? "" : System.Uri.EscapeDataString(playlist_id))+"/followers";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -2615,6 +2615,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// [Remove Tracks from a Playlist](https://developer.spotify.com/web-api/remove-tracks-playlist/)
+		/// 
+		/// Users_user_idPlaylists_playlist_idTracksDelete users/{user_id}/playlists/{playlist_id}/tracks
+		/// </summary>
+		/// <param name="user_id">The user's Spotify user ID.</param>
+		/// <param name="playlist_id">The Spotify playlist ID.</param>
+		/// <returns>OK</returns>
+		public async Task<Playlist_snapshot> Users_user_idPlaylists_playlist_idTracksDeleteAsync(string user_id, string playlist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "users/"+ (user_id==null? "" : System.Uri.EscapeDataString(user_id))+"/playlists/"+ (playlist_id==null? "" : System.Uri.EscapeDataString(playlist_id))+"/tracks";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Playlist_snapshot>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// [Get a Playlist's Tracks](https://developer.spotify.com/web-api/get-playlists-tracks/)
 		/// 
 		/// Users_user_idPlaylists_playlist_idTracksGetByLimitAndOffsetAndFieldsAndMarket users/{user_id}/playlists/{playlist_id}/tracks
@@ -2652,38 +2682,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// [Reorder or replace a Playlist's Tracks](https://developer.spotify.com/web-api/reorder-playlists-tracks/)
-		/// 
-		/// Users_user_idPlaylists_playlist_idTracksPut users/{user_id}/playlists/{playlist_id}/tracks
-		/// </summary>
-		/// <param name="user_id">The user's Spotify user ID.</param>
-		/// <param name="playlist_id">The Spotify playlist ID.</param>
-		/// <returns>OK</returns>
-		public async Task<Playlist_snapshot> Users_user_idPlaylists_playlist_idTracksPutAsync(string user_id, string playlist_id, Users_user_idPlaylists_playlist_idTracksPutPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "users/"+ (user_id==null? "" : System.Uri.EscapeDataString(user_id))+"/playlists/"+ (playlist_id==null? "" : System.Uri.EscapeDataString(playlist_id))+"/tracks";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Playlist_snapshot>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// [Add Tracks to a Playlist](https://developer.spotify.com/web-api/add-tracks-to-playlist/)
 		/// 
 		/// Users_user_idPlaylists_playlist_idTracksPostByPositionAndUris users/{user_id}/playlists/{playlist_id}/tracks
@@ -2711,17 +2709,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// [Remove Tracks from a Playlist](https://developer.spotify.com/web-api/remove-tracks-playlist/)
+		/// [Reorder or replace a Playlist's Tracks](https://developer.spotify.com/web-api/reorder-playlists-tracks/)
 		/// 
-		/// Users_user_idPlaylists_playlist_idTracksDelete users/{user_id}/playlists/{playlist_id}/tracks
+		/// Users_user_idPlaylists_playlist_idTracksPut users/{user_id}/playlists/{playlist_id}/tracks
 		/// </summary>
 		/// <param name="user_id">The user's Spotify user ID.</param>
 		/// <param name="playlist_id">The Spotify playlist ID.</param>
 		/// <returns>OK</returns>
-		public async Task<Playlist_snapshot> Users_user_idPlaylists_playlist_idTracksDeleteAsync(string user_id, string playlist_id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<Playlist_snapshot> Users_user_idPlaylists_playlist_idTracksPutAsync(string user_id, string playlist_id, Users_user_idPlaylists_playlist_idTracksPutPutBody requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "users/"+ (user_id==null? "" : System.Uri.EscapeDataString(user_id))+"/playlists/"+ (playlist_id==null? "" : System.Uri.EscapeDataString(playlist_id))+"/tracks";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -2776,14 +2776,7 @@ namespace MyNS
 		public Playlist_simple_page Playlists { get; set; }
 	}
 	
-	public enum MeFollowingGetByTypeAndLimitAndAfterType
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		artist = 0,
-	}
-	
-	public enum MeFollowingPutByTypeAndIdsType
+	public enum MeFollowingDeleteByTypeAndIdsType
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2791,6 +2784,13 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		user = 1,
+	}
+	
+	public enum MeFollowingGetByTypeAndLimitAndAfterType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		artist = 0,
 	}
 	
 	public class TracksGetByIdsAndMarketReturn

@@ -219,7 +219,7 @@ namespace MyNS
 	/// Changing set of properties depending on the alert type.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AlertExtendedProperties
+	public class AlertExtendedProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

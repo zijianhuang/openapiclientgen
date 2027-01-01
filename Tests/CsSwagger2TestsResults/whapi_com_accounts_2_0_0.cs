@@ -726,15 +726,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates a customer's plus card pin
-		/// Updates a customer's plus card pin
-		/// AccountPlusCardPinPut account/plusCard/pin
+		/// Sets a customer's plus card pin
+		/// Sets a customer's plus card pin
+		/// AccountPlusCardPinPost account/plusCard/pin
 		/// </summary>
 		/// <param name="requestBody">PIN to be set.</param>
-		public async Task AccountPlusCardPinPutAsync(double requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task AccountPlusCardPinPostAsync(double requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/plusCard/pin";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
@@ -754,15 +754,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Sets a customer's plus card pin
-		/// Sets a customer's plus card pin
-		/// AccountPlusCardPinPost account/plusCard/pin
+		/// Updates a customer's plus card pin
+		/// Updates a customer's plus card pin
+		/// AccountPlusCardPinPut account/plusCard/pin
 		/// </summary>
 		/// <param name="requestBody">PIN to be set.</param>
-		public async Task AccountPlusCardPinPostAsync(double requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task AccountPlusCardPinPutAsync(double requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "account/plusCard/pin";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			if (handleHeaders != null)

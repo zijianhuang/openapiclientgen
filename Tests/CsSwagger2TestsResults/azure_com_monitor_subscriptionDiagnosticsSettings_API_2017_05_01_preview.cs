@@ -208,6 +208,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes existing subscription diagnostic settings for the specified resource.
+		/// SubscriptionDiagnosticSettings_Delete subscriptions/{subscriptionId}/providers/microsoft.insights/diagnosticSettings/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription id.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="name">The name of the diagnostic setting.</param>
+		/// <returns>Successful request to remove a subscription diagnostic setting</returns>
+		public async Task SubscriptionDiagnosticSettings_DeleteAsync(string subscriptionId, string api_version, string name)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/diagnosticSettings/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the active subscription diagnostic settings for the specified resource.
 		/// SubscriptionDiagnosticSettings_Get subscriptions/{subscriptionId}/providers/microsoft.insights/diagnosticSettings/{name}
 		/// </summary>
@@ -253,29 +276,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SubscriptionDiagnosticSettingsResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes existing subscription diagnostic settings for the specified resource.
-		/// SubscriptionDiagnosticSettings_Delete subscriptions/{subscriptionId}/providers/microsoft.insights/diagnosticSettings/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription id.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="name">The name of the diagnostic setting.</param>
-		/// <returns>Successful request to remove a subscription diagnostic setting</returns>
-		public async Task SubscriptionDiagnosticSettings_DeleteAsync(string subscriptionId, string api_version, string name)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/microsoft.insights/diagnosticSettings/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

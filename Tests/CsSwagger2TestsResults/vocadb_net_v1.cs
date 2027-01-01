@@ -2778,19 +2778,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates a comment.
-		/// Normal users can edit their own comments, moderators can edit all comments.
+		/// Deletes a comment.
+		/// Normal users can delete their own comments, moderators can delete all comments.
 		/// Requires login.
-		/// ApiAlbumsComments_commentIdPost api/albums/comments/{commentId}
+		/// ApiAlbumsComments_commentIdDelete api/albums/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be edited.</param>
-		/// <param name="requestBody">New comment data. Only message can be edited.</param>
-		public async Task ApiAlbumsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be deleted.</param>
+		public async Task ApiAlbumsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/albums/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -2808,16 +2805,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a comment.
-		/// Normal users can delete their own comments, moderators can delete all comments.
+		/// Updates a comment.
+		/// Normal users can edit their own comments, moderators can edit all comments.
 		/// Requires login.
-		/// ApiAlbumsComments_commentIdDelete api/albums/comments/{commentId}
+		/// ApiAlbumsComments_commentIdPost api/albums/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be deleted.</param>
-		public async Task ApiAlbumsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be edited.</param>
+		/// <param name="requestBody">New comment data. Only message can be edited.</param>
+		public async Task ApiAlbumsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/albums/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -2921,6 +2921,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an album.
+		/// ApiAlbums_idDeleteByNotes api/albums/{id}
+		/// </summary>
+		/// <param name="id">ID of the album to be deleted.</param>
+		/// <param name="notes">Notes.</param>
+		public async Task ApiAlbums_idDeleteByNotesAsync(int id, string notes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/albums/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an album by Id.
 		/// ApiAlbums_idGetByFieldsAndSongFieldsAndLang api/albums/{id}
 		/// </summary>
@@ -2944,32 +2970,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AlbumForApiContract>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an album.
-		/// ApiAlbums_idDeleteByNotes api/albums/{id}
-		/// </summary>
-		/// <param name="id">ID of the album to be deleted.</param>
-		/// <param name="notes">Notes.</param>
-		public async Task ApiAlbums_idDeleteByNotesAsync(int id, string notes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/albums/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3262,19 +3262,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates a comment.
-		/// Normal users can edit their own comments, moderators can edit all comments.
+		/// Deletes a comment.
+		/// Normal users can delete their own comments, moderators can delete all comments.
 		/// Requires login.
-		/// ApiArtistsComments_commentIdPost api/artists/comments/{commentId}
+		/// ApiArtistsComments_commentIdDelete api/artists/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be edited.</param>
-		/// <param name="requestBody">New comment data. Only message can be edited.</param>
-		public async Task ApiArtistsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be deleted.</param>
+		public async Task ApiArtistsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/artists/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -3292,16 +3289,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a comment.
-		/// Normal users can delete their own comments, moderators can delete all comments.
+		/// Updates a comment.
+		/// Normal users can edit their own comments, moderators can edit all comments.
 		/// Requires login.
-		/// ApiArtistsComments_commentIdDelete api/artists/comments/{commentId}
+		/// ApiArtistsComments_commentIdPost api/artists/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be deleted.</param>
-		public async Task ApiArtistsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be edited.</param>
+		/// <param name="requestBody">New comment data. Only message can be edited.</param>
+		public async Task ApiArtistsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/artists/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -3349,6 +3349,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an artist.
+		/// ApiArtists_idDeleteByNotes api/artists/{id}
+		/// </summary>
+		/// <param name="id">ID of the artist to be deleted.</param>
+		/// <param name="notes">Notes.</param>
+		public async Task ApiArtists_idDeleteByNotesAsync(int id, string notes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/artists/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an artist by Id.
 		/// ApiArtists_idGetByFieldsAndRelationsAndLang api/artists/{id}
 		/// </summary>
@@ -3372,32 +3398,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ArtistForApiContract>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an artist.
-		/// ApiArtists_idDeleteByNotes api/artists/{id}
-		/// </summary>
-		/// <param name="id">ID of the artist to be deleted.</param>
-		/// <param name="notes">Notes.</param>
-		public async Task ApiArtists_idDeleteByNotesAsync(int id, string notes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/artists/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3526,6 +3526,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a comment.
+		/// Normal users can delete their own comments, moderators can delete all comments.
+		/// Requires login.
+		/// ApiComments_entryType_comments_commentIdDelete api/comments/{entryType}-comments/{commentId}
+		/// </summary>
+		/// <param name="entryType">Entry type.</param>
+		/// <param name="commentId">ID of the comment to be deleted.</param>
+		public async Task ApiComments_entryType_comments_commentIdDeleteAsync(EntryForApiContractEntryType entryType, int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/comments/"+entryType+"-comments/"+commentId;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Updates a comment.
 		/// Normal users can edit their own comments, moderators can edit all comments.
 		/// Requires login.
@@ -3557,16 +3585,11 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a comment.
-		/// Normal users can delete their own comments, moderators can delete all comments.
-		/// Requires login.
-		/// ApiComments_entryType_comments_commentIdDelete api/comments/{entryType}-comments/{commentId}
+		/// ApiDiscussionsComments_commentIdDelete api/discussions/comments/{commentId}
 		/// </summary>
-		/// <param name="entryType">Entry type.</param>
-		/// <param name="commentId">ID of the comment to be deleted.</param>
-		public async Task ApiComments_entryType_comments_commentIdDeleteAsync(EntryForApiContractEntryType entryType, int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ApiDiscussionsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "api/comments/"+entryType+"-comments/"+commentId;
+			var requestUri = "api/discussions/comments/"+commentId;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
@@ -3593,29 +3616,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// ApiDiscussionsComments_commentIdDelete api/discussions/comments/{commentId}
-		/// </summary>
-		public async Task ApiDiscussionsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/discussions/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -3767,6 +3767,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// ApiDiscussionsTopics_topicIdDelete api/discussions/topics/{topicId}
+		/// </summary>
+		public async Task ApiDiscussionsTopics_topicIdDeleteAsync(int topicId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/discussions/topics/"+topicId;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// ApiDiscussionsTopics_topicIdGetByFields api/discussions/topics/{topicId}
 		/// </summary>
 		/// <returns>OK</returns>
@@ -3801,29 +3824,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// ApiDiscussionsTopics_topicIdDelete api/discussions/topics/{topicId}
-		/// </summary>
-		public async Task ApiDiscussionsTopics_topicIdDeleteAsync(int topicId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/discussions/topics/"+topicId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -4212,32 +4212,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// ApiReleaseEvents_idGetByFieldsAndLang api/releaseEvents/{id}
-		/// </summary>
-		/// <returns>OK</returns>
-		public async Task<ReleaseEventForApiContract> ApiReleaseEvents_idGetByFieldsAndLangAsync(int id, ApiReleaseEventsGetByQueryAndNameMatchModeAndSeriesIdAndAfterDateAndBeforeDateAndCategoryAndUserCollectionIdAndTagIdAndChildTagsAndArtistIdAndChildVoicebanksAndIncludeMembersAndStatusAndStartAndMaxResultsAndGetTotalCountAndSortAndFieldsAndLangFields fields, ApiActivityEntriesGetByBeforeAndSinceAndUserIdAndEditEventAndMaxResultsAndGetTotalCountAndFieldsAndEntryFieldsAndLangLang lang, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/releaseEvents/"+id+"?fields=" + fields+"&lang=" + lang;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ReleaseEventForApiContract>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Deletes an event.
 		/// ApiReleaseEvents_idDeleteByNotesAndHardDelete api/releaseEvents/{id}
 		/// </summary>
@@ -4258,6 +4232,32 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// ApiReleaseEvents_idGetByFieldsAndLang api/releaseEvents/{id}
+		/// </summary>
+		/// <returns>OK</returns>
+		public async Task<ReleaseEventForApiContract> ApiReleaseEvents_idGetByFieldsAndLangAsync(int id, ApiReleaseEventsGetByQueryAndNameMatchModeAndSeriesIdAndAfterDateAndBeforeDateAndCategoryAndUserCollectionIdAndTagIdAndChildTagsAndArtistIdAndChildVoicebanksAndIncludeMembersAndStatusAndStartAndMaxResultsAndGetTotalCountAndSortAndFieldsAndLangFields fields, ApiActivityEntriesGetByBeforeAndSinceAndUserIdAndEditEventAndMaxResultsAndGetTotalCountAndFieldsAndEntryFieldsAndLangLang lang, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/releaseEvents/"+id+"?fields=" + fields+"&lang=" + lang;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ReleaseEventForApiContract>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4325,19 +4325,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates a comment.
-		/// Normal users can edit their own comments, moderators can edit all comments.
+		/// Deletes a comment.
+		/// Normal users can delete their own comments, moderators can delete all comments.
 		/// Requires login.
-		/// ApiSongListsComments_commentIdPost api/songLists/comments/{commentId}
+		/// ApiSongListsComments_commentIdDelete api/songLists/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be edited.</param>
-		/// <param name="requestBody">New comment data. Only message can be edited.</param>
-		public async Task ApiSongListsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be deleted.</param>
+		public async Task ApiSongListsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/songLists/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -4355,16 +4352,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a comment.
-		/// Normal users can delete their own comments, moderators can delete all comments.
+		/// Updates a comment.
+		/// Normal users can edit their own comments, moderators can edit all comments.
 		/// Requires login.
-		/// ApiSongListsComments_commentIdDelete api/songLists/comments/{commentId}
+		/// ApiSongListsComments_commentIdPost api/songLists/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be deleted.</param>
-		public async Task ApiSongListsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be edited.</param>
+		/// <param name="requestBody">New comment data. Only message can be edited.</param>
+		public async Task ApiSongListsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/songLists/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -4716,19 +4716,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates a comment.
-		/// Normal users can edit their own comments, moderators can edit all comments.
+		/// Deletes a comment.
+		/// Normal users can delete their own comments, moderators can delete all comments.
 		/// Requires login.
-		/// ApiSongsComments_commentIdPost api/songs/comments/{commentId}
+		/// ApiSongsComments_commentIdDelete api/songs/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be edited.</param>
-		/// <param name="requestBody">New comment data. Only message can be edited.</param>
-		public async Task ApiSongsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be deleted.</param>
+		public async Task ApiSongsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/songs/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -4746,16 +4743,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a comment.
-		/// Normal users can delete their own comments, moderators can delete all comments.
+		/// Updates a comment.
+		/// Normal users can edit their own comments, moderators can edit all comments.
 		/// Requires login.
-		/// ApiSongsComments_commentIdDelete api/songs/comments/{commentId}
+		/// ApiSongsComments_commentIdPost api/songs/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be deleted.</param>
-		public async Task ApiSongsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be edited.</param>
+		/// <param name="requestBody">New comment data. Only message can be edited.</param>
+		public async Task ApiSongsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/songs/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -4894,6 +4894,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a song.
+		/// ApiSongs_idDeleteByNotes api/songs/{id}
+		/// </summary>
+		/// <param name="id">ID of the song to be deleted.</param>
+		/// <param name="notes">Notes.</param>
+		public async Task ApiSongs_idDeleteByNotesAsync(int id, string notes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/songs/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a song by Id.
 		/// ApiSongs_idGetByFieldsAndLang api/songs/{id}
 		/// </summary>
@@ -4917,32 +4943,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SongForApiContract>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a song.
-		/// ApiSongs_idDeleteByNotes api/songs/{id}
-		/// </summary>
-		/// <param name="id">ID of the song to be deleted.</param>
-		/// <param name="notes">Notes.</param>
-		public async Task ApiSongs_idDeleteByNotesAsync(int id, string notes, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/songs/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5257,19 +5257,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates a comment.
-		/// Normal users can edit their own comments, moderators can edit all comments.
+		/// Deletes a comment.
+		/// Normal users can delete their own comments, moderators can delete all comments.
 		/// Requires login.
-		/// ApiTagsComments_commentIdPost api/tags/comments/{commentId}
+		/// ApiTagsComments_commentIdDelete api/tags/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be edited.</param>
-		/// <param name="requestBody">New comment data. Only message can be edited.</param>
-		public async Task ApiTagsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be deleted.</param>
+		public async Task ApiTagsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/tags/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5287,16 +5284,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a comment.
-		/// Normal users can delete their own comments, moderators can delete all comments.
+		/// Updates a comment.
+		/// Normal users can edit their own comments, moderators can edit all comments.
 		/// Requires login.
-		/// ApiTagsComments_commentIdDelete api/tags/comments/{commentId}
+		/// ApiTagsComments_commentIdPost api/tags/comments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be deleted.</param>
-		public async Task ApiTagsComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be edited.</param>
+		/// <param name="requestBody">New comment data. Only message can be edited.</param>
+		public async Task ApiTagsComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/tags/comments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5377,6 +5377,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a tag.
+		/// ApiTags_idDeleteByNotesAndHardDelete api/tags/{id}
+		/// </summary>
+		/// <param name="id">ID of the tag to be deleted.</param>
+		/// <param name="notes">Notes (optional).</param>
+		/// <param name="hardDelete">If true, the entry is hard deleted. Hard deleted entries cannot be restored normally, but they will be moved to trash.
+		///            If false, the entry is soft deleted, meaning it can still be restored.</param>
+		public async Task ApiTags_idDeleteByNotesAndHardDeleteAsync(int id, string notes, bool hardDelete, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/tags/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes))+"&hardDelete="+hardDelete;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a tag by ID.
 		/// ApiTags_idGetByFieldsAndLang api/tags/{id}
 		/// </summary>
@@ -5399,34 +5427,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TagForApiContract>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a tag.
-		/// ApiTags_idDeleteByNotesAndHardDelete api/tags/{id}
-		/// </summary>
-		/// <param name="id">ID of the tag to be deleted.</param>
-		/// <param name="notes">Notes (optional).</param>
-		/// <param name="hardDelete">If true, the entry is hard deleted. Hard deleted entries cannot be restored normally, but they will be moved to trash.
-		///            If false, the entry is soft deleted, meaning it can still be restored.</param>
-		public async Task ApiTags_idDeleteByNotesAndHardDeleteAsync(int id, string notes, bool hardDelete, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/tags/"+id+"?notes=" + (notes==null? "" : System.Uri.EscapeDataString(notes))+"&hardDelete="+hardDelete;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5647,12 +5647,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// ApiUsersCurrentFollowedTags_tagIdPost api/users/current/followedTags/{tagId}
+		/// ApiUsersCurrentFollowedTags_tagIdDelete api/users/current/followedTags/{tagId}
 		/// </summary>
-		public async Task ApiUsersCurrentFollowedTags_tagIdPostAsync(int tagId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ApiUsersCurrentFollowedTags_tagIdDeleteAsync(int tagId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/users/current/followedTags/"+tagId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5665,17 +5670,12 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// ApiUsersCurrentFollowedTags_tagIdDelete api/users/current/followedTags/{tagId}
+		/// ApiUsersCurrentFollowedTags_tagIdPost api/users/current/followedTags/{tagId}
 		/// </summary>
-		public async Task ApiUsersCurrentFollowedTags_tagIdDeleteAsync(int tagId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ApiUsersCurrentFollowedTags_tagIdPostAsync(int tagId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/users/current/followedTags/"+tagId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5830,19 +5830,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates a comment.
-		/// Normal users can edit their own comments, moderators can edit all comments.
+		/// Deletes a comment.
+		/// Normal users can delete their own comments, moderators can delete all comments.
 		/// Requires login.
-		/// ApiUsersProfileComments_commentIdPost api/users/profileComments/{commentId}
+		/// ApiUsersProfileComments_commentIdDelete api/users/profileComments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be edited.</param>
-		/// <param name="requestBody">New comment data. Only message can be edited.</param>
-		public async Task ApiUsersProfileComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be deleted.</param>
+		public async Task ApiUsersProfileComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/users/profileComments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5860,16 +5857,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a comment.
-		/// Normal users can delete their own comments, moderators can delete all comments.
+		/// Updates a comment.
+		/// Normal users can edit their own comments, moderators can edit all comments.
 		/// Requires login.
-		/// ApiUsersProfileComments_commentIdDelete api/users/profileComments/{commentId}
+		/// ApiUsersProfileComments_commentIdPost api/users/profileComments/{commentId}
 		/// </summary>
-		/// <param name="commentId">ID of the comment to be deleted.</param>
-		public async Task ApiUsersProfileComments_commentIdDeleteAsync(int commentId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="commentId">ID of the comment to be edited.</param>
+		/// <param name="requestBody">New comment data. Only message can be edited.</param>
+		public async Task ApiUsersProfileComments_commentIdPostAsync(int commentId, CommentForApiContract requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/users/profileComments/"+commentId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -6045,6 +6045,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a list of user messages.
+		/// ApiUsers_idMessagesDeleteByMessageId api/users/{id}/messages
+		/// </summary>
+		/// <param name="id">ID of the user whose messages to delete.</param>
+		/// <param name="messageId">IDs of messages.</param>
+		public async Task ApiUsers_idMessagesDeleteByMessageIdAsync(int id, int[] messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/users/"+id+"/messages?"+string.Join("&", messageId.Select(z => $"messageId={z}"));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a list of messages.
 		/// ApiUsers_idMessagesGetByInboxAndUnreadAndAnotherUserIdAndStartAndMaxResultsAndGetTotalCount api/users/{id}/messages
 		/// </summary>
@@ -6102,32 +6128,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<UserMessageContract>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a list of user messages.
-		/// ApiUsers_idMessagesDeleteByMessageId api/users/{id}/messages
-		/// </summary>
-		/// <param name="id">ID of the user whose messages to delete.</param>
-		/// <param name="messageId">IDs of messages.</param>
-		public async Task ApiUsers_idMessagesDeleteByMessageIdAsync(int id, int[] messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/users/"+id+"/messages?"+string.Join("&", messageId.Select(z => $"messageId={z}"));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

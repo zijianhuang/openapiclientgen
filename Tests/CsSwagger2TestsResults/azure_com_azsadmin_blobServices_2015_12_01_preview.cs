@@ -50,7 +50,7 @@ namespace MyNS
 	/// Blob service settings.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class BlobServiceSettings
+	public class BlobServiceSettings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

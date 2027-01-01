@@ -520,77 +520,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the metadata of a IoTSpaces instance.
-		/// IoTSpaces_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTSpaces/Graph/{resourceName}
-		/// </summary>
-		/// <param name="api_version">The version of the API.
-		/// Min length: 10
-		// </param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the IoTSpaces instance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the IoTSpaces instance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <returns>The body contains all the non-security properties of the IoTSpaces instance. Security-related properties are set to null.</returns>
-		public async Task<IoTSpacesDescription> IoTSpaces_GetAsync(IoTSpaces_GetApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.IoTSpaces/Graph/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<IoTSpacesDescription>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create or update the metadata of an IoTSpaces instance. The usual pattern to modify a property is to retrieve the IoTSpaces instance metadata and security metadata, and then combine them with the modified values in a new body to update the IoTSpaces instance.
-		/// IoTSpaces_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTSpaces/Graph/{resourceName}
-		/// </summary>
-		/// <param name="api_version">The version of the API.
-		/// Min length: 10
-		// </param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the IoTSpaces instance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the IoTSpaces instance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="requestBody">The IoTSpaces instance metadata and security metadata.</param>
-		/// <returns>This is returned as a response to the status polling request for the create or update operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
-		public async Task<IoTSpacesDescription> IoTSpaces_CreateOrUpdateAsync(IoTSpaces_CreateOrUpdateApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName, IoTSpacesDescription requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.IoTSpaces/Graph/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<IoTSpacesDescription>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Delete an IoTSpaces instance.
 		/// IoTSpaces_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTSpaces/Graph/{resourceName}
 		/// </summary>
@@ -611,6 +540,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.IoTSpaces/Graph/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IoTSpacesDescription>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get the metadata of a IoTSpaces instance.
+		/// IoTSpaces_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTSpaces/Graph/{resourceName}
+		/// </summary>
+		/// <param name="api_version">The version of the API.
+		/// Min length: 10
+		// </param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the IoTSpaces instance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the IoTSpaces instance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <returns>The body contains all the non-security properties of the IoTSpaces instance. Security-related properties are set to null.</returns>
+		public async Task<IoTSpacesDescription> IoTSpaces_GetAsync(IoTSpaces_GetApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.IoTSpaces/Graph/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -660,6 +623,43 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
+		
+		/// <summary>
+		/// Create or update the metadata of an IoTSpaces instance. The usual pattern to modify a property is to retrieve the IoTSpaces instance metadata and security metadata, and then combine them with the modified values in a new body to update the IoTSpaces instance.
+		/// IoTSpaces_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTSpaces/Graph/{resourceName}
+		/// </summary>
+		/// <param name="api_version">The version of the API.
+		/// Min length: 10
+		// </param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the IoTSpaces instance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the IoTSpaces instance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="requestBody">The IoTSpaces instance metadata and security metadata.</param>
+		/// <returns>This is returned as a response to the status polling request for the create or update operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
+		public async Task<IoTSpacesDescription> IoTSpaces_CreateOrUpdateAsync(IoTSpaces_CreateOrUpdateApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName, IoTSpacesDescription requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.IoTSpaces/Graph/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IoTSpacesDescription>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
 	}
 	
 	public enum Operations_ListApi_version
@@ -690,20 +690,6 @@ namespace MyNS
 		_2017Minus10Minus01Minuspreview = 0,
 	}
 	
-	public enum IoTSpaces_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-10-01-preview")]
-		_2017Minus10Minus01Minuspreview = 0,
-	}
-	
-	public enum IoTSpaces_CreateOrUpdateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-10-01-preview")]
-		_2017Minus10Minus01Minuspreview = 0,
-	}
-	
 	public enum IoTSpaces_DeleteApi_version
 	{
 		
@@ -711,7 +697,21 @@ namespace MyNS
 		_2017Minus10Minus01Minuspreview = 0,
 	}
 	
+	public enum IoTSpaces_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-10-01-preview")]
+		_2017Minus10Minus01Minuspreview = 0,
+	}
+	
 	public enum IoTSpaces_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-10-01-preview")]
+		_2017Minus10Minus01Minuspreview = 0,
+	}
+	
+	public enum IoTSpaces_CreateOrUpdateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-10-01-preview")]

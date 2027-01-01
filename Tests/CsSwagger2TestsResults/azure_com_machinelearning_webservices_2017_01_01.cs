@@ -1288,6 +1288,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified web service.
+		/// WebServices_Remove subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/webServices/{webServiceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group in which the web service is located.</param>
+		/// <param name="webServiceName">The name of the web service.</param>
+		/// <param name="api_version">The version of the Microsoft.MachineLearning resource provider API to use.</param>
+		/// <param name="subscriptionId">The Azure subscription ID.</param>
+		public async Task WebServices_RemoveAsync(string resourceGroupName, string webServiceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/webServices/"+ (webServiceName==null? "" : System.Uri.EscapeDataString(webServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the Web Service Definition as specified by a subscription, resource group, and name. Note that the storage credentials and web service keys are not returned by this call. To get the web service access keys, call List Keys.
 		/// WebServices_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/webServices/{webServiceName}
 		/// </summary>
@@ -1315,19 +1338,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update a web service. This call will overwrite an existing web service. Note that there is no warning or confirmation. This is a nonrecoverable operation. If your intent is to create a new web service, call the Get operation first to verify that it does not exist.
-		/// WebServices_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/webServices/{webServiceName}
+		/// Modifies an existing web service resource. The PATCH API call is an asynchronous operation. To determine whether it has completed successfully, you must perform a Get operation.
+		/// WebServices_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/webServices/{webServiceName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group in which the web service is located.</param>
 		/// <param name="webServiceName">The name of the web service.</param>
 		/// <param name="api_version">The version of the Microsoft.MachineLearning resource provider API to use.</param>
 		/// <param name="subscriptionId">The Azure subscription ID.</param>
-		/// <param name="requestBody">The payload that is used to create or update the web service.</param>
-		/// <returns>Success. This response is returned for an update web service operation. The response payload is identical to the response payload that is returned by the GET operation. The response includes the Provisioning State and the Azure-AsyncOperation header. To get the progress of the operation, call GET operation on the URL in Azure-AsyncOperation header field. For more information about Asynchronous Operations, see https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-async-operations.</returns>
-		public async Task<WebService> WebServices_CreateOrUpdateAsync(string resourceGroupName, string webServiceName, string api_version, string subscriptionId, WebService requestBody)
+		/// <param name="requestBody">The payload to use to patch the web service.</param>
+		/// <returns>Success. The response payload is identical to the response payload that is returned by the GET operation. The response includes the Provisioning State and the Azure-AsyncOperation header. To get the progress of the operation, call GET operation on the URL in Azure-AsyncOperation header field. For more information about Asynchronous Operations, see https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-async-operations.</returns>
+		public async Task<WebService> WebServices_PatchAsync(string resourceGroupName, string webServiceName, string api_version, string subscriptionId, PatchedWebService requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/webServices/"+ (webServiceName==null? "" : System.Uri.EscapeDataString(webServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1344,42 +1367,19 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified web service.
-		/// WebServices_Remove subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/webServices/{webServiceName}
+		/// Create or update a web service. This call will overwrite an existing web service. Note that there is no warning or confirmation. This is a nonrecoverable operation. If your intent is to create a new web service, call the Get operation first to verify that it does not exist.
+		/// WebServices_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/webServices/{webServiceName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group in which the web service is located.</param>
 		/// <param name="webServiceName">The name of the web service.</param>
 		/// <param name="api_version">The version of the Microsoft.MachineLearning resource provider API to use.</param>
 		/// <param name="subscriptionId">The Azure subscription ID.</param>
-		public async Task WebServices_RemoveAsync(string resourceGroupName, string webServiceName, string api_version, string subscriptionId)
+		/// <param name="requestBody">The payload that is used to create or update the web service.</param>
+		/// <returns>Success. This response is returned for an update web service operation. The response payload is identical to the response payload that is returned by the GET operation. The response includes the Provisioning State and the Azure-AsyncOperation header. To get the progress of the operation, call GET operation on the URL in Azure-AsyncOperation header field. For more information about Asynchronous Operations, see https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-async-operations.</returns>
+		public async Task<WebService> WebServices_CreateOrUpdateAsync(string resourceGroupName, string webServiceName, string api_version, string subscriptionId, WebService requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/webServices/"+ (webServiceName==null? "" : System.Uri.EscapeDataString(webServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Modifies an existing web service resource. The PATCH API call is an asynchronous operation. To determine whether it has completed successfully, you must perform a Get operation.
-		/// WebServices_Patch subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearning/webServices/{webServiceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group in which the web service is located.</param>
-		/// <param name="webServiceName">The name of the web service.</param>
-		/// <param name="api_version">The version of the Microsoft.MachineLearning resource provider API to use.</param>
-		/// <param name="subscriptionId">The Azure subscription ID.</param>
-		/// <param name="requestBody">The payload to use to patch the web service.</param>
-		/// <returns>Success. The response payload is identical to the response payload that is returned by the GET operation. The response includes the Provisioning State and the Azure-AsyncOperation header. To get the progress of the operation, call GET operation on the URL in Azure-AsyncOperation header field. For more information about Asynchronous Operations, see https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-async-operations.</returns>
-		public async Task<WebService> WebServices_PatchAsync(string resourceGroupName, string webServiceName, string api_version, string subscriptionId, PatchedWebService requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearning/webServices/"+ (webServiceName==null? "" : System.Uri.EscapeDataString(webServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -366,7 +366,7 @@ namespace MyNS
 	/// Defines the source application template.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class CodeTemplateApplicationSource
+	public class CodeTemplateApplicationSource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -858,22 +858,21 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Projects_Create
-		/// Creates a Team Services project in the collection with the specified name. 'VersionControlOption' and 'ProcessTemplateId' must be specified in the resource properties. Valid values for VersionControlOption: Git, Tfvc. Valid values for ProcessTemplateId: 6B724908-EF14-45CF-84F8-768B5384DA45, ADCC42AB-9882-485E-A3ED-7678F01F66BC, 27450541-8E31-4150-9947-DC59F998FC01 (these IDs correspond to Scrum, Agile, and CMMI process templates).
-		/// Projects_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{rootResourceName}/project/{resourceName}
+		/// Projects_Update
+		/// Updates the tags of the specified Team Services project.
+		/// Projects_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{rootResourceName}/project/{resourceName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
 		/// <param name="subscriptionId">The Azure subscription identifier.</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="rootResourceName">Name of the Team Services account.</param>
 		/// <param name="resourceName">Name of the Team Services project.</param>
-		/// <param name="validating">This parameter is ignored and should be set to an empty string.</param>
 		/// <param name="requestBody">The request data.</param>
-		/// <returns>The operation succeeded. The response contains the details of the created or updated team project resource.</returns>
-		public async Task<ProjectResource> Projects_CreateAsync(string resourceGroupName, string subscriptionId, string api_version, string rootResourceName, string resourceName, string validating, ProjectResource requestBody)
+		/// <returns>The operation succeeded. The response contains the details of the updated team project resource.</returns>
+		public async Task<ProjectResource> Projects_UpdateAsync(string resourceGroupName, string subscriptionId, string api_version, string rootResourceName, string resourceName, ProjectResourceUpdateParameters requestBody)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (rootResourceName==null? "" : System.Uri.EscapeDataString(rootResourceName))+"/project/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version))+"&validating=" + (validating==null? "" : System.Uri.EscapeDataString(validating));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (rootResourceName==null? "" : System.Uri.EscapeDataString(rootResourceName))+"/project/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -890,21 +889,22 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Projects_Update
-		/// Updates the tags of the specified Team Services project.
-		/// Projects_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{rootResourceName}/project/{resourceName}
+		/// Projects_Create
+		/// Creates a Team Services project in the collection with the specified name. 'VersionControlOption' and 'ProcessTemplateId' must be specified in the resource properties. Valid values for VersionControlOption: Git, Tfvc. Valid values for ProcessTemplateId: 6B724908-EF14-45CF-84F8-768B5384DA45, ADCC42AB-9882-485E-A3ED-7678F01F66BC, 27450541-8E31-4150-9947-DC59F998FC01 (these IDs correspond to Scrum, Agile, and CMMI process templates).
+		/// Projects_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{rootResourceName}/project/{resourceName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
 		/// <param name="subscriptionId">The Azure subscription identifier.</param>
 		/// <param name="api_version">API Version</param>
 		/// <param name="rootResourceName">Name of the Team Services account.</param>
 		/// <param name="resourceName">Name of the Team Services project.</param>
+		/// <param name="validating">This parameter is ignored and should be set to an empty string.</param>
 		/// <param name="requestBody">The request data.</param>
-		/// <returns>The operation succeeded. The response contains the details of the updated team project resource.</returns>
-		public async Task<ProjectResource> Projects_UpdateAsync(string resourceGroupName, string subscriptionId, string api_version, string rootResourceName, string resourceName, ProjectResourceUpdateParameters requestBody)
+		/// <returns>The operation succeeded. The response contains the details of the created or updated team project resource.</returns>
+		public async Task<ProjectResource> Projects_CreateAsync(string resourceGroupName, string subscriptionId, string api_version, string rootResourceName, string resourceName, string validating, ProjectResource requestBody)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (rootResourceName==null? "" : System.Uri.EscapeDataString(rootResourceName))+"/project/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (rootResourceName==null? "" : System.Uri.EscapeDataString(rootResourceName))+"/project/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version))+"&validating=" + (validating==null? "" : System.Uri.EscapeDataString(validating));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -974,6 +974,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Extensions_Delete
+		/// Removes an extension resource registration for a Visual Studio Team Services account.
+		/// Extensions_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{accountResourceName}/extension/{extensionResourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
+		/// <param name="subscriptionId">The Azure subscription identifier.</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="accountResourceName">The name of the Visual Studio Team Services account resource.</param>
+		/// <param name="extensionResourceName">The name of the extension.</param>
+		/// <returns>The operation succeeded. The extension resource has been deleted for the specified account.</returns>
+		public async Task Extensions_DeleteAsync(string resourceGroupName, string subscriptionId, string api_version, string accountResourceName, string extensionResourceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (accountResourceName==null? "" : System.Uri.EscapeDataString(accountResourceName))+"/extension/"+ (extensionResourceName==null? "" : System.Uri.EscapeDataString(extensionResourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Extensions_Get
 		/// Gets the details of an extension associated with a Visual Studio Team Services account resource.
 		/// Extensions_Get subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{accountResourceName}/extension/{extensionResourceName}
@@ -988,6 +1014,37 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (accountResourceName==null? "" : System.Uri.EscapeDataString(accountResourceName))+"/extension/"+ (extensionResourceName==null? "" : System.Uri.EscapeDataString(extensionResourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExtensionResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Extensions_Update
+		/// Updates an existing extension registration for the Visual Studio Team Services account.
+		/// Extensions_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{accountResourceName}/extension/{extensionResourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
+		/// <param name="subscriptionId">The Azure subscription identifier.</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="accountResourceName">The name of the Visual Studio Team Services account resource.</param>
+		/// <param name="extensionResourceName">The name of the extension.</param>
+		/// <param name="requestBody">An object containing additional information related to the extension request.</param>
+		/// <returns>The operation succeeded. The extension resource was updated for the specified account.</returns>
+		public async Task<ExtensionResource> Extensions_UpdateAsync(string resourceGroupName, string subscriptionId, string api_version, string accountResourceName, string extensionResourceName, ExtensionResourceRequest requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (accountResourceName==null? "" : System.Uri.EscapeDataString(accountResourceName))+"/extension/"+ (extensionResourceName==null? "" : System.Uri.EscapeDataString(extensionResourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1033,55 +1090,23 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Extensions_Delete
-		/// Removes an extension resource registration for a Visual Studio Team Services account.
-		/// Extensions_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{accountResourceName}/extension/{extensionResourceName}
+		/// Accounts_Delete
+		/// Deletes a Visual Studio Team Services account resource.
+		/// Accounts_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{resourceName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
 		/// <param name="subscriptionId">The Azure subscription identifier.</param>
 		/// <param name="api_version">API Version</param>
-		/// <param name="accountResourceName">The name of the Visual Studio Team Services account resource.</param>
-		/// <param name="extensionResourceName">The name of the extension.</param>
-		/// <returns>The operation succeeded. The extension resource has been deleted for the specified account.</returns>
-		public async Task Extensions_DeleteAsync(string resourceGroupName, string subscriptionId, string api_version, string accountResourceName, string extensionResourceName)
+		/// <param name="resourceName">Name of the resource.</param>
+		/// <returns>The operation succeeded. The Visual Studio Team Services account resource was deleted.</returns>
+		public async Task Accounts_DeleteAsync(string resourceGroupName, string subscriptionId, string api_version, string resourceName)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (accountResourceName==null? "" : System.Uri.EscapeDataString(accountResourceName))+"/extension/"+ (extensionResourceName==null? "" : System.Uri.EscapeDataString(extensionResourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Extensions_Update
-		/// Updates an existing extension registration for the Visual Studio Team Services account.
-		/// Extensions_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{accountResourceName}/extension/{extensionResourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
-		/// <param name="subscriptionId">The Azure subscription identifier.</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="accountResourceName">The name of the Visual Studio Team Services account resource.</param>
-		/// <param name="extensionResourceName">The name of the extension.</param>
-		/// <param name="requestBody">An object containing additional information related to the extension request.</param>
-		/// <returns>The operation succeeded. The extension resource was updated for the specified account.</returns>
-		public async Task<ExtensionResource> Extensions_UpdateAsync(string resourceGroupName, string subscriptionId, string api_version, string accountResourceName, string extensionResourceName, ExtensionResourceRequest requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (accountResourceName==null? "" : System.Uri.EscapeDataString(accountResourceName))+"/extension/"+ (extensionResourceName==null? "" : System.Uri.EscapeDataString(extensionResourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ExtensionResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1139,31 +1164,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AccountResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Accounts_Delete
-		/// Deletes a Visual Studio Team Services account resource.
-		/// Accounts_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.visualstudio/account/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group within the Azure subscription.</param>
-		/// <param name="subscriptionId">The Azure subscription identifier.</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="resourceName">Name of the resource.</param>
-		/// <returns>The operation succeeded. The Visual Studio Team Services account resource was deleted.</returns>
-		public async Task Accounts_DeleteAsync(string resourceGroupName, string subscriptionId, string api_version, string resourceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.visualstudio/account/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

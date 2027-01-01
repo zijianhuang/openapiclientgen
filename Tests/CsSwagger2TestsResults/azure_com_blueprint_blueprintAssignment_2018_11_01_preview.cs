@@ -196,7 +196,7 @@ namespace MyNS
 	/// A dictionary for parameters and their corresponding values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterValueCollection
+	public class ParameterValueCollection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -239,7 +239,7 @@ namespace MyNS
 	/// A dictionary which maps resource group placeholders to the resource groups which will be created.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ResourceGroupValueCollection
+	public class ResourceGroupValueCollection : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -510,6 +510,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a blueprint assignment.
+		/// Assignments_Delete {scope}/providers/Microsoft.Blueprint/blueprintAssignments/{assignmentName}
+		/// </summary>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
+		/// <param name="assignmentName">Name of the blueprint assignment.</param>
+		public async Task Assignments_DeleteAsync(string api_version, string scope, string assignmentName)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprintAssignments/"+ (assignmentName==null? "" : System.Uri.EscapeDataString(assignmentName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a blueprint assignment.
 		/// Assignments_Get {scope}/providers/Microsoft.Blueprint/blueprintAssignments/{assignmentName}
 		/// </summary>
@@ -548,28 +570,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a blueprint assignment.
-		/// Assignments_Delete {scope}/providers/Microsoft.Blueprint/blueprintAssignments/{assignmentName}
-		/// </summary>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="scope">The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'). For blueprint assignments management group scope is reserved for future use.</param>
-		/// <param name="assignmentName">Name of the blueprint assignment.</param>
-		public async Task Assignments_DeleteAsync(string api_version, string scope, string assignmentName)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Blueprint/blueprintAssignments/"+ (assignmentName==null? "" : System.Uri.EscapeDataString(assignmentName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

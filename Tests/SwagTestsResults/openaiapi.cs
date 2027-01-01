@@ -312,7 +312,7 @@ namespace MyNS
 	///with a maximum length of 512 characters.
 	///
 	/// </summary>
-	public class Metadata
+	public class Metadata : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -338,7 +338,7 @@ namespace MyNS
 	///integrate the Assistants API with streaming.
 	///
 	/// </summary>
-	public class AssistantStreamEvent
+	public class AssistantStreamEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -580,7 +580,7 @@ namespace MyNS
 	///
 	///Omitting `parameters` defines a function with an empty parameter list.
 	/// </summary>
-	public class FunctionParameters
+	public class FunctionParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -594,7 +594,7 @@ namespace MyNS
 	///**Important:** when using JSON mode, you **must** also instruct the model to produce JSON yourself via a system or user message. Without this, the model may generate an unending stream of whitespace until the generation reaches the token limit, resulting in a long-running and seemingly "stuck" request. Also note that the message content may be partially cut off if `finish_reason="length"`, which indicates the generation exceeded `max_tokens` or the conversation exceeded the max context length.
 	///
 	/// </summary>
-	public class AssistantsApiResponseFormatOption
+	public class AssistantsApiResponseFormatOption : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -606,7 +606,7 @@ namespace MyNS
 	///Specifying a particular tool like `{"type": "file_search"}` or `{"type": "function", "function": {"name": "my_function"}}` forces the model to call that tool.
 	///
 	/// </summary>
-	public class AssistantsApiToolChoiceOption
+	public class AssistantsApiToolChoiceOption : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2816,7 +2816,7 @@ namespace MyNS
 		public string Name { get; set; }
 	}
 	
-	public class ChatCompletionRequestAssistantMessageContentPart
+	public class ChatCompletionRequestAssistantMessageContentPart : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2880,7 +2880,7 @@ namespace MyNS
 		public string Name { get; set; }
 	}
 	
-	public class ChatCompletionRequestMessage
+	public class ChatCompletionRequestMessage : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3129,7 +3129,7 @@ namespace MyNS
 		system = 0,
 	}
 	
-	public class ChatCompletionRequestSystemMessageContentPart
+	public class ChatCompletionRequestSystemMessageContentPart : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3164,7 +3164,7 @@ namespace MyNS
 		tool = 0,
 	}
 	
-	public class ChatCompletionRequestToolMessageContentPart
+	public class ChatCompletionRequestToolMessageContentPart : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3203,7 +3203,7 @@ namespace MyNS
 		user = 0,
 	}
 	
-	public class ChatCompletionRequestUserMessageContentPart
+	public class ChatCompletionRequestUserMessageContentPart : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3331,14 +3331,14 @@ namespace MyNS
 	///`none` is the default when no tools are present. `auto` is the default if tools are present.
 	///
 	/// </summary>
-	public class ChatCompletionToolChoiceOption
+	public class ChatCompletionToolChoiceOption : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
 	/// <summary>
 	/// The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
 	/// </summary>
-	public class ChunkingStrategyRequestParam
+	public class ChunkingStrategyRequestParam : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3547,7 +3547,7 @@ namespace MyNS
 		completed = 2,
 	}
 	
-	public class CodeInterpreterToolOutput
+	public class CodeInterpreterToolOutput : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3652,7 +3652,7 @@ namespace MyNS
 		or = 1,
 	}
 	
-	public class ComputerAction
+	public class ComputerAction : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3865,7 +3865,7 @@ namespace MyNS
 	/// Multi-modal input and output contents.
 	///
 	/// </summary>
-	public class Content
+	public class Content : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -5294,7 +5294,7 @@ namespace MyNS
 	/// <summary>
 	/// A chat message that makes up the prompt or context. May include variable references to the "item" namespace, ie {{item.name}}.
 	/// </summary>
-	public class CreateEvalItem
+	public class CreateEvalItem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6265,7 +6265,7 @@ namespace MyNS
 		public object[] Tools { get; set; }
 	}
 	
-	public class CreateModelResponseProperties
+	public class CreateModelResponseProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7400,7 +7400,7 @@ namespace MyNS
 		public double[] Bytes { get; set; }
 	}
 	
-	public class CreateTranscriptionResponseStreamEvent
+	public class CreateTranscriptionResponseStreamEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -7709,7 +7709,7 @@ namespace MyNS
 	///length of 512 characters, booleans, or numbers.
 	///
 	/// </summary>
-	public class VectorStoreFileAttributes
+	public class VectorStoreFileAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -10537,11 +10537,11 @@ namespace MyNS
 		wav = 1,
 	}
 	
-	public class InputContent
+	public class InputContent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
-	public class InputItem
+	public class InputItem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -10834,7 +10834,7 @@ namespace MyNS
 	/// Content item used to generate a response.
 	///
 	/// </summary>
-	public class Item
+	public class Item : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -10842,7 +10842,7 @@ namespace MyNS
 	/// Content item used to generate a response.
 	///
 	/// </summary>
-	public class ItemResource
+	public class ItemResource : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -13072,19 +13072,19 @@ namespace MyNS
 		public string Text { get; set; }
 	}
 	
-	public class MessageStreamEvent
+	public class MessageStreamEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
-	public class ModelIds
+	public class ModelIds : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
-	public class ModelIdsResponses
+	public class ModelIdsResponses : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
-	public class ModelIdsShared
+	public class ModelIdsShared : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -13477,11 +13477,11 @@ namespace MyNS
 		output_audio = 0,
 	}
 	
-	public class OutputContent
+	public class OutputContent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
-	public class OutputItem
+	public class OutputItem : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -14303,7 +14303,7 @@ namespace MyNS
 	/// A realtime client event.
 	///
 	/// </summary>
-	public class RealtimeClientEvent
+	public class RealtimeClientEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -15847,7 +15847,7 @@ namespace MyNS
 	/// A realtime server event.
 	///
 	/// </summary>
-	public class RealtimeServerEvent
+	public class RealtimeServerEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -19213,7 +19213,7 @@ namespace MyNS
 	///Learn how to build JSON schemas [here](https://json-schema.org/).
 	///
 	/// </summary>
-	public class ResponseFormatJsonSchemaSchema
+	public class ResponseFormatJsonSchemaSchema : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -19944,7 +19944,7 @@ namespace MyNS
 		response_refusal_done = 0,
 	}
 	
-	public class ResponseStreamEvent
+	public class ResponseStreamEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -20891,11 +20891,11 @@ namespace MyNS
 		public object[] Tool_calls { get; set; }
 	}
 	
-	public class RunStepStreamEvent
+	public class RunStepStreamEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
-	public class RunStreamEvent
+	public class RunStreamEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -21059,7 +21059,7 @@ namespace MyNS
 	///returned text will not contain the stop sequence.
 	///
 	/// </summary>
-	public class StopConfiguration
+	public class StopConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -21110,7 +21110,7 @@ namespace MyNS
 	///is preferred for models that support it.
 	///
 	/// </summary>
-	public class TextResponseFormatConfiguration
+	public class TextResponseFormatConfiguration : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -21252,7 +21252,7 @@ namespace MyNS
 		public string[] Vector_store_ids { get; set; }
 	}
 	
-	public class ThreadStreamEvent
+	public class ThreadStreamEvent : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -22595,7 +22595,7 @@ namespace MyNS
 		vector_store_search_results_page = 0,
 	}
 	
-	public class VoiceIdsShared
+	public class VoiceIdsShared : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -22815,7 +22815,7 @@ namespace MyNS
 		defaultMinus2024Minus11Minus15 = 1,
 	}
 	
-	public class Filters
+	public class Filters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -22992,7 +22992,7 @@ namespace MyNS
 		browser = 4,
 	}
 	
-	public class Tool
+	public class Tool : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -23068,7 +23068,7 @@ namespace MyNS
 		public string Title { get; set; }
 	}
 	
-	public class Annotation
+	public class Annotation : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	

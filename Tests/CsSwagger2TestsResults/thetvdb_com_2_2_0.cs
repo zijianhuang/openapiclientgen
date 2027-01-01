@@ -1458,29 +1458,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Adds the supplied series ID to the user’s favorite’s list and returns the updated list.
-		/// UserFavorites_idPut user/favorites/{id}
-		/// </summary>
-		/// <param name="id">ID of the series</param>
-		/// <returns>List of user favorites.</returns>
-		public async Task<UserFavoritesData> UserFavorites_idPutAsync(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "user/favorites/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<UserFavoritesData>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Deletes the given series ID from the user’s favorite’s list and returns the updated list.
 		/// UserFavorites_idDelete user/favorites/{id}
 		/// </summary>
@@ -1495,6 +1472,29 @@ namespace MyNS
 				handleHeaders(httpRequestMessage.Headers);
 			}
 
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<UserFavoritesData>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Adds the supplied series ID to the user’s favorite’s list and returns the updated list.
+		/// UserFavorites_idPut user/favorites/{id}
+		/// </summary>
+		/// <param name="id">ID of the series</param>
+		/// <returns>List of user favorites.</returns>
+		public async Task<UserFavoritesData> UserFavorites_idPutAsync(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "user/favorites/"+id;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

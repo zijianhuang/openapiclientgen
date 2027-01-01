@@ -278,6 +278,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes specified Compute quota
+		/// Delete an existing Compute quota.
+		/// Quotas_Delete subscriptions/{subscriptionId}/providers/Microsoft.Compute.Admin/locations/{location}/quotas/{quotaName}
+		/// </summary>
+		/// <param name="subscriptionId">Subscription credentials that uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="location">Location of the resource.</param>
+		/// <param name="quotaName">Name of the quota.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <returns>OK</returns>
+		public async Task Quotas_DeleteAsync(string subscriptionId, string location, string quotaName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Compute.Admin/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/quotas/"+ (quotaName==null? "" : System.Uri.EscapeDataString(quotaName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns the requested Compute quota.
 		/// Get an existing Compute Quota.
 		/// Quotas_Get subscriptions/{subscriptionId}/providers/Microsoft.Compute.Admin/locations/{location}/quotas/{quotaName}
@@ -327,31 +352,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Quotas_CreateOrUpdateReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes specified Compute quota
-		/// Delete an existing Compute quota.
-		/// Quotas_Delete subscriptions/{subscriptionId}/providers/Microsoft.Compute.Admin/locations/{location}/quotas/{quotaName}
-		/// </summary>
-		/// <param name="subscriptionId">Subscription credentials that uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="location">Location of the resource.</param>
-		/// <param name="quotaName">Name of the quota.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <returns>OK</returns>
-		public async Task Quotas_DeleteAsync(string subscriptionId, string location, string quotaName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Compute.Admin/locations/"+ (location==null? "" : System.Uri.EscapeDataString(location))+"/quotas/"+ (quotaName==null? "" : System.Uri.EscapeDataString(quotaName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

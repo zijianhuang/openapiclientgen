@@ -435,6 +435,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an existing certificate order.
+		/// Description for Delete an existing certificate order.
+		/// AppServiceCertificateOrders_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="certificateOrderName">Name of the certificate order.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted certificate order.</returns>
+		public async Task AppServiceCertificateOrders_DeleteAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a certificate order.
 		/// Description for Get a certificate order.
 		/// AppServiceCertificateOrders_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}
@@ -451,6 +479,39 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateOrder>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or update a certificate purchase order.
+		/// Description for Create or update a certificate purchase order.
+		/// AppServiceCertificateOrders_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="certificateOrderName">Name of the certificate order.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Distinguished name to use for the certificate order.</param>
+		/// <returns>App Service Certificate Order is created.</returns>
+		public async Task<AppServiceCertificateOrder> AppServiceCertificateOrders_UpdateAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, AppServiceCertificateOrderPatchResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -498,67 +559,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete an existing certificate order.
-		/// Description for Delete an existing certificate order.
-		/// AppServiceCertificateOrders_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="certificateOrderName">Name of the certificate order.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted certificate order.</returns>
-		public async Task AppServiceCertificateOrders_DeleteAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create or update a certificate purchase order.
-		/// Description for Create or update a certificate purchase order.
-		/// AppServiceCertificateOrders_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="certificateOrderName">Name of the certificate order.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Distinguished name to use for the certificate order.</param>
-		/// <returns>App Service Certificate Order is created.</returns>
-		public async Task<AppServiceCertificateOrder> AppServiceCertificateOrders_UpdateAsync(string resourceGroupName, string certificateOrderName, string subscriptionId, string api_version, AppServiceCertificateOrderPatchResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AppServiceCertificateOrder>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List all certificates associated with a certificate order.
 		/// Description for List all certificates associated with a certificate order.
 		/// AppServiceCertificateOrders_ListCertificates subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates
@@ -581,6 +581,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AppServiceCertificateCollection>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete the certificate associated with a certificate order.
+		/// Description for Delete the certificate associated with a certificate order.
+		/// AppServiceCertificateOrders_DeleteCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="certificateOrderName">Name of the certificate order.</param>
+		/// <param name="name">Name of the certificate.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <returns>Successfully deleted certificate.</returns>
+		public async Task AppServiceCertificateOrders_DeleteCertificateAsync(string resourceGroupName, string certificateOrderName, string name, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/certificates/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -622,69 +651,6 @@ namespace MyNS
 		/// <summary>
 		/// Creates or updates a certificate and associates with key vault secret.
 		/// Description for Creates or updates a certificate and associates with key vault secret.
-		/// AppServiceCertificateOrders_CreateOrUpdateCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="certificateOrderName">Name of the certificate order.</param>
-		/// <param name="name">Name of the certificate.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <param name="requestBody">Key vault certificate resource Id.</param>
-		/// <returns>App Service Certificate is created.</returns>
-		public async Task<AppServiceCertificateResource> AppServiceCertificateOrders_CreateOrUpdateCertificateAsync(string resourceGroupName, string certificateOrderName, string name, string subscriptionId, string api_version, AppServiceCertificateResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/certificates/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AppServiceCertificateResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete the certificate associated with a certificate order.
-		/// Description for Delete the certificate associated with a certificate order.
-		/// AppServiceCertificateOrders_DeleteCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="certificateOrderName">Name of the certificate order.</param>
-		/// <param name="name">Name of the certificate.</param>
-		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
-		/// <param name="api_version">API Version</param>
-		/// <returns>Successfully deleted certificate.</returns>
-		public async Task AppServiceCertificateOrders_DeleteCertificateAsync(string resourceGroupName, string certificateOrderName, string name, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/certificates/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Creates or updates a certificate and associates with key vault secret.
-		/// Description for Creates or updates a certificate and associates with key vault secret.
 		/// AppServiceCertificateOrders_UpdateCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
@@ -701,6 +667,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/certificates/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AppServiceCertificateResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates or updates a certificate and associates with key vault secret.
+		/// Description for Creates or updates a certificate and associates with key vault secret.
+		/// AppServiceCertificateOrders_CreateOrUpdateCertificate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group to which the resource belongs.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="certificateOrderName">Name of the certificate order.</param>
+		/// <param name="name">Name of the certificate.</param>
+		/// <param name="subscriptionId">Your Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).</param>
+		/// <param name="api_version">API Version</param>
+		/// <param name="requestBody">Key vault certificate resource Id.</param>
+		/// <returns>App Service Certificate is created.</returns>
+		public async Task<AppServiceCertificateResource> AppServiceCertificateOrders_CreateOrUpdateCertificateAsync(string resourceGroupName, string certificateOrderName, string name, string subscriptionId, string api_version, AppServiceCertificateResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CertificateRegistration/certificateOrders/"+ (certificateOrderName==null? "" : System.Uri.EscapeDataString(certificateOrderName))+"/certificates/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

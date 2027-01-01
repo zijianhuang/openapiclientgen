@@ -652,6 +652,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete all Datastores.
+		/// Delete all Datastores in the workspace.
+		/// DataStores_DeleteAll datastore/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores
+		/// </summary>
+		/// <param name="subscriptionId">The Azure Subscription ID.</param>
+		/// <param name="resourceGroupName">The Name of the resource group in which the workspace is located.</param>
+		/// <param name="workspaceName">The name of the workspace.</param>
+		/// <returns>All the Datastores in the workspace are deleted successfully.</returns>
+		public async Task DataStores_DeleteAllAsync(string subscriptionId, string resourceGroupName, string workspaceName)
+		{
+			var requestUri = "datastore/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/datastores";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get Datastores list.
 		/// Get the list of Datastores attached to the workspace.
 		/// DataStores_List datastore/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores
@@ -711,17 +735,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete all Datastores.
-		/// Delete all Datastores in the workspace.
-		/// DataStores_DeleteAll datastore/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores
+		/// Delete a Datastore.
+		/// Delete a Datastore with a specific name.
+		/// DataStores_Delete datastore/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The Azure Subscription ID.</param>
 		/// <param name="resourceGroupName">The Name of the resource group in which the workspace is located.</param>
 		/// <param name="workspaceName">The name of the workspace.</param>
-		/// <returns>All the Datastores in the workspace are deleted successfully.</returns>
-		public async Task DataStores_DeleteAllAsync(string subscriptionId, string resourceGroupName, string workspaceName)
+		/// <param name="name">The Datastore name.</param>
+		/// <returns>The Datastore is deleted successfully.</returns>
+		public async Task DataStores_DeleteAsync(string subscriptionId, string resourceGroupName, string workspaceName, string name)
 		{
-			var requestUri = "datastore/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/datastores";
+			var requestUri = "datastore/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/datastores/"+ (name==null? "" : System.Uri.EscapeDataString(name));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -780,31 +805,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a Datastore.
-		/// Delete a Datastore with a specific name.
-		/// DataStores_Delete datastore/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure Subscription ID.</param>
-		/// <param name="resourceGroupName">The Name of the resource group in which the workspace is located.</param>
-		/// <param name="workspaceName">The name of the workspace.</param>
-		/// <param name="name">The Datastore name.</param>
-		/// <returns>The Datastore is deleted successfully.</returns>
-		public async Task DataStores_DeleteAsync(string subscriptionId, string resourceGroupName, string workspaceName, string name)
-		{
-			var requestUri = "datastore/v1.0/subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.MachineLearningServices/workspaces/"+ (workspaceName==null? "" : System.Uri.EscapeDataString(workspaceName))+"/datastores/"+ (name==null? "" : System.Uri.EscapeDataString(name));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

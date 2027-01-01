@@ -2477,63 +2477,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the non-security related metadata of an IoT hub
-		/// Get the non-security related metadata of an IoT hub.
-		/// IotHubResource_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}
-		/// </summary>
-		/// <param name="api_version">The version of the API.</param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
-		/// <param name="resourceName">The name of the IoT hub.</param>
-		/// <returns>The body contains all the non-security properties of the IoT hub. Security-related properties are set to null.</returns>
-		public async Task<IotHubDescription> IotHubResource_GetAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<IotHubDescription>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create or update the metadata of an IoT hub.
-		/// Create or update the metadata of an Iot hub. The usual pattern to modify a property is to retrieve the IoT hub metadata and security metadata, and then combine them with the modified values in a new body to update the IoT hub.
-		/// IotHubResource_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}
-		/// </summary>
-		/// <param name="api_version">The version of the API.</param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
-		/// <param name="resourceName">The name of the IoT hub.</param>
-		/// <param name="requestBody">The IoT hub metadata and security metadata.</param>
-		/// <returns>This is returned as a response to the status polling request for the create or update operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
-		public async Task<IotHubDescription> IotHubResource_CreateOrUpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, IotHubDescription requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<IotHubDescription>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Delete an IoT hub
 		/// Delete an IoT hub.
 		/// IotHubResource_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}
@@ -2547,6 +2490,33 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IotHubDescription>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get the non-security related metadata of an IoT hub
+		/// Get the non-security related metadata of an IoT hub.
+		/// IotHubResource_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}
+		/// </summary>
+		/// <param name="api_version">The version of the API.</param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
+		/// <param name="resourceName">The name of the IoT hub.</param>
+		/// <returns>The body contains all the non-security properties of the IoT hub. Security-related properties are set to null.</returns>
+		public async Task<IotHubDescription> IotHubResource_GetAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2575,6 +2545,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IotHubDescription>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or update the metadata of an IoT hub.
+		/// Create or update the metadata of an Iot hub. The usual pattern to modify a property is to retrieve the IoT hub metadata and security metadata, and then combine them with the modified values in a new body to update the IoT hub.
+		/// IotHubResource_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}
+		/// </summary>
+		/// <param name="api_version">The version of the API.</param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
+		/// <param name="resourceName">The name of the IoT hub.</param>
+		/// <param name="requestBody">The IoT hub metadata and security metadata.</param>
+		/// <returns>This is returned as a response to the status polling request for the create or update operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
+		public async Task<IotHubDescription> IotHubResource_CreateOrUpdateAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, IotHubDescription requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2673,6 +2673,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an X509 certificate.
+		/// Deletes an existing X509 certificate or does nothing if it does not exist.
+		/// Certificates_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/certificates/{certificateName}
+		/// </summary>
+		/// <param name="api_version">The version of the API.</param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
+		/// <param name="resourceName">The name of the IoT hub.</param>
+		/// <param name="certificateName">The name of the certificate</param>
+		/// <returns>Certificate has been deleted.</returns>
+		public async Task Certificates_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, string certificateName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get the certificate.
 		/// Returns the certificate.
 		/// Certificates_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/certificates/{certificateName}
@@ -2724,32 +2750,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CertificateDescription>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an X509 certificate.
-		/// Deletes an existing X509 certificate or does nothing if it does not exist.
-		/// Certificates_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/certificates/{certificateName}
-		/// </summary>
-		/// <param name="api_version">The version of the API.</param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
-		/// <param name="resourceName">The name of the IoT hub.</param>
-		/// <param name="certificateName">The name of the certificate</param>
-		/// <returns>Certificate has been deleted.</returns>
-		public async Task Certificates_DeleteAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, string certificateName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/certificates/"+ (certificateName==null? "" : System.Uri.EscapeDataString(certificateName))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2845,6 +2845,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a consumer group from an Event Hub-compatible endpoint in an IoT hub
+		/// Delete a consumer group from an Event Hub-compatible endpoint in an IoT hub.
+		/// IotHubResource_DeleteEventHubConsumerGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/eventHubEndpoints/{eventHubEndpointName}/ConsumerGroups/{name}
+		/// </summary>
+		/// <param name="api_version">The version of the API.</param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
+		/// <param name="resourceName">The name of the IoT hub.</param>
+		/// <param name="eventHubEndpointName">The name of the Event Hub-compatible endpoint in the IoT hub.</param>
+		/// <param name="name">The name of the consumer group to delete.</param>
+		/// <returns>This is a synchronous operation.</returns>
+		public async Task IotHubResource_DeleteEventHubConsumerGroupAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, string eventHubEndpointName, string name)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/eventHubEndpoints/"+ (eventHubEndpointName==null? "" : System.Uri.EscapeDataString(eventHubEndpointName))+"/ConsumerGroups/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a consumer group from the Event Hub-compatible device-to-cloud endpoint for an IoT hub
 		/// Get a consumer group from the Event Hub-compatible device-to-cloud endpoint for an IoT hub.
 		/// IotHubResource_GetEventHubConsumerGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/eventHubEndpoints/{eventHubEndpointName}/ConsumerGroups/{name}
@@ -2895,33 +2922,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<EventHubConsumerGroupInfo>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a consumer group from an Event Hub-compatible endpoint in an IoT hub
-		/// Delete a consumer group from an Event Hub-compatible endpoint in an IoT hub.
-		/// IotHubResource_DeleteEventHubConsumerGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/eventHubEndpoints/{eventHubEndpointName}/ConsumerGroups/{name}
-		/// </summary>
-		/// <param name="api_version">The version of the API.</param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the IoT hub.</param>
-		/// <param name="resourceName">The name of the IoT hub.</param>
-		/// <param name="eventHubEndpointName">The name of the Event Hub-compatible endpoint in the IoT hub.</param>
-		/// <param name="name">The name of the consumer group to delete.</param>
-		/// <returns>This is a synchronous operation.</returns>
-		public async Task IotHubResource_DeleteEventHubConsumerGroupAsync(string api_version, string subscriptionId, string resourceGroupName, string resourceName, string eventHubEndpointName, string name)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Devices/IotHubs/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/eventHubEndpoints/"+ (eventHubEndpointName==null? "" : System.Uri.EscapeDataString(eventHubEndpointName))+"/ConsumerGroups/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

@@ -3736,6 +3736,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an account
+		/// DeleteAccount
+		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task<OperationResponse> Accounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get an account under a resource group
 		/// Get an account
 		/// Accounts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}
@@ -3749,6 +3776,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Account>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Patch a given account
+		/// Patch an account
+		/// Accounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <param name="requestBody">The account update parameters.</param>
+		/// <returns>Success</returns>
+		public async Task<Account> Accounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, AccountUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3793,63 +3850,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete an account
-		/// DeleteAccount
-		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task<OperationResponse> Accounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Patch a given account
-		/// Patch an account
-		/// Accounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <param name="requestBody">The account update parameters.</param>
-		/// <returns>Success</returns>
-		public async Task<Account> Accounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, AccountUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Account>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List of available share subscriptions under an account.
 		/// List share subscriptions in an account
 		/// ShareSubscriptions_ListByAccount subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions
@@ -3870,6 +3870,34 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ShareSubscriptionList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete shareSubscription in an account.
+		/// Delete a shareSubscription in an account
+		/// ShareSubscriptions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="shareSubscriptionName">The name of the shareSubscription.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task<OperationResponse> ShareSubscriptions_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareSubscriptionName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shareSubscriptions/"+ (shareSubscriptionName==null? "" : System.Uri.EscapeDataString(shareSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3929,34 +3957,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ShareSubscription>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete shareSubscription in an account.
-		/// Delete a shareSubscription in an account
-		/// ShareSubscriptions_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="shareSubscriptionName">The name of the shareSubscription.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task<OperationResponse> ShareSubscriptions_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareSubscriptionName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shareSubscriptions/"+ (shareSubscriptionName==null? "" : System.Uri.EscapeDataString(shareSubscriptionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4085,6 +4085,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete DataSetMapping in a shareSubscription.
+		/// Delete a DataSetMapping in a shareSubscription
+		/// DataSetMappings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/dataSetMappings/{dataSetMappingName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="shareSubscriptionName">The name of the shareSubscription.</param>
+		/// <param name="dataSetMappingName">The name of the dataSetMapping.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task DataSetMappings_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareSubscriptionName, string dataSetMappingName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shareSubscriptions/"+ (shareSubscriptionName==null? "" : System.Uri.EscapeDataString(shareSubscriptionName))+"/dataSetMappings/"+ (dataSetMappingName==null? "" : System.Uri.EscapeDataString(dataSetMappingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get DataSetMapping in a shareSubscription.
 		/// Get a DataSetMapping in a shareSubscription
 		/// DataSetMappings_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/dataSetMappings/{dataSetMappingName}
@@ -4139,33 +4166,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DataSetMapping>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete DataSetMapping in a shareSubscription.
-		/// Delete a DataSetMapping in a shareSubscription
-		/// DataSetMappings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/dataSetMappings/{dataSetMappingName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="shareSubscriptionName">The name of the shareSubscription.</param>
-		/// <param name="dataSetMappingName">The name of the dataSetMapping.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task DataSetMappings_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareSubscriptionName, string dataSetMappingName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shareSubscriptions/"+ (shareSubscriptionName==null? "" : System.Uri.EscapeDataString(shareSubscriptionName))+"/dataSetMappings/"+ (dataSetMappingName==null? "" : System.Uri.EscapeDataString(dataSetMappingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4293,6 +4293,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Trigger in a shareSubscription.
+		/// Delete a Trigger in a shareSubscription
+		/// Triggers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/triggers/{triggerName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="shareSubscriptionName">The name of the shareSubscription.</param>
+		/// <param name="triggerName">The name of the trigger.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task<OperationResponse> Triggers_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareSubscriptionName, string triggerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shareSubscriptions/"+ (shareSubscriptionName==null? "" : System.Uri.EscapeDataString(shareSubscriptionName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get Trigger in a shareSubscription.
 		/// Get a Trigger in a shareSubscription
 		/// Triggers_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/triggers/{triggerName}
@@ -4354,35 +4383,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete Trigger in a shareSubscription.
-		/// Delete a Trigger in a shareSubscription
-		/// Triggers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/triggers/{triggerName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="shareSubscriptionName">The name of the shareSubscription.</param>
-		/// <param name="triggerName">The name of the trigger.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task<OperationResponse> Triggers_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareSubscriptionName, string triggerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shareSubscriptions/"+ (shareSubscriptionName==null? "" : System.Uri.EscapeDataString(shareSubscriptionName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List of available shares under an account.
 		/// List shares in an account
 		/// Shares_ListByAccount subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares
@@ -4403,6 +4403,34 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ShareList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a share
+		/// Delete a share
+		/// Shares_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="shareName">The name of the share.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task<OperationResponse> Shares_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4470,34 +4498,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a share
-		/// Delete a share
-		/// Shares_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="shareName">The name of the share.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task<OperationResponse> Shares_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List DataSets in a share.
 		/// List DataSets in a share
 		/// DataSets_ListByShare subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/dataSets
@@ -4519,6 +4519,33 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DataSetList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete DataSet in a share.
+		/// Delete a DataSet in a share
+		/// DataSets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/dataSets/{dataSetName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="shareName">The name of the share.</param>
+		/// <param name="dataSetName">The name of the dataSet.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task DataSets_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string dataSetName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"/dataSets/"+ (dataSetName==null? "" : System.Uri.EscapeDataString(dataSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4588,33 +4615,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete DataSet in a share.
-		/// Delete a DataSet in a share
-		/// DataSets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/dataSets/{dataSetName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="shareName">The name of the share.</param>
-		/// <param name="dataSetName">The name of the dataSet.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task DataSets_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string dataSetName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"/dataSets/"+ (dataSetName==null? "" : System.Uri.EscapeDataString(dataSetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List all Invitations in a share.
 		/// List invitations in a share
 		/// Invitations_ListByShare subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/invitations
@@ -4636,6 +4636,33 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<InvitationList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete Invitation in a share.
+		/// Delete an invitation in a share
+		/// Invitations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/invitations/{invitationName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="shareName">The name of the share.</param>
+		/// <param name="invitationName">The name of the invitation.</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task Invitations_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string invitationName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"/invitations/"+ (invitationName==null? "" : System.Uri.EscapeDataString(invitationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4697,33 +4724,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Invitation>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete Invitation in a share.
-		/// Delete an invitation in a share
-		/// Invitations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/invitations/{invitationName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="shareName">The name of the share.</param>
-		/// <param name="invitationName">The name of the invitation.</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task Invitations_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string invitationName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"/invitations/"+ (invitationName==null? "" : System.Uri.EscapeDataString(invitationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4938,6 +4938,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete synchronizationSetting in a share.
+		/// Delete a synchronizationSetting in a share
+		/// SynchronizationSettings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/synchronizationSettings/{synchronizationSettingName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier</param>
+		/// <param name="resourceGroupName">The resource group name.</param>
+		/// <param name="accountName">The name of the share account.</param>
+		/// <param name="shareName">The name of the share.</param>
+		/// <param name="synchronizationSettingName">The name of the synchronizationSetting .</param>
+		/// <param name="api_version">The api version to use.</param>
+		/// <returns>Success</returns>
+		public async Task<OperationResponse> SynchronizationSettings_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string synchronizationSettingName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"/synchronizationSettings/"+ (synchronizationSettingName==null? "" : System.Uri.EscapeDataString(synchronizationSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get synchronizationSetting in a share.
 		/// Get a synchronizationSetting in a share
 		/// SynchronizationSettings_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/synchronizationSettings/{synchronizationSettingName}
@@ -4991,35 +5020,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SynchronizationSetting>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete synchronizationSetting in a share.
-		/// Delete a synchronizationSetting in a share
-		/// SynchronizationSettings_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/synchronizationSettings/{synchronizationSettingName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier</param>
-		/// <param name="resourceGroupName">The resource group name.</param>
-		/// <param name="accountName">The name of the share account.</param>
-		/// <param name="shareName">The name of the share.</param>
-		/// <param name="synchronizationSettingName">The name of the synchronizationSetting .</param>
-		/// <param name="api_version">The api version to use.</param>
-		/// <returns>Success</returns>
-		public async Task<OperationResponse> SynchronizationSettings_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string shareName, string synchronizationSettingName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataShare/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/shares/"+ (shareName==null? "" : System.Uri.EscapeDataString(shareName))+"/synchronizationSettings/"+ (synchronizationSettingName==null? "" : System.Uri.EscapeDataString(synchronizationSettingName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<OperationResponse>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

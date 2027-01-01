@@ -691,6 +691,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an NetworkExperiment Profile by ProfileName
+		/// NetworkExperimentProfiles_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 80
+		// </param>
+		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
+		/// <returns>Delete successful.</returns>
+		public async Task NetworkExperimentProfiles_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an NetworkExperiment Profile by ProfileName
 		/// NetworkExperimentProfiles_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}
 		/// </summary>
@@ -706,6 +733,39 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Profile>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an NetworkExperimentProfiles by NetworkExperimentProfile name
+		/// Updates an NetworkExperimentProfiles
+		/// NetworkExperimentProfiles_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 80
+		// </param>
+		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
+		/// <param name="requestBody">The Profile Update Model</param>
+		/// <returns>OK. successful operation</returns>
+		public async Task<Profile> NetworkExperimentProfiles_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName, ProfileUpdateModel requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -752,66 +812,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an NetworkExperiment Profile by ProfileName
-		/// NetworkExperimentProfiles_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 80
-		// </param>
-		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
-		/// <returns>Delete successful.</returns>
-		public async Task NetworkExperimentProfiles_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an NetworkExperimentProfiles by NetworkExperimentProfile name
-		/// Updates an NetworkExperimentProfiles
-		/// NetworkExperimentProfiles_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 80
-		// </param>
-		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
-		/// <param name="requestBody">The Profile Update Model</param>
-		/// <returns>OK. successful operation</returns>
-		public async Task<Profile> NetworkExperimentProfiles_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName, ProfileUpdateModel requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Profile>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets a list of Experiments
 		/// Experiments_ListByProfile subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}/Experiments
 		/// </summary>
@@ -833,6 +833,34 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ExperimentList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an Experiment
+		/// Experiments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}/Experiments/{experimentName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 80
+		// </param>
+		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
+		/// <param name="experimentName">The Experiment identifier associated with the Experiment</param>
+		/// <returns>Delete successful.</returns>
+		public async Task Experiments_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName, string experimentName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/Experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -871,67 +899,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates or updates an Experiment
-		/// Experiments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}/Experiments/{experimentName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 80
-		// </param>
-		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
-		/// <param name="experimentName">The Experiment identifier associated with the Experiment</param>
-		/// <param name="requestBody">The Experiment resource</param>
-		/// <returns>OK. The request has succeeded.</returns>
-		public async Task<Experiment> Experiments_CreateOrUpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName, string experimentName, Experiment requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/Experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Experiment>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an Experiment
-		/// Experiments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}/Experiments/{experimentName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
-		/// Min length: 1
-		/// Max length: 80
-		// </param>
-		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
-		/// <param name="experimentName">The Experiment identifier associated with the Experiment</param>
-		/// <returns>Delete successful.</returns>
-		public async Task Experiments_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName, string experimentName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/Experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates an Experiment by Experiment id
 		/// Updates an Experiment
 		/// Experiments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}/Experiments/{experimentName}
@@ -950,6 +917,39 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/Experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Experiment>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates or updates an Experiment
+		/// Experiments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/NetworkExperimentProfiles/{profileName}/Experiments/{experimentName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription credentials which uniquely identify the Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="resourceGroupName">Name of the Resource group within the Azure subscription.
+		/// Min length: 1
+		/// Max length: 80
+		// </param>
+		/// <param name="profileName">The Profile identifier associated with the Tenant and Partner</param>
+		/// <param name="experimentName">The Experiment identifier associated with the Experiment</param>
+		/// <param name="requestBody">The Experiment resource</param>
+		/// <returns>OK. The request has succeeded.</returns>
+		public async Task<Experiment> Experiments_CreateOrUpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string profileName, string experimentName, Experiment requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Network/NetworkExperimentProfiles/"+ (profileName==null? "" : System.Uri.EscapeDataString(profileName))+"/Experiments/"+ (experimentName==null? "" : System.Uri.EscapeDataString(experimentName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

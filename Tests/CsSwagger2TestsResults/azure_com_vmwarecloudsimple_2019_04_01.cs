@@ -1556,7 +1556,7 @@ namespace MyNS
 	/// Tags model
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class Tags
+	public class Tags : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2778,6 +2778,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Implements dedicated cloud node DELETE method
+		/// Delete dedicated cloud node
+		/// DedicatedCloudNodes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/{dedicatedCloudNodeName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group</param>
+		/// <param name="dedicatedCloudNodeName">dedicated cloud node name</param>
+		/// <param name="api_version">Client API version.</param>
+		public async Task DedicatedCloudNodes_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudNodeName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/"+ (dedicatedCloudNodeName==null? "" : System.Uri.EscapeDataString(dedicatedCloudNodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Implements dedicated cloud node GET method
 		/// Returns dedicated cloud node
 		/// DedicatedCloudNodes_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/{dedicatedCloudNodeName}
@@ -2791,6 +2815,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/"+ (dedicatedCloudNodeName==null? "" : System.Uri.EscapeDataString(dedicatedCloudNodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DedicatedCloudNode>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Implements dedicated cloud node PATCH method
+		/// Patches dedicated node properties
+		/// DedicatedCloudNodes_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/{dedicatedCloudNodeName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group</param>
+		/// <param name="dedicatedCloudNodeName">dedicated cloud node name</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="requestBody">Patch Dedicated Cloud Node request</param>
+		/// <returns>If resource is created or updated successfully, 200 should be returned</returns>
+		public async Task<DedicatedCloudNode> DedicatedCloudNodes_UpdateAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudNodeName, string api_version, PatchPayload requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/"+ (dedicatedCloudNodeName==null? "" : System.Uri.EscapeDataString(dedicatedCloudNodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2819,60 +2873,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/"+ (dedicatedCloudNodeName==null? "" : System.Uri.EscapeDataString(dedicatedCloudNodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DedicatedCloudNode>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Implements dedicated cloud node DELETE method
-		/// Delete dedicated cloud node
-		/// DedicatedCloudNodes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/{dedicatedCloudNodeName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group</param>
-		/// <param name="dedicatedCloudNodeName">dedicated cloud node name</param>
-		/// <param name="api_version">Client API version.</param>
-		public async Task DedicatedCloudNodes_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudNodeName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/"+ (dedicatedCloudNodeName==null? "" : System.Uri.EscapeDataString(dedicatedCloudNodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Implements dedicated cloud node PATCH method
-		/// Patches dedicated node properties
-		/// DedicatedCloudNodes_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/{dedicatedCloudNodeName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group</param>
-		/// <param name="dedicatedCloudNodeName">dedicated cloud node name</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="requestBody">Patch Dedicated Cloud Node request</param>
-		/// <returns>If resource is created or updated successfully, 200 should be returned</returns>
-		public async Task<DedicatedCloudNode> DedicatedCloudNodes_UpdateAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudNodeName, string api_version, PatchPayload requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudNodes/"+ (dedicatedCloudNodeName==null? "" : System.Uri.EscapeDataString(dedicatedCloudNodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2918,6 +2918,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Implements dedicatedCloudService DELETE method
+		/// Delete dedicate cloud service
+		/// DedicatedCloudServices_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/{dedicatedCloudServiceName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group</param>
+		/// <param name="dedicatedCloudServiceName">dedicated cloud service name</param>
+		/// <param name="api_version">Client API version.</param>
+		public async Task DedicatedCloudServices_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudServiceName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/"+ (dedicatedCloudServiceName==null? "" : System.Uri.EscapeDataString(dedicatedCloudServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Implements dedicatedCloudService GET method
 		/// Returns Dedicate Cloud Service
 		/// DedicatedCloudServices_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/{dedicatedCloudServiceName}
@@ -2931,6 +2955,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/"+ (dedicatedCloudServiceName==null? "" : System.Uri.EscapeDataString(dedicatedCloudServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DedicatedCloudService>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Implements dedicatedCloudService PATCH method
+		/// Patch dedicated cloud service's properties
+		/// DedicatedCloudServices_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/{dedicatedCloudServiceName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group</param>
+		/// <param name="dedicatedCloudServiceName">dedicated cloud service name</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="requestBody">Patch Dedicated Cloud Service request</param>
+		/// <returns>If resource is created or updated successfully, 200 should be returned</returns>
+		public async Task<DedicatedCloudService> DedicatedCloudServices_UpdateAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudServiceName, string api_version, PatchPayload requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/"+ (dedicatedCloudServiceName==null? "" : System.Uri.EscapeDataString(dedicatedCloudServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2959,60 +3013,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/"+ (dedicatedCloudServiceName==null? "" : System.Uri.EscapeDataString(dedicatedCloudServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DedicatedCloudService>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Implements dedicatedCloudService DELETE method
-		/// Delete dedicate cloud service
-		/// DedicatedCloudServices_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/{dedicatedCloudServiceName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group</param>
-		/// <param name="dedicatedCloudServiceName">dedicated cloud service name</param>
-		/// <param name="api_version">Client API version.</param>
-		public async Task DedicatedCloudServices_DeleteAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudServiceName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/"+ (dedicatedCloudServiceName==null? "" : System.Uri.EscapeDataString(dedicatedCloudServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Implements dedicatedCloudService PATCH method
-		/// Patch dedicated cloud service's properties
-		/// DedicatedCloudServices_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/{dedicatedCloudServiceName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group</param>
-		/// <param name="dedicatedCloudServiceName">dedicated cloud service name</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="requestBody">Patch Dedicated Cloud Service request</param>
-		/// <returns>If resource is created or updated successfully, 200 should be returned</returns>
-		public async Task<DedicatedCloudService> DedicatedCloudServices_UpdateAsync(string subscriptionId, string resourceGroupName, string dedicatedCloudServiceName, string api_version, PatchPayload requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/dedicatedCloudServices/"+ (dedicatedCloudServiceName==null? "" : System.Uri.EscapeDataString(dedicatedCloudServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3058,6 +3058,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Implements virtual machine DELETE method
+		/// Delete virtual machine
+		/// VirtualMachines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/virtualMachines/{virtualMachineName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group</param>
+		/// <param name="virtualMachineName">virtual machine name</param>
+		/// <param name="api_version">Client API version.</param>
+		public async Task VirtualMachines_DeleteAsync(string subscriptionId, string resourceGroupName, string virtualMachineName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/virtualMachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Implements virtual machine GET method
 		/// Get virtual machine
 		/// VirtualMachines_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/virtualMachines/{virtualMachineName}
@@ -3071,6 +3095,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/virtualMachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<VirtualMachine>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Implements virtual machine PATCH method
+		/// Patch virtual machine properties
+		/// VirtualMachines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/virtualMachines/{virtualMachineName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group</param>
+		/// <param name="virtualMachineName">virtual machine name</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="requestBody">Patch virtual machine request</param>
+		/// <returns>If resource is created or updated successfully, 200 should be returned</returns>
+		public async Task<VirtualMachine> VirtualMachines_UpdateAsync(string subscriptionId, string resourceGroupName, string virtualMachineName, string api_version, PatchPayload requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/virtualMachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3099,60 +3153,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/virtualMachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<VirtualMachine>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Implements virtual machine DELETE method
-		/// Delete virtual machine
-		/// VirtualMachines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/virtualMachines/{virtualMachineName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group</param>
-		/// <param name="virtualMachineName">virtual machine name</param>
-		/// <param name="api_version">Client API version.</param>
-		public async Task VirtualMachines_DeleteAsync(string subscriptionId, string resourceGroupName, string virtualMachineName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/virtualMachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Implements virtual machine PATCH method
-		/// Patch virtual machine properties
-		/// VirtualMachines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VMwareCloudSimple/virtualMachines/{virtualMachineName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group</param>
-		/// <param name="virtualMachineName">virtual machine name</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="requestBody">Patch virtual machine request</param>
-		/// <returns>If resource is created or updated successfully, 200 should be returned</returns>
-		public async Task<VirtualMachine> VirtualMachines_UpdateAsync(string subscriptionId, string resourceGroupName, string virtualMachineName, string api_version, PatchPayload requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.VMwareCloudSimple/virtualMachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -89,7 +89,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class Positions
+	public class Positions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -260,7 +260,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class Parameters
+	public class Parameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2120,6 +2120,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete connection by ID
+		/// Delete connection by ID
+		/// CloudConnections_connectionidDelete cloud/connections/{connectionid}
+		/// </summary>
+		/// <returns>Successful operation</returns>
+		public async Task<CloudConnections_connectionidDeleteReturn> CloudConnections_connectionidDeleteAsync(long connectionid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "cloud/connections/"+connectionid;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CloudConnections_connectionidDeleteReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get connection by ID
 		/// Get connection by ID
 		/// CloudConnections_connectionidGet cloud/connections/{connectionid}
@@ -2170,34 +2198,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CloudConnections_connectionidPutReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete connection by ID
-		/// Delete connection by ID
-		/// CloudConnections_connectionidDelete cloud/connections/{connectionid}
-		/// </summary>
-		/// <returns>Successful operation</returns>
-		public async Task<CloudConnections_connectionidDeleteReturn> CloudConnections_connectionidDeleteAsync(long connectionid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "cloud/connections/"+connectionid;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CloudConnections_connectionidDeleteReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -3266,6 +3266,13 @@ namespace MyNS
 		public System.Nullable<System.Int32> Connectionid { get; set; }
 	}
 	
+	public class CloudConnections_connectionidDeleteReturn
+	{
+		
+		[System.Runtime.Serialization.DataMember(Name="connectionid")]
+		public System.Nullable<System.Int32> Connectionid { get; set; }
+	}
+	
 	public class CloudConnections_connectionidPutPutBody
 	{
 		
@@ -3274,13 +3281,6 @@ namespace MyNS
 	}
 	
 	public class CloudConnections_connectionidPutReturn
-	{
-		
-		[System.Runtime.Serialization.DataMember(Name="connectionid")]
-		public System.Nullable<System.Int32> Connectionid { get; set; }
-	}
-	
-	public class CloudConnections_connectionidDeleteReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember(Name="connectionid")]

@@ -733,7 +733,7 @@ namespace MyNS
 	/// Azure data lake store write settings.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AzureDataLakeStoreWriteSettings
+	public class AzureDataLakeStoreWriteSettings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -988,7 +988,7 @@ namespace MyNS
 	/// Key,Value pairs to be passed to the published Azure ML pipeline endpoint. Keys must match the names of pipeline parameters defined in the published pipeline. Values will be passed in the ParameterAssignments property of the published pipeline execution request.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class AzureMLPipelineParameters
+	public class AzureMLPipelineParameters : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3123,7 +3123,7 @@ namespace MyNS
 	/// SSIS Connection Manager.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class SSISConnectionManager
+	public class SSISConnectionManager : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3371,7 +3371,7 @@ namespace MyNS
 	/// File server write settings.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class FileServerWriteSettings
+	public class FileServerWriteSettings : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -6997,26 +6997,6 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="query")]
 		public string Query { get; set; }
-	}
-	
-	public partial class Misc
-	{
-		
-		private System.Net.Http.HttpClient httpClient;
-		
-		private JsonSerializerOptions jsonSerializerSettings;
-		
-		public Misc(System.Net.Http.HttpClient httpClient, JsonSerializerOptions jsonSerializerSettings=null)
-		{
-			if (httpClient == null)
-				throw new ArgumentNullException("Null HttpClient.", "httpClient");
-
-			if (httpClient.BaseAddress == null)
-				throw new ArgumentNullException("HttpClient has no BaseAddress", "httpClient");
-
-			this.httpClient = httpClient;
-			this.jsonSerializerSettings = jsonSerializerSettings;
-		}
 	}
 }
 

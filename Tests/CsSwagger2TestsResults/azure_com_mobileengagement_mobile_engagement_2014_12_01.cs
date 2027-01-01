@@ -1503,7 +1503,7 @@ namespace MyNS
 	/// Engage only users with native push enabled.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class NativePushEnabledFilter
+	public class NativePushEnabledFilter : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1642,7 +1642,7 @@ namespace MyNS
 	/// Engage only users for whom the push quota is not reached.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class PushQuotaFilter
+	public class PushQuotaFilter : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2405,6 +2405,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a campaign previously created by a call to Create campaign.
+		/// Campaigns_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MobileEngagement/appcollections/{appCollection}/apps/{appName}/campaigns/{kind}/{id}
+		/// </summary>
+		/// <param name="kind">Campaign kind.</param>
+		/// <param name="id">Campaign identifier.</param>
+		/// <returns>Deleted successfully.</returns>
+		public async Task Campaigns_DeleteAsync(Campaigns_ListKind kind, int id)
+		{
+			var requestUri = "subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MobileEngagement/appcollections/{appCollection}/apps/{appName}/campaigns/"+kind+"/"+id;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// The Get campaign operation retrieves information about a previously created campaign.
 		/// Campaigns_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MobileEngagement/appcollections/{appCollection}/apps/{appName}/campaigns/{kind}/{id}
 		/// </summary>
@@ -2448,28 +2470,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CampaignStateResult>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a campaign previously created by a call to Create campaign.
-		/// Campaigns_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MobileEngagement/appcollections/{appCollection}/apps/{appName}/campaigns/{kind}/{id}
-		/// </summary>
-		/// <param name="kind">Campaign kind.</param>
-		/// <param name="id">Campaign identifier.</param>
-		/// <returns>Deleted successfully.</returns>
-		public async Task Campaigns_DeleteAsync(Campaigns_ListKind kind, int id)
-		{
-			var requestUri = "subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MobileEngagement/appcollections/{appCollection}/apps/{appName}/campaigns/"+kind+"/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

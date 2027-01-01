@@ -236,6 +236,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the management lock at the subscription level.
+		/// To delete management locks, you must have access to Microsoft.Authorization/* or Microsoft.Authorization/locks/* actions. Of the built-in roles, only Owner and User Access Administrator are granted those actions.
+		/// ManagementLocks_DeleteAtSubscriptionLevel subscriptions/{subscriptionId}/providers/Microsoft.Authorization/locks/{lockName}
+		/// </summary>
+		/// <param name="lockName">The name of lock to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task ManagementLocks_DeleteAtSubscriptionLevelAsync(string lockName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a management lock at the subscription level.
 		/// ManagementLocks_GetAtSubscriptionLevel subscriptions/{subscriptionId}/providers/Microsoft.Authorization/locks/{lockName}
 		/// </summary>
@@ -290,30 +314,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the management lock at the subscription level.
-		/// To delete management locks, you must have access to Microsoft.Authorization/* or Microsoft.Authorization/locks/* actions. Of the built-in roles, only Owner and User Access Administrator are granted those actions.
-		/// ManagementLocks_DeleteAtSubscriptionLevel subscriptions/{subscriptionId}/providers/Microsoft.Authorization/locks/{lockName}
-		/// </summary>
-		/// <param name="lockName">The name of lock to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task ManagementLocks_DeleteAtSubscriptionLevelAsync(string lockName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets all the management locks for a resource group.
 		/// ManagementLocks_ListAtResourceGroupLevel subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/locks
 		/// </summary>
@@ -335,6 +335,34 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManagementLockListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a management lock at the resource group level.
+		/// To delete management locks, you must have access to Microsoft.Authorization/* or Microsoft.Authorization/locks/* actions. Of the built-in roles, only Owner and User Access Administrator are granted those actions.
+		/// ManagementLocks_DeleteAtResourceGroupLevel subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/locks/{lockName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the lock.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="lockName">The name of lock to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task ManagementLocks_DeleteAtResourceGroupLevelAsync(string resourceGroupName, string lockName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -405,34 +433,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a management lock at the resource group level.
-		/// To delete management locks, you must have access to Microsoft.Authorization/* or Microsoft.Authorization/locks/* actions. Of the built-in roles, only Owner and User Access Administrator are granted those actions.
-		/// ManagementLocks_DeleteAtResourceGroupLevel subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/locks/{lockName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the lock.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="lockName">The name of lock to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task ManagementLocks_DeleteAtResourceGroupLevelAsync(string resourceGroupName, string lockName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets all the management locks for a resource or any level below resource.
 		/// ManagementLocks_ListAtResourceLevel subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/locks
 		/// </summary>
@@ -458,6 +458,38 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManagementLockListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the management lock of a resource or any level below the resource.
+		/// To delete management locks, you must have access to Microsoft.Authorization/* or Microsoft.Authorization/locks/* actions. Of the built-in roles, only Owner and User Access Administrator are granted those actions.
+		/// ManagementLocks_DeleteAtResourceLevel subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/locks/{lockName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group containing the resource with the lock to delete. 
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="resourceProviderNamespace">The resource provider namespace of the resource with the lock to delete.</param>
+		/// <param name="parentResourcePath">The parent resource identity.</param>
+		/// <param name="resourceType">The resource type of the resource with the lock to delete.</param>
+		/// <param name="resourceName">The name of the resource with the lock to delete.</param>
+		/// <param name="lockName">The name of the lock to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task ManagementLocks_DeleteAtResourceLevelAsync(string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string lockName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -536,38 +568,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the management lock of a resource or any level below the resource.
-		/// To delete management locks, you must have access to Microsoft.Authorization/* or Microsoft.Authorization/locks/* actions. Of the built-in roles, only Owner and User Access Administrator are granted those actions.
-		/// ManagementLocks_DeleteAtResourceLevel subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/locks/{lockName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group containing the resource with the lock to delete. 
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="resourceProviderNamespace">The resource provider namespace of the resource with the lock to delete.</param>
-		/// <param name="parentResourcePath">The parent resource identity.</param>
-		/// <param name="resourceType">The resource type of the resource with the lock to delete.</param>
-		/// <param name="resourceName">The name of the resource with the lock to delete.</param>
-		/// <param name="lockName">The name of the lock to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task ManagementLocks_DeleteAtResourceLevelAsync(string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string lockName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/"+ (resourceProviderNamespace==null? "" : System.Uri.EscapeDataString(resourceProviderNamespace))+"/"+ (parentResourcePath==null? "" : System.Uri.EscapeDataString(parentResourcePath))+"/"+ (resourceType==null? "" : System.Uri.EscapeDataString(resourceType))+"/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets all the management locks for a scope.
 		/// ManagementLocks_ListByScope {scope}/providers/Microsoft.Authorization/locks
 		/// </summary>
@@ -585,6 +585,29 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManagementLockListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a management lock by scope.
+		/// ManagementLocks_DeleteByScope {scope}/providers/Microsoft.Authorization/locks/{lockName}
+		/// </summary>
+		/// <param name="scope">The scope for the lock. </param>
+		/// <param name="lockName">The name of lock.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <returns>OK</returns>
+		public async Task ManagementLocks_DeleteByScopeAsync(string scope, string lockName, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -638,29 +661,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManagementLockObject>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a management lock by scope.
-		/// ManagementLocks_DeleteByScope {scope}/providers/Microsoft.Authorization/locks/{lockName}
-		/// </summary>
-		/// <param name="scope">The scope for the lock. </param>
-		/// <param name="lockName">The name of lock.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <returns>OK</returns>
-		public async Task ManagementLocks_DeleteByScopeAsync(string scope, string lockName, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.Authorization/locks/"+ (lockName==null? "" : System.Uri.EscapeDataString(lockName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

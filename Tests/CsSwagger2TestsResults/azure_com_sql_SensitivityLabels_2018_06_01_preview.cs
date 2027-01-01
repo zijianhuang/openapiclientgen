@@ -148,6 +148,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the sensitivity label of a given column
+		/// SensitivityLabels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/schemas/{schemaName}/tables/{tableName}/columns/{columnName}/sensitivityLabels/{sensitivityLabelSource}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="serverName">The name of the server.</param>
+		/// <param name="databaseName">The name of the database.</param>
+		/// <param name="schemaName">The name of the schema.</param>
+		/// <param name="tableName">The name of the table.</param>
+		/// <param name="columnName">The name of the column.</param>
+		/// <param name="sensitivityLabelSource">The source of the sensitivity label.</param>
+		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">The API version to use for the request.</param>
+		/// <returns>Successfully deleted the sensitivity label.</returns>
+		public async Task SensitivityLabels_DeleteAsync(string resourceGroupName, string serverName, string databaseName, string schemaName, string tableName, string columnName, SensitivityLabels_DeleteSensitivityLabelSource sensitivityLabelSource, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/schemas/"+ (schemaName==null? "" : System.Uri.EscapeDataString(schemaName))+"/tables/"+ (tableName==null? "" : System.Uri.EscapeDataString(tableName))+"/columns/"+ (columnName==null? "" : System.Uri.EscapeDataString(columnName))+"/sensitivityLabels/"+sensitivityLabelSource+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the sensitivity label of a given column
 		/// SensitivityLabels_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/schemas/{schemaName}/tables/{tableName}/columns/{columnName}/sensitivityLabels/{sensitivityLabelSource}
 		/// </summary>
@@ -193,7 +222,7 @@ namespace MyNS
 		/// <param name="api_version">The API version to use for the request.</param>
 		/// <param name="requestBody">The column sensitivity label resource.</param>
 		/// <returns>Successfully updated the sensitivity label.</returns>
-		public async Task<SensitivityLabel> SensitivityLabels_CreateOrUpdateAsync(string resourceGroupName, string serverName, string databaseName, string schemaName, string tableName, string columnName, SensitivityLabels_CreateOrUpdateSensitivityLabelSource sensitivityLabelSource, string subscriptionId, string api_version, SensitivityLabel requestBody)
+		public async Task<SensitivityLabel> SensitivityLabels_CreateOrUpdateAsync(string resourceGroupName, string serverName, string databaseName, string schemaName, string tableName, string columnName, SensitivityLabels_DeleteSensitivityLabelSource sensitivityLabelSource, string subscriptionId, string api_version, SensitivityLabel requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/schemas/"+ (schemaName==null? "" : System.Uri.EscapeDataString(schemaName))+"/tables/"+ (tableName==null? "" : System.Uri.EscapeDataString(tableName))+"/columns/"+ (columnName==null? "" : System.Uri.EscapeDataString(columnName))+"/sensitivityLabels/"+sensitivityLabelSource+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
@@ -205,35 +234,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SensitivityLabel>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the sensitivity label of a given column
-		/// SensitivityLabels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/schemas/{schemaName}/tables/{tableName}/columns/{columnName}/sensitivityLabels/{sensitivityLabelSource}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="serverName">The name of the server.</param>
-		/// <param name="databaseName">The name of the database.</param>
-		/// <param name="schemaName">The name of the schema.</param>
-		/// <param name="tableName">The name of the table.</param>
-		/// <param name="columnName">The name of the column.</param>
-		/// <param name="sensitivityLabelSource">The source of the sensitivity label.</param>
-		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">The API version to use for the request.</param>
-		/// <returns>Successfully deleted the sensitivity label.</returns>
-		public async Task SensitivityLabels_DeleteAsync(string resourceGroupName, string serverName, string databaseName, string schemaName, string tableName, string columnName, SensitivityLabels_CreateOrUpdateSensitivityLabelSource sensitivityLabelSource, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/schemas/"+ (schemaName==null? "" : System.Uri.EscapeDataString(schemaName))+"/tables/"+ (tableName==null? "" : System.Uri.EscapeDataString(tableName))+"/columns/"+ (columnName==null? "" : System.Uri.EscapeDataString(columnName))+"/sensitivityLabels/"+sensitivityLabelSource+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -270,6 +270,13 @@ namespace MyNS
 		}
 	}
 	
+	public enum SensitivityLabels_DeleteSensitivityLabelSource
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		current = 0,
+	}
+	
 	public enum SensitivityLabels_GetSensitivityLabelSource
 	{
 		
@@ -278,13 +285,6 @@ namespace MyNS
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		recommended = 1,
-	}
-	
-	public enum SensitivityLabels_CreateOrUpdateSensitivityLabelSource
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		current = 0,
 	}
 }
 

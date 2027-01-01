@@ -408,6 +408,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete guest diagnostics settings.
+		/// GuestDiagnosticsSettings_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/guestDiagnosticSettings/{diagnosticSettingsName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="diagnosticSettingsName">The name of the diagnostic setting.</param>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>The diagnostic settings was successfully deleted.</returns>
+		public async Task GuestDiagnosticsSettings_DeleteAsync(string resourceGroupName, string diagnosticSettingsName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/guestDiagnosticSettings/"+ (diagnosticSettingsName==null? "" : System.Uri.EscapeDataString(diagnosticSettingsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets guest diagnostics settings.
 		/// GuestDiagnosticsSettings_Get subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/guestDiagnosticSettings/{diagnosticSettingsName}
 		/// </summary>
@@ -420,6 +444,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/guestDiagnosticSettings/"+ (diagnosticSettingsName==null? "" : System.Uri.EscapeDataString(diagnosticSettingsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GuestDiagnosticSettingsResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates guest diagnostics settings.
+		/// GuestDiagnosticsSettings_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/guestDiagnosticSettings/{diagnosticSettingsName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="diagnosticSettingsName">The name of the diagnostic setting.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="subscriptionId">The Azure subscription Id.</param>
+		/// <param name="requestBody">The configuration to patch.</param>
+		/// <returns>An existing guest diagnostic settings was successfully updated.</returns>
+		public async Task<GuestDiagnosticSettingsResource> GuestDiagnosticsSettings_UpdateAsync(string resourceGroupName, string diagnosticSettingsName, string api_version, string subscriptionId, GuestDiagnosticSettingsPatchResource requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/guestDiagnosticSettings/"+ (diagnosticSettingsName==null? "" : System.Uri.EscapeDataString(diagnosticSettingsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -447,59 +500,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/guestDiagnosticSettings/"+ (diagnosticSettingsName==null? "" : System.Uri.EscapeDataString(diagnosticSettingsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GuestDiagnosticSettingsResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete guest diagnostics settings.
-		/// GuestDiagnosticsSettings_Delete subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/guestDiagnosticSettings/{diagnosticSettingsName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="diagnosticSettingsName">The name of the diagnostic setting.</param>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>The diagnostic settings was successfully deleted.</returns>
-		public async Task GuestDiagnosticsSettings_DeleteAsync(string resourceGroupName, string diagnosticSettingsName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/guestDiagnosticSettings/"+ (diagnosticSettingsName==null? "" : System.Uri.EscapeDataString(diagnosticSettingsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates guest diagnostics settings.
-		/// GuestDiagnosticsSettings_Update subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/microsoft.insights/guestDiagnosticSettings/{diagnosticSettingsName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="diagnosticSettingsName">The name of the diagnostic setting.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="subscriptionId">The Azure subscription Id.</param>
-		/// <param name="requestBody">The configuration to patch.</param>
-		/// <returns>An existing guest diagnostic settings was successfully updated.</returns>
-		public async Task<GuestDiagnosticSettingsResource> GuestDiagnosticsSettings_UpdateAsync(string resourceGroupName, string diagnosticSettingsName, string api_version, string subscriptionId, GuestDiagnosticSettingsPatchResource requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourcegroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/microsoft.insights/guestDiagnosticSettings/"+ (diagnosticSettingsName==null? "" : System.Uri.EscapeDataString(diagnosticSettingsName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -4006,6 +4006,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete this application.
+		/// Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Applications/{ApplicationSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string ApplicationSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Applications/"+ (ApplicationSid==null? "" : System.Uri.EscapeDataString(ApplicationSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get application instance resource.
 		/// Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionGet Accounts/{AccountSid}/Applications/{ApplicationSid}{mediaTypeExtension}
 		/// </summary>
@@ -4050,32 +4076,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Applications/"+ (ApplicationSid==null? "" : System.Uri.EscapeDataString(ApplicationSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete this application.
-		/// Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Applications/{ApplicationSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string ApplicationSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Applications/"+ (ApplicationSid==null? "" : System.Uri.EscapeDataString(ApplicationSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -4507,6 +4507,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Kick this participant from the conference.
+		/// Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDeleteAsync(string AccountSid, string ConferenceSid, Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string CallSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Conferences/"+ (ConferenceSid==null? "" : System.Uri.EscapeDataString(ConferenceSid))+"/Participants/"+ (CallSid==null? "" : System.Uri.EscapeDataString(CallSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a representation of this participant.
 		/// Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionGet Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}{mediaTypeExtension}
 		/// </summary>
@@ -4548,32 +4574,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Conferences/"+ (ConferenceSid==null? "" : System.Uri.EscapeDataString(ConferenceSid))+"/Participants/"+ (CallSid==null? "" : System.Uri.EscapeDataString(CallSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Kick this participant from the conference.
-		/// Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Conferences/{ConferenceSid}/Participants/{CallSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDeleteAsync(string AccountSid, string ConferenceSid, Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string CallSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Conferences/"+ (ConferenceSid==null? "" : System.Uri.EscapeDataString(ConferenceSid))+"/Participants/"+ (CallSid==null? "" : System.Uri.EscapeDataString(CallSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -4897,18 +4897,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get info about incoming call's phone number.
-		/// Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGet Accounts/{AccountSid}/IncomingPhoneNumbers/{IncomingPhoneNumberSid}{mediaTypeExtension}
+		/// Release this phone number from your account. Twilio will no longer answer
+		/// calls to this number, and you will stop being billed the monthly phone
+		/// number fee. The phone number will eventually be recycled and potentially
+		/// given to another customer, so use with care. If you make a mistake, contac
+		/// us. We may be able to give you the number back.
+		/// 
+		/// Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDelete Accounts/{AccountSid}/IncomingPhoneNumbers/{IncomingPhoneNumberSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful and the response body contains the representation
-		///requested.
-		///</returns>
-		public async Task Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string IncomingPhoneNumberSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string IncomingPhoneNumberSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/IncomingPhoneNumbers/"+ (IncomingPhoneNumberSid==null? "" : System.Uri.EscapeDataString(IncomingPhoneNumberSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -4926,21 +4928,23 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Tries to update the incoming phone number's properties, and returns the
-		/// updated resource representation if successful. The returned response is
-		/// identical to that returned above when making a GET request.
-		/// 
-		/// Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPut Accounts/{AccountSid}/IncomingPhoneNumbers/{IncomingPhoneNumberSid}{mediaTypeExtension}
+		/// Get info about incoming call's phone number.
+		/// Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGet Accounts/{AccountSid}/IncomingPhoneNumbers/{IncomingPhoneNumberSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful, we updated the resource and the response
-		///body contains the representation.
+		/// <returns>The request was successful and the response body contains the representation
+		///requested.
 		///</returns>
-		public async Task Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPutAsync(string AccountSid, Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPutMediaTypeExtension mediaTypeExtension, string IncomingPhoneNumberSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string IncomingPhoneNumberSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/IncomingPhoneNumbers/"+ (IncomingPhoneNumberSid==null? "" : System.Uri.EscapeDataString(IncomingPhoneNumberSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -4980,25 +4984,21 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Release this phone number from your account. Twilio will no longer answer
-		/// calls to this number, and you will stop being billed the monthly phone
-		/// number fee. The phone number will eventually be recycled and potentially
-		/// given to another customer, so use with care. If you make a mistake, contac
-		/// us. We may be able to give you the number back.
+		/// Tries to update the incoming phone number's properties, and returns the
+		/// updated resource representation if successful. The returned response is
+		/// identical to that returned above when making a GET request.
 		/// 
-		/// Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDelete Accounts/{AccountSid}/IncomingPhoneNumbers/{IncomingPhoneNumberSid}{mediaTypeExtension}
+		/// Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPut Accounts/{AccountSid}/IncomingPhoneNumbers/{IncomingPhoneNumberSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		public async Task Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string IncomingPhoneNumberSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request was successful, we updated the resource and the response
+		///body contains the representation.
+		///</returns>
+		public async Task Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPutAsync(string AccountSid, Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPutMediaTypeExtension mediaTypeExtension, string IncomingPhoneNumberSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/IncomingPhoneNumbers/"+ (IncomingPhoneNumberSid==null? "" : System.Uri.EscapeDataString(IncomingPhoneNumberSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5189,18 +5189,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get a notification entry.
-		/// Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGet Accounts/{AccountSid}/Notifications/{NotificationSid}{mediaTypeExtension}
+		/// Deletes the notification identified by {NotificationSid} from an account's log.
+		/// 
+		/// Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Notifications/{NotificationSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful and the response body contains the representation
-		///requested.
-		///</returns>
-		public async Task Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string NotificationSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string NotificationSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Notifications/"+ (NotificationSid==null? "" : System.Uri.EscapeDataString(NotificationSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5218,16 +5216,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the notification identified by {NotificationSid} from an account's log.
-		/// 
-		/// Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Notifications/{NotificationSid}{mediaTypeExtension}
+		/// Get a notification entry.
+		/// Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGet Accounts/{AccountSid}/Notifications/{NotificationSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		public async Task Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string NotificationSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request was successful and the response body contains the representation
+		///requested.
+		///</returns>
+		public async Task Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string NotificationSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Notifications/"+ (NotificationSid==null? "" : System.Uri.EscapeDataString(NotificationSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5276,18 +5276,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get the set of an account's verified phone numbers.
-		/// Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGet Accounts/{AccountSid}/OutgoingCallerIds/{OutgoingCallerIdSid}{mediaTypeExtension}
+		/// Deletes the caller ID from the account. Returns an HTTP 204 response if
+		/// successful, with no body.
+		/// 
+		/// Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDelete Accounts/{AccountSid}/OutgoingCallerIds/{OutgoingCallerIdSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful and the response body contains the representation
-		///requested.
-		///</returns>
-		public async Task Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string OutgoingCallerIdSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string OutgoingCallerIdSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/OutgoingCallerIds/"+ (OutgoingCallerIdSid==null? "" : System.Uri.EscapeDataString(OutgoingCallerIdSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5305,18 +5304,23 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates the caller id, and returns the updated resource if successful.
-		/// Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPut Accounts/{AccountSid}/OutgoingCallerIds/{OutgoingCallerIdSid}{mediaTypeExtension}
+		/// Get the set of an account's verified phone numbers.
+		/// Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGet Accounts/{AccountSid}/OutgoingCallerIds/{OutgoingCallerIdSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful, we updated the resource and the response
-		///body contains the representation.
+		/// <returns>The request was successful and the response body contains the representation
+		///requested.
 		///</returns>
-		public async Task Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPutAsync(string AccountSid, Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPutMediaTypeExtension mediaTypeExtension, string OutgoingCallerIdSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string OutgoingCallerIdSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/OutgoingCallerIds/"+ (OutgoingCallerIdSid==null? "" : System.Uri.EscapeDataString(OutgoingCallerIdSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5353,22 +5357,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the caller ID from the account. Returns an HTTP 204 response if
-		/// successful, with no body.
-		/// 
-		/// Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDelete Accounts/{AccountSid}/OutgoingCallerIds/{OutgoingCallerIdSid}{mediaTypeExtension}
+		/// Updates the caller id, and returns the updated resource if successful.
+		/// Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPut Accounts/{AccountSid}/OutgoingCallerIds/{OutgoingCallerIdSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		public async Task Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string OutgoingCallerIdSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request was successful, we updated the resource and the response
+		///body contains the representation.
+		///</returns>
+		public async Task Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPutAsync(string AccountSid, Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPutMediaTypeExtension mediaTypeExtension, string OutgoingCallerIdSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/OutgoingCallerIds/"+ (OutgoingCallerIdSid==null? "" : System.Uri.EscapeDataString(OutgoingCallerIdSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5579,6 +5579,34 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// The DELETE method allows you to remove a Queue. Only empty queues are
+		/// deletable.
+		/// 
+		/// Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Queues/{QueueSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string QueueSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Queues/"+ (QueueSid==null? "" : System.Uri.EscapeDataString(QueueSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get resource's individual Queue instance.
 		/// 
 		/// Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionGet Accounts/{AccountSid}/Queues/{QueueSid}{mediaTypeExtension}
@@ -5622,34 +5650,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Queues/"+ (QueueSid==null? "" : System.Uri.EscapeDataString(QueueSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// The DELETE method allows you to remove a Queue. Only empty queues are
-		/// deletable.
-		/// 
-		/// Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Queues/{QueueSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string QueueSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Queues/"+ (QueueSid==null? "" : System.Uri.EscapeDataString(QueueSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -5749,6 +5749,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a recording  from your account.
+		/// Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Recordings/{RecordingSid}{mediaTypeExtension}
+		/// </summary>
+		public async Task Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string RecordingSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Recordings/"+ (RecordingSid==null? "" : System.Uri.EscapeDataString(RecordingSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns one of several representations:
 		/// Without an extension, or with a ".wav", a binary WAV audio file is returned
 		/// with mime-type "audio/x-wav".
@@ -5780,13 +5804,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a recording  from your account.
-		/// Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Recordings/{RecordingSid}{mediaTypeExtension}
+		/// Returns a list of Recording resource representations, each representing a
+		/// recording generated during the course of a phone call.
+		/// 
+		/// Accounts_AccountSidRecordings_mediaTypeExtensionGet Accounts/{AccountSid}/Recordings{mediaTypeExtension}
 		/// </summary>
-		public async Task Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string RecordingSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		/// <returns>The request was successful and the response body contains the representation
+		///requested.
+		///</returns>
+		public async Task Accounts_AccountSidRecordings_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidRecordings_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Recordings/"+ (RecordingSid==null? "" : System.Uri.EscapeDataString(RecordingSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Recordings"+mediaTypeExtension;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5804,20 +5835,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Returns a list of Recording resource representations, each representing a
-		/// recording generated during the course of a phone call.
-		/// 
-		/// Accounts_AccountSidRecordings_mediaTypeExtensionGet Accounts/{AccountSid}/Recordings{mediaTypeExtension}
+		/// Remove a Credential from a CredentialList.
+		/// Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/CredentialLists/{CLSid}/Credentials/{CredentialSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful and the response body contains the representation
-		///requested.
-		///</returns>
-		public async Task Accounts_AccountSidRecordings_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidRecordings_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDeleteAsync(string AccountSid, string CLSid, Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string CredentialSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Recordings"+mediaTypeExtension;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/CredentialLists/"+ (CLSid==null? "" : System.Uri.EscapeDataString(CLSid))+"/Credentials/"+ (CredentialSid==null? "" : System.Uri.EscapeDataString(CredentialSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5891,32 +5917,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Remove a Credential from a CredentialList.
-		/// Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/CredentialLists/{CLSid}/Credentials/{CredentialSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDeleteAsync(string AccountSid, string CLSid, Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string CredentialSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/CredentialLists/"+ (CLSid==null? "" : System.Uri.EscapeDataString(CLSid))+"/Credentials/"+ (CredentialSid==null? "" : System.Uri.EscapeDataString(CredentialSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get the list of Credentials in a CredentialList. The passwords for the Credentials are intentionally not returned so as to protect them.
 		/// Accounts_AccountSidSIPCredentialLists_CLSidCredentials_mediaTypeExtensionGet Accounts/{AccountSid}/SIP/CredentialLists/{CLSid}/Credentials{mediaTypeExtension}
 		/// </summary>
@@ -5973,6 +5973,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a CredentialList from your account. It can only be deleted if no domains are mapped to it. If you attempt to delete one that is mapped to a domain, you will receive an error.
+		/// Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/CredentialLists/{CLSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string CLSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/CredentialLists/"+ (CLSid==null? "" : System.Uri.EscapeDataString(CLSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a credential list instance resource
 		/// Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionGet Accounts/{AccountSid}/SIP/CredentialLists/{CLSid}{mediaTypeExtension}
 		/// </summary>
@@ -6014,32 +6040,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/CredentialLists/"+ (CLSid==null? "" : System.Uri.EscapeDataString(CLSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a CredentialList from your account. It can only be deleted if no domains are mapped to it. If you attempt to delete one that is mapped to a domain, you will receive an error.
-		/// Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/CredentialLists/{CLSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string CLSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/CredentialLists/"+ (CLSid==null? "" : System.Uri.EscapeDataString(CLSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -6184,18 +6184,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Return a specific IpAccessControlListMapping instance by Sid.
-		/// Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionGet Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}/IpAccessControlListMappings/{ALSid}{mediaTypeExtension}
+		/// Remove a mapping from this domain.
+		/// Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}/IpAccessControlListMappings/{ALSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful and the response body contains the representation
-		///requested.
-		///</returns>
-		public async Task Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionGetAsync(string AccountSid, string SipDomainSid, Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string ALSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDeleteAsync(string AccountSid, string SipDomainSid, Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string ALSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/Domains/"+ (SipDomainSid==null? "" : System.Uri.EscapeDataString(SipDomainSid))+"/IpAccessControlListMappings/"+ (ALSid==null? "" : System.Uri.EscapeDataString(ALSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -6213,15 +6210,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Remove a mapping from this domain.
-		/// Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}/IpAccessControlListMappings/{ALSid}{mediaTypeExtension}
+		/// Return a specific IpAccessControlListMapping instance by Sid.
+		/// Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionGet Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}/IpAccessControlListMappings/{ALSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		public async Task Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDeleteAsync(string AccountSid, string SipDomainSid, Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string ALSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request was successful and the response body contains the representation
+		///requested.
+		///</returns>
+		public async Task Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionGetAsync(string AccountSid, string SipDomainSid, Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string ALSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/Domains/"+ (SipDomainSid==null? "" : System.Uri.EscapeDataString(SipDomainSid))+"/IpAccessControlListMappings/"+ (ALSid==null? "" : System.Uri.EscapeDataString(ALSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -6283,6 +6283,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a domain. If you have created subdomains of a domain, you will not be able to delete the domain until you first delete all subdomains of it.
+		/// Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string SipDomainSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/Domains/"+ (SipDomainSid==null? "" : System.Uri.EscapeDataString(SipDomainSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Return a specific instance by Sid.
 		/// Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionGet Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}{mediaTypeExtension}
 		/// </summary>
@@ -6324,32 +6350,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/Domains/"+ (SipDomainSid==null? "" : System.Uri.EscapeDataString(SipDomainSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a domain. If you have created subdomains of a domain, you will not be able to delete the domain until you first delete all subdomains of it.
-		/// Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/Domains/{SipDomainSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string SipDomainSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/Domains/"+ (SipDomainSid==null? "" : System.Uri.EscapeDataString(SipDomainSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -6417,6 +6417,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an IP address entry from the list.
+		/// Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses/{IpAddressSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDeleteAsync(string AccountSid, string IpAccessControlListSid, Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string IpAddressSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/IpAccessControlLists/"+ (IpAccessControlListSid==null? "" : System.Uri.EscapeDataString(IpAccessControlListSid))+"/IpAddresses/"+ (IpAddressSid==null? "" : System.Uri.EscapeDataString(IpAddressSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Return a single IP Address resource.
 		/// Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionGet Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses/{IpAddressSid}{mediaTypeExtension}
 		/// </summary>
@@ -6458,32 +6484,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/IpAccessControlLists/"+ (IpAccessControlListSid==null? "" : System.Uri.EscapeDataString(IpAccessControlListSid))+"/IpAddresses/"+ (IpAddressSid==null? "" : System.Uri.EscapeDataString(IpAddressSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an IP address entry from the list.
-		/// Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses/{IpAddressSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDeleteAsync(string AccountSid, string IpAccessControlListSid, Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string IpAddressSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/IpAccessControlLists/"+ (IpAccessControlListSid==null? "" : System.Uri.EscapeDataString(IpAccessControlListSid))+"/IpAddresses/"+ (IpAddressSid==null? "" : System.Uri.EscapeDataString(IpAddressSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -6549,6 +6549,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete an IpAccessControlList from your account. It can only be deleted if no domains are mapped to it. If you attempt to delete one that is mapped to a domain, you will receive an error.
+		/// Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string IpAccessControlListSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/IpAccessControlLists/"+ (IpAccessControlListSid==null? "" : System.Uri.EscapeDataString(IpAccessControlListSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Return a specific IpAccessControlList resource.
 		/// Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionGet Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}{mediaTypeExtension}
 		/// </summary>
@@ -6590,32 +6616,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/IpAccessControlLists/"+ (IpAccessControlListSid==null? "" : System.Uri.EscapeDataString(IpAccessControlListSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an IpAccessControlList from your account. It can only be deleted if no domains are mapped to it. If you attempt to delete one that is mapped to a domain, you will receive an error.
-		/// Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDelete Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string IpAccessControlListSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/SIP/IpAccessControlLists/"+ (IpAccessControlListSid==null? "" : System.Uri.EscapeDataString(IpAccessControlListSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -6761,20 +6761,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Returns a single Transcription resource representation identified by the
-		/// given {TranscriptionSid}. By default Twilio will respond with the XML metadata for the Transcription. If you append ".txt" to the end of the Transcription resource's URI Twilio will just return you the transcription tex.
-		/// 
-		/// Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGet Accounts/{AccountSid}/Transcriptions/{TranscriptionSid}{mediaTypeExtension}
+		/// Deletes a transcription from your account.
+		/// Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Transcriptions/{TranscriptionSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		/// <returns>The request was successful and the response body contains the representation
-		///requested.
-		///</returns>
-		public async Task Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string TranscriptionSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string TranscriptionSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Transcriptions/"+ (TranscriptionSid==null? "" : System.Uri.EscapeDataString(TranscriptionSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -6792,15 +6787,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a transcription from your account.
-		/// Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Transcriptions/{TranscriptionSid}{mediaTypeExtension}
+		/// Returns a single Transcription resource representation identified by the
+		/// given {TranscriptionSid}. By default Twilio will respond with the XML metadata for the Transcription. If you append ".txt" to the end of the Transcription resource's URI Twilio will just return you the transcription tex.
+		/// 
+		/// Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGet Accounts/{AccountSid}/Transcriptions/{TranscriptionSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
 		///</param>
-		public async Task Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string TranscriptionSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>The request was successful and the response body contains the representation
+		///requested.
+		///</returns>
+		public async Task Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGetAsync(string AccountSid, Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGetMediaTypeExtension mediaTypeExtension, string TranscriptionSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Transcriptions/"+ (TranscriptionSid==null? "" : System.Uri.EscapeDataString(TranscriptionSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -6925,6 +6925,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete this UsageTrigger.
+		/// Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Usage/Triggers/{UsageTriggerSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		public async Task Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string UsageTriggerSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Usage/Triggers/"+ (UsageTriggerSid==null? "" : System.Uri.EscapeDataString(UsageTriggerSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a repesentation of the UsageTrigger.
 		/// Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionGet Accounts/{AccountSid}/Usage/Triggers/{UsageTriggerSid}{mediaTypeExtension}
 		/// </summary>
@@ -6968,32 +6994,6 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Usage/Triggers/"+ (UsageTriggerSid==null? "" : System.Uri.EscapeDataString(UsageTriggerSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete this UsageTrigger.
-		/// Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDelete Accounts/{AccountSid}/Usage/Triggers/{UsageTriggerSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		public async Task Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDeleteAsync(string AccountSid, Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDeleteMediaTypeExtension mediaTypeExtension, string UsageTriggerSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+"/Usage/Triggers/"+ (UsageTriggerSid==null? "" : System.Uri.EscapeDataString(UsageTriggerSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -7101,34 +7101,6 @@ namespace MyNS
 		
 		/// <summary>
 		/// Allows you to modify the properties of an account.
-		/// Accounts_AccountSid_mediaTypeExtensionPut Accounts/{AccountSid}{mediaTypeExtension}
-		/// </summary>
-		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
-		///</param>
-		/// <param name="AccountSid">A 34 character string that uniquely identifies this account.
-		/// Min length: 34
-		/// Max length: 34
-		// </param>
-		/// <returns>The request was successful, we updated the resource and the response
-		///body contains the representation.
-		///</returns>
-		public async Task Accounts_AccountSid_mediaTypeExtensionPutAsync(Accounts_AccountSid_mediaTypeExtensionPutMediaTypeExtension mediaTypeExtension, string AccountSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+mediaTypeExtension+"";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows you to modify the properties of an account.
 		/// Accounts_AccountSid_mediaTypeExtensionPost Accounts/{AccountSid}{mediaTypeExtension}
 		/// </summary>
 		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
@@ -7144,6 +7116,34 @@ namespace MyNS
 		{
 			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+mediaTypeExtension+"";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Allows you to modify the properties of an account.
+		/// Accounts_AccountSid_mediaTypeExtensionPut Accounts/{AccountSid}{mediaTypeExtension}
+		/// </summary>
+		/// <param name="mediaTypeExtension">By default, Twilio's REST API returns XML. You may obtain CSV, JSON or HTML by appending ".csv", ".json", or ".html".
+		///</param>
+		/// <param name="AccountSid">A 34 character string that uniquely identifies this account.
+		/// Min length: 34
+		/// Max length: 34
+		// </param>
+		/// <returns>The request was successful, we updated the resource and the response
+		///body contains the representation.
+		///</returns>
+		public async Task Accounts_AccountSid_mediaTypeExtensionPutAsync(Accounts_AccountSid_mediaTypeExtensionPutMediaTypeExtension mediaTypeExtension, string AccountSid, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts/"+ (AccountSid==null? "" : System.Uri.EscapeDataString(AccountSid))+mediaTypeExtension+"";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -7213,6 +7213,22 @@ namespace MyNS
 		}
 	}
 	
+	public enum Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDeleteMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
 	public enum Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -7230,22 +7246,6 @@ namespace MyNS
 	}
 	
 	public enum Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionPostMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
-	public enum Accounts_AccountSidApplications_ApplicationSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7485,6 +7485,22 @@ namespace MyNS
 		_html = 3,
 	}
 	
+	public enum Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDeleteMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
 	public enum Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -7502,22 +7518,6 @@ namespace MyNS
 	}
 	
 	public enum Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionPostMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
-	public enum Accounts_AccountSidConferences_ConferenceSidParticipants_CallSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7629,7 +7629,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGetMediaTypeExtension
+	public enum Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7645,7 +7645,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPutMediaTypeExtension
+	public enum Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7677,7 +7677,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionDeleteMediaTypeExtension
+	public enum Accounts_AccountSidIncomingPhoneNumbers_IncomingPhoneNumberSid_mediaTypeExtensionPutMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7805,7 +7805,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGetMediaTypeExtension
+	public enum Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7821,7 +7821,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionDeleteMediaTypeExtension
+	public enum Accounts_AccountSidNotifications_NotificationSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7853,7 +7853,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGetMediaTypeExtension
+	public enum Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7869,7 +7869,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPutMediaTypeExtension
+	public enum Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -7901,7 +7901,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionDeleteMediaTypeExtension
+	public enum Accounts_AccountSidOutgoingCallerIds_OutgoingCallerIdSid_mediaTypeExtensionPutMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8029,6 +8029,22 @@ namespace MyNS
 		_html = 3,
 	}
 	
+	public enum Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDeleteMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
 	public enum Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8046,22 +8062,6 @@ namespace MyNS
 	}
 	
 	public enum Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionPostMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
-	public enum Accounts_AccountSidQueues_QueueSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8125,19 +8125,6 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionGetMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".wav")]
-		_wav = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".mp3")]
-		_mp3 = 2,
-	}
-	
 	public enum Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
@@ -8151,7 +8138,36 @@ namespace MyNS
 		_mp3 = 2,
 	}
 	
+	public enum Accounts_AccountSidRecordings_RecordingSid_mediaTypeExtensionGetMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".wav")]
+		_wav = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".mp3")]
+		_mp3 = 2,
+	}
+	
 	public enum Accounts_AccountSidRecordings_mediaTypeExtensionGetMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
+	public enum Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8199,22 +8215,6 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidSIPCredentialLists_CLSidCredentials_CredentialSid_mediaTypeExtensionDeleteMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
 	public enum Accounts_AccountSidSIPCredentialLists_CLSidCredentials_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8247,6 +8247,22 @@ namespace MyNS
 		_html = 3,
 	}
 	
+	public enum Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDeleteMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
 	public enum Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8264,22 +8280,6 @@ namespace MyNS
 	}
 	
 	public enum Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionPostMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
-	public enum Accounts_AccountSidSIPCredentialLists_CLSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8375,6 +8375,22 @@ namespace MyNS
 		_html = 3,
 	}
 	
+	public enum Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDeleteMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
 	public enum Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8391,7 +8407,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidSIPDomains_SipDomainSidIpAccessControlListMappings_ALSid_mediaTypeExtensionDeleteMediaTypeExtension
+	public enum Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8439,22 +8455,6 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidSIPDomains_SipDomainSid_mediaTypeExtensionDeleteMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
 	public enum Accounts_AccountSidSIPDomains_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8472,6 +8472,22 @@ namespace MyNS
 	}
 	
 	public enum Accounts_AccountSidSIPDomains_mediaTypeExtensionPostMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
+	public enum Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8519,22 +8535,6 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_IpAddressSid_mediaTypeExtensionDeleteMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
 	public enum Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSidIpAddresses_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8567,6 +8567,22 @@ namespace MyNS
 		_html = 3,
 	}
 	
+	public enum Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDeleteMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
 	public enum Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8584,22 +8600,6 @@ namespace MyNS
 	}
 	
 	public enum Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionPostMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
-	public enum Accounts_AccountSidSIPIpAccessControlLists_IpAccessControlListSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8663,7 +8663,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGetMediaTypeExtension
+	public enum Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
@@ -8682,7 +8682,7 @@ namespace MyNS
 		_xml = 4,
 	}
 	
-	public enum Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionDeleteMediaTypeExtension
+	public enum Accounts_AccountSidTranscriptions_TranscriptionSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
@@ -8777,6 +8777,22 @@ namespace MyNS
 		_html = 3,
 	}
 	
+	public enum Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDeleteMediaTypeExtension
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
+		_xml = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
+		_json = 1,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
+		_csv = 2,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
+		_html = 3,
+	}
+	
 	public enum Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionGetMediaTypeExtension
 	{
 		
@@ -8794,22 +8810,6 @@ namespace MyNS
 	}
 	
 	public enum Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionPostMediaTypeExtension
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
-		_xml = 0,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".json")]
-		_json = 1,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".csv")]
-		_csv = 2,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value=".html")]
-		_html = 3,
-	}
-	
-	public enum Accounts_AccountSidUsageTriggers_UsageTriggerSid_mediaTypeExtensionDeleteMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8873,7 +8873,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSid_mediaTypeExtensionPutMediaTypeExtension
+	public enum Accounts_AccountSid_mediaTypeExtensionPostMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]
@@ -8889,7 +8889,7 @@ namespace MyNS
 		_html = 3,
 	}
 	
-	public enum Accounts_AccountSid_mediaTypeExtensionPostMediaTypeExtension
+	public enum Accounts_AccountSid_mediaTypeExtensionPutMediaTypeExtension
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value=".xml")]

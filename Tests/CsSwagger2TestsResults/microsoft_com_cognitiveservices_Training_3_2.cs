@@ -1699,7 +1699,7 @@ namespace MyNS
 		/// Gets or sets the classification type of the project.
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="classificationType")]
-		public IterationClassificationType ClassificationType { get; set; }
+		public System.Nullable<ProjectSettingsClassificationType> ClassificationType { get; set; }
 		
 		/// <summary>
 		/// Detection parameters in use, if any.
@@ -1730,6 +1730,17 @@ namespace MyNS
 		/// </summary>
 		[System.Runtime.Serialization.DataMember(Name="useNegativeSet")]
 		public System.Nullable<System.Boolean> UseNegativeSet { get; set; }
+	}
+	
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
+	public enum ProjectSettingsClassificationType
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		Multiclass = 0,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		Multilabel = 1,
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
@@ -2219,6 +2230,26 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a specific project.
+		/// DeleteProject projects/{projectId}
+		/// </summary>
+		/// <param name="projectId">The project id.</param>
+		public async Task DeleteProjectAsync(string projectId)
+		{
+			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a specific project.
 		/// GetProject projects/{projectId}
 		/// </summary>
@@ -2234,26 +2265,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Project>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a specific project.
-		/// DeleteProject projects/{projectId}
-		/// </summary>
-		/// <param name="projectId">The project id.</param>
-		public async Task DeleteProjectAsync(string projectId)
-		{
-			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2415,6 +2426,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a set of image regions.
+		/// DeleteImageRegions projects/{projectId}/images/regions
+		/// </summary>
+		/// <param name="projectId">The project id.</param>
+		/// <param name="regionIds">Regions to delete. Limited to 64.</param>
+		public async Task DeleteImageRegionsAsync(string projectId, string[] regionIds)
+		{
+			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/images/regions&"+string.Join("&", regionIds.Select(z => $"regionIds={System.Uri.EscapeDataString(z.ToString())}"));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Create a set of image regions.
 		/// This API accepts a batch of image regions, and optionally tags, to update existing images with region information.
 		/// There is a limit of 64 entries in the batch.
@@ -2435,27 +2467,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ImageRegionCreateSummary>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a set of image regions.
-		/// DeleteImageRegions projects/{projectId}/images/regions
-		/// </summary>
-		/// <param name="projectId">The project id.</param>
-		/// <param name="regionIds">Regions to delete. Limited to 64.</param>
-		public async Task DeleteImageRegionsAsync(string projectId, string[] regionIds)
-		{
-			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/images/regions&"+string.Join("&", regionIds.Select(z => $"regionIds={System.Uri.EscapeDataString(z.ToString())}"));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2582,6 +2593,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Remove a set of tags from a set of images.
+		/// DeleteImageTags projects/{projectId}/images/tags
+		/// </summary>
+		/// <param name="projectId">The project id.</param>
+		/// <param name="imageIds">Image ids. Limited to 64 images.</param>
+		/// <param name="tagIds">Tags to be deleted from the specified images. Limited to 20 tags.</param>
+		public async Task DeleteImageTagsAsync(string projectId, string[] imageIds, string[] tagIds)
+		{
+			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/images/tags&"+string.Join("&", imageIds.Select(z => $"imageIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", tagIds.Select(z => $"tagIds={System.Uri.EscapeDataString(z.ToString())}"));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Associate a set of images with a set of tags.
 		/// CreateImageTags projects/{projectId}/images/tags
 		/// </summary>
@@ -2600,28 +2633,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ImageTagCreateSummary>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove a set of tags from a set of images.
-		/// DeleteImageTags projects/{projectId}/images/tags
-		/// </summary>
-		/// <param name="projectId">The project id.</param>
-		/// <param name="imageIds">Image ids. Limited to 64 images.</param>
-		/// <param name="tagIds">Tags to be deleted from the specified images. Limited to 20 tags.</param>
-		public async Task DeleteImageTagsAsync(string projectId, string[] imageIds, string[] tagIds)
-		{
-			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/images/tags&"+string.Join("&", imageIds.Select(z => $"imageIds={System.Uri.EscapeDataString(z.ToString())}"))+"&"+string.Join("&", tagIds.Select(z => $"tagIds={System.Uri.EscapeDataString(z.ToString())}"));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2763,6 +2774,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a specific iteration of a project.
+		/// DeleteIteration projects/{projectId}/iterations/{iterationId}
+		/// </summary>
+		/// <param name="projectId">The project id.</param>
+		/// <param name="iterationId">The iteration id.</param>
+		public async Task DeleteIterationAsync(string projectId, string iterationId)
+		{
+			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/iterations/"+ (iterationId==null? "" : System.Uri.EscapeDataString(iterationId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a specific iteration.
 		/// GetIteration projects/{projectId}/iterations/{iterationId}
 		/// </summary>
@@ -2779,27 +2811,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Iteration>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a specific iteration of a project.
-		/// DeleteIteration projects/{projectId}/iterations/{iterationId}
-		/// </summary>
-		/// <param name="projectId">The project id.</param>
-		/// <param name="iterationId">The iteration id.</param>
-		public async Task DeleteIterationAsync(string projectId, string iterationId)
-		{
-			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/iterations/"+ (iterationId==null? "" : System.Uri.EscapeDataString(iterationId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2974,6 +2985,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Unpublish a specific iteration.
+		/// UnpublishIteration projects/{projectId}/iterations/{iterationId}/publish
+		/// </summary>
+		/// <param name="projectId">The project id.</param>
+		/// <param name="iterationId">The iteration id.</param>
+		public async Task UnpublishIterationAsync(string projectId, string iterationId)
+		{
+			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/iterations/"+ (iterationId==null? "" : System.Uri.EscapeDataString(iterationId))+"/publish";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Publish a specific iteration.
 		/// PublishIteration projects/{projectId}/iterations/{iterationId}/publish
 		/// </summary>
@@ -2992,27 +3024,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<bool>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Unpublish a specific iteration.
-		/// UnpublishIteration projects/{projectId}/iterations/{iterationId}/publish
-		/// </summary>
-		/// <param name="projectId">The project id.</param>
-		/// <param name="iterationId">The iteration id.</param>
-		public async Task UnpublishIterationAsync(string projectId, string iterationId)
-		{
-			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/iterations/"+ (iterationId==null? "" : System.Uri.EscapeDataString(iterationId))+"/publish";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3147,6 +3158,27 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a tag from the project.
+		/// DeleteTag projects/{projectId}/tags/{tagId}
+		/// </summary>
+		/// <param name="projectId">The project id.</param>
+		/// <param name="tagId">Id of the tag to be deleted.</param>
+		public async Task DeleteTagAsync(string projectId, string tagId)
+		{
+			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/tags/"+ (tagId==null? "" : System.Uri.EscapeDataString(tagId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get information about a specific tag.
 		/// GetTag projects/{projectId}/tags/{tagId}
 		/// </summary>
@@ -3164,27 +3196,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Tag>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a tag from the project.
-		/// DeleteTag projects/{projectId}/tags/{tagId}
-		/// </summary>
-		/// <param name="projectId">The project id.</param>
-		/// <param name="tagId">Id of the tag to be deleted.</param>
-		public async Task DeleteTagAsync(string projectId, string tagId)
-		{
-			var requestUri = "projects/"+ (projectId==null? "" : System.Uri.EscapeDataString(projectId))+"/tags/"+ (tagId==null? "" : System.Uri.EscapeDataString(tagId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

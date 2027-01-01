@@ -59,7 +59,7 @@ namespace MyNS
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
 	[System.SerializableAttribute()]
-	public class Void
+	public class Void : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -1016,6 +1016,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// delete
+		/// Deletes a  contact
+		/// ApiRestV1Contacts_contactIdDelete api/rest/v1/contacts/{contactId}
+		/// </summary>
+		/// <param name="contactId">contactId</param>
+		/// <returns>Description was not specified</returns>
+		public async Task ApiRestV1Contacts_contactIdDeleteAsync(string contactId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/rest/v1/contacts/"+ (contactId==null? "" : System.Uri.EscapeDataString(contactId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// get
 		/// Returns details for a single contact
 		/// ApiRestV1Contacts_contactIdGet api/rest/v1/contacts/{contactId}
@@ -1069,33 +1096,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebServiceContact>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// delete
-		/// Deletes a  contact
-		/// ApiRestV1Contacts_contactIdDelete api/rest/v1/contacts/{contactId}
-		/// </summary>
-		/// <param name="contactId">contactId</param>
-		/// <returns>Description was not specified</returns>
-		public async Task ApiRestV1Contacts_contactIdDeleteAsync(string contactId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/rest/v1/contacts/"+ (contactId==null? "" : System.Uri.EscapeDataString(contactId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1265,6 +1265,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// delete
+		/// Deletes a  group
+		/// ApiRestV1Groups_groupIdDelete api/rest/v1/groups/{groupId}
+		/// </summary>
+		/// <param name="groupId">groupId</param>
+		/// <returns>Description was not specified</returns>
+		public async Task ApiRestV1Groups_groupIdDeleteAsync(string groupId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/rest/v1/groups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// get
 		/// Returns details for a single group
 		/// ApiRestV1Groups_groupIdGet api/rest/v1/groups/{groupId}
@@ -1318,33 +1345,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebServiceGroup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// delete
-		/// Deletes a  group
-		/// ApiRestV1Groups_groupIdDelete api/rest/v1/groups/{groupId}
-		/// </summary>
-		/// <param name="groupId">groupId</param>
-		/// <returns>Description was not specified</returns>
-		public async Task ApiRestV1Groups_groupIdDeleteAsync(string groupId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/rest/v1/groups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1702,35 +1702,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// get
-		/// Returns details for a single message
-		/// ApiRestV1Messages_messageIdGet api/rest/v1/messages/{messageId}
-		/// </summary>
-		/// <param name="messageId">messageId</param>
-		/// <returns>OK</returns>
-		public async Task<WebServiceMessage> ApiRestV1Messages_messageIdGetAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/rest/v1/messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WebServiceMessage>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// delete
 		/// Deletes a  message
 		/// ApiRestV1Messages_messageIdDelete api/rest/v1/messages/{messageId}
@@ -1758,16 +1729,21 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// markRead
-		/// Marks a  message as read
-		/// ApiRestV1Messages_messageIdMarkReadPut api/rest/v1/messages/{messageId}/markRead
+		/// get
+		/// Returns details for a single message
+		/// ApiRestV1Messages_messageIdGet api/rest/v1/messages/{messageId}
 		/// </summary>
 		/// <param name="messageId">messageId</param>
-		/// <returns>Description was not specified</returns>
-		public async Task<WebServiceMessage> ApiRestV1Messages_messageIdMarkReadPutAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task<WebServiceMessage> ApiRestV1Messages_messageIdGetAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "api/rest/v1/messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId))+"/markRead";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var requestUri = "api/rest/v1/messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1806,15 +1782,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// markUnread
-		/// Marks a  message as unread
-		/// ApiRestV1Messages_messageIdMarkUnreadPut api/rest/v1/messages/{messageId}/markUnread
+		/// markRead
+		/// Marks a  message as read
+		/// ApiRestV1Messages_messageIdMarkReadPut api/rest/v1/messages/{messageId}/markRead
 		/// </summary>
 		/// <param name="messageId">messageId</param>
 		/// <returns>Description was not specified</returns>
-		public async Task<WebServiceMessage> ApiRestV1Messages_messageIdMarkUnreadPutAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task<WebServiceMessage> ApiRestV1Messages_messageIdMarkReadPutAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "api/rest/v1/messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId))+"/markUnread";
+			var requestUri = "api/rest/v1/messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId))+"/markRead";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
@@ -1840,6 +1816,30 @@ namespace MyNS
 		{
 			var requestUri = "api/rest/v1/messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId))+"/markUnread";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WebServiceMessage>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// markUnread
+		/// Marks a  message as unread
+		/// ApiRestV1Messages_messageIdMarkUnreadPut api/rest/v1/messages/{messageId}/markUnread
+		/// </summary>
+		/// <param name="messageId">messageId</param>
+		/// <returns>Description was not specified</returns>
+		public async Task<WebServiceMessage> ApiRestV1Messages_messageIdMarkUnreadPutAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/rest/v1/messages/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId))+"/markUnread";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -2124,6 +2124,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// delete
+		/// Deletes a  template
+		/// ApiRestV1Templates_templateIdDelete api/rest/v1/templates/{templateId}
+		/// </summary>
+		/// <param name="templateId">templateId</param>
+		/// <returns>Description was not specified</returns>
+		public async Task ApiRestV1Templates_templateIdDeleteAsync(long templateId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/rest/v1/templates/"+templateId;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// get
 		/// Returns details for a single template
 		/// ApiRestV1Templates_templateIdGet api/rest/v1/templates/{templateId}
@@ -2145,33 +2172,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebServiceTemplate>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// delete
-		/// Deletes a  template
-		/// ApiRestV1Templates_templateIdDelete api/rest/v1/templates/{templateId}
-		/// </summary>
-		/// <param name="templateId">templateId</param>
-		/// <returns>Description was not specified</returns>
-		public async Task ApiRestV1Templates_templateIdDeleteAsync(long templateId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/rest/v1/templates/"+templateId;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2249,6 +2249,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// delete
+		/// Deletes a  message
+		/// ApiRestV1Voice_messageIdDelete api/rest/v1/voice/{messageId}
+		/// </summary>
+		/// <param name="messageId">messageId</param>
+		/// <returns>Description was not specified</returns>
+		public async Task ApiRestV1Voice_messageIdDeleteAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "api/rest/v1/voice/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// get
 		/// Returns details for a single message
 		/// ApiRestV1Voice_messageIdGet api/rest/v1/voice/{messageId}
@@ -2270,33 +2297,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<WebServiceVoiceMessage>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// delete
-		/// Deletes a  message
-		/// ApiRestV1Voice_messageIdDelete api/rest/v1/voice/{messageId}
-		/// </summary>
-		/// <param name="messageId">messageId</param>
-		/// <returns>Description was not specified</returns>
-		public async Task ApiRestV1Voice_messageIdDeleteAsync(string messageId, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "api/rest/v1/voice/"+ (messageId==null? "" : System.Uri.EscapeDataString(messageId));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

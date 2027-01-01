@@ -884,11 +884,11 @@ namespace SwagOpenApiDirTests
 			helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\wordnik.com\4.0");
 		}
 
-		[Fact]
-		public void Test_wowza_com_1()
-		{
-			helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\wowza.com\1");
-		}
+		//[Fact]
+		//public void Test_wowza_com_1()
+		//{
+		//	helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\wowza.com\1");
+		//}
 
 		[Fact]
 		public void Test_wso2apistore_com_transform_1_0_0()

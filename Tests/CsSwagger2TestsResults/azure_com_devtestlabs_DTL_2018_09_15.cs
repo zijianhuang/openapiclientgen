@@ -7054,6 +7054,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete artifact source.
+		/// ArtifactSources_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/artifactsources/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the artifact source.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task ArtifactSources_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/artifactsources/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get artifact source.
 		/// ArtifactSources_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/artifactsources/{name}
 		/// </summary>
@@ -7082,8 +7107,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing artifact source.
-		/// ArtifactSources_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/artifactsources/{name}
+		/// Allows modifying tags of artifact sources. All other properties will be ignored.
+		/// ArtifactSources_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/artifactsources/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7092,10 +7117,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">Properties of an artifact source.</param>
 		/// <returns>OK</returns>
-		public async Task<ArtifactSource> ArtifactSources_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, ArtifactSource requestBody)
+		public async Task<ArtifactSource> ArtifactSources_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, ArtifactSourceFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/artifactsources/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7112,33 +7137,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete artifact source.
-		/// ArtifactSources_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/artifactsources/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the artifact source.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task ArtifactSources_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/artifactsources/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of artifact sources. All other properties will be ignored.
-		/// ArtifactSources_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/artifactsources/{name}
+		/// Create or replace an existing artifact source.
+		/// ArtifactSources_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/artifactsources/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7147,10 +7147,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">Properties of an artifact source.</param>
 		/// <returns>OK</returns>
-		public async Task<ArtifactSource> ArtifactSources_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, ArtifactSourceFragment requestBody)
+		public async Task<ArtifactSource> ArtifactSources_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, ArtifactSource requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/artifactsources/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7255,6 +7255,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete custom image. This operation can take a while to complete.
+		/// CustomImages_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/customimages/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the custom image.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task CustomImages_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/customimages/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get custom image.
 		/// CustomImages_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/customimages/{name}
 		/// </summary>
@@ -7283,8 +7308,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing custom image. This operation can take a while to complete.
-		/// CustomImages_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/customimages/{name}
+		/// Allows modifying tags of custom images. All other properties will be ignored.
+		/// CustomImages_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/customimages/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7293,10 +7318,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A custom image.</param>
 		/// <returns>OK</returns>
-		public async Task<CustomImage> CustomImages_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, CustomImage requestBody)
+		public async Task<CustomImage> CustomImages_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, CustomImageFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/customimages/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7313,33 +7338,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete custom image. This operation can take a while to complete.
-		/// CustomImages_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/customimages/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the custom image.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task CustomImages_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/customimages/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of custom images. All other properties will be ignored.
-		/// CustomImages_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/customimages/{name}
+		/// Create or replace an existing custom image. This operation can take a while to complete.
+		/// CustomImages_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/customimages/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7348,10 +7348,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A custom image.</param>
 		/// <returns>OK</returns>
-		public async Task<CustomImage> CustomImages_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, CustomImageFragment requestBody)
+		public async Task<CustomImage> CustomImages_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, CustomImage requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/customimages/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7398,6 +7398,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete formula.
+		/// Formulas_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/formulas/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the formula.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task Formulas_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/formulas/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get formula.
 		/// Formulas_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/formulas/{name}
 		/// </summary>
@@ -7426,8 +7451,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing formula. This operation can take a while to complete.
-		/// Formulas_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/formulas/{name}
+		/// Allows modifying tags of formulas. All other properties will be ignored.
+		/// Formulas_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/formulas/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7436,10 +7461,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A formula for creating a VM, specifying an image base and other parameters</param>
 		/// <returns>OK</returns>
-		public async Task<Formula> Formulas_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, Formula requestBody)
+		public async Task<Formula> Formulas_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, FormulaFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/formulas/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7456,33 +7481,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete formula.
-		/// Formulas_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/formulas/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the formula.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Formulas_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/formulas/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of formulas. All other properties will be ignored.
-		/// Formulas_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/formulas/{name}
+		/// Create or replace an existing formula. This operation can take a while to complete.
+		/// Formulas_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/formulas/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7491,10 +7491,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A formula for creating a VM, specifying an image base and other parameters</param>
 		/// <returns>OK</returns>
-		public async Task<Formula> Formulas_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, FormulaFragment requestBody)
+		public async Task<Formula> Formulas_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, Formula requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/formulas/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7571,6 +7571,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete notification channel.
+		/// NotificationChannels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/notificationchannels/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the notification channel.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task NotificationChannels_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/notificationchannels/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get notification channel.
 		/// NotificationChannels_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/notificationchannels/{name}
 		/// </summary>
@@ -7599,8 +7624,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing notification channel.
-		/// NotificationChannels_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/notificationchannels/{name}
+		/// Allows modifying tags of notification channels. All other properties will be ignored.
+		/// NotificationChannels_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/notificationchannels/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7609,10 +7634,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A notification.</param>
 		/// <returns>OK</returns>
-		public async Task<NotificationChannel> NotificationChannels_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, NotificationChannel requestBody)
+		public async Task<NotificationChannel> NotificationChannels_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, NotificationChannelFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/notificationchannels/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7629,33 +7654,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete notification channel.
-		/// NotificationChannels_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/notificationchannels/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the notification channel.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task NotificationChannels_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/notificationchannels/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of notification channels. All other properties will be ignored.
-		/// NotificationChannels_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/notificationchannels/{name}
+		/// Create or replace an existing notification channel.
+		/// NotificationChannels_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/notificationchannels/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7664,10 +7664,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A notification.</param>
 		/// <returns>OK</returns>
-		public async Task<NotificationChannel> NotificationChannels_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, NotificationChannelFragment requestBody)
+		public async Task<NotificationChannel> NotificationChannels_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, NotificationChannel requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/notificationchannels/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7773,6 +7773,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete policy.
+		/// Policies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="policySetName">The name of the policy set.</param>
+		/// <param name="name">The name of the policy.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task Policies_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string policySetName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/policysets/"+ (policySetName==null? "" : System.Uri.EscapeDataString(policySetName))+"/policies/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get policy.
 		/// Policies_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}
 		/// </summary>
@@ -7802,8 +7828,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing policy.
-		/// Policies_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}
+		/// Allows modifying tags of policies. All other properties will be ignored.
+		/// Policies_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7813,10 +7839,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A Policy.</param>
 		/// <returns>OK</returns>
-		public async Task<Policy> Policies_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string policySetName, string name, string api_version, Policy requestBody)
+		public async Task<Policy> Policies_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string policySetName, string name, string api_version, PolicyFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/policysets/"+ (policySetName==null? "" : System.Uri.EscapeDataString(policySetName))+"/policies/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7833,34 +7859,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete policy.
-		/// Policies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="policySetName">The name of the policy set.</param>
-		/// <param name="name">The name of the policy.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Policies_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string policySetName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/policysets/"+ (policySetName==null? "" : System.Uri.EscapeDataString(policySetName))+"/policies/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of policies. All other properties will be ignored.
-		/// Policies_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}
+		/// Create or replace an existing policy.
+		/// Policies_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/policysets/{policySetName}/policies/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7870,10 +7870,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A Policy.</param>
 		/// <returns>OK</returns>
-		public async Task<Policy> Policies_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string policySetName, string name, string api_version, PolicyFragment requestBody)
+		public async Task<Policy> Policies_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string policySetName, string name, string api_version, Policy requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/policysets/"+ (policySetName==null? "" : System.Uri.EscapeDataString(policySetName))+"/policies/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7920,6 +7920,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete schedule.
+		/// Schedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the schedule.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task Schedules_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get schedule.
 		/// Schedules_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}
 		/// </summary>
@@ -7948,8 +7973,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing schedule.
-		/// Schedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}
+		/// Allows modifying tags of schedules. All other properties will be ignored.
+		/// Schedules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -7958,10 +7983,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A schedule.</param>
 		/// <returns>OK</returns>
-		public async Task<Schedule> Schedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, Schedule requestBody)
+		public async Task<Schedule> Schedules_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, ScheduleFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -7978,33 +8003,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete schedule.
-		/// Schedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the schedule.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Schedules_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of schedules. All other properties will be ignored.
-		/// Schedules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}
+		/// Create or replace an existing schedule.
+		/// Schedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/schedules/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8013,10 +8013,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A schedule.</param>
 		/// <returns>OK</returns>
-		public async Task<Schedule> Schedules_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, ScheduleFragment requestBody)
+		public async Task<Schedule> Schedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, Schedule requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8085,6 +8085,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete service runner.
+		/// ServiceRunners_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/servicerunners/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the service runner.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task ServiceRunners_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/servicerunners/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get service runner.
 		/// ServiceRunners_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/servicerunners/{name}
 		/// </summary>
@@ -8142,31 +8167,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete service runner.
-		/// ServiceRunners_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/servicerunners/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the service runner.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task ServiceRunners_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/servicerunners/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// List user profiles in a given lab.
 		/// Users_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users
 		/// </summary>
@@ -8189,6 +8189,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<UserList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete user profile. This operation can take a while to complete.
+		/// Users_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the user profile.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task Users_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -8225,8 +8250,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing user profile. This operation can take a while to complete.
-		/// Users_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{name}
+		/// Allows modifying tags of user profiles. All other properties will be ignored.
+		/// Users_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8235,10 +8260,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">Profile of a lab user.</param>
 		/// <returns>OK</returns>
-		public async Task<User> Users_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, User requestBody)
+		public async Task<User> Users_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, UserFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8255,33 +8280,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete user profile. This operation can take a while to complete.
-		/// Users_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the user profile.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Users_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of user profiles. All other properties will be ignored.
-		/// Users_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{name}
+		/// Create or replace an existing user profile. This operation can take a while to complete.
+		/// Users_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8290,10 +8290,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">Profile of a lab user.</param>
 		/// <returns>OK</returns>
-		public async Task<User> Users_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, UserFragment requestBody)
+		public async Task<User> Users_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, User requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8341,6 +8341,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete disk. This operation can take a while to complete.
+		/// Disks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/disks/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="userName">The name of the user profile.</param>
+		/// <param name="name">The name of the disk.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task Disks_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/disks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get disk.
 		/// Disks_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/disks/{name}
 		/// </summary>
@@ -8370,8 +8396,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing disk. This operation can take a while to complete.
-		/// Disks_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/disks/{name}
+		/// Allows modifying tags of disks. All other properties will be ignored.
+		/// Disks_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/disks/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8381,10 +8407,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A Disk.</param>
 		/// <returns>OK</returns>
-		public async Task<Disk> Disks_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, Disk requestBody)
+		public async Task<Disk> Disks_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, DiskFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/disks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8401,34 +8427,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete disk. This operation can take a while to complete.
-		/// Disks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/disks/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="userName">The name of the user profile.</param>
-		/// <param name="name">The name of the disk.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Disks_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/disks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of disks. All other properties will be ignored.
-		/// Disks_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/disks/{name}
+		/// Create or replace an existing disk. This operation can take a while to complete.
+		/// Disks_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/disks/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8438,10 +8438,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A Disk.</param>
 		/// <returns>OK</returns>
-		public async Task<Disk> Disks_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, DiskFragment requestBody)
+		public async Task<Disk> Disks_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, Disk requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/disks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8547,6 +8547,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete environment. This operation can take a while to complete.
+		/// Environments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/environments/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="userName">The name of the user profile.</param>
+		/// <param name="name">The name of the environment.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task Environments_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/environments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get environment.
 		/// Environments_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/environments/{name}
 		/// </summary>
@@ -8576,8 +8602,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing environment. This operation can take a while to complete.
-		/// Environments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/environments/{name}
+		/// Allows modifying tags of environments. All other properties will be ignored.
+		/// Environments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/environments/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8587,10 +8613,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">An environment, which is essentially an ARM template deployment.</param>
 		/// <returns>OK</returns>
-		public async Task<DtlEnvironment> Environments_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, DtlEnvironment requestBody)
+		public async Task<DtlEnvironment> Environments_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, DtlEnvironmentFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/environments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8607,34 +8633,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete environment. This operation can take a while to complete.
-		/// Environments_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/environments/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="userName">The name of the user profile.</param>
-		/// <param name="name">The name of the environment.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Environments_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/environments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of environments. All other properties will be ignored.
-		/// Environments_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/environments/{name}
+		/// Create or replace an existing environment. This operation can take a while to complete.
+		/// Environments_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/environments/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8644,10 +8644,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">An environment, which is essentially an ARM template deployment.</param>
 		/// <returns>OK</returns>
-		public async Task<DtlEnvironment> Environments_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, DtlEnvironmentFragment requestBody)
+		public async Task<DtlEnvironment> Environments_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, DtlEnvironment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/environments/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8695,6 +8695,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete secret.
+		/// Secrets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/secrets/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="userName">The name of the user profile.</param>
+		/// <param name="name">The name of the secret.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task Secrets_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/secrets/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get secret.
 		/// Secrets_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/secrets/{name}
 		/// </summary>
@@ -8724,8 +8750,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing secret. This operation can take a while to complete.
-		/// Secrets_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/secrets/{name}
+		/// Allows modifying tags of secrets. All other properties will be ignored.
+		/// Secrets_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/secrets/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8735,10 +8761,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A secret.</param>
 		/// <returns>OK</returns>
-		public async Task<Secret> Secrets_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, Secret requestBody)
+		public async Task<Secret> Secrets_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, SecretFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/secrets/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8755,34 +8781,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete secret.
-		/// Secrets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/secrets/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="userName">The name of the user profile.</param>
-		/// <param name="name">The name of the secret.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Secrets_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/secrets/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of secrets. All other properties will be ignored.
-		/// Secrets_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/secrets/{name}
+		/// Create or replace an existing secret. This operation can take a while to complete.
+		/// Secrets_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/secrets/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8792,10 +8792,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A secret.</param>
 		/// <returns>OK</returns>
-		public async Task<Secret> Secrets_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, SecretFragment requestBody)
+		public async Task<Secret> Secrets_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, Secret requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/secrets/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8843,6 +8843,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete service fabric. This operation can take a while to complete.
+		/// ServiceFabrics_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="userName">The name of the user profile.</param>
+		/// <param name="name">The name of the service fabric.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task ServiceFabrics_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get service fabric.
 		/// ServiceFabrics_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{name}
 		/// </summary>
@@ -8872,8 +8898,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing service fabric. This operation can take a while to complete.
-		/// ServiceFabrics_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{name}
+		/// Allows modifying tags of service fabrics. All other properties will be ignored.
+		/// ServiceFabrics_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8883,10 +8909,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A Service Fabric.</param>
 		/// <returns>OK</returns>
-		public async Task<ServiceFabric> ServiceFabrics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, ServiceFabric requestBody)
+		public async Task<ServiceFabric> ServiceFabrics_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, ServiceFabricFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -8903,34 +8929,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete service fabric. This operation can take a while to complete.
-		/// ServiceFabrics_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="userName">The name of the user profile.</param>
-		/// <param name="name">The name of the service fabric.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task ServiceFabrics_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of service fabrics. All other properties will be ignored.
-		/// ServiceFabrics_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{name}
+		/// Create or replace an existing service fabric. This operation can take a while to complete.
+		/// ServiceFabrics_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -8940,10 +8940,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A Service Fabric.</param>
 		/// <returns>OK</returns>
-		public async Task<ServiceFabric> ServiceFabrics_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, ServiceFabricFragment requestBody)
+		public async Task<ServiceFabric> ServiceFabrics_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string name, string api_version, ServiceFabric requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -9072,6 +9072,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete schedule.
+		/// ServiceFabricSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{serviceFabricName}/schedules/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="userName">The name of the user profile.</param>
+		/// <param name="serviceFabricName">The name of the service fabric.</param>
+		/// <param name="name">The name of the schedule.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task ServiceFabricSchedules_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string serviceFabricName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (serviceFabricName==null? "" : System.Uri.EscapeDataString(serviceFabricName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get schedule.
 		/// ServiceFabricSchedules_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{serviceFabricName}/schedules/{name}
 		/// </summary>
@@ -9102,65 +9129,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing schedule.
-		/// ServiceFabricSchedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{serviceFabricName}/schedules/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="userName">The name of the user profile.</param>
-		/// <param name="serviceFabricName">The name of the service fabric.</param>
-		/// <param name="name">The name of the schedule.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="requestBody">A schedule.</param>
-		/// <returns>OK</returns>
-		public async Task<Schedule> ServiceFabricSchedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string serviceFabricName, string name, string api_version, Schedule requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (serviceFabricName==null? "" : System.Uri.EscapeDataString(serviceFabricName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Schedule>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete schedule.
-		/// ServiceFabricSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{serviceFabricName}/schedules/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="userName">The name of the user profile.</param>
-		/// <param name="serviceFabricName">The name of the service fabric.</param>
-		/// <param name="name">The name of the schedule.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task ServiceFabricSchedules_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string serviceFabricName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (serviceFabricName==null? "" : System.Uri.EscapeDataString(serviceFabricName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Allows modifying tags of schedules. All other properties will be ignored.
 		/// ServiceFabricSchedules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{serviceFabricName}/schedules/{name}
 		/// </summary>
@@ -9177,6 +9145,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (serviceFabricName==null? "" : System.Uri.EscapeDataString(serviceFabricName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Schedule>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create or replace an existing schedule.
+		/// ServiceFabricSchedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/users/{userName}/servicefabrics/{serviceFabricName}/schedules/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="userName">The name of the user profile.</param>
+		/// <param name="serviceFabricName">The name of the service fabric.</param>
+		/// <param name="name">The name of the schedule.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="requestBody">A schedule.</param>
+		/// <returns>OK</returns>
+		public async Task<Schedule> ServiceFabricSchedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string userName, string serviceFabricName, string name, string api_version, Schedule requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/users/"+ (userName==null? "" : System.Uri.EscapeDataString(userName))+"/servicefabrics/"+ (serviceFabricName==null? "" : System.Uri.EscapeDataString(serviceFabricName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -9250,6 +9250,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete virtual machine. This operation can take a while to complete.
+		/// VirtualMachines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the virtual machine.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task VirtualMachines_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get virtual machine.
 		/// VirtualMachines_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{name}
 		/// </summary>
@@ -9278,8 +9303,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing virtual machine. This operation can take a while to complete.
-		/// VirtualMachines_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{name}
+		/// Allows modifying tags of virtual machines. All other properties will be ignored.
+		/// VirtualMachines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -9288,10 +9313,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A virtual machine.</param>
 		/// <returns>OK</returns>
-		public async Task<LabVirtualMachine> VirtualMachines_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, LabVirtualMachine requestBody)
+		public async Task<LabVirtualMachine> VirtualMachines_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, LabVirtualMachineFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -9308,33 +9333,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete virtual machine. This operation can take a while to complete.
-		/// VirtualMachines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the virtual machine.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task VirtualMachines_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of virtual machines. All other properties will be ignored.
-		/// VirtualMachines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{name}
+		/// Create or replace an existing virtual machine. This operation can take a while to complete.
+		/// VirtualMachines_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -9343,10 +9343,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A virtual machine.</param>
 		/// <returns>OK</returns>
-		public async Task<LabVirtualMachine> VirtualMachines_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, LabVirtualMachineFragment requestBody)
+		public async Task<LabVirtualMachine> VirtualMachines_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, LabVirtualMachine requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -9735,6 +9735,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete schedule.
+		/// VirtualMachineSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{virtualMachineName}/schedules/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="virtualMachineName">The name of the virtual machine.</param>
+		/// <param name="name">The name of the schedule.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task VirtualMachineSchedules_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string virtualMachineName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get schedule.
 		/// VirtualMachineSchedules_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{virtualMachineName}/schedules/{name}
 		/// </summary>
@@ -9764,8 +9790,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing schedule.
-		/// VirtualMachineSchedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{virtualMachineName}/schedules/{name}
+		/// Allows modifying tags of schedules. All other properties will be ignored.
+		/// VirtualMachineSchedules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{virtualMachineName}/schedules/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -9775,10 +9801,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A schedule.</param>
 		/// <returns>OK</returns>
-		public async Task<Schedule> VirtualMachineSchedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string virtualMachineName, string name, string api_version, Schedule requestBody)
+		public async Task<Schedule> VirtualMachineSchedules_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string virtualMachineName, string name, string api_version, ScheduleFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -9795,34 +9821,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete schedule.
-		/// VirtualMachineSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{virtualMachineName}/schedules/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="virtualMachineName">The name of the virtual machine.</param>
-		/// <param name="name">The name of the schedule.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task VirtualMachineSchedules_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string virtualMachineName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of schedules. All other properties will be ignored.
-		/// VirtualMachineSchedules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{virtualMachineName}/schedules/{name}
+		/// Create or replace an existing schedule.
+		/// VirtualMachineSchedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualmachines/{virtualMachineName}/schedules/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -9832,10 +9832,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A schedule.</param>
 		/// <returns>OK</returns>
-		public async Task<Schedule> VirtualMachineSchedules_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string virtualMachineName, string name, string api_version, ScheduleFragment requestBody)
+		public async Task<Schedule> VirtualMachineSchedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string labName, string virtualMachineName, string name, string api_version, Schedule requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualmachines/"+ (virtualMachineName==null? "" : System.Uri.EscapeDataString(virtualMachineName))+"/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -9908,6 +9908,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete virtual network. This operation can take a while to complete.
+		/// VirtualNetworks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualnetworks/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the virtual network.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task VirtualNetworks_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualnetworks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get virtual network.
 		/// VirtualNetworks_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualnetworks/{name}
 		/// </summary>
@@ -9922,6 +9947,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualnetworks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&$expand=" + (expand==null? "" : System.Uri.EscapeDataString(expand))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<VirtualNetwork>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Allows modifying tags of virtual networks. All other properties will be ignored.
+		/// VirtualNetworks_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualnetworks/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="labName">The name of the lab.</param>
+		/// <param name="name">The name of the virtual network.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <param name="requestBody">A virtual network.</param>
+		/// <returns>OK</returns>
+		public async Task<VirtualNetwork> VirtualNetworks_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, VirtualNetworkFragment requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualnetworks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -9966,53 +10021,22 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete virtual network. This operation can take a while to complete.
-		/// VirtualNetworks_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualnetworks/{name}
+		/// Delete lab. This operation can take a while to complete.
+		/// Labs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the virtual network.</param>
+		/// <param name="name">The name of the lab.</param>
 		/// <param name="api_version">Client API version.</param>
 		/// <returns>OK</returns>
-		public async Task VirtualNetworks_DeleteAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version)
+		public async Task Labs_DeleteAsync(string subscriptionId, string resourceGroupName, string name, string api_version)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualnetworks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of virtual networks. All other properties will be ignored.
-		/// VirtualNetworks_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{labName}/virtualnetworks/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="labName">The name of the lab.</param>
-		/// <param name="name">The name of the virtual network.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <param name="requestBody">A virtual network.</param>
-		/// <returns>OK</returns>
-		public async Task<VirtualNetwork> VirtualNetworks_UpdateAsync(string subscriptionId, string resourceGroupName, string labName, string name, string api_version, VirtualNetworkFragment requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (labName==null? "" : System.Uri.EscapeDataString(labName))+"/virtualnetworks/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<VirtualNetwork>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -10048,8 +10072,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing lab. This operation can take a while to complete.
-		/// Labs_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{name}
+		/// Allows modifying tags of labs. All other properties will be ignored.
+		/// Labs_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -10057,10 +10081,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A lab.</param>
 		/// <returns>OK</returns>
-		public async Task<Lab> Labs_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, Lab requestBody)
+		public async Task<Lab> Labs_UpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, LabFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -10077,32 +10101,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete lab. This operation can take a while to complete.
-		/// Labs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="name">The name of the lab.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task Labs_DeleteAsync(string subscriptionId, string resourceGroupName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of labs. All other properties will be ignored.
-		/// Labs_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{name}
+		/// Create or replace an existing lab. This operation can take a while to complete.
+		/// Labs_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/labs/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -10110,10 +10110,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A lab.</param>
 		/// <returns>OK</returns>
-		public async Task<Lab> Labs_UpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, LabFragment requestBody)
+		public async Task<Lab> Labs_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, Lab requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/labs/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -10319,6 +10319,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete schedule.
+		/// GlobalSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="name">The name of the schedule.</param>
+		/// <param name="api_version">Client API version.</param>
+		/// <returns>OK</returns>
+		public async Task GlobalSchedules_DeleteAsync(string subscriptionId, string resourceGroupName, string name, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get schedule.
 		/// GlobalSchedules_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}
 		/// </summary>
@@ -10346,8 +10370,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or replace an existing schedule.
-		/// GlobalSchedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}
+		/// Allows modifying tags of schedules. All other properties will be ignored.
+		/// GlobalSchedules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -10355,10 +10379,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A schedule.</param>
 		/// <returns>OK</returns>
-		public async Task<Schedule> GlobalSchedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, Schedule requestBody)
+		public async Task<Schedule> GlobalSchedules_UpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, ScheduleFragment requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -10375,32 +10399,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete schedule.
-		/// GlobalSchedules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="name">The name of the schedule.</param>
-		/// <param name="api_version">Client API version.</param>
-		/// <returns>OK</returns>
-		public async Task GlobalSchedules_DeleteAsync(string subscriptionId, string resourceGroupName, string name, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Allows modifying tags of schedules. All other properties will be ignored.
-		/// GlobalSchedules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}
+		/// Create or replace an existing schedule.
+		/// GlobalSchedules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}
 		/// </summary>
 		/// <param name="subscriptionId">The subscription ID.</param>
 		/// <param name="resourceGroupName">The name of the resource group.</param>
@@ -10408,10 +10408,10 @@ namespace MyNS
 		/// <param name="api_version">Client API version.</param>
 		/// <param name="requestBody">A schedule.</param>
 		/// <returns>OK</returns>
-		public async Task<Schedule> GlobalSchedules_UpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, ScheduleFragment requestBody)
+		public async Task<Schedule> GlobalSchedules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string name, string api_version, Schedule requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DevTestLab/schedules/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

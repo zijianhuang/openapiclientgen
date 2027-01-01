@@ -1098,6 +1098,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a gateway from a resource group.
+		/// Gateway_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/gateways/{gatewayName}
+		/// </summary>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
+		/// Min length: 3
+		// </param>
+		/// <param name="gatewayName">The gateway name (256 characters maximum).
+		/// Min length: 1
+		/// Max length: 256
+		// </param>
+		/// <returns>The object exists and was deleted successfully.</returns>
+		public async Task Gateway_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string gatewayName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a gateway.
 		/// Gateway_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/gateways/{gatewayName}
 		/// </summary>
@@ -1130,69 +1159,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates or updates a ManagementService gateway.
-		/// Gateway_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/gateways/{gatewayName}
-		/// </summary>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
-		/// Min length: 3
-		// </param>
-		/// <param name="gatewayName">The gateway name (256 characters maximum).
-		/// Min length: 1
-		/// Max length: 256
-		// </param>
-		/// <param name="requestBody">Parameters supplied to the CreateOrUpdate operation.</param>
-		/// <returns>The operation completed successfully.</returns>
-		public async Task<GatewayResource> Gateway_CreateAsync(string subscriptionId, string api_version, string resourceGroupName, string gatewayName, GatewayParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<GatewayResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a gateway from a resource group.
-		/// Gateway_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/gateways/{gatewayName}
-		/// </summary>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
-		/// Min length: 3
-		// </param>
-		/// <param name="gatewayName">The gateway name (256 characters maximum).
-		/// Min length: 1
-		/// Max length: 256
-		// </param>
-		/// <returns>The object exists and was deleted successfully.</returns>
-		public async Task Gateway_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string gatewayName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates a gateway belonging to a resource group.
 		/// Gateway_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/gateways/{gatewayName}
 		/// </summary>
@@ -1211,6 +1177,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<GatewayResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates or updates a ManagementService gateway.
+		/// Gateway_Create subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/gateways/{gatewayName}
+		/// </summary>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
+		/// Min length: 3
+		// </param>
+		/// <param name="gatewayName">The gateway name (256 characters maximum).
+		/// Min length: 1
+		/// Max length: 256
+		// </param>
+		/// <param name="requestBody">Parameters supplied to the CreateOrUpdate operation.</param>
+		/// <returns>The operation completed successfully.</returns>
+		public async Task<GatewayResource> Gateway_CreateAsync(string subscriptionId, string api_version, string resourceGroupName, string gatewayName, GatewayParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/gateways/"+ (gatewayName==null? "" : System.Uri.EscapeDataString(gatewayName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1343,6 +1343,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// deletes a management node
+		/// Node_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}
+		/// </summary>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
+		/// Min length: 3
+		// </param>
+		/// <param name="nodeName">The node name (256 characters maximum).
+		/// Min length: 1
+		/// Max length: 256
+		// </param>
+		/// <returns>The object exists and was deleted successfully.</returns>
+		public async Task Node_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a management node.
 		/// Node_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}
 		/// </summary>
@@ -1360,6 +1389,40 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<NodeResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a management node.
+		/// Node_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}
+		/// </summary>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
+		/// Min length: 3
+		// </param>
+		/// <param name="nodeName">The node name (256 characters maximum).
+		/// Min length: 1
+		/// Max length: 256
+		// </param>
+		/// <param name="requestBody">Parameters supplied to the CreateOrUpdate operation.</param>
+		/// <returns>The operation completed successfully.</returns>
+		public async Task<NodeResource> Node_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName, NodeParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1408,8 +1471,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// deletes a management node
-		/// Node_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}
+		/// Deletes a session for a node.
+		/// Session_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}/sessions/{session}
 		/// </summary>
 		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="api_version">Client API Version.</param>
@@ -1420,49 +1483,16 @@ namespace MyNS
 		/// Min length: 1
 		/// Max length: 256
 		// </param>
-		/// <returns>The object exists and was deleted successfully.</returns>
-		public async Task Node_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName)
+		/// <param name="session">The sessionId from the user.</param>
+		/// <returns>The operation completed successfully.</returns>
+		public async Task Session_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName, string session)
 		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"/sessions/"+ (session==null? "" : System.Uri.EscapeDataString(session))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a management node.
-		/// Node_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}
-		/// </summary>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
-		/// Min length: 3
-		// </param>
-		/// <param name="nodeName">The node name (256 characters maximum).
-		/// Min length: 1
-		/// Max length: 256
-		// </param>
-		/// <param name="requestBody">Parameters supplied to the CreateOrUpdate operation.</param>
-		/// <returns>The operation completed successfully.</returns>
-		public async Task<NodeResource> Node_UpdateAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName, NodeParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<NodeResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1538,36 +1568,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a session for a node.
-		/// Session_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}/sessions/{session}
-		/// </summary>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
-		/// Min length: 3
-		// </param>
-		/// <param name="nodeName">The node name (256 characters maximum).
-		/// Min length: 1
-		/// Max length: 256
-		// </param>
-		/// <param name="session">The sessionId from the user.</param>
-		/// <returns>The operation completed successfully.</returns>
-		public async Task Session_DeleteAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName, string session)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"/sessions/"+ (session==null? "" : System.Uri.EscapeDataString(session))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets a list of the active sessions.
 		/// PowerShell_ListSession subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}/sessions/{session}/features/powerShellConsole/pssessions
 		/// </summary>
@@ -1634,39 +1634,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates a PowerShell session.
-		/// PowerShell_CreateSession subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}/sessions/{session}/features/powerShellConsole/pssessions/{pssession}
-		/// </summary>
-		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="api_version">Client API Version.</param>
-		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
-		/// Min length: 3
-		// </param>
-		/// <param name="nodeName">The node name (256 characters maximum).
-		/// Min length: 1
-		/// Max length: 256
-		// </param>
-		/// <param name="session">The sessionId from the user.</param>
-		/// <param name="pssession">The PowerShell sessionId from the user.</param>
-		/// <returns>The operation completed succesfully.</returns>
-		public async Task<PowerShellSessionResource> PowerShell_CreateSessionAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName, string session, string pssession)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"/sessions/"+ (session==null? "" : System.Uri.EscapeDataString(session))+"/features/powerShellConsole/pssessions/"+ (pssession==null? "" : System.Uri.EscapeDataString(pssession))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PowerShellSessionResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates a running PowerShell command with more data.
 		/// PowerShell_UpdateCommand subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}/sessions/{session}/features/powerShellConsole/pssessions/{pssession}
 		/// </summary>
@@ -1692,6 +1659,39 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PowerShellCommandResults>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Creates a PowerShell session.
+		/// PowerShell_CreateSession subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServerManagement/nodes/{nodeName}/sessions/{session}/features/powerShellConsole/pssessions/{pssession}
+		/// </summary>
+		/// <param name="subscriptionId">Gets subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="api_version">Client API Version.</param>
+		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscriptionId.
+		/// Min length: 3
+		// </param>
+		/// <param name="nodeName">The node name (256 characters maximum).
+		/// Min length: 1
+		/// Max length: 256
+		// </param>
+		/// <param name="session">The sessionId from the user.</param>
+		/// <param name="pssession">The PowerShell sessionId from the user.</param>
+		/// <returns>The operation completed succesfully.</returns>
+		public async Task<PowerShellSessionResource> PowerShell_CreateSessionAsync(string subscriptionId, string api_version, string resourceGroupName, string nodeName, string session, string pssession)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ServerManagement/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"/sessions/"+ (session==null? "" : System.Uri.EscapeDataString(session))+"/features/powerShellConsole/pssessions/"+ (pssession==null? "" : System.Uri.EscapeDataString(pssession))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PowerShellSessionResource>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{

@@ -820,6 +820,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified Analysis Services server.
+		/// Servers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Azure Resource group of which a given Analysis Services server is part. This name must be at least 1 character in length, and no more than 90.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="serverName">The name of the Analysis Services server. It must be at least 3 characters in length, and no more than 63.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">A unique identifier for a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <returns>OK.</returns>
+		public async Task Servers_DeleteAsync(string resourceGroupName, string serverName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AnalysisServices/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets details about the specified Analysis Services server.
 		/// Servers_GetDetails subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
 		/// </summary>
@@ -838,6 +868,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AnalysisServices/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AnalysisServicesServer>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the current state of the specified Analysis Services server.
+		/// Servers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the Azure Resource group of which a given Analysis Services server is part. This name must be at least 1 character in length, and no more than 90.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="serverName">The name of the Analysis Services server. It must be at least 3 characters in length, and no more than 63.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="subscriptionId">A unique identifier for a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="requestBody">Request object that contains the updated information for the server.</param>
+		/// <returns>OK</returns>
+		public async Task<AnalysisServicesServer> Servers_UpdateAsync(string resourceGroupName, string serverName, string api_version, string subscriptionId, AnalysisServicesServerUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AnalysisServices/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -871,71 +936,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AnalysisServices/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AnalysisServicesServer>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the specified Analysis Services server.
-		/// Servers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Azure Resource group of which a given Analysis Services server is part. This name must be at least 1 character in length, and no more than 90.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="serverName">The name of the Analysis Services server. It must be at least 3 characters in length, and no more than 63.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">A unique identifier for a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <returns>OK.</returns>
-		public async Task Servers_DeleteAsync(string resourceGroupName, string serverName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AnalysisServices/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the current state of the specified Analysis Services server.
-		/// Servers_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the Azure Resource group of which a given Analysis Services server is part. This name must be at least 1 character in length, and no more than 90.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="serverName">The name of the Analysis Services server. It must be at least 3 characters in length, and no more than 63.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="subscriptionId">A unique identifier for a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Request object that contains the updated information for the server.</param>
-		/// <returns>OK</returns>
-		public async Task<AnalysisServicesServer> Servers_UpdateAsync(string resourceGroupName, string serverName, string api_version, string subscriptionId, AnalysisServicesServerUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AnalysisServices/servers/"+ (serverName==null? "" : System.Uri.EscapeDataString(serverName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

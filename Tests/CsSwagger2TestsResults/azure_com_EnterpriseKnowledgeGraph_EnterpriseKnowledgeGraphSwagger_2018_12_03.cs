@@ -393,6 +393,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a EnterpriseKnowledgeGraph Service from the resource group.
+		/// EnterpriseKnowledgeGraph_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the EnterpriseKnowledgeGraph resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the EnterpriseKnowledgeGraph resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
+		public async Task EnterpriseKnowledgeGraph_DeleteAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EnterpriseKnowledgeGraph/services/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns a EnterpriseKnowledgeGraph service specified by the parameters.
 		/// EnterpriseKnowledgeGraph_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}
 		/// </summary>
@@ -411,6 +441,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EnterpriseKnowledgeGraph/services/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EnterpriseKnowledgeGraph>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a EnterpriseKnowledgeGraph Service
+		/// EnterpriseKnowledgeGraph_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the EnterpriseKnowledgeGraph resource group in the user subscription.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the EnterpriseKnowledgeGraph resource.
+		/// Min length: 2
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">Version of the API to be used with the client request.</param>
+		/// <param name="subscriptionId">Azure Subscription ID.</param>
+		/// <param name="requestBody">The parameters to provide for the created EnterpriseKnowledgeGraph.</param>
+		/// <returns>The resource provider should return 200 (OK) to indicate that the operation completed successfully. </returns>
+		public async Task<EnterpriseKnowledgeGraph> EnterpriseKnowledgeGraph_UpdateAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId, EnterpriseKnowledgeGraph requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EnterpriseKnowledgeGraph/services/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -444,71 +509,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EnterpriseKnowledgeGraph/services/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<EnterpriseKnowledgeGraph>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a EnterpriseKnowledgeGraph Service from the resource group.
-		/// EnterpriseKnowledgeGraph_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the EnterpriseKnowledgeGraph resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the EnterpriseKnowledgeGraph resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <returns>A 200 (OK) should be returned if the object exists and was deleted successfully;</returns>
-		public async Task EnterpriseKnowledgeGraph_DeleteAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EnterpriseKnowledgeGraph/services/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a EnterpriseKnowledgeGraph Service
-		/// EnterpriseKnowledgeGraph_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the EnterpriseKnowledgeGraph resource group in the user subscription.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the EnterpriseKnowledgeGraph resource.
-		/// Min length: 2
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">Version of the API to be used with the client request.</param>
-		/// <param name="subscriptionId">Azure Subscription ID.</param>
-		/// <param name="requestBody">The parameters to provide for the created EnterpriseKnowledgeGraph.</param>
-		/// <returns>The resource provider should return 200 (OK) to indicate that the operation completed successfully. </returns>
-		public async Task<EnterpriseKnowledgeGraph> EnterpriseKnowledgeGraph_UpdateAsync(string resourceGroupName, string resourceName, string api_version, string subscriptionId, EnterpriseKnowledgeGraph requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.EnterpriseKnowledgeGraph/services/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

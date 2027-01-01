@@ -847,6 +847,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an existing job. Only jobs in the Creating or Completed states can be deleted.
+		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}
+		/// </summary>
+		/// <param name="jobName">The name of the import/export job.</param>
+		/// <param name="subscriptionId">The subscription ID for the Azure user.</param>
+		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscription.</param>
+		/// <param name="api_version">Specifies the API version to use for this request.</param>
+		/// <returns>OK</returns>
+		public async Task Jobs_DeleteAsync(string jobName, string subscriptionId, string resourceGroupName, Jobs_DeleteApi_version api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ImportExport/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets information about an existing job.
 		/// Jobs_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}
 		/// </summary>
@@ -859,6 +883,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ImportExport/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<JobResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates specific properties of a job. You can call this operation to notify the Import/Export service that the hard drives comprising the import or export job have been shipped to the Microsoft data center. It can also be used to cancel an existing job.
+		/// Jobs_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}
+		/// </summary>
+		/// <param name="jobName">The name of the import/export job.</param>
+		/// <param name="subscriptionId">The subscription ID for the Azure user.</param>
+		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscription.</param>
+		/// <param name="api_version">Specifies the API version to use for this request.</param>
+		/// <param name="requestBody">The parameters to update in the job</param>
+		/// <returns>OK</returns>
+		public async Task<JobResponse> Jobs_UpdateAsync(string jobName, string subscriptionId, string resourceGroupName, Jobs_UpdateApi_version api_version, UpdateJobParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ImportExport/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -886,59 +939,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ImportExport/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<JobResponse>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an existing job. Only jobs in the Creating or Completed states can be deleted.
-		/// Jobs_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}
-		/// </summary>
-		/// <param name="jobName">The name of the import/export job.</param>
-		/// <param name="subscriptionId">The subscription ID for the Azure user.</param>
-		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscription.</param>
-		/// <param name="api_version">Specifies the API version to use for this request.</param>
-		/// <returns>OK</returns>
-		public async Task Jobs_DeleteAsync(string jobName, string subscriptionId, string resourceGroupName, Jobs_DeleteApi_version api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ImportExport/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates specific properties of a job. You can call this operation to notify the Import/Export service that the hard drives comprising the import or export job have been shipped to the Microsoft data center. It can also be used to cancel an existing job.
-		/// Jobs_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}
-		/// </summary>
-		/// <param name="jobName">The name of the import/export job.</param>
-		/// <param name="subscriptionId">The subscription ID for the Azure user.</param>
-		/// <param name="resourceGroupName">The resource group name uniquely identifies the resource group within the user subscription.</param>
-		/// <param name="api_version">Specifies the API version to use for this request.</param>
-		/// <param name="requestBody">The parameters to update in the job</param>
-		/// <returns>OK</returns>
-		public async Task<JobResponse> Jobs_UpdateAsync(string jobName, string subscriptionId, string resourceGroupName, Jobs_UpdateApi_version api_version, UpdateJobParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.ImportExport/jobs/"+ (jobName==null? "" : System.Uri.EscapeDataString(jobName))+"&api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1016,20 +1016,6 @@ namespace MyNS
 		_2016Minus11Minus01 = 0,
 	}
 	
-	public enum Jobs_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2016-11-01")]
-		_2016Minus11Minus01 = 0,
-	}
-	
-	public enum Jobs_CreateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2016-11-01")]
-		_2016Minus11Minus01 = 0,
-	}
-	
 	public enum Jobs_DeleteApi_version
 	{
 		
@@ -1037,7 +1023,21 @@ namespace MyNS
 		_2016Minus11Minus01 = 0,
 	}
 	
+	public enum Jobs_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2016-11-01")]
+		_2016Minus11Minus01 = 0,
+	}
+	
 	public enum Jobs_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2016-11-01")]
+		_2016Minus11Minus01 = 0,
+	}
+	
+	public enum Jobs_CreateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2016-11-01")]

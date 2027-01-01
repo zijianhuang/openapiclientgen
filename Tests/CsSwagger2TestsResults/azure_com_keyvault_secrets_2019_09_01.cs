@@ -64,7 +64,7 @@ namespace MyNS
 	/// The secret management attributes.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class SecretAttributes
+	public class SecretAttributes : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -268,20 +268,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update a secret in a key vault in the specified subscription.  NOTE: This API is intended for internal use in ARM deployments. Users should use the data-plane REST service for interaction with vault secrets.
-		/// Secrets_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/secrets/{secretName}
+		/// Update a secret in the specified subscription.  NOTE: This API is intended for internal use in ARM deployments.  Users should use the data-plane REST service for interaction with vault secrets.
+		/// Secrets_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/secrets/{secretName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the Resource Group to which the vault belongs.</param>
 		/// <param name="vaultName">Name of the vault</param>
 		/// <param name="secretName">Name of the secret</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters to create or update the secret</param>
-		/// <returns>Created or updated secret</returns>
-		public async Task<Secret> Secrets_CreateOrUpdateAsync(string resourceGroupName, string vaultName, string secretName, string api_version, string subscriptionId, SecretCreateOrUpdateParameters requestBody)
+		/// <param name="requestBody">Parameters to patch the secret</param>
+		/// <returns>Patched secret</returns>
+		public async Task<Secret> Secrets_UpdateAsync(string resourceGroupName, string vaultName, string secretName, string api_version, string subscriptionId, SecretPatchParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.KeyVault/vaults/"+ (vaultName==null? "" : System.Uri.EscapeDataString(vaultName))+"/secrets/"+ (secretName==null? "" : System.Uri.EscapeDataString(secretName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -298,20 +298,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Update a secret in the specified subscription.  NOTE: This API is intended for internal use in ARM deployments.  Users should use the data-plane REST service for interaction with vault secrets.
-		/// Secrets_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/secrets/{secretName}
+		/// Create or update a secret in a key vault in the specified subscription.  NOTE: This API is intended for internal use in ARM deployments. Users should use the data-plane REST service for interaction with vault secrets.
+		/// Secrets_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/secrets/{secretName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the Resource Group to which the vault belongs.</param>
 		/// <param name="vaultName">Name of the vault</param>
 		/// <param name="secretName">Name of the secret</param>
 		/// <param name="api_version">Client Api Version.</param>
 		/// <param name="subscriptionId">Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="requestBody">Parameters to patch the secret</param>
-		/// <returns>Patched secret</returns>
-		public async Task<Secret> Secrets_UpdateAsync(string resourceGroupName, string vaultName, string secretName, string api_version, string subscriptionId, SecretPatchParameters requestBody)
+		/// <param name="requestBody">Parameters to create or update the secret</param>
+		/// <returns>Created or updated secret</returns>
+		public async Task<Secret> Secrets_CreateOrUpdateAsync(string resourceGroupName, string vaultName, string secretName, string api_version, string subscriptionId, SecretCreateOrUpdateParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.KeyVault/vaults/"+ (vaultName==null? "" : System.Uri.EscapeDataString(vaultName))+"/secrets/"+ (secretName==null? "" : System.Uri.EscapeDataString(secretName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

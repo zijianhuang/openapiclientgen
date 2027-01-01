@@ -531,7 +531,7 @@ namespace MyNS
 	/// Updatable properties related to the IoTHub DigitalTwinsInstance Integration Resource.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class IntegrationResourceUpdateProperties
+	public class IntegrationResourceUpdateProperties : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -774,6 +774,38 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a DigitalTwinsInstance.
+		/// DigitalTwins_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}
+		/// </summary>
+		/// <param name="api_version">Version of the DigitalTwinsInstance Management API.
+		/// Min length: 10
+		// </param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the DigitalTwinsInstance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the DigitalTwinsInstance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <returns>This is returned as a response to the status polling request for the delete operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
+		public async Task DigitalTwins_DeleteAsync(DigitalTwins_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DigitalTwins/digitalTwinsInstances/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get DigitalTwinsInstances resource.
 		/// DigitalTwins_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}
 		/// </summary>
@@ -794,6 +826,43 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DigitalTwins/digitalTwinsInstances/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DigitalTwinsDescription>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Update metadata of DigitalTwinsInstance.
+		/// DigitalTwins_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}
+		/// </summary>
+		/// <param name="api_version">Version of the DigitalTwinsInstance Management API.
+		/// Min length: 10
+		// </param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the DigitalTwinsInstance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the DigitalTwinsInstance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="requestBody">The DigitalTwinsInstance and security metadata.</param>
+		/// <returns>This is returned as a response to the status polling request for the create or update operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
+		public async Task<DigitalTwinsDescription> DigitalTwins_UpdateAsync(DigitalTwins_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName, DigitalTwinsPatchDescription requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DigitalTwins/digitalTwinsInstances/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -845,75 +914,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a DigitalTwinsInstance.
-		/// DigitalTwins_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}
-		/// </summary>
-		/// <param name="api_version">Version of the DigitalTwinsInstance Management API.
-		/// Min length: 10
-		// </param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the DigitalTwinsInstance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the DigitalTwinsInstance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <returns>This is returned as a response to the status polling request for the delete operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
-		public async Task DigitalTwins_DeleteAsync(DigitalTwins_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DigitalTwins/digitalTwinsInstances/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update metadata of DigitalTwinsInstance.
-		/// DigitalTwins_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}
-		/// </summary>
-		/// <param name="api_version">Version of the DigitalTwinsInstance Management API.
-		/// Min length: 10
-		// </param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the DigitalTwinsInstance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the DigitalTwinsInstance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="requestBody">The DigitalTwinsInstance and security metadata.</param>
-		/// <returns>This is returned as a response to the status polling request for the create or update operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
-		public async Task<DigitalTwinsDescription> DigitalTwins_UpdateAsync(DigitalTwins_UpdateApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName, DigitalTwinsPatchDescription requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DigitalTwins/digitalTwinsInstances/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DigitalTwinsDescription>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get DigitalTwinsInstance Endpoints.
 		/// DigitalTwinsEndpoint_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}/endpoints
 		/// </summary>
@@ -940,6 +940,42 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DigitalTwinsEndpointResourceListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete a DigitalTwinsInstance endpoint.
+		/// DigitalTwinsEndpoint_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}/endpoints/{endpointName}
+		/// </summary>
+		/// <param name="api_version">Version of the DigitalTwinsInstance Management API.
+		/// Min length: 10
+		// </param>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The name of the resource group that contains the DigitalTwinsInstance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="resourceName">The name of the DigitalTwinsInstance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <param name="endpointName">Name of Endpoint Resource.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <returns>This is returned as a response to the status polling request for the delete operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
+		public async Task DigitalTwinsEndpoint_DeleteAsync(DigitalTwinsEndpoint_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName, string endpointName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DigitalTwins/digitalTwinsInstances/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/endpoints/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1027,42 +1063,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a DigitalTwinsInstance endpoint.
-		/// DigitalTwinsEndpoint_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}/endpoints/{endpointName}
-		/// </summary>
-		/// <param name="api_version">Version of the DigitalTwinsInstance Management API.
-		/// Min length: 10
-		// </param>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The name of the resource group that contains the DigitalTwinsInstance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="resourceName">The name of the DigitalTwinsInstance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <param name="endpointName">Name of Endpoint Resource.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <returns>This is returned as a response to the status polling request for the delete operation. The body contains the resource representation that indicates a transitional provisioning state.</returns>
-		public async Task DigitalTwinsEndpoint_DeleteAsync(DigitalTwinsEndpoint_DeleteApi_version api_version, string subscriptionId, string resourceGroupName, string resourceName, string endpointName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DigitalTwins/digitalTwinsInstances/"+ (resourceName==null? "" : System.Uri.EscapeDataString(resourceName))+"/endpoints/"+ (endpointName==null? "" : System.Uri.EscapeDataString(endpointName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get DigitalTwinsInstance IoTHubs.
 		/// DigitalTwinsIoTHubs_List subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DigitalTwins/digitalTwinsInstances/{resourceName}/integrationResources
 		/// </summary>
@@ -1089,6 +1089,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DigitalTwinsIntegrationResourceListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a DigitalTwinsInstance link with IoTHub.
+		/// IoTHub_Delete {scope}/providers/Microsoft.DigitalTwins/integrationResources/{integrationResourceName}
+		/// </summary>
+		/// <param name="scope">The scope of the Digital Twins Integration. The scope has to be an IoTHub resource. For example, /{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IoTHubs/{resourceName}.</param>
+		/// <param name="integrationResourceName">Name of IoTHub and DigitalTwinsInstance integration instance.
+		/// Min length: 1
+		/// Max length: 64
+		// </param>
+		/// <returns>OK. DigitalTwinsInstance IoTHub link has been Deleted.</returns>
+		public async Task IoTHub_DeleteAsync(string scope, string integrationResourceName)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.DigitalTwins/integrationResources/"+ (integrationResourceName==null? "" : System.Uri.EscapeDataString(integrationResourceName));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1149,31 +1174,6 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
-		
-		/// <summary>
-		/// Deletes a DigitalTwinsInstance link with IoTHub.
-		/// IoTHub_Delete {scope}/providers/Microsoft.DigitalTwins/integrationResources/{integrationResourceName}
-		/// </summary>
-		/// <param name="scope">The scope of the Digital Twins Integration. The scope has to be an IoTHub resource. For example, /{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IoTHubs/{resourceName}.</param>
-		/// <param name="integrationResourceName">Name of IoTHub and DigitalTwinsInstance integration instance.
-		/// Min length: 1
-		/// Max length: 64
-		// </param>
-		/// <returns>OK. DigitalTwinsInstance IoTHub link has been Deleted.</returns>
-		public async Task IoTHub_DeleteAsync(string scope, string integrationResourceName)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.DigitalTwins/integrationResources/"+ (integrationResourceName==null? "" : System.Uri.EscapeDataString(integrationResourceName));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
 	}
 	
 	public enum Operations_ListApi_version
@@ -1204,21 +1204,14 @@ namespace MyNS
 		_2020Minus03Minus01Minuspreview = 0,
 	}
 	
-	public enum DigitalTwins_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
-		_2020Minus03Minus01Minuspreview = 0,
-	}
-	
-	public enum DigitalTwins_CreateOrUpdateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
-		_2020Minus03Minus01Minuspreview = 0,
-	}
-	
 	public enum DigitalTwins_DeleteApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
+		_2020Minus03Minus01Minuspreview = 0,
+	}
+	
+	public enum DigitalTwins_GetApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
@@ -1232,7 +1225,21 @@ namespace MyNS
 		_2020Minus03Minus01Minuspreview = 0,
 	}
 	
+	public enum DigitalTwins_CreateOrUpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
+		_2020Minus03Minus01Minuspreview = 0,
+	}
+	
 	public enum DigitalTwinsEndpoint_ListApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
+		_2020Minus03Minus01Minuspreview = 0,
+	}
+	
+	public enum DigitalTwinsEndpoint_DeleteApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
@@ -1247,13 +1254,6 @@ namespace MyNS
 	}
 	
 	public enum DigitalTwinsEndpoint_CreateOrUpdateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]
-		_2020Minus03Minus01Minuspreview = 0,
-	}
-	
-	public enum DigitalTwinsEndpoint_DeleteApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2020-03-01-preview")]

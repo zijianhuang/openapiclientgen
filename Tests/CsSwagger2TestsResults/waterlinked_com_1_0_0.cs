@@ -1981,15 +1981,13 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Show poi
-		/// Get a POI
-		/// ApiV1Poi_IDGet api/v1/poi/{ID}
+		/// Delete poi
+		/// ApiV1Poi_IDDelete api/v1/poi/{ID}
 		/// </summary>
-		/// <returns>OK</returns>
-		public async Task ApiV1Poi_IDGetAsync(int ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ApiV1Poi_IDDeleteAsync(int ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/poi/"+ID;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -2007,13 +2005,15 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete poi
-		/// ApiV1Poi_IDDelete api/v1/poi/{ID}
+		/// Show poi
+		/// Get a POI
+		/// ApiV1Poi_IDGet api/v1/poi/{ID}
 		/// </summary>
-		public async Task ApiV1Poi_IDDeleteAsync(int ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>OK</returns>
+		public async Task ApiV1Poi_IDGetAsync(int ID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "api/v1/poi/"+ID;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);

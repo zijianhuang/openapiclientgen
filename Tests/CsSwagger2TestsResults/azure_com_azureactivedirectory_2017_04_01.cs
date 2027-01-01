@@ -406,6 +406,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes existing diagnostic setting for AadIam.
+		/// DiagnosticSettings_Delete providers/microsoft.aadiam/diagnosticSettings/{name}
+		/// </summary>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="name">The name of the diagnostic setting.</param>
+		/// <returns>Successful request to remove a diagnostic setting</returns>
+		public async Task DiagnosticSettings_DeleteAsync(string api_version, string name)
+		{
+			var requestUri = "providers/microsoft.aadiam/diagnosticSettings/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the active diagnostic setting for AadIam.
 		/// DiagnosticSettings_Get providers/microsoft.aadiam/diagnosticSettings/{name}
 		/// </summary>
@@ -449,28 +471,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DiagnosticSettingsResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes existing diagnostic setting for AadIam.
-		/// DiagnosticSettings_Delete providers/microsoft.aadiam/diagnosticSettings/{name}
-		/// </summary>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="name">The name of the diagnostic setting.</param>
-		/// <returns>Successful request to remove a diagnostic setting</returns>
-		public async Task DiagnosticSettings_DeleteAsync(string api_version, string name)
-		{
-			var requestUri = "providers/microsoft.aadiam/diagnosticSettings/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"?api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

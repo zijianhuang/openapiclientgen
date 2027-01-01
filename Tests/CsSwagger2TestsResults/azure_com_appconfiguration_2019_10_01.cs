@@ -700,6 +700,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a configuration store.
+		/// ConfigurationStores_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppConfiguration/configurationStores/{configStoreName}
+		/// </summary>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.</param>
+		/// <param name="configStoreName">The name of the configuration store.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">The client API version.</param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task ConfigurationStores_DeleteAsync(string subscriptionId, string resourceGroupName, string configStoreName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppConfiguration/configurationStores/"+ (configStoreName==null? "" : System.Uri.EscapeDataString(configStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the properties of the specified configuration store.
 		/// ConfigurationStores_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppConfiguration/configurationStores/{configStoreName}
 		/// </summary>
@@ -715,6 +742,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppConfiguration/configurationStores/"+ (configStoreName==null? "" : System.Uri.EscapeDataString(configStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ConfigurationStore>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a configuration store with the specified parameters.
+		/// ConfigurationStores_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppConfiguration/configurationStores/{configStoreName}
+		/// </summary>
+		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
+		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.</param>
+		/// <param name="configStoreName">The name of the configuration store.
+		/// Min length: 5
+		/// Max length: 50
+		// </param>
+		/// <param name="api_version">The client API version.</param>
+		/// <param name="requestBody">The parameters for updating a configuration store.</param>
+		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
+		public async Task<ConfigurationStore> ConfigurationStores_UpdateAsync(string subscriptionId, string resourceGroupName, string configStoreName, string api_version, ConfigurationStoreUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppConfiguration/configurationStores/"+ (configStoreName==null? "" : System.Uri.EscapeDataString(configStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -745,65 +804,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppConfiguration/configurationStores/"+ (configStoreName==null? "" : System.Uri.EscapeDataString(configStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ConfigurationStore>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a configuration store.
-		/// ConfigurationStores_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppConfiguration/configurationStores/{configStoreName}
-		/// </summary>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.</param>
-		/// <param name="configStoreName">The name of the configuration store.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">The client API version.</param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task ConfigurationStores_DeleteAsync(string subscriptionId, string resourceGroupName, string configStoreName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppConfiguration/configurationStores/"+ (configStoreName==null? "" : System.Uri.EscapeDataString(configStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a configuration store with the specified parameters.
-		/// ConfigurationStores_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AppConfiguration/configurationStores/{configStoreName}
-		/// </summary>
-		/// <param name="subscriptionId">The Microsoft Azure subscription ID.</param>
-		/// <param name="resourceGroupName">The name of the resource group to which the container registry belongs.</param>
-		/// <param name="configStoreName">The name of the configuration store.
-		/// Min length: 5
-		/// Max length: 50
-		// </param>
-		/// <param name="api_version">The client API version.</param>
-		/// <param name="requestBody">The parameters for updating a configuration store.</param>
-		/// <returns>The request was successful; the request was well-formed and received properly.</returns>
-		public async Task<ConfigurationStore> ConfigurationStores_UpdateAsync(string subscriptionId, string resourceGroupName, string configStoreName, string api_version, ConfigurationStoreUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AppConfiguration/configurationStores/"+ (configStoreName==null? "" : System.Uri.EscapeDataString(configStoreName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -932,6 +932,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Enables the activation of a snoozed or dismissed recommendation. The snoozed or dismissed attribute of a recommendation is referred to as a suppression.
+		/// Suppressions_Delete {resourceUri}/providers/Microsoft.Advisor/recommendations/{recommendationId}/suppressions/{name}
+		/// </summary>
+		/// <param name="resourceUri">The fully qualified Azure Resource Manager identifier of the resource to which the recommendation applies.</param>
+		/// <param name="recommendationId">The recommendation ID.</param>
+		/// <param name="name">The name of the suppression.</param>
+		/// <param name="api_version">The version of the API to be used with the client request.</param>
+		public async Task Suppressions_DeleteAsync(string resourceUri, string recommendationId, string name, string api_version)
+		{
+			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/Microsoft.Advisor/recommendations/"+ (recommendationId==null? "" : System.Uri.EscapeDataString(recommendationId))+"/suppressions/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Obtains the details of a suppression.
 		/// Suppressions_Get {resourceUri}/providers/Microsoft.Advisor/recommendations/{recommendationId}/suppressions/{name}
 		/// </summary>
@@ -979,29 +1002,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SuppressionContract>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Enables the activation of a snoozed or dismissed recommendation. The snoozed or dismissed attribute of a recommendation is referred to as a suppression.
-		/// Suppressions_Delete {resourceUri}/providers/Microsoft.Advisor/recommendations/{recommendationId}/suppressions/{name}
-		/// </summary>
-		/// <param name="resourceUri">The fully qualified Azure Resource Manager identifier of the resource to which the recommendation applies.</param>
-		/// <param name="recommendationId">The recommendation ID.</param>
-		/// <param name="name">The name of the suppression.</param>
-		/// <param name="api_version">The version of the API to be used with the client request.</param>
-		public async Task Suppressions_DeleteAsync(string resourceUri, string recommendationId, string name, string api_version)
-		{
-			var requestUri = ""+ (resourceUri==null? "" : System.Uri.EscapeDataString(resourceUri))+"/providers/Microsoft.Advisor/recommendations/"+ (recommendationId==null? "" : System.Uri.EscapeDataString(recommendationId))+"/suppressions/"+ (name==null? "" : System.Uri.EscapeDataString(name))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

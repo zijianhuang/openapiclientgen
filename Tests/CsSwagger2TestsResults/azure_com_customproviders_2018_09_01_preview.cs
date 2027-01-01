@@ -499,6 +499,33 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the custom resource provider.
+		/// CustomResourceProvider_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CustomProviders/resourceProviders/{resourceProviderName}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="resourceProviderName">The name of the resource provider.
+		/// Min length: 3
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <returns>OK resource deleted</returns>
+		public async Task CustomResourceProvider_DeleteAsync(string subscriptionId, string resourceGroupName, string resourceProviderName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CustomProviders/resourceProviders/"+ (resourceProviderName==null? "" : System.Uri.EscapeDataString(resourceProviderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the custom resource provider manifest.
 		/// CustomResourceProvider_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CustomProviders/resourceProviders/{resourceProviderName}
 		/// </summary>
@@ -514,6 +541,38 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CustomProviders/resourceProviders/"+ (resourceProviderName==null? "" : System.Uri.EscapeDataString(resourceProviderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CustomRPManifest>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an existing custom resource provider. The only value that can be updated via PATCH currently is the tags.
+		/// CustomResourceProvider_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CustomProviders/resourceProviders/{resourceProviderName}
+		/// </summary>
+		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
+		/// <param name="resourceGroupName">The name of the resource group.</param>
+		/// <param name="resourceProviderName">The name of the resource provider.
+		/// Min length: 3
+		/// Max length: 64
+		// </param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <param name="requestBody">The updatable fields of a custom resource provider.</param>
+		/// <returns>OK response. The resource has been updated.</returns>
+		public async Task<CustomRPManifest> CustomResourceProvider_UpdateAsync(string subscriptionId, string resourceGroupName, string resourceProviderName, string api_version, ResourceProvidersUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CustomProviders/resourceProviders/"+ (resourceProviderName==null? "" : System.Uri.EscapeDataString(resourceProviderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -560,65 +619,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the custom resource provider.
-		/// CustomResourceProvider_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CustomProviders/resourceProviders/{resourceProviderName}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="resourceProviderName">The name of the resource provider.
-		/// Min length: 3
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <returns>OK resource deleted</returns>
-		public async Task CustomResourceProvider_DeleteAsync(string subscriptionId, string resourceGroupName, string resourceProviderName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CustomProviders/resourceProviders/"+ (resourceProviderName==null? "" : System.Uri.EscapeDataString(resourceProviderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an existing custom resource provider. The only value that can be updated via PATCH currently is the tags.
-		/// CustomResourceProvider_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CustomProviders/resourceProviders/{resourceProviderName}
-		/// </summary>
-		/// <param name="subscriptionId">The Azure subscription ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000)</param>
-		/// <param name="resourceGroupName">The name of the resource group.</param>
-		/// <param name="resourceProviderName">The name of the resource provider.
-		/// Min length: 3
-		/// Max length: 64
-		// </param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <param name="requestBody">The updatable fields of a custom resource provider.</param>
-		/// <returns>OK response. The resource has been updated.</returns>
-		public async Task<CustomRPManifest> CustomResourceProvider_UpdateAsync(string subscriptionId, string resourceGroupName, string resourceProviderName, string api_version, ResourceProvidersUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.CustomProviders/resourceProviders/"+ (resourceProviderName==null? "" : System.Uri.EscapeDataString(resourceProviderName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CustomRPManifest>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets all association for the given scope.
 		/// Associations_ListAll {scope}/providers/Microsoft.CustomProviders/associations
 		/// </summary>
@@ -635,6 +635,29 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AssociationsList>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Delete an association.
+		/// Associations_Delete {scope}/providers/Microsoft.CustomProviders/associations/{associationName}
+		/// </summary>
+		/// <param name="scope">The scope of the association.</param>
+		/// <param name="associationName">The name of the association.</param>
+		/// <param name="api_version">The API version to be used with the HTTP request.</param>
+		/// <returns>OK. Association deleted.</returns>
+		public async Task Associations_DeleteAsync(string scope, string associationName, string api_version)
+		{
+			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.CustomProviders/associations/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -688,29 +711,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Association>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an association.
-		/// Associations_Delete {scope}/providers/Microsoft.CustomProviders/associations/{associationName}
-		/// </summary>
-		/// <param name="scope">The scope of the association.</param>
-		/// <param name="associationName">The name of the association.</param>
-		/// <param name="api_version">The API version to be used with the HTTP request.</param>
-		/// <returns>OK. Association deleted.</returns>
-		public async Task Associations_DeleteAsync(string scope, string associationName, string api_version)
-		{
-			var requestUri = ""+ (scope==null? "" : System.Uri.EscapeDataString(scope))+"/providers/Microsoft.CustomProviders/associations/"+ (associationName==null? "" : System.Uri.EscapeDataString(associationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

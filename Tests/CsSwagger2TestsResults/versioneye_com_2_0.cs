@@ -123,6 +123,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// remove imported project
+		/// 
+		/// This Endpoint deletes a project on VersionEye!
+		/// 
+		/// Due the limits of our current API framework, the repo key has to be
+		/// encoded as url-safe string. That means all '/' has to be replaced with
+		/// colons ':' and '.' has to be replaced with '~'.
+		/// 
+		/// For example,  repository with fullname `versioneye/veye` has to transformed
+		/// to `versioneye:veye`.
+		/// 
+		/// DeleteGithubRepoKey github/{repo_key}
+		/// </summary>
+		/// <param name="repo_key">encoded repo-key</param>
+		/// <param name="branch">the name of the branch</param>
+		public async Task DeleteGithubRepoKeyAsync(string repo_key, string branch)
+		{
+			var requestUri = "github/"+ (repo_key==null? "" : System.Uri.EscapeDataString(repo_key))+"&branch=" + (branch==null? "" : System.Uri.EscapeDataString(branch));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// shows the detailed information for the repository
 		/// 
 		/// This Endpoint returns detailed information about a GitHub repository.
@@ -174,37 +205,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// remove imported project
-		/// 
-		/// This Endpoint deletes a project on VersionEye!
-		/// 
-		/// Due the limits of our current API framework, the repo key has to be
-		/// encoded as url-safe string. That means all '/' has to be replaced with
-		/// colons ':' and '.' has to be replaced with '~'.
-		/// 
-		/// For example,  repository with fullname `versioneye/veye` has to transformed
-		/// to `versioneye:veye`.
-		/// 
-		/// DeleteGithubRepoKey github/{repo_key}
-		/// </summary>
-		/// <param name="repo_key">encoded repo-key</param>
-		/// <param name="branch">the name of the branch</param>
-		public async Task DeleteGithubRepoKeyAsync(string repo_key, string branch)
-		{
-			var requestUri = "github/"+ (repo_key==null? "" : System.Uri.EscapeDataString(repo_key))+"&branch=" + (branch==null? "" : System.Uri.EscapeDataString(branch));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -537,6 +537,38 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// unfollow given software package
+		/// 
+		/// Please replace all slashes `/` through colons `:` and all dots `.` through `~`!
+		/// 
+		/// Example: The clojure package `yummy.json/json` has to be transformed to  `yummy~json:json`.
+		/// 
+		/// #### Response codes
+		/// 
+		/// * 400 - bad request; you used wrong product key;
+		/// * 401 - unauthorized - please append api_key
+		/// * 403 - forbidden; you are not authorized; or just missed api_key;
+		/// 
+		/// DeleteProductsLangProdKeyFollow products/{lang}/{prod_key}/follow
+		/// </summary>
+		/// <param name="lang">Programming language</param>
+		/// <param name="prod_key">Package specifier</param>
+		public async Task DeleteProductsLangProdKeyFollowAsync(string lang, string prod_key)
+		{
+			var requestUri = "products/"+ (lang==null? "" : System.Uri.EscapeDataString(lang))+"/"+ (prod_key==null? "" : System.Uri.EscapeDataString(prod_key))+"/follow";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// check your following status
 		/// 
 		/// Please replace all slashes `/` through colons `:` and all dots `.` through `~`!
@@ -587,38 +619,6 @@ namespace MyNS
 		{
 			var requestUri = "products/"+ (lang==null? "" : System.Uri.EscapeDataString(lang))+"/"+ (prod_key==null? "" : System.Uri.EscapeDataString(prod_key))+"/follow";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// unfollow given software package
-		/// 
-		/// Please replace all slashes `/` through colons `:` and all dots `.` through `~`!
-		/// 
-		/// Example: The clojure package `yummy.json/json` has to be transformed to  `yummy~json:json`.
-		/// 
-		/// #### Response codes
-		/// 
-		/// * 400 - bad request; you used wrong product key;
-		/// * 401 - unauthorized - please append api_key
-		/// * 403 - forbidden; you are not authorized; or just missed api_key;
-		/// 
-		/// DeleteProductsLangProdKeyFollow products/{lang}/{prod_key}/follow
-		/// </summary>
-		/// <param name="lang">Programming language</param>
-		/// <param name="prod_key">Package specifier</param>
-		public async Task DeleteProductsLangProdKeyFollowAsync(string lang, string prod_key)
-		{
-			var requestUri = "products/"+ (lang==null? "" : System.Uri.EscapeDataString(lang))+"/"+ (prod_key==null? "" : System.Uri.EscapeDataString(prod_key))+"/follow";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -893,16 +893,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// shows the project's information
-		/// It shows detailed info of your project.
-		/// GetProjectsProjectKey projects/{project_key}
+		/// delete given project
+		/// 
+		/// To use this resource you need either an active session or you have to append
+		/// your API Key to the URL as parameter. For example: "?api_key=666_your_api_key_666"
+		/// 
+		/// DeleteProjectsProjectKey projects/{project_key}
 		/// </summary>
-		/// <param name="project_key">Project ID</param>
-		/// <returns>shows the project's information</returns>
-		public async Task GetProjectsProjectKeyAsync(string project_key)
+		/// <param name="project_key">Delete project with given project ID.</param>
+		public async Task DeleteProjectsProjectKeyAsync(string project_key)
 		{
 			var requestUri = "projects/"+ (project_key==null? "" : System.Uri.EscapeDataString(project_key));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -915,32 +917,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// update project properites
-		/// 
-		/// To use this resource you need either an active session or you have to append
-		/// your API Key to the URL as parameter. For example: "?api_key=666_your_api_key_666"
-		/// 
-		/// With this Endpoint an existing project can be updated. This are the fields which
-		/// can be updated:
-		/// 
-		/// ```
-		/// {
-		/// public: false,
-		/// name: "toto",
-		/// description: "beschreibung",
-		/// license: "Lizenz",
-		/// version: "Versionio"
-		/// }
-		/// ```
-		/// 
-		/// PutProjectsProjectKey projects/{project_key}
+		/// shows the project's information
+		/// It shows detailed info of your project.
+		/// GetProjectsProjectKey projects/{project_key}
 		/// </summary>
 		/// <param name="project_key">Project ID</param>
-		/// <returns>update project properites</returns>
-		public async Task PutProjectsProjectKeyAsync(string project_key)
+		/// <returns>shows the project's information</returns>
+		public async Task GetProjectsProjectKeyAsync(string project_key)
 		{
 			var requestUri = "projects/"+ (project_key==null? "" : System.Uri.EscapeDataString(project_key));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -979,18 +965,32 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// delete given project
+		/// update project properites
 		/// 
 		/// To use this resource you need either an active session or you have to append
 		/// your API Key to the URL as parameter. For example: "?api_key=666_your_api_key_666"
 		/// 
-		/// DeleteProjectsProjectKey projects/{project_key}
+		/// With this Endpoint an existing project can be updated. This are the fields which
+		/// can be updated:
+		/// 
+		/// ```
+		/// {
+		/// public: false,
+		/// name: "toto",
+		/// description: "beschreibung",
+		/// license: "Lizenz",
+		/// version: "Versionio"
+		/// }
+		/// ```
+		/// 
+		/// PutProjectsProjectKey projects/{project_key}
 		/// </summary>
-		/// <param name="project_key">Delete project with given project ID.</param>
-		public async Task DeleteProjectsProjectKeyAsync(string project_key)
+		/// <param name="project_key">Project ID</param>
+		/// <returns>update project properites</returns>
+		public async Task PutProjectsProjectKeyAsync(string project_key)
 		{
 			var requestUri = "projects/"+ (project_key==null? "" : System.Uri.EscapeDataString(project_key));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1103,6 +1103,26 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// delete current session aka log out.
+		/// Close current session. It's very handy method when you re-generated your current API-key.
+		/// DeleteSessions sessions
+		/// </summary>
+		public async Task DeleteSessionsAsync()
+		{
+			var requestUri = "sessions";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// returns session info for authorized users
 		/// 
 		/// If current user has active session, then this
@@ -1138,26 +1158,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// delete current session aka log out.
-		/// Close current session. It's very handy method when you re-generated your current API-key.
-		/// DeleteSessions sessions
-		/// </summary>
-		public async Task DeleteSessionsAsync()
-		{
-			var requestUri = "sessions";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

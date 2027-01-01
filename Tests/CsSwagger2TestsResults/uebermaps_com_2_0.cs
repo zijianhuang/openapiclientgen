@@ -965,16 +965,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Show collaborator invitation
-		/// Show collaborator invitation
-		/// Collaborator_invitations_idGet collaborator_invitations/{id}
+		/// Delete collaborator invitation
+		/// Delete collaborator invitation.
+		/// Collaborator_invitations_idDelete collaborator_invitations/{id}
 		/// </summary>
 		/// <param name="id">Collaborator invitation id</param>
-		/// <returns>Contains collaborator invitation data.</returns>
-		public async Task<CollaboratorInvitation> Collaborator_invitations_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Contains deleted collaborator invitation.</returns>
+		public async Task<CollaboratorInvitation> Collaborator_invitations_idDeleteAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "collaborator_invitations/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -994,16 +994,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete collaborator invitation
-		/// Delete collaborator invitation.
-		/// Collaborator_invitations_idDelete collaborator_invitations/{id}
+		/// Show collaborator invitation
+		/// Show collaborator invitation
+		/// Collaborator_invitations_idGet collaborator_invitations/{id}
 		/// </summary>
 		/// <param name="id">Collaborator invitation id</param>
-		/// <returns>Contains deleted collaborator invitation.</returns>
-		public async Task<CollaboratorInvitation> Collaborator_invitations_idDeleteAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>Contains collaborator invitation data.</returns>
+		public async Task<CollaboratorInvitation> Collaborator_invitations_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "collaborator_invitations/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -1139,16 +1139,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get event
-		/// Get basic information about an event
-		/// Events_idGet events/{id}
+		/// Delete event
+		/// Delete event.
+		/// Events_idDelete events/{id}
 		/// </summary>
-		/// <param name="id">Id of event</param>
-		/// <returns>Contains event data.</returns>
-		public async Task<Event> Events_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="id">Event id</param>
+		/// <returns>Contains deleted event.</returns>
+		public async Task<Event> Events_idDeleteAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "events/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -1168,16 +1168,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete event
-		/// Delete event.
-		/// Events_idDelete events/{id}
+		/// Get event
+		/// Get basic information about an event
+		/// Events_idGet events/{id}
 		/// </summary>
-		/// <param name="id">Event id</param>
-		/// <returns>Contains deleted event.</returns>
-		public async Task<Event> Events_idDeleteAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="id">Id of event</param>
+		/// <returns>Contains event data.</returns>
+		public async Task<Event> Events_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "events/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -1320,35 +1320,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get map
-		/// Get basic information about a map
-		/// Maps_idGet maps/{id}
-		/// </summary>
-		/// <param name="id">Id of map</param>
-		/// <returns>Contains map data, map settings and your relation to this map</returns>
-		public async Task<MapWithRelation> Maps_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "maps/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<MapWithRelation>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Delete map
 		/// Delete map.
 		/// Maps_idDelete maps/{id}
@@ -1370,6 +1341,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Map>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Get map
+		/// Get basic information about a map
+		/// Maps_idGet maps/{id}
+		/// </summary>
+		/// <param name="id">Id of map</param>
+		/// <returns>Contains map data, map settings and your relation to this map</returns>
+		public async Task<MapWithRelation> Maps_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "maps/"+id;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<MapWithRelation>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1715,35 +1715,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// List subscriptions for a given map
-		/// List subscriptions for a given map.
-		/// Maps_idSubscriptionsGet maps/{id}/subscriptions
-		/// </summary>
-		/// <param name="id">Id of map</param>
-		/// <returns>Contains list of subscriptions.</returns>
-		public async Task<Subscription[]> Maps_idSubscriptionsGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "maps/"+id+"/subscriptions";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Subscription[]>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Unsubscribe from map
 		/// Unsubscribe from map.
 		/// Maps_idSubscriptionsDelete maps/{id}/subscriptions
@@ -1765,6 +1736,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Subscription>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// List subscriptions for a given map
+		/// List subscriptions for a given map.
+		/// Maps_idSubscriptionsGet maps/{id}/subscriptions
+		/// </summary>
+		/// <param name="id">Id of map</param>
+		/// <returns>Contains list of subscriptions.</returns>
+		public async Task<Subscription[]> Maps_idSubscriptionsGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "maps/"+id+"/subscriptions";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Subscription[]>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1861,16 +1861,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Get respot
-		/// Get basic information about a respot
-		/// Respots_idGet respots/{id}
+		/// Delete respot
+		/// Delete respot.
+		/// Respots_idDelete respots/{id}
 		/// </summary>
-		/// <param name="id">Id of respot</param>
-		/// <returns>Contains respot data.</returns>
-		public async Task<Respot> Respots_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="id">Respot Id</param>
+		/// <returns>Contains deleted respot.</returns>
+		public async Task<Respot> Respots_idDeleteAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "respots/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -1890,16 +1890,16 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete respot
-		/// Delete respot.
-		/// Respots_idDelete respots/{id}
+		/// Get respot
+		/// Get basic information about a respot
+		/// Respots_idGet respots/{id}
 		/// </summary>
-		/// <param name="id">Respot Id</param>
-		/// <returns>Contains deleted respot.</returns>
-		public async Task<Respot> Respots_idDeleteAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <param name="id">Id of respot</param>
+		/// <returns>Contains respot data.</returns>
+		public async Task<Respot> Respots_idGetAsync(int id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
 			var requestUri = "respots/"+id;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);

@@ -1784,6 +1784,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Begins the delete process for the Data Lake Analytics account object specified by the account name.
+		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Successfully deleted the specified account.</returns>
+		public async Task Accounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets details of the specified Data Lake Analytics account.
 		/// Accounts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}
 		/// </summary>
@@ -1796,6 +1820,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<DataLakeAnalyticsAccount>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the Data Lake Analytics account object specified by the accountName with the contents of the account object.
+		/// Accounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the update Data Lake Analytics account operation.</param>
+		/// <returns>Successfully updated the specified account.</returns>
+		public async Task<DataLakeAnalyticsAccount> Accounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, UpdateDataLakeAnalyticsAccountParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1839,59 +1892,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Begins the delete process for the Data Lake Analytics account object specified by the account name.
-		/// Accounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Successfully deleted the specified account.</returns>
-		public async Task Accounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the Data Lake Analytics account object specified by the accountName with the contents of the account object.
-		/// Accounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the update Data Lake Analytics account operation.</param>
-		/// <returns>Successfully updated the specified account.</returns>
-		public async Task<DataLakeAnalyticsAccount> Accounts_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string api_version, UpdateDataLakeAnalyticsAccountParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<DataLakeAnalyticsAccount>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the Data Lake Analytics compute policies within the specified Data Lake Analytics account. An account supports, at most, 50 policies
 		/// ComputePolicies_ListByAccount subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies
 		/// </summary>
@@ -1918,6 +1918,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the specified compute policy from the specified Data Lake Analytics account
+		/// ComputePolicies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="computePolicyName">The name of the compute policy to delete.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Successfully deleted the specified compute policy</returns>
+		public async Task ComputePolicies_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string computePolicyName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/computePolicies/"+ (computePolicyName==null? "" : System.Uri.EscapeDataString(computePolicyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the specified Data Lake Analytics compute policy.
 		/// ComputePolicies_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}
 		/// </summary>
@@ -1931,6 +1956,36 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/computePolicies/"+ (computePolicyName==null? "" : System.Uri.EscapeDataString(computePolicyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ComputePolicy>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the specified compute policy.
+		/// ComputePolicies_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="computePolicyName">The name of the compute policy to update.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to update the compute policy.</param>
+		/// <returns>Successfully updated the specified compute policy</returns>
+		public async Task<ComputePolicy> ComputePolicies_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string computePolicyName, string api_version, UpdateComputePolicyParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/computePolicies/"+ (computePolicyName==null? "" : System.Uri.EscapeDataString(computePolicyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1975,61 +2030,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified compute policy from the specified Data Lake Analytics account
-		/// ComputePolicies_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="computePolicyName">The name of the compute policy to delete.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Successfully deleted the specified compute policy</returns>
-		public async Task ComputePolicies_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string computePolicyName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/computePolicies/"+ (computePolicyName==null? "" : System.Uri.EscapeDataString(computePolicyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the specified compute policy.
-		/// ComputePolicies_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="computePolicyName">The name of the compute policy to update.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to update the compute policy.</param>
-		/// <returns>Successfully updated the specified compute policy</returns>
-		public async Task<ComputePolicy> ComputePolicies_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string computePolicyName, string api_version, UpdateComputePolicyParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/computePolicies/"+ (computePolicyName==null? "" : System.Uri.EscapeDataString(computePolicyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ComputePolicy>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets the first page of Data Lake Store accounts linked to the specified Data Lake Analytics account. The response includes a link to the next page, if any.
 		/// DataLakeStoreAccounts_ListByAccount subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/dataLakeStoreAccounts
 		/// </summary>
@@ -2058,6 +2058,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DataLakeStoreAccountInformationListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the Data Lake Analytics account specified to remove the specified Data Lake Store account.
+		/// DataLakeStoreAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/dataLakeStoreAccounts/{dataLakeStoreAccountName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="dataLakeStoreAccountName">The name of the Data Lake Store account to remove</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Successfully removed the specified Azure Data Lake Store account information from the specified Azure Data Lake Analytics account.</returns>
+		public async Task DataLakeStoreAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string dataLakeStoreAccountName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/dataLakeStoreAccounts/"+ (dataLakeStoreAccountName==null? "" : System.Uri.EscapeDataString(dataLakeStoreAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2121,31 +2146,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates the Data Lake Analytics account specified to remove the specified Data Lake Store account.
-		/// DataLakeStoreAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/dataLakeStoreAccounts/{dataLakeStoreAccountName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="dataLakeStoreAccountName">The name of the Data Lake Store account to remove</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Successfully removed the specified Azure Data Lake Store account information from the specified Azure Data Lake Analytics account.</returns>
-		public async Task DataLakeStoreAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string dataLakeStoreAccountName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/dataLakeStoreAccounts/"+ (dataLakeStoreAccountName==null? "" : System.Uri.EscapeDataString(dataLakeStoreAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists the Data Lake Analytics firewall rules within the specified Data Lake Analytics account.
 		/// FirewallRules_ListByAccount subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules
 		/// </summary>
@@ -2164,6 +2164,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<FirewallRuleListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes the specified firewall rule from the specified Data Lake Analytics account
+		/// FirewallRules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="firewallRuleName">The name of the firewall rule to delete.</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Successfully deleted the specified firewall rule</returns>
+		public async Task FirewallRules_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string firewallRuleName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/firewallRules/"+ (firewallRuleName==null? "" : System.Uri.EscapeDataString(firewallRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -2199,20 +2224,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates or updates the specified firewall rule. During update, the firewall rule with the specified name will be replaced with this new firewall rule.
-		/// FirewallRules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}
+		/// Updates the specified firewall rule.
+		/// FirewallRules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}
 		/// </summary>
 		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
 		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="firewallRuleName">The name of the firewall rule to create or update.</param>
+		/// <param name="firewallRuleName">The name of the firewall rule to update.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to create or update the firewall rule.</param>
-		/// <returns>Successfully created or updated the specified firewall rule</returns>
-		public async Task<FirewallRule> FirewallRules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string firewallRuleName, string api_version, CreateOrUpdateFirewallRuleParameters requestBody)
+		/// <param name="requestBody">Parameters supplied to update the firewall rule.</param>
+		/// <returns>Successfully updated the specified firewall rule</returns>
+		public async Task<FirewallRule> FirewallRules_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string firewallRuleName, string api_version, UpdateFirewallRuleParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/firewallRules/"+ (firewallRuleName==null? "" : System.Uri.EscapeDataString(firewallRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2229,45 +2254,20 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the specified firewall rule from the specified Data Lake Analytics account
-		/// FirewallRules_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}
+		/// Creates or updates the specified firewall rule. During update, the firewall rule with the specified name will be replaced with this new firewall rule.
+		/// FirewallRules_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}
 		/// </summary>
 		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
 		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
 		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="firewallRuleName">The name of the firewall rule to delete.</param>
+		/// <param name="firewallRuleName">The name of the firewall rule to create or update.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Successfully deleted the specified firewall rule</returns>
-		public async Task FirewallRules_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string firewallRuleName, string api_version)
+		/// <param name="requestBody">Parameters supplied to create or update the firewall rule.</param>
+		/// <returns>Successfully created or updated the specified firewall rule</returns>
+		public async Task<FirewallRule> FirewallRules_CreateOrUpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string firewallRuleName, string api_version, CreateOrUpdateFirewallRuleParameters requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/firewallRules/"+ (firewallRuleName==null? "" : System.Uri.EscapeDataString(firewallRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the specified firewall rule.
-		/// FirewallRules_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="firewallRuleName">The name of the firewall rule to update.</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to update the firewall rule.</param>
-		/// <returns>Successfully updated the specified firewall rule</returns>
-		public async Task<FirewallRule> FirewallRules_UpdateAsync(string subscriptionId, string resourceGroupName, string accountName, string firewallRuleName, string api_version, UpdateFirewallRuleParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/firewallRules/"+ (firewallRuleName==null? "" : System.Uri.EscapeDataString(firewallRuleName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -2320,6 +2320,31 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Updates the specified Data Lake Analytics account to remove an Azure Storage account.
+		/// StorageAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="storageAccountName">The name of the Azure Storage account to remove</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <returns>Successfully deleted the specified Azure Storage account information from the Azure Data Lake Analytics account.</returns>
+		public async Task StorageAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string storageAccountName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets the specified Azure Storage account linked to the given Data Lake Analytics account.
 		/// StorageAccounts_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}
 		/// </summary>
@@ -2347,59 +2372,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates the specified Data Lake Analytics account to add an Azure Storage account.
-		/// StorageAccounts_Add subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="storageAccountName">The name of the Azure Storage account to add</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">The parameters containing the access key and optional suffix for the Azure Storage Account.</param>
-		/// <returns>Successfully added the specified Azure Storage account information to the specified Azure Data Lake Analytics account.</returns>
-		public async Task StorageAccounts_AddAsync(string subscriptionId, string resourceGroupName, string accountName, string storageAccountName, string api_version, AddStorageAccountParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates the specified Data Lake Analytics account to remove an Azure Storage account.
-		/// StorageAccounts_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}
-		/// </summary>
-		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
-		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
-		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
-		/// <param name="storageAccountName">The name of the Azure Storage account to remove</param>
-		/// <param name="api_version">Client Api Version.</param>
-		/// <returns>Successfully deleted the specified Azure Storage account information from the Azure Data Lake Analytics account.</returns>
-		public async Task StorageAccounts_DeleteAsync(string subscriptionId, string resourceGroupName, string accountName, string storageAccountName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Updates the Data Lake Analytics account to replace Azure Storage blob account details, such as the access key and/or suffix.
 		/// StorageAccounts_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}
 		/// </summary>
@@ -2414,6 +2386,34 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates the specified Data Lake Analytics account to add an Azure Storage account.
+		/// StorageAccounts_Add subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}
+		/// </summary>
+		/// <param name="subscriptionId">Get subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call.</param>
+		/// <param name="resourceGroupName">The name of the Azure resource group.</param>
+		/// <param name="accountName">The name of the Data Lake Analytics account.</param>
+		/// <param name="storageAccountName">The name of the Azure Storage account to add</param>
+		/// <param name="api_version">Client Api Version.</param>
+		/// <param name="requestBody">The parameters containing the access key and optional suffix for the Azure Storage Account.</param>
+		/// <returns>Successfully added the specified Azure Storage account information to the specified Azure Data Lake Analytics account.</returns>
+		public async Task StorageAccounts_AddAsync(string subscriptionId, string resourceGroupName, string accountName, string storageAccountName, string api_version, AddStorageAccountParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataLakeAnalytics/accounts/"+ (accountName==null? "" : System.Uri.EscapeDataString(accountName))+"/storageAccounts/"+ (storageAccountName==null? "" : System.Uri.EscapeDataString(storageAccountName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

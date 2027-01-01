@@ -4371,6 +4371,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Create or update accounts
+		/// AccountsPost Accounts
+		/// </summary>
+		/// <returns>A successful response</returns>
+		public async Task<AccountsPostReturn> AccountsPostAsync(Account requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Accounts";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AccountsPostReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Create new accounts
 		/// AccountsPut Accounts
 		/// </summary>
@@ -4400,16 +4429,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update accounts
-		/// AccountsPost Accounts
+		/// Delete an account
+		/// Accounts_AccountIDDelete Accounts/{AccountID}
 		/// </summary>
-		/// <returns>A successful response</returns>
-		public async Task<AccountsPostReturn> AccountsPostAsync(Account requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful request</returns>
+		public async Task Accounts_AccountIDDeleteAsync(string AccountID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Accounts";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			var requestUri = "Accounts/"+ (AccountID==null? "" : System.Uri.EscapeDataString(AccountID));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -4419,8 +4446,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AccountsPostReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -4477,31 +4502,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Accounts_AccountIDPostReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an account
-		/// Accounts_AccountIDDelete Accounts/{AccountID}
-		/// </summary>
-		/// <returns>A successful request</returns>
-		public async Task Accounts_AccountIDDeleteAsync(string AccountID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Accounts/"+ (AccountID==null? "" : System.Uri.EscapeDataString(AccountID));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4631,36 +4631,6 @@ namespace MyNS
 		
 		/// <summary>
 		/// Create a new spend or receive money (inc. prepayments and overpayments)
-		/// BankTransactionsPutBySummarizeErrors BankTransactions
-		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<BankTransactionsPutBySummarizeErrorsReturn> BankTransactionsPutBySummarizeErrorsAsync(bool summarizeErrors, BankTransaction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "BankTransactions?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<BankTransactionsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create a new spend or receive money (inc. prepayments and overpayments)
 		/// BankTransactionsPostByUnitdpAndSummarizeErrors BankTransactions
 		/// </summary>
 		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
@@ -4683,6 +4653,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<BankTransactionsPostByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a new spend or receive money (inc. prepayments and overpayments)
+		/// BankTransactionsPutBySummarizeErrors BankTransactions
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<BankTransactionsPutBySummarizeErrorsReturn> BankTransactionsPutBySummarizeErrorsAsync(bool summarizeErrors, BankTransaction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "BankTransactions?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<BankTransactionsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5069,6 +5069,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Create or update a contact group
+		/// ContactGroupsPostBySummarizeErrors ContactGroups
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<ContactGroupsPostBySummarizeErrorsReturn> ContactGroupsPostBySummarizeErrorsAsync(bool summarizeErrors, ContactGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "ContactGroups?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ContactGroupsPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Create a new contact group
 		/// ContactGroupsPutBySummarizeErrors ContactGroups
 		/// </summary>
@@ -5099,17 +5129,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update a contact group
-		/// ContactGroupsPostBySummarizeErrors ContactGroups
+		/// Delete a contact group
+		/// ContactGroups_ContactGroupIDDelete ContactGroups/{ContactGroupID}
 		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<ContactGroupsPostBySummarizeErrorsReturn> ContactGroupsPostBySummarizeErrorsAsync(bool summarizeErrors, ContactGroup requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful request</returns>
+		public async Task ContactGroups_ContactGroupIDDeleteAsync(string ContactGroupID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "ContactGroups?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			var requestUri = "ContactGroups/"+ (ContactGroupID==null? "" : System.Uri.EscapeDataString(ContactGroupID));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -5119,8 +5146,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ContactGroupsPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5185,13 +5210,13 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a contact group
-		/// ContactGroups_ContactGroupIDDelete ContactGroups/{ContactGroupID}
+		/// Remove all contacts from a contact group
+		/// ContactGroups_ContactGroupIDContactsDelete ContactGroups/{ContactGroupID}/Contacts
 		/// </summary>
 		/// <returns>A successful request</returns>
-		public async Task ContactGroups_ContactGroupIDDeleteAsync(string ContactGroupID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		public async Task ContactGroups_ContactGroupIDContactsDeleteAsync(string ContactGroupID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "ContactGroups/"+ (ContactGroupID==null? "" : System.Uri.EscapeDataString(ContactGroupID));
+			var requestUri = "ContactGroups/"+ (ContactGroupID==null? "" : System.Uri.EscapeDataString(ContactGroupID))+"/Contacts";
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
@@ -5231,31 +5256,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ContactGroups_ContactGroupIDContactsPutReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Remove all contacts from a contact group
-		/// ContactGroups_ContactGroupIDContactsDelete ContactGroups/{ContactGroupID}/Contacts
-		/// </summary>
-		/// <returns>A successful request</returns>
-		public async Task ContactGroups_ContactGroupIDContactsDeleteAsync(string ContactGroupID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "ContactGroups/"+ (ContactGroupID==null? "" : System.Uri.EscapeDataString(ContactGroupID))+"/Contacts";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5320,35 +5320,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a contact
-		/// ContactsPut Contacts
-		/// </summary>
-		/// <returns>A successful response</returns>
-		public async Task<ContactsPutReturn> ContactsPutAsync(Contact requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Contacts";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ContactsPutReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update a contact
 		/// ContactsPostBySummarizeErrors Contacts
 		/// </summary>
@@ -5371,6 +5342,35 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ContactsPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a contact
+		/// ContactsPut Contacts
+		/// </summary>
+		/// <returns>A successful response</returns>
+		public async Task<ContactsPutReturn> ContactsPutAsync(Contact requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Contacts";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ContactsPutReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5556,37 +5556,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a credit note
-		/// CreditNotesPutByUnitdpAndSummarizeErrors CreditNotes
-		/// </summary>
-		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<CreditNotesPutByUnitdpAndSummarizeErrorsReturn> CreditNotesPutByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, CreditNote requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "CreditNotes?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<CreditNotesPutByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update a credit note
 		/// CreditNotesPostByUnitdpAndSummarizeErrors CreditNotes
 		/// </summary>
@@ -5610,6 +5579,37 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<CreditNotesPostByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a credit note
+		/// CreditNotesPutByUnitdpAndSummarizeErrors CreditNotes
+		/// </summary>
+		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<CreditNotesPutByUnitdpAndSummarizeErrorsReturn> CreditNotesPutByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, CreditNote requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "CreditNotes?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<CreditNotesPutByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -5883,36 +5883,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create employees
-		/// EmployeesPutBySummarizeErrors Employees
-		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<EmployeesPutBySummarizeErrorsReturn> EmployeesPutBySummarizeErrorsAsync(bool summarizeErrors, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Employees?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<EmployeesPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update employees
 		/// EmployeesPostBySummarizeErrors Employees
 		/// </summary>
@@ -5935,6 +5905,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<EmployeesPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create employees
+		/// EmployeesPutBySummarizeErrors Employees
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<EmployeesPutBySummarizeErrorsReturn> EmployeesPutBySummarizeErrorsAsync(bool summarizeErrors, Employee requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Employees?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<EmployeesPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6028,36 +6028,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create an expense claim
-		/// ExpenseClaimsPutBySummarizeErrors ExpenseClaims
-		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<ExpenseClaimsPutBySummarizeErrorsReturn> ExpenseClaimsPutBySummarizeErrorsAsync(bool summarizeErrors, ExpenseClaim requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "ExpenseClaims?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ExpenseClaimsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update an expense claim
 		/// ExpenseClaimsPostBySummarizeErrors ExpenseClaims
 		/// </summary>
@@ -6080,6 +6050,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ExpenseClaimsPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create an expense claim
+		/// ExpenseClaimsPutBySummarizeErrors ExpenseClaims
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<ExpenseClaimsPutBySummarizeErrorsReturn> ExpenseClaimsPutBySummarizeErrorsAsync(bool summarizeErrors, ExpenseClaim requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "ExpenseClaims?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ExpenseClaimsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6178,37 +6178,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create an Invoice (sales invoices or bills)
-		/// InvoicesPutByUnitdpAndSummarizeErrors Invoices
-		/// </summary>
-		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<InvoicesPutByUnitdpAndSummarizeErrorsReturn> InvoicesPutByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, Invoice requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Invoices?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<InvoicesPutByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update an Invoice (sales invoices or bills)
 		/// InvoicesPostByUnitdpAndSummarizeErrors Invoices
 		/// </summary>
@@ -6232,6 +6201,37 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<InvoicesPostByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create an Invoice (sales invoices or bills)
+		/// InvoicesPutByUnitdpAndSummarizeErrors Invoices
+		/// </summary>
+		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<InvoicesPutByUnitdpAndSummarizeErrorsReturn> InvoicesPutByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, Invoice requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Invoices?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<InvoicesPutByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6445,6 +6445,37 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Create or update an item
+		/// ItemsPostByUnitdpAndSummarizeErrors Items
+		/// </summary>
+		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<ItemsPostByUnitdpAndSummarizeErrorsReturn> ItemsPostByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, Item requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Items?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ItemsPostByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Create an item
 		/// ItemsPutByUnitdpAndSummarizeErrors Items
 		/// </summary>
@@ -6476,18 +6507,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update an item
-		/// ItemsPostByUnitdpAndSummarizeErrors Items
+		/// Delete an item
+		/// Items_ItemIDDelete Items/{ItemID}
 		/// </summary>
-		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<ItemsPostByUnitdpAndSummarizeErrorsReturn> ItemsPostByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, Item requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful request</returns>
+		public async Task Items_ItemIDDeleteAsync(string ItemID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "Items?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			var requestUri = "Items/"+ (ItemID==null? "" : System.Uri.EscapeDataString(ItemID));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -6497,8 +6524,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ItemsPostByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6557,31 +6582,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Items_ItemIDPostByUnitdpReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete an item
-		/// Items_ItemIDDelete Items/{ItemID}
-		/// </summary>
-		/// <returns>A successful request</returns>
-		public async Task Items_ItemIDDeleteAsync(string ItemID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Items/"+ (ItemID==null? "" : System.Uri.EscapeDataString(ItemID));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -6678,6 +6678,35 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Create or update a linked transaction (billable expense)
+		/// LinkedTransactionsPost LinkedTransactions
+		/// </summary>
+		/// <returns>A successful response</returns>
+		public async Task<LinkedTransactionsPostReturn> LinkedTransactionsPostAsync(LinkedTransaction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "LinkedTransactions";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<LinkedTransactionsPostReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Create a linked transaction (billable expense)
 		/// LinkedTransactionsPut LinkedTransactions
 		/// </summary>
@@ -6707,16 +6736,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create or update a linked transaction (billable expense)
-		/// LinkedTransactionsPost LinkedTransactions
+		/// Delete a linked transaction (billable expense)
+		/// LinkedTransactions_LinkedTransactionIDDelete LinkedTransactions/{LinkedTransactionID}
 		/// </summary>
-		/// <returns>A successful response</returns>
-		public async Task<LinkedTransactionsPostReturn> LinkedTransactionsPostAsync(LinkedTransaction requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful request</returns>
+		public async Task LinkedTransactions_LinkedTransactionIDDeleteAsync(string LinkedTransactionID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "LinkedTransactions";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			var requestUri = "LinkedTransactions/"+ (LinkedTransactionID==null? "" : System.Uri.EscapeDataString(LinkedTransactionID));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -6726,8 +6753,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<LinkedTransactionsPostReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -6792,31 +6817,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a linked transaction (billable expense)
-		/// LinkedTransactions_LinkedTransactionIDDelete LinkedTransactions/{LinkedTransactionID}
-		/// </summary>
-		/// <returns>A successful request</returns>
-		public async Task LinkedTransactions_LinkedTransactionIDDeleteAsync(string LinkedTransactionID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "LinkedTransactions/"+ (LinkedTransactionID==null? "" : System.Uri.EscapeDataString(LinkedTransactionID));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Retrieve a collection of manual journals
 		/// ManualJournalsGetByWhereAndOrderAndPage ManualJournals
 		/// </summary>
@@ -6847,36 +6847,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a manual journal
-		/// ManualJournalsPutBySummarizeErrors ManualJournals
-		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<ManualJournalsPutBySummarizeErrorsReturn> ManualJournalsPutBySummarizeErrorsAsync(bool summarizeErrors, ManualJournal requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "ManualJournals?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ManualJournalsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update a manual journal
 		/// ManualJournalsPostBySummarizeErrors ManualJournals
 		/// </summary>
@@ -6899,6 +6869,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ManualJournalsPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a manual journal
+		/// ManualJournalsPutBySummarizeErrors ManualJournals
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<ManualJournalsPutBySummarizeErrorsReturn> ManualJournalsPutBySummarizeErrorsAsync(bool summarizeErrors, ManualJournal requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "ManualJournals?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ManualJournalsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7225,36 +7225,6 @@ namespace MyNS
 		
 		/// <summary>
 		/// Create a payment
-		/// PaymentsPutBySummarizeErrors Payments
-		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<PaymentsPutBySummarizeErrorsReturn> PaymentsPutBySummarizeErrorsAsync(bool summarizeErrors, Payment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Payments?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PaymentsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Create a payment
 		/// PaymentsPostBySummarizeErrors Payments
 		/// </summary>
 		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
@@ -7276,6 +7246,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PaymentsPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a payment
+		/// PaymentsPutBySummarizeErrors Payments
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<PaymentsPutBySummarizeErrorsReturn> PaymentsPutBySummarizeErrorsAsync(bool summarizeErrors, Payment requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Payments?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PaymentsPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7457,36 +7457,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create purchase orders
-		/// PurchaseOrdersPutBySummarizeErrors PurchaseOrders
-		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<PurchaseOrdersPutBySummarizeErrorsReturn> PurchaseOrdersPutBySummarizeErrorsAsync(bool summarizeErrors, PurchaseOrder requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "PurchaseOrders?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<PurchaseOrdersPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create and update purchase orders
 		/// PurchaseOrdersPostBySummarizeErrors PurchaseOrders
 		/// </summary>
@@ -7509,6 +7479,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PurchaseOrdersPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create purchase orders
+		/// PurchaseOrdersPutBySummarizeErrors PurchaseOrders
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<PurchaseOrdersPutBySummarizeErrorsReturn> PurchaseOrdersPutBySummarizeErrorsAsync(bool summarizeErrors, PurchaseOrder requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "PurchaseOrders?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<PurchaseOrdersPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -7693,37 +7693,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a receipt
-		/// ReceiptsPutByUnitdpAndSummarizeErrors Receipts
-		/// </summary>
-		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<ReceiptsPutByUnitdpAndSummarizeErrorsReturn> ReceiptsPutByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, Receipt requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "Receipts?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ReceiptsPutByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update a receipt
 		/// ReceiptsPostByUnitdpAndSummarizeErrors Receipts
 		/// </summary>
@@ -7747,6 +7716,37 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ReceiptsPostByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a receipt
+		/// ReceiptsPutByUnitdpAndSummarizeErrors Receipts
+		/// </summary>
+		/// <param name="unitdp">Determines the decimal places accepted/returned on the UnitAmount. UnitAmount is 2 decimal places by default but can be increased to 4 decimal places by supplying the unitdp=4 parameter.</param>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<ReceiptsPutByUnitdpAndSummarizeErrorsReturn> ReceiptsPutByUnitdpAndSummarizeErrorsAsync(int unitdp, bool summarizeErrors, Receipt requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "Receipts?unitdp="+unitdp+"&summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ReceiptsPutByUnitdpAndSummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8402,36 +8402,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create tax rates
-		/// TaxRatesPutBySummarizeErrors TaxRates
-		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<TaxRatesPutBySummarizeErrorsReturn> TaxRatesPutBySummarizeErrorsAsync(bool summarizeErrors, TaxRate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "TaxRates?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<TaxRatesPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Create or update tax rates
 		/// TaxRatesPostBySummarizeErrors TaxRates
 		/// </summary>
@@ -8454,6 +8424,36 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TaxRatesPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create tax rates
+		/// TaxRatesPutBySummarizeErrors TaxRates
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<TaxRatesPutBySummarizeErrorsReturn> TaxRatesPutBySummarizeErrorsAsync(bool summarizeErrors, TaxRate requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "TaxRates?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TaxRatesPutBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8493,6 +8493,36 @@ namespace MyNS
 		
 		/// <summary>
 		/// Create a tracking category
+		/// TrackingCategoriesPostBySummarizeErrors TrackingCategories
+		/// </summary>
+		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
+		/// <returns>A successful response</returns>
+		public async Task<TrackingCategoriesPostBySummarizeErrorsReturn> TrackingCategoriesPostBySummarizeErrorsAsync(bool summarizeErrors, TrackingCategory requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		{
+			var requestUri = "TrackingCategories?summarizeErrors="+summarizeErrors;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			if (handleHeaders != null)
+			{
+				handleHeaders(httpRequestMessage.Headers);
+			}
+
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<TrackingCategoriesPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Create a tracking category
 		/// TrackingCategoriesPutBySummarizeErrors TrackingCategories
 		/// </summary>
 		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
@@ -8522,17 +8552,14 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a tracking category
-		/// TrackingCategoriesPostBySummarizeErrors TrackingCategories
+		/// Delete a Tracking Category
+		/// TrackingCategories_TrackingCategoryIDDelete TrackingCategories/{TrackingCategoryID}
 		/// </summary>
-		/// <param name="summarizeErrors">If you plan to submit more than one entity per API call, we recommend that you append the summarizeErrors=false querystring to your API call. This ensures that every entity is returned back to you, each having their own status attribute.</param>
-		/// <returns>A successful response</returns>
-		public async Task<TrackingCategoriesPostBySummarizeErrorsReturn> TrackingCategoriesPostBySummarizeErrorsAsync(bool summarizeErrors, TrackingCategory requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+		/// <returns>A successful request</returns>
+		public async Task TrackingCategories_TrackingCategoryIDDeleteAsync(string TrackingCategoryID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 		{
-			var requestUri = "TrackingCategories?summarizeErrors="+summarizeErrors;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
+			var requestUri = "TrackingCategories/"+ (TrackingCategoryID==null? "" : System.Uri.EscapeDataString(TrackingCategoryID));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			if (handleHeaders != null)
 			{
 				handleHeaders(httpRequestMessage.Headers);
@@ -8542,8 +8569,6 @@ namespace MyNS
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<TrackingCategoriesPostBySummarizeErrorsReturn>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -8600,31 +8625,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TrackingCategories_TrackingCategoryIDPostReturn>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete a Tracking Category
-		/// TrackingCategories_TrackingCategoryIDDelete TrackingCategories/{TrackingCategoryID}
-		/// </summary>
-		/// <returns>A successful request</returns>
-		public async Task TrackingCategories_TrackingCategoryIDDeleteAsync(string TrackingCategoryID, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "TrackingCategories/"+ (TrackingCategoryID==null? "" : System.Uri.EscapeDataString(TrackingCategoryID));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
-
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -8775,7 +8775,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class AccountsPutReturn
+	public class AccountsPostReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -8806,7 +8806,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class AccountsPostReturn
+	public class AccountsPutReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -8992,7 +8992,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class BankTransactionsPutBySummarizeErrorsReturn
+	public class BankTransactionsPostByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -9023,7 +9023,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class BankTransactionsPostByUnitdpAndSummarizeErrorsReturn
+	public class BankTransactionsPutBySummarizeErrorsReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -9395,7 +9395,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ContactGroupsPutBySummarizeErrorsReturn
+	public class ContactGroupsPostBySummarizeErrorsReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -9426,7 +9426,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ContactGroupsPostBySummarizeErrorsReturn
+	public class ContactGroupsPutBySummarizeErrorsReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -9581,7 +9581,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ContactsPutReturn
+	public class ContactsPostBySummarizeErrorsReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -9612,7 +9612,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ContactsPostBySummarizeErrorsReturn
+	public class ContactsPutReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -9798,7 +9798,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class CreditNotesPutByUnitdpAndSummarizeErrorsReturn
+	public class CreditNotesPostByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -9829,7 +9829,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class CreditNotesPostByUnitdpAndSummarizeErrorsReturn
+	public class CreditNotesPutByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		[System.Runtime.Serialization.DataMember()]
@@ -10108,7 +10108,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class EmployeesPutBySummarizeErrorsReturn
+	public class EmployeesPostBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10139,7 +10139,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class EmployeesPostBySummarizeErrorsReturn
+	public class EmployeesPutBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10263,7 +10263,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ExpenseClaimsPutBySummarizeErrorsReturn
+	public class ExpenseClaimsPostBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10294,7 +10294,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ExpenseClaimsPostBySummarizeErrorsReturn
+	public class ExpenseClaimsPutBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10418,7 +10418,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class InvoicesPutByUnitdpAndSummarizeErrorsReturn
+	public class InvoicesPostByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10449,7 +10449,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class InvoicesPostByUnitdpAndSummarizeErrorsReturn
+	public class InvoicesPutByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10666,7 +10666,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ItemsPutByUnitdpAndSummarizeErrorsReturn
+	public class ItemsPostByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10697,7 +10697,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ItemsPostByUnitdpAndSummarizeErrorsReturn
+	public class ItemsPutByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -10883,7 +10883,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class LinkedTransactionsPutReturn
+	public class LinkedTransactionsPostReturn
 	{
 		
 		/// <summary>
@@ -10914,7 +10914,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class LinkedTransactionsPostReturn
+	public class LinkedTransactionsPutReturn
 	{
 		
 		/// <summary>
@@ -11038,7 +11038,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ManualJournalsPutBySummarizeErrorsReturn
+	public class ManualJournalsPostBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -11069,7 +11069,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ManualJournalsPostBySummarizeErrorsReturn
+	public class ManualJournalsPutBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -11410,7 +11410,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class PaymentsPutBySummarizeErrorsReturn
+	public class PaymentsPostBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -11441,7 +11441,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class PaymentsPostBySummarizeErrorsReturn
+	public class PaymentsPutBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -11658,7 +11658,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class PurchaseOrdersPutBySummarizeErrorsReturn
+	public class PurchaseOrdersPostBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -11689,7 +11689,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class PurchaseOrdersPostBySummarizeErrorsReturn
+	public class PurchaseOrdersPutBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -11875,7 +11875,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ReceiptsPutByUnitdpAndSummarizeErrorsReturn
+	public class ReceiptsPostByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -11906,7 +11906,7 @@ namespace MyNS
 		public string Status { get; set; }
 	}
 	
-	public class ReceiptsPostByUnitdpAndSummarizeErrorsReturn
+	public class ReceiptsPutByUnitdpAndSummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -12557,7 +12557,7 @@ namespace MyNS
 		public TaxRate[] TaxRates { get; set; }
 	}
 	
-	public class TaxRatesPutBySummarizeErrorsReturn
+	public class TaxRatesPostBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -12588,7 +12588,7 @@ namespace MyNS
 		public TaxRate[] TaxRates { get; set; }
 	}
 	
-	public class TaxRatesPostBySummarizeErrorsReturn
+	public class TaxRatesPutBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -12650,7 +12650,7 @@ namespace MyNS
 		public TrackingCategory[] TrackingCategories { get; set; }
 	}
 	
-	public class TrackingCategoriesPutBySummarizeErrorsReturn
+	public class TrackingCategoriesPostBySummarizeErrorsReturn
 	{
 		
 		/// <summary>
@@ -12681,7 +12681,7 @@ namespace MyNS
 		public TrackingCategory[] TrackingCategories { get; set; }
 	}
 	
-	public class TrackingCategoriesPostBySummarizeErrorsReturn
+	public class TrackingCategoriesPutBySummarizeErrorsReturn
 	{
 		
 		/// <summary>

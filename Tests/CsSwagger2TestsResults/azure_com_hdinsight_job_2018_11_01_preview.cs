@@ -68,7 +68,7 @@ namespace MyNS
 	/// The object containing the job ACLs.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class JobACLs
+	public class JobACLs : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -553,17 +553,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Gets job details from the specified HDInsight cluster.
-		/// Job_Get templeton/v1/jobs/{jobId}
+		/// Initiates cancel on given running job in the specified HDInsight.
+		/// Job_Kill templeton/v1/jobs/{jobId}
 		/// </summary>
 		/// <param name="user_name">The user name used for running job.</param>
-		/// <param name="jobId">The id of the job.</param>
-		/// <param name="fields">If fields set to '*', the request will return full details of the job. Currently the value can only be '*'.</param>
+		/// <param name="jobId">The id of the job.
+		/// Min length: 1
+		// </param>
 		/// <returns>OK response definition.</returns>
-		public async Task<JobDetailRootJsonObject> Job_GetAsync(string user_name, string jobId, Job_GetFields fields)
+		public async Task<JobDetailRootJsonObject> Job_KillAsync(string user_name, string jobId)
 		{
-			var requestUri = "templeton/v1/jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"?user.name=" + (user_name==null? "" : System.Uri.EscapeDataString(user_name))+"&fields=" + fields;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var requestUri = "templeton/v1/jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"?user.name=" + (user_name==null? "" : System.Uri.EscapeDataString(user_name));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -578,18 +579,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Initiates cancel on given running job in the specified HDInsight.
-		/// Job_Kill templeton/v1/jobs/{jobId}
+		/// Gets job details from the specified HDInsight cluster.
+		/// Job_Get templeton/v1/jobs/{jobId}
 		/// </summary>
 		/// <param name="user_name">The user name used for running job.</param>
-		/// <param name="jobId">The id of the job.
-		/// Min length: 1
-		// </param>
+		/// <param name="jobId">The id of the job.</param>
+		/// <param name="fields">If fields set to '*', the request will return full details of the job. Currently the value can only be '*'.</param>
 		/// <returns>OK response definition.</returns>
-		public async Task<JobDetailRootJsonObject> Job_KillAsync(string user_name, string jobId)
+		public async Task<JobDetailRootJsonObject> Job_GetAsync(string user_name, string jobId, Job_GetFields fields)
 		{
-			var requestUri = "templeton/v1/jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"?user.name=" + (user_name==null? "" : System.Uri.EscapeDataString(user_name));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var requestUri = "templeton/v1/jobs/"+ (jobId==null? "" : System.Uri.EscapeDataString(jobId))+"?user.name=" + (user_name==null? "" : System.Uri.EscapeDataString(user_name))+"&fields=" + fields;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

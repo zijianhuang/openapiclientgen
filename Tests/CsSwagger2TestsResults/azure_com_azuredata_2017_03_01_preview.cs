@@ -407,6 +407,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a SQL Server registration.
+		/// SqlServerRegistrations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="sqlServerRegistrationName">Name of the SQL Server registration.</param>
+		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">API version to use for the request.</param>
+		/// <returns>Successfully deleted the SQL Server registration.</returns>
+		public async Task SqlServerRegistrations_DeleteAsync(string resourceGroupName, string sqlServerRegistrationName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AzureData/sqlServerRegistrations/"+ (sqlServerRegistrationName==null? "" : System.Uri.EscapeDataString(sqlServerRegistrationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a SQL Server registration.
 		/// SqlServerRegistrations_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}
 		/// </summary>
@@ -419,6 +443,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AzureData/sqlServerRegistrations/"+ (sqlServerRegistrationName==null? "" : System.Uri.EscapeDataString(sqlServerRegistrationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SqlServerRegistration>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates SQL Server Registration tags.
+		/// SqlServerRegistrations_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="sqlServerRegistrationName">Name of the SQL Server registration.</param>
+		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">API version to use for the request.</param>
+		/// <param name="requestBody">The SQL Server Registration.</param>
+		/// <returns>Successfully updated the SQL Server Registration.</returns>
+		public async Task<SqlServerRegistration> SqlServerRegistrations_UpdateAsync(string resourceGroupName, string sqlServerRegistrationName, string subscriptionId, string api_version, SqlServerRegistrationUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AzureData/sqlServerRegistrations/"+ (sqlServerRegistrationName==null? "" : System.Uri.EscapeDataString(sqlServerRegistrationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -462,59 +515,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a SQL Server registration.
-		/// SqlServerRegistrations_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="sqlServerRegistrationName">Name of the SQL Server registration.</param>
-		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">API version to use for the request.</param>
-		/// <returns>Successfully deleted the SQL Server registration.</returns>
-		public async Task SqlServerRegistrations_DeleteAsync(string resourceGroupName, string sqlServerRegistrationName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AzureData/sqlServerRegistrations/"+ (sqlServerRegistrationName==null? "" : System.Uri.EscapeDataString(sqlServerRegistrationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates SQL Server Registration tags.
-		/// SqlServerRegistrations_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="sqlServerRegistrationName">Name of the SQL Server registration.</param>
-		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">API version to use for the request.</param>
-		/// <param name="requestBody">The SQL Server Registration.</param>
-		/// <returns>Successfully updated the SQL Server Registration.</returns>
-		public async Task<SqlServerRegistration> SqlServerRegistrations_UpdateAsync(string resourceGroupName, string sqlServerRegistrationName, string subscriptionId, string api_version, SqlServerRegistrationUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AzureData/sqlServerRegistrations/"+ (sqlServerRegistrationName==null? "" : System.Uri.EscapeDataString(sqlServerRegistrationName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SqlServerRegistration>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets all SQL Servers in a SQL Server Registration.
 		/// SqlServers_ListByResourceGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}/sqlServers
 		/// </summary>
@@ -534,6 +534,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SqlServerListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a SQL Server.
+		/// SqlServers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}/sqlServers/{sqlServerName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="sqlServerRegistrationName">Name of the SQL Server registration.</param>
+		/// <param name="sqlServerName">Name of the SQL Server.</param>
+		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">API version to use for the request.</param>
+		/// <returns>Successfully deleted the SQL Server.</returns>
+		public async Task SqlServers_DeleteAsync(string resourceGroupName, string sqlServerRegistrationName, string sqlServerName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AzureData/sqlServerRegistrations/"+ (sqlServerRegistrationName==null? "" : System.Uri.EscapeDataString(sqlServerRegistrationName))+"/sqlServers/"+ (sqlServerName==null? "" : System.Uri.EscapeDataString(sqlServerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -592,31 +617,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<SqlServer>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a SQL Server.
-		/// SqlServers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureData/sqlServerRegistrations/{sqlServerRegistrationName}/sqlServers/{sqlServerName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="sqlServerRegistrationName">Name of the SQL Server registration.</param>
-		/// <param name="sqlServerName">Name of the SQL Server.</param>
-		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">API version to use for the request.</param>
-		/// <returns>Successfully deleted the SQL Server.</returns>
-		public async Task SqlServers_DeleteAsync(string resourceGroupName, string sqlServerRegistrationName, string sqlServerName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.AzureData/sqlServerRegistrations/"+ (sqlServerRegistrationName==null? "" : System.Uri.EscapeDataString(sqlServerRegistrationName))+"/sqlServers/"+ (sqlServerName==null? "" : System.Uri.EscapeDataString(sqlServerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

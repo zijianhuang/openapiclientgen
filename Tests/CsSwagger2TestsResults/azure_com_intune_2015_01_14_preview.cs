@@ -945,6 +945,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Android Policy
+		/// Android_DeleteMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}
+		/// </summary>
+		/// <param name="hostName">Location hostName for the tenant</param>
+		/// <param name="policyName">Unique name for the policy</param>
+		/// <param name="api_version">Service Api Version.</param>
+		/// <returns>No-Content.</returns>
+		public async Task Android_DeleteMAMPolicyAsync(string hostName, string policyName, string api_version)
+		{
+			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns AndroidMAMPolicy with given name.
 		/// Android_GetMAMPolicyByName providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}
 		/// </summary>
@@ -957,6 +980,34 @@ namespace MyNS
 		{
 			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version))+"&$select=" + (select==null? "" : System.Uri.EscapeDataString(select));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<AndroidMAMPolicy>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Patch AndroidMAMPolicy.
+		/// Android_PatchMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}
+		/// </summary>
+		/// <param name="hostName">Location hostName for the tenant</param>
+		/// <param name="policyName">Unique name for the policy</param>
+		/// <param name="api_version">Service Api Version.</param>
+		/// <param name="requestBody">Parameters supplied to the Create or update an android policy operation.</param>
+		/// <returns>android entity.</returns>
+		public async Task<AndroidMAMPolicy> Android_PatchMAMPolicyAsync(string hostName, string policyName, string api_version, AndroidMAMPolicy requestBody)
+		{
+			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -999,49 +1050,22 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete Android Policy
-		/// Android_DeleteMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}
+		/// Delete App for Android Policy
+		/// Android_DeleteAppForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}/apps/{appName}
 		/// </summary>
 		/// <param name="hostName">Location hostName for the tenant</param>
 		/// <param name="policyName">Unique name for the policy</param>
+		/// <param name="appName">application unique Name</param>
 		/// <param name="api_version">Service Api Version.</param>
 		/// <returns>No-Content.</returns>
-		public async Task Android_DeleteMAMPolicyAsync(string hostName, string policyName, string api_version)
+		public async Task Android_DeleteAppForMAMPolicyAsync(string hostName, string policyName, string appName, string api_version)
 		{
-			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
 				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Patch AndroidMAMPolicy.
-		/// Android_PatchMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}
-		/// </summary>
-		/// <param name="hostName">Location hostName for the tenant</param>
-		/// <param name="policyName">Unique name for the policy</param>
-		/// <param name="api_version">Service Api Version.</param>
-		/// <param name="requestBody">Parameters supplied to the Create or update an android policy operation.</param>
-		/// <returns>android entity.</returns>
-		public async Task<AndroidMAMPolicy> Android_PatchMAMPolicyAsync(string hostName, string policyName, string api_version, AndroidMAMPolicy requestBody)
-		{
-			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<AndroidMAMPolicy>(streamContent, jsonSerializerSettings);
 			}
 			finally
 			{
@@ -1065,30 +1089,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete App for Android Policy
-		/// Android_DeleteAppForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}/apps/{appName}
-		/// </summary>
-		/// <param name="hostName">Location hostName for the tenant</param>
-		/// <param name="policyName">Unique name for the policy</param>
-		/// <param name="appName">application unique Name</param>
-		/// <param name="api_version">Service Api Version.</param>
-		/// <returns>No-Content.</returns>
-		public async Task Android_DeleteAppForMAMPolicyAsync(string hostName, string policyName, string appName, string api_version)
-		{
-			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1126,6 +1126,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Group for Android Policy
+		/// Android_DeleteGroupForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}/groups/{groupId}
+		/// </summary>
+		/// <param name="hostName">Location hostName for the tenant</param>
+		/// <param name="policyName">Unique name for the policy</param>
+		/// <param name="groupId">application unique Name</param>
+		/// <param name="api_version">Service Api Version.</param>
+		/// <returns>No-Content.</returns>
+		public async Task Android_DeleteGroupForMAMPolicyAsync(string hostName, string policyName, string groupId, string api_version)
+		{
+			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/groups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Add group to an AndroidMAMPolicy.
 		/// Android_AddGroupForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}/groups/{groupId}
 		/// </summary>
@@ -1141,30 +1165,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete Group for Android Policy
-		/// Android_DeleteGroupForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}/groups/{groupId}
-		/// </summary>
-		/// <param name="hostName">Location hostName for the tenant</param>
-		/// <param name="policyName">Unique name for the policy</param>
-		/// <param name="groupId">application unique Name</param>
-		/// <param name="api_version">Service Api Version.</param>
-		/// <returns>No-Content.</returns>
-		public async Task Android_DeleteGroupForMAMPolicyAsync(string hostName, string policyName, string groupId, string api_version)
-		{
-			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/androidPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/groups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1308,6 +1308,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Ios Policy
+		/// Ios_DeleteMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}
+		/// </summary>
+		/// <param name="hostName">Location hostName for the tenant</param>
+		/// <param name="policyName">Unique name for the policy</param>
+		/// <param name="api_version">Service Api Version.</param>
+		/// <returns>No-Content.</returns>
+		public async Task Ios_DeleteMAMPolicyAsync(string hostName, string policyName, string api_version)
+		{
+			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Returns Intune iOS policies.
 		/// Ios_GetMAMPolicyByName providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}
 		/// </summary>
@@ -1334,18 +1357,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates or updates iOSMAMPolicy.
-		/// Ios_CreateOrUpdateMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}
+		/// patch an iOSMAMPolicy.
+		/// Ios_PatchMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}
 		/// </summary>
 		/// <param name="hostName">Location hostName for the tenant</param>
 		/// <param name="policyName">Unique name for the policy</param>
 		/// <param name="api_version">Service Api Version.</param>
 		/// <param name="requestBody">Parameters supplied to the Create or update an android policy operation.</param>
 		/// <returns>iOSMAMPolicy entity.</returns>
-		public async Task<IOSMAMPolicy> Ios_CreateOrUpdateMAMPolicyAsync(string hostName, string policyName, string api_version, IOSMAMPolicy requestBody)
+		public async Task<IOSMAMPolicy> Ios_PatchMAMPolicyAsync(string hostName, string policyName, string api_version, IOSMAMPolicy requestBody)
 		{
 			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1362,41 +1385,18 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete Ios Policy
-		/// Ios_DeleteMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}
-		/// </summary>
-		/// <param name="hostName">Location hostName for the tenant</param>
-		/// <param name="policyName">Unique name for the policy</param>
-		/// <param name="api_version">Service Api Version.</param>
-		/// <returns>No-Content.</returns>
-		public async Task Ios_DeleteMAMPolicyAsync(string hostName, string policyName, string api_version)
-		{
-			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// patch an iOSMAMPolicy.
-		/// Ios_PatchMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}
+		/// Creates or updates iOSMAMPolicy.
+		/// Ios_CreateOrUpdateMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}
 		/// </summary>
 		/// <param name="hostName">Location hostName for the tenant</param>
 		/// <param name="policyName">Unique name for the policy</param>
 		/// <param name="api_version">Service Api Version.</param>
 		/// <param name="requestBody">Parameters supplied to the Create or update an android policy operation.</param>
 		/// <returns>iOSMAMPolicy entity.</returns>
-		public async Task<IOSMAMPolicy> Ios_PatchMAMPolicyAsync(string hostName, string policyName, string api_version, IOSMAMPolicy requestBody)
+		public async Task<IOSMAMPolicy> Ios_CreateOrUpdateMAMPolicyAsync(string hostName, string policyName, string api_version, IOSMAMPolicy requestBody)
 		{
 			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1440,6 +1440,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete App for Ios Policy
+		/// Ios_DeleteAppForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/apps/{appName}
+		/// </summary>
+		/// <param name="hostName">Location hostName for the tenant</param>
+		/// <param name="policyName">Unique name for the policy</param>
+		/// <param name="appName">application unique Name</param>
+		/// <param name="api_version">Service Api Version.</param>
+		/// <returns>No-Content.</returns>
+		public async Task Ios_DeleteAppForMAMPolicyAsync(string hostName, string policyName, string appName, string api_version)
+		{
+			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Add app to an iOSMAMPolicy.
 		/// Ios_AddAppForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/apps/{appName}
 		/// </summary>
@@ -1455,30 +1479,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete App for Ios Policy
-		/// Ios_DeleteAppForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/apps/{appName}
-		/// </summary>
-		/// <param name="hostName">Location hostName for the tenant</param>
-		/// <param name="policyName">Unique name for the policy</param>
-		/// <param name="appName">application unique Name</param>
-		/// <param name="api_version">Service Api Version.</param>
-		/// <returns>No-Content.</returns>
-		public async Task Ios_DeleteAppForMAMPolicyAsync(string hostName, string policyName, string appName, string api_version)
-		{
-			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/apps/"+ (appName==null? "" : System.Uri.EscapeDataString(appName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1516,6 +1516,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete Group for iOS Policy
+		/// Ios_DeleteGroupForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/groups/{groupId}
+		/// </summary>
+		/// <param name="hostName">Location hostName for the tenant</param>
+		/// <param name="policyName">Unique name for the policy</param>
+		/// <param name="groupId">application unique Name</param>
+		/// <param name="api_version">Service Api Version.</param>
+		/// <returns>No-Content.</returns>
+		public async Task Ios_DeleteGroupForMAMPolicyAsync(string hostName, string policyName, string groupId, string api_version)
+		{
+			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/groups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Add group to an iOSMAMPolicy.
 		/// Ios_AddGroupForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/groups/{groupId}
 		/// </summary>
@@ -1531,30 +1555,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Delete Group for iOS Policy
-		/// Ios_DeleteGroupForMAMPolicy providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/groups/{groupId}
-		/// </summary>
-		/// <param name="hostName">Location hostName for the tenant</param>
-		/// <param name="policyName">Unique name for the policy</param>
-		/// <param name="groupId">application unique Name</param>
-		/// <param name="api_version">Service Api Version.</param>
-		/// <returns>No-Content.</returns>
-		public async Task Ios_DeleteGroupForMAMPolicyAsync(string hostName, string policyName, string groupId, string api_version)
-		{
-			var requestUri = "providers/Microsoft.Intune/locations/"+ (hostName==null? "" : System.Uri.EscapeDataString(hostName))+"/iosPolicies/"+ (policyName==null? "" : System.Uri.EscapeDataString(policyName))+"/groups/"+ (groupId==null? "" : System.Uri.EscapeDataString(groupId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

@@ -176,37 +176,6 @@ namespace MyNS
 		
 		/// <summary>
 		/// Updates a managed database's short term retention policy.
-		/// ManagedBackupShortTermRetentionPolicies_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}
-		/// </summary>
-		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="managedInstanceName">The name of the managed instance.</param>
-		/// <param name="databaseName">The name of the database.</param>
-		/// <param name="policyName">The policy name. Should always be "default".</param>
-		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">The API version to use for the request.</param>
-		/// <param name="requestBody">The short term retention policy info.</param>
-		/// <returns>Successfully updated the policy.</returns>
-		public async Task<ManagedBackupShortTermRetentionPolicy> ManagedBackupShortTermRetentionPolicies_CreateOrUpdateAsync(string resourceGroupName, string managedInstanceName, string databaseName, ManagedBackupShortTermRetentionPolicies_CreateOrUpdatePolicyName policyName, string subscriptionId, string api_version, ManagedBackupShortTermRetentionPolicy requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/managedInstances/"+ (managedInstanceName==null? "" : System.Uri.EscapeDataString(managedInstanceName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/backupShortTermRetentionPolicies/"+policyName+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<ManagedBackupShortTermRetentionPolicy>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a managed database's short term retention policy.
 		/// ManagedBackupShortTermRetentionPolicies_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}
 		/// </summary>
 		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
@@ -235,6 +204,37 @@ namespace MyNS
 				responseMessage.Dispose();
 			}
 		}
+		
+		/// <summary>
+		/// Updates a managed database's short term retention policy.
+		/// ManagedBackupShortTermRetentionPolicies_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}
+		/// </summary>
+		/// <param name="resourceGroupName">The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="managedInstanceName">The name of the managed instance.</param>
+		/// <param name="databaseName">The name of the database.</param>
+		/// <param name="policyName">The policy name. Should always be "default".</param>
+		/// <param name="subscriptionId">The subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">The API version to use for the request.</param>
+		/// <param name="requestBody">The short term retention policy info.</param>
+		/// <returns>Successfully updated the policy.</returns>
+		public async Task<ManagedBackupShortTermRetentionPolicy> ManagedBackupShortTermRetentionPolicies_CreateOrUpdateAsync(string resourceGroupName, string managedInstanceName, string databaseName, ManagedBackupShortTermRetentionPolicies_CreateOrUpdatePolicyName policyName, string subscriptionId, string api_version, ManagedBackupShortTermRetentionPolicy requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.Sql/managedInstances/"+ (managedInstanceName==null? "" : System.Uri.EscapeDataString(managedInstanceName))+"/databases/"+ (databaseName==null? "" : System.Uri.EscapeDataString(databaseName))+"/backupShortTermRetentionPolicies/"+policyName+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<ManagedBackupShortTermRetentionPolicy>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
 	}
 	
 	public enum ManagedBackupShortTermRetentionPolicies_GetPolicyName
@@ -244,14 +244,14 @@ namespace MyNS
 		_default = 0,
 	}
 	
-	public enum ManagedBackupShortTermRetentionPolicies_CreateOrUpdatePolicyName
+	public enum ManagedBackupShortTermRetentionPolicies_UpdatePolicyName
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="default")]
 		_default = 0,
 	}
 	
-	public enum ManagedBackupShortTermRetentionPolicies_UpdatePolicyName
+	public enum ManagedBackupShortTermRetentionPolicies_CreateOrUpdatePolicyName
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="default")]

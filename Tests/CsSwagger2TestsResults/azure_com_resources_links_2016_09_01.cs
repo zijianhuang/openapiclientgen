@@ -224,6 +224,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a resource link with the specified ID.
+		/// ResourceLinks_Delete {linkId}
+		/// </summary>
+		/// <param name="linkId">The fully qualified ID of the resource link. Use the format, /subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/{provider-namespace}/{resource-type}/{resource-name}/Microsoft.Resources/links/{link-name}. For example, /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myGroup/Microsoft.Web/sites/mySite/Microsoft.Resources/links/myLink</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <returns>OK</returns>
+		public async Task ResourceLinks_DeleteAsync(string linkId, string api_version)
+		{
+			var requestUri = ""+ (linkId==null? "" : System.Uri.EscapeDataString(linkId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a resource link with the specified ID.
 		/// ResourceLinks_Get {linkId}
 		/// </summary>
@@ -267,28 +289,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<ResourceLink>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a resource link with the specified ID.
-		/// ResourceLinks_Delete {linkId}
-		/// </summary>
-		/// <param name="linkId">The fully qualified ID of the resource link. Use the format, /subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/{provider-namespace}/{resource-type}/{resource-name}/Microsoft.Resources/links/{link-name}. For example, /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myGroup/Microsoft.Web/sites/mySite/Microsoft.Resources/links/myLink</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <returns>OK</returns>
-		public async Task ResourceLinks_DeleteAsync(string linkId, string api_version)
-		{
-			var requestUri = ""+ (linkId==null? "" : System.Uri.EscapeDataString(linkId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

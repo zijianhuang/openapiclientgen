@@ -1268,6 +1268,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a SQL virtual machine group.
+		/// SqlVirtualMachineGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="sqlVirtualMachineGroupName">Name of the SQL virtual machine group.</param>
+		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">API version to use for the request.</param>
+		/// <returns>Successfully deleted the SQL virtual machine group.</returns>
+		public async Task SqlVirtualMachineGroups_DeleteAsync(string resourceGroupName, string sqlVirtualMachineGroupName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/"+ (sqlVirtualMachineGroupName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a SQL virtual machine group.
 		/// SqlVirtualMachineGroups_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}
 		/// </summary>
@@ -1280,6 +1304,35 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/"+ (sqlVirtualMachineGroupName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SqlVirtualMachineGroup>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates SQL virtual machine group tags.
+		/// SqlVirtualMachineGroups_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="sqlVirtualMachineGroupName">Name of the SQL virtual machine group.</param>
+		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">API version to use for the request.</param>
+		/// <param name="requestBody">The SQL virtual machine group.</param>
+		/// <returns>Successfully updated the SQL virtual machine group.</returns>
+		public async Task<SqlVirtualMachineGroup> SqlVirtualMachineGroups_UpdateAsync(string resourceGroupName, string sqlVirtualMachineGroupName, string subscriptionId, string api_version, SqlVirtualMachineGroupUpdate requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/"+ (sqlVirtualMachineGroupName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1323,59 +1376,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a SQL virtual machine group.
-		/// SqlVirtualMachineGroups_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="sqlVirtualMachineGroupName">Name of the SQL virtual machine group.</param>
-		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">API version to use for the request.</param>
-		/// <returns>Successfully deleted the SQL virtual machine group.</returns>
-		public async Task SqlVirtualMachineGroups_DeleteAsync(string resourceGroupName, string sqlVirtualMachineGroupName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/"+ (sqlVirtualMachineGroupName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates SQL virtual machine group tags.
-		/// SqlVirtualMachineGroups_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="sqlVirtualMachineGroupName">Name of the SQL virtual machine group.</param>
-		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">API version to use for the request.</param>
-		/// <param name="requestBody">The SQL virtual machine group.</param>
-		/// <returns>Successfully updated the SQL virtual machine group.</returns>
-		public async Task<SqlVirtualMachineGroup> SqlVirtualMachineGroups_UpdateAsync(string resourceGroupName, string sqlVirtualMachineGroupName, string subscriptionId, string api_version, SqlVirtualMachineGroupUpdate requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/"+ (sqlVirtualMachineGroupName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineGroupName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SqlVirtualMachineGroup>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists all availability group listeners in a SQL virtual machine group.
 		/// AvailabilityGroupListeners_ListByGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/availabilityGroupListeners
 		/// </summary>
@@ -1394,6 +1394,31 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<AvailabilityGroupListenerListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an availability group listener.
+		/// AvailabilityGroupListeners_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/availabilityGroupListeners/{availabilityGroupListenerName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="sqlVirtualMachineGroupName">Name of the SQL virtual machine group.</param>
+		/// <param name="availabilityGroupListenerName">Name of the availability group listener.</param>
+		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">API version to use for the request.</param>
+		/// <returns>Successfully deleted the availability group listener.</returns>
+		public async Task AvailabilityGroupListeners_DeleteAsync(string resourceGroupName, string sqlVirtualMachineGroupName, string availabilityGroupListenerName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/"+ (sqlVirtualMachineGroupName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineGroupName))+"/availabilityGroupListeners/"+ (availabilityGroupListenerName==null? "" : System.Uri.EscapeDataString(availabilityGroupListenerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -1459,31 +1484,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes an availability group listener.
-		/// AvailabilityGroupListeners_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/availabilityGroupListeners/{availabilityGroupListenerName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="sqlVirtualMachineGroupName">Name of the SQL virtual machine group.</param>
-		/// <param name="availabilityGroupListenerName">Name of the availability group listener.</param>
-		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">API version to use for the request.</param>
-		/// <returns>Successfully deleted the availability group listener.</returns>
-		public async Task AvailabilityGroupListeners_DeleteAsync(string resourceGroupName, string sqlVirtualMachineGroupName, string availabilityGroupListenerName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/"+ (sqlVirtualMachineGroupName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineGroupName))+"/availabilityGroupListeners/"+ (availabilityGroupListenerName==null? "" : System.Uri.EscapeDataString(availabilityGroupListenerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Gets the list of sql virtual machines in a SQL virtual machine group.
 		/// SqlVirtualMachines_ListBySqlVmGroup subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/sqlVirtualMachines
 		/// </summary>
@@ -1535,6 +1535,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a SQL virtual machine.
+		/// SqlVirtualMachines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
+		/// </summary>
+		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
+		/// <param name="sqlVirtualMachineName">Name of the SQL virtual machine.</param>
+		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
+		/// <param name="api_version">API version to use for the request.</param>
+		/// <returns>Successfully deleted the SQL virtual machine.</returns>
+		public async Task SqlVirtualMachines_DeleteAsync(string resourceGroupName, string sqlVirtualMachineName, string subscriptionId, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/"+ (sqlVirtualMachineName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a SQL virtual machine.
 		/// SqlVirtualMachines_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
 		/// </summary>
@@ -1562,8 +1586,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Creates or updates a SQL virtual machine.
-		/// SqlVirtualMachines_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
+		/// Updates a SQL virtual machine.
+		/// SqlVirtualMachines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="sqlVirtualMachineName">Name of the SQL virtual machine.</param>
@@ -1571,10 +1595,10 @@ namespace MyNS
 		/// <param name="api_version">API version to use for the request.</param>
 		/// <param name="requestBody">The SQL virtual machine.</param>
 		/// <returns>Successfully updated the SQL virtual machine.</returns>
-		public async Task<SqlVirtualMachine> SqlVirtualMachines_CreateOrUpdateAsync(string resourceGroupName, string sqlVirtualMachineName, string subscriptionId, string api_version, SqlVirtualMachine requestBody)
+		public async Task<SqlVirtualMachine> SqlVirtualMachines_UpdateAsync(string resourceGroupName, string sqlVirtualMachineName, string subscriptionId, string api_version, SqlVirtualMachineUpdate requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/"+ (sqlVirtualMachineName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1591,32 +1615,8 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a SQL virtual machine.
-		/// SqlVirtualMachines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
-		/// </summary>
-		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
-		/// <param name="sqlVirtualMachineName">Name of the SQL virtual machine.</param>
-		/// <param name="subscriptionId">Subscription ID that identifies an Azure subscription.</param>
-		/// <param name="api_version">API version to use for the request.</param>
-		/// <returns>Successfully deleted the SQL virtual machine.</returns>
-		public async Task SqlVirtualMachines_DeleteAsync(string resourceGroupName, string sqlVirtualMachineName, string subscriptionId, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/"+ (sqlVirtualMachineName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a SQL virtual machine.
-		/// SqlVirtualMachines_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
+		/// Creates or updates a SQL virtual machine.
+		/// SqlVirtualMachines_CreateOrUpdate subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}
 		/// </summary>
 		/// <param name="resourceGroupName">Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.</param>
 		/// <param name="sqlVirtualMachineName">Name of the SQL virtual machine.</param>
@@ -1624,10 +1624,10 @@ namespace MyNS
 		/// <param name="api_version">API version to use for the request.</param>
 		/// <param name="requestBody">The SQL virtual machine.</param>
 		/// <returns>Successfully updated the SQL virtual machine.</returns>
-		public async Task<SqlVirtualMachine> SqlVirtualMachines_UpdateAsync(string resourceGroupName, string sqlVirtualMachineName, string subscriptionId, string api_version, SqlVirtualMachineUpdate requestBody)
+		public async Task<SqlVirtualMachine> SqlVirtualMachines_CreateOrUpdateAsync(string resourceGroupName, string sqlVirtualMachineName, string subscriptionId, string api_version, SqlVirtualMachine requestBody)
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/"+ (sqlVirtualMachineName==null? "" : System.Uri.EscapeDataString(sqlVirtualMachineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -337,6 +337,29 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Delete a specific `Partner`.
+		/// Delete the management partner for the objectId and tenantId.
+		/// Partner_Delete providers/Microsoft.ManagementPartner/partners/{partnerId}
+		/// </summary>
+		/// <param name="partnerId">Id of the Partner</param>
+		/// <param name="api_version">Supported version.</param>
+		/// <returns>Deleted the `Partner`.</returns>
+		public async Task Partner_DeleteAsync(string partnerId, string api_version)
+		{
+			var requestUri = "providers/Microsoft.ManagementPartner/partners/"+ (partnerId==null? "" : System.Uri.EscapeDataString(partnerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get a specific `Partner`.
 		/// Get the management partner using the partnerId, objectId and tenantId.
 		/// Partner_Get providers/Microsoft.ManagementPartner/partners/{partnerId}
@@ -362,17 +385,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Create a specific `Partner`.
-		/// Create a management partner for the objectId and tenantId.
-		/// Partner_Create providers/Microsoft.ManagementPartner/partners/{partnerId}
+		/// Update a specific `Partner`.
+		/// Update the management partner for the objectId and tenantId.
+		/// Partner_Update providers/Microsoft.ManagementPartner/partners/{partnerId}
 		/// </summary>
 		/// <param name="partnerId">Id of the Partner</param>
 		/// <param name="api_version">Supported version.</param>
 		/// <returns>Get the details of the `Partner`.</returns>
-		public async Task<PartnerResponse> Partner_CreateAsync(string partnerId, string api_version)
+		public async Task<PartnerResponse> Partner_UpdateAsync(string partnerId, string api_version)
 		{
 			var requestUri = "providers/Microsoft.ManagementPartner/partners/"+ (partnerId==null? "" : System.Uri.EscapeDataString(partnerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -387,40 +410,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Delete a specific `Partner`.
-		/// Delete the management partner for the objectId and tenantId.
-		/// Partner_Delete providers/Microsoft.ManagementPartner/partners/{partnerId}
-		/// </summary>
-		/// <param name="partnerId">Id of the Partner</param>
-		/// <param name="api_version">Supported version.</param>
-		/// <returns>Deleted the `Partner`.</returns>
-		public async Task Partner_DeleteAsync(string partnerId, string api_version)
-		{
-			var requestUri = "providers/Microsoft.ManagementPartner/partners/"+ (partnerId==null? "" : System.Uri.EscapeDataString(partnerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Update a specific `Partner`.
-		/// Update the management partner for the objectId and tenantId.
-		/// Partner_Update providers/Microsoft.ManagementPartner/partners/{partnerId}
+		/// Create a specific `Partner`.
+		/// Create a management partner for the objectId and tenantId.
+		/// Partner_Create providers/Microsoft.ManagementPartner/partners/{partnerId}
 		/// </summary>
 		/// <param name="partnerId">Id of the Partner</param>
 		/// <param name="api_version">Supported version.</param>
 		/// <returns>Get the details of the `Partner`.</returns>
-		public async Task<PartnerResponse> Partner_UpdateAsync(string partnerId, string api_version)
+		public async Task<PartnerResponse> Partner_CreateAsync(string partnerId, string api_version)
 		{
 			var requestUri = "providers/Microsoft.ManagementPartner/partners/"+ (partnerId==null? "" : System.Uri.EscapeDataString(partnerId))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{

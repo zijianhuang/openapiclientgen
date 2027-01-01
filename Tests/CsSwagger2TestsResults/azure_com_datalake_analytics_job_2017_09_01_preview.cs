@@ -1683,17 +1683,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Submits a job to the specified Data Lake Analytics account.
-		/// Job_Create jobs/{jobIdentity}
+		/// Updates the job information for the specified job ID. (Only for use internally with Scope job type.)
+		/// Job_Update jobs/{jobIdentity}
 		/// </summary>
 		/// <param name="jobIdentity">Job identifier. Uniquely identifies the job across all jobs submitted to the service.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">The parameters to submit a job.</param>
-		/// <returns>Successfully submitted the job.</returns>
-		public async Task<JobInformation> Job_CreateAsync(string jobIdentity, string api_version, CreateJobParameters requestBody)
+		/// <param name="requestBody">The parameters to update a job.</param>
+		/// <returns>Successfully updated the details of the specified job.</returns>
+		public async Task<JobInformation> Job_UpdateAsync(string jobIdentity, string api_version, UpdateJobParameters requestBody)
 		{
 			var requestUri = "jobs/"+ (jobIdentity==null? "" : System.Uri.EscapeDataString(jobIdentity))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1710,17 +1710,17 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Updates the job information for the specified job ID. (Only for use internally with Scope job type.)
-		/// Job_Update jobs/{jobIdentity}
+		/// Submits a job to the specified Data Lake Analytics account.
+		/// Job_Create jobs/{jobIdentity}
 		/// </summary>
 		/// <param name="jobIdentity">Job identifier. Uniquely identifies the job across all jobs submitted to the service.</param>
 		/// <param name="api_version">Client Api Version.</param>
-		/// <param name="requestBody">The parameters to update a job.</param>
-		/// <returns>Successfully updated the details of the specified job.</returns>
-		public async Task<JobInformation> Job_UpdateAsync(string jobIdentity, string api_version, UpdateJobParameters requestBody)
+		/// <param name="requestBody">The parameters to submit a job.</param>
+		/// <returns>Successfully submitted the job.</returns>
+		public async Task<JobInformation> Job_CreateAsync(string jobIdentity, string api_version, CreateJobParameters requestBody)
 		{
 			var requestUri = "jobs/"+ (jobIdentity==null? "" : System.Uri.EscapeDataString(jobIdentity))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);

@@ -638,7 +638,7 @@ namespace MyNS
 	/// An object mapping parameter names to argument values.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterValueSpecification
+	public class ParameterValueSpecification : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -2158,7 +2158,7 @@ namespace MyNS
 	/// Definition of all parameters for an entity.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterDefinitionSpecification
+	public class ParameterDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3379,7 +3379,7 @@ namespace MyNS
 	/// Definition of variable for a Pipeline.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class VariableDefinitionSpecification
+	public class VariableDefinitionSpecification : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -3556,6 +3556,36 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a factory.
+		/// Factories_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task Factories_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a factory.
 		/// Factories_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}
 		/// </summary>
@@ -3574,6 +3604,41 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<Factory>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates a factory.
+		/// Factories_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The parameters for updating a factory.</param>
+		/// <returns>OK.</returns>
+		public async Task<Factory> Factories_UpdateAsync(string subscriptionId, string resourceGroupName, string factoryName, string api_version, FactoryUpdateParameters requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -3607,71 +3672,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<Factory>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a factory.
-		/// Factories_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task Factories_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates a factory.
-		/// Factories_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The parameters for updating a factory.</param>
-		/// <returns>OK.</returns>
-		public async Task<Factory> Factories_UpdateAsync(string subscriptionId, string resourceGroupName, string factoryName, string api_version, FactoryUpdateParameters requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -3790,6 +3790,40 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a data flow.
+		/// DataFlows_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/dataflows/{dataFlowName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="dataFlowName">The data flow name.
+		/// Min length: 1
+		/// Max length: 260
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task DataFlows_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string dataFlowName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/dataflows/"+ (dataFlowName==null? "" : System.Uri.EscapeDataString(dataFlowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a data flow.
 		/// DataFlows_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/dataflows/{dataFlowName}
 		/// </summary>
@@ -3865,40 +3899,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a data flow.
-		/// DataFlows_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/dataflows/{dataFlowName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="dataFlowName">The data flow name.
-		/// Min length: 1
-		/// Max length: 260
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task DataFlows_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string dataFlowName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/dataflows/"+ (dataFlowName==null? "" : System.Uri.EscapeDataString(dataFlowName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Lists datasets.
 		/// Datasets_ListByFactory subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/datasets
 		/// </summary>
@@ -3923,6 +3923,40 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DatasetListResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a dataset.
+		/// Datasets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/datasets/{datasetName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="datasetName">The dataset name.
+		/// Min length: 1
+		/// Max length: 260
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task Datasets_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string datasetName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/datasets/"+ (datasetName==null? "" : System.Uri.EscapeDataString(datasetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -3998,40 +4032,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<DatasetResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a dataset.
-		/// Datasets_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/datasets/{datasetName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="datasetName">The dataset name.
-		/// Min length: 1
-		/// Max length: 260
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task Datasets_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string datasetName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/datasets/"+ (datasetName==null? "" : System.Uri.EscapeDataString(datasetName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -4245,6 +4245,40 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes an integration runtime.
+		/// IntegrationRuntimes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="integrationRuntimeName">The integration runtime name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task IntegrationRuntimes_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string integrationRuntimeName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets an integration runtime.
 		/// IntegrationRuntimes_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}
 		/// </summary>
@@ -4267,6 +4301,45 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<IntegrationRuntimeResource>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Updates an integration runtime.
+		/// IntegrationRuntimes_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="integrationRuntimeName">The integration runtime name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <param name="requestBody">The parameters for updating an integration runtime.</param>
+		/// <returns>OK.</returns>
+		public async Task<IntegrationRuntimeResource> IntegrationRuntimes_UpdateAsync(string subscriptionId, string resourceGroupName, string factoryName, string integrationRuntimeName, string api_version, UpdateIntegrationRuntimeRequest requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -4304,79 +4377,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<IntegrationRuntimeResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an integration runtime.
-		/// IntegrationRuntimes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="integrationRuntimeName">The integration runtime name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task IntegrationRuntimes_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string integrationRuntimeName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Updates an integration runtime.
-		/// IntegrationRuntimes_Update subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="integrationRuntimeName">The integration runtime name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <param name="requestBody">The parameters for updating an integration runtime.</param>
-		/// <returns>OK.</returns>
-		public async Task<IntegrationRuntimeResource> IntegrationRuntimes_UpdateAsync(string subscriptionId, string resourceGroupName, string factoryName, string integrationRuntimeName, string api_version, UpdateIntegrationRuntimeRequest requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -4615,6 +4615,44 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a self-hosted integration runtime node.
+		/// IntegrationRuntimeNodes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="integrationRuntimeName">The integration runtime name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="nodeName">The integration runtime node name.
+		/// Min length: 1
+		/// Max length: 150
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task IntegrationRuntimeNodes_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string integrationRuntimeName, string nodeName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a self-hosted integration runtime node.
 		/// IntegrationRuntimeNodes_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}
 		/// </summary>
@@ -4647,44 +4685,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<object>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a self-hosted integration runtime node.
-		/// IntegrationRuntimeNodes_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="integrationRuntimeName">The integration runtime name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="nodeName">The integration runtime node name.
-		/// Min length: 1
-		/// Max length: 150
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task IntegrationRuntimeNodes_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string integrationRuntimeName, string nodeName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/integrationRuntimes/"+ (integrationRuntimeName==null? "" : System.Uri.EscapeDataString(integrationRuntimeName))+"/nodes/"+ (nodeName==null? "" : System.Uri.EscapeDataString(nodeName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5058,6 +5058,40 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a linked service.
+		/// LinkedServices_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/linkedservices/{linkedServiceName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="linkedServiceName">The linked service name.
+		/// Min length: 1
+		/// Max length: 260
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task LinkedServices_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string linkedServiceName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/linkedservices/"+ (linkedServiceName==null? "" : System.Uri.EscapeDataString(linkedServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a linked service.
 		/// LinkedServices_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/linkedservices/{linkedServiceName}
 		/// </summary>
@@ -5125,40 +5159,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<LinkedServiceResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a linked service.
-		/// LinkedServices_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/linkedservices/{linkedServiceName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="linkedServiceName">The linked service name.
-		/// Min length: 1
-		/// Max length: 260
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task LinkedServices_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string linkedServiceName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/linkedservices/"+ (linkedServiceName==null? "" : System.Uri.EscapeDataString(linkedServiceName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5300,6 +5300,40 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a pipeline.
+		/// Pipelines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines/{pipelineName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="pipelineName">The pipeline name.
+		/// Min length: 1
+		/// Max length: 260
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task Pipelines_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string pipelineName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/pipelines/"+ (pipelineName==null? "" : System.Uri.EscapeDataString(pipelineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a pipeline.
 		/// Pipelines_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines/{pipelineName}
 		/// </summary>
@@ -5367,40 +5401,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PipelineResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a pipeline.
-		/// Pipelines_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines/{pipelineName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="pipelineName">The pipeline name.
-		/// Min length: 1
-		/// Max length: 260
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task Pipelines_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string pipelineName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/pipelines/"+ (pipelineName==null? "" : System.Uri.EscapeDataString(pipelineName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -5585,6 +5585,40 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a trigger.
+		/// Triggers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}
+		/// </summary>
+		/// <param name="subscriptionId">The subscription identifier.</param>
+		/// <param name="resourceGroupName">The resource group name.
+		/// Min length: 1
+		/// Max length: 90
+		// </param>
+		/// <param name="factoryName">The factory name.
+		/// Min length: 3
+		/// Max length: 63
+		// </param>
+		/// <param name="triggerName">The trigger name.
+		/// Min length: 1
+		/// Max length: 260
+		// </param>
+		/// <param name="api_version">The API version.</param>
+		/// <returns>OK.</returns>
+		public async Task Triggers_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string triggerName, string api_version)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a trigger.
 		/// Triggers_Get subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}
 		/// </summary>
@@ -5652,40 +5686,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<TriggerResource>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a trigger.
-		/// Triggers_Delete subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}
-		/// </summary>
-		/// <param name="subscriptionId">The subscription identifier.</param>
-		/// <param name="resourceGroupName">The resource group name.
-		/// Min length: 1
-		/// Max length: 90
-		// </param>
-		/// <param name="factoryName">The factory name.
-		/// Min length: 3
-		/// Max length: 63
-		// </param>
-		/// <param name="triggerName">The trigger name.
-		/// Min length: 1
-		/// Max length: 260
-		// </param>
-		/// <param name="api_version">The API version.</param>
-		/// <returns>OK.</returns>
-		public async Task Triggers_DeleteAsync(string subscriptionId, string resourceGroupName, string factoryName, string triggerName, string api_version)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/resourceGroups/"+ (resourceGroupName==null? "" : System.Uri.EscapeDataString(resourceGroupName))+"/providers/Microsoft.DataFactory/factories/"+ (factoryName==null? "" : System.Uri.EscapeDataString(factoryName))+"/triggers/"+ (triggerName==null? "" : System.Uri.EscapeDataString(triggerName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

@@ -210,29 +210,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Checks the validity of a session ticket.
-		/// Checks the validity of a session ticket.
-		/// ValidateSession tickets/{tgt}
-		/// </summary>
-		/// <param name="tgt">Ticket Granting Ticket obtained from a previous request</param>
-		/// <param name="languageAsPerTerritory">Defines response field name language, true (default) returns in language defined by territory, false returns in English</param>
-		/// <returns>The validity status of the tgt</returns>
-		public async Task ValidateSessionAsync(string tgt, string languageAsPerTerritory)
-		{
-			var requestUri = "tickets/"+ (tgt==null? "" : System.Uri.EscapeDataString(tgt))+"&languageAsPerTerritory=" + (languageAsPerTerritory==null? "" : System.Uri.EscapeDataString(languageAsPerTerritory));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Log out a customer.
 		/// Logs out a customer.
 		/// LogOut tickets/{tgt}
@@ -250,6 +227,29 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Logoutresponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Checks the validity of a session ticket.
+		/// Checks the validity of a session ticket.
+		/// ValidateSession tickets/{tgt}
+		/// </summary>
+		/// <param name="tgt">Ticket Granting Ticket obtained from a previous request</param>
+		/// <param name="languageAsPerTerritory">Defines response field name language, true (default) returns in language defined by territory, false returns in English</param>
+		/// <returns>The validity status of the tgt</returns>
+		public async Task ValidateSessionAsync(string tgt, string languageAsPerTerritory)
+		{
+			var requestUri = "tickets/"+ (tgt==null? "" : System.Uri.EscapeDataString(tgt))+"&languageAsPerTerritory=" + (languageAsPerTerritory==null? "" : System.Uri.EscapeDataString(languageAsPerTerritory));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

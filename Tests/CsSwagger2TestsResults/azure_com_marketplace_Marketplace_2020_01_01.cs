@@ -300,6 +300,26 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the private store. All that is not saved will be lost.
+		/// PrivateStore_Delete providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}
+		/// </summary>
+		/// <returns>Private store was deleted successfully .</returns>
+		public async Task PrivateStore_DeleteAsync()
+		{
+			var requestUri = "providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Get information about the private store
 		/// PrivateStore_Get providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}
 		/// </summary>
@@ -346,26 +366,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes the private store. All that is not saved will be lost.
-		/// PrivateStore_Delete providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}
-		/// </summary>
-		/// <returns>Private store was deleted successfully .</returns>
-		public async Task PrivateStore_DeleteAsync()
-		{
-			var requestUri = "providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Get a list of all private offers in the given private store
 		/// PrivateStoreOffers_List providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}/offers
 		/// </summary>
@@ -380,6 +380,26 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<OfferListResponse>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes an offer from the given private store.
+		/// PrivateStoreOffer_Delete providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}/offers/{OfferId}
+		/// </summary>
+		/// <returns>Offer was deleted successfully</returns>
+		public async Task PrivateStoreOffer_DeleteAsync()
+		{
+			var requestUri = "providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}/offers/{OfferId}";
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -426,26 +446,6 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<Offer>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes an offer from the given private store.
-		/// PrivateStoreOffer_Delete providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}/offers/{OfferId}
-		/// </summary>
-		/// <returns>Offer was deleted successfully</returns>
-		public async Task PrivateStoreOffer_DeleteAsync()
-		{
-			var requestUri = "providers/Microsoft.Marketplace/privateStores/{PrivateStoreId}/offers/{OfferId}";
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{

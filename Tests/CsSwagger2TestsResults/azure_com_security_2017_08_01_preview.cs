@@ -902,6 +902,28 @@ namespace MyNS
 		
 		/// <summary>
 		/// Security contact configurations for the subscription
+		/// SecurityContacts_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="subscriptionId">Azure subscription ID</param>
+		/// <param name="securityContactName">Name of the security contact object</param>
+		public async Task SecurityContacts_DeleteAsync(SecurityContacts_DeleteApi_version api_version, string subscriptionId, string securityContactName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Security contact configurations for the subscription
 		/// SecurityContacts_Get subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
 		/// </summary>
 		/// <param name="api_version">API version for the operation</param>
@@ -912,6 +934,34 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<SecurityContact>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Security contact configurations for the subscription
+		/// SecurityContacts_Update subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="subscriptionId">Azure subscription ID</param>
+		/// <param name="securityContactName">Name of the security contact object</param>
+		/// <param name="requestBody">Security contact object</param>
+		/// <returns>OK</returns>
+		public async Task<SecurityContact> SecurityContacts_UpdateAsync(SecurityContacts_UpdateApi_version api_version, string subscriptionId, string securityContactName, SecurityContact requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -938,56 +988,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<SecurityContact>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Security contact configurations for the subscription
-		/// SecurityContacts_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="subscriptionId">Azure subscription ID</param>
-		/// <param name="securityContactName">Name of the security contact object</param>
-		public async Task SecurityContacts_DeleteAsync(SecurityContacts_DeleteApi_version api_version, string subscriptionId, string securityContactName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Security contact configurations for the subscription
-		/// SecurityContacts_Update subscriptions/{subscriptionId}/providers/Microsoft.Security/securityContacts/{securityContactName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="subscriptionId">Azure subscription ID</param>
-		/// <param name="securityContactName">Name of the security contact object</param>
-		/// <param name="requestBody">Security contact object</param>
-		/// <returns>OK</returns>
-		public async Task<SecurityContact> SecurityContacts_UpdateAsync(SecurityContacts_UpdateApi_version api_version, string subscriptionId, string securityContactName, SecurityContact requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/securityContacts/"+ (securityContactName==null? "" : System.Uri.EscapeDataString(securityContactName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1105,6 +1105,28 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes the custom workspace settings for this subscription. new VMs will report to the default workspace
+		/// WorkspaceSettings_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/workspaceSettings/{workspaceSettingName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="subscriptionId">Azure subscription ID</param>
+		/// <param name="workspaceSettingName">Name of the security setting</param>
+		public async Task WorkspaceSettings_DeleteAsync(WorkspaceSettings_DeleteApi_version api_version, string subscriptionId, string workspaceSettingName)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Settings about where we should store your security data and logs. If the result is empty, it means that no custom-workspace configuration was set
 		/// WorkspaceSettings_Get subscriptions/{subscriptionId}/providers/Microsoft.Security/workspaceSettings/{workspaceSettingName}
 		/// </summary>
@@ -1116,6 +1138,34 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
+				return JsonSerializer.Deserialize<WorkspaceSetting>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Settings about where we should store your security data and logs
+		/// WorkspaceSettings_Update subscriptions/{subscriptionId}/providers/Microsoft.Security/workspaceSettings/{workspaceSettingName}
+		/// </summary>
+		/// <param name="api_version">API version for the operation</param>
+		/// <param name="subscriptionId">Azure subscription ID</param>
+		/// <param name="workspaceSettingName">Name of the security setting</param>
+		/// <param name="requestBody">Security data setting object</param>
+		/// <returns>OK</returns>
+		public async Task<WorkspaceSetting> WorkspaceSettings_UpdateAsync(WorkspaceSettings_UpdateApi_version api_version, string subscriptionId, string workspaceSettingName, WorkspaceSetting requestBody)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + api_version;
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
+			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
+			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
@@ -1142,56 +1192,6 @@ namespace MyNS
 		{
 			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + api_version;
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
-			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
-			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
-				return JsonSerializer.Deserialize<WorkspaceSetting>(streamContent, jsonSerializerSettings);
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes the custom workspace settings for this subscription. new VMs will report to the default workspace
-		/// WorkspaceSettings_Delete subscriptions/{subscriptionId}/providers/Microsoft.Security/workspaceSettings/{workspaceSettingName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="subscriptionId">Azure subscription ID</param>
-		/// <param name="workspaceSettingName">Name of the security setting</param>
-		public async Task WorkspaceSettings_DeleteAsync(WorkspaceSettings_DeleteApi_version api_version, string subscriptionId, string workspaceSettingName)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Settings about where we should store your security data and logs
-		/// WorkspaceSettings_Update subscriptions/{subscriptionId}/providers/Microsoft.Security/workspaceSettings/{workspaceSettingName}
-		/// </summary>
-		/// <param name="api_version">API version for the operation</param>
-		/// <param name="subscriptionId">Azure subscription ID</param>
-		/// <param name="workspaceSettingName">Name of the security setting</param>
-		/// <param name="requestBody">Security data setting object</param>
-		/// <returns>OK</returns>
-		public async Task<WorkspaceSetting> WorkspaceSettings_UpdateAsync(WorkspaceSettings_UpdateApi_version api_version, string subscriptionId, string workspaceSettingName, WorkspaceSetting requestBody)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Security/workspaceSettings/"+ (workspaceSettingName==null? "" : System.Uri.EscapeDataString(workspaceSettingName))+"?api-version=" + api_version;
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Patch, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
@@ -1522,20 +1522,6 @@ namespace MyNS
 		_2017Minus08Minus01Minuspreview = 0,
 	}
 	
-	public enum SecurityContacts_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
-		_2017Minus08Minus01Minuspreview = 0,
-	}
-	
-	public enum SecurityContacts_CreateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
-		_2017Minus08Minus01Minuspreview = 0,
-	}
-	
 	public enum SecurityContacts_DeleteApi_version
 	{
 		
@@ -1543,7 +1529,21 @@ namespace MyNS
 		_2017Minus08Minus01Minuspreview = 0,
 	}
 	
+	public enum SecurityContacts_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
+		_2017Minus08Minus01Minuspreview = 0,
+	}
+	
 	public enum SecurityContacts_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
+		_2017Minus08Minus01Minuspreview = 0,
+	}
+	
+	public enum SecurityContacts_CreateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
@@ -1588,20 +1588,6 @@ namespace MyNS
 		_2017Minus08Minus01Minuspreview = 0,
 	}
 	
-	public enum WorkspaceSettings_GetApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
-		_2017Minus08Minus01Minuspreview = 0,
-	}
-	
-	public enum WorkspaceSettings_CreateApi_version
-	{
-		
-		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
-		_2017Minus08Minus01Minuspreview = 0,
-	}
-	
 	public enum WorkspaceSettings_DeleteApi_version
 	{
 		
@@ -1609,7 +1595,21 @@ namespace MyNS
 		_2017Minus08Minus01Minuspreview = 0,
 	}
 	
+	public enum WorkspaceSettings_GetApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
+		_2017Minus08Minus01Minuspreview = 0,
+	}
+	
 	public enum WorkspaceSettings_UpdateApi_version
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]
+		_2017Minus08Minus01Minuspreview = 0,
+	}
+	
+	public enum WorkspaceSettings_CreateApi_version
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute(Value="2017-08-01-preview")]

@@ -33,7 +33,7 @@ namespace MyNS
 	}
 	
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ErrorResponse
+	public class ErrorResponse : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -41,7 +41,7 @@ namespace MyNS
 	/// The parameter definitions for parameters used in the policy. The keys are the parameter names.
 	/// </summary>
 	[System.Runtime.Serialization.DataContract(Namespace="http://fonlow.com/TestOpenApi/2024/01")]
-	public class ParameterDefinitions
+	public class ParameterDefinitions : System.Collections.Generic.Dictionary<string, System.String>
 	{
 	}
 	
@@ -332,6 +332,30 @@ namespace MyNS
 		}
 		
 		/// <summary>
+		/// Deletes a policy definition in a management group.
+		/// This operation deletes the policy definition in the given management group with the given name.
+		/// PolicyDefinitions_DeleteAtManagementGroup providers/Microsoft.Management/managementgroups/{managementGroupId}/providers/Microsoft.Authorization/policyDefinitions/{policyDefinitionName}
+		/// </summary>
+		/// <param name="policyDefinitionName">The name of the policy definition to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="managementGroupId">The ID of the management group.</param>
+		/// <returns>OK</returns>
+		public async Task PolicyDefinitions_DeleteAtManagementGroupAsync(string policyDefinitionName, string api_version, string managementGroupId)
+		{
+			var requestUri = "providers/Microsoft.Management/managementgroups/"+ (managementGroupId==null? "" : System.Uri.EscapeDataString(managementGroupId))+"/providers/Microsoft.Authorization/policyDefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
 		/// Retrieve a policy definition in a management group.
 		/// This operation retrieves the policy definition in the given management group with the given name.
 		/// PolicyDefinitions_GetAtManagementGroup providers/Microsoft.Management/managementgroups/{managementGroupId}/providers/Microsoft.Authorization/policyDefinitions/{policyDefinitionName}
@@ -384,30 +408,6 @@ namespace MyNS
 		}
 		
 		/// <summary>
-		/// Deletes a policy definition in a management group.
-		/// This operation deletes the policy definition in the given management group with the given name.
-		/// PolicyDefinitions_DeleteAtManagementGroup providers/Microsoft.Management/managementgroups/{managementGroupId}/providers/Microsoft.Authorization/policyDefinitions/{policyDefinitionName}
-		/// </summary>
-		/// <param name="policyDefinitionName">The name of the policy definition to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="managementGroupId">The ID of the management group.</param>
-		/// <returns>OK</returns>
-		public async Task PolicyDefinitions_DeleteAtManagementGroupAsync(string policyDefinitionName, string api_version, string managementGroupId)
-		{
-			var requestUri = "providers/Microsoft.Management/managementgroups/"+ (managementGroupId==null? "" : System.Uri.EscapeDataString(managementGroupId))+"/providers/Microsoft.Authorization/policyDefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
 		/// Retrieves policy definitions in a subscription
 		/// This operation retrieves a list of all the policy definitions in a given subscription.
 		/// PolicyDefinitions_List subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policyDefinitions
@@ -425,6 +425,30 @@ namespace MyNS
 				responseMessage.EnsureSuccessStatusCodeEx();
 				var streamContent = await responseMessage.Content.ReadAsStreamAsync();
 				return JsonSerializer.Deserialize<PolicyDefinitionListResult>(streamContent, jsonSerializerSettings);
+			}
+			finally
+			{
+				responseMessage.Dispose();
+			}
+		}
+		
+		/// <summary>
+		/// Deletes a policy definition in a subscription.
+		/// This operation deletes the policy definition in the given subscription with the given name.
+		/// PolicyDefinitions_Delete subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policyDefinitions/{policyDefinitionName}
+		/// </summary>
+		/// <param name="policyDefinitionName">The name of the policy definition to delete.</param>
+		/// <param name="api_version">The API version to use for the operation.</param>
+		/// <param name="subscriptionId">The ID of the target subscription.</param>
+		/// <returns>OK</returns>
+		public async Task PolicyDefinitions_DeleteAsync(string policyDefinitionName, string api_version, string subscriptionId)
+		{
+			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/policyDefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
+			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
+			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
+			try
+			{
+				responseMessage.EnsureSuccessStatusCodeEx();
 			}
 			finally
 			{
@@ -473,30 +497,6 @@ namespace MyNS
 			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Put, requestUri);
 			var content = System.Net.Http.Json.JsonContent.Create(requestBody, mediaType: null, jsonSerializerSettings);
 			httpRequestMessage.Content = content;
-			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-		}
-		
-		/// <summary>
-		/// Deletes a policy definition in a subscription.
-		/// This operation deletes the policy definition in the given subscription with the given name.
-		/// PolicyDefinitions_Delete subscriptions/{subscriptionId}/providers/Microsoft.Authorization/policyDefinitions/{policyDefinitionName}
-		/// </summary>
-		/// <param name="policyDefinitionName">The name of the policy definition to delete.</param>
-		/// <param name="api_version">The API version to use for the operation.</param>
-		/// <param name="subscriptionId">The ID of the target subscription.</param>
-		/// <returns>OK</returns>
-		public async Task PolicyDefinitions_DeleteAsync(string policyDefinitionName, string api_version, string subscriptionId)
-		{
-			var requestUri = "subscriptions/"+ (subscriptionId==null? "" : System.Uri.EscapeDataString(subscriptionId))+"/providers/Microsoft.Authorization/policyDefinitions/"+ (policyDefinitionName==null? "" : System.Uri.EscapeDataString(policyDefinitionName))+"&api-version=" + (api_version==null? "" : System.Uri.EscapeDataString(api_version));
-			using var httpRequestMessage = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Delete, requestUri);
 			var responseMessage = await httpClient.SendAsync(httpRequestMessage);
 			try
 			{
