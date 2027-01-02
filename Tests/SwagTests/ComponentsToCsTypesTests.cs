@@ -387,7 +387,7 @@ namespace MyNS
 			Assert.Equal(expected, s, ignoreAllWhiteSpace: true);
 		}
 
-		[Fact(Skip ="2x dislike the spec")]
+		[Fact()]
 		public void TestSimplePetCat()
 		{
 			string expected = @"//------------------------------------------------------------------------------

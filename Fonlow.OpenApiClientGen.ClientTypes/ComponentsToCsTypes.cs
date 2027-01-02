@@ -83,10 +83,6 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 		/// <param name="item">Reference Id and its schema</param>
 		public override void AddTypeToCodeDom(string refId, IOpenApiSchema schema)
 		{
-			if (refId == "BoundingBox")
-			{
-				Debug.WriteLine("aaa");
-			}
 			string ns = settings.DotsToNamespaces ? NameFunc.GetNamespaceOfClassName(refId) : settings.ClientNamespace;
 			string currentTypeName = Renamer.RefineTypeName(refId, ns, settings.DotsToNamespaces);
 			if (settings.UsePascalCase)
@@ -110,7 +106,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (isForClass)
 			{
-				if (schema.Properties?.Count > 0 || allOfBaseTypeSchemaList?.Count > 1)
+				if (schema.Properties?.Count > 0 || allOfBaseTypeSchemaList?.Count > 1) // has base class
 				{
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
 					if (!type.HasValue && allOfBaseTypeSchemaList?.Count > 0)
@@ -122,7 +118,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 							return;
 						}
 
-						string baseTypeName = Renamer.RefineTypeName(baseSchemaId, ns); //pointing to parent class
+						string baseTypeName = Renamer.RefineTypeName(baseSchemaId, ns); //pointing to base class
 						typeDeclaration.BaseTypes.Add(baseTypeName);
 
 						if (allOfBaseTypeSchemaList.Count > 1)

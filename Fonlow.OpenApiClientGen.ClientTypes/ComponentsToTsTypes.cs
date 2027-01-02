@@ -102,7 +102,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 
 			if (isForClass)
 			{
-				if (schema.Properties?.Count > 0 || (schema.Properties?.Count == 0 && allOfBaseTypeSchemaList?.Count > 1))
+				if (schema.Properties?.Count > 0 || allOfBaseTypeSchemaList?.Count > 1) // has base class
 				{
 					if (FindCodeTypeDeclarationInNamespaces(currentTypeName, ns) != null)
 					{
@@ -112,8 +112,7 @@ namespace Fonlow.OpenApiClientGen.ClientTypes
 					typeDeclaration = AddTypeToClassNamespace(currentTypeName, ns);
 					if (!type.HasValue && allOfBaseTypeSchemaList?.Count > 0)
 					{
-						var allOfRef = allOfBaseTypeSchemaList[0];
-						if (allOfRef is not OpenApiSchemaReference { Reference.Id: { } baseSchemaId })
+						if (allOfBaseTypeSchemaList[0] is not OpenApiSchemaReference { Reference.Id: { } baseSchemaId })
 						{
 							Trace.TraceWarning($"Not yet support Type {refId} having allOf[0] without Reference. Skipped.");
 							RemoveRegisteredSchemaRefId(refId);

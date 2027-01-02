@@ -584,7 +584,7 @@ export namespace MyNS {
 		doubleDict?: { [id: string]: number };
 		numberDict?: { [id: string]: number };
 		tagDict?: { [id: string]: Tag };
-		objectDict?: { [id: string]: string };
+		objectDict?: { [id: string]: any };
 	}
 
 	/** Model information */
@@ -598,7 +598,7 @@ export namespace MyNS {
 		doubleDict: FormControl<{ [id: string]: number } | null | undefined>,
 		numberDict: FormControl<{ [id: string]: number } | null | undefined>,
 		tagDict: FormControl<{ [id: string]: Tag } | null | undefined>,
-		objectDict: FormControl<{ [id: string]: string } | null | undefined>,
+		objectDict: FormControl<{ [id: string]: any } | null | undefined>,
 	}
 	export function CreateTestModelFormGroup() {
 		return new FormGroup<TestModelFormProperties>({
@@ -611,7 +611,7 @@ export namespace MyNS {
 			doubleDict: new FormControl<{ [id: string]: number } | null | undefined>(undefined),
 			numberDict: new FormControl<{ [id: string]: number } | null | undefined>(undefined),
 			tagDict: new FormControl<{ [id: string]: Tag } | null | undefined>(undefined),
-			objectDict: new FormControl<{ [id: string]: string } | null | undefined>(undefined),
+			objectDict: new FormControl<{ [id: string]: any } | null | undefined>(undefined),
 		});
 
 	}
